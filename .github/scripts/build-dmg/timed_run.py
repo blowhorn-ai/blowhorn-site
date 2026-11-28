@@ -41,6 +41,9 @@ _PROGRESS = (
     (re.compile(r"\s*id: ([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"), "notarization: submission id {0}"),
     (re.compile(r"\s*(?:Current )?status: (Accepted|Invalid|Rejected|In Progress)\.*"), "notarization: status {0}"),
     (re.compile(r"Processing complete"), "notarization: processing complete"),
+    # verify-mac-dmg.sh prints "  ok  <what it proved>" for each gate it passes. The wording is the product's, so
+    # only the fact is echoed: counting these lines in the log says which gate the verification stopped before.
+    (re.compile(r"\s*ok {2}\S.{0,400}"), "verify: gate passed"),
     # verify-mac-dmg.sh closes each stage it opens with "verify-timing <stage> <start ms> <end ms> <ok|failed>".
     # A failed stage names where the DMG verification stopped, from the product's fixed stage names only.
     (re.compile(r"\s*verify-timing (static-gates|packaged-smoke|onboarding-walk) \d{1,16} \d{1,16} (ok|failed)"), "verify stage {0}: {1}"),
