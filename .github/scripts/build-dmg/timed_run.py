@@ -41,6 +41,9 @@ _PROGRESS = (
     (re.compile(r"\s*id: ([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"), "notarization: submission id {0}"),
     (re.compile(r"\s*(?:Current )?status: (Accepted|Invalid|Rejected|In Progress)\.*"), "notarization: status {0}"),
     (re.compile(r"Processing complete"), "notarization: processing complete"),
+    # verify-mac-dmg.sh closes each stage it opens with "verify-timing <stage> <start ms> <end ms> <ok|failed>".
+    # A failed stage names where the DMG verification stopped, from the product's fixed stage names only.
+    (re.compile(r"\s*verify-timing (static-gates|packaged-smoke|onboarding-walk) \d{1,16} \d{1,16} (ok|failed)"), "verify stage {0}: {1}"),
 )
 
 
@@ -64,6 +67,7 @@ SUBSTEPS = (
     ("stapler", "stapler"),
     ("create-dmg", "create-dmg"),
     ("verify-mac-dmg", "DMG verify"),
+    ("DMG verification", "DMG verify"),
     ("install --frozen-lockfile", "pnpm install"),
 )
 #: A pnpm script, as a label ("pnpm test") or a quoted argv ('/x/pnpm' 'test').

@@ -447,7 +447,7 @@ class PublicLogAuditTest(unittest.TestCase):
     def test_progress_line_lets_through_only_fixed_vocabulary(self):
         self.assertEqual(timed_run.progress_line("==> remote-dmg"), "phase remote-dmg")
         self.assertEqual(timed_run.progress_line("  status: Invalid"), "notarization: status Invalid")
-        for private in ("  path: /tmp/x.dmg", "==> " + "x" * 60, "  id: not-a-uuid", "status: Accepted token=abc", SECRET):
+        for private in ("verify-timing /private/x 1 2 failed", "verify-timing static-gates 1 2 failed /private/x", "  path: /tmp/x.dmg", "==> " + "x" * 60, "  id: not-a-uuid", "status: Accepted token=abc", SECRET):
             self.assertIsNone(timed_run.progress_line(private))
 
     def test_progress_line_names_each_failed_sub_step_and_nothing_of_its_output(self):
@@ -464,6 +464,9 @@ class PublicLogAuditTest(unittest.TestCase):
             "release-mac: '/Users/runner/pnpm' 'build' failed (exit 2)": "failed step: pnpm build (exit 2)",
             "release-mac: 'pnpm' 'test' failed (exit 1)": "failed step: pnpm test (exit 1)",
             "release-mac: pnpm typecheck failed (exit 2)": "failed step: typecheck (exit 2)",
+            "release-mac: DMG verification failed (exit 1)": "failed step: DMG verify (exit 1)",
+            "    verify-timing static-gates 1764361896000 1764361900123 failed": "verify stage static-gates: failed",
+            "verify-timing packaged-smoke 1764361896000 1764361900123 ok": "verify stage packaged-smoke: ok",
             "release-mac: something new failed (spawn ENOENT)": "failed step: unrecognized step (no exit code)",
             " FAIL  tests/a/b.test.ts > suite > name": "failing test file: tests/a/b.test.ts",
         }
