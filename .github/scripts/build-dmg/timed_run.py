@@ -4,9 +4,11 @@ The child's output goes only to the log, which is never printed or cached; a
 failed job uploads it only as age ciphertext with staged secrets removed
 (encrypt_logs.py). Stdout gets fixed labels: the phase start and end with UTC timestamps
 and the elapsed time, and the few progress lines that `progress_line` lets
-through (release phase headers, notarization submission id and status, and on
-a failure which build sub-step failed, its exit code and the failing test file
-names; never the tool output, a path or a value).
+through (release phase headers, notarization submission id and status, each
+DMG-verify static gate's public name with pass or fail and exit code, a short
+sanitized reason when a known Gatekeeper or stapler phrase is safe to show,
+and on a failure which build sub-step failed, its exit code and the failing
+test file names; never the tool output, a path, a team id, a token or a value).
 On timeout the whole process group is killed and the phase fails with a clear
 message instead of running into the job's timeout.
 
@@ -41,13 +43,88 @@ _PROGRESS = (
     (re.compile(r"\s*id: ([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"), "notarization: submission id {0}"),
     (re.compile(r"\s*(?:Current )?status: (Accepted|Invalid|Rejected|In Progress)\.*"), "notarization: status {0}"),
     (re.compile(r"Processing complete"), "notarization: processing complete"),
-    # verify-mac-dmg.sh prints "  ok  <what it proved>" for each gate it passes. The wording is the product's, so
-    # only the fact is echoed: counting these lines in the log says which gate the verification stopped before.
-    (re.compile(r"\s*ok {2}\S.{0,400}"), "verify: gate passed"),
-    # verify-mac-dmg.sh closes each stage it opens with "verify-timing <stage> <start ms> <end ms> <ok|failed>".
-    # A failed stage names where the DMG verification stopped, from the product's fixed stage names only.
+    # verify-mac-dmg (cargo xtask verify dmg) closes each stage it opens with
+    # "verify-timing <stage> <start ms> <end ms> <ok|failed>". A failed stage
+    # names where the DMG verification stopped, from the product's fixed
+    # stage names only.
     (re.compile(r"\s*verify-timing (static-gates|packaged-smoke|onboarding-walk) \d{1,16} \d{1,16} (ok|failed)"), "verify stage {0}: {1}"),
 )
+
+# Product "  ok  <sentence>" lines, mapped by a fixed prefix of the sentence
+# to a public gate name. The rest of the sentence (team id, version, path) is
+# dropped and never echoed.
+VERIFY_OK_GATES = (
+    (re.compile(r"\s*ok {2}DMG mounts and holds "), "dmg-mount"),
+    (re.compile(r"\s*ok {2}DMG holds the Applications shortcut"), "dmg-applications-shortcut"),
+    (re.compile(r"\s*ok {2}app signature: Developer ID Application"), "app-signature-developer-id"),
+    (re.compile(r"\s*ok {2}app signature: ad-hoc"), "app-signature-adhoc"),
+    (re.compile(r"\s*ok {2}Info\.plist: "), "info-plist"),
+    (re.compile(r"\s*ok {2}main executable is universal"), "universal-binary"),
+    (re.compile(r"\s*ok {2}DMG window: "), "dmg-window-layout"),
+    (re.compile(r"\s*ok {2}Tahoe icon: "), "tahoe-icon"),
+    (re.compile(r"\s*ok {2}background service definition and launcher ship"), "background-service"),
+    (re.compile(r"\s*ok {2}shared engine-record reader ships"), "engine-record-reader"),
+    (re.compile(r"\s*ok {2}policy installer helper ships"), "policy-installer-helper"),
+    (re.compile(r"\s*ok {2}Spaces helper ships"), "spaces-helper"),
+    (re.compile(r"\s*ok {2}bundled engine ships and starts"), "bundled-engine"),
+    (re.compile(r"\s*ok {2}Gatekeeper accepts the notarized app"), "gatekeeper-and-staple"),
+    (re.compile(r"\s*ok {2}packaged smoke: "), "packaged-smoke"),
+    (re.compile(r"\s*ok {2}onboarding: "), "onboarding-walk"),
+    (re.compile(r"\s*ok {2}quiet: nothing either launch started took the focus"), "quiet-windows"),
+)
+
+# Product fail! lines (and a few fixed prefixes) that name a gate without a
+# path, team id or raw tool output. The public reason is the fixed phrase
+# below, never the rest of the private line.
+VERIFY_FAIL_GATES = (
+    (re.compile(r"^Gatekeeper does not accept the app as Notarized Developer ID$"),
+     "spctl-app", "Gatekeeper does not accept the app as Notarized Developer ID"),
+    (re.compile(r"^The DMG itself does not verify$"),
+     "dmg-codesign-verify", "The DMG itself does not verify"),
+    (re.compile(r"^The DMG is not signed Developer ID Application for the team$"),
+     "dmg-codesign-identity", "The DMG is not signed Developer ID Application for the team"),
+    (re.compile(r"^Gatekeeper does not accept the DMG$"),
+     "spctl-dmg", "Gatekeeper does not accept the DMG"),
+    (re.compile(r"^The DMG is not stapled$"),
+     "stapler-validate-dmg", "The DMG is not stapled"),
+    (re.compile(r"^hdiutil could not mount "),
+     "dmg-mount", "hdiutil could not mount the DMG"),
+    (re.compile(r"^codesign --verify failed "),
+     "app-codesign-verify", "codesign --verify failed"),
+    (re.compile(r"^No Blowhorn\.app on the DMG"),
+     "dmg-mount", "No Blowhorn.app on the DMG"),
+    (re.compile(r"^No Applications shortcut on the DMG"),
+     "dmg-applications-shortcut", "No Applications shortcut on the DMG"),
+    (re.compile(r"^No installer background under \.background/"),
+     "dmg-background", "No installer background on the DMG"),
+    (re.compile(r"^The app's signature names no Identifier="),
+     "app-signature-identifier", "The app signature names no expected bundle id"),
+    (re.compile(r"^The app's Developer ID signature lacks TeamIdentifier="),
+     "app-signature-team", "The app Developer ID signature lacks the team id"),
+    (re.compile(r"^The app's Developer ID authority names no team "),
+     "app-signature-authority", "The app Developer ID authority does not name the team"),
+    (re.compile(r"^The app's Developer ID signature sets no hardened-runtime flag"),
+     "app-signature-hardened-runtime", "The app Developer ID signature has no hardened-runtime flag"),
+    (re.compile(r"^The app's Developer ID signature carries no timestamp"),
+     "app-signature-timestamp", "The app Developer ID signature has no timestamp"),
+    (re.compile(r"^The app's signature is not ad-hoc"),
+     "app-signature-adhoc", "The app signature is not ad-hoc"),
+    (re.compile(r"^Expected bundle id "),
+     "info-plist", "Info.plist bundle id does not match"),
+    (re.compile(r"^Expected app version "),
+     "info-plist", "Info.plist version does not match"),
+)
+
+# Safe fragments of Gatekeeper or stapler tool output. Only the captured
+# phrase is echoed; the rest of the line (a path, a signing identity) is not.
+VERIFY_REASONS = (
+    re.compile(r"\bsource=(Notarized Developer ID|Unnotarized Developer ID|Developer ID|Mac App Store|no usable signature)\b"),
+    re.compile(r"does not have a ticket"),
+)
+
+# Unmapped "  ok  ..." lines still count as a passed gate, but the product
+# sentence is never echoed (it may hold a team id, a version or a path).
+_UNNAMED_OK = re.compile(r"\s*ok {2}\S.{0,400}")
 
 
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
@@ -136,6 +213,28 @@ def stamp() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def verify_public_line(line: str) -> str | None:
+    """The public form of a DMG-verify gate or a sanitized tool reason, or None.
+
+    Passed and failed gates are named from a fixed allowlist. The product's
+    full sentence, a path, a team id and raw tool output never appear.
+    """
+    for pattern, name in VERIFY_OK_GATES:
+        if pattern.match(line):
+            return f"verify: gate {name} passed (exit 0)"
+    for pattern, name, reason in VERIFY_FAIL_GATES:
+        if pattern.search(line):
+            return f"verify: gate {name} failed (exit 1): {reason}"
+    for pattern in VERIFY_REASONS:
+        match = pattern.search(line)
+        if match:
+            phrase = match.group(0)
+            return f"verify: reason {phrase}"
+    if _UNNAMED_OK.fullmatch(line):
+        return "verify: gate passed (exit 0)"
+    return None
+
+
 def progress_line(line: str, known_tests: frozenset[str] = frozenset()) -> str | None:
     """The public form of *line*, or None when it must stay in the log."""
     line = ANSI.sub("", line).rstrip()
@@ -143,6 +242,9 @@ def progress_line(line: str, known_tests: frozenset[str] = frozenset()) -> str |
         match = pattern.fullmatch(line)
         if match:
             return template.format(*match.groups())
+    public = verify_public_line(line)
+    if public:
+        return public
     return failure_line(line, known_tests)
 
 

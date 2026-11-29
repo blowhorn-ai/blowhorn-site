@@ -467,7 +467,7 @@ class PublicLogAuditTest(unittest.TestCase):
             "release-mac: DMG verification failed (exit 1)": "failed step: DMG verify (exit 1)",
             "    verify-timing static-gates 1764361896000 1764361900123 failed": "verify stage static-gates: failed",
             "verify-timing packaged-smoke 1764361896000 1764361900123 ok": "verify stage packaged-smoke: ok",
-            "  ok  DMG mounts and holds Blowhorn.app": "verify: gate passed",
+            "  ok  DMG mounts and holds Blowhorn.app": "verify: gate dmg-mount passed (exit 0)",
             "release-mac: something new failed (spawn ENOENT)": "failed step: unrecognized step (no exit code)",
             " FAIL  tests/a/b.test.ts > suite > name": "failing test file: tests/a/b.test.ts",
         }
@@ -478,6 +478,54 @@ class PublicLogAuditTest(unittest.TestCase):
             self.assertIsNone(timed_run.progress_line(private, known), private)
         # Without the product's inventory no test file name is ever echoed.
         self.assertIsNone(timed_run.progress_line(" FAIL  tests/a/b.test.ts > suite > name"))
+
+    def test_progress_line_names_each_verify_gate_and_drops_team_ids_paths_and_tool_output(self):
+        cases = {
+            "  ok  DMG mounts and holds Blowhorn.app": "verify: gate dmg-mount passed (exit 0)",
+            "  ok  DMG holds the Applications shortcut (/Applications) and the installer background (.background/)": "verify: gate dmg-applications-shortcut passed (exit 0)",
+            "  ok  app signature: Developer ID Application (team TEAM123456), hardened runtime, timestamped": "verify: gate app-signature-developer-id passed (exit 0)",
+            "  ok  app signature: ad-hoc, as the build claimed": "verify: gate app-signature-adhoc passed (exit 0)",
+            "  ok  Info.plist: ai.blowhorn.desktop 2.19.0": "verify: gate info-plist passed (exit 0)",
+            "  ok  main executable is universal (arm64 x86_64)": "verify: gate universal-binary passed (exit 0)",
+            "  ok  DMG window: Applications alias, Major Blowhorn background and layout, Blowhorn volume icon": "verify: gate dmg-window-layout passed (exit 0)",
+            "  ok  Tahoe icon: Contents/Resources/Assets.car ships and CFBundleIconName is Icon": "verify: gate tahoe-icon passed (exit 0)",
+            "  ok  background service definition and launcher ship in the bundle (ai.blowhorn.service, BundleProgram Contents/MacOS/blowhorn-service, executable)": "verify: gate background-service passed (exit 0)",
+            "  ok  shared engine-record reader ships in the bundle (Contents/Resources/engine-record.sh, sourced by the launcher)": "verify: gate engine-record-reader passed (exit 0)",
+            "  ok  policy installer helper ships in the bundle (Contents/Library/Helpers/BlowhornPolicyInstaller.app, executable, named Blowhorn)": "verify: gate policy-installer-helper passed (exit 0)",
+            "  ok  Spaces helper ships in the bundle (Contents/Library/Helpers/BlowhornSpaces.app, ai.blowhorn.spaces, named Blowhorn, snapshot reads)": "verify: gate spaces-helper passed (exit 0)",
+            "  ok  bundled engine ships and starts (Contents/Resources/engine, both CPUs, the front door hands off to it, extension, report generator, service template and wrapper, setup --dry-run, no bytecode in the bundle)": "verify: gate bundled-engine passed (exit 0)",
+            "  ok  Gatekeeper accepts the notarized app and the Developer ID signed DMG; DMG stapled": "verify: gate gatekeeper-and-staple passed (exit 0)",
+            "  ok  packaged smoke: the app launched from the DMG, the bridge came up and the service registration answered": "verify: gate packaged-smoke passed (exit 0)",
+            "  ok  onboarding: the app from the DMG walks create account through a dry run": "verify: gate onboarding-walk passed (exit 0)",
+            "  ok  quiet: nothing either launch started took the focus": "verify: gate quiet-windows passed (exit 0)",
+            "  ok  a newly added gate the allowlist does not name yet": "verify: gate passed (exit 0)",
+            "Gatekeeper does not accept the app as Notarized Developer ID": "verify: gate spctl-app failed (exit 1): Gatekeeper does not accept the app as Notarized Developer ID",
+            "The DMG itself does not verify": "verify: gate dmg-codesign-verify failed (exit 1): The DMG itself does not verify",
+            "The DMG is not signed Developer ID Application for the team": "verify: gate dmg-codesign-identity failed (exit 1): The DMG is not signed Developer ID Application for the team",
+            "Gatekeeper does not accept the DMG": "verify: gate spctl-dmg failed (exit 1): Gatekeeper does not accept the DMG",
+            "The DMG is not stapled": "verify: gate stapler-validate-dmg failed (exit 1): The DMG is not stapled",
+            "hdiutil could not mount /private/tmp/x.dmg: some stderr": "verify: gate dmg-mount failed (exit 1): hdiutil could not mount the DMG",
+            "codesign --verify failed for /private/tmp/Blowhorn.app: raw tool output": "verify: gate app-codesign-verify failed (exit 1): codesign --verify failed",
+            "source=Unnotarized Developer ID": "verify: reason source=Unnotarized Developer ID",
+            "  /private/tmp/Blowhorn.dmg: rejected\n": None,  # placeholder, handled below
+            "The staple and ticket have the same digest, but this also does not have a ticket": "verify: reason does not have a ticket",
+        }
+        # The rejected-with-path line is only safe for the source= / ticket phrases, not the path.
+        del cases["  /private/tmp/Blowhorn.dmg: rejected\n"]
+        for line, public in cases.items():
+            self.assertEqual(timed_run.progress_line(line), public, line)
+            if public:
+                self.assertNotIn("TEAM123456", public)
+                self.assertNotIn("/private", public)
+                self.assertNotIn("2.19.0", public)
+                self.assertNotIn("raw tool output", public)
+        # A path-only rejected line must not leak the path; a source= line on its own is enough.
+        self.assertIsNone(timed_run.progress_line("/private/tmp/Blowhorn.dmg: rejected"))
+        self.assertEqual(
+            timed_run.progress_line("/private/tmp/Blowhorn.dmg: rejected source=Unnotarized Developer ID"),
+            "verify: reason source=Unnotarized Developer ID",
+        )
+        self.assertNotIn("/private", timed_run.progress_line("/private/tmp/Blowhorn.dmg: rejected source=Unnotarized Developer ID"))
 
     def test_test_files_lists_only_the_products_own_test_files(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -704,8 +752,26 @@ class EncryptLogsTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(_every_file(self.upload), [])
         self.assertFalse((self.bin / "age-argv.json").exists())
-        self.assertEqual(out, "Encrypted log: none (a staged secret is shorter than 8 characters, "
-                              "too short to redact safely).\n")
+        self.assertEqual(out, "Encrypted log: none (a staged secret (blowhorn-signing/p12-passphrase) "
+                              "is shorter than 8 characters, too short to redact safely).\n")
+
+    def test_a_short_diagnostics_secret_half_does_not_refuse_the_upload(self):
+        # The full key_id.secret is long enough to redact safely; the half after
+        # the dot is not, and must not refuse the upload or be used as a needle.
+        self._stage_secrets()
+        short = "cdk_live01.short"
+        (self.root / "blowhorn-diagnostics" / "key").write_text(short)
+        _fake_age(self.bin, "encrypt")
+        (self.logs / "build.log").write_text(
+            f"header x-diagnostics-key: {short}\nsecret half only: short\nkept line\n")
+        ok, out = self._encrypt(job="signed")
+        self.assertTrue(ok)
+        plain = self._age_stdin()
+        self.assertNotIn(short.encode(), plain)
+        self.assertIn(b"secret half only: short", plain)
+        self.assertIn(b"kept line", plain)
+        self.assertIn(encrypt_logs.REMOVED, plain)
+        self.assertIn("artifact build-dmg-signed-log-attempt2", out)
 
     def test_no_log_or_an_overlapping_upload_directory_uploads_nothing(self):
         _fake_age(self.bin, "encrypt")

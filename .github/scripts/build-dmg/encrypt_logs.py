@@ -68,12 +68,20 @@ REMOVED = b"[build-dmg: line removed before encryption: it held a staged secret 
 
 
 class TooShort(Exception):
-    """A staged secret too short to redact without guessing."""
+    """A staged secret too short to redact without guessing.
+
+    *name* is the staged file's path relative to --secrets-root (for example
+    blowhorn-signing/p12-passphrase). It is never a secret value.
+    """
+
+    def __init__(self, name: str):
+        super().__init__(name)
+        self.name = name
 
 
-def _check(value: bytes) -> bytes:
+def _check(value: bytes, name: str) -> bytes:
     if len(value) < MIN_SECRET_LEN:
-        raise TooShort
+        raise TooShort(name)
     return value
 
 
@@ -87,17 +95,22 @@ def secret_needles(root: Path) -> set[bytes]:
         value = path.read_bytes().strip()
         if not value:
             continue
-        needles.add(_check(value))
+        needles.add(_check(value, rel))
         lines = [line.strip() for line in value.splitlines() if line.strip()]
         if len(lines) > 1:
             # A PEM key: each body line, and the body unwrapped onto one line.
             needles.update(line for line in lines if len(line) >= MIN_SECRET_LEN)
             body = b"".join(line for line in lines if not line.startswith(b"-----"))
             if body:
-                needles.add(_check(body))
+                needles.add(_check(body, rel))
         if rel == "blowhorn-diagnostics/key" and b"." in value:
-            # key_id.secret: the secret half alone is key material too.
-            needles.add(_check(value.split(b".", 1)[1]))
+            # key_id.secret: the secret half alone is key material too, when
+            # it is long enough to match safely. A shorter half is still
+            # covered by the full key_id.secret needle above; it is not added
+            # on its own and does not refuse the upload.
+            half = value.split(b".", 1)[1]
+            if len(half) >= MIN_SECRET_LEN:
+                needles.add(half)
     for rel in BINARY_SECRET_FILES:
         path = root / rel
         if not path.is_file():
@@ -105,7 +118,7 @@ def secret_needles(root: Path) -> set[bytes]:
         data = path.read_bytes()
         if not data:
             continue
-        encoded = _check(base64.b64encode(data))
+        encoded = _check(base64.b64encode(data), rel)
         needles.add(encoded)
         for width in (64, 76):
             needles.update(chunk for chunk in (encoded[i:i + width] for i in range(0, len(encoded), width))
@@ -151,9 +164,10 @@ def encrypt_logs(job: str, log_dir: Path, encrypted_dir: Path, secrets_root: Pat
         return encrypted_log.unavailable("no private build log was written before the failure", out)
     try:
         needles = secret_needles(secrets_root)
-    except TooShort:
+    except TooShort as exc:
         return encrypted_log.unavailable(
-            f"a staged secret is shorter than {MIN_SECRET_LEN} characters, too short to redact safely", out)
+            f"a staged secret ({exc.name}) is shorter than {MIN_SECRET_LEN} characters, too short to redact safely",
+            out)
     except OSError as exc:
         return encrypted_log.unavailable(f"a staged secret could not be read: {type(exc).__name__}", out)
     parts, removed = [], 0
