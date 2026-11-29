@@ -49,7 +49,7 @@
           </div>
           {{- $yt := strings.TrimSpace (.youtube_id | default "" | string) }}
           {{- if and $yt (not (strings.HasPrefix $yt "TODO_YOUTUBE_ID")) }}
-          {{ partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
+          {{- partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
           {{- else if or .mp4 .webm }}
           <div class="vs-frame">
             <video controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
@@ -58,7 +58,7 @@
             </video>
           </div>
           {{- else }}
-          {{ partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
+          {{- partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
           {{- end }}
           {{- with .page }}<p class="ui"><a href="{{ . | relURL }}">Open the video page</a></p>{{ end }}
         </section>
