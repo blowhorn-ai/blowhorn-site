@@ -6,12 +6,17 @@ weight: 70
 
 Connect an MCP client to Blowhorn's hosted MCP server at
 `https://mcp.blowhorn.ai/mcp`. The server is Streamable HTTP. It serves
-seven read-only tools: `listContentItems`, `getContentItem`, `getEvents`,
+seven read tools: `listContentItems`, `getContentItem`, `getEvents`,
 `getConnections`, `listSchedules`, `getScheduleById` and
-`getPlatformSessions`. It does not
-post, schedule, or change anything, and it serves tools only: no
-prompts, resources, or sampling. Where a tool needs an organization,
-pass it as the `organizationId` argument.
+`getPlatformSessions`, and two write tools, `insertContentItem` and
+`updateContentItem`. The writes need the `content:write` scope. They
+queue content for human approval and do not approve or publish: an
+insert lands `approved=false` with a pending approval request. Send an
+`Idempotency-Key` on insert, and `expectedFingerprint` from the latest
+read on update. A token without `content:write` is refused with
+`403 insufficient_scope`. The server serves tools only: no prompts,
+resources, or sampling. Where a tool needs an organization, pass it as
+the `organizationId` argument.
 
 Sign in with OAuth when the client can. A client that supports MCP
 OAuth 2.1 needs only the URL. Dynamic client registration and PKCE are
@@ -238,16 +243,17 @@ Blowhorn API token as a Bearer token instead.
 
 Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
-Blowhorn's local server on your Mac. It connects to the hosted server
-at `https://mcp.blowhorn.ai/mcp`. No token or header is needed for the
-add step: you sign in with OAuth.
+Blowhorn's local server on your computer. It connects to the hosted
+server at `https://mcp.blowhorn.ai/mcp`. No token or header is needed
+for the add step: you sign in with OAuth.
 
-The hosted server is read-only. It has the seven tools named at the top
-of this page, so your bot can read your queue, a post, your activity,
-your connections, where your social accounts are signed in and your
-schedules. It cannot post, schedule or
-change anything. To post, use the [CLI](/docs/how-to/publish/post-content/) or
-[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the Mac where
+The hosted server has the nine tools named at the top of this page, so
+your bot can read your queue, a post, your activity, your connections,
+where your social accounts are signed in and your schedules, and can
+queue a draft for your approval. The writes need `content:write`. They
+do not approve or publish. To publish after you approve, use the
+[CLI](/docs/how-to/publish/post-content/) or
+[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the computer where
 Blowhorn runs, or the desktop app's own process described in the
 [MCP server reference](/docs/reference/mcp-server/).
 
@@ -267,7 +273,7 @@ Blowhorn runs, or the desktop app's own process described in the
    > Which Blowhorn tools do you have? Then list my Blowhorn
    > connections.
 
-   The bot should list the seven read-only tools above and answer from
+   The bot should list the nine tools above and answer from
    `getConnections`. Where a tool needs an organization, it is passed
    as the `organizationId` argument.
 
@@ -302,7 +308,7 @@ MCP.
 5. Save, then complete the Blowhorn OAuth sign-in.
 6. Pick the tools in an MCP Gateway.
 
-The tools are the seven read-only tools named at the top of this page.
+The tools are the nine tools named at the top of this page.
 This is a connection in your Arcade account. Blowhorn is not listed in
 Arcade's public catalog.
 
@@ -382,8 +388,8 @@ with `Authorization: Bearer <token>`.
 
 ## Example prompts
 
-The server can read. Ask for a read, and read the result before you
-ask for another:
+The server can read, and it can queue a draft for your approval. Ask
+for a read, and read the result before you ask for another:
 
 > List my content items.
 
@@ -391,8 +397,9 @@ ask for another:
 
 > What events do you see, and which connections are set up?
 
-A request to post, schedule, or change anything has no tool on this
-server. The assistant should say so.
+A request to post, publish, or approve something has no tool on this
+server. The write tools queue a draft; only a person approves and
+publishes it in the app. The assistant should say so.
 
 ## Troubleshooting
 
@@ -408,7 +415,7 @@ server. The assistant should say so.
 - **A tool call returns 401 after the client connected.** The sign-in
   expired, or the token was revoked. Sign in again, or create a new
   token and update the header.
-- **The tool list is not the seven read tools.** The client is pointed
+- **The tool list is not the nine tools.** The client is pointed
   at a different server. Set the URL to `https://mcp.blowhorn.ai/mcp`
   and remove any command that starts a local process.
 - **A browser shows a JSON error at `/mcp`.** That is expected. See

@@ -2,13 +2,13 @@
   "title": "Blowhorn MCP server",
   "linkTitle": "MCP server",
   "seo_title": "The Blowhorn MCP server - Blowhorn for any AI assistant",
-  "description": "The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP. Seven read-only tools, standard OAuth 2.1, zero setup on your computer.",
+  "description": "The Blowhorn MCP server lets your AI assistant inspect your posts, schedule, queue, and connections over Streamable HTTP, and queue a draft for your approval. Nine tools, standard OAuth 2.1, zero setup on your computer.",
   "tool": "MCP",
   "who": "your assistant",
   "mark": "MCP",
   "weight": 20,
-  "lead": "Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves seven read-only tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication.",
-  "hook": "One endpoint, seven read-only tools",
+  "lead": "Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves nine tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: seven reads, and two writes that queue a draft for your approval.",
+  "hook": "One endpoint, nine tools",
   "crumb_label": "AI native",
   "crumb_url": "/ai/",
   "steps": [
@@ -22,7 +22,7 @@
     },
     {
       "t": "Say what you want",
-      "b": "Your assistant inspects your scheduled posts, queue, events, and platform sessions without changing any live data."
+      "b": "Your assistant inspects your scheduled posts, queue, events, and platform sessions, and can queue a draft for your approval. It cannot approve or publish on its own."
     }
   ],
   "wire_title": "Plug it into your assistant",
@@ -45,7 +45,7 @@
   "commands_file": "assistant",
   "commands_lang": "text",
   "commands_prompt": false,
-  "commands": "# claude mcp list\nblowhorn: https://mcp.blowhorn.ai/mcp (HTTP) - Connected\n\n# the seven read-only tools served by the hosted MCP server\nlistContentItems       read only, inspects queued and draft content\ngetContentItem         read only, retrieves item details and assets\ngetEvents              read only, views recent publish events and delivery logs\ngetConnections         read only, lists active platform channels and credentials\nlistSchedules          read only, retrieves posting schedules\ngetScheduleById        read only, inspects timing and recurrence rules\ngetPlatformSessions    read only, checks active session status across platforms",
+  "commands": "# claude mcp list\nblowhorn: https://mcp.blowhorn.ai/mcp (HTTP) - Connected\n\n# the nine tools served by the hosted MCP server\nlistContentItems       read only, inspects queued and draft content\ngetContentItem         read only, retrieves item details and assets\ngetEvents              read only, views recent publish events and delivery logs\ngetConnections         read only, lists active platform channels and credentials\nlistSchedules          read only, retrieves posting schedules\ngetScheduleById        read only, inspects timing and recurrence rules\ngetPlatformSessions    read only, checks active session status across platforms\ninsertContentItem      write, queues a draft for your approval; needs content:write\nupdateContentItem      write, updates a draft for your approval; needs content:write",
   "uses": [
     {
       "t": "Release day",
@@ -71,7 +71,7 @@
     },
     {
       "q": "Can the agent approve or publish on its own?",
-      "a": "No. The hosted server is read-only and serves seven inspection tools. It does not post, schedule, or change anything. [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) has the whole picture."
+      "a": "No. The write tools need the content:write scope and queue a draft for your approval. An insert lands unapproved, and only a person approves it in the app. The hosted server cannot post, publish, or approve on its own. [How the MCP server keeps you in control](/docs/explanation/mcp-and-safety/) has the whole picture."
     },
     {
       "q": "Where is the MCP server source?",
@@ -96,7 +96,7 @@
   "status": "Available now",
   "label": "AI native",
   "layout": "agent",
-  "lastmod": "2026-11-27",
+  "lastmod": "2026-11-29",
   "sitemap": {
     "changefreq": "monthly",
     "priority": 0.5

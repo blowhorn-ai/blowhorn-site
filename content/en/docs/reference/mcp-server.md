@@ -6,9 +6,11 @@ weight: 225
 
 Clients connect to the hosted server at `https://mcp.blowhorn.ai/mcp`.
 The steps are in [Connect an AI assistant over
-MCP](/docs/how-to/set-up/connect-mcp-client/). That server is read-only
-today. The rest of this page describes the process the desktop app
-ships, which speaks stdio and is not a client configuration.
+MCP](/docs/how-to/set-up/connect-mcp-client/). That server serves nine
+tools: seven reads and two writes that queue content for human
+approval and do not approve or publish. The rest of this page
+describes the process the desktop app ships, which speaks stdio and
+is not a client configuration.
 
 That process is generated, not hand-written. The app's
 `blowhorn mcp-server` binary carries the bundle compiled in from
@@ -613,14 +615,21 @@ Blowhorn desktop app has no screen for creating one.
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.
 
-The gateway is read-only today. Cloud serves seven tools through it,
+Cloud serves nine tools through the gateway: seven reads,
 `listContentItems`, `getContentItem`, `getEvents`, `getConnections`,
-`listSchedules`, `getScheduleById` and `getPlatformSessions`, so a client
-can read your queue, a post, your activity, your connections, where your
-social accounts are signed in and your schedules, but cannot post,
-schedule or change anything. Writes with approval come with the
-hosted Blowhorn MCP server. Where a tool needs an organization, pass
-it as the `organizationId` argument.
+`listSchedules`, `getScheduleById` and `getPlatformSessions`, and two
+writes, `insertContentItem` and `updateContentItem`. The reads let a
+client review your queue, a post, your activity, your connections,
+where your social accounts are signed in and your schedules. The
+writes need the `content:write` scope. They queue content for human
+approval and do not approve or publish: an insert lands
+`approved=false` with a pending approval request, and only a person
+approves it in the app. Send an `Idempotency-Key` on
+`insertContentItem` so a retry is safe. Send `expectedFingerprint`
+from the latest read on `updateContentItem`; a stale value answers 409
+and changes nothing. A token without `content:write` is refused with
+`403 insufficient_scope`. Where a tool needs an organization, pass it
+as the `organizationId` argument.
 
 ### Where an account is signed in
 

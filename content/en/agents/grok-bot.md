@@ -3,8 +3,8 @@
   "mark": "GB",
   "logo": "grok",
   "weight": 51,
-  "description": "Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules. Read-only, and posting stays on your computer.",
-  "lead": "Connect Grok Bot to Blowhorn and ask in plain words what's going out, what already went out, and what's waiting. Grok Bot reads your Blowhorn account. Posting still happens in the Blowhorn desktop app or CLI on your computer, so every post is still yours.",
+  "description": "Connect Grok Bot to Blowhorn to ask about your connections, events, content and schedules, and to queue a draft for your approval. Publishing stays on your computer.",
+  "lead": "Connect Grok Bot to Blowhorn and ask in plain words what's going out, what already went out, and what's waiting. Grok Bot can also queue a draft for your approval. It cannot approve, post or publish on its own. Publishing still happens in the Blowhorn desktop app or CLI on your computer, so every post is still yours.",
   "hook": "Ask what's going out this week",
   "uses_title": "What you can do",
   "uses": [
@@ -23,11 +23,15 @@
     {
       "t": "Check schedules",
       "b": "Ask what's going out this week and when."
+    },
+    {
+      "t": "Queue a draft",
+      "b": "Ask it to draft a post. It lands unapproved until you approve it in the app."
     }
   ],
   "note": {
-    "t": "Read-only by design",
-    "b": "Grok Bot can look but can't post, edit or delete. You stay in control of what goes out."
+    "t": "You approve what goes out",
+    "b": "Grok Bot can queue a draft for your approval. It cannot approve, post or publish on its own. You stay in control of what goes out."
   },
   "steps_title": "Setup",
   "steps": [
@@ -66,7 +70,7 @@
   "title": "Ask Grok Bot about your Blowhorn schedule.",
   "linkTitle": "Grok Bot",
   "layout": "agent",
-  "lastmod": "2026-11-20",
+  "lastmod": "2026-11-29",
   "sitemap": {
     "changefreq": "monthly",
     "priority": 0.5
