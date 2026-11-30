@@ -374,7 +374,7 @@ sends `User-Agent: blowhorn-cli/<version>` and no `Cookie` header.
 | --- | --- | --- |
 | Challenge | `POST /api/identity/signup-challenges` | `201` |
 | Create | `POST /api/identity/signups` | `202`, returns the signup id |
-| Verify, on the same machine | `POST /api/identity/signups/{id}/verify` | `201` and a token. A `202` means provisioning, and is retried. |
+| Verify, on the same computer | `POST /api/identity/signups/{id}/verify` | `201` and a token. A `202` means provisioning, and is retried. |
 | Resend | `POST /api/identity/signups/{id}/resend-code` | `202`. Honor `verification.resendAvailableAt` (about 60 seconds), and use the newest code. |
 | After verify | `GET /api/identity/users/profile`, or `blowhorn auth status --json` | `200`. Calls use `Authorization: Bearer`. |
 | Tear down | `DELETE /api/identity/users/self` | `204`. There is no CLI delete command yet. After that, the token returns `401`. |

@@ -1,6 +1,6 @@
 ---
 title: "Create an account as an agent"
-description: "Create a Blowhorn account from the command line, with no browser, then verify the emailed code on the same machine."
+description: "Create a Blowhorn account from the command line, with no browser, then verify the emailed code on the same computer."
 weight: 37
 ---
 
@@ -37,13 +37,13 @@ blowhorn auth sign-up --email you@example.com --first-name You --last-name Examp
 
 The start call returns a signup id. Keep it for verify and resend.
 
-## 2. Verify, on the same machine {#section-2-verify-on-the-same-machine}
+## 2. Verify, on the same computer {#section-2-verify-on-the-same-computer}
 
 The emailed code is a plain six-digit number from
 `Blowhorn Service <no-reply@layer5.io>`. Check spam: in production
 the message has landed in spam.
 
-Verify on the same machine that started the sign-up. The owner-only
+Verify on the same computer that started the sign-up. The owner-only
 local signup-state holds the PKCE verifier; it is not a flag, and you
 cannot finish the sign-up on a different computer.
 
@@ -51,7 +51,7 @@ cannot finish the sign-up on a different computer.
 blowhorn auth sign-up --signup-id <uuid> --code <emailed-code> --json
 ```
 
-With blowhorn-axi, on the same machine:
+With blowhorn-axi, on the same computer:
 
 ```bash
 blowhorn-axi auth verify --signup-id <uuid> --code <emailed-code>
