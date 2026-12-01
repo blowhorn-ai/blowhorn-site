@@ -110,7 +110,7 @@ include .github/build/Makefile.show-help.mk
 #                      The steps of publish-blowhorn-axi.yml (see docs/distribution.md).
 #   product-ci         Run one suite of the private product repo's CI, printing
 #                      only results and failing test ids:
-#                      make product-ci SUITE=python|desktop|rust.
+#                      make product-ci SUITE=desktop|rust.
 #   product-ci-log     Download and decrypt a failed suite's encrypted log:
 #                      make product-ci-log RUN=<run id> SUITE=<suite>
 #                      (see docs/distribution.md).
@@ -326,6 +326,10 @@ preview-internal: site-internal
 validate-html: site-build
 	npx --yes html-validate@$(HTML_VALIDATE_VERSION) "$(BUILD_DIR)/**/*.html"
 
+## Fail if a built page has two H1s, or a breadcrumb that repeats the H1. Defaults to public/ (BUILD_DIR is override-locked). Pass HEADINGS_DIR=public-internal after site-internal-build.
+check-docs-headings:
+	python3 .github/scripts/check_docs_headings.py $(or $(HEADINGS_DIR),$(BUILD_DIR))
+
 ## Build for production, then fail if a page, or a stylesheet or script it loads, requests another host.
 check-third-party: site-build
 	python3 .github/scripts/check-third-party.py $(BUILD_DIR)
@@ -383,7 +387,7 @@ check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
-site-check: check-schemas validate-html check-links check-third-party check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-install-cta check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image
+site-check: check-schemas validate-html check-docs-headings check-links check-third-party check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-install-cta check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image
 
 ## Production build, then fail if any built page or script links to /releases/latest/download (an axi release can hold Latest; build download URLs from data/download.json).
 check-download-links: site-build
@@ -541,21 +545,21 @@ cloud-auth-smoke:
 ## product-ci.yml runs this).
 ## A failed suite's log is also encrypted with age into PRODUCT_CI_ENCRYPTED_DIR, which the
 ## workflow uploads (the ciphertext only; read it with product-ci-log):
-## make product-ci SUITE=python|desktop|rust PRODUCT_DIR=<blowhorn checkout> [PRODUCT_CI_LOG=<file>]
+## make product-ci SUITE=desktop|rust PRODUCT_DIR=<blowhorn checkout> [PRODUCT_CI_LOG=<file>]
 PRODUCT_DIR ?= product
 PRODUCT_CI_LOG ?= $(or $(RUNNER_TEMP),/tmp)/product-ci/$(SUITE).log
 PRODUCT_CI_ENCRYPTED_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-encrypted
 product-ci:
-	@test -n "$(SUITE)" || (echo "usage: make product-ci SUITE=python|desktop|rust PRODUCT_DIR=<checkout>"; exit 1)
+	@test -n "$(SUITE)" || (echo "usage: make product-ci SUITE=desktop|rust PRODUCT_DIR=<checkout>"; exit 1)
 	python3 .github/scripts/product-ci/run.py $(SUITE) --product "$(PRODUCT_DIR)" --log "$(PRODUCT_CI_LOG)" \
 		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)"
 
 ## Download a failed Product CI suite's encrypted log and decrypt it into a new temporary directory
 ## outside the repository; prints the file's path, never its contents. Needs gh, age and the private key:
-## make product-ci-log RUN=<run id> SUITE=python|desktop|rust [KEY=<age identity file>] [ATTEMPT=<n>]
+## make product-ci-log RUN=<run id> SUITE=desktop|rust [KEY=<age identity file>] [ATTEMPT=<n>]
 CI_LOG_KEY ?= $(HOME)/.config/blowhorn/ci-log.agekey
 product-ci-log:
-	@test -n "$(RUN)" -a -n "$(SUITE)" || (echo "usage: make product-ci-log RUN=<run id> SUITE=python|desktop|rust [KEY=<age identity file>] [ATTEMPT=<n>]"; exit 1)
+	@test -n "$(RUN)" -a -n "$(SUITE)" || (echo "usage: make product-ci-log RUN=<run id> SUITE=desktop|rust [KEY=<age identity file>] [ATTEMPT=<n>]"; exit 1)
 	@python3 .github/scripts/encrypted-log/fetch_log.py --kind product-ci --name "$(SUITE)" --run "$(RUN)" \
 		--key "$(or $(KEY),$(CI_LOG_KEY))" $(if $(ATTEMPT),--attempt "$(ATTEMPT)")
 
@@ -687,6 +691,7 @@ clean:
 	help \
 	setup-ci \
 	validate-html \
+	check-docs-headings \
 	check-third-party \
 	check-urls \
 	site-check \

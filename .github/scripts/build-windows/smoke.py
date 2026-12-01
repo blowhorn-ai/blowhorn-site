@@ -21,7 +21,11 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tick_stub  # noqa: E402
 
 TIMEOUT = 300
 # The native messaging host's registry key under HKEY_CURRENT_USER (Chrome reads it on Windows).
@@ -116,6 +120,196 @@ def pause_stands(engine, env, cwd):
         return False
 
 
+def claimed_report_tick(engine, env, root):
+    """A real pass that claims one due `report` row, runs it as the binary's own child and releases it.
+
+    Against the loopback stand-in Cloud (`tick_stub`): one due report schedule, claimed and released. A pass that
+    cannot start its job child, runs it wrong or never releases the row fails. Only labels and ok or failed leave here.
+    """
+    home = root / "claimed-home"
+    cloud = home / "cloud"
+    cloud.mkdir(parents=True, exist_ok=True)
+    (cloud / "desktop-connection.json").write_text(json.dumps(tick_stub.CONNECTION))
+    stand = tick_stub.Stand().start()
+    try:
+        tick_env = dict(
+            env,
+            BLOWHORN_CLOUD_API_BASE=stand.base,
+            BLOWHORN_CLOUD_TOKEN="smoke-token",
+            BLOWHORN_CLOUD_ORGANIZATION=tick_stub.ORGANIZATION,
+            BLOWHORN_CLOUD_CONFIG_DIR=str(cloud),
+            BLOWHORN_HOST_NAME="smoke",
+            BLOWHORN_REPORT_ANALYTICS_DIR=str(root / "claimed-analytics"),
+            BLOWHORN_REPORT_PROFILE_CACHE_DIR=str(root / "claimed-profiles"),
+            BLOWHORN_NO_PLATFORM_HOSTS="1",
+        )
+        ran = run(
+            "schedule tick claims and runs a report row",
+            [str(engine), "schedule", "tick", "--log-dir", str(root / "claimed-logs")],
+            tick_env,
+            False,
+            (0,),
+            cwd=root,
+        )
+        released = stand.released()
+        print(f"smoke: the claimed row was released: {'ok' if released else 'failed'}")
+        return ran and released
+    finally:
+        stand.stop()
+
+
+# One refusal sentence of the service's own (`service run` says why it will not start in one line): kept to a narrow
+# alphabet and a length, so nothing else the program printed leaves here.
+REFUSAL = re.compile(r"^[A-Za-z0-9 ,.'()=_:/\\-]{20,260}$")
+
+
+def captured_text(path):
+    try:
+        return path.read_text(errors="replace")
+    except OSError:
+        return ""
+
+
+def refusal_line(text):
+    """The last three non-empty lines of `text`, every character outside a narrow alphabet shown as '?' and each line
+    cut short, so what leaves here is a sentence's words and nothing else (no quotes, braces or control characters)."""
+    keep = re.compile(r"[^A-Za-z0-9 .,:;()/\\=_-]")
+    lines = [keep.sub("?", line.strip())[:220] for line in text.splitlines() if line.strip()]
+    return " | ".join(lines[-3:]) or None
+
+
+def resident_service(engine, env, root):
+    """The resident `service run` the sign-in task starts: it must start, run a pass and write its state.
+
+    Against the loopback stand-in Cloud (`tick_stub`): the service claims and runs the one due report row in its
+    first pass, which the stand-in sees released, and writes its `state.json`. Then it is stopped. Only labels and
+    ok or failed leave here.
+    """
+    home = root / "service-home"
+    cloud = home / "cloud"
+    cloud.mkdir(parents=True, exist_ok=True)
+    (cloud / "desktop-connection.json").write_text(json.dumps(tick_stub.CONNECTION))
+    logs = root / "service-logs"
+    stand = tick_stub.Stand().start()
+    service_env = dict(
+        env,
+        BLOWHORN_CLOUD_API_BASE=stand.base,
+        BLOWHORN_CLOUD_TOKEN="smoke-token",
+        BLOWHORN_CLOUD_ORGANIZATION=tick_stub.ORGANIZATION,
+        BLOWHORN_CLOUD_CONFIG_DIR=str(cloud),
+        BLOWHORN_HOST_NAME="smoke",
+        BLOWHORN_REPORT_ANALYTICS_DIR=str(root / "service-analytics"),
+        BLOWHORN_REPORT_PROFILE_CACHE_DIR=str(root / "service-profiles"),
+        BLOWHORN_NO_PLATFORM_HOSTS="1",
+        # An AF_UNIX path may be about a hundred bytes: the runner's temp folder is long, so the control socket gets a
+        # short folder of its own (the product refuses a longer path and says so).
+        BLOWHORN_SERVICE_SOCKET_DIR=tempfile.mkdtemp(prefix="bh"),
+    )
+    child = None
+    ran = False
+    state = False
+    why = ""
+    captured = open(root / "service-output.txt", "w+b")
+    try:
+        child = subprocess.Popen(
+            [str(engine), "service", "run", "--log-dir", str(logs)],
+            env=service_env,
+            cwd=root,
+            stdin=subprocess.DEVNULL,
+            stdout=captured,
+            stderr=subprocess.STDOUT,
+        )
+        deadline = time.monotonic() + 120
+        while time.monotonic() < deadline:
+            if stand.released():
+                ran = True
+            state = any(logs.rglob("state.json")) if logs.exists() else False
+            if ran and state:
+                break
+            code = child.poll()
+            if code is not None:
+                why = f"exit {code & 0xFFFFFFFF:#x}"
+                captured.flush()
+                said = refusal_line(captured_text(root / "service-output.txt"))
+                if said:
+                    why += f"; {said}"
+                break
+            time.sleep(1)
+        if not (ran and state) and not why:
+            why = "no pass within 120s"
+    except (OSError, ValueError) as error:
+        why = type(error).__name__
+    finally:
+        captured.close()
+        if child is not None and child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                child.kill()
+        stand.stop()
+    print(f"smoke: service run claims and runs a pass: {'ok' if ran else 'failed (' + why + ')'}")
+    print(f"smoke: service run wrote its state: {'ok' if state else 'failed (' + why + ')'}")
+    return ran and state
+
+
+def service_state(engine, env, cwd):
+    """The `state` of `service status --json` (a fixed word, or "running"), or "unreadable"; nothing else leaves here."""
+    try:
+        done = subprocess.run(
+            [str(engine), "service", "status", "--json"], env=env, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT, check=False, stdin=subprocess.DEVNULL
+        )
+        state = json.loads(done.stdout).get("state")
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return "unreadable"
+    if isinstance(state, dict) and "running" in state:
+        return "running"
+    return state if state in ("absent", "registered", "stopped") else "unreadable"
+
+
+def service_stop_cycle(engine, env, root):
+    """The sign-in task through its life on the runner's Task Scheduler: install, stop (the task is disabled, so it
+    stays stopped), read as stopped, uninstall. The task starts the real service in the runner's own session, not in
+    the smoke's throwaway folders, so the drain may find nothing to talk to and the stop ends the instance instead;
+    what is proven is the disable, the end and the stopped state."""
+    work = root / "stop-work"
+    work.mkdir(exist_ok=True)
+    results = [run("service install (task registered)", [str(engine), "service", "install", "--json"], env, True, cwd=work)]
+    results.append(run("service stop", [str(engine), "service", "stop", "--json"], env, True, cwd=work))
+    state = service_state(engine, env, work)
+    print(f"smoke: service status says stopped: {'ok' if state == 'stopped' else 'failed (' + state + ')'}")
+    results.append(state == "stopped")
+    results.append(run("service uninstall", [str(engine), "service", "uninstall", "--json"], env, True, cwd=work))
+    gone = service_state(engine, env, work)
+    print(f"smoke: service status says not set up: {'ok' if gone == 'absent' else 'failed (' + gone + ')'}")
+    results.append(gone == "absent")
+    return all(results)
+
+
+def running_from(folder):
+    """The names (letters, digits, dots and dashes only) of the processes whose program sits under `folder`, with how
+    many of each; what keeps an uninstaller from deleting its files. Nothing else about a process leaves here."""
+    quoted = str(folder).replace("'", "''")
+    script = (
+        "$ErrorActionPreference = 'SilentlyContinue'; "
+        f"$root = '{quoted}'; "
+        "Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($root, 'OrdinalIgnoreCase') } "
+        "| ForEach-Object { $_.ProcessName } | Sort-Object | Group-Object | ForEach-Object { '{0}x{1}' -f $_.Name, $_.Count }; "
+        "exit 0"
+    )
+    try:
+        done = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+            capture_output=True, text=True, timeout=60, check=False, stdin=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return type(error).__name__
+    if done.returncode != 0:
+        return f"the query failed (exit {done.returncode & 0xFFFFFFFF:#x})"
+    names = [line.strip() for line in done.stdout.splitlines() if re.fullmatch(r"[A-Za-z0-9._-]{1,60}x\d{1,3}", line.strip())]
+    return ", ".join(names) or "none"
+
+
 def main(installer):
     root = Path(tempfile.mkdtemp(prefix="blowhorn-smoke-"))
     app = root / "app"
@@ -181,6 +375,24 @@ def main(installer):
         results.append(run("schedule pause", [str(engine), "schedule", "pause", "--json"], env, True, cwd=work))
         results.append(run("schedule status sees the pause", [str(engine), "schedule", "status", "--json"], env, True, cwd=work) and pause_stands(engine, env, work))
         results.append(run("schedule resume", [str(engine), "schedule", "resume", "--json"], env, True, cwd=work))
+        # A real pass, signed out, in the same throwaway folders: it takes the tick lock, writes its heartbeat and its
+        # ledger line, claims nothing (a Windows pass claims only the rows this computer can run) and exits 3, the
+        # named cause of a store it cannot read. A pass that crashed, hung or left no heartbeat fails the build.
+        tick_logs = root / "tick-logs"
+        results.append(run("schedule tick (signed out)", [str(engine), "schedule", "tick", "--log-dir", str(tick_logs)], env, False, (3,), cwd=work))
+        beat = any(tick_logs.rglob("last-tick.json"))
+        print(f"smoke: schedule tick heartbeat: {'ok' if beat else 'failed'}")
+        results.append(beat)
+        results.append(claimed_report_tick(engine, env, root))
+        results.append(resident_service(engine, env, root))
+        results.append(service_stop_cycle(engine, env, root))
+        # `report`, the one command a Windows pass can run as a job: with no data it writes an empty dashboard into a
+        # throwaway folder and opens nothing (--no-open), exiting 0 with a JSON document.
+        report_env = dict(env, BLOWHORN_REPORT_ANALYTICS_DIR=str(root / "analytics"), BLOWHORN_REPORT_PROFILE_CACHE_DIR=str(root / "profiles"))
+        results.append(run("report (no data, not opened)", [str(engine), "report", "--no-open", "--json"], report_env, True, cwd=work))
+        page = any((root / "analytics").glob("*.html"))
+        print(f"smoke: report page written: {'ok' if page else 'failed'}")
+        results.append(page)
         # The native host registration: write it, read the registry value back, and remove it so the
         # runner's profile is left as found. The key names a throwaway manifest under the smoke's own folder.
         # Called as the desktop app calls it: with the runner's own --json --tee-stdout and --log-dir.
@@ -192,6 +404,7 @@ def main(installer):
         print("smoke: uninstall: failed")
         results.append(False)
     else:
+        print(f"smoke: processes still running from the install folder: {running_from(app)}")
         results.append(run("uninstall", [str(uninstaller), "/S", f"_?={app}"], env))
     failed = results.count(False)
     print(f"smoke: {len(results) - failed} ok, {failed} failed")
