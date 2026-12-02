@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1010: The Blowhorn extension in this Google Chrome profile is older than this Blowhorn supports."
+title: "blowhorn-engine-1010"
 linkTitle: "blowhorn-engine-1010"
 description: "The Blowhorn extension in this Google Chrome profile is older than this Blowhorn supports. Error blowhorn-engine-1010 (ErrExtensionOutdated): causes and remediations."
 weight: 1500

@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1006: The native host sent a ready message that does not validate."
+title: "blowhorn-engine-1006"
 linkTitle: "blowhorn-engine-1006"
 description: "The native host sent a ready message that does not validate. Error blowhorn-engine-1006 (ErrBridgeReadyInvalid): causes and remediations."
 weight: 1100

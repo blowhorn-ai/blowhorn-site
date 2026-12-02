@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1016: Blowhorn can't reach its store right now."
+title: "blowhorn-engine-1016"
 linkTitle: "blowhorn-engine-1016"
 description: "Blowhorn can't reach its store right now. Error blowhorn-engine-1016 (ErrStoreUnreachable): causes and remediations."
 weight: 2100

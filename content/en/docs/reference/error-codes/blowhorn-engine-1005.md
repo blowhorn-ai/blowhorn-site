@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1005: Google Chrome opened, but the Blowhorn extension did not connect in time."
+title: "blowhorn-engine-1005"
 linkTitle: "blowhorn-engine-1005"
 description: "Google Chrome opened, but the Blowhorn extension did not connect in time. Error blowhorn-engine-1005 (ErrChromeReadyBackstop): causes and remediations."
 weight: 1000

@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1025: The run-history ledger could not be read."
+title: "blowhorn-engine-1025"
 linkTitle: "blowhorn-engine-1025"
 description: "The run-history ledger could not be read. Error blowhorn-engine-1025 (ErrRunHistoryUnreadable): causes and remediations."
 weight: 3000

@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1026: Run history is longer than the window Blowhorn reads, so the oldest runs were not read."
+title: "blowhorn-engine-1026"
 linkTitle: "blowhorn-engine-1026"
 description: "Run history is longer than the window Blowhorn reads, so the oldest runs were not read. Error blowhorn-engine-1026 (ErrRunHistoryTruncated): causes and remediations."
 weight: 3100

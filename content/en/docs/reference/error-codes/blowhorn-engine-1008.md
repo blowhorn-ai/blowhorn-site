@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1008: Google Chrome is older than this Blowhorn supports."
+title: "blowhorn-engine-1008"
 linkTitle: "blowhorn-engine-1008"
 description: "Google Chrome is older than this Blowhorn supports. Error blowhorn-engine-1008 (ErrChromeOutdated): causes and remediations."
 weight: 1300

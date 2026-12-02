@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1002: Google Chrome could not be opened for the run."
+title: "blowhorn-engine-1002"
 linkTitle: "blowhorn-engine-1002"
 description: "Google Chrome could not be opened for the run. Error blowhorn-engine-1002 (ErrChromeLaunchFailed): causes and remediations."
 weight: 700

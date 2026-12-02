@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1004: The Blowhorn extension is turned off or removed in this Google Chrome profile."
+title: "blowhorn-engine-1004"
 linkTitle: "blowhorn-engine-1004"
 description: "The Blowhorn extension is turned off or removed in this Google Chrome profile. Error blowhorn-engine-1004 (ErrExtensionUnavailableInProfile): causes and remediations."
 weight: 900

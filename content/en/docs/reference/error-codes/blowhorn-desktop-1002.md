@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-desktop-1002: The service registration belongs to an older Blowhorn build."
+title: "blowhorn-desktop-1002"
 linkTitle: "blowhorn-desktop-1002"
 description: "The service registration belongs to an older Blowhorn build. Error blowhorn-desktop-1002 (ErrServiceRegistrationStale): causes and remediations."
 weight: 300

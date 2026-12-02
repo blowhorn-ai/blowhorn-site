@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1000: Google Chrome is installed but not running."
+title: "blowhorn-engine-1000"
 linkTitle: "blowhorn-engine-1000"
 description: "Google Chrome is installed but not running. Error blowhorn-engine-1000 (ErrChromeNotRunning): causes and remediations."
 weight: 500

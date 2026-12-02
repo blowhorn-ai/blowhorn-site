@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1003: Google Chrome quit before the Blowhorn extension connected."
+title: "blowhorn-engine-1003"
 linkTitle: "blowhorn-engine-1003"
 description: "Google Chrome quit before the Blowhorn extension connected. Error blowhorn-engine-1003 (ErrChromeExitedDuringStartup): causes and remediations."
 weight: 800

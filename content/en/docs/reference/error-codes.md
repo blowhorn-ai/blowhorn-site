@@ -12,7 +12,7 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 
 | Code | Name | Severity | What happened |
 |---|---|---|---|
-| [blowhorn-desktop-1000](/docs/reference/error-codes/blowhorn-desktop-1000/) | ErrDutyReadTimedOut | warning | Reading which machines are paused took too long. |
+| [blowhorn-desktop-1000](/docs/reference/error-codes/blowhorn-desktop-1000/) | ErrDutyReadTimedOut | warning | Reading which computers are paused took too long. |
 | [blowhorn-desktop-1001](/docs/reference/error-codes/blowhorn-desktop-1001/) | ErrServiceUnreachableAfterUpgrade | error | The Blowhorn service cannot be reached after the update. |
 | [blowhorn-desktop-1002](/docs/reference/error-codes/blowhorn-desktop-1002/) | ErrServiceRegistrationStale | warning | The service registration belongs to an older Blowhorn build. |
 | [blowhorn-desktop-1003](/docs/reference/error-codes/blowhorn-desktop-1003/) | ErrNativeHostLauncherStale | warning | The browser's native-host launcher points at an older Blowhorn build. |
@@ -45,6 +45,6 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1021](/docs/reference/error-codes/blowhorn-engine-1021/) | ErrCredentialUnreachable | error | The platform could not be reached. |
 | [blowhorn-engine-1022](/docs/reference/error-codes/blowhorn-engine-1022/) | ErrCredentialRequired | error | This account needs a checked app password or token before it can be turned on. |
 | [blowhorn-engine-1023](/docs/reference/error-codes/blowhorn-engine-1023/) | ErrUnsendableApiBase | error | Blowhorn won't send your sign-in to that address. |
-| [blowhorn-engine-1024](/docs/reference/error-codes/blowhorn-engine-1024/) | ErrDutyReadFailed | warning | Which machines are paused could not be read. |
+| [blowhorn-engine-1024](/docs/reference/error-codes/blowhorn-engine-1024/) | ErrDutyReadFailed | warning | Which computers are paused could not be read. |
 | [blowhorn-engine-1025](/docs/reference/error-codes/blowhorn-engine-1025/) | ErrRunHistoryUnreadable | warning | The run-history ledger could not be read. |
 | [blowhorn-engine-1026](/docs/reference/error-codes/blowhorn-engine-1026/) | ErrRunHistoryTruncated | informational | Run history is longer than the window Blowhorn reads, so the oldest runs were not read. |

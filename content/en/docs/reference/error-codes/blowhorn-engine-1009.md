@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1009: Google Chrome is installed but has never been opened."
+title: "blowhorn-engine-1009"
 linkTitle: "blowhorn-engine-1009"
 description: "Google Chrome is installed but has never been opened. Error blowhorn-engine-1009 (ErrChromeNeverOpened): causes and remediations."
 weight: 1400

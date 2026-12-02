@@ -10,7 +10,7 @@
         "name": "blowhorn-desktop"
       },
       "severity": "warning",
-      "shortDescription": "Reading which machines are paused took too long.",
+      "shortDescription": "Reading which computers are paused took too long.",
       "longDescription": "The desktop asks the engine for the fleet's duty state and gives the read a bounded time. The read did not finish in time, so the current state is unknown. The last known state is shown with its age while Blowhorn retries in the background; this card appears only after repeated failures.",
       "probableCauses": [
         {
@@ -972,8 +972,8 @@
         "name": "blowhorn-engine"
       },
       "severity": "warning",
-      "shortDescription": "Which machines are paused could not be read.",
-      "longDescription": "The fleet card and the tray read the fleet's duty state - which machines and schedules are paused - with a dedicated read that never touches run history. That read failed, so the current state is unknown. The last known state is shown with its age while Blowhorn retries in the background.",
+      "shortDescription": "Which computers are paused could not be read.",
+      "longDescription": "The fleet card and the tray read the fleet's duty state - which computers and schedules are paused - with a dedicated read that never touches run history. That read failed, so the current state is unknown. The last known state is shown with its age while Blowhorn retries in the background.",
       "probableCauses": [
         {
           "id": "store-unreachable",

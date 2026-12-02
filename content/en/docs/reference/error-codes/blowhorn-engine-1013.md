@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1013: The Google Chrome profile this person uses has changed."
+title: "blowhorn-engine-1013"
 linkTitle: "blowhorn-engine-1013"
 description: "The Google Chrome profile this person uses has changed. Error blowhorn-engine-1013 (ErrChromeProfileChanged): causes and remediations."
 weight: 1800

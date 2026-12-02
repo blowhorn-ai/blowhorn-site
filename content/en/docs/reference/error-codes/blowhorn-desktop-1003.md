@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-desktop-1003: The browser's native-host launcher points at an older Blowhorn build."
+title: "blowhorn-desktop-1003"
 linkTitle: "blowhorn-desktop-1003"
 description: "The browser's native-host launcher points at an older Blowhorn build. Error blowhorn-desktop-1003 (ErrNativeHostLauncherStale): causes and remediations."
 weight: 400

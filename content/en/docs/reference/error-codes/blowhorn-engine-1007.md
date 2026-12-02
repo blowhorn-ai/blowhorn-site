@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1007: Blowhorn's background service keeps exiting as soon as it starts."
+title: "blowhorn-engine-1007"
 linkTitle: "blowhorn-engine-1007"
 description: "Blowhorn's background service keeps exiting as soon as it starts. Error blowhorn-engine-1007 (ErrServiceKeepsExiting): causes and remediations."
 weight: 1200

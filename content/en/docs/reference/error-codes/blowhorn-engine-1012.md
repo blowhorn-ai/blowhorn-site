@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1012: The Google Chrome profile this person used is no longer in Chrome."
+title: "blowhorn-engine-1012"
 linkTitle: "blowhorn-engine-1012"
 description: "The Google Chrome profile this person used is no longer in Chrome. Error blowhorn-engine-1012 (ErrChromeProfileMissing): causes and remediations."
 weight: 1700

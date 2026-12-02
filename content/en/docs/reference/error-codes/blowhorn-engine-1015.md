@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1015: You're signed out of Blowhorn."
+title: "blowhorn-engine-1015"
 linkTitle: "blowhorn-engine-1015"
 description: "You're signed out of Blowhorn. Error blowhorn-engine-1015 (ErrSignedOut): causes and remediations."
 weight: 2000

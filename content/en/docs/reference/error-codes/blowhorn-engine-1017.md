@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1017: Blowhorn can't reach its Google Chrome extension."
+title: "blowhorn-engine-1017"
 linkTitle: "blowhorn-engine-1017"
 description: "Blowhorn can't reach its Google Chrome extension. Error blowhorn-engine-1017 (ErrExtensionUnreachable): causes and remediations."
 weight: 2200

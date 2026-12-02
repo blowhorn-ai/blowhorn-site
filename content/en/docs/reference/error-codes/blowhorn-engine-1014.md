@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1014: Blowhorn can't read Google Chrome's list of profiles."
+title: "blowhorn-engine-1014"
 linkTitle: "blowhorn-engine-1014"
 description: "Blowhorn can't read Google Chrome's list of profiles. Error blowhorn-engine-1014 (ErrChromeProfileUnreadable): causes and remediations."
 weight: 1900

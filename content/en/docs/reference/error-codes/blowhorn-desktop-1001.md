@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-desktop-1001: The Blowhorn service cannot be reached after the update."
+title: "blowhorn-desktop-1001"
 linkTitle: "blowhorn-desktop-1001"
 description: "The Blowhorn service cannot be reached after the update. Error blowhorn-desktop-1001 (ErrServiceUnreachableAfterUpgrade): causes and remediations."
 weight: 200

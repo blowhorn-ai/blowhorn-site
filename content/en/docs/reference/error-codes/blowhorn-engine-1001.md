@@ -1,5 +1,5 @@
 ---
-title: "blowhorn-engine-1001: Google Chrome is not installed on this computer."
+title: "blowhorn-engine-1001"
 linkTitle: "blowhorn-engine-1001"
 description: "Google Chrome is not installed on this computer. Error blowhorn-engine-1001 (ErrChromeNotInstalled): causes and remediations."
 weight: 600
