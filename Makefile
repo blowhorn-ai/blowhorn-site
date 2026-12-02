@@ -523,6 +523,10 @@ test-support:
 test-resources:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/resources.test.mjs
 
+## Test Pagefind search modal open/close, focus restoration, focus trap and asset loading.
+test-pagefind-search:
+	node --test assets/js/pagefind-search.test.mjs
+
 ## The check-script tests that read a workflow file, so a workflow change can break them. They run in workflow-checks.yml, with the workflow lint. Any other test_*.py in .github/scripts is a site test and runs in site.yml (a new test defaults to the site).
 WORKFLOW_TESTS ?= test_build_dmg test_build_windows test_internal_catalog_mounts test_product_ci_run test_product_ci_tip test_publish_dmg_workflow test_regenerate_schemas test_release_desktop test_reuse_linux_gates test_site_preview test_sync_docs_workflow
 SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildcard .github/scripts/test_*.py)))))
@@ -531,8 +535,8 @@ SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildca
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, internal worker, support, win11 packaging-split and resources tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support test-build-windows test-resources
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, internal worker, support, win11 packaging-split, resources and pagefind search tests. What site.yml runs.
+test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows.
@@ -817,6 +821,7 @@ clean:
 	test-download \
 	test-image-lightbox \
 	test-resources \
+	test-pagefind-search \
 	preview-internal \
 	check-blowhorn \
 	test-scripts \
