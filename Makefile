@@ -473,8 +473,12 @@ test-platforms-clip:
 test-support:
 	node --test signup-worker/worker.test.mjs assets/js/support-form.test.mjs
 
-## Run the unit tests for the check scripts in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox and platforms clip tests.
-test-scripts: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support
+## Unit tests for the resources page category filtering, aria-pressed state and hash deep-linking.
+test-resources:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/resources.test.mjs
+
+## Run the unit tests for the check scripts in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, support and resources tests.
+test-scripts: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support test-resources
 	python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
 ## Mark a Copilot draft PR ready and approve pending runs for its current head. Requires GH_TOKEN, GITHUB_REPOSITORY and PR_NUMBER.
@@ -733,6 +737,7 @@ clean:
 	test-activity-feed \
 	test-download \
 	test-image-lightbox \
+	test-resources \
 	preview-internal \
 	check-blowhorn \
 	test-scripts \
