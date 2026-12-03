@@ -23,7 +23,7 @@ tick` aggregates the scheduler's own passes instead of the action runs.
 
 A run that went through but did less than you might expect says so beside it.
 An invite run that finds the page has no invite credits left, for example, is
-marked done, sends nothing, and reads "Sent 0: Kanvas has no invite credits
+marked done, sends nothing, and reads "Sent 0: Acme has no invite credits
 right now (LinkedIn refills December 1, 2026)." on its row in Activity ›
 History, in its details, and under the routine's Log. It is not a failure and
 is not retried: the next scheduled run tries the page again as usual.

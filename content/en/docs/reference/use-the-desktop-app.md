@@ -180,7 +180,7 @@ The buttons at the bottom:
 
 - **Post now** or **Schedule** adds one post per platform and profile to the
   queue. When [approval mode](/docs/reference/configuration/#approval-mode) is
-  `all`, the button reads **Send for approval**.
+  `all` on a plan that includes it, the button reads **Send for approval**.
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -210,7 +210,7 @@ Activity holds every post, routine and past run in one place.
 - **History** is Activity with Past on and Upcoming off. Click a run to see
   what ran, how it ended and its log. A run that went through but did less
   than expected is marked done with a one-line result beside it, such as
-  "Sent 0: Kanvas has no invite credits right now".
+  "Sent 0: Acme has no invite credits right now".
 
 Click any item to open its details. Edits save as you make them.
 
@@ -289,8 +289,10 @@ fleet** and **Stop everything** sit beside its tabs.
   A grid below sets a different choice for one platform, one profile, or one
   profile on one platform. A filled chip is a choice; a dashed chip is inherited.
   See the precedence rules below.
-- **Limits:** pace, daily caps, quiet hours, approval, dry fire, typing and
-  pointer timing. Each saves as you change it.
+- **Limits:** pace, daily caps, quiet hours, dry fire, typing and pointer
+  timing. Each saves as you change it. **Require approval before publishing**
+  is a Team plan feature: it shows off and cannot be turned on until your plan
+  includes it. Hover or focus it for a link to the plans.
 - **Protection:** what happens when a platform pushes back, what the last check
   held back, where your sign-ins live, and what Blowhorn will never do.
 
@@ -299,8 +301,10 @@ and [Which choice wins](/docs/reference/configuration/#which-choice-wins).
 
 ## Settings
 
-Open Settings from the account menu, or press ⌘,. Changes save as you make
-them. There is no Save button.
+Open Settings from the account menu, the menu-bar popover's gear, or press
+⌘,. It opens as a window over the screen you are on, with its sections listed
+down the left. Changes save as you make them, so there is no Save button. Close
+it with the X or Esc and you are back where you were.
 
 - **General:** appearance, notifications, Major Blowhorn, sounds and usage
   sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
