@@ -39,6 +39,11 @@ on:
         required: false
         type: string
         default: "master"
+      skip_all_checks:
+        description: "Skip the onboarding walk and packaged smoke in the DMG build (signing, notarization and the DMG integrity gates still run)"
+        required: false
+        type: boolean
+        default: false
 
 run-name: Cut desktop ${{ inputs.site_tag }}
 
@@ -156,8 +161,10 @@ jobs:
           set +x
           cd product/desktop
           prepare_flags=(--prepare-release --version "$VERSION" --yes --skip-checks)
-          # A hyphenated semver is a prerelease: the updater skips it, and
-          # release-mac.mjs refuses the cut unless --prerelease is passed.
+          # A hyphenated semver is a prerelease: release-mac.mjs refuses the cut
+          # unless --prerelease is passed. The stable update channel skips it; the
+          # edge channel offers it only when it ends in -prerelease.N, so any other
+          # suffix publishes but no channel offers it.
           if [[ "$VERSION" == *-* ]]; then
             prepare_flags+=(--prerelease)
           fi
@@ -177,6 +184,7 @@ jobs:
       ref: ${{ needs.prepare.outputs.ref }}
       version: ${{ needs.prepare.outputs.version }}
       mode: developer-id
+      skip_all_checks: ${{ inputs.skip_all_checks }}
     secrets:
       DMG_SOURCE_TOKEN: ${{ secrets.DMG_SOURCE_TOKEN }}
       DEVELOPER_ID_P12: ${{ secrets.DEVELOPER_ID_P12 }}
