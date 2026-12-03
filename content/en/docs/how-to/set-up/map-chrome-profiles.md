@@ -124,13 +124,9 @@ treated as permission to post.
 ## Before you start
 
 - Your account is reachable from this computer: `blowhorn store` says so. The
-  mapping is kept on this computer for the Blowhorn account you are signed in
-  to and the organization you have selected, keyed by this computer's
-  hostname, so it is the same on every terminal and in the desktop app on this
-  computer, does not follow you to another computer, and is never seen or
-  changed by another Blowhorn account signed in here or in your other
-  organizations. After `blowhorn auth switch-organization`, map the profiles
-  of the organization you switched to.
+  mapping lives there, keyed by this computer's hostname, so it is the same
+  on every terminal and in the desktop app on this computer, and does not
+  follow you to another computer.
 - The Blowhorn profile is in your account's profiles. `blowhorn chrome
   suggest` lists every profile your account knows; a name missing there cannot
   be mapped.
@@ -230,8 +226,10 @@ A run uses the Chrome profile mapped `--for` its platform; else the only one;
 else the one mapped with no `--for` (or `--default`). Otherwise it stops and
 names the command that chooses one. Naming a platform with `--for` moves it
 off the profile's other mappings on that computer. A
-directory still held by a profile you have since deleted is released the
-moment you map another profile to it; the command says so.
+directory mapped to a profile your account cannot see - one you have since
+deleted, or another Blowhorn account's on the same computer - is refused and
+left as it is: unmap it from the account that holds it, or pick another Chrome
+profile.
 
 ## Check the mappings
 

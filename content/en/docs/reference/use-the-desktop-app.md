@@ -180,7 +180,7 @@ The buttons at the bottom:
 
 - **Post now** or **Schedule** adds one post per platform and profile to the
   queue. When [approval mode](/docs/reference/configuration/#approval-mode) is
-  `all` on a plan that includes it, the button reads **Send for approval**.
+  `all`, the button reads **Send for approval**.
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -210,7 +210,7 @@ Activity holds every post, routine and past run in one place.
 - **History** is Activity with Past on and Upcoming off. Click a run to see
   what ran, how it ended and its log. A run that went through but did less
   than expected is marked done with a one-line result beside it, such as
-  "Sent 0: Acme has no invite credits right now".
+  "Sent 0: Kanvas has no invite credits right now".
 
 Click any item to open its details. Edits save as you make them.
 
@@ -289,10 +289,8 @@ fleet** and **Stop everything** sit beside its tabs.
   A grid below sets a different choice for one platform, one profile, or one
   profile on one platform. A filled chip is a choice; a dashed chip is inherited.
   See the precedence rules below.
-- **Limits:** pace, daily caps, quiet hours, dry fire, typing and pointer
-  timing. Each saves as you change it. **Require approval before publishing**
-  is a Team plan feature: it shows off and cannot be turned on until your plan
-  includes it. Hover or focus it for a link to the plans.
+- **Limits:** pace, daily caps, quiet hours, approval, dry fire, typing and
+  pointer timing. Each saves as you change it.
 - **Protection:** what happens when a platform pushes back, what the last check
   held back, where your sign-ins live, and what Blowhorn will never do.
 
@@ -330,21 +328,18 @@ See [Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/).
 
 ## Debug area and support
 
-Choose **Debug** in the account menu to open the Debug area. It holds tells
-checks, saved support packages, logs and the doctor's checks. See
-[Run a diagnostics check with Tells](/docs/how-to/troubleshoot/diagnostics/).
+Something wrong? Send the team a diagnostics package from the app. No terminal needed.
 
-Its **Support** card sends the team a diagnostics package without a terminal.
-**Send diagnostics to support** walks four steps:
+1. Open the account menu, choose **Debug**, and find the **Support** card.
+2. Click **Send diagnostics to support**. The dialog walks four steps:
+   1. Build the package on this computer. Nothing is uploaded.
+   2. Review every included file.
+   3. Say what happened. Choose "No, send anonymously" or "Yes, respond to me" (asks for your email, name optional).
+   4. Check the frozen request and the archive checksum, then Send.
 
-1. **Build the package** on this computer. Nothing is uploaded yet.
-2. **Review the exact contents.**
-3. **Write the one feedback point**, and choose whether the team may reply.
-4. **Send the case.**
+Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who chose "Yes, respond to me", and we do not promise a response time. Anonymous cases are read but get no reply. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new package and a new case, keeping what you wrote.
 
-When it is sent, the dialog shows your case reference. If a send fails, **Try
-again** resumes the same case. See
-[Reviewed support packages](/docs/reference/support-packages/).
+What the package holds, and the matching CLI flow: [Reviewed support packages](/docs/reference/support-packages/).
 
 ## Related
 
