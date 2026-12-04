@@ -2,10 +2,17 @@
 
 The API behind the coming-soon waitlist forms, the newsletter signup and the
 support page's contact form:
-`POST /api/waitlist`, `POST /api/subscribe`, `POST /api/support`, `GET /api/unsubscribe` (confirmation page), `POST /api/unsubscribe`.
-No confirmation step: a signup is live as soon as it is stored. Every
-ship email and newsletter email carries an unsubscribe link built from
-the row token.
+`POST /api/waitlist`, `POST /api/subscribe`, `POST /api/support`, `GET /api/unsubscribe` (confirmation page), `POST /api/unsubscribe`, `GET /api/confirm` (confirmation page), `POST /api/confirm`.
+Double opt-in: a signup is stored unconfirmed and gets one confirmation
+email (at most one an hour) with a link to `/api/confirm`. Only confirmed,
+subscribed rows may be mailed. Signing up again never clears an unsubscribe;
+coming back takes a new confirmation. Every ship email and newsletter email
+carries an unsubscribe link built from the row token. The scheduled job
+deletes rows unsubscribed over 90 days ago and signups unconfirmed after 30.
+
+Sending needs the `EMAIL` `send_email` binding and `blowhorn.ai` onboarded to
+Cloudflare Email Sending (`wrangler email sending enable blowhorn.ai`).
+Without it, signups are stored unconfirmed and no email goes out.
 
 ## Support messages
 

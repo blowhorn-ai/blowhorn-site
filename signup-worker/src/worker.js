@@ -4,9 +4,9 @@
 // Served at https://api.blowhorn.ai (custom domain). A blowhorn.ai/api/*
 // route was dropped: the apex is DNS-only, so such a route can never
 // serve traffic.
-// No confirmation step: a signup is live as soon as it is stored. Every
-// ship email and newsletter email carries an unsubscribe link built from
-// the row token.
+// Double opt-in: a signup counts once its owner confirms the emailed link
+// (EMAIL send_email binding). Every ship email and newsletter email carries
+// an unsubscribe link built from the row token.
 //
 // Storage: Cloudflare D1 tables signups and support_messages (see
 // migrations/). The db object is a small adapter over the D1 binding (d1Db)
@@ -16,7 +16,14 @@ export const SITE_ORIGIN = 'https://blowhorn.ai';
 export const THANKS_URL = `${SITE_ORIGIN}/coming-soon/thanks/`;
 export const SUPPORT_THANKS_URL = `${SITE_ORIGIN}/support/thanks/`;
 
+export const API_ORIGIN = 'https://api.blowhorn.ai';
+export const CONFIRM_FROM = { email: 'hello@blowhorn.ai', name: 'Blowhorn' };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 const RATE_LIMIT_PER_MINUTE = 30;
+const UNSUBSCRIBED_RETENTION_MS = 90 * DAY_MS;
+const UNCONFIRMED_RETENTION_MS = 30 * DAY_MS;
+export const CONFIRM_RESEND_MS = 60 * 60 * 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOPIC_RE = /^[a-z0-9-]{1,40}$/;
 const TOKEN_RE = /^[A-Za-z0-9_-]+$/;
@@ -71,7 +78,7 @@ export function d1Db(db) {
     async updateSignup(row) {
       await db
         .prepare(
-          'UPDATE signups SET remark = ?1, source_page = ?2, unsubscribed_at = NULL WHERE email = ?3 AND kind = ?4 AND topic IS ?5',
+          'UPDATE signups SET remark = ?1, source_page = ?2 WHERE email = ?3 AND kind = ?4 AND topic IS ?5',
         )
         .bind(row.remark, row.source_page, row.email, row.kind, row.topic)
         .run();
@@ -87,6 +94,21 @@ export function d1Db(db) {
     },
     async pruneRateLimits(cutoff) {
       await db.prepare('DELETE FROM rate_limits WHERE window < ?1').bind(cutoff).run();
+    },
+    async pruneSignups(unsubscribedBefore, unconfirmedBefore) {
+      await db
+        .prepare('DELETE FROM signups WHERE unsubscribed_at < ?1 OR (confirmed_at IS NULL AND created_at < ?2)')
+        .bind(unsubscribedBefore, unconfirmedBefore)
+        .run();
+    },
+    async markConfirmationSent(token, at) {
+      await db.prepare('UPDATE signups SET confirmation_sent_at = ?1 WHERE token = ?2').bind(at, token).run();
+    },
+    async markConfirmed(token, at = new Date().toISOString()) {
+      await db
+        .prepare('UPDATE signups SET confirmed_at = ?1, unsubscribed_at = NULL WHERE token = ?2')
+        .bind(at, token)
+        .run();
     },
     async getByToken(token) {
       return db.prepare('SELECT * FROM signups WHERE token = ?1').bind(token).first();
@@ -485,8 +507,56 @@ function supportForwardFromEnv(env) {
   return { url, clientKey, fetchImpl: (input, init) => fetch(input, init) };
 }
 
+// No form text (topic, remark) goes into the email: the sender may not be the owner.
+export function confirmationEmail(to, token, kind) {
+  const link = `${API_ORIGIN}/api/confirm?token=${token}`;
+  const what = kind === 'newsletter'
+    ? 'the Blowhorn newsletter'
+    : 'one email when a Blowhorn feature you asked about ships';
+  const ignore = 'If this was not you, ignore this email. Nothing else will be sent, and the signup is deleted after 30 days.';
+  return {
+    to,
+    from: CONFIRM_FROM,
+    subject: 'Confirm your Blowhorn signup',
+    text: `Someone, hopefully you, asked to get ${what} at this address.\n\nConfirm here: ${link}\n\n${ignore}\n`,
+    html: `<p>Someone, hopefully you, asked to get ${what} at this address.</p>\n`
+      + `<p><a href="${escHtml(link)}">Confirm your signup</a></p>\n<p>${ignore}</p>\n`,
+  };
+}
+
+function needsConfirmation(row, nowMs) {
+  if (row.confirmed_at && !row.unsubscribed_at) return false;
+  const sent = row.confirmation_sent_at ? Date.parse(row.confirmation_sent_at) : NaN;
+  return !(nowMs - sent < CONFIRM_RESEND_MS);
+}
+
+// Best-effort: a failed send never fails the signup, and the next submission retries.
+async function sendConfirmation(sendEmail, db, email, token, kind, nowMs) {
+  if (!sendEmail) return;
+  try {
+    await sendEmail(confirmationEmail(email, token, kind));
+    await db.markConfirmationSent(token, new Date(nowMs).toISOString());
+  } catch (err) {
+    console.error('confirmation email failed', err && (err.code || err.message));
+  }
+}
+
+async function postedToken(request, url) {
+  const fromQuery = url.searchParams.get('token');
+  if (fromQuery) return { token: fromQuery };
+  const fields = await readFields(request);
+  if (fields && fields.tooLarge) return { tooLarge: true };
+  return { token: fields && typeof fields.token === 'string' ? fields.token.trim() : '' };
+}
+
+function sendEmailFromEnv(env) {
+  return env && env.EMAIL && typeof env.EMAIL.send === 'function' ? (message) => env.EMAIL.send(message) : null;
+}
+
 export function createHandler(db, options = {}) {
   const forward = options.forward || null;
+  const sendEmail = options.sendEmail || null;
+  const now = options.clock || (() => Date.now());
   return async function handle(request) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) {
@@ -506,7 +576,10 @@ export function createHandler(db, options = {}) {
     const isSupport = request.method === 'POST' && url.pathname === '/api/support';
     const isUnsubscribeGet = request.method === 'GET' && url.pathname === '/api/unsubscribe';
     const isUnsubscribePost = request.method === 'POST' && url.pathname === '/api/unsubscribe';
-    if (!isWaitlist && !isSubscribe && !isSupport && !isUnsubscribeGet && !isUnsubscribePost) {
+    const isConfirmGet = request.method === 'GET' && url.pathname === '/api/confirm';
+    const isConfirmPost = request.method === 'POST' && url.pathname === '/api/confirm';
+    const isPage = isUnsubscribeGet || isUnsubscribePost || isConfirmGet || isConfirmPost;
+    if (!isWaitlist && !isSubscribe && !isSupport && !isPage) {
       return new Response('Not found\n', {
         status: 404,
         headers: { 'content-type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS },
@@ -518,13 +591,13 @@ export function createHandler(db, options = {}) {
       const window = Math.floor(Date.now() / 60000);
       const count = await db.rateHit(clientIp(request), window);
       if (count > RATE_LIMIT_PER_MINUTE) {
-        if (isUnsubscribeGet || isUnsubscribePost) {
+        if (isPage) {
           return pageResponse(request, 429, 'Too many requests', 'Too many requests. Try again shortly.');
         }
         return fail(request, 429, 'Too many requests. Try again shortly.', null);
       }
     } catch {
-      if (isUnsubscribeGet) {
+      if (isUnsubscribeGet || isConfirmGet) {
         return pageResponse(request, 500, 'Something went wrong', 'Something went wrong. Try again shortly.');
       }
       return fail(request, 500, 'Something went wrong.', null);
@@ -571,17 +644,49 @@ export function createHandler(db, options = {}) {
       );
     }
 
-    if (isUnsubscribePost) {
-      let token = url.searchParams.get('token') || '';
-      if (!token) {
-        const fields = await readFields(request);
-        if (fields && fields.tooLarge) {
-          return fail(request, 413, 'Payload too large.', null);
-        }
-        if (fields && typeof fields.token === 'string') {
-          token = fields.token.trim();
-        }
+    if (isConfirmGet || isConfirmPost) {
+      const posted = isConfirmPost ? await postedToken(request, url) : { token: url.searchParams.get('token') || '' };
+      if (posted.tooLarge) return fail(request, 413, 'Payload too large.', null);
+      const token = posted.token;
+      if (!token || !TOKEN_RE.test(token)) {
+        return pageResponse(
+          request,
+          400,
+          'Confirmation link incomplete',
+          'This confirmation link is missing its key. Use the link from the email you got.',
+        );
       }
+      let row;
+      try {
+        row = await db.getByToken(token);
+        if (row && isConfirmPost && (!row.confirmed_at || row.unsubscribed_at)) await db.markConfirmed(token);
+      } catch {
+        return pageResponse(request, 500, 'Something went wrong', 'Something went wrong. Try again shortly.');
+      }
+      if (!row) {
+        return pageResponse(
+          request,
+          404,
+          'Confirmation link not recognized',
+          'No signup matches this link. Unconfirmed signups are deleted after 30 days; sign up again to get a new link.',
+        );
+      }
+      if (isConfirmPost || (row.confirmed_at && !row.unsubscribed_at)) {
+        return pageResponse(request, 200, 'Signup confirmed', 'Your signup is confirmed. Every email carries an unsubscribe link.');
+      }
+      // GET only shows the button, so mail scanners cannot confirm. Token passed TOKEN_RE.
+      return pageResponse(
+        request,
+        200,
+        'Confirm your signup',
+        safeHtml(`Click below to confirm your Blowhorn signup.<br><br>\n<form method="POST" action="/api/confirm">\n<input type="hidden" name="token" value="${token}">\n<button type="submit">Confirm signup</button>\n</form>`),
+      );
+    }
+
+    if (isUnsubscribePost) {
+      const posted = await postedToken(request, url);
+      if (posted.tooLarge) return fail(request, 413, 'Payload too large.', null);
+      const token = posted.token;
       if (!token || !TOKEN_RE.test(token)) {
         return pageResponse(
           request,
@@ -681,9 +786,11 @@ export function createHandler(db, options = {}) {
     }
     const valid = validateSignup(kind, fields);
     if (valid.error) return fail(request, 400, valid.error, valid.sourcePage || fields.source_page);
+    const nowMs = now();
+    let row;
     try {
-      const existing = await db.getSignup(valid.email, kind, valid.topic);
-      if (existing) {
+      row = await db.getSignup(valid.email, kind, valid.topic);
+      if (row) {
         await db.updateSignup({
           email: valid.email,
           kind,
@@ -692,19 +799,21 @@ export function createHandler(db, options = {}) {
           source_page: valid.sourcePage,
         });
       } else {
+        row = { token: randomToken(), confirmed_at: null, unsubscribed_at: null, confirmation_sent_at: null };
         await db.insertSignup({
           email: valid.email,
           kind,
           topic: valid.topic,
           remark: valid.remark,
-          token: randomToken(),
-          created_at: new Date().toISOString(),
+          token: row.token,
+          created_at: new Date(nowMs).toISOString(),
           source_page: valid.sourcePage,
         });
       }
     } catch {
       return fail(request, 500, 'Something went wrong.', valid.sourcePage);
     }
+    if (needsConfirmation(row, nowMs)) await sendConfirmation(sendEmail, db, valid.email, row.token, kind, nowMs);
     if (isFormPost(request)) return Response.redirect(THANKS_URL, 303);
     return jsonResponse(request, 200, { ok: true });
   };
@@ -717,11 +826,21 @@ export function createScheduledHandler(db, clock = () => Date.now(), options = {
       ? event.scheduledTime
       : clock();
     const currentWindow = Math.floor(timestamp / 60000);
+    // Each prune runs on its own so one failure never skips the other.
     let pruneError = null;
-    try {
-      await db.pruneRateLimits(currentWindow);
-    } catch (err) {
-      pruneError = err;
+    const prunes = [
+      () => db.pruneSignups(
+        new Date(timestamp - UNSUBSCRIBED_RETENTION_MS).toISOString(),
+        new Date(timestamp - UNCONFIRMED_RETENTION_MS).toISOString(),
+      ),
+      () => db.pruneRateLimits(currentWindow),
+    ];
+    for (const prune of prunes) {
+      try {
+        await prune();
+      } catch (err) {
+        pruneError ??= err;
+      }
     }
     // The retry runs even when pruning failed, and a retry failure never
     // hides a prune failure.
@@ -736,7 +855,10 @@ export function createScheduledHandler(db, clock = () => Date.now(), options = {
 
 export default {
   fetch(request, env) {
-    return createHandler(d1Db(env.SIGNUPS_DB), { forward: supportForwardFromEnv(env) })(request);
+    return createHandler(d1Db(env.SIGNUPS_DB), {
+      forward: supportForwardFromEnv(env),
+      sendEmail: sendEmailFromEnv(env),
+    })(request);
   },
   scheduled(event, env) {
     return createScheduledHandler(d1Db(env.SIGNUPS_DB), undefined, { forward: supportForwardFromEnv(env) })(event);

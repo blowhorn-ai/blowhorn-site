@@ -201,7 +201,7 @@
           form.querySelectorAll(".newsletter-row, .caption").forEach(function (node) {
             node.hidden = true;
           });
-          status.textContent = "You are on the list! We will email you when Blowhorn for Windows is ready.";
+          status.textContent = "Almost there! Check your email to confirm, then we will email you when Blowhorn for Windows is ready.";
           status.focus();
         } else {
           showError((pair.body && pair.body.error) || "Something went wrong. Please try again.");

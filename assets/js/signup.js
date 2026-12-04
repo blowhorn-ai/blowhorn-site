@@ -37,7 +37,7 @@
       .then(function (pair) {
         if (pair.res.ok && pair.body && pair.body.ok) {
           form.reset();
-          status.textContent = 'You are on the list.';
+          status.textContent = 'Check your email to confirm your signup.';
         } else {
           status.textContent = (pair.body && pair.body.error) || 'Something went wrong. Please try again.';
         }

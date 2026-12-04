@@ -294,18 +294,19 @@ async function handleSignupsAdmin(url, env) {
   try {
     const res = await db
       .prepare(
-        'SELECT email, kind, topic, remark, created_at, unsubscribed_at, source_page FROM signups ORDER BY created_at DESC',
+        'SELECT email, kind, topic, remark, created_at, confirmed_at, unsubscribed_at, source_page FROM signups ORDER BY created_at DESC',
       )
       .all();
     rows = res.results || [];
   } catch {
     return deny(503);
   }
+  // The export is the mailing list: confirmed, subscribed rows only.
   if (url.pathname === '/internal/signups/export') {
-    const head = 'email,kind,topic,remark,created_at,unsubscribed_at,source_page';
-    const lines = rows.map((r) =>
-      [r.email, r.kind, r.topic, r.remark, r.created_at, r.unsubscribed_at, r.source_page].map(csvCell).join(','),
-    );
+    const head = 'email,kind,topic,remark,created_at,confirmed_at,source_page';
+    const lines = rows
+      .filter((r) => r.confirmed_at && !r.unsubscribed_at)
+      .map((r) => [r.email, r.kind, r.topic, r.remark, r.created_at, r.confirmed_at, r.source_page].map(csvCell).join(','));
     return new Response(`${[head, ...lines].join('\n')}\n`, {
       headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="blowhorn-signups.csv"', ...ADMIN_HEADERS },
     });
@@ -324,11 +325,11 @@ async function handleSignupsAdmin(url, env) {
       (r) =>
         `<tr><td>${escHtml(r.email)}</td><td>${escHtml(r.kind)}</td><td>${escHtml(r.topic || '')}</td>` +
         `<td>${escHtml(r.remark)}</td><td>${escHtml(r.created_at)}</td>` +
-        `<td>${r.unsubscribed_at ? 'Unsubscribed' : 'Subscribed'}</td><td>${escHtml(r.source_page)}</td></tr>`,
+        `<td>${r.unsubscribed_at ? 'Unsubscribed' : r.confirmed_at ? 'Subscribed' : 'Unconfirmed'}</td><td>${escHtml(r.source_page)}</td></tr>`,
     )
     .join('');
   return new Response(
-    `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Signups</title></head>\n<body>\n<main>\n<h1>Signups</h1>\n<ul>${countList}</ul>\n<p><a href="/internal/signups/export">Download CSV</a></p>\n<table>\n<thead><tr><th>Email</th><th>Kind</th><th>Topic</th><th>Remark</th><th>Signed up</th><th>Status</th><th>Page</th></tr></thead>\n<tbody>${tableRows}</tbody>\n</table>\n</main>\n</body>\n</html>\n`,
+    `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Signups</title></head>\n<body>\n<main>\n<h1>Signups</h1>\n<ul>${countList}</ul>\n<p><a href="/internal/signups/export">Download CSV</a> (confirmed, subscribed addresses only)</p>\n<table>\n<thead><tr><th>Email</th><th>Kind</th><th>Topic</th><th>Remark</th><th>Signed up</th><th>Status</th><th>Page</th></tr></thead>\n<tbody>${tableRows}</tbody>\n</table>\n</main>\n</body>\n</html>\n`,
     { headers: { 'content-type': 'text/html; charset=utf-8', ...ADMIN_HEADERS } },
   );
 }

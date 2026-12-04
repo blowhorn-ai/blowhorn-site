@@ -22,6 +22,7 @@ import worker, {
   safeHtml,
   pageResponse,
   MAX_BODY_BYTES,
+  CONFIRM_RESEND_MS,
 } from './src/worker.js';
 
 function fakeDb() {
@@ -37,7 +38,7 @@ function fakeDb() {
       return rows.get(key(email, kind, topic)) || null;
     },
     async insertSignup(row) {
-      const full = { ...row, unsubscribed_at: null };
+      const full = { ...row, unsubscribed_at: null, confirmed_at: null, confirmation_sent_at: null };
       rows.set(key(row.email, row.kind, row.topic), full);
       byToken.set(row.token, full);
     },
@@ -45,7 +46,6 @@ function fakeDb() {
       const full = rows.get(key(row.email, row.kind, row.topic));
       full.remark = row.remark;
       full.source_page = row.source_page;
-      full.unsubscribed_at = null;
     },
     async rateHit(ip, window) {
       const k = `${ip}|${window}`;
@@ -61,6 +61,15 @@ function fakeDb() {
           hits.delete(k);
         }
       }
+    },
+    async pruneSignups() {},
+    async markConfirmationSent(token, at) {
+      byToken.get(token).confirmation_sent_at = at;
+    },
+    async markConfirmed(token) {
+      const row = byToken.get(token);
+      row.confirmed_at = '2026-11-28T00:00:00.000Z';
+      row.unsubscribed_at = null;
     },
     async getByToken(token) {
       return byToken.get(token) || null;
@@ -140,15 +149,166 @@ test('signing up twice refreshes the remark instead of adding a row', async () =
   assert.equal((await db.getSignup('a@b.co', 'waitlist', 'tiktok')).remark, 'second');
 });
 
-test('re-signup after unsubscribe clears the unsubscribe', async () => {
+test('re-signup after unsubscribe does not re-subscribe', async () => {
   const db = fakeDb();
   const handle = createHandler(db);
   await handle(post('/api/waitlist', { email: 'a@b.co', topic: 'tiktok' }));
   const row = await db.getSignup('a@b.co', 'waitlist', 'tiktok');
   await handle(formPost('/api/unsubscribe', { token: row.token }));
   assert.ok((await db.getSignup('a@b.co', 'waitlist', 'tiktok')).unsubscribed_at);
-  await handle(post('/api/waitlist', { email: 'a@b.co', topic: 'tiktok' }));
-  assert.equal((await db.getSignup('a@b.co', 'waitlist', 'tiktok')).unsubscribed_at, null);
+  const res = await handle(post('/api/waitlist', { email: 'a@b.co', topic: 'tiktok' }));
+  assert.equal(res.status, 200);
+  assert.ok((await db.getSignup('a@b.co', 'waitlist', 'tiktok')).unsubscribed_at);
+});
+
+test('the cron deletes rows unsubscribed over 90 days ago and signups unconfirmed over 30 days', async () => {
+  const { sqlite, binding } = sqliteD1();
+  const now = Date.parse('2026-11-28T00:00:00.000Z');
+  const day = 24 * 60 * 60 * 1000;
+  const ago = (n) => (n === null ? null : new Date(now - n * day).toISOString());
+  const add = (email, { created = 200, confirmed = 200, unsubscribed = null }) => sqlite.prepare(
+    "INSERT INTO signups (email, kind, topic, token, created_at, confirmed_at, unsubscribed_at) VALUES (?, 'newsletter', NULL, ?, ?, ?, ?)",
+  ).run(email, `tok-${email}`, ago(created), ago(confirmed), ago(unsubscribed));
+  add('unsub-old@x.co', { unsubscribed: 91 });
+  add('unsub-recent@x.co', { unsubscribed: 89 });
+  add('active@x.co', {});
+  add('pending-old@x.co', { created: 31, confirmed: null });
+  add('pending-recent@x.co', { created: 29, confirmed: null });
+
+  await createScheduledHandler(d1Db(binding), () => now)({ scheduledTime: now });
+
+  const left = sqlite.prepare('SELECT email FROM signups ORDER BY email').all().map((r) => r.email);
+  assert.deepEqual(left, ['active@x.co', 'pending-recent@x.co', 'unsub-recent@x.co']);
+});
+
+// Double opt-in (#839), end to end on real SQLite with every migration.
+function optInHarness() {
+  const { sqlite, binding } = sqliteD1();
+  const sent = [];
+  let nowMs = Date.parse('2026-11-28T00:00:00.000Z');
+  const handle = createHandler(d1Db(binding), {
+    sendEmail: async (m) => { sent.push(m); return { messageId: `m${sent.length}` }; },
+    clock: () => nowMs,
+  });
+  const row = (email) => sqlite.prepare('SELECT * FROM signups WHERE email = ?').get(email);
+  return { sqlite, handle, sent, row, advance: (ms) => { nowMs += ms; } };
+}
+
+test('a new signup is stored unconfirmed and gets one confirmation email with no form text in it', async () => {
+  const { handle, sent, row } = optInHarness();
+  const res = await handle(post('/api/waitlist', { email: 'v@x.co', topic: 'evil-topic', remark: 'click http://bad' }));
+  assert.equal(res.status, 200);
+  const r = row('v@x.co');
+  assert.equal(r.confirmed_at, null);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'v@x.co');
+  assert.deepEqual(sent[0].from, { email: 'hello@blowhorn.ai', name: 'Blowhorn' });
+  assert.ok(sent[0].text.includes(`https://api.blowhorn.ai/api/confirm?token=${r.token}`));
+  assert.ok(sent[0].html.includes(`/api/confirm?token=${r.token}`));
+  for (const body of [sent[0].text, sent[0].html, sent[0].subject]) {
+    assert.ok(!body.includes('evil-topic') && !body.includes('http://bad'), 'topic and remark never reach the inbox');
+  }
+  assert.ok(r.confirmation_sent_at);
+});
+
+test('GET /api/confirm only shows a button; POST confirms', async () => {
+  const { handle, row } = optInHarness();
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  const { token } = row('v@x.co');
+  const page = await handle(new Request(`https://api.blowhorn.ai/api/confirm?token=${token}`));
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Confirm signup/);
+  assert.equal(row('v@x.co').confirmed_at, null, 'a link scanner cannot confirm');
+  const done = await handle(formPost('/api/confirm', { token }));
+  assert.equal(done.status, 200);
+  assert.match(await done.text(), /Your signup is confirmed/);
+  assert.ok(row('v@x.co').confirmed_at);
+  const again = await handle(new Request(`https://api.blowhorn.ai/api/confirm?token=${token}`));
+  assert.match(await again.text(), /Your signup is confirmed/);
+});
+
+test('/api/confirm with a missing, malformed or unknown token is a 400 or 404 page', async () => {
+  const { handle } = optInHarness();
+  assert.equal((await handle(new Request('https://api.blowhorn.ai/api/confirm'))).status, 400);
+  assert.equal((await handle(new Request('https://api.blowhorn.ai/api/confirm?token=a%20b'))).status, 400);
+  assert.equal((await handle(formPost('/api/confirm', { token: 'nope' }))).status, 404);
+});
+
+test('re-submitting a pending signup resends at most once an hour', async () => {
+  const { handle, sent, advance } = optInHarness();
+  for (let i = 0; i < 5; i += 1) await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  assert.equal(sent.length, 1, 'the form cannot flood an inbox');
+  advance(CONFIRM_RESEND_MS + 1);
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  assert.equal(sent.length, 2);
+});
+
+test('a confirmed subscriber who signs up again gets no email', async () => {
+  const { handle, sent, row } = optInHarness();
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  await handle(formPost('/api/confirm', { token: row('v@x.co').token }));
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  assert.equal(sent.length, 1);
+});
+
+test('after unsubscribing, the form only sends a confirmation; the owner must confirm to come back', async () => {
+  const { handle, sent, row, advance } = optInHarness();
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  const { token } = row('v@x.co');
+  await handle(formPost('/api/confirm', { token }));
+  await handle(formPost('/api/unsubscribe', { token }));
+  advance(CONFIRM_RESEND_MS + 1);
+  const res = await handle(post('/api/subscribe', { email: 'v@x.co' }, { 'cf-connecting-ip': '203.0.113.9' }));
+  assert.equal(res.status, 200);
+  assert.ok(row('v@x.co').unsubscribed_at, 'still unsubscribed until the owner confirms');
+  assert.equal(sent.length, 2);
+  await handle(formPost('/api/confirm', { token }));
+  assert.equal(row('v@x.co').unsubscribed_at, null);
+  assert.ok(row('v@x.co').confirmed_at);
+});
+
+test('a failed confirmation send still stores the signup and is retried on the next submission', async () => {
+  const { sqlite, binding } = sqliteD1();
+  let fail = true;
+  const sent = [];
+  const handle = createHandler(d1Db(binding), {
+    sendEmail: async (m) => { if (fail) throw Object.assign(new Error('down'), { code: 'E_DELIVERY_FAILED' }); sent.push(m); },
+  });
+  const res = await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  assert.equal(res.status, 200);
+  assert.equal(sqlite.prepare('SELECT confirmation_sent_at FROM signups').get().confirmation_sent_at, null);
+  fail = false;
+  await handle(post('/api/subscribe', { email: 'v@x.co' }));
+  assert.equal(sent.length, 1);
+});
+
+test('without an email binding a signup is stored unconfirmed and still answers success', async () => {
+  const { sqlite, binding } = sqliteD1();
+  const res = await worker.fetch(formPost('/api/subscribe', { email: 'v@x.co' }), { SIGNUPS_DB: binding });
+  assert.equal(res.status, 303);
+  assert.equal(sqlite.prepare('SELECT confirmed_at FROM signups').get().confirmed_at, null);
+});
+
+test('the deployed entry point sends through env.EMAIL', async () => {
+  const { binding } = sqliteD1();
+  const sent = [];
+  await worker.fetch(post('/api/subscribe', { email: 'v@x.co' }), { SIGNUPS_DB: binding, EMAIL: { send: async (m) => { sent.push(m); } } });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'v@x.co');
+});
+
+test('migration 0007 keeps rows that existed before confirmation as confirmed', () => {
+  const sqlite = new DatabaseSync(':memory:');
+  const here = dirname(fileURLToPath(import.meta.url));
+  for (const m of ALL_MIGRATIONS.slice(0, -1)) sqlite.exec(readFileSync(join(here, 'migrations', m), 'utf8'));
+  sqlite.prepare("INSERT INTO signups (email, kind, token, created_at, unsubscribed_at) VALUES ('old@x.co', 'newsletter', 't1', '2026-10-01T00:00:00.000Z', NULL)").run();
+  sqlite.prepare("INSERT INTO signups (email, kind, token, created_at, unsubscribed_at) VALUES ('gone@x.co', 'newsletter', 't2', '2026-10-01T00:00:00.000Z', '2026-10-02T00:00:00.000Z')").run();
+  sqlite.exec(readFileSync(join(here, 'migrations', '0007_signup_confirmation.sql'), 'utf8'));
+  const rows = sqlite.prepare('SELECT email, confirmed_at, unsubscribed_at FROM signups ORDER BY email').all();
+  assert.equal(rows[0].email, 'gone@x.co');
+  assert.equal(rows[0].confirmed_at, '2026-10-01T00:00:00.000Z');
+  assert.ok(rows[0].unsubscribed_at, 'unsubscribed rows stay unsubscribed');
+  assert.equal(rows[1].confirmed_at, '2026-10-01T00:00:00.000Z');
 });
 
 test('invalid email, bad topic and long remark are 400s and store nothing', async () => {
@@ -1162,7 +1322,8 @@ test('the deployed entry point forwards a support message with the runtime fetch
 // every migration applied.
 
 const ALL_MIGRATIONS = ['0001_init.sql', '0002_rate_limits_window_idx.sql', '0003_support_messages.sql',
-  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql'];
+  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql',
+  '0007_signup_confirmation.sql'];
 
 function sqliteD1() {
   const sqlite = new DatabaseSync(':memory:');

@@ -8,7 +8,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("./download.js", import.meta.url), "utf8");
 const markup = readFileSync(new URL("../../layouts/download.html", import.meta.url), "utf8");
 
-const CONFIRMATION = "You are on the list! We will email you when Blowhorn for Windows is ready.";
+const CONFIRMATION = "Almost there! Check your email to confirm, then we will email you when Blowhorn for Windows is ready.";
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
 function loadPage({ respond, withFetch = true } = {}) {

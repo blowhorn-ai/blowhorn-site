@@ -2,12 +2,12 @@
 title: Privacy
 heading: What Blowhorn stores, and where
 description: What the Blowhorn website and the Blowhorn app store, where they store it, and what the app sends.
-lead: Last updated 20 November 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+lead: Last updated 28 November 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 layout: legal
 weight: 10
 aliases:
   - /privacy.html
-lastmod: 2026-11-20
+lastmod: 2026-11-28
 sitemap:
   changefreq: yearly
   priority: 0.3
@@ -43,7 +43,8 @@ The footer form signs you up for the Blowhorn newsletter. It is a plain HTML for
 - Who receives it: Layer5, which runs the signup service at `api.blowhorn.ai` (a Cloudflare Worker, not a third-party form service), which stores the signup in a Cloudflare D1 database. No other company receives the signup.
 - What it is for: the Blowhorn newsletter. Signing up does not create a Blowhorn account and adds nothing to your account.
 - Where you go: submitting takes you to the thanks page on blowhorn.ai.
-- How long it is kept: until you unsubscribe. Unsubscribed rows are deleted after 90 days.
+- Confirming: the service sends one email with a confirmation link, through Cloudflare Email Service. Nothing else is sent until you confirm. Signing up again after you unsubscribe takes a new confirmation.
+- How long it is kept: until you unsubscribe. Unsubscribed rows are deleted after 90 days, and signups never confirmed are deleted after 30 days.
 - Leaving the list: every newsletter email has an unsubscribe link. To ask for deletion sooner, write to security@blowhorn.ai.
 
 ### Coming-soon lists and the Blowhorn newsletter
@@ -53,7 +54,8 @@ The coming-soon pages and the newsletter page use the same signup service as the
 - What is sent: the email address you type, and, on a coming-soon page, the optional remark about what you want from the feature. The forms also send the page you signed up from, so a ship email can name the feature.
 - Who receives it: Layer5, which runs the signup service. No other company receives the signup.
 - What it is for: one email when the feature you signed up for ships, or the Blowhorn newsletter. Signing up for one list never adds you to the other, and neither creates a Blowhorn account.
-- How long it is kept: until you unsubscribe. Unsubscribed rows are deleted after 90 days.
+- Confirming: as with the footer form, one confirmation email comes first, and nothing else is sent until you confirm.
+- How long it is kept: until you unsubscribe. Unsubscribed rows are deleted after 90 days, and signups never confirmed are deleted after 30 days.
 - Leaving a list: every ship email and newsletter email carries an unsubscribe link. To ask for deletion sooner, write to security@blowhorn.ai.
 
 ### Support form
