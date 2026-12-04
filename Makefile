@@ -475,8 +475,12 @@ test-platforms-clip:
 test-support:
 	node --test signup-worker/worker.test.mjs assets/js/support-form.test.mjs
 
-## Run the unit tests for the check scripts in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox and platforms clip tests.
-test-scripts: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support
+## Test Pagefind search modal open/close, focus restoration, focus trap and asset loading.
+test-pagefind-search:
+	node --test assets/js/pagefind-search.test.mjs
+
+## Run the unit tests for the check scripts in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, support and pagefind search tests.
+test-scripts: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support test-pagefind-search
 	python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
 ## Mark a Copilot draft PR ready and approve pending runs for its current head. Requires GH_TOKEN, GITHUB_REPOSITORY and PR_NUMBER.
@@ -735,6 +739,7 @@ clean:
 	test-activity-feed \
 	test-download \
 	test-image-lightbox \
+	test-pagefind-search \
 	preview-internal \
 	check-blowhorn \
 	test-scripts \
