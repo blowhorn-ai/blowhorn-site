@@ -140,6 +140,18 @@ is checked out sparsely, with internal paths excluded. The Mac job caches
 the Cargo registry and git sources, keyed on `Cargo.lock` and the exact
 `rustc` version, and does not cache `engine/rust/target`.
 
+### Product CI on the product tip
+
+A developer-id cut skips its own Linux gates (about 40 minutes) when a green
+Product CI run already names the cut's parent commit. `product-ci-tip.yml`
+makes that run exist before anyone cuts: every 15 minutes it reads the product
+master tip with the read-only source token and dispatches `product-ci.yml` for
+it, when the tip is at least 10 minutes old, has no Product CI run yet (a red
+run is never retried; a cancelled one is), and fewer than 2 Product CI runs
+are active. It runs on a hosted runner in this public repository. The source
+token reaches one step and nothing private is printed. A cut from a tip that
+is green skips the gates and goes from about 80 minutes to about 40.
+
 ### Reading a failed Product CI log
 
 The Linux gates (`product-ci.yml`, run on its own or by `build-dmg.yml`) print
@@ -222,7 +234,7 @@ make build-dmg-log RUN=<run id> JOB=adhoc   # or JOB=signed; KEY=<identity file>
 gh workflow run build-windows.yml -f ref=<product commit sha> -f version=<X.Y.Z>
 ```
 
-- It runs the same Linux gates as the DMG build first, then checks the private product out sparsely with the read-only `DMG_SOURCE_TOKEN`, as the DMG build does.
+- It runs the same Linux gates as the DMG build, in parallel with the Windows build (the build does not wait for them, and a Mac release does not wait for the Windows build). Attaching the Windows installer to a release is a manual step (`gh release upload`), done only after those gates were green for the same commit (a run that used `skip_linux_gates` has no such verdict, so it waits for a green gate run), and a failed or slow Windows job never holds a release up. It checks the private product out sparsely with the read-only `DMG_SOURCE_TOKEN`, as the DMG build does.
 - The installer is signed with one self-signed development certificate. Its private key and password are the `WINDOWS_PREVIEW_CERT_PFX_BASE64` and `WINDOWS_PREVIEW_CERT_PASSWORD` secrets of the `windows-preview-signing` environment, passed to the build step alone. Only the public `.cer` is ever published. Testers see SmartScreen once and choose "More info", then "Run anyway".
 - Build output goes to a log under `RUNNER_TEMP` that is never printed, uploaded or cached. The only artifact is the installer and its `.sha256`, kept 1 day.
 - A second job, `smoke-windows`, downloads that artifact on a fresh Windows runner and runs `.github/scripts/build-windows/smoke.py`: a silent install into a throwaway folder, the packaged engine answering `--version`, `config show` and `platforms capabilities --json` with every user folder pointed at throwaway ones, and the uninstaller. It also runs a real signed-out `schedule tick` in the throwaway folders, which must exit with its named cause and leave its heartbeat, and a `report --no-open` with no data, which must write its page, and a real pass against a loopback stand-in Cloud (`tick_stub.py`, 127.0.0.1 only, made-up ids, the contract suite's `{now_minus_...}` time placeholders filled as the suite fills them) with one due `report` row, which must claim it, run it as the engine's own child and release it, and the resident `service run` against the same stand-in, which must run that pass and write its state, and the sign-in task through install, `service stop` (which disables it, so it stays stopped), a status that reads stopped, and uninstall. It prints a label and ok or failed per check and never the product's output. It holds no secret. The Chrome lab (`chrome_lab.py`) is its own step on its own install and runs whatever the smoke said (`if: ${{ !cancelled() }}`), so each reports and the job fails if either does; it drives a throwaway Google Chrome over the DevTools pipe and also checks the engine's `chrome status`, `chrome profiles` and `chrome map` against it: status must read Chrome installed, versioned, running and its profiles readable, `profiles` and `map` run against a loopback stand-in Cloud (`ProfilesCloud`, `GET /api/profiles` only, one made-up profile), the pairing page `map` hands off must appear as a `chrome-extension://` target (never printed, it carries a token), and once Chrome stops, status must read it not running. Labels and ok or failed only.
@@ -232,11 +244,8 @@ gh workflow run build-windows.yml -f ref=<product commit sha> -f version=<X.Y.Z>
 
 The DMG must already be built, signed with a Developer ID certificate, notarized,
 and stapled before it is published (see [Building the desktop DMG](#building-the-desktop-dmg)).
-The publish workflow enforces it: **a public release (`draft=false`)
-must have `require_notarized=true`**, which runs `codesign`, `spctl` and
-`stapler validate` on a macOS runner and refuses to publish on failure. Only a
-draft may skip verification, so an unverified image can be reviewed but never
-published by the workflow.
+Those checks run when the image is built, on the Mac that signs it. This
+publish workflow does not re-verify the signature on a GitHub-hosted Mac.
 
 ### Option A: manual run here
 
@@ -244,9 +253,7 @@ published by the workflow.
    asset or a presigned object-storage URL).
 2. Actions > **Publish DMG release** > **Run workflow**, then fill in `version`
    and `dmg_url`. Leave `draft` checked to review before publishing.
-3. Leave `require_notarized` checked (the default). Untick it only for a draft
-   of an unsigned test image; the workflow refuses `draft=false` without it.
-4. Review the draft release and publish it.
+3. Review the draft release and publish it.
 
 If `dmg_url` needs a bearer token (for example a GitHub API asset URL on a
 private repo, with `Accept: application/octet-stream`), store it as the
@@ -275,8 +282,7 @@ gh api repos/blowhorn-ai/blowhorn-site/dispatches \
   -F 'client_payload[version]=v1.0.0' \
   -F 'client_payload[dmg_url]=https://example.com/Blowhorn-1.0.0.dmg' \
   -F 'client_payload[arch]=universal' \
-  -F 'client_payload[draft]=true' \
-  -F 'client_payload[require_notarized]=true'
+  -F 'client_payload[draft]=true'
 ```
 
 The same `publish-dmg.yml` workflow runs, so validation, naming, and checksums
@@ -313,15 +319,15 @@ them, so a step can be rehearsed locally:
 
 | Target | Inputs | Does |
 |---|---|---|
-| `dmg-resolve` | `IN_VERSION`, `IN_URL`, `IN_ARCH`, `IN_DRAFT`, `IN_NOTARIZED`, optional `IN_NOTES`, `GITHUB_OUTPUT` | validates the inputs, refuses a public release that skips verification, writes `notes.md` |
+| `dmg-resolve` | `IN_VERSION`, `IN_URL`, `IN_ARCH`, `IN_DRAFT`, optional `IN_NOTES`, `GITHUB_OUTPUT` | validates the inputs and writes `notes.md` |
 | `dmg-download` | `DMG_URL`, optional `DMG_SOURCE_TOKEN` | downloads to `dist/source.dmg` over HTTPS only; the token goes only to GitHub hosts |
 | `dmg-package` | `VERSION`, `ARCH`, and the `notes.md` that `dmg-resolve` wrote | runs `check-dmg.sh`, names the versioned and `Blowhorn-mac.dmg` assets, writes `SHA256SUMS.txt`, moves `notes.md` into `dist/` |
-| `dmg-verify` | (macOS only) | `hdiutil verify`, `codesign`, `spctl` and `stapler validate` on each DMG in `dist/` |
+| `dmg-verify` | (macOS only, optional, not a publish-dmg.yml step) | `hdiutil verify`, `codesign`, `spctl` and `stapler validate` on each DMG in `dist/` |
 | `dmg-release` | `GH_TOKEN`, `GH_REPO`, `VERSION`, `PRERELEASE`, `DRAFT`, `GITHUB_SHA`, optional `GITHUB_STEP_SUMMARY`, optional `CLI_TARBALL_WAIT`, optional `CLI_TARBALL_POLL` | creates a draft with the DMG and SHA256SUMS; when not staying a draft, a stable release waits for the CLI tarball and its .sha256, then publishes; refuses an existing tag |
 
 ```bash
 GITHUB_OUTPUT=/tmp/out IN_VERSION=v1.2.3 IN_URL=https://example.com/Blowhorn.dmg \
-  IN_DRAFT=true IN_NOTARIZED=true make dmg-resolve   # rehearse input validation
+  IN_DRAFT=true make dmg-resolve   # rehearse input validation
 ```
 
 `dmg-resolve` needs bash 4 or newer (macOS ships 3.2; `brew install bash`).

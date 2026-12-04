@@ -114,7 +114,17 @@ writes nothing there.
 ## The mapping
 
 Each Blowhorn profile maps to one real Chrome profile on this computer,
-keyed by hostname. The mapping does not follow you to another computer.
+keyed by hostname. The mapping is never applied on another computer, since
+Chrome's directory names differ from one computer to the next.
+
+Each change to the mappings (`chrome map`, `chrome unmap`, a real `chrome
+confirm`) is also sent to your Blowhorn account, with the platforms each
+mapped Chrome profile is signed in to, and read back when you sign in: a
+computer whose mapping file is gone gets its own mappings again, and the newer
+of the file and your account's copy wins. Your other computers list what this
+one reported, read-only, in `blowhorn chrome suggest`. No cookie, token, path
+or Chrome profile email is sent. See
+[Platform sessions and Chrome mappings in your account](/docs/reference/platform-sessions/).
 
 Mappings are kept separately for each Blowhorn account signed in on this
 computer, and within an account for each organization it belongs to, in a
@@ -1012,7 +1022,10 @@ It reads only this allowlist, and nothing else in Chrome's directory:
   comes from `user_session`, not from `dotcom_user`.
 
 No history, no LevelDB, no other profile file. A database Chrome has
-locked or that does not parse reads as "not found", never as an error.
+locked or that does not parse reads as "not found", never as an error;
+a locked one is waited on for one second at most. Profiles are read a
+few at a time, so a computer with many Chrome profiles does not wait
+on each in turn.
 
 The text form prints one activity per profile: its identity, its mapping, and
 one line per platform (`username`, `signed in`, or `-`). With `--json`
@@ -1059,8 +1072,12 @@ picks this Chrome profile for:
 `--json` lists what was recorded in `accounts` (`profile`, `platform`,
 `outcome` - `created`, `reconnected`, `disconnected`, `unchanged` or
 `none` - and the `account`), and names each refusal in `account_errors`.
-`--local` and `--dry-run` record nothing. The desktop app's Discover
-runs this survey, which is how Home's Connect an account step and every
+`--local` and `--dry-run` record nothing. Without `--local`, `--json`
+also lists your organization's Blowhorn profile names (`profile_names`)
+and its members (`members`: `id`, `name`, `email`), the same lists
+`blowhorn profile list` and `blowhorn org members` give. The desktop
+app's setup shows a `--dry-run` survey first, then runs this one to
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
 other computer learn the account is connected. `blowhorn profile status
 --check-sessions` records its LinkedIn, X and Reddit verdicts the same
 way.

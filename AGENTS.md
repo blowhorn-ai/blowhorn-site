@@ -14,7 +14,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 ## Website, documentation, and feature updates
 
-- Website and documentation updates: make them to the best of your ability, run `make check`, push, open the PR and merge it when ready. Never run them through No Mistakes (Lee, 6 Nov 2026).
+- Website and documentation updates: make them to the best of your ability, run `make check`, push, open the PR and merge it immediately, without waiting for review. Never run them through No Mistakes (Lee, 6 Nov 2026).
 - Code that is not the website (the `signup-worker/` and `internal-worker/` Workers, `.github/scripts/`, workflows, the Makefile): update its tests and its internal and external documentation, then run the change through No Mistakes at a maximum of three turns.
 
 ## Building the site locally
@@ -55,6 +55,9 @@ Every link to Blowhorn Tells (the free "Am I a Bot?" check) is built by
 `layouts/_partials/tells-link.html` from `data/tells.json`, with UTM tags and a
 placement; never hard-code a Tells URL in a template. `make check-tells` fails a
 lost placement or a mistagged link ([docs/tells.md](docs/tells.md)).
+`/open/<route>/` pages are https links into the desktop app, one per route in
+`data/app_links.json` (`layouts/open.html`, `assets/js/open-app.js`); the list
+is closed and navigation only ([docs/open-links.md](docs/open-links.md)).
 Every docs page also shows a contact-support card under the Tells card
 (`docs-support-card.html`, `data/support.json`); both use the `docs-rail-card`
 classes that show one copy per width ([docs/tells.md](docs/tells.md)).
@@ -203,7 +206,7 @@ and dark, no horizontal scroll from 320 px).
   second clone.
 - **Website and documentation changes skip no-mistakes.** Layouts, content, styles, data
   files and their schemas, and these docs: commit in the worktree, run `make check`, push the
-  branch, open the pull request with `gh-axi pr create` and merge it. A pull request that also
+  branch, open the pull request with `gh-axi pr create` and merge it immediately. A pull request that also
   touches code outside the website follows the next rule.
 - **Other code lands through no-mistakes, at most three runs per pull request.** Commit in
   the worktree, then run `no-mistakes axi run --intent "<goal>"` (a clone without a
