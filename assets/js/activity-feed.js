@@ -810,7 +810,9 @@ export function paintProgress(root, index, count) {
   const progress = slot(root, "[data-activity-progress]");
   if (!progress) return;
   const dots = count >= 2 ? Math.min(count, MAX_DOTS) : 0;
-  const start = Math.max(0, Math.min(index - 3, count - dots));
+  const start = dots
+    ? Math.min(Math.floor(index / MAX_DOTS) * MAX_DOTS, Math.max(0, count - dots))
+    : 0;
   const doc = root.ownerDocument;
   const existing = progress.children ? progress.children.length : progress.childElementCount;
   if (existing !== dots) {

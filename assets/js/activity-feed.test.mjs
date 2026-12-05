@@ -411,8 +411,8 @@ test("paintEmpty shows the designed empty state and progress caps at 8 dots", ()
   const classes = () => view.progress.children.map((dot) => dot.className);
   paintProgress(view.root, 9, 75);
   assert.equal(view.progress.children.length, 8);
-  // Window starts at 6, so item 9 is the fourth dot; more lie on both sides.
-  assert.equal(classes()[3], "af-swatch is-active");
+  // Page starts at 8, so item 9 is the second dot; more lie on both sides.
+  assert.equal(classes()[1], "af-swatch is-active");
   assert.equal(classes()[0], "af-swatch af-dot-edge");
   assert.equal(classes()[7], "af-swatch af-dot-edge");
   paintProgress(view.root, 0, 75);
