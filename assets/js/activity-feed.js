@@ -777,6 +777,35 @@ export function paintEmpty(root) {
    holds the active one, ringed; an end dot is smaller when more items lie
    beyond it. They are aria-hidden and not interactive; Previous and Next are
    the controls. */
+/* Collapse consecutive visually-identical slides so manual prev/next clicks
+   and progress dots always move to a visibly distinct activity. */
+export function dedupeConsecutive(items) {
+  if (!Array.isArray(items) || items.length < 2) return Array.isArray(items) ? items : [];
+  const slideKey = (item) => {
+    if (!item || typeof item !== "object") return "";
+    const nets = Array.isArray(item.networks) ? item.networks.join(",") : "";
+    return [
+      item.userId || "",
+      item.displayName || "",
+      item.role || "",
+      item.platform || "",
+      nets,
+      item.summary || "",
+      item.line || "",
+    ].join("\0");
+  };
+  const out = [];
+  let prevKey = null;
+  for (const item of items) {
+    const key = slideKey(item);
+    if (out.length === 0 || key !== prevKey) {
+      out.push(item);
+      prevKey = key;
+    }
+  }
+  return out;
+}
+
 export function paintProgress(root, index, count) {
   const progress = slot(root, "[data-activity-progress]");
   if (!progress) return;
@@ -987,7 +1016,7 @@ export function mountActivityFeed(root, options = {}) {
 
   function showResult(result) {
     const shown = rotation ? items[rotation.index] : null;
-    items = result.items || [];
+    items = dedupeConsecutive(result.items || []);
     // A refresh keeps the shown item, repainted in place, and the rotation's timer.
     const kept = shown ? items.findIndex((entry) => entry.id === shown.id) : -1;
     if (kept >= 0) {

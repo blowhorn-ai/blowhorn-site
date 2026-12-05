@@ -16,6 +16,7 @@ import {
   paintActivity,
   paintEmpty,
   paintProgress,
+  dedupeConsecutive,
   relativeTime,
   monogramHue,
   initials,
@@ -1070,4 +1071,37 @@ test("validation treats null optional fields as absent instead of failing the it
   assert.equal(normalized.valid, true);
   assert.equal(normalized.dropped, 0);
   assert.equal(normalized.items.length, 1);
+});
+
+test("dedupeConsecutive collapses consecutive visually-identical slides while preserving distinct runs", () => {
+  const a1 = item({ id: "1", userId: "u1", displayName: "Ankit Rewar", platform: "x", summary: "A scheduled activity just posted on x." });
+  const a2 = item({ id: "2", userId: "u1", displayName: "Ankit Rewar", platform: "x", summary: "A scheduled activity just posted on x." });
+  const b1 = item({ id: "3", userId: "u2", displayName: "Lee Calcote", platform: "linkedin", summary: "Posted on LinkedIn." });
+  const a3 = item({ id: "4", userId: "u1", displayName: "Ankit Rewar", platform: "x", summary: "A scheduled activity just posted on x." });
+
+  assert.deepEqual(dedupeConsecutive([a1, a2]).map((x) => x.id), ["1"]);
+  assert.deepEqual(dedupeConsecutive([a1, a2, b1, a3]).map((x) => x.id), ["1", "3", "4"]);
+});
+
+test("mountActivityFeed hides nav when consecutive live items collapse to a single slide", async () => {
+  const view = card();
+  const a1 = item({ id: EID(1), userId: EID(10), displayName: "Ankit Rewar", platform: "x", summary: null });
+  const a2 = item({ id: EID(2), userId: EID(10), displayName: "Ankit Rewar", platform: "x", summary: null });
+  const mount = mountActivityFeed(view.root, {
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    source: createFeedSource({
+      fallback: examples,
+      transport: async () => ({
+        ok: true,
+        status: 200,
+        headers: { get: (name) => (name.toLowerCase() === "cache-control" ? "max-age=30" : null) },
+        json: async () => live([a1, a2]),
+      }),
+    }),
+  });
+  await mount.ready;
+  assert.equal(view.prev.hidden, true);
+  assert.equal(view.next.hidden, true);
+  assert.equal(view.progress.children.length, 0);
+  mount.destroy();
 });
