@@ -1,0 +1,235 @@
+{
+  "description": "Readability limits for the synced docs (content/en/docs). A block is one prose paragraph or list item; a page may have no more over-limit blocks or sentences than its baseline entry, and a page with no entry is allowed none. The baseline only tightens: check_docs_readability.py --update lowers counts and never raises one or adds a page. Style guide: docs/docs-readability.md.",
+  "max_block_words": 120,
+  "max_sentence_words": 50,
+  "baseline": {
+    "explanation/_index.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "explanation/analytics.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "explanation/mcp-and-safety.md": {
+      "blocks": 3,
+      "sentences": 0
+    },
+    "explanation/reliability-and-anti-bot-design.md": {
+      "blocks": 1,
+      "sentences": 3
+    },
+    "explanation/scheduling.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "explanation/your-data.md": {
+      "blocks": 5,
+      "sentences": 3
+    },
+    "explanation/youre-in-control.md": {
+      "blocks": 4,
+      "sentences": 4
+    },
+    "how-to/manage/uninstall.md": {
+      "blocks": 0,
+      "sentences": 4
+    },
+    "how-to/manage/update-blowhorn.md": {
+      "blocks": 2,
+      "sentences": 0
+    },
+    "how-to/measure/analytics.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "how-to/publish/post-to-youtube.md": {
+      "blocks": 3,
+      "sentences": 0
+    },
+    "how-to/schedule/background-service.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "how-to/schedule/pause.md": {
+      "blocks": 3,
+      "sentences": 1
+    },
+    "how-to/schedule/schedule-a-job.md": {
+      "blocks": 2,
+      "sentences": 0
+    },
+    "how-to/set-up/check-onboarding.md": {
+      "blocks": 3,
+      "sentences": 0
+    },
+    "how-to/set-up/connect-mcp-client.md": {
+      "blocks": 2,
+      "sentences": 1
+    },
+    "how-to/set-up/first-muster-setup.md": {
+      "blocks": 6,
+      "sentences": 1
+    },
+    "how-to/set-up/install-the-app.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "how-to/set-up/map-chrome-profiles.md": {
+      "blocks": 3,
+      "sentences": 4
+    },
+    "how-to/set-up/platform-accounts.md": {
+      "blocks": 3,
+      "sentences": 4
+    },
+    "how-to/settings/choose-your-rules-of-engagement.md": {
+      "blocks": 5,
+      "sentences": 1
+    },
+    "how-to/settings/defaults.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "how-to/settings/launch-mode.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "how-to/troubleshoot/extension-connection.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/_index.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "reference/chrome-profile-mappings.md": {
+      "blocks": 2,
+      "sentences": 0
+    },
+    "reference/chrome.md": {
+      "blocks": 26,
+      "sentences": 25
+    },
+    "reference/cli/_index.md": {
+      "blocks": 10,
+      "sentences": 21
+    },
+    "reference/cli/analytics.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "reference/cli/auth.md": {
+      "blocks": 4,
+      "sentences": 0
+    },
+    "reference/cli/blowhorn-axi.md": {
+      "blocks": 1,
+      "sentences": 2
+    },
+    "reference/cli/chrome.md": {
+      "blocks": 18,
+      "sentences": 15
+    },
+    "reference/cli/classify-url.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "reference/cli/github.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "reference/cli/invite.md": {
+      "blocks": 1,
+      "sentences": 2
+    },
+    "reference/cli/post.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/cli/profile.md": {
+      "blocks": 5,
+      "sentences": 2
+    },
+    "reference/cli/risk.md": {
+      "blocks": 1,
+      "sentences": 3
+    },
+    "reference/cli/schedule.md": {
+      "blocks": 0,
+      "sentences": 2
+    },
+    "reference/cli/setup.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "reference/cli/slack.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "reference/cli/stop.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "reference/cli/uninstall.md": {
+      "blocks": 1,
+      "sentences": 4
+    },
+    "reference/cli/upgrade.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/configuration.md": {
+      "blocks": 10,
+      "sentences": 9
+    },
+    "reference/content-queue.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/jobs.md": {
+      "blocks": 4,
+      "sentences": 1
+    },
+    "reference/mcp-server.md": {
+      "blocks": 14,
+      "sentences": 3
+    },
+    "reference/messages.md": {
+      "blocks": 1,
+      "sentences": 1
+    },
+    "reference/platforms/slack.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/platforms/youtube.md": {
+      "blocks": 9,
+      "sentences": 1
+    },
+    "reference/post.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/profiles.md": {
+      "blocks": 1,
+      "sentences": 3
+    },
+    "reference/support-packages.md": {
+      "blocks": 3,
+      "sentences": 3
+    },
+    "reference/support.md": {
+      "blocks": 0,
+      "sentences": 1
+    },
+    "reference/use-the-chrome-extension.md": {
+      "blocks": 1,
+      "sentences": 0
+    },
+    "reference/use-the-desktop-app.md": {
+      "blocks": 1,
+      "sentences": 0
+    }
+  }
+}

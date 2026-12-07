@@ -15,6 +15,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 ## Website, documentation, and feature updates
 
 - Website and documentation updates: make them to the best of your ability, run `make check`, push, open the PR and merge it immediately, without waiting for review. Never run them through No Mistakes (Lee, 6 Nov 2026).
+- Docs copy readability (block and sentence limits, the baseline ratchet, how to write a docs page): [docs/docs-readability.md](docs/docs-readability.md).
 - Code that is not the website (the `signup-worker/` and `internal-worker/` Workers, `.github/scripts/`, workflows, the Makefile): update its tests and its internal and external documentation, then run the change through No Mistakes at a maximum of three turns.
 
 ## Building the site locally

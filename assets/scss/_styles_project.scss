@@ -247,10 +247,6 @@
   margin-top: var(--space-6);
 }
 
-.docs-lead {
-  color: var(--ink-muted);
-}
-
 // ---------- Landing: banner, cards, platforms, note ----------
 
 .docs-banner {
@@ -373,13 +369,38 @@ div.docs-quadrants {
   max-width: 62ch;
 }
 
+// Prose holds the same 62ch measure as the banner and note. Only the page's
+// own prose blocks (direct children): tables, code cards, figures, images,
+// cards, rail cards and the API reference keep their full width.
+.docs-page:not(.api-page) > :is(p, ul, ol, dl, blockquote, h2, h3, h4, h5, h6) {
+  max-width: 62ch;
+}
+
 // ---------- Sidebar, search, breadcrumb, contents, pager ----------
 
 .docs-sidebar {
   min-width: 0;
 }
 
-@media (min-width: 768px) {
+// The side column exists from 992px (.docs-wrap). Docsy's md rules would show
+// the whole tree and hide the toggle from 768px, and make the search row
+// sticky, so below 992px the tablet behaves like a phone: toggle visible, tree
+// collapsed until .show, nothing sticky.
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .td-sidebar__toggle {
+    display: block !important;
+  }
+
+  #td-section-nav:not(.show) {
+    display: none !important;
+  }
+
+  .td-sidebar__inner {
+    position: static;
+  }
+}
+
+@media (min-width: 992px) {
   .td-sidebar__inner {
     top: calc(var(--header-h) + var(--space-4));
   }
