@@ -203,7 +203,7 @@
           <div class="agent-hero-copy">
             <p class="label"><a href="/pr-preview/pr-1036/ai/">AI native</a></p>
             <h1 id="agent-title" class="display">Blowhorn MCP server</h1>
-            <p class="body-lg muted">Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves 23 tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: 13 reads, and 10 writes that add or change content and schedules.</p>
+            <p class="body-lg muted">Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves 23 tools at Cloud 1.0.415 over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: 13 reads, and 10 writes that add or change content and schedules.</p>
           </div>
           <div class="agent-hero-art" aria-hidden="true">
             <span class="agent-mark agent-mark-xl" aria-hidden="true">MCP</span>
@@ -427,7 +427,9 @@
 </span></span><span class="line"><span class="cl">getPlatformSessions, listSchedules, getScheduleById,
 </span></span><span class="line"><span class="cl">getMediaAssetQuota, listMediaAssets, getMediaAsset,
 </span></span><span class="line"><span class="cl">getChromeProfileMappings, getOrgSchedulePause, getOrgScheduleStop
-</span></span><span class="line"><span class="cl"># 10 writes, each needs content:write
+</span></span><span class="line"><span class="cl"># 10 writes: content and media writes need content:write,
+</span></span><span class="line"><span class="cl"># createSchedule and updateSchedule need schedule:write,
+</span></span><span class="line"><span class="cl"># updateOrgSchedulePause and updateOrgScheduleStop need controls:write
 </span></span><span class="line"><span class="cl">insertContentItem, updateContentItem, updateContentItemFields,
 </span></span><span class="line"><span class="cl">retractContentItem, createMediaAsset, completeMediaAsset,
 </span></span><span class="line"><span class="cl">createSchedule, updateSchedule, updateOrgSchedulePause,

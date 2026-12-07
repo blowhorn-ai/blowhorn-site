@@ -2887,10 +2887,16 @@ In a new chat, ask:
 
 > Which Blowhorn tools do you have?
 
-You should see nine: seven reads, `listContentItems`, `getContentItem`,
-`getEvents`, `getConnections`, `listSchedules`, `getScheduleById` and
-`getPlatformSessions`, and two writes, `insertContentItem` and
-`updateContentItem`.
+Cloud 1.0.415 serves 23 tools, so you should see 23 tools: 13 reads,
+`listContentItems`, `getContentItem`, `getEvents`, `getConnections`,
+`getPlatformSessions`, `listSchedules`, `getScheduleById`,
+`getMediaAssetQuota`, `listMediaAssets`, `getMediaAsset`,
+`getChromeProfileMappings`, `getOrgSchedulePause` and
+`getOrgScheduleStop`, and 10 writes, `insertContentItem`,
+`updateContentItem`, `updateContentItemFields`, `retractContentItem`,
+`createMediaAsset`, `completeMediaAsset`, `createSchedule`,
+`updateSchedule`, `updateOrgSchedulePause` and `updateOrgScheduleStop`.
+Newer Cloud versions add more tools; `tools/list` shows the current set.
 If the list is empty, or the client says it cannot connect, check the
 URL and the token, then restart Claude Desktop. A `401` means the
 header is missing, the token is no longer valid, or you need to sign
@@ -2908,12 +2914,14 @@ This step writes nothing.
 ## 4. Before you let it write {#section-4-before-you-let-it-write}
 
 Stop here for this lesson, and read this before you ask the assistant
-to write anything. The two write tools need the `content:write` scope,
-and what they write does not wait for your approval. Your desktop app
-posts it on your own schedule, so a post your assistant adds goes out
-when your schedule picks it up. The assistant cannot publish
-directly, approve, run a job or change your schedule; the app does the
-posting. Approval before publishing is a plan feature
+to write anything. The 10 write tools each need a write scope: the
+content and media writes need `content:write`, `createSchedule` and
+`updateSchedule` need `schedule:write`, and `updateOrgSchedulePause`
+and `updateOrgScheduleStop` need `controls:write`. A content item an
+assistant writes stays a draft unless it is marked ready. Your desktop
+app posts a ready item on your own schedule, so a post your assistant
+adds and marks ready goes out when your schedule picks it up. The assistant cannot publish
+directly, approve or run a job; the app does the posting. Approval before publishing is a plan feature
 ([Pricing](https://blowhorn.ai/pricing)), and no plan includes it yet.
 
 So when you want a post from it later:
@@ -5394,8 +5402,8 @@ Connect an MCP client to Blowhorn's hosted MCP server at
 `https://mcp.blowhorn.ai`. `https://mcp.blowhorn.ai/mcp` still works for
 setups saved before December 2026, with its own metadata at
 `https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp`. The
-server is Streamable HTTP. At Cloud
-1.0.415 and later it serves 23 tools. Thirteen reads: `listContentItems`,
+server is Streamable HTTP. Cloud
+1.0.415 serves 23 tools. Thirteen reads: `listContentItems`,
 `getContentItem`, `getEvents`, `getConnections`, `getPlatformSessions`,
 `listSchedules`, `getScheduleById`, `getMediaAssetQuota`,
 `listMediaAssets`, `getMediaAsset`, `getChromeProfileMappings`,
@@ -5403,7 +5411,11 @@ server is Streamable HTTP. At Cloud
 `insertContentItem`, `updateContentItem`, `updateContentItemFields`,
 `retractContentItem`, `createMediaAsset`, `completeMediaAsset`,
 `createSchedule`, `updateSchedule`, `updateOrgSchedulePause` and
-`updateOrgScheduleStop`. The writes need the `content:write` scope.
+`updateOrgScheduleStop`. Newer Cloud versions add more tools; `tools/list` shows the current set.
+The content and media writes need the `content:write` scope, the
+schedule writes `createSchedule` and `updateSchedule` need
+`schedule:write`, and `updateOrgSchedulePause` and
+`updateOrgScheduleStop` need `controls:write`.
 `insertContentItem`, `updateContentItem`, `updateContentItemFields` and
 `retractContentItem` add, change or withdraw content in your queue. An
 item the assistant writes stays a draft unless it marks the item ready
@@ -5424,7 +5436,7 @@ through your Google Drive, as in
 [Upload images and video](#upload-images-and-video). The server also
 serves one resource, `cloud://account/context` (your account,
 organizations, selected organization, plan and desktop check-ins), and
-one prompt, `draft-posts`. Where a tool needs an
+two prompts, `draft-posts` and `weekly-results`. Where a tool needs an
 organization, pass it as the `organizationId` argument.
 
 Sign in with OAuth when the client can. A client that supports MCP
@@ -22632,8 +22644,9 @@ description: The hosted MCP server clients connect to, and the desktop app's own
 Clients connect to the hosted server at `https://mcp.blowhorn.ai`.
 The steps are in [Connect an AI assistant over
 MCP](/docs/how-to/set-up/connect-mcp-client/). That server reads your
-queue and writes content items and media, and never publishes,
-approves, runs or changes a schedule (see
+queue, writes content items and media, and can create or change
+schedules and pause or stop an organization's scheduled work. It never
+publishes, approves or runs anything (see
 [The hosted gateway](#the-hosted-gateway) below). The rest of this page
 describes the process the desktop app
 ships, which speaks stdio and is not a client configuration.
@@ -23243,7 +23256,7 @@ Blowhorn desktop app has no screen for creating one.
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.
 
-Cloud serves 23 tools through the gateway at Cloud 1.0.415 and later.
+Cloud 1.0.415 serves 23 tools through the gateway. Newer Cloud versions add more tools; `tools/list` shows the current set.
 Thirteen reads: `listContentItems`, `getContentItem`, `getEvents`,
 `getConnections`, `getPlatformSessions`, `listSchedules`,
 `getScheduleById`, `getMediaAssetQuota`, `listMediaAssets`,
@@ -23255,13 +23268,17 @@ Thirteen reads: `listContentItems`, `getContentItem`, `getEvents`,
 The reads let a client review your queue, a post, your activity, your
 connections, where your social accounts are signed in and your
 schedules. The media reads and writes are for attaching an image or
-video, as in [Upload images and video](#upload-images-and-video). The
-writes need the `content:write` scope. The content writes add, change
+video, as in [Upload images and video](#upload-images-and-video).
+The content and media writes need the `content:write` scope, the
+schedule writes `createSchedule` and `updateSchedule` need
+`schedule:write`, and `updateOrgSchedulePause` and
+`updateOrgScheduleStop` need `controls:write`. The content writes add, change
 or withdraw content items. No hosted tool publishes, approves or runs
 anything: the schedule tools can create or change schedules and pause
 or stop an organization's scheduled work, but the desktop app still
 does the posting from your computer. The hosted server also serves the
-resource `cloud://account/context` and the prompt `draft-posts`. The
+resource `cloud://account/context` and two prompts, `draft-posts` and
+`weekly-results`. The
 desktop app posts an item only when it passes two
 gates: it is marked ready (`data.approved` true, the `Approved?`
 column) and it is not held for approval (the item's `approved` is not
@@ -23322,7 +23339,7 @@ The flow:
    `400` `meshery_cloud-3879`.
 6. The desktop app posts the item on your own schedule once it is
    marked ready (`data.approved` true) and not held for approval. There
-   is no hosted approve, post, run or schedule tool. Until the
+   is no hosted approve, post or run tool. Until the
    organization's plan includes approval before publishing, the item is
    not held, so `data.approved` alone decides.
 
@@ -26022,8 +26039,10 @@ every changing tool with `--dry-run` unless the call confirms it, and
 it marks every call as an agent call, whatever its own environment
 says, so the approval mode above applies to them on a plan that includes it. A confirmed MCP call is still an agent call, not a person's
 approval in the app: it cannot approve its own queued work. The
-hosted server at `https://mcp.blowhorn.ai` is different: its two
-content writes have no dry run, and until your plan includes approval
+hosted server at `https://mcp.blowhorn.ai` is different: its ten
+writes at Cloud 1.0.415 (four save, change or retract content, two
+upload media, and four create or change schedules or pause or stop an
+organization's scheduled work) have no dry run, and until your plan includes approval
 before publishing, what they write is not held for approval: what they
 mark ready goes out on your own schedule, and what they leave unmarked
 waits as a draft. Its limits are the `content:write` scope and a daily cap
@@ -26122,8 +26141,11 @@ description: How the MCP server, the CLI, dry runs, confirms and approvals fit t
 
 An AI assistant that connects to Blowhorn over MCP gets no powers of
 its own. The hosted server at `https://mcp.blowhorn.ai` serves
-seven read tools and two write tools that add or change content in
-your queue. They do not publish, approve, run or change a schedule:
+23 tools at Cloud 1.0.415: 13 read tools and 10 write tools. The writes
+add or change content in your queue, create or change schedules, pause
+or stop an organization's scheduled work, or upload an image or video
+through your Google Drive. They do not publish, approve or run
+anything:
 your desktop app posts what they write, on your own schedule. Writes
 you make in the app,
 or through the CLI, keep the rules below. This page explains how those
@@ -26137,7 +26159,7 @@ in the [MCP server reference](/docs/reference/mcp-server/).
 The desktop app's process holds no Blowhorn logic of its own. When it
 runs a tool, it runs the matching `blowhorn` command on your computer
 and hands back what it printed. The hosted server does not do that:
-it serves 23 tools from Cloud, 13 reads and 10 writes that add or
+it serves 23 tools at Cloud 1.0.415, 13 reads and 10 writes that add or
 change content and schedules and never publish, approve or run
 anything. There is one
 tool per command on the desktop process, built
@@ -26244,7 +26266,7 @@ Clients connect to the hosted server at `https://mcp.blowhorn.ai`
 (Streamable HTTP). The steps are in [Connect an AI assistant over
 MCP](/docs/how-to/set-up/connect-mcp-client/). Sign-in is OAuth 2.1 with
 dynamic client registration and PKCE, or a Bearer Cloud API token.
-Cloud serves 23 tools through it at Cloud 1.0.415 and later. Thirteen
+Cloud 1.0.415 serves 23 tools through it. Thirteen
 reads: `listContentItems`, `getContentItem`, `getEvents`,
 `getConnections`, `getPlatformSessions`, `listSchedules`,
 `getScheduleById`, `getMediaAssetQuota`, `listMediaAssets`,
@@ -26253,8 +26275,11 @@ reads: `listContentItems`, `getContentItem`, `getEvents`,
 `updateContentItem`, `updateContentItemFields`, `retractContentItem`,
 `createMediaAsset`, `completeMediaAsset`, `createSchedule`,
 `updateSchedule`, `updateOrgSchedulePause` and
-`updateOrgScheduleStop`. The writes need the
-`content:write` scope. Approval before publishing is a plan feature
+`updateOrgScheduleStop`. Newer Cloud versions add more tools; `tools/list` shows the current set.
+The content and media writes need the `content:write` scope, the
+schedule writes `createSchedule` and `updateSchedule` need
+`schedule:write`, and `updateOrgSchedulePause` and
+`updateOrgScheduleStop` need `controls:write`. Approval before publishing is a plan feature
 (see [Pricing](https://blowhorn.ai/pricing)), and no plan includes it
 yet. Your desktop app posts an item only when two gates agree: it is
 marked ready, and your account does not hold it for approval. Until

@@ -1,6 +1,6 @@
 # Blowhorn MCP server
 
-> Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves 23 tools over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: 13 reads, and 10 writes that add or change content and schedules.
+> Connect any AI assistant to your Blowhorn workspace. The hosted Blowhorn MCP server serves 23 tools at Cloud 1.0.415 over Streamable HTTP, backed by OAuth 2.1 or Bearer authentication: 13 reads, and 10 writes that add or change content and schedules.
 
 ## How it works
 
@@ -45,7 +45,9 @@ listContentItems, getContentItem, getEvents, getConnections,
 getPlatformSessions, listSchedules, getScheduleById,
 getMediaAssetQuota, listMediaAssets, getMediaAsset,
 getChromeProfileMappings, getOrgSchedulePause, getOrgScheduleStop
-# 10 writes, each needs content:write
+# 10 writes: content and media writes need content:write,
+# createSchedule and updateSchedule need schedule:write,
+# updateOrgSchedulePause and updateOrgScheduleStop need controls:write
 insertContentItem, updateContentItem, updateContentItemFields,
 retractContentItem, createMediaAsset, completeMediaAsset,
 createSchedule, updateSchedule, updateOrgSchedulePause,
