@@ -7,7 +7,7 @@ can still need a deploy. Draft, prerelease and older versions do nothing.
 The optional `windows` field is written from the published release itself:
 only when it carries Blowhorn-<version>-x64-setup.exe with a digest and its
 .sha256. Real git and jq run; gh is a stand-in that records its arguments and
-answers `gh release view` from a file.
+returns release data and deployment runs keyed by commit.
 
 Run with `make test-scripts` (CI runs it too).
 """
@@ -46,6 +46,7 @@ class PinDownloadTest(unittest.TestCase):
         self.calls = self.tmp / "gh-calls"
         self.release = self.tmp / "release.json"
         self.deploy_runs = self.tmp / "deploy-runs.json"
+        self.next_deploy_runs = self.tmp / "next-deploy-runs.json"
         self.fail_dispatch = self.tmp / "fail-dispatch"
         gh = bindir / "gh"
         gh.write_text(
@@ -53,13 +54,29 @@ class PinDownloadTest(unittest.TestCase):
 echo "$@" >> "{self.calls}"
 case "$1 $2" in
   "release view") cat "{self.release}" ;;
-  "run list") cat "{self.deploy_runs}" ;;
+  "run list")
+    commit=
+    while [ "$#" -gt 1 ]; do
+      if [ "$1" = "--commit" ]; then
+        commit=$2
+        break
+      fi
+      shift
+    done
+    [ -n "$commit" ] || exit 2
+    jq --arg commit "$commit" '.[$commit] // []' "{self.deploy_runs}"
+    ;;
   "workflow run")
     if [ -f "{self.fail_dispatch}" ]; then
       rm "{self.fail_dispatch}"
       echo "workflow dispatch returned HTTP 500" >&2
       exit 1
     fi
+    commit=$(git rev-parse origin/master) || exit 1
+    jq --arg commit "$commit" '
+      .[$commit] += [{{event: "workflow_dispatch", status: "queued", conclusion: ""}}]
+    ' "{self.deploy_runs}" > "{self.next_deploy_runs}" || exit 1
+    mv "{self.next_deploy_runs}" "{self.deploy_runs}"
     ;;
   *) exit 2 ;;
 esac
@@ -115,7 +132,9 @@ esac
         return [line for line in self.gh_calls().splitlines() if line.startswith("workflow run")]
 
     def site_run_history(self, *runs):
-        self.deploy_runs.write_text(json.dumps(runs))
+        history = json.loads(self.deploy_runs.read_text()) if self.deploy_runs.exists() else {}
+        history[self.origin_head()] = list(runs)
+        self.deploy_runs.write_text(json.dumps(history))
 
     def origin_head(self):
         return self.git(self.tmp, "--git-dir", str(self.origin), "rev-parse", "master")
@@ -150,7 +169,7 @@ esac
         self.assertEqual(self.site_runs(), [])
 
     def test_rerun_dispatches_after_a_failed_request_without_another_commit(self):
-        self.site_run_history()
+        deployed_head = self.origin_head()
         self.fail_dispatch.touch()
         first = self.pin("v1.28.0")
         self.assertNotEqual(first.returncode, 0)
@@ -158,6 +177,7 @@ esac
         self.assertEqual(self.origin_version(), "1.28.0")
         self.assertEqual(self.site_runs(), [SITE_RUN])
         pinned_head = self.origin_head()
+        self.assertNotEqual(pinned_head, deployed_head)
 
         retry = self.pin("v1.28.0")
         self.assertEqual(retry.returncode, 0, retry.stderr)

@@ -1,7 +1,8 @@
 # Distributing Blowhorn
 
-This repository coordinates public release builds and publishes the finished
-artifacts. Product source lives in the private product repository.
+This repository is the public distribution point for Blowhorn builds. Product
+source and build pipelines stay in the private product repository; only finished,
+signed artifacts are published here.
 
 ## Where binaries live
 
@@ -16,25 +17,6 @@ Pages hosts only the marketing site and small static files.
 | Windows preview installer | Release asset on the same `vX.Y.Z` release, when it was published with a verified `build-windows.yml` run ([Publishing the Windows preview with the release](#publishing-the-windows-preview-with-the-release)) |
 | Checksums | `SHA256SUMS.txt` attached to each release (the DMGs); the Windows installer carries its own `.sha256` |
 | Update manifest (later) | Release asset next to the DMG (for example `latest-mac.yml` for electron-updater, or a Sparkle `appcast.xml`) |
-
-## Release paths and runners
-
-| What ships | Where it runs and how it reaches users |
-|---|---|
-| **macOS desktop** | [`build-dmg.yml`](../.github/workflows/build-dmg.yml) runs Linux checks on GitHub-hosted Ubuntu and builds, signs and notarizes the DMG on GitHub-hosted macOS. The team Mac can build and sign with `LOCAL_SIGN=1`. A signed DMG can go to [`publish-dmg.yml`](../.github/workflows/publish-dmg.yml) through a manual run or the product pipeline's dispatch. The [desktop cut](#building-the-desktop-dmg) path calls the hosted build itself and attaches the resulting DMG to the release. |
-| **Windows desktop** | [`build-windows.yml`](../.github/workflows/build-windows.yml) builds and signs the preview on `windows-latest` and runs smoke tests on a fresh GitHub-hosted Windows runner. `publish-dmg.yml` takes the verified run ID and attaches the installer to the desktop draft. The proposed [self-hosted Windows path](https://github.com/blowhorn-ai/blowhorn-site/pull/1031) builds the engine and app on `win11`, then hands the unsigned output to GitHub-hosted Windows for installer packaging, signing and smoke tests. |
-| **`blowhorn` CLI** | The [hosted Mac build](../.github/actions/build-dmg-mac/action.yml) can extract the universal CLI tarball and checksum from the signed DMG. The desktop cut attaches them to the public release and updates the [Homebrew cask](https://github.com/blowhorn-ai/homebrew-tap/blob/main/Casks/blowhorn.rb). In `publish-dmg.yml`, the stable release waits for the product pipeline to attach the CLI tarball and checksum to its draft. |
-| **`blowhorn-axi` CLI** | The product pipeline hands off its `npm pack` tarball by HTTPS or through a GitHub release asset. [`publish-blowhorn-axi.yml`](../.github/workflows/publish-blowhorn-axi.yml) runs on GitHub-hosted Ubuntu and publishes to npm with trusted publishing. It can run independently of a desktop release. |
-| **Blowhorn MCP Server** | [`hosted-deploy.yml`](https://github.com/blowhorn-ai/blowhorn-mcp/blob/master/.github/workflows/hosted-deploy.yml) in `blowhorn-mcp` runs on GitHub-hosted Ubuntu and rolls the gateway out to Cloudflare Workers in staging and production. It runs on relevant pushes, dispatches, and calls from the npm release workflow. A manual dispatch can target staging alone. Blowhorn Cloud serves the tools behind the gateway. |
-
-For artifacts supplied by product CI, use the product release run to identify
-its build runner. The public publish job records the artifact handoff.
-
-The website handoff is the `pin` job in `publish-dmg.yml`. It runs on
-GitHub-hosted Ubuntu after a stable public release, updates `data/download.json`,
-then starts [`site.yml`](../.github/workflows/site.yml) to deploy the download page
-to GitHub Pages. The release already exists by this point. For a release
-published through another path, run `make dmg-pin-download` to update the page.
 
 ## Release conventions
 
