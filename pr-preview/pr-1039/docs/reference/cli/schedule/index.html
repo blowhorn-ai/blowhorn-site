@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -725,70 +725,70 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-schedule-bootstrap"><code>schedule bootstrap</code></a></td>
-      <td>Preview or write a validated schedule starter set.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-bootstrap"><code>schedule bootstrap</code></a></span></td>
+      <td class="table-desc">Preview or write a validated schedule starter set.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-delete"><code>schedule delete</code></a></td>
-      <td>Delete a scheduled action by number.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-delete"><code>schedule delete</code></a></span></td>
+      <td class="table-desc">Delete a scheduled action by number.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-destinations"><code>schedule destinations</code></a></td>
-      <td>List the post destinations that belong to an organization rather than to a person -- the organization blogs today -- and whether this organization has each one.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-destinations"><code>schedule destinations</code></a></span></td>
+      <td class="table-desc">List the post destinations that belong to an organization rather than to a person -- the organization blogs today -- and whether this organization has each one.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-duty"><code>schedule duty</code></a></td>
-      <td>Say whether the fleet is on duty: whether this computer is paused, whether someone paused every computer in your organization, and whether everything is stopped, with who did it, when and why.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-duty"><code>schedule duty</code></a></span></td>
+      <td class="table-desc">Say whether the fleet is on duty: whether this computer is paused, whether someone paused every computer in your organization, and whether everything is stopped, with who did it, when and why.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-fleet"><code>schedule fleet</code></a></td>
-      <td>List every computer sharing your schedule whose background service has reported lately, and whether each is on duty, read from the last scheduler pass it recorded in the store.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-fleet"><code>schedule fleet</code></a></span></td>
+      <td class="table-desc">List every computer sharing your schedule whose background service has reported lately, and whether each is on duty, read from the last scheduler pass it recorded in the store.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-get"><code>schedule get</code></a></td>
-      <td>Return a single scheduled action with all fields.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-get"><code>schedule get</code></a></span></td>
+      <td class="table-desc">Return a single scheduled action with all fields.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-list"><code>schedule list</code></a></td>
-      <td>List scheduled actions and whether they are currently due.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-list"><code>schedule list</code></a></span></td>
+      <td class="table-desc">List scheduled actions and whether they are currently due.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-pause"><code>schedule pause</code></a></td>
-      <td>Pause all scheduled processing: every tick keeps running but claims no activities until <code>blowhorn schedule resume</code>, and due times carry forward.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-pause"><code>schedule pause</code></a></span></td>
+      <td class="table-desc">Pause all scheduled processing: every tick keeps running but claims no activities until <code>blowhorn schedule resume</code>, and due times carry forward.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-resume"><code>schedule resume</code></a></td>
-      <td>Resume scheduled processing after <code>blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-resume"><code>schedule resume</code></a></span></td>
+      <td class="table-desc">Resume scheduled processing after <code>blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-status"><code>schedule status</code></a></td>
-      <td>Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-status"><code>schedule status</code></a></span></td>
+      <td class="table-desc">Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-tick"><code>schedule tick</code></a></td>
-      <td>Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under &lt;log-dir&gt;/scheduler/.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-tick"><code>schedule tick</code></a></span></td>
+      <td class="table-desc">Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under &lt;log-dir&gt;/scheduler/.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-trigger-now"><code>schedule trigger-now</code></a></td>
-      <td>Force a specific scheduled action to run immediately.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-trigger-now"><code>schedule trigger-now</code></a></span></td>
+      <td class="table-desc">Force a specific scheduled action to run immediately.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-upsert"><code>schedule upsert</code></a></td>
-      <td>Create or update a scheduled action from a JSON payload.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-upsert"><code>schedule upsert</code></a></span></td>
+      <td class="table-desc">Create or update a scheduled action from a JSON payload.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-validate"><code>schedule validate</code></a></td>
-      <td>Validate the schedule's actions against the supported schema.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-validate"><code>schedule validate</code></a></span></td>
+      <td class="table-desc">Validate the schedule's actions against the supported schema.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-schedule-why"><code>schedule why</code></a></td>
-      <td>Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it.</td>
+      <td><span class="table-key"><a href="#blowhorn-schedule-why"><code>schedule why</code></a></span></td>
+      <td class="table-desc">Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it.</td>
     </tr>
   </tbody>
 </table>
@@ -807,42 +807,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--replace</code></td>
+      <td><span class="table-key"><code>--replace</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Replace the current scheduled actions before writing sample ones</td>
+      <td class="table-desc">Replace the current scheduled actions before writing sample ones</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule bootstrap</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule bootstrap</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule bootstrap</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule bootstrap</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -879,16 +879,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number to delete</td>
+      <td class="table-desc">Activity number to delete</td>
     </tr>
   </tbody>
 </table>
@@ -898,42 +898,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--expected-fingerprint</code></td>
+      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Reject the delete if the current activity fingerprint no longer matches</td>
+      <td class="table-desc">Reject the delete if the current activity fingerprint no longer matches</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule delete</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule delete</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule delete</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule delete</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -969,36 +969,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule destinations</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule destinations</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule destinations</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule destinations</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1034,36 +1034,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule duty</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule duty</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule duty</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule duty</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1099,36 +1099,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule fleet</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule fleet</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule fleet</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule fleet</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1164,16 +1164,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number to inspect</td>
+      <td class="table-desc">Activity number to inspect</td>
     </tr>
   </tbody>
 </table>
@@ -1183,36 +1183,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule get</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule get</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule get</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule get</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1248,42 +1248,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--due-only</code></td>
+      <td><span class="table-key"><code>--due-only</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Show only activities that are currently due</td>
+      <td class="table-desc">Show only activities that are currently due</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1320,54 +1320,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--reason</code></td>
+      <td><span class="table-key"><code>--reason</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Short note stored with the pause and shown by <code>blowhorn schedule status</code></td>
+      <td class="table-desc">Short note stored with the pause and shown by <code>blowhorn schedule status</code></td>
     </tr>
     <tr>
-      <td><code>--all</code></td>
+      <td><span class="table-key"><code>--all</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Pause every machine sharing this store, not just this one: no machine claims an activity until <code>blowhorn schedule resume --all</code>. Recorded in the store with who paused it and why, so every machine reports the same reason. Without this flag the pause is this machine only</td>
+      <td class="table-desc">Pause every machine sharing this store, not just this one: no machine claims an activity until <code>blowhorn schedule resume --all</code>. Recorded in the store with who paused it and why, so every machine reports the same reason. Without this flag the pause is this machine only</td>
     </tr>
     <tr>
-      <td><code>--activity</code></td>
+      <td><span class="table-key"><code>--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Pause one scheduled activity instead of a whole machine: that job is claimed by nobody until <code>blowhorn schedule resume --activity N</code>, and every other activity keeps running everywhere. Distinct from setting the activity's Enabled to no, which is an editorial state with no reason and no intent to resume</td>
+      <td class="table-desc">Pause one scheduled activity instead of a whole machine: that job is claimed by nobody until <code>blowhorn schedule resume --activity N</code>, and every other activity keeps running everywhere. Distinct from setting the activity's Enabled to no, which is an editorial state with no reason and no intent to resume</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule pause</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule pause</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule pause</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule pause</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1405,48 +1405,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--all</code></td>
+      <td><span class="table-key"><code>--all</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Lift the pause every machine sharing this store honours, the one <code>blowhorn schedule pause --all</code> set. This machine's own pause and any paused action stay as they are</td>
+      <td class="table-desc">Lift the pause every machine sharing this store honours, the one <code>blowhorn schedule pause --all</code> set. This machine's own pause and any paused action stay as they are</td>
     </tr>
     <tr>
-      <td><code>--activity</code></td>
+      <td><span class="table-key"><code>--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Let one held scheduled activity be claimed again, on every machine, the one <code>blowhorn schedule pause --activity N</code> held. Every other scope stays as it is</td>
+      <td class="table-desc">Let one held scheduled activity be claimed again, on every machine, the one <code>blowhorn schedule pause --activity N</code> held. Every other scope stays as it is</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule resume</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule resume</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule resume</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule resume</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1484,36 +1484,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule status</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule status</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule status</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule status</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1549,54 +1549,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--limit</code></td>
+      <td><span class="table-key"><code>--limit</code></span></td>
       <td>integer</td>
       <td><code>0</code></td>
-      <td>Maximum number of due activities to process; 0 means no limit</td>
+      <td class="table-desc">Maximum number of due activities to process; 0 means no limit</td>
     </tr>
     <tr>
-      <td><code>--ignore-pause</code></td>
+      <td><span class="table-key"><code>--ignore-pause</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run even while <code>blowhorn schedule pause</code> is in effect; without it a paused scheduler claims nothing</td>
+      <td class="table-desc">Run even while <code>blowhorn schedule pause</code> is in effect; without it a paused scheduler claims nothing</td>
     </tr>
     <tr>
-      <td><code>--ignore-quiet-hours</code></td>
+      <td><span class="table-key"><code>--ignore-quiet-hours</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run even inside the quiet hours (defaults.quiet_hours, or a profile's own Quiet Hours setting); without it a due activity inside the window is held until it ends</td>
+      <td class="table-desc">Run even inside the quiet hours (defaults.quiet_hours, or a profile's own Quiet Hours setting); without it a due activity inside the window is held until it ends</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace handed to every action <code>blowhorn schedule tick</code> runs in-process this pass -- the random delays between that action's browser or API steps: a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace handed to every action <code>blowhorn schedule tick</code> runs in-process this pass -- the random delays between that action's browser or API steps: a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1634,16 +1634,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>no</td>
-      <td>Activity number to execute</td>
+      <td class="table-desc">Activity number to execute</td>
     </tr>
   </tbody>
 </table>
@@ -1653,60 +1653,60 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--payload-stdin</code></td>
+      <td><span class="table-key"><code>--payload-stdin</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Dry fire one routine that is not saved: read one schedule row's values as JSON on stdin (the fields <code>schedule upsert</code> takes, naming one Command, Profile and Platform) and walk it through the dry run as far as the action stops, printing each stage as it is reached. Needs <code>--dry-run</code>; no activity number is given, and <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no schedule row, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
+      <td class="table-desc">Dry fire one routine that is not saved: read one schedule row's values as JSON on stdin (the fields <code>schedule upsert</code> takes, naming one Command, Profile and Platform) and walk it through the dry run as far as the action stops, printing each stage as it is reached. Needs <code>--dry-run</code>; no activity number is given, and <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no schedule row, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
     </tr>
     <tr>
-      <td><code>--ignore-pause</code></td>
+      <td><span class="table-key"><code>--ignore-pause</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run even while <code>blowhorn schedule pause</code> is in effect; without it a paused scheduler claims nothing</td>
+      <td class="table-desc">Run even while <code>blowhorn schedule pause</code> is in effect; without it a paused scheduler claims nothing</td>
     </tr>
     <tr>
-      <td><code>--ignore-quiet-hours</code></td>
+      <td><span class="table-key"><code>--ignore-quiet-hours</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run even inside the quiet hours (defaults.quiet_hours, or a profile's own Quiet Hours setting); without it a due activity inside the window is held until it ends</td>
+      <td class="table-desc">Run even inside the quiet hours (defaults.quiet_hours, or a profile's own Quiet Hours setting); without it a due activity inside the window is held until it ends</td>
     </tr>
     <tr>
-      <td><code>--ignore-risk</code></td>
+      <td><span class="table-key"><code>--ignore-risk</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies</td>
+      <td class="table-desc">Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace handed to every action <code>blowhorn schedule trigger-now</code> runs in-process this pass -- the random delays between that action's browser or API steps: a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace handed to every action <code>blowhorn schedule trigger-now</code> runs in-process this pass -- the random delays between that action's browser or API steps: a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1745,54 +1745,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--payload</code></td>
+      <td><span class="table-key"><code>--payload</code></span></td>
       <td>string</td>
       <td></td>
-      <td>JSON object representing scheduled action fields</td>
+      <td class="table-desc">JSON object representing scheduled action fields</td>
     </tr>
     <tr>
-      <td><code>--activity</code></td>
+      <td><span class="table-key"><code>--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Activity number to update; omit to create a new activity</td>
+      <td class="table-desc">Activity number to update; omit to create a new activity</td>
     </tr>
     <tr>
-      <td><code>--expected-fingerprint</code></td>
+      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Reject the write if the current activity fingerprint no longer matches</td>
+      <td class="table-desc">Reject the write if the current activity fingerprint no longer matches</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule upsert</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule upsert</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule upsert</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule upsert</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1830,36 +1830,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule validate</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule validate</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule validate</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule validate</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1895,16 +1895,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>The scheduled action's number to explain (the same number <code>blowhorn schedule list</code> prints)</td>
+      <td class="table-desc">The scheduled action's number to explain (the same number <code>blowhorn schedule list</code> prints)</td>
     </tr>
   </tbody>
 </table>
@@ -1914,36 +1914,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule why</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule why</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn schedule why</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule why</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

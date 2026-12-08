@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -713,54 +713,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--older-than</code></td>
+      <td><span class="table-key"><code>--older-than</code></span></td>
       <td>integer</td>
       <td><code>21</code></td>
-      <td>Minimum days an invitation must have been pending to be eligible. LinkedIn renders only relative ages, and one worded in a way Blowhorn cannot read is always kept and reported under Unreadable.</td>
+      <td class="table-desc">Minimum days an invitation must have been pending to be eligible. LinkedIn renders only relative ages, and one worded in a way Blowhorn cannot read is always kept and reported under Unreadable.</td>
     </tr>
     <tr>
-      <td><code>--limit</code></td>
+      <td><span class="table-key"><code>--limit</code></span></td>
       <td>integer</td>
       <td><code>20</code></td>
-      <td>Maximum withdrawals confirmed in one run. A click is not a withdrawal: only a card confirmed gone from the sent list counts. 0 means withdraw nothing.</td>
+      <td class="table-desc">Maximum withdrawals confirmed in one run. A click is not a withdrawal: only a card confirmed gone from the sent list counts. 0 means withdraw nothing.</td>
     </tr>
     <tr>
-      <td><code>--apply</code></td>
+      <td><span class="table-key"><code>--apply</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Actually withdraw. Without it the run clicks nothing and only lists what it would withdraw. LinkedIn blocks resending to a withdrawn person for up to 3 weeks, so this is not reversible; <code>--dry-run</code> overrides this flag.</td>
+      <td class="table-desc">Actually withdraw. Without it the run clicks nothing and only lists what it would withdraw. LinkedIn blocks resending to a withdrawn person for up to 3 weeks, so this is not reversible; <code>--dry-run</code> overrides this flag.</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn withdraw</code>. One of: linkedin, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn withdraw</code>. One of: linkedin, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the random delays between <code>blowhorn withdraw</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the random delays between <code>blowhorn withdraw</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

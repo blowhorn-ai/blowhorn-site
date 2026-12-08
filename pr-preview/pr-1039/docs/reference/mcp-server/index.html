@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -876,34 +876,34 @@ launcher beside it unless the client already set <code>BLOWHORN_MCP_CLI</code>.<
 <table>
   <thead>
     <tr>
-      <th scope="col">Fact</th>
-      <th scope="col">With the app</th>
+      <th scope="col"><span class="table-key">Fact</span></th>
+      <th scope="col" class="table-desc">With the app</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>App launcher</td>
-      <td><code>/Users/&lt;you&gt;/.local/bin/blowhorn-mcp</code> (1.61.0 or later). Clients do not use this.</td>
+      <td><span class="table-key">App launcher</span></td>
+      <td class="table-desc"><code>/Users/&lt;you&gt;/.local/bin/blowhorn-mcp</code> (1.61.0 or later). Clients do not use this.</td>
     </tr>
     <tr>
-      <td>Server</td>
-      <td><code>/Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn mcp-server</code></td>
+      <td><span class="table-key">Server</span></td>
+      <td class="table-desc"><code>/Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn mcp-server</code></td>
     </tr>
     <tr>
-      <td><code>blowhorn</code> command</td>
-      <td><code>~/.local/bin/blowhorn</code>, rewritten by the app each time it opens</td>
+      <td><span class="table-key"><code>blowhorn</code> command</span></td>
+      <td class="table-desc"><code>~/.local/bin/blowhorn</code>, rewritten by the app each time it opens</td>
     </tr>
     <tr>
-      <td>Config file the tools read</td>
-      <td><code>~/Library/Application Support/Blowhorn/home/.blowhorn.yaml</code>, the app's own home, not a <code>.blowhorn.yaml</code> in the client's working directory</td>
+      <td><span class="table-key">Config file the tools read</span></td>
+      <td class="table-desc"><code>~/Library/Application Support/Blowhorn/home/.blowhorn.yaml</code>, the app's own home, not a <code>.blowhorn.yaml</code> in the client's working directory</td>
     </tr>
     <tr>
-      <td>Tool list</td>
-      <td>Follows the app's version; updating the app updates the tools</td>
+      <td><span class="table-key">Tool list</span></td>
+      <td class="table-desc">Follows the app's version; updating the app updates the tools</td>
     </tr>
     <tr>
-      <td>A moved app</td>
-      <td>The <code>~/.local/bin</code> commands find the app again on their own.</td>
+      <td><span class="table-key">A moved app</span></td>
+      <td class="table-desc">The <code>~/.local/bin</code> commands find the app again on their own.</td>
     </tr>
   </tbody>
 </table>
@@ -916,56 +916,56 @@ the app's home rather than the client's directory.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Environment</th>
-      <th scope="col">What it does</th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--schema PATH</code></td>
+      <td><span class="table-key"><code>--schema PATH</code></span></td>
       <td><code>BLOWHORN_MCP_OPENAPI</code></td>
-      <td>The OpenAPI bundle to load.</td>
+      <td class="table-desc">The OpenAPI bundle to load.</td>
     </tr>
     <tr>
-      <td><code>--cli PATH</code></td>
+      <td><span class="table-key"><code>--cli PATH</code></span></td>
       <td><code>BLOWHORN_MCP_CLI</code></td>
-      <td>The <code>blowhorn</code> executable each tool call runs.</td>
+      <td class="table-desc">The <code>blowhorn</code> executable each tool call runs.</td>
     </tr>
     <tr>
-      <td><code>--timeout SECONDS</code></td>
+      <td><span class="table-key"><code>--timeout SECONDS</code></span></td>
       <td><code>BLOWHORN_MCP_TIMEOUT</code></td>
-      <td>How long one tool call may run. Default 600.</td>
+      <td class="table-desc">How long one tool call may run. Default 600.</td>
     </tr>
     <tr>
-      <td><code>--transport stdio</code></td>
+      <td><span class="table-key"><code>--transport stdio</code></span></td>
       <td></td>
-      <td>The only transport served. <code>http</code> refuses at startup.</td>
+      <td class="table-desc">The only transport served. <code>http</code> refuses at startup.</td>
     </tr>
     <tr>
-      <td><code>--allow-hidden-tool NAME</code></td>
+      <td><span class="table-key"><code>--allow-hidden-tool NAME</code></span></td>
       <td><code>BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS</code></td>
-      <td>Serve one <a href="#hidden-tools">hidden tool</a> by name. The flag repeats; the variable takes a comma-separated list; the two combine.</td>
+      <td class="table-desc">Serve one <a href="#hidden-tools">hidden tool</a> by name. The flag repeats; the variable takes a comma-separated list; the two combine.</td>
     </tr>
     <tr>
-      <td><code>--metrics-port PORT</code></td>
+      <td><span class="table-key"><code>--metrics-port PORT</code></span></td>
       <td><code>BLOWHORN_MCP_METRICS_PORT</code></td>
-      <td>Serve <a href="#metrics">metrics</a> on <code>http://127.0.0.1:PORT/metrics</code>. Off when neither is set; the flag wins over the variable. <code>0</code> picks a free port.</td>
+      <td class="table-desc">Serve <a href="#metrics">metrics</a> on <code>http://127.0.0.1:PORT/metrics</code>. Off when neither is set; the flag wins over the variable. <code>0</code> picks a free port.</td>
     </tr>
     <tr>
-      <td><code>--list-tools</code></td>
+      <td><span class="table-key"><code>--list-tools</code></span></td>
       <td></td>
-      <td>Print the tool list as JSON and exit.</td>
+      <td class="table-desc">Print the tool list as JSON and exit.</td>
     </tr>
     <tr>
-      <td><code>--check-coverage</code></td>
+      <td><span class="table-key"><code>--check-coverage</code></span></td>
       <td></td>
-      <td>Check the tool list and its output schemas cover the bundle and exit.</td>
+      <td class="table-desc">Check the tool list and its output schemas cover the bundle and exit.</td>
     </tr>
     <tr>
-      <td><code>--version</code></td>
+      <td><span class="table-key"><code>--version</code></span></td>
       <td></td>
-      <td>Print the Blowhorn version and exit.</td>
+      <td class="table-desc">Print the Blowhorn version and exit.</td>
     </tr>
   </tbody>
 </table>
@@ -1040,35 +1040,35 @@ reports its exit code and its (redacted) error, never the argv it ran.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Hint</th>
+      <th scope="col"><span class="table-key">Hint</span></th>
       <th scope="col">Read-only tool</th>
-      <th scope="col">Additive tool</th>
+      <th scope="col" class="table-desc">Additive tool</th>
       <th scope="col">Destructive tool</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>readOnlyHint</code></td>
+      <td><span class="table-key"><code>readOnlyHint</code></span></td>
       <td>true</td>
-      <td>false</td>
+      <td class="table-desc">false</td>
       <td>false</td>
     </tr>
     <tr>
-      <td><code>destructiveHint</code></td>
+      <td><span class="table-key"><code>destructiveHint</code></span></td>
       <td>false</td>
-      <td>false</td>
+      <td class="table-desc">false</td>
       <td>true</td>
     </tr>
     <tr>
-      <td><code>idempotentHint</code></td>
+      <td><span class="table-key"><code>idempotentHint</code></span></td>
       <td>true</td>
-      <td>false</td>
+      <td class="table-desc">false</td>
       <td>false</td>
     </tr>
     <tr>
-      <td><code>openWorldHint</code></td>
+      <td><span class="table-key"><code>openWorldHint</code></span></td>
       <td>false</td>
-      <td>true</td>
+      <td class="table-desc">true</td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1187,41 +1187,41 @@ sends <code>User-Agent: blowhorn-cli/&lt;version&gt;</code> and no <code>Cookie<
 <table>
   <thead>
     <tr>
-      <th scope="col">Step</th>
+      <th scope="col"><span class="table-key">Step</span></th>
       <th scope="col">Request</th>
-      <th scope="col">Success</th>
+      <th scope="col" class="table-desc">Success</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Challenge</td>
+      <td><span class="table-key">Challenge</span></td>
       <td><code>POST /api/identity/signup-challenges</code></td>
-      <td><code>201</code></td>
+      <td class="table-desc"><code>201</code></td>
     </tr>
     <tr>
-      <td>Create</td>
+      <td><span class="table-key">Create</span></td>
       <td><code>POST /api/identity/signups</code></td>
-      <td><code>202</code>, returns the signup id</td>
+      <td class="table-desc"><code>202</code>, returns the signup id</td>
     </tr>
     <tr>
-      <td>Verify, on the same computer</td>
+      <td><span class="table-key">Verify, on the same computer</span></td>
       <td><code>POST /api/identity/signups/{id}/verify</code></td>
-      <td><code>201</code> and a token. A <code>202</code> means provisioning, and is retried.</td>
+      <td class="table-desc"><code>201</code> and a token. A <code>202</code> means provisioning, and is retried.</td>
     </tr>
     <tr>
-      <td>Resend</td>
+      <td><span class="table-key">Resend</span></td>
       <td><code>POST /api/identity/signups/{id}/resend-code</code></td>
-      <td><code>202</code>. Honor <code>verification.resendAvailableAt</code> (about 60 seconds), and use the newest code.</td>
+      <td class="table-desc"><code>202</code>. Honor <code>verification.resendAvailableAt</code> (about 60 seconds), and use the newest code.</td>
     </tr>
     <tr>
-      <td>After verify</td>
+      <td><span class="table-key">After verify</span></td>
       <td><code>GET /api/identity/users/profile</code>, or <code>blowhorn auth status --json</code></td>
-      <td><code>200</code>. Calls use <code>Authorization: Bearer</code>.</td>
+      <td class="table-desc"><code>200</code>. Calls use <code>Authorization: Bearer</code>.</td>
     </tr>
     <tr>
-      <td>Tear down</td>
+      <td><span class="table-key">Tear down</span></td>
       <td><code>DELETE /api/identity/users/self</code></td>
-      <td><code>204</code>. There is no CLI delete command yet. After that, the token returns <code>401</code>.</td>
+      <td class="table-desc"><code>204</code>. There is no CLI delete command yet. After that, the token returns <code>401</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -1284,34 +1284,34 @@ does not match, the result is an error as described below.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Case</th>
-      <th scope="col">Result</th>
+      <th scope="col"><span class="table-key">Case</span></th>
+      <th scope="col" class="table-desc">Result</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Output conforms</td>
-      <td><code>isError</code> false, the JSON as text and as <code>structuredContent</code>.</td>
+      <td><span class="table-key">Output conforms</span></td>
+      <td class="table-desc"><code>isError</code> false, the JSON as text and as <code>structuredContent</code>.</td>
     </tr>
     <tr>
-      <td>Output is a JSON Lines stream whose final document conforms</td>
-      <td><code>isError</code> false, the final document as <code>structuredContent</code>, every line as text.</td>
+      <td><span class="table-key">Output is a JSON Lines stream whose final document conforms</span></td>
+      <td class="table-desc"><code>isError</code> false, the final document as <code>structuredContent</code>, every line as text.</td>
     </tr>
     <tr>
-      <td>Output is neither one JSON document nor a JSON Lines stream</td>
-      <td><code>isError</code> true, no <code>structuredContent</code>. The first text item says the output did not match the tool's <code>outputSchema</code> and why; the second holds the redacted output.</td>
+      <td><span class="table-key">Output is neither one JSON document nor a JSON Lines stream</span></td>
+      <td class="table-desc"><code>isError</code> true, no <code>structuredContent</code>. The first text item says the output did not match the tool's <code>outputSchema</code> and why; the second holds the redacted output.</td>
     </tr>
     <tr>
-      <td>Output is JSON but does not conform</td>
-      <td><code>isError</code> true, no <code>structuredContent</code>. The first text item lists each mismatch as a path and a reason (for example <code>$.argv[1]: expected string</code>); the second holds the redacted JSON.</td>
+      <td><span class="table-key">Output is JSON but does not conform</span></td>
+      <td class="table-desc"><code>isError</code> true, no <code>structuredContent</code>. The first text item lists each mismatch as a path and a reason (for example <code>$.argv[1]: expected string</code>); the second holds the redacted JSON.</td>
     </tr>
     <tr>
-      <td>Output conforms, but only before redaction</td>
-      <td><code>isError</code> false, no <code>structuredContent</code>. The first text item is the redacted JSON; the second says that redaction made it stop matching, and where.</td>
+      <td><span class="table-key">Output conforms, but only before redaction</span></td>
+      <td class="table-desc"><code>isError</code> false, no <code>structuredContent</code>. The first text item is the redacted JSON; the second says that redaction made it stop matching, and where.</td>
     </tr>
     <tr>
-      <td>Command exits nonzero, times out, or the call is refused</td>
-      <td>As before: <code>isError</code> true with the error text, no <code>structuredContent</code>.</td>
+      <td><span class="table-key">Command exits nonzero, times out, or the call is refused</span></td>
+      <td class="table-desc">As before: <code>isError</code> true with the error text, no <code>structuredContent</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -1355,42 +1355,42 @@ nothing else:</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Metric</th>
+      <th scope="col"><span class="table-key">Metric</span></th>
       <th scope="col">Type</th>
       <th scope="col">Labels</th>
-      <th scope="col">What it says</th>
+      <th scope="col" class="table-desc">What it says</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>blowhorn_mcp_active_sessions</code></td>
+      <td><span class="table-key"><code>blowhorn_mcp_active_sessions</code></span></td>
       <td>gauge</td>
       <td></td>
-      <td>1 while a stdio session is initialized and open, 0 before and after.</td>
+      <td class="table-desc">1 while a stdio session is initialized and open, 0 before and after.</td>
     </tr>
     <tr>
-      <td><code>blowhorn_mcp_errors_total</code></td>
+      <td><span class="table-key"><code>blowhorn_mcp_errors_total</code></span></td>
       <td>counter</td>
       <td><code>kind</code></td>
-      <td>Errors the server answered, by kind: protocol errors and failed or refused tool calls.</td>
+      <td class="table-desc">Errors the server answered, by kind: protocol errors and failed or refused tool calls.</td>
     </tr>
     <tr>
-      <td><code>blowhorn_mcp_server_info</code></td>
+      <td><span class="table-key"><code>blowhorn_mcp_server_info</code></span></td>
       <td>info</td>
       <td><code>version</code>, <code>transport</code></td>
-      <td>The running MCP server: its release version and transport.</td>
+      <td class="table-desc">The running MCP server: its release version and transport.</td>
     </tr>
     <tr>
-      <td><code>blowhorn_mcp_tool_call_duration_seconds</code></td>
+      <td><span class="table-key"><code>blowhorn_mcp_tool_call_duration_seconds</code></span></td>
       <td>histogram</td>
       <td><code>tool</code></td>
-      <td>Seconds each tools/call took to answer, the CLI subprocess included.</td>
+      <td class="table-desc">Seconds each tools/call took to answer, the CLI subprocess included.</td>
     </tr>
     <tr>
-      <td><code>blowhorn_mcp_tool_calls_total</code></td>
+      <td><span class="table-key"><code>blowhorn_mcp_tool_calls_total</code></span></td>
       <td>counter</td>
       <td><code>tool</code>, <code>outcome</code></td>
-      <td>tools/call requests answered, by tool and outcome.</td>
+      <td class="table-desc">tools/call requests answered, by tool and outcome.</td>
     </tr>
   </tbody>
 </table>
@@ -1469,38 +1469,38 @@ process instead and logs it on stderr.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Item</th>
-      <th scope="col">Behavior</th>
+      <th scope="col"><span class="table-key">Item</span></th>
+      <th scope="col" class="table-desc">Behavior</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Methods</td>
-      <td><code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code>. Notifications get no reply. Any other method, <code>resources/*</code> and <code>prompts/*</code> included, answers <code>-32601</code> (method not found).</td>
+      <td><span class="table-key">Methods</span></td>
+      <td class="table-desc"><code>initialize</code>, <code>ping</code>, <code>tools/list</code> and <code>tools/call</code>. Notifications get no reply. Any other method, <code>resources/*</code> and <code>prompts/*</code> included, answers <code>-32601</code> (method not found).</td>
     </tr>
     <tr>
-      <td>Batches</td>
-      <td>A JSON-RPC batch (an array) is refused with <code>-32600</code> (invalid request).</td>
+      <td><span class="table-key">Batches</span></td>
+      <td class="table-desc">A JSON-RPC batch (an array) is refused with <code>-32600</code> (invalid request).</td>
     </tr>
     <tr>
-      <td>Protocol versions</td>
-      <td><code>2024-11-05</code>, <code>2025-03-26</code>, <code>2025-06-18</code> and <code>2025-11-25</code>. A client asking for one of these gets it; any other request gets <code>2025-11-25</code>.</td>
+      <td><span class="table-key">Protocol versions</span></td>
+      <td class="table-desc"><code>2024-11-05</code>, <code>2025-03-26</code>, <code>2025-06-18</code> and <code>2025-11-25</code>. A client asking for one of these gets it; any other request gets <code>2025-11-25</code>.</td>
     </tr>
     <tr>
-      <td>Server info</td>
-      <td>Name <code>blowhorn-mcp</code>; version is the Blowhorn release.</td>
+      <td><span class="table-key">Server info</span></td>
+      <td class="table-desc">Name <code>blowhorn-mcp</code>; version is the Blowhorn release.</td>
     </tr>
     <tr>
-      <td>Annotations</td>
-      <td>Each tool's four hints come from its operation's <code>x-mcp</code> in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose <code>x-mcp</code> says <code>readOnly</code>: <code>readOnlyHint</code> and <code>idempotentHint</code> true, <code>destructiveHint</code> and <code>openWorldHint</code> false. Any other tool: <code>readOnlyHint</code> and <code>idempotentHint</code> false, <code>openWorldHint</code> true, and <code>destructiveHint</code> true only when <code>x-mcp</code> also says <code>destructive</code>; see <a href="#destructive-and-additive-tools">Destructive and additive tools</a>. A tool with <code>expose</code> false is no tool unless it is <a href="#hidden-tools">opted in</a>; one with no <code>x-mcp</code>, or one that does not match <code>McpOperation</code>, stops the server from starting.</td>
+      <td><span class="table-key">Annotations</span></td>
+      <td class="table-desc">Each tool's four hints come from its operation's <code>x-mcp</code> in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose <code>x-mcp</code> says <code>readOnly</code>: <code>readOnlyHint</code> and <code>idempotentHint</code> true, <code>destructiveHint</code> and <code>openWorldHint</code> false. Any other tool: <code>readOnlyHint</code> and <code>idempotentHint</code> false, <code>openWorldHint</code> true, and <code>destructiveHint</code> true only when <code>x-mcp</code> also says <code>destructive</code>; see <a href="#destructive-and-additive-tools">Destructive and additive tools</a>. A tool with <code>expose</code> false is no tool unless it is <a href="#hidden-tools">opted in</a>; one with no <code>x-mcp</code>, or one that does not match <code>McpOperation</code>, stops the server from starting.</td>
     </tr>
     <tr>
-      <td>Results</td>
-      <td>A text content item with the command's output; a <code>--json</code> command's output is the JSON text. A session on <code>2025-06-18</code> or later also gets <code>outputSchema</code> on each JSON tool and <code>structuredContent</code> in its results; see <a href="#structured-output">Structured output</a>.</td>
+      <td><span class="table-key">Results</span></td>
+      <td class="table-desc">A text content item with the command's output; a <code>--json</code> command's output is the JSON text. A session on <code>2025-06-18</code> or later also gets <code>outputSchema</code> on each JSON tool and <code>structuredContent</code> in its results; see <a href="#structured-output">Structured output</a>.</td>
     </tr>
     <tr>
-      <td>Errors</td>
-      <td>A command that exits nonzero returns <code>isError</code> true with its exit code and its stderr (or stdout), redacted and cut to 4000 characters. A command that runs past the timeout returns <code>isError</code> true with a timed-out message only, no exit code or output. An unknown tool name also returns <code>isError</code> true, not a protocol error.</td>
+      <td><span class="table-key">Errors</span></td>
+      <td class="table-desc">A command that exits nonzero returns <code>isError</code> true with its exit code and its stderr (or stdout), redacted and cut to 4000 characters. A command that runs past the timeout returns <code>isError</code> true with a timed-out message only, no exit code or output. An unknown tool name also returns <code>isError</code> true, not a protocol error.</td>
     </tr>
   </tbody>
 </table>
@@ -1650,42 +1650,42 @@ caller):</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Limit</th>
-      <th scope="col">Default</th>
+      <th scope="col"><span class="table-key">Limit</span></th>
+      <th scope="col" class="table-desc">Default</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Content types</td>
-      <td><code>image/png</code>, <code>image/jpeg</code>, <code>image/gif</code>, <code>image/webp</code>, <code>image/heic</code>, <code>video/mp4</code>, <code>video/quicktime</code>, <code>video/webm</code></td>
+      <td><span class="table-key">Content types</span></td>
+      <td class="table-desc"><code>image/png</code>, <code>image/jpeg</code>, <code>image/gif</code>, <code>image/webp</code>, <code>image/heic</code>, <code>video/mp4</code>, <code>video/quicktime</code>, <code>video/webm</code></td>
     </tr>
     <tr>
-      <td>Largest image</td>
-      <td>20 MiB</td>
+      <td><span class="table-key">Largest image</span></td>
+      <td class="table-desc">20 MiB</td>
     </tr>
     <tr>
-      <td>Largest video</td>
-      <td>2 GiB (the schema also caps one <code>PUT</code> at 5 GiB)</td>
+      <td><span class="table-key">Largest video</span></td>
+      <td class="table-desc">2 GiB (the schema also caps one <code>PUT</code> at 5 GiB)</td>
     </tr>
     <tr>
-      <td>Upload window</td>
-      <td>86400 seconds from create</td>
+      <td><span class="table-key">Upload window</span></td>
+      <td class="table-desc">86400 seconds from create</td>
     </tr>
     <tr>
-      <td>Retention</td>
-      <td>30 days by default, 90 days at most</td>
+      <td><span class="table-key">Retention</span></td>
+      <td class="table-desc">30 days by default, 90 days at most</td>
     </tr>
     <tr>
-      <td>Storage per organization</td>
-      <td>50 GiB (<code>bytesLimit</code>; 0 means no limit). <code>bytesUsed</code> is <code>null</code> when it could not be measured, never a made-up 0</td>
+      <td><span class="table-key">Storage per organization</span></td>
+      <td class="table-desc">50 GiB (<code>bytesLimit</code>; 0 means no limit). <code>bytesUsed</code> is <code>null</code> when it could not be measured, never a made-up 0</td>
     </tr>
     <tr>
-      <td>Pending uploads</td>
-      <td>10 per OAuth client and 25 per user (0 means no cap)</td>
+      <td><span class="table-key">Pending uploads</span></td>
+      <td class="table-desc">10 per OAuth client and 25 per user (0 means no cap)</td>
     </tr>
     <tr>
-      <td>Request rate (<code>media_assets</code>)</td>
-      <td>10 requests per second, burst 200</td>
+      <td><span class="table-key">Request rate (<code>media_assets</code>)</span></td>
+      <td class="table-desc">10 requests per second, burst 200</td>
     </tr>
   </tbody>
 </table>
@@ -1698,76 +1698,76 @@ caller):</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Code</th>
+      <th scope="col"><span class="table-key">Code</span></th>
       <th scope="col">HTTP</th>
-      <th scope="col">Meaning</th>
+      <th scope="col" class="table-desc">Meaning</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>meshery_cloud-3870</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3870</code></span></td>
       <td>400</td>
-      <td>The id in the path is not a UUID</td>
+      <td class="table-desc">The id in the path is not a UUID</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3871</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3871</code></span></td>
       <td>400</td>
-      <td>Invalid payload, including several Drive connections with none named</td>
+      <td class="table-desc">Invalid payload, including several Drive connections with none named</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3872</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3872</code></span></td>
       <td>404</td>
-      <td>Not found, or the caller is not a member of the organization</td>
+      <td class="table-desc">Not found, or the caller is not a member of the organization</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3873</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3873</code></span></td>
       <td>409</td>
-      <td>The upload would exceed <code>bytesLimit</code></td>
+      <td class="table-desc">The upload would exceed <code>bytesLimit</code></td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3874</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3874</code></span></td>
       <td>409</td>
-      <td>The asset's status does not accept the call</td>
+      <td class="table-desc">The asset's status does not accept the call</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3875</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3875</code></span></td>
       <td>409</td>
-      <td>Complete rejected the file for its size, type or checksum (the file is trashed)</td>
+      <td class="table-desc">Complete rejected the file for its size, type or checksum (the file is trashed)</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3876</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3876</code></span></td>
       <td>502</td>
-      <td>Google Drive refused or failed</td>
+      <td class="table-desc">Google Drive refused or failed</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3877</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3877</code></span></td>
       <td>403</td>
-      <td>The content URL signature is bad or has lapsed</td>
+      <td class="table-desc">The content URL signature is bad or has lapsed</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3878</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3878</code></span></td>
       <td>500</td>
-      <td>A database, key or <code>SERVER_BASE_URL</code> failure</td>
+      <td class="table-desc">A database, key or <code>SERVER_BASE_URL</code> failure</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3879</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3879</code></span></td>
       <td>400</td>
-      <td>A <code>mediaAssetIds</code> entry is not a live <code>ready</code> asset of the organization</td>
+      <td class="table-desc">A <code>mediaAssetIds</code> entry is not a live <code>ready</code> asset of the organization</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3880</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3880</code></span></td>
       <td>404</td>
-      <td><code>connectionId</code> is not the caller's live Drive connection, or none was named and the caller has none</td>
+      <td class="table-desc"><code>connectionId</code> is not the caller's live Drive connection, or none was named and the caller has none</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3881</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3881</code></span></td>
       <td>409</td>
-      <td>Complete while the file is not in Drive yet: retry</td>
+      <td class="table-desc">Complete while the file is not in Drive yet: retry</td>
     </tr>
     <tr>
-      <td><code>meshery_cloud-3882</code></td>
+      <td><span class="table-key"><code>meshery_cloud-3882</code></span></td>
       <td>429</td>
-      <td>Too many pending uploads</td>
+      <td class="table-desc">Too many pending uploads</td>
     </tr>
   </tbody>
 </table>

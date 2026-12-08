@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -733,26 +733,26 @@ nothing else.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Field</th>
-      <th scope="col">What it holds</th>
+      <th scope="col"><span class="table-key">Field</span></th>
+      <th scope="col" class="table-desc">What it holds</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Blowhorn profile</td>
-      <td>the profile's id, the same on every computer and through a rename, and its name now</td>
+      <td><span class="table-key">Blowhorn profile</span></td>
+      <td class="table-desc">the profile's id, the same on every computer and through a rename, and its name now</td>
     </tr>
     <tr>
-      <td>Chrome profile</td>
-      <td>Chrome's folder name for it on this computer (<code>Default</code>, <code>Profile 3</code>), never a path, and the name Chrome showed for it when you mapped it</td>
+      <td><span class="table-key">Chrome profile</span></td>
+      <td class="table-desc">Chrome's folder name for it on this computer (<code>Default</code>, <code>Profile 3</code>), never a path, and the name Chrome showed for it when you mapped it</td>
     </tr>
     <tr>
-      <td>for</td>
-      <td>the platforms you mapped it <code>--for</code>; a mapping made without <code>--for</code> is the profile's default, for every platform no other mapping of the profile names</td>
+      <td><span class="table-key">for</span></td>
+      <td class="table-desc">the platforms you mapped it <code>--for</code>; a mapping made without <code>--for</code> is the profile's default, for every platform no other mapping of the profile names</td>
     </tr>
     <tr>
-      <td>mapped, changed</td>
-      <td>when you made the mapping and when it last changed, by this computer's clock</td>
+      <td><span class="table-key">mapped, changed</span></td>
+      <td class="table-desc">when you made the mapping and when it last changed, by this computer's clock</td>
     </tr>
   </tbody>
 </table>
@@ -802,22 +802,22 @@ reached, the command still does what you asked and prints one line starting
 <table>
   <thead>
     <tr>
-      <th scope="col">Your account says</th>
-      <th scope="col">Meaning</th>
+      <th scope="col"><span class="table-key">Your account says</span></th>
+      <th scope="col" class="table-desc">Meaning</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>reported</td>
-      <td>the last list held at least one mapping</td>
+      <td><span class="table-key">reported</span></td>
+      <td class="table-desc">the last list held at least one mapping</td>
     </tr>
     <tr>
-      <td>cleared</td>
-      <td>the last list was empty: every mapping was removed, at the time it records</td>
+      <td><span class="table-key">cleared</span></td>
+      <td class="table-desc">the last list was empty: every mapping was removed, at the time it records</td>
     </tr>
     <tr>
-      <td>not reported</td>
-      <td>this computer never sent a list (it predates this, or never mapped anything)</td>
+      <td><span class="table-key">not reported</span></td>
+      <td class="table-desc">this computer never sent a list (it predates this, or never mapped anything)</td>
     </tr>
   </tbody>
 </table>
@@ -832,41 +832,41 @@ trusting a list to be yours because it was asked for.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">This computer</th>
+      <th scope="col"><span class="table-key">This computer</span></th>
       <th scope="col">Your account</th>
-      <th scope="col">Result</th>
+      <th scope="col" class="table-desc">Result</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>any</td>
+      <td><span class="table-key">any</span></td>
       <td>not reported</td>
-      <td>this computer's mappings are kept and sent</td>
+      <td class="table-desc">this computer's mappings are kept and sent</td>
     </tr>
     <tr>
-      <td>same mappings</td>
+      <td><span class="table-key">same mappings</span></td>
       <td>reported or cleared</td>
-      <td>nothing changes, and nothing is said</td>
+      <td class="table-desc">nothing changes, and nothing is said</td>
     </tr>
     <tr>
-      <td>no mapping file</td>
+      <td><span class="table-key">no mapping file</span></td>
       <td>reported</td>
-      <td>the mappings are rebuilt here</td>
+      <td class="table-desc">the mappings are rebuilt here</td>
     </tr>
     <tr>
-      <td>mapping file changed after the last list</td>
+      <td><span class="table-key">mapping file changed after the last list</span></td>
       <td>reported or cleared</td>
-      <td>this computer's are kept and sent</td>
+      <td class="table-desc">this computer's are kept and sent</td>
     </tr>
     <tr>
-      <td>mapping file older than the last list</td>
+      <td><span class="table-key">mapping file older than the last list</span></td>
       <td>reported</td>
-      <td>the file is rewritten from your account's list</td>
+      <td class="table-desc">the file is rewritten from your account's list</td>
     </tr>
     <tr>
-      <td>mapping file older than the last list</td>
+      <td><span class="table-key">mapping file older than the last list</span></td>
       <td>cleared</td>
-      <td>this computer's mappings are removed, as you cleared them</td>
+      <td class="table-desc">this computer's mappings are removed, as you cleared them</td>
     </tr>
   </tbody>
 </table>

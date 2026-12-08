@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -714,26 +714,26 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-storage-connect"><code>storage connect</code></a></td>
-      <td>Connect a Google Drive account: open your Blowhorn account's Google Drive page in your</td>
+      <td><span class="table-key"><a href="#blowhorn-storage-connect"><code>storage connect</code></a></span></td>
+      <td class="table-desc">Connect a Google Drive account: open your Blowhorn account's Google Drive page in your</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-storage-disconnect"><code>storage disconnect</code></a></td>
-      <td>Disconnect one of your Google Drive connections, named by its id: your Blowhorn account</td>
+      <td><span class="table-key"><a href="#blowhorn-storage-disconnect"><code>storage disconnect</code></a></span></td>
+      <td class="table-desc">Disconnect one of your Google Drive connections, named by its id: your Blowhorn account</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-storage-list"><code>storage list</code></a></td>
-      <td>List your Google Drive connections in your Blowhorn account, by email.</td>
+      <td><span class="table-key"><a href="#blowhorn-storage-list"><code>storage list</code></a></span></td>
+      <td class="table-desc">List your Google Drive connections in your Blowhorn account, by email.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-storage-rename"><code>storage rename</code></a></td>
-      <td>Rename one of your Google Drive connections, named by its id (as storage list prints</td>
+      <td><span class="table-key"><a href="#blowhorn-storage-rename"><code>storage rename</code></a></span></td>
+      <td class="table-desc">Rename one of your Google Drive connections, named by its id (as storage list prints</td>
     </tr>
   </tbody>
 </table>
@@ -752,16 +752,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>kind</code></td>
+      <td><span class="table-key"><code>kind</code></span></td>
       <td>yes</td>
-      <td>The storage to connect: gdrive (Google Drive), the one kind Blowhorn connects today</td>
+      <td class="table-desc">The storage to connect: gdrive (Google Drive), the one kind Blowhorn connects today</td>
     </tr>
   </tbody>
 </table>
@@ -771,48 +771,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--no-browser</code></td>
+      <td><span class="table-key"><code>--no-browser</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the address instead of opening the browser</td>
+      <td class="table-desc">Print the address instead of opening the browser</td>
     </tr>
     <tr>
-      <td><code>--wait</code></td>
+      <td><span class="table-key"><code>--wait</code></span></td>
       <td>integer</td>
       <td><code>0</code></td>
-      <td>Wait up to SECONDS (0 to 1800) for the connection, checking every 2 seconds; 0, the default, does not wait</td>
+      <td class="table-desc">Wait up to SECONDS (0 to 1800) for the connection, checking every 2 seconds; 0, the default, does not wait</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage connect</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage connect</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage connect</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage connect</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -848,16 +848,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>ID</code></td>
+      <td><span class="table-key"><code>ID</code></span></td>
       <td>yes</td>
-      <td>The connection's id, as storage list prints it</td>
+      <td class="table-desc">The connection's id, as storage list prints it</td>
     </tr>
   </tbody>
 </table>
@@ -867,42 +867,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--yes</code></td>
+      <td><span class="table-key"><code>--yes</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Confirm the disconnect; without it the command refuses and exits 1</td>
+      <td class="table-desc">Confirm the disconnect; without it the command refuses and exits 1</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage disconnect</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage disconnect</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage disconnect</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage disconnect</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -938,36 +938,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1003,21 +1003,21 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>ID</code></td>
+      <td><span class="table-key"><code>ID</code></span></td>
       <td>yes</td>
-      <td>The connection's id, as storage list prints it</td>
+      <td class="table-desc">The connection's id, as storage list prints it</td>
     </tr>
     <tr>
-      <td><code>name</code></td>
+      <td><span class="table-key"><code>name</code></span></td>
       <td>yes</td>
-      <td>The connection's new name (1 to 255 characters)</td>
+      <td class="table-desc">The connection's new name (1 to 255 characters)</td>
     </tr>
   </tbody>
 </table>
@@ -1027,36 +1027,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn storage</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage rename</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage rename</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn storage rename</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn storage rename</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

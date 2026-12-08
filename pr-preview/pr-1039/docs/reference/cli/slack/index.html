@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -716,34 +716,34 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-slack-delete"><code>slack delete</code></a></td>
-      <td>Delete a Slack message this profile sent with <code>blowhorn slack send</code> (chat.delete).</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-delete"><code>slack delete</code></a></span></td>
+      <td class="table-desc">Delete a Slack message this profile sent with <code>blowhorn slack send</code> (chat.delete).</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-slack-edit"><code>slack edit</code></a></td>
-      <td>Replace the text of a Slack message this profile sent with <code>blowhorn slack send</code> (chat.update).</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-edit"><code>slack edit</code></a></span></td>
+      <td class="table-desc">Replace the text of a Slack message this profile sent with <code>blowhorn slack send</code> (chat.update).</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-slack-profiles"><code>slack profiles</code></a></td>
-      <td>List every profile's captured Slack workspaces (or only the <code>--profile</code> names given), the credentials each holds (session, user-token, bot-token) and which one <code>--slack-auth</code> would use.</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-profiles"><code>slack profiles</code></a></span></td>
+      <td class="table-desc">List every profile's captured Slack workspaces (or only the <code>--profile</code> names given), the credentials each holds (session, user-token, bot-token) and which one <code>--slack-auth</code> would use.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-slack-react"><code>slack react</code></a></td>
-      <td>Add an emoji reaction to any Slack message as the profile (reactions.add), or take yours back with <code>--remove</code> (reactions.remove).</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-react"><code>slack react</code></a></span></td>
+      <td class="table-desc">Add an emoji reaction to any Slack message as the profile (reactions.add), or take yours back with <code>--remove</code> (reactions.remove).</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-slack-send"><code>slack send</code></a></td>
-      <td>Send one message to Slack as one profile, or as each of several (<code>--profile</code> a,b: one after another, each with its own idempotency key, ledger entry and result; one profile's failure never stops the...</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-send"><code>slack send</code></a></span></td>
+      <td class="table-desc">Send one message to Slack as one profile, or as each of several (<code>--profile</code> a,b: one after another, each with its own idempotency key, ledger entry and result; one profile's failure never stops the...</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-slack-whoami"><code>slack whoami</code></a></td>
-      <td>Ask Slack (auth.test) who a profile's Slack credential is in one workspace: user, user id and team, with the credential <code>--slack-auth</code> allowed and whether that was a fallback.</td>
+      <td><span class="table-key"><a href="#blowhorn-slack-whoami"><code>slack whoami</code></a></span></td>
+      <td class="table-desc">Ask Slack (auth.test) who a profile's Slack credential is in one workspace: user, user id and team, with the credential <code>--slack-auth</code> allowed and whether that was a fallback.</td>
     </tr>
   </tbody>
 </table>
@@ -762,66 +762,66 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--target</code></td>
+      <td><span class="table-key"><code>--target</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
+      <td class="table-desc">The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
     </tr>
     <tr>
-      <td><code>--channel</code></td>
+      <td><span class="table-key"><code>--channel</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
+      <td class="table-desc">The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
     </tr>
     <tr>
-      <td><code>--workspace</code></td>
+      <td><span class="table-key"><code>--workspace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
+      <td class="table-desc">The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
     </tr>
     <tr>
-      <td><code>--confirm</code></td>
+      <td><span class="table-key"><code>--confirm</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Actually send. Without it the command is a dry run that sends nothing</td>
+      <td class="table-desc">Actually send. Without it the command is a dry run that sends nothing</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the one random wait <code>blowhorn slack delete</code> takes: before each confirmed delete after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the one random wait <code>blowhorn slack delete</code> takes: before each confirmed delete after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -856,78 +856,78 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--target</code></td>
+      <td><span class="table-key"><code>--target</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
+      <td class="table-desc">The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
     </tr>
     <tr>
-      <td><code>--channel</code></td>
+      <td><span class="table-key"><code>--channel</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
+      <td class="table-desc">The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
     </tr>
     <tr>
-      <td><code>--workspace</code></td>
+      <td><span class="table-key"><code>--workspace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
+      <td class="table-desc">The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
     </tr>
     <tr>
-      <td><code>--confirm</code></td>
+      <td><span class="table-key"><code>--confirm</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Actually send. Without it the command is a dry run that sends nothing</td>
+      <td class="table-desc">Actually send. Without it the command is a dry run that sends nothing</td>
     </tr>
     <tr>
-      <td><code>--message</code></td>
+      <td><span class="table-key"><code>--message</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The message text, sent untouched (Slack mrkdwn included); <code>-</code> reads it from stdin</td>
+      <td class="table-desc">The message text, sent untouched (Slack mrkdwn included); <code>-</code> reads it from stdin</td>
     </tr>
     <tr>
-      <td><code>--file</code></td>
+      <td><span class="table-key"><code>--file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Read the message text from this file (<code>-</code> for stdin), sent untouched</td>
+      <td class="table-desc">Read the message text from this file (<code>-</code> for stdin), sent untouched</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the one random wait <code>blowhorn slack edit</code> takes: before each confirmed edit after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the one random wait <code>blowhorn slack edit</code> takes: before each confirmed edit after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -963,42 +963,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn slack profiles</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn slack profiles</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn slack profiles</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn slack profiles</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1034,78 +1034,78 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--target</code></td>
+      <td><span class="table-key"><code>--target</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
+      <td class="table-desc">The message: a Slack message link, or its ts with <code>--channel</code> and <code>--workspace</code></td>
     </tr>
     <tr>
-      <td><code>--channel</code></td>
+      <td><span class="table-key"><code>--channel</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
+      <td class="table-desc">The channel id (C…, D… or G…) when <code>--target</code> is a bare ts</td>
     </tr>
     <tr>
-      <td><code>--workspace</code></td>
+      <td><span class="table-key"><code>--workspace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
+      <td class="table-desc">The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
     </tr>
     <tr>
-      <td><code>--confirm</code></td>
+      <td><span class="table-key"><code>--confirm</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Actually send. Without it the command is a dry run that sends nothing</td>
+      <td class="table-desc">Actually send. Without it the command is a dry run that sends nothing</td>
     </tr>
     <tr>
-      <td><code>--emoji</code></td>
+      <td><span class="table-key"><code>--emoji</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The emoji name, with or without colons (white_check_mark, :+1:)</td>
+      <td class="table-desc">The emoji name, with or without colons (white_check_mark, :+1:)</td>
     </tr>
     <tr>
-      <td><code>--remove</code></td>
+      <td><span class="table-key"><code>--remove</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Take the reaction back (reactions.remove) instead of adding it</td>
+      <td class="table-desc">Take the reaction back (reactions.remove) instead of adding it</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the one random wait <code>blowhorn slack react</code> takes: before each confirmed reaction after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the one random wait <code>blowhorn slack react</code> takes: before each confirmed reaction after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1141,78 +1141,78 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--target</code></td>
+      <td><span class="table-key"><code>--target</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Where to send: a Slack message link (thread reply), a channel link (top-level post), or #channel, @user or a channel id with <code>--workspace</code></td>
+      <td class="table-desc">Where to send: a Slack message link (thread reply), a channel link (top-level post), or #channel, @user or a channel id with <code>--workspace</code></td>
     </tr>
     <tr>
-      <td><code>--workspace</code></td>
+      <td><span class="table-key"><code>--workspace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
+      <td class="table-desc">The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
     </tr>
     <tr>
-      <td><code>--message</code></td>
+      <td><span class="table-key"><code>--message</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The message text, sent untouched (Slack mrkdwn included); <code>-</code> reads it from stdin</td>
+      <td class="table-desc">The message text, sent untouched (Slack mrkdwn included); <code>-</code> reads it from stdin</td>
     </tr>
     <tr>
-      <td><code>--file</code></td>
+      <td><span class="table-key"><code>--file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Read the message text from this file (<code>-</code> for stdin), sent untouched</td>
+      <td class="table-desc">Read the message text from this file (<code>-</code> for stdin), sent untouched</td>
     </tr>
     <tr>
-      <td><code>--confirm</code></td>
+      <td><span class="table-key"><code>--confirm</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Actually send. Without it the command is a dry run that sends nothing</td>
+      <td class="table-desc">Actually send. Without it the command is a dry run that sends nothing</td>
     </tr>
     <tr>
-      <td><code>--idempotency-key</code></td>
+      <td><span class="table-key"><code>--idempotency-key</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The key this send is recorded under; a key already sent is replayed, never sent twice (default: derived from profile, workspace, channel, thread and text)</td>
+      <td class="table-desc">The key this send is recorded under; a key already sent is replayed, never sent twice (default: derived from profile, workspace, channel, thread and text)</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the one random wait <code>blowhorn slack send</code> takes: before each confirmed send after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the one random wait <code>blowhorn slack send</code> takes: before each confirmed send after the first when <code>--profile</code> names several profiles (a single profile, or a dry run, never waits): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1251,48 +1251,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--workspace</code></td>
+      <td><span class="table-key"><code>--workspace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
+      <td class="table-desc">The workspace host (e.g. mesheryio.slack.com) when <code>--target</code> does not name one; for whoami, which workspace to ask</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the result as JSON (no secrets)</td>
+      <td class="table-desc">Print the result as JSON (no secrets)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn slack</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn slack whoami</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn slack whoami</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn slack whoami</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn slack whoami</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

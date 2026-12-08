@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -759,26 +759,26 @@ sets:</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Field</th>
+      <th scope="col"><span class="table-key">Field</span></th>
       <th scope="col">Required</th>
-      <th scope="col">What it is</th>
+      <th scope="col" class="table-desc">What it is</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>name</code></td>
+      <td><span class="table-key"><code>name</code></span></td>
       <td>yes</td>
-      <td>Lowercase letters, digits, <code>-</code> or <code>_</code>, at most 64 characters, never <code>all</code>, and not a name another profile uses</td>
+      <td class="table-desc">Lowercase letters, digits, <code>-</code> or <code>_</code>, at most 64 characters, never <code>all</code>, and not a name another profile uses</td>
     </tr>
     <tr>
-      <td><code>description</code></td>
+      <td><span class="table-key"><code>description</code></span></td>
       <td>no</td>
-      <td>What the profile is for, at most 1000 characters</td>
+      <td class="table-desc">What the profile is for, at most 1000 characters</td>
     </tr>
     <tr>
-      <td><code>userId</code></td>
+      <td><span class="table-key"><code>userId</code></span></td>
       <td>no</td>
-      <td>The member the profile represents, as <code>blowhorn org members</code> lists them. Leave it out for a brand</td>
+      <td class="table-desc">The member the profile represents, as <code>blowhorn org members</code> lists them. Leave it out for a brand</td>
     </tr>
   </tbody>
 </table>
@@ -840,42 +840,42 @@ Chrome, and follower counts grant nothing.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Platform</th>
-      <th scope="col">Keys</th>
+      <th scope="col"><span class="table-key">Platform</span></th>
+      <th scope="col" class="table-desc">Keys</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>LinkedIn</td>
-      <td><code>LI_CHROME_SESSION</code>, or <code>LI_USERNAME</code> and <code>LI_PASSWORD</code></td>
+      <td><span class="table-key">LinkedIn</span></td>
+      <td class="table-desc"><code>LI_CHROME_SESSION</code>, or <code>LI_USERNAME</code> and <code>LI_PASSWORD</code></td>
     </tr>
     <tr>
-      <td>X</td>
-      <td><code>X_USERNAME</code> (password beside it for automated sign-in; <code>X_APP_KEY</code>, <code>X_APP_SECRET</code>, <code>X_ACCESS_TOKEN</code>, <code>X_ACCESS_SECRET</code> for the API)</td>
+      <td><span class="table-key">X</span></td>
+      <td class="table-desc"><code>X_USERNAME</code> (password beside it for automated sign-in; <code>X_APP_KEY</code>, <code>X_APP_SECRET</code>, <code>X_ACCESS_TOKEN</code>, <code>X_ACCESS_SECRET</code> for the API)</td>
     </tr>
     <tr>
-      <td>Reddit</td>
-      <td><code>RDDT_USERNAME</code> (password beside it for automated sign-in; <code>RDDT_CLIENT_ID</code> and the other <code>RDDT_*</code> keys for OAuth)</td>
+      <td><span class="table-key">Reddit</span></td>
+      <td class="table-desc"><code>RDDT_USERNAME</code> (password beside it for automated sign-in; <code>RDDT_CLIENT_ID</code> and the other <code>RDDT_*</code> keys for OAuth)</td>
     </tr>
     <tr>
-      <td>Hacker News</td>
-      <td><code>HN_USERNAME</code>, and <code>HN_PASSWORD</code> or <code>HN_CHROME_SESSION</code></td>
+      <td><span class="table-key">Hacker News</span></td>
+      <td class="table-desc"><code>HN_USERNAME</code>, and <code>HN_PASSWORD</code> or <code>HN_CHROME_SESSION</code></td>
     </tr>
     <tr>
-      <td>Slack</td>
-      <td><code>SLACK_USER_TOKEN</code>, <code>SLACK_BOT_TOKEN</code>, or a captured workspace session</td>
+      <td><span class="table-key">Slack</span></td>
+      <td class="table-desc"><code>SLACK_USER_TOKEN</code>, <code>SLACK_BOT_TOKEN</code>, or a captured workspace session</td>
     </tr>
     <tr>
-      <td>Bluesky</td>
-      <td><code>BLUESKY_HANDLE</code>, <code>BLUESKY_APP_PASSWORD</code></td>
+      <td><span class="table-key">Bluesky</span></td>
+      <td class="table-desc"><code>BLUESKY_HANDLE</code>, <code>BLUESKY_APP_PASSWORD</code></td>
     </tr>
     <tr>
-      <td>GitHub</td>
-      <td><code>GH_TOKEN</code></td>
+      <td><span class="table-key">GitHub</span></td>
+      <td class="table-desc"><code>GH_TOKEN</code></td>
     </tr>
     <tr>
-      <td>YouTube</td>
-      <td><code>YT_CHANNEL_URL</code>, the channel's address by ID (the <code>YT_OAUTH_*</code> keys beside it for analytics and the experimental Data API write path)</td>
+      <td><span class="table-key">YouTube</span></td>
+      <td class="table-desc"><code>YT_CHANNEL_URL</code>, the channel's address by ID (the <code>YT_OAUTH_*</code> keys beside it for analytics and the experimental Data API write path)</td>
     </tr>
   </tbody>
 </table>

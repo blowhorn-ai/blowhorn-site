@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -732,26 +732,26 @@ going to be accepted, so withdrawing it costs nothing and returns headroom.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Default</th>
-      <th scope="col">Meaning</th>
+      <th scope="col" class="table-desc">Meaning</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--older-than</code></td>
+      <td><span class="table-key"><code>--older-than</code></span></td>
       <td><code>21</code></td>
-      <td>Minimum pending age, in days, for an invitation to be eligible</td>
+      <td class="table-desc">Minimum pending age, in days, for an invitation to be eligible</td>
     </tr>
     <tr>
-      <td><code>--limit</code></td>
+      <td><span class="table-key"><code>--limit</code></span></td>
       <td><code>20</code></td>
-      <td>Maximum withdrawals <strong>confirmed</strong> in one run</td>
+      <td class="table-desc">Maximum withdrawals <strong>confirmed</strong> in one run</td>
     </tr>
     <tr>
-      <td><code>--apply</code></td>
+      <td><span class="table-key"><code>--apply</code></span></td>
       <td>off</td>
-      <td>Actually withdraw. Without it the run is a preview</td>
+      <td class="table-desc">Actually withdraw. Without it the run is a preview</td>
     </tr>
   </tbody>
 </table>
@@ -780,35 +780,35 @@ counted, and is left for a later run.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Outcome</th>
-      <th scope="col">Meaning</th>
+      <th scope="col"><span class="table-key">Outcome</span></th>
+      <th scope="col" class="table-desc">Meaning</th>
       <th scope="col">Counts against <code>--limit</code>?</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>WITHDRAWN</code></td>
-      <td>read as gone from the list</td>
+      <td><span class="table-key"><code>WITHDRAWN</code></span></td>
+      <td class="table-desc">read as gone from the list</td>
       <td><strong>yes</strong></td>
     </tr>
     <tr>
-      <td><code>TOO_NEW</code></td>
-      <td>parsed age below the threshold</td>
+      <td><span class="table-key"><code>TOO_NEW</code></span></td>
+      <td class="table-desc">parsed age below the threshold</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><code>UNREADABLE_AGE</code></td>
-      <td>age text not recognized</td>
+      <td><span class="table-key"><code>UNREADABLE_AGE</code></span></td>
+      <td class="table-desc">age text not recognized</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><code>UNCONFIRMED</code></td>
-      <td>acted on, still listed afterwards</td>
+      <td><span class="table-key"><code>UNCONFIRMED</code></span></td>
+      <td class="table-desc">acted on, still listed afterwards</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><code>FAILED</code></td>
-      <td>control missing or undeliverable</td>
+      <td><span class="table-key"><code>FAILED</code></span></td>
+      <td class="table-desc">control missing or undeliverable</td>
       <td>no</td>
     </tr>
   </tbody>

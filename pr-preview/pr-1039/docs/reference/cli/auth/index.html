@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -717,38 +717,38 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-auth-anonymous-usage-stats"><code>auth anonymous-usage-stats</code></a></td>
-      <td>Show or set whether your account shares anonymous usage data for product improvement.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-anonymous-usage-stats"><code>auth anonymous-usage-stats</code></a></span></td>
+      <td class="table-desc">Show or set whether your account shares anonymous usage data for product improvement.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-login"><code>auth login</code></a></td>
-      <td>Sign in to Blowhorn at <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> in your browser.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-login"><code>auth login</code></a></span></td>
+      <td class="table-desc">Sign in to Blowhorn at <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> in your browser.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-logout"><code>auth logout</code></a></td>
-      <td>Sign out of Blowhorn and clear the local entitlement attestation cache.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-logout"><code>auth logout</code></a></span></td>
+      <td class="table-desc">Sign out of Blowhorn and clear the local entitlement attestation cache.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-share-activity-publicly"><code>auth share-activity-publicly</code></a></td>
-      <td>Show or set whether your completed runs can appear in the public activity feed.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-share-activity-publicly"><code>auth share-activity-publicly</code></a></span></td>
+      <td class="table-desc">Show or set whether your completed runs can appear in the public activity feed.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-sign-up"><code>auth sign-up</code></a></td>
-      <td>Create a Blowhorn account from the command line, with no browser.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-sign-up"><code>auth sign-up</code></a></span></td>
+      <td class="table-desc">Create a Blowhorn account from the command line, with no browser.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-status"><code>auth status</code></a></td>
-      <td>Show whether Blowhorn credentials and an entitlement attestation are present.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-status"><code>auth status</code></a></span></td>
+      <td class="table-desc">Show whether Blowhorn credentials and an entitlement attestation are present.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-auth-switch-organization"><code>auth switch-organization</code></a></td>
-      <td>Switch the signed-in account to another of its organizations.</td>
+      <td><span class="table-key"><a href="#blowhorn-auth-switch-organization"><code>auth switch-organization</code></a></span></td>
+      <td class="table-desc">Switch the signed-in account to another of its organizations.</td>
     </tr>
   </tbody>
 </table>
@@ -768,48 +768,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--on</code></td>
+      <td><span class="table-key"><code>--on</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Share anonymous usage data for product improvement (saved to your account).</td>
+      <td class="table-desc">Share anonymous usage data for product improvement (saved to your account).</td>
     </tr>
     <tr>
-      <td><code>--off</code></td>
+      <td><span class="table-key"><code>--off</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Stop sharing anonymous usage data (saved to your account).</td>
+      <td class="table-desc">Stop sharing anonymous usage data (saved to your account).</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth anonymous-usage-stats</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth anonymous-usage-stats</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth anonymous-usage-stats</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth anonymous-usage-stats</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -847,48 +847,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--sign-up</code></td>
+      <td><span class="table-key"><code>--sign-up</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Open <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> to create a new account instead of signing in; it comes back the same way.</td>
+      <td class="table-desc">Open <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> to create a new account instead of signing in; it comes back the same way.</td>
     </tr>
     <tr>
-      <td><code>--no-browser</code></td>
+      <td><span class="table-key"><code>--no-browser</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Print the sign-in address and wait for the answer on 127.0.0.1 without opening a browser (<code>--json</code> implies it).</td>
+      <td class="table-desc">Print the sign-in address and wait for the answer on 127.0.0.1 without opening a browser (<code>--json</code> implies it).</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth login</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth login</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth login</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth login</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -926,36 +926,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth logout</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth logout</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth logout</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth logout</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -992,48 +992,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--on</code></td>
+      <td><span class="table-key"><code>--on</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Share your activity publicly (saved to your account).</td>
+      <td class="table-desc">Share your activity publicly (saved to your account).</td>
     </tr>
     <tr>
-      <td><code>--off</code></td>
+      <td><span class="table-key"><code>--off</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Keep your activity private to your org (saved to your account).</td>
+      <td class="table-desc">Keep your activity private to your org (saved to your account).</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth share-activity-publicly</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth share-activity-publicly</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth share-activity-publicly</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth share-activity-publicly</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1071,90 +1071,90 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--email</code></td>
+      <td><span class="table-key"><code>--email</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Email address of the new account. The verification code is sent here.</td>
+      <td class="table-desc">Email address of the new account. The verification code is sent here.</td>
     </tr>
     <tr>
-      <td><code>--first-name</code></td>
+      <td><span class="table-key"><code>--first-name</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Given name of the new user.</td>
+      <td class="table-desc">Given name of the new user.</td>
     </tr>
     <tr>
-      <td><code>--last-name</code></td>
+      <td><span class="table-key"><code>--last-name</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Family name of the new user.</td>
+      <td class="table-desc">Family name of the new user.</td>
     </tr>
     <tr>
-      <td><code>--password</code></td>
+      <td><span class="table-key"><code>--password</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Password of the new account. Prefer <code>--password-stdin</code> so the password is not in the process list.</td>
+      <td class="table-desc">Password of the new account. Prefer <code>--password-stdin</code> so the password is not in the process list.</td>
     </tr>
     <tr>
-      <td><code>--password-stdin</code></td>
+      <td><span class="table-key"><code>--password-stdin</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Read the password from stdin (one line).</td>
+      <td class="table-desc">Read the password from stdin (one line).</td>
     </tr>
     <tr>
-      <td><code>--client-name</code></td>
+      <td><span class="table-key"><code>--client-name</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn).</td>
+      <td class="table-desc">Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn).</td>
     </tr>
     <tr>
-      <td><code>--signup-id</code></td>
+      <td><span class="table-key"><code>--signup-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Id of a sign-up started on this computer, for <code>--code</code> or <code>--resend</code>.</td>
+      <td class="table-desc">Id of a sign-up started on this computer, for <code>--code</code> or <code>--resend</code>.</td>
     </tr>
     <tr>
-      <td><code>--code</code></td>
+      <td><span class="table-key"><code>--code</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The six-digit verification code from the email.</td>
+      <td class="table-desc">The six-digit verification code from the email.</td>
     </tr>
     <tr>
-      <td><code>--resend</code></td>
+      <td><span class="table-key"><code>--resend</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Email a new verification code for a sign-up started on this computer.</td>
+      <td class="table-desc">Email a new verification code for a sign-up started on this computer.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth sign-up</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth sign-up</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth sign-up</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth sign-up</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1192,42 +1192,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--offline</code></td>
+      <td><span class="table-key"><code>--offline</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Check only whether a token and a saved plan are present; read no secret and make no request.</td>
+      <td class="table-desc">Check only whether a token and a saved plan are present; read no secret and make no request.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth status</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth status</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth status</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth status</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1265,16 +1265,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>ORGANIZATION_ID</code></td>
+      <td><span class="table-key"><code>ORGANIZATION_ID</code></span></td>
       <td>yes</td>
-      <td>The id of one of the account's organizations (auth status <code>--json</code>: account.organizations).</td>
+      <td class="table-desc">The id of one of the account's organizations (auth status <code>--json</code>: account.organizations).</td>
     </tr>
   </tbody>
 </table>
@@ -1284,36 +1284,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
+      <td class="table-desc">Accepted and ignored by <code>blowhorn auth</code>: this command never acts on a platform, so <code>--platform</code> has no effect here -- including a value inherited from <code>BLOWHORN_PLATFORM</code> or defaults.platform in .blowhorn.yaml</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth switch-organization</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth switch-organization</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn auth switch-organization</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn auth switch-organization</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

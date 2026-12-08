@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -723,90 +723,90 @@ columns beside them are preserved on write.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Column</th>
-      <th scope="col">Means</th>
+      <th scope="col"><span class="table-key">Column</span></th>
+      <th scope="col" class="table-desc">Means</th>
       <th scope="col">Read by</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Platform</td>
-      <td>Where the activity goes: <code>linkedin</code>, <code>x</code>, <code>reddit</code>, <code>hn</code>, <code>slack</code>, <code>bluesky</code>, <code>github</code>, or <code>youtube</code> (<code>twitter</code> reads as <code>x</code>, <code>bsky</code> as <code>bluesky</code>; <code>Venue</code> is the old spelling)</td>
+      <td><span class="table-key">Platform</span></td>
+      <td class="table-desc">Where the activity goes: <code>linkedin</code>, <code>x</code>, <code>reddit</code>, <code>hn</code>, <code>slack</code>, <code>bluesky</code>, <code>github</code>, or <code>youtube</code> (<code>twitter</code> reads as <code>x</code>, <code>bsky</code> as <code>bluesky</code>; <code>Venue</code> is the old spelling)</td>
       <td>Every run, as the platform gate</td>
     </tr>
     <tr>
-      <td>Profile</td>
-      <td>Which profile publishes it; blank or naming nothing resolvable is refused, never widened to everybody</td>
+      <td><span class="table-key">Profile</span></td>
+      <td class="table-desc">Which profile publishes it; blank or naming nothing resolvable is refused, never widened to everybody</td>
       <td>The profile match</td>
     </tr>
     <tr>
-      <td>Destination</td>
-      <td>Where on the platform: a subreddit as <code>r/&lt;name&gt;</code> for Reddit; the channel, person, or thread for Slack's &quot;Amplify&quot; use</td>
+      <td><span class="table-key">Destination</span></td>
+      <td class="table-desc">Where on the platform: a subreddit as <code>r/&lt;name&gt;</code> for Reddit; the channel, person, or thread for Slack's &quot;Amplify&quot; use</td>
       <td>Reddit, Slack</td>
     </tr>
     <tr>
-      <td>Message Text</td>
-      <td>The message itself</td>
+      <td><span class="table-key">Message Text</span></td>
+      <td class="table-desc">The message itself</td>
       <td>Every platform that publishes</td>
     </tr>
     <tr>
-      <td>Title</td>
-      <td>The title where the platform needs one: Hacker News submissions, and YouTube uploads</td>
+      <td><span class="table-key">Title</span></td>
+      <td class="table-desc">The title where the platform needs one: Hacker News submissions, and YouTube uploads</td>
       <td>Hacker News, YouTube</td>
     </tr>
     <tr>
-      <td>Encoded Post</td>
-      <td>The pre-encoded form, when the activity carries one</td>
+      <td><span class="table-key">Encoded Post</span></td>
+      <td class="table-desc">The pre-encoded form, when the activity carries one</td>
       <td>The post path</td>
     </tr>
     <tr>
-      <td>Approved?</td>
-      <td><code>yes</code> or <code>true</code> selects the activity; anything else leaves it out</td>
+      <td><span class="table-key">Approved?</span></td>
+      <td class="table-desc"><code>yes</code> or <code>true</code> selects the activity; anything else leaves it out</td>
       <td><code>get_posts_to_process</code></td>
     </tr>
     <tr>
-      <td>Approved by</td>
-      <td>Who approved the activity and when, as <code>&lt;who&gt; at &lt;when&gt;</code>; empty until then. Written by <code>blowhorn content approve</code> alone - a payload naming it is refused</td>
+      <td><span class="table-key">Approved by</span></td>
+      <td class="table-desc">Who approved the activity and when, as <code>&lt;who&gt; at &lt;when&gt;</code>; empty until then. Written by <code>blowhorn content approve</code> alone - a payload naming it is refused</td>
       <td>The approval record</td>
     </tr>
     <tr>
-      <td>Promote On</td>
-      <td>When the activity becomes due; unparseable is refused, never guessed</td>
+      <td><span class="table-key">Promote On</span></td>
+      <td class="table-desc">When the activity becomes due; unparseable is refused, never guessed</td>
       <td>The due check</td>
     </tr>
     <tr>
-      <td>Date Promoted</td>
-      <td>When each profile published it; clear it to try the activity again</td>
+      <td><span class="table-key">Date Promoted</span></td>
+      <td class="table-desc">When each profile published it; clear it to try the activity again</td>
       <td>The done bookkeeping</td>
     </tr>
     <tr>
-      <td>Promotion Link</td>
-      <td>Where the published post landed, when a read-back showed it</td>
+      <td><span class="table-key">Promotion Link</span></td>
+      <td class="table-desc">Where the published post landed, when a read-back showed it</td>
       <td>Reporting</td>
     </tr>
     <tr>
-      <td>GDrive Link</td>
-      <td>Drive attachment source for activities that carry one</td>
+      <td><span class="table-key">GDrive Link</span></td>
+      <td class="table-desc">Drive attachment source for activities that carry one</td>
       <td>The post path</td>
     </tr>
     <tr>
-      <td>Image URL</td>
-      <td>Image attached to the post</td>
+      <td><span class="table-key">Image URL</span></td>
+      <td class="table-desc">Image attached to the post</td>
       <td>Platforms that take images</td>
     </tr>
     <tr>
-      <td>Video URL</td>
-      <td>Video attached to the post</td>
+      <td><span class="table-key">Video URL</span></td>
+      <td class="table-desc">Video attached to the post</td>
       <td>Platforms that take video</td>
     </tr>
     <tr>
-      <td>Amplify</td>
-      <td>Address of existing content to amplify instead of publishing: a post URL for repost, retweet, quote, or upvote; an issue or pull request for GitHub reactions; a Slack channel, person, or thread as the send target</td>
+      <td><span class="table-key">Amplify</span></td>
+      <td class="table-desc">Address of existing content to amplify instead of publishing: a post URL for repost, retweet, quote, or upvote; an issue or pull request for GitHub reactions; a Slack channel, person, or thread as the send target</td>
       <td>The amplify path per platform</td>
     </tr>
     <tr>
-      <td>Comment on</td>
-      <td>Address to comment on instead of publishing: a LinkedIn, Reddit, or Bluesky post or comment address with a Message Text</td>
+      <td><span class="table-key">Comment on</span></td>
+      <td class="table-desc">Address to comment on instead of publishing: a LinkedIn, Reddit, or Bluesky post or comment address with a Message Text</td>
       <td><code>post</code> and <code>comment</code></td>
     </tr>
   </tbody>
@@ -842,55 +842,55 @@ alone. The run prints <code>Activity &lt;n&gt; cannot post its media: &lt;reason
 <table>
   <thead>
     <tr>
-      <th scope="col">Code</th>
-      <th scope="col">Meaning</th>
+      <th scope="col"><span class="table-key">Code</span></th>
+      <th scope="col" class="table-desc">Meaning</th>
       <th scope="col">What to do</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>media_asset_count</code></td>
-      <td>More files than one post on the platform takes (or any file where it takes none)</td>
+      <td><span class="table-key"><code>media_asset_count</code></span></td>
+      <td class="table-desc">More files than one post on the platform takes (or any file where it takes none)</td>
       <td>Name one asset, or post to a platform that takes media</td>
     </tr>
     <tr>
-      <td><code>media_asset_missing</code></td>
-      <td>No asset of the organization has the id (deleted)</td>
+      <td><span class="table-key"><code>media_asset_missing</code></span></td>
+      <td class="table-desc">No asset of the organization has the id (deleted)</td>
       <td>Upload the file again and update the activity</td>
     </tr>
     <tr>
-      <td><code>media_asset_not_ready</code></td>
-      <td>The upload was never completed</td>
+      <td><span class="table-key"><code>media_asset_not_ready</code></span></td>
+      <td class="table-desc">The upload was never completed</td>
       <td>Complete the upload, then run again</td>
     </tr>
     <tr>
-      <td><code>media_asset_rejected</code></td>
-      <td>The upload did not match its declared size, type or checksum</td>
+      <td><span class="table-key"><code>media_asset_rejected</code></span></td>
+      <td class="table-desc">The upload did not match its declared size, type or checksum</td>
       <td>Upload the file again</td>
     </tr>
     <tr>
-      <td><code>media_asset_expired</code></td>
-      <td>The asset's retention ended</td>
+      <td><span class="table-key"><code>media_asset_expired</code></span></td>
+      <td class="table-desc">The asset's retention ended</td>
       <td>Upload the file again</td>
     </tr>
     <tr>
-      <td><code>media_asset_unsupported_type</code></td>
-      <td>A file type the platform's post does not attach</td>
+      <td><span class="table-key"><code>media_asset_unsupported_type</code></span></td>
+      <td class="table-desc">A file type the platform's post does not attach</td>
       <td>Upload a type the platform takes</td>
     </tr>
     <tr>
-      <td><code>media_asset_too_large</code></td>
-      <td>Larger than the platform's recorded limit or Blowhorn's own cap (25 MiB for an image, 1 GiB for a video)</td>
+      <td><span class="table-key"><code>media_asset_too_large</code></span></td>
+      <td class="table-desc">Larger than the platform's recorded limit or Blowhorn's own cap (25 MiB for an image, 1 GiB for a video)</td>
       <td>Upload a smaller file</td>
     </tr>
     <tr>
-      <td><code>media_asset_mismatch</code></td>
-      <td>The downloaded file is not the one uploaded</td>
+      <td><span class="table-key"><code>media_asset_mismatch</code></span></td>
+      <td class="table-desc">The downloaded file is not the one uploaded</td>
       <td>Upload the file again</td>
     </tr>
     <tr>
-      <td><code>media_asset_unavailable</code></td>
-      <td>Your account or the file's storage did not answer, the download was refused because the asset stopped being ready, or the download grant was malformed</td>
+      <td><span class="table-key"><code>media_asset_unavailable</code></span></td>
+      <td class="table-desc">Your account or the file's storage did not answer, the download was refused because the asset stopped being ready, or the download grant was malformed</td>
       <td>Run again later; if it repeats, check the asset's status</td>
     </tr>
   </tbody>
@@ -904,25 +904,25 @@ the <a href="/pr-preview/pr-1039/docs/reference/platforms/youtube/">YouTube page
 <table>
   <thead>
     <tr>
-      <th scope="col">Setting</th>
-      <th scope="col">Takes</th>
+      <th scope="col"><span class="table-key">Setting</span></th>
+      <th scope="col" class="table-desc">Takes</th>
       <th scope="col">Blank means</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Visibility</td>
-      <td><code>private</code>, <code>unlisted</code>, or <code>public</code></td>
+      <td><span class="table-key">Visibility</span></td>
+      <td class="table-desc"><code>private</code>, <code>unlisted</code>, or <code>public</code></td>
       <td><code>private</code></td>
     </tr>
     <tr>
-      <td>Short</td>
-      <td><code>yes</code> or <code>no</code> (JSON <code>true</code> and <code>false</code> are written as <code>yes</code> and <code>no</code>; the string <code>&quot;true&quot;</code> is refused)</td>
+      <td><span class="table-key">Short</span></td>
+      <td class="table-desc"><code>yes</code> or <code>no</code> (JSON <code>true</code> and <code>false</code> are written as <code>yes</code> and <code>no</code>; the string <code>&quot;true&quot;</code> is refused)</td>
       <td>Not a Short</td>
     </tr>
     <tr>
-      <td>Community</td>
-      <td><code>yes</code> or <code>no</code>: <code>yes</code> makes the activity a post on the channel's Posts tab instead of an upload</td>
+      <td><span class="table-key">Community</span></td>
+      <td class="table-desc"><code>yes</code> or <code>no</code>: <code>yes</code> makes the activity a post on the channel's Posts tab instead of an upload</td>
       <td>An upload</td>
     </tr>
   </tbody>
@@ -997,46 +997,46 @@ sends the activity back exactly as stored with only those values changed.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">State</th>
-      <th scope="col">Means</th>
+      <th scope="col"><span class="table-key">State</span></th>
+      <th scope="col" class="table-desc">Means</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>pending</td>
-      <td>Eligible by the activity's own fields; whether a profile picks it up is per-profile</td>
+      <td><span class="table-key">pending</span></td>
+      <td class="table-desc">Eligible by the activity's own fields; whether a profile picks it up is per-profile</td>
     </tr>
     <tr>
-      <td>scheduled</td>
-      <td>Due in the future under &quot;Promote On&quot;</td>
+      <td><span class="table-key">scheduled</span></td>
+      <td class="table-desc">Due in the future under &quot;Promote On&quot;</td>
     </tr>
     <tr>
-      <td>partial</td>
-      <td>Landed for some profiles, still owed to others</td>
+      <td><span class="table-key">partial</span></td>
+      <td class="table-desc">Landed for some profiles, still owed to others</td>
     </tr>
     <tr>
-      <td>done</td>
-      <td>Published and recorded, with &quot;Date Promoted&quot; stamped</td>
+      <td><span class="table-key">done</span></td>
+      <td class="table-desc">Published and recorded, with &quot;Date Promoted&quot; stamped</td>
     </tr>
     <tr>
-      <td>unread</td>
-      <td>Clicked, outcome not read: the sending control was clicked and no confirmation was read back. Not pending again, and not done. &quot;Date Promoted&quot; carries <code>clicked, outcome not read</code> and no promotion link is written</td>
+      <td><span class="table-key">unread</span></td>
+      <td class="table-desc">Clicked, outcome not read: the sending control was clicked and no confirmation was read back. Not pending again, and not done. &quot;Date Promoted&quot; carries <code>clicked, outcome not read</code> and no promotion link is written</td>
     </tr>
     <tr>
-      <td>draft</td>
-      <td>Not marked ready: <code>Approved?</code> is not <code>yes</code></td>
+      <td><span class="table-key">draft</span></td>
+      <td class="table-desc">Not marked ready: <code>Approved?</code> is not <code>yes</code></td>
     </tr>
     <tr>
-      <td>held</td>
-      <td>Marked ready, and held for approval in your Blowhorn account; posted once it is approved there</td>
+      <td><span class="table-key">held</span></td>
+      <td class="table-desc">Marked ready, and held for approval in your Blowhorn account; posted once it is approved there</td>
     </tr>
     <tr>
-      <td>invalid</td>
-      <td>Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code>content list --json</code> gives the reason in its <code>problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content upsert --activity N</code> and a good time, or delete it; <code>content approve</code> refuses it until then</td>
+      <td><span class="table-key">invalid</span></td>
+      <td class="table-desc">Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code>content list --json</code> gives the reason in its <code>problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content upsert --activity N</code> and a good time, or delete it; <code>content approve</code> refuses it until then</td>
     </tr>
     <tr>
-      <td>unsupported</td>
-      <td>Names a platform no command in scope acts on</td>
+      <td><span class="table-key">unsupported</span></td>
+      <td class="table-desc">Names a platform no command in scope acts on</td>
     </tr>
   </tbody>
 </table>

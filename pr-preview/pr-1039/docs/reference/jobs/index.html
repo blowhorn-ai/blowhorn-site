@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -722,34 +722,34 @@ and an activity whose lease lapsed is reclaimable by the next pass.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Field</th>
-      <th scope="col">Means</th>
+      <th scope="col"><span class="table-key">Field</span></th>
+      <th scope="col" class="table-desc">Means</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Command</td>
-      <td>What the pass runs: <code>post</code> and the other schedulable commands (<code>source</code> is not schedulable)</td>
+      <td><span class="table-key">Command</span></td>
+      <td class="table-desc">What the pass runs: <code>post</code> and the other schedulable commands (<code>source</code> is not schedulable)</td>
     </tr>
     <tr>
-      <td>Platforms</td>
-      <td>Activity filter, not a posting target: which activities the command reads</td>
+      <td><span class="table-key">Platforms</span></td>
+      <td class="table-desc">Activity filter, not a posting target: which activities the command reads</td>
     </tr>
     <tr>
-      <td>Profiles</td>
-      <td>Which profiles the run acts as</td>
+      <td><span class="table-key">Profiles</span></td>
+      <td class="table-desc">Which profiles the run acts as</td>
     </tr>
     <tr>
-      <td>Recurrence</td>
-      <td>When the activity comes due again</td>
+      <td><span class="table-key">Recurrence</span></td>
+      <td class="table-desc">When the activity comes due again</td>
     </tr>
     <tr>
-      <td>Driver mode</td>
-      <td>How the run reaches Google Chrome: <code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, or <code>persistent</code></td>
+      <td><span class="table-key">Driver mode</span></td>
+      <td class="table-desc">How the run reaches Google Chrome: <code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, or <code>persistent</code></td>
     </tr>
     <tr>
-      <td>Status</td>
-      <td>Where the activity stands; <code>running</code> is a lease, never a lock</td>
+      <td><span class="table-key">Status</span></td>
+      <td class="table-desc">Where the activity stands; <code>running</code> is a lease, never a lock</td>
     </tr>
   </tbody>
 </table>
@@ -778,34 +778,34 @@ or pass <code>--ignore-risk</code>. A limit the platform publishes still applies
 <table>
   <thead>
     <tr>
-      <th scope="col">Word</th>
-      <th scope="col">Means</th>
+      <th scope="col"><span class="table-key">Word</span></th>
+      <th scope="col" class="table-desc">Means</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>once</code>, <code>none</code>, or blank</td>
-      <td>Runs one time, then never again</td>
+      <td><span class="table-key"><code>once</code>, <code>none</code>, or blank</span></td>
+      <td class="table-desc">Runs one time, then never again</td>
     </tr>
     <tr>
-      <td><code>hourly</code></td>
-      <td>Every hour</td>
+      <td><span class="table-key"><code>hourly</code></span></td>
+      <td class="table-desc">Every hour</td>
     </tr>
     <tr>
-      <td><code>daily</code></td>
-      <td>Every day</td>
+      <td><span class="table-key"><code>daily</code></span></td>
+      <td class="table-desc">Every day</td>
     </tr>
     <tr>
-      <td><code>weekly</code></td>
-      <td>Every week</td>
+      <td><span class="table-key"><code>weekly</code></span></td>
+      <td class="table-desc">Every week</td>
     </tr>
     <tr>
-      <td><code>monthly</code></td>
-      <td>Every 30 days</td>
+      <td><span class="table-key"><code>monthly</code></span></td>
+      <td class="table-desc">Every 30 days</td>
     </tr>
     <tr>
-      <td><code>every:N</code></td>
-      <td>Every N minutes</td>
+      <td><span class="table-key"><code>every:N</code></span></td>
+      <td class="table-desc">Every N minutes</td>
     </tr>
   </tbody>
 </table>
@@ -864,25 +864,25 @@ switch.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Scope</th>
-      <th scope="col">Pauses</th>
+      <th scope="col"><span class="table-key">Scope</span></th>
+      <th scope="col" class="table-desc">Pauses</th>
       <th scope="col">Lifted by</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>machine</code></td>
-      <td>This computer only, in <code>.blowhorn.pause.json</code></td>
+      <td><span class="table-key"><code>machine</code></span></td>
+      <td class="table-desc">This computer only, in <code>.blowhorn.pause.json</code></td>
       <td><code>blowhorn schedule resume</code> on this computer</td>
     </tr>
     <tr>
-      <td><code>all</code></td>
-      <td>Every computer sharing your account</td>
+      <td><span class="table-key"><code>all</code></span></td>
+      <td class="table-desc">Every computer sharing your account</td>
       <td>Resuming the organization-wide pause</td>
     </tr>
     <tr>
-      <td><code>activity</code></td>
-      <td>One scheduled activity, everywhere</td>
+      <td><span class="table-key"><code>activity</code></span></td>
+      <td class="table-desc">One scheduled activity, everywhere</td>
       <td>Resuming that activity</td>
     </tr>
   </tbody>

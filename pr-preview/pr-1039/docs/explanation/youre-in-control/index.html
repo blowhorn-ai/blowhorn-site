@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -898,137 +898,137 @@ control</a>).</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Control</th>
-      <th scope="col">What it does</th>
-      <th scope="col">Where it lives</th>
+      <th scope="col"><span class="table-key">Control</span></th>
+      <th scope="col" class="table-desc">What it does</th>
+      <th scope="col" class="table-desc">Where it lives</th>
       <th scope="col">Reference</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Dry run</td>
-      <td>Walks a run without publishing, following or writing</td>
-      <td><code>--dry-run</code> on every action command; <code>defaults.dry_run</code>; dry fire in the app, its default in Posture</td>
+      <td><span class="table-key">Dry run</span></td>
+      <td class="table-desc">Walks a run without publishing, following or writing</td>
+      <td class="table-desc"><code>--dry-run</code> on every action command; <code>defaults.dry_run</code>; dry fire in the app, its default in Posture</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/">Configuration</a>, <a href="/pr-preview/pr-1039/docs/reference/post/"><code>blowhorn post</code></a></td>
     </tr>
     <tr>
-      <td>Check the queue</td>
-      <td>Lists what a run would do, opening nothing</td>
-      <td><code>blowhorn post --check-queue</code></td>
+      <td><span class="table-key">Check the queue</span></td>
+      <td class="table-desc">Lists what a run would do, opening nothing</td>
+      <td class="table-desc"><code>blowhorn post --check-queue</code></td>
       <td><a href="/pr-preview/pr-1039/docs/reference/post/"><code>blowhorn post</code></a></td>
     </tr>
     <tr>
-      <td>Approval gate</td>
-      <td>Only approved activities are published</td>
-      <td>The <code>Approved?</code> column of each content activity</td>
+      <td><span class="table-key">Approval gate</span></td>
+      <td class="table-desc">Only approved activities are published</td>
+      <td class="table-desc">The <code>Approved?</code> column of each content activity</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/content-queue/">Content queue</a></td>
     </tr>
     <tr>
-      <td>Approval mode</td>
-      <td>On the Team plan: an agent's activities and ad-hoc actions - or everyone's, under <code>all</code> - wait for a person's approval; the approval records who and when. Off until your plan includes it</td>
-      <td><code>defaults.approval.mode</code> (<code>off</code>, <code>agent</code>, <code>all</code>); <strong>Require approval before publishing</strong> in Posture; <code>blowhorn content approve</code>; <code>BLOWHORN_ACTOR</code> marks an agent caller</td>
+      <td><span class="table-key">Approval mode</span></td>
+      <td class="table-desc">On the Team plan: an agent's activities and ad-hoc actions - or everyone's, under <code>all</code> - wait for a person's approval; the approval records who and when. Off until your plan includes it</td>
+      <td class="table-desc"><code>defaults.approval.mode</code> (<code>off</code>, <code>agent</code>, <code>all</code>); <strong>Require approval before publishing</strong> in Posture; <code>blowhorn content approve</code>; <code>BLOWHORN_ACTOR</code> marks an agent caller</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/#approval-mode">Configuration</a></td>
     </tr>
     <tr>
-      <td>Pause (Off duty in the app)</td>
-      <td>Stops new claims on this computer, the whole fleet, or one scheduled order</td>
-      <td><code>blowhorn schedule pause</code>, with <code>--all</code> or <code>--activity</code>; the rail's duty toggle, Home's Fleet card, an order's duty switch on its row, and the popover</td>
+      <td><span class="table-key">Pause (Off duty in the app)</span></td>
+      <td class="table-desc">Stops new claims on this computer, the whole fleet, or one scheduled order</td>
+      <td class="table-desc"><code>blowhorn schedule pause</code>, with <code>--all</code> or <code>--activity</code>; the rail's duty toggle, Home's Fleet card, an order's duty switch on its row, and the popover</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/schedule/pause/">Pause and resume posting</a></td>
     </tr>
     <tr>
-      <td>Stop everything</td>
-      <td>Raises the all-computers pause and ends runs already in progress at their next safe point, on every computer; without <code>--all</code> it stops this computer only</td>
-      <td><code>blowhorn stop --all</code>; <code>blowhorn stop --resume</code> lifts it</td>
+      <td><span class="table-key">Stop everything</span></td>
+      <td class="table-desc">Raises the all-computers pause and ends runs already in progress at their next safe point, on every computer; without <code>--all</code> it stops this computer only</td>
+      <td class="table-desc"><code>blowhorn stop --all</code>; <code>blowhorn stop --resume</code> lifts it</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/schedule/pause/">Pause and resume posting</a></td>
     </tr>
     <tr>
-      <td>Quiet hours</td>
-      <td>The automatic pause: holds due scheduled activities inside a named window, in your time zone or a profile's own; they run when the window ends</td>
-      <td><code>defaults.quiet_hours</code> and <code>defaults.quiet_hours_tz</code>; Posture in the app; a profile's Quiet Hours setting for its own activities</td>
+      <td><span class="table-key">Quiet hours</span></td>
+      <td class="table-desc">The automatic pause: holds due scheduled activities inside a named window, in your time zone or a profile's own; they run when the window ends</td>
+      <td class="table-desc"><code>defaults.quiet_hours</code> and <code>defaults.quiet_hours_tz</code>; Posture in the app; a profile's Quiet Hours setting for its own activities</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/schedule/pause/">Pause and resume posting</a>, <a href="/pr-preview/pr-1039/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
-      <td>Stop the current pass</td>
-      <td>Ends the background service's pass at its next safe point; the activity in progress returns to the queue</td>
-      <td><code>blowhorn service cancel</code></td>
+      <td><span class="table-key">Stop the current pass</span></td>
+      <td class="table-desc">Ends the background service's pass at its next safe point; the activity in progress returns to the queue</td>
+      <td class="table-desc"><code>blowhorn service cancel</code></td>
       <td><a href="/pr-preview/pr-1039/docs/reference/cli/">CLI reference</a></td>
     </tr>
     <tr>
-      <td>Pace</td>
-      <td>How fast Blowhorn types and how long it pauses between actions</td>
-      <td><code>--pace fast</code>, <code>normal</code>, <code>slow</code> or a number; <code>defaults.pace</code>; per platform with <code>defaults.pace_by_platform</code> (for example <code>x: slow</code>), which a <code>--pace</code> flag overrides for the run; Posture in the app</td>
+      <td><span class="table-key">Pace</span></td>
+      <td class="table-desc">How fast Blowhorn types and how long it pauses between actions</td>
+      <td class="table-desc"><code>--pace fast</code>, <code>normal</code>, <code>slow</code> or a number; <code>defaults.pace</code>; per platform with <code>defaults.pace_by_platform</code> (for example <code>x: slow</code>), which a <code>--pace</code> flag overrides for the run; Posture in the app</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/settings/defaults/">Change your defaults</a></td>
     </tr>
     <tr>
-      <td>Pointer movement</td>
-      <td>Turns the pointer movement before clicks on or off</td>
-      <td><code>defaults.no_mouse_move</code>; your rules of engagement when the dial is unset; Posture in the app</td>
+      <td><span class="table-key">Pointer movement</span></td>
+      <td class="table-desc">Turns the pointer movement before clicks on or off</td>
+      <td class="table-desc"><code>defaults.no_mouse_move</code>; your rules of engagement when the dial is unset; Posture in the app</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
-      <td>Rules of engagement (stored as the Risk Profile)</td>
-      <td>Pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once, in one choice: Safety on, Weapons tight or Weapons free</td>
-      <td>Posture in the app, for everyone, each platform, each profile or one profile on one platform; <code>blowhorn risk set</code>; <code>defaults.risk_profile</code></td>
+      <td><span class="table-key">Rules of engagement (stored as the Risk Profile)</span></td>
+      <td class="table-desc">Pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once, in one choice: Safety on, Weapons tight or Weapons free</td>
+      <td class="table-desc">Posture in the app, for everyone, each platform, each profile or one profile on one platform; <code>blowhorn risk set</code>; <code>defaults.risk_profile</code></td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/#risk-profile-presets">Configuration</a></td>
     </tr>
     <tr>
-      <td>Run size</td>
-      <td>Caps how many people a follow or accept run takes on, and how many jobs a pass runs</td>
-      <td><code>--limit</code> on <code>follow</code>, <code>accept</code> and <code>schedule tick</code></td>
+      <td><span class="table-key">Run size</span></td>
+      <td class="table-desc">Caps how many people a follow or accept run takes on, and how many jobs a pass runs</td>
+      <td class="table-desc"><code>--limit</code> on <code>follow</code>, <code>accept</code> and <code>schedule tick</code></td>
       <td><a href="/pr-preview/pr-1039/docs/reference/cli/">CLI reference</a></td>
     </tr>
     <tr>
-      <td>Excluded profiles</td>
-      <td>Leaves profiles out of <code>--profile all</code></td>
-      <td><code>--exclude</code>; <code>defaults.exclude</code>; Settings in the app</td>
+      <td><span class="table-key">Excluded profiles</span></td>
+      <td class="table-desc">Leaves profiles out of <code>--profile all</code></td>
+      <td class="table-desc"><code>--exclude</code>; <code>defaults.exclude</code>; Settings in the app</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/settings/defaults/">Change your defaults</a></td>
     </tr>
     <tr>
-      <td>Rate caps</td>
-      <td>Built-in daily caps per action on every platform (2 Hacker News link submissions, 50 X posts, 400 X follows per profile a day), counted from your account's run ledger so they hold across computers; you can set lower caps of your own per platform and action, and for one profile only. X follows also pause at 15 in 15 minutes on the computer that runs them</td>
-      <td>Built in; your own in <code>defaults.caps</code> and a profile's <code>Daily Caps</code> attribute</td>
+      <td><span class="table-key">Rate caps</span></td>
+      <td class="table-desc">Built-in daily caps per action on every platform (2 Hacker News link submissions, 50 X posts, 400 X follows per profile a day), counted from your account's run ledger so they hold across computers; you can set lower caps of your own per platform and action, and for one profile only. X follows also pause at 15 in 15 minutes on the computer that runs them</td>
+      <td class="table-desc">Built in; your own in <code>defaults.caps</code> and a profile's <code>Daily Caps</code> attribute</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/platforms/">Platforms</a>, <a href="/pr-preview/pr-1039/docs/reference/configuration/#daily-caps">Configuration</a></td>
     </tr>
     <tr>
-      <td>No blind retries</td>
-      <td>Within a run, Blowhorn doesn't retry a failed post; it moves on to the next item. If a post goes out but Blowhorn can't record it, it stops that profile's queue rather than risk posting twice. Scheduled jobs only re-run a failure if you turn on retries, and they're off by default.</td>
-      <td>Built in; scheduled-job retries are opt-in</td>
+      <td><span class="table-key">No blind retries</span></td>
+      <td class="table-desc">Within a run, Blowhorn doesn't retry a failed post; it moves on to the next item. If a post goes out but Blowhorn can't record it, it stops that profile's queue rather than risk posting twice. Scheduled jobs only re-run a failure if you turn on retries, and they're off by default.</td>
+      <td class="table-desc">Built in; scheduled-job retries are opt-in</td>
       <td><a href="/pr-preview/pr-1039/docs/explanation/reliability-and-anti-bot-design/">How Blowhorn paces itself</a></td>
     </tr>
     <tr>
-      <td>One automation per platform per profile</td>
-      <td>A second run for the same profile and platform on this computer is refused</td>
-      <td>Built in</td>
+      <td><span class="table-key">One automation per platform per profile</span></td>
+      <td class="table-desc">A second run for the same profile and platform on this computer is refused</td>
+      <td class="table-desc">Built in</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/chrome/">Chrome reference</a></td>
     </tr>
     <tr>
-      <td>One automation per platform across profiles</td>
-      <td>Only one run at a time uses a platform on this computer, whichever profile it is for</td>
-      <td>Built in (the default; your rules of engagement keep it under Safety on and Weapons tight, Weapons free loosens it, and <code>defaults.concurrency.per_platform</code> set to <code>profile</code> loosens it whatever the preset); Posture in the app</td>
+      <td><span class="table-key">One automation per platform across profiles</span></td>
+      <td class="table-desc">Only one run at a time uses a platform on this computer, whichever profile it is for</td>
+      <td class="table-desc">Built in (the default; your rules of engagement keep it under Safety on and Weapons tight, Weapons free loosens it, and <code>defaults.concurrency.per_platform</code> set to <code>profile</code> loosens it whatever the preset); Posture in the app</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
-      <td>Runs at once</td>
-      <td>Caps how many automations run at the same time on this computer, across the app, the command line, an agent and the background service; a run over the limit is refused and its activities stay queued</td>
-      <td>Your rules of engagement (Safety on: at most 1; Weapons tight and Weapons free: no limit), or <code>defaults.concurrency.max_runs</code> / <code>BLOWHORN_CONCURRENCY_MAX_RUNS</code> when you set one; Posture in the app</td>
+      <td><span class="table-key">Runs at once</span></td>
+      <td class="table-desc">Caps how many automations run at the same time on this computer, across the app, the command line, an agent and the background service; a run over the limit is refused and its activities stay queued</td>
+      <td class="table-desc">Your rules of engagement (Safety on: at most 1; Weapons tight and Weapons free: no limit), or <code>defaults.concurrency.max_runs</code> / <code>BLOWHORN_CONCURRENCY_MAX_RUNS</code> when you set one; Posture in the app</td>
       <td><a href="/pr-preview/pr-1039/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
-      <td>One send per action</td>
-      <td>The send control is clicked once; an unread outcome is held for you</td>
-      <td>Built in</td>
+      <td><span class="table-key">One send per action</span></td>
+      <td class="table-desc">The send control is clicked once; an unread outcome is held for you</td>
+      <td class="table-desc">Built in</td>
       <td><a href="/pr-preview/pr-1039/docs/explanation/never-twice/">How Blowhorn avoids repeat posts</a></td>
     </tr>
     <tr>
-      <td>One computer per job</td>
-      <td>A scheduled job is claimed by one computer at a time</td>
-      <td>Built in, through your account</td>
+      <td><span class="table-key">One computer per job</span></td>
+      <td class="table-desc">A scheduled job is claimed by one computer at a time</td>
+      <td class="table-desc">Built in, through your account</td>
       <td><a href="/pr-preview/pr-1039/docs/explanation/scheduling/">How scheduling works</a></td>
     </tr>
     <tr>
-      <td>CAPTCHA and 2FA</td>
-      <td>Left for you; never solved</td>
-      <td>Built in</td>
+      <td><span class="table-key">CAPTCHA and 2FA</span></td>
+      <td class="table-desc">Left for you; never solved</td>
+      <td class="table-desc">Built in</td>
       <td><a href="/pr-preview/pr-1039/docs/how-to/troubleshoot/sign-in-problems/">Fix sign-in problems</a></td>
     </tr>
   </tbody>

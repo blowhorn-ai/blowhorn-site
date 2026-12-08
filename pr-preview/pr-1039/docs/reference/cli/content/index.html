@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -716,34 +716,34 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-content-approve"><code>content approve</code></a></td>
-      <td>Approve one activity by number, so a post run may publish it, and record who approved it and when in the activity's <code>Approved by</code> column.</td>
+      <td><span class="table-key"><a href="#blowhorn-content-approve"><code>content approve</code></a></span></td>
+      <td class="table-desc">Approve one activity by number, so a post run may publish it, and record who approved it and when in the activity's <code>Approved by</code> column.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-content-delete"><code>content delete</code></a></td>
-      <td>Delete one activity by number.</td>
+      <td><span class="table-key"><a href="#blowhorn-content-delete"><code>content delete</code></a></span></td>
+      <td class="table-desc">Delete one activity by number.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-content-get"><code>content get</code></a></td>
-      <td>Print one post by number.</td>
+      <td><span class="table-key"><a href="#blowhorn-content-get"><code>content get</code></a></span></td>
+      <td class="table-desc">Print one post by number.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-content-list"><code>content list</code></a></td>
-      <td>List the content queue's activities with their state and, for each, the profiles a post run would select it for right now ('Pending for' -- the same selection <code>blowhorn post --check-queue</code> prints,...</td>
+      <td><span class="table-key"><a href="#blowhorn-content-list"><code>content list</code></a></span></td>
+      <td class="table-desc">List the content queue's activities with their state and, for each, the profiles a post run would select it for right now ('Pending for' -- the same selection <code>blowhorn post --check-queue</code> prints,...</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-content-posts"><code>content posts</code></a></td>
-      <td>List the posts as one list: every post in the content queue with its own schedule inline (its <code>Promote On</code>, or not scheduled), then the schedule's jobs as rows of their own, labelled by their command.</td>
+      <td><span class="table-key"><a href="#blowhorn-content-posts"><code>content posts</code></a></span></td>
+      <td class="table-desc">List the posts as one list: every post in the content queue with its own schedule inline (its <code>Promote On</code>, or not scheduled), then the schedule's jobs as rows of their own, labelled by their command.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-content-upsert"><code>content upsert</code></a></td>
-      <td>Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names.</td>
+      <td><span class="table-key"><a href="#blowhorn-content-upsert"><code>content upsert</code></a></span></td>
+      <td class="table-desc">Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names.</td>
     </tr>
   </tbody>
 </table>
@@ -762,16 +762,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
+      <td class="table-desc">Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
     </tr>
   </tbody>
 </table>
@@ -781,36 +781,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content approve</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content approve</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content approve</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content approve</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -847,16 +847,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
+      <td class="table-desc">Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
     </tr>
   </tbody>
 </table>
@@ -866,48 +866,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--yes</code></td>
+      <td><span class="table-key"><code>--yes</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Confirm the delete; without it the command refuses and exits 1 (use <code>--dry-run</code> to preview)</td>
+      <td class="table-desc">Confirm the delete; without it the command refuses and exits 1 (use <code>--dry-run</code> to preview)</td>
     </tr>
     <tr>
-      <td><code>--expected-fingerprint</code></td>
+      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Refuse the write if the post's fingerprint (from <code>content get</code> or <code>content list</code>) no longer matches</td>
+      <td class="table-desc">Refuse the write if the post's fingerprint (from <code>content get</code> or <code>content list</code>) no longer matches</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content delete</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content delete</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content delete</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content delete</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -944,16 +944,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
+      <td class="table-desc">Activity number, as <code>content list</code> prints it (stable for the life of the activity)</td>
     </tr>
   </tbody>
 </table>
@@ -963,36 +963,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content get</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content get</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content get</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content get</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1029,42 +1029,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--pending</code></td>
+      <td><span class="table-key"><code>--pending</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Only posts some profile would pick up right now: the posts <code>blowhorn post --check-queue</code> lists</td>
+      <td class="table-desc">Only posts some profile would pick up right now: the posts <code>blowhorn post --check-queue</code> lists</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content list</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content list</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1102,42 +1102,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--pending</code></td>
+      <td><span class="table-key"><code>--pending</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Only posts some profile would pick up right now: the posts <code>blowhorn post --check-queue</code> lists</td>
+      <td class="table-desc">Only posts some profile would pick up right now: the posts <code>blowhorn post --check-queue</code> lists</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content posts</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content posts</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content posts</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content posts</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1175,72 +1175,72 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--payload</code></td>
+      <td><span class="table-key"><code>--payload</code></span></td>
       <td>string</td>
       <td></td>
-      <td>JSON object of Content column: value pairs in the queue's own column names, for example <code>{&quot;Platform&quot;:&quot;x&quot;,&quot;Profile&quot;:&quot;company&quot;,&quot;Message Text&quot;:&quot;hello&quot;,&quot;Approved?&quot;:&quot;yes&quot;}</code></td>
+      <td class="table-desc">JSON object of Content column: value pairs in the queue's own column names, for example <code>{&quot;Platform&quot;:&quot;x&quot;,&quot;Profile&quot;:&quot;company&quot;,&quot;Message Text&quot;:&quot;hello&quot;,&quot;Approved?&quot;:&quot;yes&quot;}</code></td>
     </tr>
     <tr>
-      <td><code>--activity</code></td>
+      <td><span class="table-key"><code>--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Activity number to update in place; omit to create a new activity</td>
+      <td class="table-desc">Activity number to update in place; omit to create a new activity</td>
     </tr>
     <tr>
-      <td><code>--expected-fingerprint</code></td>
+      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Refuse the write if the post's fingerprint (from <code>content get</code> or <code>content list</code>) no longer matches</td>
+      <td class="table-desc">Refuse the write if the post's fingerprint (from <code>content get</code> or <code>content list</code>) no longer matches</td>
     </tr>
     <tr>
-      <td><code>--thread-id</code></td>
+      <td><span class="table-key"><code>--thread-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Thread this new activity joins, as the root item's id (the id a root's upsert returned)</td>
+      <td class="table-desc">Thread this new activity joins, as the root item's id (the id a root's upsert returned)</td>
     </tr>
     <tr>
-      <td><code>--reply-to-id</code></td>
+      <td><span class="table-key"><code>--reply-to-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Item this new activity answers directly, by item id; needs <code>--thread-id</code></td>
+      <td class="table-desc">Item this new activity answers directly, by item id; needs <code>--thread-id</code></td>
     </tr>
     <tr>
-      <td><code>--thread-index</code></td>
+      <td><span class="table-key"><code>--thread-index</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Position of this new activity in its thread, counting from 1 (the root carries no thread fields and counts as 0); needs <code>--thread-id</code></td>
+      <td class="table-desc">Position of this new activity in its thread, counting from 1 (the root carries no thread fields and counts as 0); needs <code>--thread-id</code></td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
+      <td class="table-desc">Emit machine-readable JSON output (the shape the desktop app's Content screen reads)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
+      <td class="table-desc">Platform filter for <code>blowhorn content</code>: <code>content list</code> keeps the activities whose Platform column names this platform, and no other content subcommand reads it. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every activity is listed)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content upsert</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content upsert</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn content upsert</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn content upsert</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

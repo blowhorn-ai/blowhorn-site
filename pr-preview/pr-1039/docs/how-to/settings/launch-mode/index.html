@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -902,38 +902,38 @@ also beats a job set to <code>extension</code>, and it replaces whatever the fil
 <table>
   <thead>
     <tr>
-      <th scope="col">layer</th>
-      <th scope="col">spelling</th>
+      <th scope="col"><span class="table-key">layer</span></th>
+      <th scope="col" class="table-desc">spelling</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>one run</td>
-      <td><code>--chrome-launch auto|cdp|persistent|extension</code>, on every command</td>
+      <td><span class="table-key">one run</span></td>
+      <td class="table-desc"><code>--chrome-launch auto|cdp|persistent|extension</code>, on every command</td>
     </tr>
     <tr>
-      <td>your shell</td>
-      <td><code>BLOWHORN_CHROME_LAUNCH=cdp</code></td>
+      <td><span class="table-key">your shell</span></td>
+      <td class="table-desc"><code>BLOWHORN_CHROME_LAUNCH=cdp</code></td>
     </tr>
     <tr>
-      <td>one scheduled job</td>
-      <td>its <code>Driver Mode</code> (<code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, <code>persistent</code>)</td>
+      <td><span class="table-key">one scheduled job</span></td>
+      <td class="table-desc">its <code>Driver Mode</code> (<code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, <code>persistent</code>)</td>
     </tr>
     <tr>
-      <td>debugging</td>
-      <td><code>BLOWHORN_BROWSER_DRIVER=cdp</code> (no file key, no flag)</td>
+      <td><span class="table-key">debugging</span></td>
+      <td class="table-desc"><code>BLOWHORN_BROWSER_DRIVER=cdp</code> (no file key, no flag)</td>
     </tr>
     <tr>
-      <td>whole process fallback</td>
-      <td><code>BLOWHORN_EXTENSION_ROLLBACK=1</code> selects launching unless a layer above decides - a job's <code>cdp</code> or <code>persistent</code>, or the variable's <code>auto</code>, <code>cdp</code> or <code>persistent</code>; a job's <code>extension</code>, the variable's <code>extension</code> and the file's value all give way to it</td>
+      <td><span class="table-key">whole process fallback</span></td>
+      <td class="table-desc"><code>BLOWHORN_EXTENSION_ROLLBACK=1</code> selects launching unless a layer above decides - a job's <code>cdp</code> or <code>persistent</code>, or the variable's <code>auto</code>, <code>cdp</code> or <code>persistent</code>; a job's <code>extension</code>, the variable's <code>extension</code> and the file's value all give way to it</td>
     </tr>
     <tr>
-      <td>this checkout</td>
-      <td><code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code></td>
+      <td><span class="table-key">this checkout</span></td>
+      <td class="table-desc"><code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code></td>
     </tr>
     <tr>
-      <td>nothing set</td>
-      <td>the extension default</td>
+      <td><span class="table-key">nothing set</span></td>
+      <td class="table-desc">the extension default</td>
     </tr>
   </tbody>
 </table>
@@ -947,42 +947,42 @@ argv, each job resolves its own driver.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">sentence</th>
-      <th scope="col">what to do</th>
+      <th scope="col"><span class="table-key">sentence</span></th>
+      <th scope="col" class="table-desc">what to do</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>profile ada has no chrome profile mapped on &lt;host&gt;; …</code></td>
-      <td><code>blowhorn chrome map ada '&lt;directory&gt;'</code></td>
+      <td><span class="table-key"><code>profile ada has no chrome profile mapped on &lt;host&gt;; …</code></span></td>
+      <td class="table-desc"><code>blowhorn chrome map ada '&lt;directory&gt;'</code></td>
     </tr>
     <tr>
-      <td><code>chrome launch mode is cdp but chrome is not ready: &lt;next step&gt;</code></td>
-      <td>do the next step, or drop the forced <code>cdp</code></td>
+      <td><span class="table-key"><code>chrome launch mode is cdp but chrome is not ready: &lt;next step&gt;</code></span></td>
+      <td class="table-desc">do the next step, or drop the forced <code>cdp</code></td>
     </tr>
     <tr>
-      <td><code>chrome's 'Allow remote debugging?' dialog was not answered within 120 s; …</code> (20 s for a scheduled job)</td>
-      <td>click cancel in the dialog still open in Chrome, run again and click allow in the new one, or run with <code>--chrome-launch persistent</code></td>
+      <td><span class="table-key"><code>chrome's 'Allow remote debugging?' dialog was not answered within 120 s; …</code> (20 s for a scheduled job)</span></td>
+      <td class="table-desc">click cancel in the dialog still open in Chrome, run again and click allow in the new one, or run with <code>--chrome-launch persistent</code></td>
     </tr>
     <tr>
-      <td><code>profile ada on linkedin is in use by blowhorn process &lt;pid&gt;; …</code></td>
-      <td>another run is acting as that profile: wait for it, or stop it</td>
+      <td><span class="table-key"><code>profile ada on linkedin is in use by blowhorn process &lt;pid&gt;; …</code></span></td>
+      <td class="table-desc">another run is acting as that profile: wait for it, or stop it</td>
     </tr>
     <tr>
-      <td><code>… is google chrome's own data directory; …</code></td>
-      <td>the dedicated tree must never be Chrome's own default directory</td>
+      <td><span class="table-key"><code>… is google chrome's own data directory; …</code></span></td>
+      <td class="table-desc">the dedicated tree must never be Chrome's own default directory</td>
     </tr>
     <tr>
-      <td><code>… is open in a chrome without remote debugging (pid &lt;n&gt;) …</code></td>
-      <td>quit the <code>signin</code> window (Cmd-Q), then <code>attach-chrome start --allow-other-users</code></td>
+      <td><span class="table-key"><code>… is open in a chrome without remote debugging (pid &lt;n&gt;) …</code></span></td>
+      <td class="table-desc">quit the <code>signin</code> window (Cmd-Q), then <code>attach-chrome start --allow-other-users</code></td>
     </tr>
     <tr>
-      <td><code>port &lt;n&gt; is listened on by pid &lt;m&gt;, not by the chrome holding …</code></td>
-      <td>another program has that port: <code>attach-chrome stop</code>, then <code>start</code></td>
+      <td><span class="table-key"><code>port &lt;n&gt; is listened on by pid &lt;m&gt;, not by the chrome holding …</code></span></td>
+      <td class="table-desc">another program has that port: <code>attach-chrome stop</code>, then <code>start</code></td>
     </tr>
     <tr>
-      <td><code>no live chrome holds … so port &lt;n&gt; recorded there is left over …</code></td>
-      <td><code>blowhorn chrome attach-chrome start --allow-other-users</code></td>
+      <td><span class="table-key"><code>no live chrome holds … so port &lt;n&gt; recorded there is left over …</code></span></td>
+      <td class="table-desc"><code>blowhorn chrome attach-chrome start --allow-other-users</code></td>
     </tr>
   </tbody>
 </table>

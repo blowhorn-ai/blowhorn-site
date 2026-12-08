@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -722,46 +722,46 @@ the read-back at sign-in and what your other computers see are in
 <table>
   <thead>
     <tr>
-      <th scope="col">Field</th>
-      <th scope="col">What it holds</th>
+      <th scope="col"><span class="table-key">Field</span></th>
+      <th scope="col" class="table-desc">What it holds</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>platform</td>
-      <td>the platform, for example <code>x</code>, <code>linkedin</code>, <code>reddit</code>, <code>hn</code></td>
+      <td><span class="table-key">platform</span></td>
+      <td class="table-desc">the platform, for example <code>x</code>, <code>linkedin</code>, <code>reddit</code>, <code>hn</code></td>
     </tr>
     <tr>
-      <td>handle</td>
-      <td>the account's handle on that platform, without a leading <code>@</code>, when Blowhorn knows it from the profile's accounts; left out otherwise</td>
+      <td><span class="table-key">handle</span></td>
+      <td class="table-desc">the account's handle on that platform, without a leading <code>@</code>, when Blowhorn knows it from the profile's accounts; left out otherwise</td>
     </tr>
     <tr>
-      <td>state</td>
-      <td><code>signed_in</code>, <code>signed_out</code> or <code>unknown</code>, from the last session check (<code>blowhorn profile status --check-sessions</code>); <code>unknown</code> when none was recorded</td>
+      <td><span class="table-key">state</span></td>
+      <td class="table-desc"><code>signed_in</code>, <code>signed_out</code> or <code>unknown</code>, from the last session check (<code>blowhorn profile status --check-sessions</code>); <code>unknown</code> when none was recorded</td>
     </tr>
     <tr>
-      <td>last verified</td>
-      <td>when that check ran, by this computer's clock; when the mapping was made, if no check ran</td>
+      <td><span class="table-key">last verified</span></td>
+      <td class="table-desc">when that check ran, by this computer's clock; when the mapping was made, if no check ran</td>
     </tr>
     <tr>
-      <td>mapping</td>
-      <td>the mapping that holds the sign-in: its Blowhorn profile's id and its Chrome profile's folder name, the same pair the <a href="/pr-preview/pr-1039/docs/reference/chrome-profile-mappings/">mappings list</a> names it by</td>
+      <td><span class="table-key">mapping</span></td>
+      <td class="table-desc">the mapping that holds the sign-in: its Blowhorn profile's id and its Chrome profile's folder name, the same pair the <a href="/pr-preview/pr-1039/docs/reference/chrome-profile-mappings/">mappings list</a> names it by</td>
     </tr>
     <tr>
-      <td>Blowhorn profile</td>
-      <td>the profile's name (kept for readers that predate the mapping)</td>
+      <td><span class="table-key">Blowhorn profile</span></td>
+      <td class="table-desc">the profile's name (kept for readers that predate the mapping)</td>
     </tr>
     <tr>
-      <td>Chrome profile</td>
-      <td>Chrome's directory name (<code>Profile 2</code>) and the name Chrome shows for it (kept for readers that predate the mapping)</td>
+      <td><span class="table-key">Chrome profile</span></td>
+      <td class="table-desc">Chrome's directory name (<code>Profile 2</code>) and the name Chrome shows for it (kept for readers that predate the mapping)</td>
     </tr>
     <tr>
-      <td>identity</td>
-      <td><code>ok</code>, <code>drift</code>, <code>missing</code> or <code>unknown</code>: whether that Chrome profile still shows the name and account it showed when you mapped it</td>
+      <td><span class="table-key">identity</span></td>
+      <td class="table-desc"><code>ok</code>, <code>drift</code>, <code>missing</code> or <code>unknown</code>: whether that Chrome profile still shows the name and account it showed when you mapped it</td>
     </tr>
     <tr>
-      <td>account connection</td>
-      <td>the id of the profile's account on that platform, when it has one</td>
+      <td><span class="table-key">account connection</span></td>
+      <td class="table-desc">the id of the profile's account on that platform, when it has one</td>
     </tr>
   </tbody>
 </table>

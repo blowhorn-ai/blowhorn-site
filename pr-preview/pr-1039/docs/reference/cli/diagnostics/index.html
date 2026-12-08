@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -714,26 +714,26 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-diagnostics-bundle"><code>diagnostics bundle</code></a></td>
-      <td>Collect a private, redacted support package locally.</td>
+      <td><span class="table-key"><a href="#blowhorn-diagnostics-bundle"><code>diagnostics bundle</code></a></span></td>
+      <td class="table-desc">Collect a private, redacted support package locally.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-diagnostics-bundle-preview"><code>diagnostics bundle-preview</code></a></td>
-      <td>Show every JSON file in a local support archive and its approval checksum.</td>
+      <td><span class="table-key"><a href="#blowhorn-diagnostics-bundle-preview"><code>diagnostics bundle-preview</code></a></span></td>
+      <td class="table-desc">Show every JSON file in a local support archive and its approval checksum.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-diagnostics-case-prepare"><code>diagnostics case-prepare</code></a></td>
-      <td>Prepare one feedback point and bind it to the exact reviewed package checksum.</td>
+      <td><span class="table-key"><a href="#blowhorn-diagnostics-case-prepare"><code>diagnostics case-prepare</code></a></span></td>
+      <td class="table-desc">Prepare one feedback point and bind it to the exact reviewed package checksum.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-diagnostics-case-send"><code>diagnostics case-send</code></a></td>
-      <td>Upload the approved support package and feedback to Cloud.</td>
+      <td><span class="table-key"><a href="#blowhorn-diagnostics-case-send"><code>diagnostics case-send</code></a></span></td>
+      <td class="table-desc">Upload the approved support package and feedback to Cloud.</td>
     </tr>
   </tbody>
 </table>
@@ -752,36 +752,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--output</code></td>
+      <td><span class="table-key"><code>--output</code></span></td>
       <td>string</td>
       <td></td>
-      <td>New private directory to create; must not exist.</td>
+      <td class="table-desc">New private directory to create; must not exist.</td>
     </tr>
     <tr>
-      <td><code>--log-dir</code></td>
+      <td><span class="table-key"><code>--log-dir</code></span></td>
       <td>string</td>
       <td></td>
-      <td>The single scoped log directory to inspect.</td>
+      <td class="table-desc">The single scoped log directory to inspect.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn diagnostics bundle</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn diagnostics bundle</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -815,30 +815,30 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--file</code></td>
+      <td><span class="table-key"><code>--file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Local support.tgz to inspect.</td>
+      <td class="table-desc">Local support.tgz to inspect.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn diagnostics bundle-preview</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn diagnostics bundle-preview</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -872,54 +872,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--file</code></td>
+      <td><span class="table-key"><code>--file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Reviewed local support.tgz.</td>
+      <td class="table-desc">Reviewed local support.tgz.</td>
     </tr>
     <tr>
-      <td><code>--feedback-file</code></td>
+      <td><span class="table-key"><code>--feedback-file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Reviewed JSON containing one feedback point and reply preference.</td>
+      <td class="table-desc">Reviewed JSON containing one feedback point and reply preference.</td>
     </tr>
     <tr>
-      <td><code>--state-file</code></td>
+      <td><span class="table-key"><code>--state-file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>New private retry state file, never share it.</td>
+      <td class="table-desc">New private retry state file, never share it.</td>
     </tr>
     <tr>
-      <td><code>--approve-sha256</code></td>
+      <td><span class="table-key"><code>--approve-sha256</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Exact SHA256 shown by bundle-preview.</td>
+      <td class="table-desc">Exact SHA256 shown by bundle-preview.</td>
     </tr>
     <tr>
-      <td><code>--api-base</code></td>
+      <td><span class="table-key"><code>--api-base</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Approved HTTPS Cloud origin, without path.</td>
+      <td class="table-desc">Approved HTTPS Cloud origin, without path.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn diagnostics case-prepare</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn diagnostics case-prepare</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -953,42 +953,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--state-file</code></td>
+      <td><span class="table-key"><code>--state-file</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Private case retry state file.</td>
+      <td class="table-desc">Private case retry state file.</td>
     </tr>
     <tr>
-      <td><code>--approve-sha256</code></td>
+      <td><span class="table-key"><code>--approve-sha256</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Approved archive digest.</td>
+      <td class="table-desc">Approved archive digest.</td>
     </tr>
     <tr>
-      <td><code>--approve-feedback-sha256</code></td>
+      <td><span class="table-key"><code>--approve-feedback-sha256</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Exact request digest from case-prepare.</td>
+      <td class="table-desc">Exact request digest from case-prepare.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn diagnostics case-send</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn diagnostics case-send</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

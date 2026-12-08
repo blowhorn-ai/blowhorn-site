@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -772,36 +772,36 @@ Text&quot;, and is never placed on a guess:</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Platform</th>
+      <th scope="col"><span class="table-key">Platform</span></th>
       <th scope="col">A tag is</th>
-      <th scope="col">What Blowhorn does</th>
+      <th scope="col" class="table-desc">What Blowhorn does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>LinkedIn</td>
+      <td><span class="table-key">LinkedIn</span></td>
       <td>picked from LinkedIn's own list</td>
-      <td>Refuses any post, Page post, group post, repost with thoughts or comment whose text holds <code>@name</code>, naming the activity and the tag, before Chrome opens - a dry run too. Write the name without <code>@</code> to send it as plain text.</td>
+      <td class="table-desc">Refuses any post, Page post, group post, repost with thoughts or comment whose text holds <code>@name</code>, naming the activity and the tag, before Chrome opens - a dry run too. Write the name without <code>@</code> to send it as plain text.</td>
     </tr>
     <tr>
-      <td>X</td>
+      <td><span class="table-key">X</span></td>
       <td><code>@handle</code></td>
-      <td>Types it as written. A tag that ends a line (only spaces or punctuation before the line break) is refused, because the line break could pick from X's suggestion list instead. A thread is never split inside a tag.</td>
+      <td class="table-desc">Types it as written. A tag that ends a line (only spaces or punctuation before the line break) is refused, because the line break could pick from X's suggestion list instead. A thread is never split inside a tag.</td>
     </tr>
     <tr>
-      <td>Bluesky</td>
+      <td><span class="table-key">Bluesky</span></td>
       <td><code>@name.domain</code></td>
-      <td>Looks each handle up before the first post goes out and sends the tag linked to that account. A handle that names no account refuses the activity, with nothing sent.</td>
+      <td class="table-desc">Looks each handle up before the first post goes out and sends the tag linked to that account. A handle that names no account refuses the activity, with nothing sent.</td>
     </tr>
     <tr>
-      <td>Reddit</td>
+      <td><span class="table-key">Reddit</span></td>
       <td><code>u/name</code> or <code>r/name</code></td>
-      <td>Types it as written.</td>
+      <td class="table-desc">Types it as written.</td>
     </tr>
     <tr>
-      <td>Slack</td>
+      <td><span class="table-key">Slack</span></td>
       <td><code>&lt;@U…&gt;</code>, a member's id</td>
-      <td>Sends it as written. A plain <code>@name</code> is plain text.</td>
+      <td class="table-desc">Sends it as written. A plain <code>@name</code> is plain text.</td>
     </tr>
   </tbody>
 </table>

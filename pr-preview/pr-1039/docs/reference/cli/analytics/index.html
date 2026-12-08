@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -717,38 +717,38 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-analytics"><code>analytics</code></a></td>
-      <td>Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics"><code>analytics</code></a></span></td>
+      <td class="table-desc">Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-activities"><code>analytics activities</code></a></td>
-      <td>Print several activities' results at once, from one set of store reads.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-activities"><code>analytics activities</code></a></span></td>
+      <td class="table-desc">Print several activities' results at once, from one set of store reads.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-activity"><code>analytics activity</code></a></td>
-      <td>Print one activity's result, read from the store.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-activity"><code>analytics activity</code></a></span></td>
+      <td class="table-desc">Print one activity's result, read from the store.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-history"><code>analytics history</code></a></td>
-      <td>Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-history"><code>analytics history</code></a></span></td>
+      <td class="table-desc">Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-import-exports"><code>analytics import-exports</code></a></td>
-      <td>Read the LinkedIn page content exports already on disk and record each activity's reception figures in the store.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-import-exports"><code>analytics import-exports</code></a></span></td>
+      <td class="table-desc">Read the LinkedIn page content exports already on disk and record each activity's reception figures in the store.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-operations"><code>analytics operations</code></a></td>
-      <td>Aggregate the run ledger, read from the store, into operations per profile, per platform, per command, per day or per host.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-operations"><code>analytics operations</code></a></span></td>
+      <td class="table-desc">Aggregate the run ledger, read from the store, into operations per profile, per platform, per command, per day or per host.</td>
     </tr>
     <tr>
-      <td><a href="#blowhorn-analytics-pages"><code>analytics pages</code></a></td>
-      <td>List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store.</td>
+      <td><span class="table-key"><a href="#blowhorn-analytics-pages"><code>analytics pages</code></a></span></td>
+      <td class="table-desc">List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store.</td>
     </tr>
   </tbody>
 </table>
@@ -767,42 +767,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--lookback</code></td>
+      <td><span class="table-key"><code>--lookback</code></span></td>
       <td>integer</td>
       <td></td>
-      <td>Days to look back for export</td>
+      <td class="table-desc">Days to look back for export</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the random delays between <code>blowhorn analytics</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the random delays between <code>blowhorn analytics</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -841,16 +841,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activities ...</code></td>
+      <td><span class="table-key"><code>activities ...</code></span></td>
       <td>yes</td>
-      <td>Activity numbers, as <code>content list</code> prints them</td>
+      <td class="table-desc">Activity numbers, as <code>content list</code> prints them</td>
     </tr>
   </tbody>
 </table>
@@ -860,36 +860,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics activities</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics activities</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics activities</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics activities</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -925,16 +925,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>activity</code></td>
+      <td><span class="table-key"><code>activity</code></span></td>
       <td>yes</td>
-      <td>Activity number, as <code>content list</code> prints it</td>
+      <td class="table-desc">Activity number, as <code>content list</code> prints it</td>
     </tr>
   </tbody>
 </table>
@@ -944,36 +944,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics activity</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics activity</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics activity</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics activity</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1009,48 +1009,48 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--since</code></td>
+      <td><span class="table-key"><code>--since</code></span></td>
       <td>string</td>
       <td></td>
-      <td>How far back to read: a number with d, w, m or y (30d, 12m, 1y), or <code>all</code> (default: 12m)</td>
+      <td class="table-desc">How far back to read: a number with d, w, m or y (30d, 12m, 1y), or <code>all</code> (default: 12m)</td>
     </tr>
     <tr>
-      <td><code>--subject</code></td>
+      <td><span class="table-key"><code>--subject</code></span></td>
       <td>string</td>
       <td></td>
-      <td>One page or profile name (all by default)</td>
+      <td class="table-desc">One page or profile name (all by default)</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics history</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics history</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics history</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics history</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1087,16 +1087,16 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>paths ...</code></td>
+      <td><span class="table-key"><code>paths ...</code></span></td>
       <td>no</td>
-      <td>Export files to read (default: every content export in the analytics folder)</td>
+      <td class="table-desc">Export files to read (default: every content export in the analytics folder)</td>
     </tr>
   </tbody>
 </table>
@@ -1106,36 +1106,36 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics import-exports</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics import-exports</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics import-exports</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics import-exports</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1171,54 +1171,54 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--since</code></td>
+      <td><span class="table-key"><code>--since</code></span></td>
       <td>string</td>
       <td></td>
-      <td>How far back to read: a number with d, w, m or y (30d, 12m, 1y), or <code>all</code> (default: 30d)</td>
+      <td class="table-desc">How far back to read: a number with d, w, m or y (30d, 12m, 1y), or <code>all</code> (default: 30d)</td>
     </tr>
     <tr>
-      <td><code>--group-by</code></td>
+      <td><span class="table-key"><code>--group-by</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Aggregate per profile, platform, command, day or host -- host is the machine that ran it (default: profile)</td>
+      <td class="table-desc">Aggregate per profile, platform, command, day or host -- host is the machine that ran it (default: profile)</td>
     </tr>
     <tr>
-      <td><code>--kind</code></td>
+      <td><span class="table-key"><code>--kind</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which ledger records to aggregate: run (action runs, the default) or tick (scheduler passes)</td>
+      <td class="table-desc">Which ledger records to aggregate: run (action runs, the default) or tick (scheduler passes)</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics operations</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics operations</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics operations</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics operations</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
@@ -1256,31 +1256,31 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Argument</th>
+      <th scope="col"><span class="table-key">Argument</span></th>
       <th scope="col">Required</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>pages_action</code></td>
+      <td><span class="table-key"><code>pages_action</code></span></td>
       <td>no</td>
-      <td>What to do: list (the default), add, remove or seed</td>
+      <td class="table-desc">What to do: list (the default), add, remove or seed</td>
     </tr>
     <tr>
-      <td><code>pages_name</code></td>
+      <td><span class="table-key"><code>pages_name</code></span></td>
       <td>no</td>
-      <td>The page's display name, as analytics history names it (add and remove)</td>
+      <td class="table-desc">The page's display name, as analytics history names it (add and remove)</td>
     </tr>
     <tr>
-      <td><code>pages_kind</code></td>
+      <td><span class="table-key"><code>pages_kind</code></span></td>
       <td>no</td>
-      <td>The page's LinkedIn kind: company or showcase (add; read from the URL when the page value is one)</td>
+      <td class="table-desc">The page's LinkedIn kind: company or showcase (add; read from the URL when the page value is one)</td>
     </tr>
     <tr>
-      <td><code>pages_id</code></td>
+      <td><span class="table-key"><code>pages_id</code></span></td>
       <td>no</td>
-      <td>The page's numeric LinkedIn id, or its LinkedIn page URL (add)</td>
+      <td class="table-desc">The page's numeric LinkedIn id, or its LinkedIn page URL (add)</td>
     </tr>
   </tbody>
 </table>
@@ -1290,42 +1290,42 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--disabled</code></td>
+      <td><span class="table-key"><code>--disabled</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Add the page disabled: listed, but collection skips it until it is added again without this flag</td>
+      <td class="table-desc">Add the page disabled: listed, but collection skips it until it is added again without this flag</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Emit machine-readable JSON output</td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td><code>all</code></td>
-      <td>Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn analytics</code>. One of: bluesky, linkedin, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics pages</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics pages</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn analytics pages</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics pages</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

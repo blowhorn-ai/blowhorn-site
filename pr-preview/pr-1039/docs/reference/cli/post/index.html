@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -713,84 +713,84 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--ignore-risk</code></td>
+      <td><span class="table-key"><code>--ignore-risk</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies</td>
+      <td class="table-desc">Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies</td>
     </tr>
     <tr>
-      <td><code>--target</code></td>
+      <td><span class="table-key"><code>--target</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Ad-hoc target that overrides the activity's values for this run. Slack: <code>#channel</code>, <code>@user</code>, a Slack channel link, or a Slack message link (posts as a thread reply); a link also picks that workspace's credentials. Other platforms: generally leave unset and use the activity's <code>Comment on</code> column for replies.</td>
+      <td class="table-desc">Ad-hoc target that overrides the activity's values for this run. Slack: <code>#channel</code>, <code>@user</code>, a Slack channel link, or a Slack message link (posts as a thread reply); a link also picks that workspace's credentials. Other platforms: generally leave unset and use the activity's <code>Comment on</code> column for replies.</td>
     </tr>
     <tr>
-      <td><code>--message</code></td>
+      <td><span class="table-key"><code>--message</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Send this text as one ad-hoc Slack message instead of posting from the content queue: no activity is read or marked done. Needs <code>--platform</code> slack, one profile named with <code>--profile</code> (not all, not a list) and <code>--target</code> (<code>#channel</code>, <code>@user</code>, a Slack channel link, or a Slack message link for a thread reply -- anything else is refused, never sent to #general); a profile from .blowhorn.yaml or <code>BLOWHORN_PROFILE</code> does not count as named. A link also picks the workspace's credentials. Refused with <code>--check-queue</code> or <code>--amplify</code>. <code>--dry-run</code> says what would be sent and sends nothing.</td>
+      <td class="table-desc">Send this text as one ad-hoc Slack message instead of posting from the content queue: no activity is read or marked done. Needs <code>--platform</code> slack, one profile named with <code>--profile</code> (not all, not a list) and <code>--target</code> (<code>#channel</code>, <code>@user</code>, a Slack channel link, or a Slack message link for a thread reply -- anything else is refused, never sent to #general); a profile from .blowhorn.yaml or <code>BLOWHORN_PROFILE</code> does not count as named. A link also picks the workspace's credentials. Refused with <code>--check-queue</code> or <code>--amplify</code>. <code>--dry-run</code> says what would be sent and sends nothing.</td>
     </tr>
     <tr>
-      <td><code>--amplify</code></td>
+      <td><span class="table-key"><code>--amplify</code></span></td>
       <td>string</td>
       <td></td>
-      <td>URL of existing content to amplify instead of publishing something new. Overrides the activity's <code>Amplify</code> column for this run. LinkedIn repost, X retweet/quote, Reddit upvote, Bluesky repost, GitHub reactions. On GitHub it names an issue or pull request and blowhorn adds all five uplifting reactions to it (+1, laugh, hooray, heart, rocket) from every selected profile under that profile's own <code>GH_TOKEN</code>; re-running adds none of them twice. <code>--platform</code> github REQUIRES a target -- this flag, or a github activity's <code>Amplify</code> column -- because it amplifies only and cannot publish a new GitHub post; it refuses the run rather than doing nothing. Ignored for Slack -- use <code>--target</code> instead; Slack's <code>Amplify</code> column selects the channel/DM/thread target, not an amplified source.</td>
+      <td class="table-desc">URL of existing content to amplify instead of publishing something new. Overrides the activity's <code>Amplify</code> column for this run. LinkedIn repost, X retweet/quote, Reddit upvote, Bluesky repost, GitHub reactions. On GitHub it names an issue or pull request and blowhorn adds all five uplifting reactions to it (+1, laugh, hooray, heart, rocket) from every selected profile under that profile's own <code>GH_TOKEN</code>; re-running adds none of them twice. <code>--platform</code> github REQUIRES a target -- this flag, or a github activity's <code>Amplify</code> column -- because it amplifies only and cannot publish a new GitHub post; it refuses the run rather than doing nothing. Ignored for Slack -- use <code>--target</code> instead; Slack's <code>Amplify</code> column selects the channel/DM/thread target, not an amplified source.</td>
     </tr>
     <tr>
-      <td><code>--check-queue</code></td>
+      <td><span class="table-key"><code>--check-queue</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Show pending posts from the content queue without publishing anything. Honors <code>--platform</code> / <code>--profile</code> / <code>--exclude</code> for filtering. Read-only - does not open a browser, hit a platform API, or invoke <code>claude</code> for blog activities.</td>
+      <td class="table-desc">Show pending posts from the content queue without publishing anything. Honors <code>--platform</code> / <code>--profile</code> / <code>--exclude</code> for filtering. Read-only - does not open a browser, hit a platform API, or invoke <code>claude</code> for blog activities.</td>
     </tr>
     <tr>
-      <td><code>--resolve-studio-draft</code></td>
+      <td><span class="table-key"><code>--resolve-studio-draft</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Clear the leftover YouTube Studio draft record for each pending YouTube upload this post would run, after you have deleted or finished that draft in YouTube Studio. Does not open Chrome, attach a file, or mark the activity done. The next post of the row attaches again.</td>
+      <td class="table-desc">Clear the leftover YouTube Studio draft record for each pending YouTube upload this post would run, after you have deleted or finished that draft in YouTube Studio. Does not open Chrome, attach a file, or mark the activity done. The next post of the row attaches again.</td>
     </tr>
     <tr>
-      <td><code>--payload-stdin</code></td>
+      <td><span class="table-key"><code>--payload-stdin</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Dry fire one order that is not saved: read one content item's values as JSON on stdin (the fields <code>content upsert</code> takes, naming one Profile and one Platform) and walk it through the dry run as far as the platform's final click, printing each stage as it is reached. Needs <code>--dry-run</code>; <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no content item, schedule, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
+      <td class="table-desc">Dry fire one order that is not saved: read one content item's values as JSON on stdin (the fields <code>content upsert</code> takes, naming one Profile and one Platform) and walk it through the dry run as far as the platform's final click, printing each stage as it is reached. Needs <code>--dry-run</code>; <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no content item, schedule, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
     </tr>
     <tr>
-      <td><code>--json</code></td>
+      <td><span class="table-key"><code>--json</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>With <code>--payload-stdin</code>, end with the dry fire's result as one JSON object</td>
+      <td class="table-desc">With <code>--payload-stdin</code>, end with the dry fire's result as one JSON object</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn post</code>. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn post</code>. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--slack-auth</code></td>
+      <td><span class="table-key"><code>--slack-auth</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
+      <td class="table-desc">Which Slack credential may send, for one run: <code>session</code> (your captured signed-in web session; the message is yours, with no app attached), <code>user-token</code> (an xoxp- app token for you) or <code>bot-token</code> (an xoxb- bot token), or a comma-delimited list of them tried in order (e.g. <code>session,user-token,bot-token</code>). One value is directive: that credential or a refusal naming why. A token may show the Slack app's attribution. This flag, then <code>BLOWHORN_SLACK_AUTH</code>, then defaults.slack.auth_mode in .blowhorn.yaml, then the built-in, selects it; any other value is refused before anything runs. Dry runs and results name the credential that ran and whether it was a fallback</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Pace of the random delays between <code>blowhorn post</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Pace of the random delays between <code>blowhorn post</code> actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>

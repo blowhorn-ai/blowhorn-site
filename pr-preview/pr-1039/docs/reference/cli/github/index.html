@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1039/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1039/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.0d347cdb5a2864817edd5a801bbcb8011cca7352cd378599e9002a4bc51aeff4.css">
+<link rel="stylesheet" href="/pr-preview/pr-1039/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/pr-preview/pr-1039/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1039/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -711,14 +711,14 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
-      <th scope="col">What it does</th>
+      <th scope="col"><span class="table-key">Command</span></th>
+      <th scope="col" class="table-desc">What it does</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><a href="#blowhorn-github-squatters"><code>github squatters</code></a></td>
-      <td>Sweep a repository's assigned-but-stalled issues through GitHub's GraphQL API.</td>
+      <td><span class="table-key"><a href="#blowhorn-github-squatters"><code>github squatters</code></a></span></td>
+      <td class="table-desc">Sweep a repository's assigned-but-stalled issues through GitHub's GraphQL API.</td>
     </tr>
   </tbody>
 </table>
@@ -738,66 +738,66 @@
 <table>
   <thead>
     <tr>
-      <th scope="col">Flag</th>
+      <th scope="col"><span class="table-key">Flag</span></th>
       <th scope="col">Type</th>
       <th scope="col">Default</th>
-      <th scope="col">Description</th>
+      <th scope="col" class="table-desc">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>--repo</code></td>
+      <td><span class="table-key"><code>--repo</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Repository to sweep, as owner/name</td>
+      <td class="table-desc">Repository to sweep, as owner/name</td>
     </tr>
     <tr>
-      <td><code>--apply</code></td>
+      <td><span class="table-key"><code>--apply</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td>Perform the writes: post the nudge, warning, or closing comment and remove the assignment. Without <code>--apply</code> the run is a dry-run preview and writes nothing</td>
+      <td class="table-desc">Perform the writes: post the nudge, warning, or closing comment and remove the assignment. Without <code>--apply</code> the run is a dry-run preview and writes nothing</td>
     </tr>
     <tr>
-      <td><code>--limit</code></td>
+      <td><span class="table-key"><code>--limit</code></span></td>
       <td>integer</td>
       <td><code>100</code></td>
-      <td>Maximum open issues examined in the run (default 100)</td>
+      <td class="table-desc">Maximum open issues examined in the run (default 100)</td>
     </tr>
     <tr>
-      <td><code>--nudge-after-days</code></td>
+      <td><span class="table-key"><code>--nudge-after-days</code></span></td>
       <td>integer</td>
       <td><code>14</code></td>
-      <td>Days of assignee silence before a nudge is posted (default 14)</td>
+      <td class="table-desc">Days of assignee silence before a nudge is posted (default 14)</td>
     </tr>
     <tr>
-      <td><code>--warn-after-days</code></td>
+      <td><span class="table-key"><code>--warn-after-days</code></span></td>
       <td>integer</td>
       <td><code>7</code></td>
-      <td>Days after a nudge with still no reply before the final warning (default 7)</td>
+      <td class="table-desc">Days after a nudge with still no reply before the final warning (default 7)</td>
     </tr>
     <tr>
-      <td><code>--unassign-after-days</code></td>
+      <td><span class="table-key"><code>--unassign-after-days</code></span></td>
       <td>integer</td>
       <td><code>7</code></td>
-      <td>Days after the final warning with still no reply before the assignment is released (default 7)</td>
+      <td class="table-desc">Days after the final warning with still no reply before the assignment is released (default 7)</td>
     </tr>
     <tr>
-      <td><code>--platform</code></td>
+      <td><span class="table-key"><code>--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Platform scope for <code>blowhorn github</code>. One of: github, all (<code>all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code>blowhorn github</code>. One of: github, all (<code>all</code> means every platform listed here)</td>
     </tr>
     <tr>
-      <td><code>--pace</code></td>
+      <td><span class="table-key"><code>--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn github squatters</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn github squatters</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><code>--risk-profile</code></td>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td>Accepted by <code>blowhorn github squatters</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+      <td class="table-desc">Accepted by <code>blowhorn github squatters</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
     </tr>
   </tbody>
 </table>
