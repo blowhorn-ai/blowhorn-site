@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,17 @@
   </div>
 </div>
 <p class="body-lg docs-lead">What the Blowhorn side panel is for, how its layout is arranged, and links to install, permissions, and troubleshooting.</p>
-<p>The Blowhorn extension is how Blowhorn works in your Google Chrome. It opens as
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#at-a-glance">At a glance</a></li>
+    <li><a href="#the-toolbar-button">The toolbar button</a></li>
+    <li><a href="#the-side-panel-when-idle">The side panel when idle</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>The Blowhorn extension is how Blowhorn works in your Google Chrome. It opens as
 a side panel on the right of the window. It shows what Blowhorn is doing in this
 Chrome and gives you the controls to pause, stop, or take over. It does not add
 anything to the pages themselves.</p>
@@ -786,7 +795,7 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

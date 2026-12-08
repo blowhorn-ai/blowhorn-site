@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,21 @@
   </div>
 </div>
 <p class="body-lg docs-lead">What each computer tells your Blowhorn account about the Google Chrome profiles you mapped, when, what is never sent, how a sign-in reads it back, and what your other computers see.</p>
-<p>Each computer you sign in to Blowhorn on tells your Blowhorn account which
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#what-is-sent">What is sent</a></li>
+    <li><a href="#what-is-never-sent">What is never sent</a></li>
+    <li><a href="#when-a-computer-sends-it">When a computer sends it</a></li>
+    <li><a href="#cleared-and-never-sent">Cleared and never sent</a></li>
+    <li><a href="#read-back-at-sign-in">Read back at sign-in</a></li>
+    <li><a href="#your-other-computers">Your other computers</a></li>
+    <li><a href="#organizations">Organizations</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Each computer you sign in to Blowhorn on tells your Blowhorn account which
 Google Chrome profiles you mapped there, and to which Blowhorn profiles. Your
 account keeps one list per computer. A sign-in reads this computer's list
 back, so a computer whose mapping file is gone gets its mappings again, and
@@ -978,7 +991,7 @@ each mapped Chrome profile holds.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

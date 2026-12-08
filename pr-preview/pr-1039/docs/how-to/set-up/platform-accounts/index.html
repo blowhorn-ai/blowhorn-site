@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,30 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Browser sign-ins, tokens, and app passwords each profile needs before it can post.</p>
-<p>One section per platform. LinkedIn, X, and Reddit sign in by hand in your
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#blowhorn-checks-who-is-signed-in-before-it-acts">Blowhorn checks who is signed in before it acts</a></li>
+    <li><a href="#linkedin-x-reddit">LinkedIn, X, Reddit</a>
+      <ul>
+        <li><a href="#record-your-linkedin-page">Record your LinkedIn page</a></li>
+      </ul>
+    </li>
+    <li><a href="#bluesky">Bluesky</a></li>
+    <li><a href="#github">GitHub</a></li>
+    <li><a href="#hacker-news">Hacker News</a></li>
+    <li><a href="#slack">Slack</a></li>
+    <li><a href="#youtube">YouTube</a>
+      <ul>
+        <li><a href="#give-the-youtube-data-api-consent">Give the YouTube Data API consent</a></li>
+        <li><a href="#take-the-youtube-data-api-consent-back">Take the YouTube Data API consent back</a></li>
+      </ul>
+    </li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>One section per platform. LinkedIn, X, and Reddit sign in by hand in your
 Google Chrome; Bluesky takes a handle and an app password; GitHub takes a token;
 Hacker News takes a username and password, or a confirmed Chrome session;
 Slack takes a captured session; YouTube takes a Chrome sign-in, the
@@ -1277,7 +1299,7 @@ permission.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

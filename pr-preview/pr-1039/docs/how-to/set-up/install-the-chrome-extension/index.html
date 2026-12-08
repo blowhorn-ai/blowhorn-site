@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,22 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Add the Blowhorn extension in the Blowhorn app or from the Chrome Web Store, or load it unpacked in one profile.</p>
-<p>Requires macOS 13 or newer and Google Chrome 142 or newer. See
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#in-the-blowhorn-app">In the Blowhorn app</a></li>
+    <li><a href="#from-the-chrome-web-store">From the Chrome Web Store</a></li>
+    <li><a href="#check-it-from-the-toolbar">Check it from the toolbar</a></li>
+    <li><a href="#load-it-unpacked-in-one-chrome-profile">Load it unpacked in one Chrome profile</a></li>
+    <li><a href="#every-chrome-profile-on-this-computer">Every Chrome profile on this computer</a></li>
+    <li><a href="#see-which-route-is-on-disk">See which route is on disk</a></li>
+    <li><a href="#from-the-desktop-app">From the desktop app</a></li>
+    <li><a href="#move-an-install-made-before-the-extension-id-changed">Move an install made before the extension id changed</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Requires macOS 13 or newer and Google Chrome 142 or newer. See
 <a href="/pr-preview/pr-1039/docs/reference/requirements/">System requirements</a> for the compatibility
 matrix.</p>
 <p>Blowhorn drives Google Chrome through its Chrome extension. Chrome keeps an
@@ -1007,7 +1021,7 @@ the JSON shapes.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

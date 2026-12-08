@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,17 @@
   </div>
 </div>
 <p class="body-lg docs-lead">The generated Python client for the CLI's OpenAPI document: one API function per command, one model per JSON payload.</p>
-<p>A generated Python client for the Blowhorn CLI: one API function per
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#what-it-covers">What it covers</a></li>
+    <li><a href="#known-gaps">Known gaps</a></li>
+    <li><a href="#for-contributors">For contributors</a></li>
+  </ul>
+</div>
+</details><p>A generated Python client for the Blowhorn CLI: one API function per
 command, one model class per <code>--json</code> payload. It is generated from
 the CLI's OpenAPI document (<code>schemas/</code>), not hand-written.</p>
 <h2 id="install">Install</h2><p>The client is not on PyPI. Install it from a checkout:</p>
@@ -798,7 +807,7 @@ Never edit a file under <code>python/generated/src/</code> by hand.</p>
     <li><a href="#for-contributors">For contributors</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

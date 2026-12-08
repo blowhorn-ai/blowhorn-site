@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,20 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Install the app, connect Chrome, and preview your first post without publishing.</p>
-<p>In this tutorial you will install the Blowhorn menu-bar console and use it
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#section-1-install-the-app">1. Install the app</a></li>
+    <li><a href="#section-2-open-it-and-meet-the-setup-screen">2. Open it and meet the Setup screen</a></li>
+    <li><a href="#section-3-turn-on-dry-run-before-anything-else">3. Turn on dry-run before anything else</a></li>
+    <li><a href="#section-4-look-at-the-queue">4. Look at the queue</a></li>
+    <li><a href="#section-5-find-the-app-in-your-menu-bar">5. Find the app in your menu bar</a></li>
+    <li><a href="#what-you-did">What you did</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</div>
+</details><p>In this tutorial you will install the Blowhorn menu-bar console and use it
 to inspect a run - without letting it publish anything. It takes about
 fifteen minutes.</p>
 <p>You need macOS 13 or newer and a browser signed in to GitHub. The app
@@ -817,7 +829,7 @@ background service, quitting, and updates.</li>
     <li><a href="#next">Next</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

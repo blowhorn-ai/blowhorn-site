@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,20 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Every refusal sentence keyed by its first words, with the cause, the fix, and the exit code.</p>
-<p>What a failed run prints, why, and what fixes it. Entries are keyed by
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#your-account">Your account</a></li>
+    <li><a href="#eligibility-and-plans">Eligibility and plans</a></li>
+    <li><a href="#chrome-and-the-extension">Chrome and the extension</a></li>
+    <li><a href="#sign-in">Sign-in</a></li>
+    <li><a href="#the-queue-and-the-schedule">The queue and the schedule</a></li>
+    <li><a href="#failures-inside-blowhorn">Failures inside Blowhorn</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>What a failed run prints, why, and what fixes it. Entries are keyed by
 the sentence's first words. Exits: 0 ran clean; 1 the run failed; 2 the
 invocation was wrong; 3 your account was unreachable. A run cancelled
 at a safe point (between passes, or by Stop in the side panel) exits 75.</p>
@@ -844,7 +856,7 @@ names.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

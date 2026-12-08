@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,29 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Remove the app, the service, the extension host and the checkout's build products. macOS only.</p>
-<p>Remove Blowhorn from your computer: the background service, the Google Chrome native host,
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#see-what-would-be-removed">See what would be removed</a></li>
+    <li><a href="#remove-blowhorn-and-keep-your-data">Remove Blowhorn and keep your data</a></li>
+    <li><a href="#uninstall-from-the-app">Uninstall from the app</a></li>
+    <li><a href="#remove-the-local-data-too">Remove the local data too</a></li>
+    <li><a href="#dragging-the-app-to-the-trash">Dragging the app to the Trash</a>
+      <ul>
+        <li><a href="#if-you-already-emptied-the-trash">If you already emptied the Trash</a></li>
+      </ul>
+    </li>
+    <li><a href="#without-a-checkout">Without a checkout</a></li>
+    <li><a href="#when-the-venv-is-already-gone">When the venv is already gone</a></li>
+    <li><a href="#when-it-refuses">When it refuses</a></li>
+    <li><a href="#delete-the-checkout">Delete the checkout</a></li>
+    <li><a href="#reinstalling-afterwards">Reinstalling afterwards</a></li>
+    <li><a href="#replacing-the-app-by-hand">Replacing the app by hand</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Remove Blowhorn from your computer: the background service, the Google Chrome native host,
 the launchers, the desktop app and the checkout's build products. The sign-in
 on this computer goes with the app. Your other data stays unless you ask for it
 to go. The account on the shared store is never touched.</p>
@@ -1048,7 +1069,7 @@ keeps the sign-in you already have.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,20 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Add, edit, and track queued posts under Activity › Upcoming and from the command line.</p>
-<p>Everything you publish waits in the content queue first. Add activities in the
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#the-columns-a-run-reads">The columns a run reads</a></li>
+    <li><a href="#activity-states">Activity states</a></li>
+    <li><a href="#threads">Threads</a></li>
+    <li><a href="#approve-a-waiting-activity">Approve a waiting activity</a></li>
+    <li><a href="#from-the-command-line">From the command line</a></li>
+    <li><a href="#capture-a-page-from-the-browser">Capture a page from the browser</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Everything you publish waits in the content queue first. Add activities in the
 desktop app under Activity › Upcoming, from the command line, or with the capture
 bookmarklet. <code>blowhorn post</code> publishes from these activities and nothing else.</p>
 <h2 id="the-columns-a-run-reads">The columns a run reads</h2>
@@ -914,7 +926,7 @@ means and what a run writes back.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

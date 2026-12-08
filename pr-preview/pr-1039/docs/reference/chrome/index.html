@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,54 @@
   </div>
 </div>
 <p class="body-lg docs-lead">The requirements, the mapping commands, the launch modes, the extension default, and Linux differences.</p>
-<p>How Blowhorn finds and reaches your Google Chrome. Every browser run
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#what-it-reads-and-what-it-never-reads">What it reads, and what it never reads</a></li>
+    <li><a href="#what-it-never-opens-and-when-it-never-starts-chrome">What it never opens, and when it never starts Chrome</a></li>
+    <li><a href="#the-mapping">The mapping</a>
+      <ul>
+        <li><a href="#pairing">Pairing</a></li>
+      </ul>
+    </li>
+    <li><a href="#launch-modes">Launch modes</a>
+      <ul>
+        <li><a href="#the-extension-default">The extension default</a></li>
+        <li><a href="#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a></li>
+      </ul>
+    </li>
+    <li><a href="#blowhorn-chrome-status"><code>blowhorn chrome status</code></a></li>
+    <li><a href="#flags">Flags</a></li>
+    <li><a href="#linux">Linux</a></li>
+    <li><a href="#a-dedicated-attach-chrome-no-allow-dialog">A dedicated attach Chrome (no Allow dialog)</a></li>
+    <li><a href="#blowhorn-chrome-extension-install"><code>blowhorn chrome extension-install</code></a>
+      <ul>
+        <li><a href="#what-the-side-panel-says-about-your-sign-in">What the side panel says about your sign-in</a></li>
+        <li><a href="#a-host-that-reads-as-outdated">A host that reads as outdated</a></li>
+        <li><a href="#the-minimum-extension-version-both-ways">The minimum extension version, both ways</a></li>
+        <li><a href="#a-copied-chrome-profile">A copied Chrome profile</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-a-site-sees-the-user-agent-by-driver">What a site sees: the user agent by driver</a></li>
+    <li><a href="#extension-mode-classic-or-background">Extension mode: classic or background</a></li>
+    <li><a href="#blowhorns-desktop-spaces">Blowhorn's desktop (Spaces)</a></li>
+    <li><a href="#blowhorn-chrome-extension-mode"><code>blowhorn chrome extension-mode</code></a></li>
+    <li><a href="#blowhorn-chrome-active-tab"><code>blowhorn chrome active-tab</code></a></li>
+    <li><a href="#blowhorn-chrome-extension-status"><code>blowhorn chrome extension-status</code></a></li>
+    <li><a href="#blowhorn-chrome-extension-enable"><code>blowhorn chrome extension-enable</code></a></li>
+    <li><a href="#blowhorn-chrome-open"><code>blowhorn chrome open</code></a></li>
+    <li><a href="#blowhorn-chrome-open-profile"><code>blowhorn chrome open-profile</code></a></li>
+    <li><a href="#blowhorn-chrome-create-profile"><code>blowhorn chrome create-profile</code></a></li>
+    <li><a href="#blowhorn-chrome-discover"><code>blowhorn chrome discover</code></a></li>
+    <li><a href="#blowhorn-chrome-confirm"><code>blowhorn chrome confirm</code></a></li>
+    <li><a href="#blowhorn-chrome-remember"><code>blowhorn chrome remember</code></a></li>
+    <li><a href="#one-run-per-profile-and-platform">One run per profile and platform</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>How Blowhorn finds and reaches your Google Chrome. Every browser run
 reads the profile mapping first and refuses a profile without one,
 before anything opens. This page describes; the steps live in the
 how-to guides under Related.</p>
@@ -2197,7 +2243,7 @@ can run side by side. See <a href="/pr-preview/pr-1039/docs/explanation/youre-in
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

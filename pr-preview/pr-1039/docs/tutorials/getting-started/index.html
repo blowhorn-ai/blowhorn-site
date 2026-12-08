@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,20 @@
   </div>
 </div>
 <p class="body-lg docs-lead">List pending content, preview a run with a dry run, and publish from the command line.</p>
-<p>In this tutorial you will install Blowhorn, confirm it can see your profiles,
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#section-1-install">1. Install</a></li>
+    <li><a href="#section-2-see-who-blowhorn-can-act-as">2. See who Blowhorn can act as</a></li>
+    <li><a href="#section-3-look-at-the-queue-without-touching-it">3. Look at the queue without touching it</a></li>
+    <li><a href="#section-4-rehearse-a-real-run">4. Rehearse a real run</a></li>
+    <li><a href="#section-5-slow-it-down">5. Slow it down</a></li>
+    <li><a href="#what-you-did">What you did</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</div>
+</details><p>In this tutorial you will install Blowhorn, confirm it can see your profiles,
 and watch it walk the posting queue end to end - without publishing anything.
 It takes about ten minutes. Every command here is safe to run: the one command
 that could publish is given with <code>--dry-run</code>.</p>
@@ -941,7 +953,7 @@ putting activities in the queue.</li>
     <li><a href="#next">Next</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

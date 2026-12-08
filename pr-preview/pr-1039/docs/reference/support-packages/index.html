@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,17 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Collect a private support package on this computer, review it, and send it as a case.</p>
-<p>Support diagnostics are opt-in. Collect and preview locally before sending anything.
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#collect-and-inspect">Collect and inspect</a></li>
+    <li><a href="#prepare-one-feedback-point">Prepare one feedback point</a></li>
+    <li><a href="#send-only-after-approval">Send only after approval</a></li>
+    <li><a href="#prompt-for-an-ai-assistant">Prompt for an AI assistant</a></li>
+  </ul>
+</div>
+</details><p>Support diagnostics are opt-in. Collect and preview locally before sending anything.
 The commands ship with the 3.0 desktop app and its bundled <code>blowhorn</code> command. The same collector
 backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
 <a href="/pr-preview/pr-1039/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop app</a>. The app's <strong>Contact support</strong>
@@ -904,7 +913,7 @@ package and retry the same case; do not claim success or create a duplicate case
     <li><a href="#prompt-for-an-ai-assistant">Prompt for an AI assistant</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

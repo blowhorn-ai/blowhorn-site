@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,18 @@
   </div>
 </div>
 <p class="body-lg docs-lead">What Blowhorn can do on Slack, and how each action behaves there.</p>
-<p>Blowhorn works on Slack through Slack's API, never the browser, and sends as you. It uses a Slack token in your account (<code>SLACK_USER_TOKEN</code> or <code>SLACK_BOT_TOKEN</code>) or your Slack session, linked through the Blowhorn extension in Google Chrome.</p>
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#limits">Limits</a></li>
+    <li><a href="#supported-actions">Supported actions</a></li>
+    <li><a href="#slack-messages">Slack messages</a></li>
+    <li><a href="#from-the-command-line">From the command line</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Blowhorn works on Slack through Slack's API, never the browser, and sends as you. It uses a Slack token in your account (<code>SLACK_USER_TOKEN</code> or <code>SLACK_BOT_TOKEN</code>) or your Slack session, linked through the Blowhorn extension in Google Chrome.</p>
 <p>Sends a message as you to a channel, a person, or a thread. One
 profile sends. <code>blowhorn post --platform slack --message</code> sends one
 ad-hoc message with no queue activity.</p>
@@ -959,7 +969,7 @@ Slack reads.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

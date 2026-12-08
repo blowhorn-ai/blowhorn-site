@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,19 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Download the signed Mac app from blowhorn.ai and verify it.</p>
-<p>Download the signed Blowhorn app for macOS, verify it, install it, and open
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#download">Download</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#first-muster">First muster</a></li>
+    <li><a href="#the-blowhorn-command">The <code>blowhorn</code> command</a></li>
+    <li><a href="#update">Update</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Download the signed Blowhorn app for macOS, verify it, install it, and open
 it.</p>
 <p>The app carries its own engine, so you need no copy of the Blowhorn
 repository, no git and no Python on your computer.</p>
@@ -868,7 +879,7 @@ extension each mapped Chrome profile needs.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

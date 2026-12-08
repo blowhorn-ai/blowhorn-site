@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,14 @@
   </div>
 </div>
 <p class="body-lg docs-lead">One click per run, preview first, and what clicked-outcome-not-read means.</p>
-<p>A public action cannot be taken back, and a guess repeated is spam.
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>A public action cannot be taken back, and a guess repeated is spam.
 Blowhorn therefore clicks once per run and records exactly what it
 read: posted where it read a confirmation, clicked where it did not,
 and never &quot;not sent&quot; once the control was clicked.</p>
@@ -780,7 +786,7 @@ acting, and any other platform risks a duplicate on re-run.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

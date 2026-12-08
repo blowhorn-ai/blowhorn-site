@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,17 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Run blowhorn setup to check this computer, write the Chrome native host, and see what is left.</p>
-<p><code>blowhorn setup</code> checks what Blowhorn needs on this computer, changes only
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#see-what-would-change">See what would change</a></li>
+    <li><a href="#run-it">Run it</a></li>
+    <li><a href="#run-it-from-a-script">Run it from a script</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p><code>blowhorn setup</code> checks what Blowhorn needs on this computer, changes only
 what is missing or out of date, and lists what is left for you to do. It is
 safe to run as often as you like.</p>
 <p>It never starts, opens or attaches to Google Chrome, and it installs no extension.</p>
@@ -856,7 +865,7 @@ directory, so a root run on behalf of another user is refused and reported
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

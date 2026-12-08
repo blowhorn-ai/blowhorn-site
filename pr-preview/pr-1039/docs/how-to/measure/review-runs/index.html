@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,14 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Read the runs ledger: what each computer did, what failed, and what was a preview.</p>
-<p>Every action run appends one line per profile and platform to the run ledger,
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Every action run appends one line per profile and platform to the run ledger,
 dry or real. Read it back in the app under Activity › History, newest first; a long
 history comes a window-full at a time, and the arrows under the list turn the page.
 Or read it grouped any way you like:</p>
@@ -777,7 +783,7 @@ it in the app under Activity › History; a dry run first shows what the retry w
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

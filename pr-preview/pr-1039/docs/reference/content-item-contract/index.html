@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,18 @@
   </div>
 </div>
 <p class="body-lg docs-lead">What a content item carries: row number, fingerprint, rules of engagement, and thread identity.</p>
-<p>A content item is what the owning service persists for one queued post, and what <code>blowhorn content list</code>, <code>content get</code>, and <code>content posts</code> read back. This page is the contract the generated code references: the TypeScript <code>ContentItem</code> type, the <code>ContentThread</code> schema, and the CLI reference all point here, so a change to the item's shape starts here.</p>
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#row-number-and-fingerprint">Row number and fingerprint</a></li>
+    <li><a href="#rules-of-engagement">Rules of engagement</a></li>
+    <li><a href="#media-assets">Media assets</a></li>
+    <li><a href="#threads">Threads</a></li>
+    <li><a href="#the-cloud-gate">The Cloud gate</a></li>
+  </ul>
+</div>
+</details><p>A content item is what the owning service persists for one queued post, and what <code>blowhorn content list</code>, <code>content get</code>, and <code>content posts</code> read back. This page is the contract the generated code references: the TypeScript <code>ContentItem</code> type, the <code>ContentThread</code> schema, and the CLI reference all point here, so a change to the item's shape starts here.</p>
 <h2 id="row-number-and-fingerprint">Row number and fingerprint</h2><p>Each item carries a row number, unique across the live content items of the organization, assigned by the server on insert. Each item also carries a fingerprint: a hex digest the server computes over the item's canonical values (<code>data</code>, <code>profile</code>, <code>rowNumber</code> and, when set, <code>rulesOfEngagement</code> and <code>mediaAssetIds</code>), typed so null, empty string, zero, and false differ. An item without those fields hashes exactly as it did before they existed.</p>
 <p>Updates are conditional on the fingerprint the writer read: <code>content upsert --activity N --expected-fingerprint &lt;fingerprint&gt;</code> is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.</p>
 <h2 id="rules-of-engagement">Rules of engagement</h2><p>An item may carry its own rules of engagement, which can only tighten.</p>
@@ -774,7 +784,7 @@
     <li><a href="#the-cloud-gate">The Cloud gate</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

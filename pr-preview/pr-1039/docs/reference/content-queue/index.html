@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,24 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Every content column, what each platform reads from an activity, and what each activity state means.</p>
-<p>The queue is the set of content activities <code>blowhorn post</code> publishes. Each
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#columns">Columns</a></li>
+    <li><a href="#media-assets-on-a-post">Media assets on a post</a></li>
+    <li><a href="#youtube-settings">YouTube settings</a></li>
+    <li><a href="#approval">Approval</a>
+      <ul>
+        <li><a href="#two-gates">Two gates</a></li>
+      </ul>
+    </li>
+    <li><a href="#activity-states">Activity states</a></li>
+    <li><a href="#threads">Threads</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>The queue is the set of content activities <code>blowhorn post</code> publishes. Each
 activity is one message; each run publishes the activities that are still owed to
 the profiles in scope. Columns may arrive in any order, and extra
 columns beside them are preserved on write.</p>
@@ -1087,7 +1103,7 @@ retry nor a drop is a run's to decide: the run records, you decide.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

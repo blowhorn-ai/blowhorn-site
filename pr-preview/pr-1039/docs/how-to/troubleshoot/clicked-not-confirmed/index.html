@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,15 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Check the platform after a clicked-unread activity, then clear it or leave it.</p>
-<p>Blowhorn clicks a public action once per run and never clicks again on a
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#a-content-activity">A content activity</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Blowhorn clicks a public action once per run and never clicks again on a
 guess. When the click lands but nothing read after it confirms the outcome,
 the run records <code>clicked, outcome not read</code> and stops. That record is a hold,
 not a result: only you settle it, by looking at the platform yourself.</p>
@@ -776,7 +783,7 @@ sent. &quot;Not sent&quot; is kept for runs where nothing was clicked at all.</p
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

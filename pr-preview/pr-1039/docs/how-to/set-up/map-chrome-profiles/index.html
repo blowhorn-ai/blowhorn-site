@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,26 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Say which real Chrome profile each Blowhorn profile belongs to on this computer.</p>
-<p>Tell Blowhorn which of your real Google Chrome profiles each Blowhorn
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#from-the-desktop-app">From the desktop app</a></li>
+    <li><a href="#open-the-mapped-profile">Open the mapped profile</a></li>
+    <li><a href="#confirm-troops-in-guided-setup">Confirm troops in guided setup</a></li>
+    <li><a href="#before-you-start">Before you start</a></li>
+    <li><a href="#see-what-chrome-has">See what Chrome has</a></li>
+    <li><a href="#let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</a></li>
+    <li><a href="#map-a-profile">Map a profile</a></li>
+    <li><a href="#check-the-mappings">Check the mappings</a></li>
+    <li><a href="#remove-a-mapping">Remove a mapping</a></li>
+    <li><a href="#get-your-mappings-back-on-this-computer">Get your mappings back on this computer</a></li>
+    <li><a href="#the-chrome-extension-in-that-profile">The Chrome extension in that profile</a></li>
+    <li><a href="#when-your-account-cannot-be-reached">When your account cannot be reached</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Tell Blowhorn which of your real Google Chrome profiles each Blowhorn
 profile belongs to on this computer. Every run that drives a browser reads
 the mapping first and refuses a profile without one, so mapping is the
 one-time setup every browser run depends on.</p>
@@ -1148,7 +1166,7 @@ lets a profile post nowhere.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

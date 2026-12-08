@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,43 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Precedence, every <code>.blowhorn.yaml</code> option, environment variables, and output logging.</p>
-<p>How Blowhorn resolves what a run uses, and where its output goes.
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#every-option-blowhornyaml-supports">Every option <code>.blowhorn.yaml</code> supports</a></li>
+    <li><a href="#risk-profile-presets">Risk Profile presets</a>
+      <ul>
+        <li><a href="#which-choice-wins">Which choice wins</a></li>
+        <li><a href="#risk-profile-dials">Risk Profile dials</a></li>
+        <li><a href="#pace">Pace</a></li>
+        <li><a href="#pointer-movement">Pointer movement</a></li>
+        <li><a href="#caps">Caps</a></li>
+        <li><a href="#spacing-between-public-actions">Spacing between public actions</a></li>
+        <li><a href="#quiet-hours">Quiet hours</a></li>
+        <li><a href="#outreach">Outreach</a></li>
+        <li><a href="#pause-after-a-challenge">Pause after a challenge</a></li>
+        <li><a href="#retries-of-a-failed-scheduled-job">Retries of a failed scheduled job</a></li>
+        <li><a href="#warmup">Warmup</a></li>
+        <li><a href="#concurrency">Concurrency</a></li>
+      </ul>
+    </li>
+    <li><a href="#typing-and-pointer-timing">Typing and pointer timing</a>
+      <ul>
+        <li><a href="#typing-delay">Typing delay</a></li>
+        <li><a href="#typing-pauses">Typing pauses</a></li>
+        <li><a href="#typing-mistakes">Typing mistakes</a></li>
+        <li><a href="#pointer-timing">Pointer timing</a></li>
+        <li><a href="#humanisation-mode">Humanisation mode</a></li>
+      </ul>
+    </li>
+    <li><a href="#approval-mode">Approval mode</a></li>
+    <li><a href="#daily-caps">Daily caps</a></li>
+    <li><a href="#output-logging">Output logging</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>How Blowhorn resolves what a run uses, and where its output goes.
 <code>engine/blowhorn/config_schema.py</code> is the one list of options; <code>blowhorn config show</code> prints each with its stored, environment, effective, and
 source values. <code>blowhorn config set</code> edits the file without rewriting
 it: comments, order, and quoting survive, and a <code>null</code> stays <code>null</code>.
@@ -1454,7 +1489,7 @@ per-command flag.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

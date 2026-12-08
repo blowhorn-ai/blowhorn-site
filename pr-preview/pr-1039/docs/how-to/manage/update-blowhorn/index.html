@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,20 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Install a newer Blowhorn from the app, follow each step as it runs, and what to do if an update stalls.</p>
-<p>Blowhorn tells you when a newer version is out and installs it for you. You
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#start-an-update">Start an update</a></li>
+    <li><a href="#what-you-see-while-it-updates">What you see while it updates</a></li>
+    <li><a href="#your-data-moves-with-the-update">Your data moves with the update</a></li>
+    <li><a href="#if-an-update-stalls">If an update stalls</a></li>
+    <li><a href="#if-an-update-fails">If an update fails</a></li>
+    <li><a href="#update-by-hand">Update by hand</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Blowhorn tells you when a newer version is out and installs it for you. You
 need no GitHub account, and your settings, data and background service are
 kept.</p>
 <h2 id="start-an-update">Start an update</h2><p>When a newer release is out, the menu-bar popup shows a card with the new
@@ -858,7 +870,7 @@ the signed Mac app.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

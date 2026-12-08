@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,46 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Point Claude, ChatGPT, Codex, Cursor, VS Code, GitHub Copilot CLI, Windsurf, Gemini CLI, Zed, Cline, Goose, Muse, Grok, Grok Bot, or Arcade at <a href="https://mcp.blowhorn.ai">https://mcp.blowhorn.ai</a>.</p>
-<p>Connect an MCP client to Blowhorn's hosted MCP server at
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#the-server-url">The server URL</a></li>
+    <li><a href="#connect-your-client">Connect your client</a>
+      <ul>
+        <li><a href="#claude-desktop">Claude Desktop</a></li>
+        <li><a href="#claude-code">Claude Code</a></li>
+        <li><a href="#chatgpt">ChatGPT</a></li>
+        <li><a href="#openai-codex-cli">OpenAI Codex CLI</a></li>
+        <li><a href="#cursor">Cursor</a></li>
+        <li><a href="#vs-code-with-github-copilot">VS Code with GitHub Copilot</a></li>
+        <li><a href="#github-copilot-cli">GitHub Copilot CLI</a></li>
+        <li><a href="#windsurf-devin-desktop">Windsurf (Devin Desktop)</a></li>
+        <li><a href="#gemini-cli">Gemini CLI</a></li>
+        <li><a href="#zed">Zed</a></li>
+        <li><a href="#cline">Cline</a></li>
+        <li><a href="#goose">Goose</a></li>
+        <li><a href="#muse">Muse</a></li>
+        <li><a href="#grok">Grok</a></li>
+        <li><a href="#grok-bot">Grok Bot</a></li>
+        <li><a href="#arcade">Arcade</a></li>
+      </ul>
+    </li>
+    <li><a href="#upload-images-and-video">Upload images and video</a></li>
+    <li><a href="#authentication">Authentication</a>
+      <ul>
+        <li><a href="#create-an-account-as-an-agent">Create an account as an agent</a></li>
+        <li><a href="#get-a-blowhorn-api-token">Get a Blowhorn API token</a></li>
+        <li><a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a></li>
+        <li><a href="#revoke-a-leaked-token">Revoke a leaked token</a></li>
+      </ul>
+    </li>
+    <li><a href="#example-prompts">Example prompts</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Connect an MCP client to Blowhorn's hosted MCP server at
 <code>https://mcp.blowhorn.ai</code>. <code>https://mcp.blowhorn.ai/mcp</code> still works for
 setups saved before December 2026, with its own metadata at
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp</code>. The
@@ -1350,7 +1388,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

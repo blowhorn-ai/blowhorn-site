@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,19 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Create a Blowhorn account from the command line, with no browser, then verify the emailed code on the same computer.</p>
-<p>Agents create a Blowhorn account with <code>blowhorn auth sign-up</code> or
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#section-1-start">1. Start</a></li>
+    <li><a href="#section-2-verify-on-the-same-computer">2. Verify, on the same computer</a></li>
+    <li><a href="#section-3-resend">3. Resend</a></li>
+    <li><a href="#after-verify">After verify</a></li>
+    <li><a href="#tear-the-account-down">Tear the account down</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Agents create a Blowhorn account with <code>blowhorn auth sign-up</code> or
 <code>blowhorn-axi auth sign-up</code>, not with an MCP tool. The MCP tool
 <code>auth_sign_up</code> is intentionally not exposed (<code>expose: false</code>), because
 account creation is consequential.</p>
@@ -888,7 +899,7 @@ wrappers</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

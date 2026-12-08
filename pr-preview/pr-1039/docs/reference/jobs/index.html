@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,21 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Schedule activities, recurrence words, driver mode, and the three pause scopes.</p>
-<p>What a schedule activity holds, when it runs, and what keeps it from
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#the-activity">The activity</a></li>
+    <li><a href="#param-values">Param values</a></li>
+    <li><a href="#recurrence">Recurrence</a></li>
+    <li><a href="#driver-mode">Driver mode</a></li>
+    <li><a href="#risk-profile">Risk Profile</a></li>
+    <li><a href="#visibility">Visibility</a></li>
+    <li><a href="#pause-scopes">Pause scopes</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>What a schedule activity holds, when it runs, and what keeps it from
 running. This page describes; the steps live in the how-to guides
 linked under Related.</p>
 <p>The service runs a pass when an activity falls due, and at least once a minute, and claims the activities that are due. Several
@@ -936,7 +949,7 @@ exactly what they said.</p>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

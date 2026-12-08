@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,47 @@
   </div>
 </div>
 <p class="body-lg docs-lead">The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.</p>
-<p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>.
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#how-it-relates-to-the-cli-and-to-blowhorn-axi">How it relates to the CLI and to blowhorn-axi</a></li>
+    <li><a href="#tour-of-the-tools">Tour of the tools</a></li>
+    <li><a href="#starting-it">Starting it</a>
+      <ul>
+        <li><a href="#from-the-installed-app">From the installed app</a></li>
+      </ul>
+    </li>
+    <li><a href="#options-and-environment">Options and environment</a></li>
+    <li><a href="#what-a-tool-call-does">What a tool call does</a></li>
+    <li><a href="#dry-run-first-confirm-to-act">Dry run first, confirm to act</a>
+      <ul>
+        <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
+        <li><a href="#hidden-tools">Hidden tools</a></li>
+        <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
+        <li><a href="#mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</a></li>
+      </ul>
+    </li>
+    <li><a href="#structured-output">Structured output</a></li>
+    <li><a href="#metrics">Metrics</a>
+      <ul>
+        <li><a href="#what-is-collected">What is collected</a></li>
+        <li><a href="#turning-it-on">Turning it on</a></li>
+      </ul>
+    </li>
+    <li><a href="#protocol-details">Protocol details</a></li>
+    <li><a href="#what-it-does-not-do">What it does not do</a>
+      <ul>
+        <li><a href="#the-hosted-gateway">The hosted gateway</a></li>
+        <li><a href="#upload-images-and-video">Upload images and video</a></li>
+        <li><a href="#where-an-account-is-signed-in">Where an account is signed in</a></li>
+      </ul>
+    </li>
+    <li><a href="#checking-it">Checking it</a></li>
+    <li><a href="#catalog-listings">Catalog listings</a></li>
+  </ul>
+</div>
+</details><p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>.
 The steps are in <a href="/pr-preview/pr-1039/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>. That server reads your
 queue, writes content items and media, and can create or change
@@ -1933,7 +1972,7 @@ environment the server's subprocesses inherit.</p>
     <li><a href="#catalog-listings">Catalog listings</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>

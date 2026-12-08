@@ -230,8 +230,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1039/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -698,7 +697,19 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Start from the symptom: find the fix for what Blowhorn just told you.</p>
-<p>Start from what you saw. Each symptom names its fix page.</p>
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#a-post-did-not-go-out-or-might-have">A post did not go out, or might have</a></li>
+    <li><a href="#sign-in-problems">Sign-in problems</a></li>
+    <li><a href="#the-app">The app</a></li>
+    <li><a href="#chrome-and-the-extension">Chrome and the extension</a></li>
+    <li><a href="#schedule-and-store">Schedule and store</a></li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>Start from what you saw. Each symptom names its fix page.</p>
 <h2 id="a-post-did-not-go-out-or-might-have">A post did not go out, or might have</h2><ul>
 <li><strong>X post NOT sent under the extension driver.</strong> The extension's typing does
 not reach X's editor, so the run stops before anything is typed and tells
@@ -810,7 +821,7 @@ and do what it says; usually that is <code>blowhorn auth login</code>.</li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>
