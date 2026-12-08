@@ -37,10 +37,10 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" as="style" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
-<link href="/scss/main.min.fe6b2440c5276c69fa4cf6b109b248932e6d463ffba0c893b1c3b3d4223eeae7.css" rel="stylesheet" integrity="sha256-/mskQMUnbGn6TPaxCbJIky5tRj/7oMiTscOz1CI&#43;6uc=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.e715879280df3cede55089f7b7a7aa87701103229b98b291d3f65e46a709848d.css" as="style" integrity="sha256-5xWHkoDfPO3lUIn3t6eqh3ARAyKbmLKR0/ZeRqcJhI0=" crossorigin="anonymous">
+<link href="/scss/main.min.e715879280df3cede55089f7b7a7aa87701103229b98b291d3f65e46a709848d.css" rel="stylesheet" integrity="sha256-5xWHkoDfPO3lUIn3t6eqh3ARAyKbmLKR0/ZeRqcJhI0=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.dddb14208154c9b395bd63f24abfe411c21a7ff789b64d37ac86e3967a2b53bd.css">
+<link rel="stylesheet" href="/css/site.min.849c81ffaf3920e6096735a4ff278e561a71b015813ff591e106e9f4aaf3e64a.css">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -243,8 +243,7 @@
       <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
-    <button class="btn btn-link td-sidebar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#td-section-nav" aria-controls="td-section-nav" aria-expanded="false" aria-label="Toggle section navigation">
-    </button>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>
   <nav class="td-sidebar-nav collapse" id="td-section-nav"
       aria-label="Docs">
@@ -677,7 +676,7 @@
         <nav aria-label="breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/docs/reference/">Reference</a></li>
   </ol>
-</nav><div class="prose docs-page">
+</nav><div class="prose prose-fluid docs-page">
   <div class="docs-page-header">
   <h1 class="h1">System requirements</h1>
   <div class="docs-page-actions">
@@ -699,43 +698,60 @@
   </div>
 </div>
 <p class="body-lg docs-lead">What your computer needs to run Blowhorn: macOS, Google Chrome, the compatibility matrix, and a Blowhorn account.</p>
-<p>What your computer needs before you install Blowhorn. Requires macOS 13
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#compatibility-matrix">Compatibility matrix</a>
+      <ul>
+        <li><a href="#floors">Floors</a></li>
+        <li><a href="#tested-chrome">Tested Chrome</a></li>
+        <li><a href="#per-feature-chrome-minimums">Per-feature Chrome minimums</a></li>
+        <li><a href="#devtools-protocol-pin">DevTools protocol pin</a></li>
+        <li><a href="#windows-preview">Windows preview</a></li>
+        <li><a href="#commands">Commands</a></li>
+      </ul>
+    </li>
+    <li><a href="#related">Related</a></li>
+  </ul>
+</div>
+</details><p>What your computer needs before you install Blowhorn. Requires macOS 13
 or newer and Google Chrome 142 or newer.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
   <thead>
     <tr>
-      <th scope="col">Need</th>
-      <th scope="col">Requirement</th>
-      <th scope="col">Checked by</th>
+      <th scope="col"><span class="table-key">Need</span></th>
+      <th scope="col" class="table-desc">Requirement</th>
+      <th scope="col" class="table-desc">Checked by</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>macOS</td>
-      <td>13 or newer, Apple silicon or Intel (one universal build)</td>
-      <td>The desktop build declares the floor (<code>minimumSystemVersion</code> 13.0). Guided setup does not check the macOS version</td>
+      <td><span class="table-key">macOS</span></td>
+      <td class="table-desc">13 or newer, Apple silicon or Intel (one universal build)</td>
+      <td class="table-desc">The desktop build declares the floor (<code>minimumSystemVersion</code> 13.0). Guided setup does not check the macOS version</td>
     </tr>
     <tr>
-      <td>Google Chrome</td>
-      <td>142 or newer, the real Google Chrome (not Chromium, not Chrome for Testing), installed, opened once, and signed in</td>
-      <td>Guided setup, before the welcome; <code>blowhorn chrome status</code></td>
+      <td><span class="table-key">Google Chrome</span></td>
+      <td class="table-desc">142 or newer, the real Google Chrome (not Chromium, not Chrome for Testing), installed, opened once, and signed in</td>
+      <td class="table-desc">Guided setup, before the welcome; <code>blowhorn chrome status</code></td>
     </tr>
     <tr>
-      <td>Engine</td>
-      <td>Bundled in the app; nothing to install</td>
-      <td>Setup, &quot;Blowhorn folder&quot; and &quot;helper tools&quot; rows</td>
+      <td><span class="table-key">Engine</span></td>
+      <td class="table-desc">Bundled in the app; nothing to install</td>
+      <td class="table-desc">Setup, &quot;Blowhorn folder&quot; and &quot;helper tools&quot; rows</td>
     </tr>
     <tr>
-      <td>Account</td>
-      <td>A Blowhorn account your profile belongs to</td>
-      <td>Setup, &quot;organization connection&quot; row; <code>blowhorn store</code></td>
+      <td><span class="table-key">Account</span></td>
+      <td class="table-desc">A Blowhorn account your profile belongs to</td>
+      <td class="table-desc">Setup, &quot;organization connection&quot; row; <code>blowhorn store</code></td>
     </tr>
     <tr>
-      <td>Background runs</td>
-      <td>The background service, registered from the app</td>
-      <td>Setup, &quot;this computer on duty&quot; row</td>
+      <td><span class="table-key">Background runs</span></td>
+      <td class="table-desc">The background service, registered from the app</td>
+      <td class="table-desc">Setup, &quot;this computer on duty&quot; row</td>
     </tr>
   </tbody>
 </table>
@@ -753,18 +769,18 @@ protocol pin, the Windows preview, and what each command needs.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Floor</th>
-      <th scope="col">Requirement</th>
+      <th scope="col"><span class="table-key">Floor</span></th>
+      <th scope="col" class="table-desc">Requirement</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>macOS</td>
-      <td>13 or newer, Apple silicon or Intel, one universal DMG. Declared as <code>minimumSystemVersion</code> 13.0</td>
+      <td><span class="table-key">macOS</span></td>
+      <td class="table-desc">13 or newer, Apple silicon or Intel, one universal DMG. Declared as <code>minimumSystemVersion</code> 13.0</td>
     </tr>
     <tr>
-      <td>Google Chrome</td>
-      <td>142 or newer. Real branded Google Chrome only: not Chromium, not Chrome for Testing</td>
+      <td><span class="table-key">Google Chrome</span></td>
+      <td class="table-desc">142 or newer. Real branded Google Chrome only: not Chromium, not Chrome for Testing</td>
     </tr>
   </tbody>
 </table>
@@ -787,48 +803,48 @@ through 158.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Chrome</th>
+      <th scope="col"><span class="table-key">Chrome</span></th>
       <th scope="col">When</th>
       <th scope="col">Blowhorn</th>
-      <th scope="col">What ran</th>
+      <th scope="col" class="table-desc">What ran</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>155.0.8059.80</td>
+      <td><span class="table-key">155.0.8059.80</span></td>
       <td>2026-10-17 to 2026-10-18, macOS</td>
       <td>1.22.0, 1.23.1</td>
-      <td>live suites</td>
+      <td class="table-desc">live suites</td>
     </tr>
     <tr>
-      <td>155.0.8059.84</td>
+      <td><span class="table-key">155.0.8059.84</span></td>
       <td>2026-10-30 to 2026-10-31, Linux</td>
       <td>1.64.0</td>
-      <td>smaller suites</td>
+      <td class="table-desc">smaller suites</td>
     </tr>
     <tr>
-      <td>156.0.8078.48</td>
+      <td><span class="table-key">156.0.8078.48</span></td>
       <td>2026-10-28</td>
       <td>1.41.0, 1.42.0</td>
-      <td>narrow live suites</td>
+      <td class="table-desc">narrow live suites</td>
     </tr>
     <tr>
-      <td>156.0.8078.74</td>
+      <td><span class="table-key">156.0.8078.74</span></td>
       <td>2026-11-02</td>
       <td>1.85.0, 1.87.0</td>
-      <td>pair-tab-close</td>
+      <td class="table-desc">pair-tab-close</td>
     </tr>
     <tr>
-      <td>157.0.8103.52</td>
+      <td><span class="table-key">157.0.8103.52</span></td>
       <td>2026-11-23</td>
       <td>2.13.0, 2.14.0, 2.14.1</td>
-      <td>attach-chrome</td>
+      <td class="table-desc">attach-chrome</td>
     </tr>
     <tr>
-      <td>158.0.8127.36</td>
+      <td><span class="table-key">158.0.8127.36</span></td>
       <td>2026-11-20</td>
       <td>2.11.0</td>
-      <td>combined quality suite: 34 passed, 1 failed</td>
+      <td class="table-desc">combined quality suite: 34 passed, 1 failed</td>
     </tr>
   </tbody>
 </table>
@@ -844,21 +860,21 @@ attach-chrome run. No newer quality record than these rows is in this set.</p>
 <table>
   <thead>
     <tr>
-      <th scope="col">Feature</th>
+      <th scope="col"><span class="table-key">Feature</span></th>
       <th scope="col">Chrome</th>
-      <th scope="col">What it means</th>
+      <th scope="col" class="table-desc">What it means</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Split view (<code>split_view</code>, <code>--window split-view</code>)</td>
+      <td><span class="table-key">Split view (<code>split_view</code>, <code>--window split-view</code>)</span></td>
       <td>155</td>
-      <td>Uses <code>chrome.tabs.create</code> with <code>splitWithTabId</code>. On older Chrome, or when the split cannot be made, Blowhorn uses its own window (<code>own_window</code>)</td>
+      <td class="table-desc">Uses <code>chrome.tabs.create</code> with <code>splitWithTabId</code>. On older Chrome, or when the split cannot be made, Blowhorn uses its own window (<code>own_window</code>)</td>
     </tr>
     <tr>
-      <td><code>Target.createTarget</code> parameter <code>focus</code></td>
+      <td><span class="table-key"><code>Target.createTarget</code> parameter <code>focus</code></span></td>
       <td>146</td>
-      <td>Chromium added this experimental parameter at commit position r1573508 (2026-01-23). It shipped in Chrome 146, stable on 2026-03-10. Blowhorn sends <code>focus: false</code> with <code>background: false</code> so a foreground tab can open without raising the Chrome window. Product code does not gate on Chrome 146. Chrome 142 to 145 lack the parameter. An unknown parameter may be ignored by older Chrome. That has not been confirmed on a live Chrome 142 to 145</td>
+      <td class="table-desc">Chromium added this experimental parameter at commit position r1573508 (2026-01-23). It shipped in Chrome 146, stable on 2026-03-10. Blowhorn sends <code>focus: false</code> with <code>background: false</code> so a foreground tab can open without raising the Chrome window. Product code does not gate on Chrome 146. Chrome 142 to 145 lack the parameter. An unknown parameter may be ignored by older Chrome. That has not been confirmed on a live Chrome 142 to 145</td>
     </tr>
   </tbody>
 </table>
@@ -923,7 +939,7 @@ Offline behavior is a plans question, not a requirements one: see
 <table>
   <thead>
     <tr>
-      <th scope="col">Command</th>
+      <th scope="col"><span class="table-key">Command</span></th>
       <th scope="col">Google Chrome</th>
       <th scope="col">Extension</th>
       <th scope="col">macOS facilities</th>
@@ -932,14 +948,14 @@ Offline behavior is a plans question, not a requirements one: see
       <th scope="col">Platform API</th>
       <th scope="col">Engine</th>
       <th scope="col">Windows preview</th>
-      <th scope="col">MCP</th>
+      <th scope="col" class="table-desc">MCP</th>
       <th scope="col">Schedulable</th>
       <th scope="col"><code>--json</code></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code>accept</code></td>
+      <td><span class="table-key"><code>accept</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -948,12 +964,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>analytics</code></td>
+      <td><span class="table-key"><code>analytics</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -962,12 +978,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>analytics activities</code></td>
+      <td><span class="table-key"><code>analytics activities</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -976,12 +992,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>analytics activity</code></td>
+      <td><span class="table-key"><code>analytics activity</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -990,12 +1006,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>analytics history</code></td>
+      <td><span class="table-key"><code>analytics history</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1004,208 +1020,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>analytics import-exports</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>analytics operations</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>ro</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>analytics pages</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth anonymous-usage-stats</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth login</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth logout</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>hidden</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth share-activity-publicly</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth sign-up</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>hidden</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth status</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>ro</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>auth switch-organization</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome active-tab</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>ro</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome attach-chrome</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome confirm</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome create-profile</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>write</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome discover</code></td>
+      <td><span class="table-key"><code>analytics import-exports</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1214,12 +1034,180 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome extension-enable</code></td>
+      <td><span class="table-key"><code>analytics operations</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>analytics pages</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth anonymous-usage-stats</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth login</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth logout</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth share-activity-publicly</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth sign-up</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth status</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>auth switch-organization</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome active-tab</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome attach-chrome</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome confirm</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome create-profile</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -1228,82 +1216,26 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome extension-install</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome extension-mode</code></td>
-      <td>-</td>
+      <td><span class="table-key"><code>chrome discover</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome extension-status</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
       <td>yes</td>
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>ro</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome map</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome open</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>write</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>chrome open-profile</code></td>
+      <td><span class="table-key"><code>chrome extension-enable</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -1312,40 +1244,82 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome profiles</code></td>
+      <td><span class="table-key"><code>chrome extension-install</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome extension-mode</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome extension-status</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome map</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome remember</code></td>
+      <td><span class="table-key"><code>chrome open</code></span></td>
       <td>-</td>
       <td>-</td>
-      <td>-</td>
+      <td>yes</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome spaces-setup</code></td>
+      <td><span class="table-key"><code>chrome open-profile</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -1354,12 +1328,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome status</code></td>
+      <td><span class="table-key"><code>chrome profiles</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1368,12 +1342,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome suggest</code></td>
+      <td><span class="table-key"><code>chrome remember</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1382,12 +1356,26 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>chrome unmap</code></td>
+      <td><span class="table-key"><code>chrome spaces-setup</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">write</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>chrome status</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1396,12 +1384,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>classify-url</code></td>
+      <td><span class="table-key"><code>chrome suggest</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1410,12 +1398,40 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>comment</code></td>
+      <td><span class="table-key"><code>chrome unmap</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>classify-url</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>comment</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -1424,12 +1440,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>config get</code></td>
+      <td><span class="table-key"><code>config get</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1438,12 +1454,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>config path</code></td>
+      <td><span class="table-key"><code>config path</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1452,12 +1468,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>config set</code></td>
+      <td><span class="table-key"><code>config set</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1466,12 +1482,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>config show</code></td>
+      <td><span class="table-key"><code>config show</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1480,12 +1496,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content approve</code></td>
+      <td><span class="table-key"><code>content approve</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1494,12 +1510,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content delete</code></td>
+      <td><span class="table-key"><code>content delete</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1508,12 +1524,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content get</code></td>
+      <td><span class="table-key"><code>content get</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1522,12 +1538,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content list</code></td>
+      <td><span class="table-key"><code>content list</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1536,12 +1552,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content posts</code></td>
+      <td><span class="table-key"><code>content posts</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1550,12 +1566,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>content upsert</code></td>
+      <td><span class="table-key"><code>content upsert</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1564,12 +1580,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>desktop activity-kinds</code></td>
+      <td><span class="table-key"><code>desktop activity-kinds</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1578,26 +1594,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>desktop build</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>hidden</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>desktop install</code></td>
+      <td><span class="table-key"><code>desktop build</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1606,12 +1608,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>hidden</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>desktop start</code></td>
+      <td><span class="table-key"><code>desktop install</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1620,12 +1622,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>desktop status</code></td>
+      <td><span class="table-key"><code>desktop start</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1634,12 +1636,26 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>ro</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>desktop update-channel</code></td>
+      <td><span class="table-key"><code>desktop status</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>desktop update-channel</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1648,12 +1664,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>diagnostics bundle</code></td>
+      <td><span class="table-key"><code>diagnostics bundle</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1662,12 +1678,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>diagnostics bundle-preview</code></td>
+      <td><span class="table-key"><code>diagnostics bundle-preview</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1676,12 +1692,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>diagnostics case-prepare</code></td>
+      <td><span class="table-key"><code>diagnostics case-prepare</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1690,12 +1706,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>diagnostics case-send</code></td>
+      <td><span class="table-key"><code>diagnostics case-send</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1704,12 +1720,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>find</code></td>
+      <td><span class="table-key"><code>find</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1718,12 +1734,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>follow</code></td>
+      <td><span class="table-key"><code>follow</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -1732,12 +1748,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>github squatters</code></td>
+      <td><span class="table-key"><code>github squatters</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1746,12 +1762,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>invite</code></td>
+      <td><span class="table-key"><code>invite</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -1760,12 +1776,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>org members</code></td>
+      <td><span class="table-key"><code>org members</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1774,12 +1790,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>platforms capabilities</code></td>
+      <td><span class="table-key"><code>platforms capabilities</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1788,12 +1804,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>post</code></td>
+      <td><span class="table-key"><code>post</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -1802,12 +1818,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile accounts</code></td>
+      <td><span class="table-key"><code>profile accounts</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1816,12 +1832,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile auth</code></td>
+      <td><span class="table-key"><code>profile auth</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -1830,12 +1846,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile create</code></td>
+      <td><span class="table-key"><code>profile create</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1844,12 +1860,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile current</code></td>
+      <td><span class="table-key"><code>profile current</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1858,12 +1874,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile delete</code></td>
+      <td><span class="table-key"><code>profile delete</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1872,12 +1888,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile get</code></td>
+      <td><span class="table-key"><code>profile get</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1886,12 +1902,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile list</code></td>
+      <td><span class="table-key"><code>profile list</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1900,12 +1916,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile set</code></td>
+      <td><span class="table-key"><code>profile set</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1914,12 +1930,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile status</code></td>
+      <td><span class="table-key"><code>profile status</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>-</td>
@@ -1928,12 +1944,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust, part</td>
       <td>part</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile switch</code></td>
+      <td><span class="table-key"><code>profile switch</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1942,12 +1958,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile update</code></td>
+      <td><span class="table-key"><code>profile update</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1956,12 +1972,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>profile verify</code></td>
+      <td><span class="table-key"><code>profile verify</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -1970,40 +1986,40 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>hidden</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>python -m blowhorn.axi</code></td>
+      <td><span class="table-key"><code>python -m blowhorn.axi</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>hidden</td>
-      <td>-</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td><code>python -m blowhorn.cloud.preferences</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>hidden</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>report</code></td>
+      <td><span class="table-key"><code>python -m blowhorn.cloud.preferences</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>report</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2012,12 +2028,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>risk grid</code></td>
+      <td><span class="table-key"><code>risk grid</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2026,12 +2042,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>risk set</code></td>
+      <td><span class="table-key"><code>risk set</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2040,12 +2056,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>risk show</code></td>
+      <td><span class="table-key"><code>risk show</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2054,12 +2070,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule bootstrap</code></td>
+      <td><span class="table-key"><code>schedule bootstrap</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2068,12 +2084,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule delete</code></td>
+      <td><span class="table-key"><code>schedule delete</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2082,12 +2098,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule destinations</code></td>
+      <td><span class="table-key"><code>schedule destinations</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2096,12 +2112,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule duty</code></td>
+      <td><span class="table-key"><code>schedule duty</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2110,12 +2126,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule fleet</code></td>
+      <td><span class="table-key"><code>schedule fleet</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2124,12 +2140,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule get</code></td>
+      <td><span class="table-key"><code>schedule get</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2138,12 +2154,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule list</code></td>
+      <td><span class="table-key"><code>schedule list</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2152,12 +2168,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule pause</code></td>
+      <td><span class="table-key"><code>schedule pause</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2166,12 +2182,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule resume</code></td>
+      <td><span class="table-key"><code>schedule resume</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2180,12 +2196,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule status</code></td>
+      <td><span class="table-key"><code>schedule status</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2194,12 +2210,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule tick</code></td>
+      <td><span class="table-key"><code>schedule tick</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2208,12 +2224,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust, part</td>
       <td>part</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule trigger-now</code></td>
+      <td><span class="table-key"><code>schedule trigger-now</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2222,12 +2238,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust, part</td>
       <td>part</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule upsert</code></td>
+      <td><span class="table-key"><code>schedule upsert</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2236,12 +2252,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule validate</code></td>
+      <td><span class="table-key"><code>schedule validate</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2250,12 +2266,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>schedule why</code></td>
+      <td><span class="table-key"><code>schedule why</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2264,26 +2280,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>service adopt</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>hidden</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service cancel</code></td>
+      <td><span class="table-key"><code>service adopt</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2292,96 +2294,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>service install</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service restart</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service run</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service start</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service status</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>ro</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service stop</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
-      <td>rust</td>
-      <td>yes</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>yes</td>
-    </tr>
-    <tr>
-      <td><code>service test</code></td>
+      <td><span class="table-key"><code>service cancel</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2390,12 +2308,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>ro</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>service uninstall</code></td>
+      <td><span class="table-key"><code>service install</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2404,12 +2322,110 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>hidden</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>service update</code></td>
+      <td><span class="table-key"><code>service restart</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service run</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service start</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service status</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service stop</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service test</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service uninstall</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>yes</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>service update</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2418,12 +2434,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>setup</code></td>
+      <td><span class="table-key"><code>setup</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2432,12 +2448,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack delete</code></td>
+      <td><span class="table-key"><code>slack delete</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2446,12 +2462,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack edit</code></td>
+      <td><span class="table-key"><code>slack edit</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2460,12 +2476,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack profiles</code></td>
+      <td><span class="table-key"><code>slack profiles</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2474,12 +2490,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack react</code></td>
+      <td><span class="table-key"><code>slack react</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2488,12 +2504,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack send</code></td>
+      <td><span class="table-key"><code>slack send</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2502,12 +2518,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>slack whoami</code></td>
+      <td><span class="table-key"><code>slack whoami</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2516,12 +2532,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>source</code></td>
+      <td><span class="table-key"><code>source</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -2530,12 +2546,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust, part</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>star</code></td>
+      <td><span class="table-key"><code>star</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2544,12 +2560,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>rust</td>
       <td>no</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>-</td>
     </tr>
     <tr>
-      <td><code>stop</code></td>
+      <td><span class="table-key"><code>stop</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
@@ -2558,12 +2574,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>storage connect</code></td>
+      <td><span class="table-key"><code>storage connect</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2572,12 +2588,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>write</td>
+      <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>storage disconnect</code></td>
+      <td><span class="table-key"><code>storage disconnect</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2586,12 +2602,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>storage list</code></td>
+      <td><span class="table-key"><code>storage list</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2600,12 +2616,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>storage rename</code></td>
+      <td><span class="table-key"><code>storage rename</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2614,12 +2630,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>store</code></td>
+      <td><span class="table-key"><code>store</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2628,40 +2644,40 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>ro</td>
+      <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>unfollow</code></td>
+      <td><span class="table-key"><code>unfollow</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
       <td>yes</td>
       <td>yes</td>
       <td>yes</td>
-      <td>rust</td>
-      <td>no</td>
-      <td>destructive</td>
-      <td>-</td>
-      <td>-</td>
-    </tr>
-    <tr>
-      <td><code>uninstall</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>yes</td>
-      <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>hidden</td>
+      <td class="table-desc">destructive</td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>uninstall</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>yes</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">hidden</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>upgrade</code></td>
+      <td><span class="table-key"><code>upgrade</code></span></td>
       <td>-</td>
       <td>-</td>
       <td>-</td>
@@ -2670,12 +2686,12 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>yes</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
     </tr>
     <tr>
-      <td><code>withdraw</code></td>
+      <td><span class="table-key"><code>withdraw</code></span></td>
       <td>&gt;=142, branded</td>
       <td>&gt;=1.23.1</td>
       <td>yes</td>
@@ -2684,7 +2700,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>rust</td>
       <td>no</td>
-      <td>destructive</td>
+      <td class="table-desc">destructive</td>
       <td>yes</td>
       <td>yes</td>
     </tr>
@@ -2750,7 +2766,7 @@ Offline behavior is a plans question, not a requirements one: see
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>
-  </div>
+</div>
 
 <div class="tells-docs-card docs-rail-card docs-rail-card-toc">
   <p class="label">Free tool</p>
@@ -2832,7 +2848,7 @@ Offline behavior is a plans question, not a requirements one: see
     </section>
 
 
-<script src="/js/docs.min.0d8b5fb3ff10875eb6c278c53768159d30e0034e1fe48f2af4ea44f44078fbd2.js" integrity="sha256-DYtfs/8Qh162wnjFN2gVnTDgA04f5I8q9OpE9EB4&#43;9I=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>
