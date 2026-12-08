@@ -1,8 +1,7 @@
 # Distributing Blowhorn
 
-This repository is the public distribution point for Blowhorn builds. Product
-source and build pipelines stay in the private product repository; only finished,
-signed artifacts are published here.
+This repository coordinates public release builds and publishes the finished
+artifacts. Product source lives in the private product repository.
 
 ## Where binaries live
 
@@ -17,6 +16,25 @@ Pages hosts only the marketing site and small static files.
 | Windows preview installer | Release asset on the same `vX.Y.Z` release, when it was published with a verified `build-windows.yml` run ([Publishing the Windows preview with the release](#publishing-the-windows-preview-with-the-release)) |
 | Checksums | `SHA256SUMS.txt` attached to each release (the DMGs); the Windows installer carries its own `.sha256` |
 | Update manifest (later) | Release asset next to the DMG (for example `latest-mac.yml` for electron-updater, or a Sparkle `appcast.xml`) |
+
+## Release paths and runners
+
+| What ships | Where it runs and how it reaches users |
+|---|---|
+| **macOS desktop** | [`build-dmg.yml`](../.github/workflows/build-dmg.yml) runs Linux checks on GitHub-hosted Ubuntu and builds, signs and notarizes the DMG on GitHub-hosted macOS. The team Mac can build and sign with `LOCAL_SIGN=1`. A signed DMG can go to [`publish-dmg.yml`](../.github/workflows/publish-dmg.yml) through a manual run or the product pipeline's dispatch. The [desktop cut](#building-the-desktop-dmg) path calls the hosted build itself and attaches the resulting DMG to the release. |
+| **Windows desktop** | [`build-windows.yml`](../.github/workflows/build-windows.yml) builds and signs the preview on `windows-latest` and runs smoke tests on a fresh GitHub-hosted Windows runner. `publish-dmg.yml` takes the verified run ID and attaches the installer to the desktop draft. The proposed [self-hosted Windows path](https://github.com/blowhorn-ai/blowhorn-site/pull/1031) builds the engine and app on `win11`, then hands the unsigned output to GitHub-hosted Windows for installer packaging, signing and smoke tests. |
+| **`blowhorn` CLI** | The [hosted Mac build](../.github/actions/build-dmg-mac/action.yml) can extract the universal CLI tarball and checksum from the signed DMG. The desktop cut attaches them to the public release and updates the [Homebrew cask](https://github.com/blowhorn-ai/homebrew-tap/blob/main/Casks/blowhorn.rb). In `publish-dmg.yml`, the stable release waits for the product pipeline to attach the CLI tarball and checksum to its draft. |
+| **`blowhorn-axi` CLI** | The product pipeline hands off its `npm pack` tarball by HTTPS or through a GitHub release asset. [`publish-blowhorn-axi.yml`](../.github/workflows/publish-blowhorn-axi.yml) runs on GitHub-hosted Ubuntu and publishes to npm with trusted publishing. It can run independently of a desktop release. |
+| **Blowhorn MCP Server** | [`hosted-deploy.yml`](https://github.com/blowhorn-ai/blowhorn-mcp/blob/master/.github/workflows/hosted-deploy.yml) in `blowhorn-mcp` runs on GitHub-hosted Ubuntu and rolls the gateway out to Cloudflare Workers in staging and production. It runs on relevant pushes, dispatches, and calls from the npm release workflow. A manual dispatch can target staging alone. Blowhorn Cloud serves the tools behind the gateway. |
+
+For artifacts supplied by product CI, use the product release run to identify
+its build runner. The public publish job records the artifact handoff.
+
+The website handoff is the `pin` job in `publish-dmg.yml`. It runs on
+GitHub-hosted Ubuntu after a stable public release, updates `data/download.json`,
+then starts [`site.yml`](../.github/workflows/site.yml) to deploy the download page
+to GitHub Pages. The release already exists by this point. For a release
+published through another path, run `make dmg-pin-download` to update the page.
 
 ## Release conventions
 
@@ -46,10 +64,15 @@ Pages hosts only the marketing site and small static files.
 
   The version is pinned in `data/download.json`. `publish-dmg.yml` bumps it
   on master and redeploys the site after every public release (its `pin`
-  job, `make dmg-pin-download`); a draft published by hand later needs the
-  same `make dmg-pin-download` run, or a one-line PR. Never build a download link on
-  `/releases/latest`: this repository also publishes blowhorn-axi releases
-  (`axi-vX.Y.Z`), GitHub resolves `latest`
+  job, `make dmg-pin-download`). A draft published by hand later needs the
+  same `make dmg-pin-download` run, or a one-line PR. If the `pin` job pushes
+  the version and fails to start `site.yml`, use **Re-run failed jobs** on the
+  original **Publish DMG release** run. With the version already pinned, the
+  job checks `site.yml` runs for the current master commit and dispatches a
+  deployment if none has succeeded or is still pending.
+
+  Never build a download link on `/releases/latest`: this repository also
+  publishes blowhorn-axi releases (`axi-vX.Y.Z`). GitHub resolves `latest`
   to whichever stable release was created most recently, and the always-latest
   URL 404s whenever one of those is the newest. `/download/` is built from the
   pinned version: its version, file names, release notes and `SHA256SUMS.txt`
@@ -458,7 +481,7 @@ them, so a step can be rehearsed locally:
 | `dmg-package` | `VERSION`, `ARCH`, and the `notes.md` that `dmg-resolve` wrote | runs `check-dmg.sh`, names the versioned and `Blowhorn-mac.dmg` assets, writes `SHA256SUMS.txt`, moves `notes.md` into `dist/` |
 | `dmg-verify` | (macOS only, optional, not a publish-dmg.yml step) | `hdiutil verify`, `codesign`, `spctl` and `stapler validate` on each DMG in `dist/` |
 | `dmg-release` | `GH_TOKEN`, `GH_REPO`, `VERSION`, `PRERELEASE`, `DRAFT`, `GITHUB_SHA`, optional `GITHUB_STEP_SUMMARY`, optional `CLI_TARBALL_WAIT`, optional `CLI_TARBALL_POLL` | creates a draft with the DMG and SHA256SUMS, plus `dist/windows/` when staged, whose digests it reads back; when not staying a draft, a stable release waits for the CLI tarball and its .sha256, then publishes; refuses an existing tag |
-| `dmg-pin-download` | `VERSION`, `DRAFT`, `PRERELEASE`, `GH_TOKEN`, a master checkout that can push | after a public stable release, writes `data/download.json` (with `windows` when the published release carries the installer), pushes it and starts `site.yml` |
+| `dmg-pin-download` | `VERSION`, `DRAFT`, `PRERELEASE`, `GH_TOKEN`, a master checkout that can push | after a public stable release, pushes `data/download.json` (with `windows` when the release carries the installer) and starts `site.yml`. On retry, starts `site.yml` for an existing pin if master has no successful or pending run |
 | `dmg-sync-docs` | `VERSION`, `DRAFT`, `GH_TOKEN` | after a public release, starts `sync-docs.yml` at `desktop-VERSION` |
 
 ```bash
