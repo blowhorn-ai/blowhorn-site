@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f60c2cb6f6629175b53a9b1782560876.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -684,6 +684,7 @@
       type="button"
       class="docs-copy-md"
       data-copy-markdown
+      data-md-source="index.md"
       data-md-title="Plans, offline use and lapses"
       data-md-url="https://blowhorn.ai/docs/explanation/plans/"
       data-llms-url="https://blowhorn.ai/llms.txt"
@@ -694,7 +695,6 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\n\nPlans count what costs: profiles and platforms. Each posting identity\nis someone's account acting, each platform a destination with its own\nrules and risk, so \"how many identities, where\" is the honest meter.\nActions are never the meter: counting clicks would punish checking\nbefore publishing, which is the behavior the whole product exists to\nprotect.\n\nDuring early access there is one plan and it is free, with no tiers\nand no limits. When tiers arrive they will differ in profiles and\nplatforms, and dry runs will stay free in all of them: a dry run\npublishes nothing, and refusing it would charge for caution. See\n[Plans and limits](/docs/reference/plans/).\n\nThe plan is checked at the moment of publishing, from an attestation\nyour account issued after sign-in. Enforcement is\noff unless `BLOWHORN_ENTITLEMENT=required` is set in the environment\non your computer; it is a local switch, not an organization setting. With\nit on, a real run without\na current attestation, or outside what the plan covers, refuses before\nany browser opens. The check reads no queue and no browser: the answer\nis already held, in the keychain, before the run starts.\n\nWith enforcement off, being offline changes nothing and nothing is\never refused for it. With it on, offline use degrades by the clock,\nnot by features: a held attestation keeps publishing for 72 hours\nwhile your account is unreachable; past that, publishing refuses until the\nconnection returns. Nothing else changes\noffline: reading the queue, dry runs, and reports never needed the\nplan and never ask for it. A lapse therefore reads as \"not entitled,\nreconnect\", never as lost work: the activities wait, the ledger waits, and\nthe next connected run carries on where the last one stopped.\n\n## Related\n\n- [Plans and limits](/docs/reference/plans/) - what early access covers.\n- [Get help](/docs/reference/support/) - questions about access and billing.\n- [How Blowhorn avoids repeat posts](/docs/explanation/never-twice/) - why dry runs stay free.\n- [Where your data lives](/docs/explanation/your-data/) - the keychain half of the attestation.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">Why plans count profiles and platforms, the 72-hour offline grace, and why dry runs stay free.</p>
@@ -862,7 +862,7 @@ the next connected run carries on where the last one stopped.</p>
     </section>
 
 
-<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.6c1de305f730149e42afdd9a4557097551fc1bfb87b7ff835446e3dd8bc390c1.js" integrity="sha256-bB3jBfcwFJ5Cr92aRVcJdVH8G/uHt/&#43;DVEbj3YvDkME=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>

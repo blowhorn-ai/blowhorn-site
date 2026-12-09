@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f60c2cb6f6629175b53a9b1782560876.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -684,6 +684,7 @@
       type="button"
       class="docs-copy-md"
       data-copy-markdown
+      data-md-source="index.md"
       data-md-title="Turn anonymous usage data on or off"
       data-md-url="https://blowhorn.ai/docs/how-to/settings/share-usage-data/"
       data-llms-url="https://blowhorn.ai/llms.txt"
@@ -694,7 +695,6 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\n\nYour Blowhorn account has one setting for anonymous usage data. When it is\non, Blowhorn may share anonymous usage data, such as which features run and\nhow often, to help us decide what to improve; with it off, none is shared.\nBlowhorn does not collect or send usage data yet - the setting records your\nchoice ahead of that. It is **on** until you turn it off. What it covers, and\nwhat it never covers, is under\n[Anonymous usage data](/docs/explanation/your-data/#anonymous-usage-data).\n\nThe setting belongs to your account, not to one computer, so every computer\nyou sign in to Blowhorn on follows it.\n\n## In the app\n\n1. Open **Settings** from the account menu.\n2. In the Privacy card, switch **Usage sharing** off (or back on).\n\nThe line under the switch says your choice is saved and that no usage data is collected yet. The info button beside Usage sharing explains the choice, and that failure reports stay a separate setting in Posture.\n\nThe switch saves to your account straight away. While your account cannot\nbe read (you are signed out or offline) the switch is disabled and shows the\ndefault, on; nothing is saved later on your behalf. To change it, sign in and\nget online, then come back to Settings and use the switch.\n\n## From the command line\n\nShow the current setting and whether your account holds it or it is the\ndefault:\n\n```bash\nblowhorn auth anonymous-usage-stats\n```\n\nTurn it off, or back on:\n\n```bash\nblowhorn auth anonymous-usage-stats --off\nblowhorn auth anonymous-usage-stats --on\n```\n\nBoth need you to be signed in (`blowhorn auth login`). Add `--dry-run` to see\nwhat would change without saving anything.\n\n## Not the same as failure reports\n\nFailure reports are a separate setting, **send failure reports** on the\nPosture screen, described under\n[Failure reports](/docs/explanation/your-data/#failure-reports). Turning\none off leaves the other as it is.\n\n## Related\n\n- [What Blowhorn keeps, and where](/docs/explanation/your-data/)\n- [`blowhorn auth`](/docs/reference/cli/auth/) - every flag of `auth anonymous-usage-stats`.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">Choose whether your Blowhorn account shares anonymous usage data for product improvement, in the app or from the command line.</p>
@@ -892,7 +892,7 @@ one off leaves the other as it is.</p>
     </section>
 
 
-<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.6c1de305f730149e42afdd9a4557097551fc1bfb87b7ff835446e3dd8bc390c1.js" integrity="sha256-bB3jBfcwFJ5Cr92aRVcJdVH8G/uHt/&#43;DVEbj3YvDkME=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>

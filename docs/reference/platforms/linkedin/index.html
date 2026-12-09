@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f60c2cb6f6629175b53a9b1782560876.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -684,6 +684,7 @@
       type="button"
       class="docs-copy-md"
       data-copy-markdown
+      data-md-source="index.md"
       data-md-title="LinkedIn"
       data-md-url="https://blowhorn.ai/docs/reference/platforms/linkedin/"
       data-llms-url="https://blowhorn.ai/llms.txt"
@@ -694,7 +695,6 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\nBlowhorn works on LinkedIn in your own signed-in Google Chrome, through the Blowhorn extension, in the Chrome profile you mapped. Sign in to LinkedIn there once, by hand. The credential Blowhorn checks, kept in your account, is the signed-in Chrome session you confirmed in setup (`LI_CHROME_SESSION`), or `LI_USERNAME` with `LI_PASSWORD`.\n\nPosts to the feed from an activity; comments on a post when the activity's \"Comment on\"\nholds its address; amplifies by reposting.\n\n\u003c!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit --\u003e\n\n## Limits\n\nNo limits are recorded for LinkedIn.\n\n\u003c!-- END generated limits --\u003e\n\n## Supported actions\n\n{{\u003c supported-actions \"linkedin\" \u003e}}\n\n## LinkedIn comments\n\nAn activity with \"Comment on\" set to a `linkedin.com` post address and a\n\"Message Text\" becomes a comment on that post instead of a new post.\nThe same activity is also picked up by `blowhorn comment`. An activity whose\n\"Comment on\" names anything else stays a normal post.\n\n## Related\n\n- [All platforms](/docs/reference/platforms/) - every platform, side by side.\n- [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.\n- [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.\n- [Messages and exit codes](/docs/reference/messages/) - what a refusal means.\n- [Who can post as whom](/docs/explanation/eligibility/) - why a credential is permission.\n- [Why Blowhorn uses your own browser](/docs/explanation/your-own-chrome/) - browser versus API.\n- [You're in control](/docs/explanation/youre-in-control/) - every safety control in one place.\n- [Field Manual: LinkedIn](https://blowhorn.ai/field-manual/linkedin/) - what the LinkedIn feed rewards and what it penalizes.\n- [Platform action matrix](https://blowhorn.ai/field-manual/action-matrix/) - safe versus risky actions, per platform.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">What Blowhorn can do on LinkedIn, and how each action behaves there.</p>
@@ -1200,7 +1200,7 @@ The same activity is also picked up by <code>blowhorn comment</code>. An activit
     </section>
 
 
-<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.6c1de305f730149e42afdd9a4557097551fc1bfb87b7ff835446e3dd8bc390c1.js" integrity="sha256-bB3jBfcwFJ5Cr92aRVcJdVH8G/uHt/&#43;DVEbj3YvDkME=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>

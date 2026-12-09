@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f60c2cb6f6629175b53a9b1782560876.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -684,6 +684,7 @@
       type="button"
       class="docs-copy-md"
       data-copy-markdown
+      data-md-source="index.md"
       data-md-title="Plans and limits"
       data-md-url="https://blowhorn.ai/docs/reference/plans/"
       data-llms-url="https://blowhorn.ai/llms.txt"
@@ -694,7 +695,6 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\n\nBlowhorn is free during early access. There are no tiers, no per-action\ncharges, and no limits on the platforms or profiles you run. Every\nfeature is all-you-can-eat while early access lasts, except the Team plan\nfeatures below.\n\n## Team plan features\n\nApproval before publishing is a Team plan feature: with it, an agent's\nposts and actions (or everyone's) wait until a person approves them\n(see [Approval mode](/docs/reference/configuration/#approval-mode)). It is off until\nyour organization's plan includes it, whatever `defaults.approval.mode`\nsays, and the app shows **Require approval before publishing** in Posture\nswitched off and unavailable. Prices and plans are at\n[blowhorn.ai/pricing](https://blowhorn.ai/pricing).\n\nFuture packages will be priced by which platforms you automate and how\nmany profiles you run: never a charge per action, and never a surprise\nbill. Prices are not confirmed yet, so this page names no numbers;\nwhen tiers exist, they will be listed here.\n\nWhat the plan counts, when plans arrive, is profiles and platforms: how\nmany identities post, and where. The app, the engine, and dry runs stay\nfree in every future: a dry run publishes nothing and is never refused.\n\nPlan enforcement is off unless you set the environment variable\n`BLOWHORN_ENTITLEMENT=required` on your computer; with it off, nothing is\never refused for being offline. With it on, if your computer loses its\nconnection to your account, publishing keeps working for 72 hours on\nthe plan already held, then refuses until the connection returns. See\n[Plans, offline use and lapses](/docs/explanation/plans/).\n\n## Related\n\n- [Get help](/docs/reference/support/) - questions about access and billing.\n- [System requirements](/docs/reference/requirements/) - what you need before anything else.\n- [Plans, offline use and lapses](/docs/explanation/plans/) - why plans count what they count.\n- [How Blowhorn works](/docs/explanation/how-it-works/) - where the plan is checked.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">Blowhorn is free during early access, with no tiers and no per-action charges.</p>
@@ -860,7 +860,7 @@ the plan already held, then refuses until the connection returns. See
     </section>
 
 
-<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.6c1de305f730149e42afdd9a4557097551fc1bfb87b7ff835446e3dd8bc390c1.js" integrity="sha256-bB3jBfcwFJ5Cr92aRVcJdVH8G/uHt/&#43;DVEbj3YvDkME=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>

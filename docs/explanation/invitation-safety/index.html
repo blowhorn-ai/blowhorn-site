@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.96f87ce49baa26bcb6973676524e3611.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f60c2cb6f6629175b53a9b1782560876.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -684,6 +684,7 @@
       type="button"
       class="docs-copy-md"
       data-copy-markdown
+      data-md-source="index.md"
       data-md-title="Why flagged invitations are skipped"
       data-md-url="https://blowhorn.ai/docs/explanation/invitation-safety/"
       data-llms-url="https://blowhorn.ai/llms.txt"
@@ -694,7 +695,6 @@
       <span data-copy-markdown-label>Copy as Markdown</span>
     </button>
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
-    <script type="application/json" data-copy-markdown-source>"\n\nSome invitations arrive with a warning, and the only safe answer to a\nwarning is to walk away. When LinkedIn is unsure you know the person,\naccepting opens a \"Take care when connecting\" dialog offering to view\nthe profile or accept anyway. That dialog is LinkedIn telling you it\ndoes not think you know this person. Clicking through it would defeat\nthe only warning there is.\n\n`blowhorn accept` therefore dismisses the flagged invitation and skips\nit entirely, never confirming it, and carries on with the rest. Accepts\nand skips are reported separately, by name, so the skipped ones stay\nvisible instead of vanishing into a count. Ignoring or declining is\nout of scope: the command only accepts, one at a time, with a\nrandomized pause between each.\n\nThis is the same rule the whole product follows: a public action is\nnever taken on a guess. A flagged invitation is LinkedIn saying it is\nguessing about the person; acting anyway would spend your account's\nstanding on that guess.\n\n## Related\n\n- [Accept incoming invitations](/docs/how-to/grow/accept-invitations/) - the command in practice.\n- [How Blowhorn avoids repeat posts](/docs/explanation/never-twice/) - never act on a guess.\n- [Messages and exit codes](/docs/reference/messages/) - what the run reports.\n- [LinkedIn](/docs/reference/platforms/linkedin/) - LinkedIn actions and limits.\n- [You're in control](/docs/explanation/youre-in-control/) - every safety control in one place.\n- [Withdraw invitations](/docs/how-to/grow/withdraw-invitations/) - the outgoing side.\n"</script>
   </div>
 </div>
 <p class="body-lg docs-lead">A flagged invitation is LinkedIn warning you, so Blowhorn walks away instead of confirming.</p>
@@ -852,7 +852,7 @@ standing on that guess.</p>
     </section>
 
 
-<script src="/js/docs.min.2b5d80cdc632ed45418dde70062531d1ef67cbae2b0a1ae4fd3ed48f427a88bc.js" integrity="sha256-K12AzcYy7UVBjd5wBiUx0e9ny64rChrk/T7Uj0J6iLw=" crossorigin="anonymous" defer></script>
+<script src="/js/docs.min.6c1de305f730149e42afdd9a4557097551fc1bfb87b7ff835446e3dd8bc390c1.js" integrity="sha256-bB3jBfcwFJ5Cr92aRVcJdVH8G/uHt/&#43;DVEbj3YvDkME=" crossorigin="anonymous" defer></script>
 
 
     <script type="application/json" id="docs-events">{"$schema":"../schemas/docs_events.schema.json","attribution_params":["first_source","first_medium","first_campaign","first_content","first_term","first_referrer_host","landing_guide","landing_page"],"clients":{"chatgpt":"ChatGPT","claude-code":"Claude Code","claude-desktop":"Claude Desktop","cline":"Cline","cursor":"Cursor","gemini-cli":"Gemini CLI","goose":"Goose","openai-codex-cli":"OpenAI Codex CLI","vs-code":"VS Code with GitHub Copilot","vs-code-with-github-copilot":"VS Code with GitHub Copilot","windsurf-devin-desktop":"Windsurf (Devin Desktop)","zed":"Zed"},"consent_event":"blowhorn:consent","consent_key":"blowhorn-consent","default_client":"general","events":{"docs_guide_view":{"description":"A tracked guide was viewed after consent: once per page load.","params":["page_path","guide","client"]},"docs_outbound_click":{"description":"A link to npm, an MCP registry or a Blowhorn download was followed.","params":["page_path","client","link_kind","link_url"]},"docs_snippet_copy":{"description":"The copy button on a code card was pressed. Never carries the copied text.","params":["page_path","client","snippet_kind","snippet_title"]}},"internal_hosts":["blowhorn.ai","www.blowhorn.ai"],"outbound":[{"hosts":["npmjs.com","www.npmjs.com","registry.npmjs.org"],"kind":"npm"},{"hosts":["registry.modelcontextprotocol.io"],"kind":"registry"},{"hosts":["github.com"],"kind":"registry","paths":["^/mcp(/|$)"]},{"hosts":["github.com"],"kind":"download","paths":["^/blowhorn-ai/[^/]+/releases(/|$)"]},{"hosts":["blowhorn.ai","www.blowhorn.ai"],"kind":"download","paths":["^/download/"]}],"pages":["/docs/how-to/set-up/connect-mcp-client/","/docs/reference/mcp-server/","/docs/reference/python-client/","/docs/tutorials/first-mcp-connection/","/docs/explanation/mcp-and-safety/","/ai/mcp/"],"snippet_kinds":{"bash":"shell","console":"shell","json":"json","sh":"shell","shell":"shell","text":"text","toml":"toml","yaml":"yaml","yml":"yaml","zsh":"shell"},"storage_key":"blowhorn-docs-attribution","utm_params":["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]}</script>
