@@ -191,10 +191,13 @@ every changing tool with `--dry-run` unless the call confirms it, and
 it marks every call as an agent call, whatever its own environment
 says, so the approval mode above applies to them on a plan that includes it. A confirmed MCP call is still an agent call, not a person's
 approval in the app: it cannot approve its own queued work. The
-hosted server at `https://mcp.blowhorn.ai` is different: its two
-content writes have no dry run, and until your plan includes approval
-before publishing, what they write lands approved and goes out on your
-own schedule. Its limits are the `content:write` scope and a daily cap
+hosted server at `https://mcp.blowhorn.ai` is different: its ten
+writes at Cloud 1.0.415 (four save, change or retract content, two
+upload media, and four create or change schedules or pause or stop an
+organization's scheduled work) have no dry run, and until your plan includes approval
+before publishing, what they write is not held for approval: what they
+mark ready goes out on your own schedule, and what they leave unmarked
+waits as a draft. Its limits are the `content:write` scope and a daily cap
 per organization ([How the MCP server keeps you in
 control](/docs/explanation/mcp-and-safety/#the-hosted-server)).
 
