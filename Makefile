@@ -183,14 +183,14 @@ REF ?= master
 
 ## Verify required commands and local dependencies are present.
 check-deps:
-	@echo "Checking for npm, hugo, postcss and sass (node_modules/.bin from 'make setup', or system installs)..."
+	@echo "Checking for npm, hugo and postcss (node_modules/.bin from 'make setup', or system installs) and Dart Sass (sass-embedded)..."
 	@command -v npm > /dev/null || { echo "Error: 'npm' not found. Please install Node.js and npm."; exit 1; }
 	@test -x node_modules/.bin/hugo || command -v hugo > /dev/null || { echo "Error: no 'hugo' found. Run 'make setup' for the pinned hugo-extended, or install Hugo (https://gohugo.io/installation/)."; exit 1; }
 	@test -x node_modules/.bin/postcss || command -v postcss > /dev/null || { echo "Error: no 'postcss' found (Docsy's stylesheets need it). Run 'make setup'."; exit 1; }
-	@test -x node_modules/.bin/sass || command -v sass > /dev/null || { echo "Error: no Dart Sass 'sass' found (Hugo compiles Docsy's SCSS with it). Run 'make setup'."; exit 1; }
+	@tools/sass/sass --embedded --version > /dev/null 2>&1 || { echo "Error: tools/sass/sass cannot run sass-embedded's native Dart Sass (Hugo compiles Docsy's SCSS with it). Run 'make setup'."; exit 1; }
 	@if test -x node_modules/.bin/hugo; then echo "hugo: node_modules/.bin/hugo (pinned)."; else echo "hugo: $$(command -v hugo) (system; 'make setup' installs the pinned one)."; fi
 	@if test -x node_modules/.bin/postcss; then echo "postcss: node_modules/.bin/postcss (pinned)."; else echo "postcss: $$(command -v postcss) (system)."; fi
-	@if test -x node_modules/.bin/sass; then echo "sass: node_modules/.bin/sass (pinned sass-embedded)."; else echo "sass: $$(command -v sass) (system)."; fi
+	@echo "sass: tools/sass/sass (pinned sass-embedded $$(tools/sass/sass --version))."
 	@echo "Dependencies check passed."
 
 ## Verify Go is installed locally.
