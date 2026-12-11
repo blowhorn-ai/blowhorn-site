@@ -102,7 +102,8 @@ while :; do
   out=$(gh pr checks "$pr" --watch --interval 10 2>&1) || rc=$?
   [ -n "$out" ] && printf '%s\n' "$out"
   [ "$rc" -eq 0 ] && break
-  if printf '%s' "$out" | grep -qi 'no checks reported'; then
+  # A here-string, not a pipe: under pipefail, grep -q exiting early can fail printf with SIGPIPE.
+  if grep -qi 'no checks reported' <<<"$out"; then
     attempt=$((attempt + 1))
     if [ "$attempt" -ge "$recheck_count" ]; then
       echo "No checks are attached to pull request #$pr; the dispatched site run already gated it. Continuing to merge."
