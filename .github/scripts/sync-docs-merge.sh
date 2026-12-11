@@ -3,7 +3,7 @@
 # the master site run that deploys the merged docs.
 #
 # Why not GitHub's own auto-merge: master has no branch protection, so
-# auto-merge has no required checks to wait for and would merge at once —
+# auto-merge has no required checks to wait for and would merge at once -
 # before the site run the sync started on the branch has even registered.
 # That dispatched run is the only gate, so the merge waits for it here:
 # gate on the dispatched site.yml run itself (see below), and merge
@@ -36,8 +36,8 @@ fi
 
 # Gate on the dispatched site run itself, not on the pull request's
 # checks. A workflow_dispatch run attaches to the branch head but does
-# NOT appear as a pull request check, so the old wait — watch for the
-# site check "Lint, build and check" to show up on the pull request —
+# NOT appear as a pull request check, so the old wait - watch for the
+# site check "Lint, build and check" to show up on the pull request -
 # always timed out after 30x10s even on a green branch run (seen live
 # three times, 2026-10-23 and 2026-10-25), while a plain check watch
 # started too early sees only the instantly-passing DCO check and
