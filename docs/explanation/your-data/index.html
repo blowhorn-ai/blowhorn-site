@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en" data-theme="reveille">
-  <head><meta charset="utf-8">
+  <head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-2fYQL7P+7LHh0BUajedYtBoGWCul0nj1eRWFF/tEcFE=' 'sha256-GAYpukVfVMfr6rv6eu+W12GbBn2zJqnZTRanuNPjlro=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://pbs.twimg.com https://abs.twimg.com https://avatars.githubusercontent.com https://media.licdn.com https://cdn.bsky.app https://avatars.slack-edge.com https://ca.slack-edge.com https://styles.redditmedia.com https://www.redditstatic.com https://cloud.blowhorn.ai https://lh3.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://cloud.blowhorn.ai https://api.blowhorn.ai https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.blowhorn.ai">
     <meta name="viewport" content="width=device-width, initial-scale=1"><script>
       (function () {
         var allowed = ["signal","reveille","refresh"], param = "theme", q = null, i;
@@ -40,10 +40,10 @@
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" as="style" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
 <link href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" rel="stylesheet" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.313388d565e7d033974399856829693b6c06dd225c8eacfb27128274d1f56605.css">
+<link rel="stylesheet" href="/css/site.min.313388d565e7d033974399856829693b6c06dd225c8eacfb27128274d1f56605.css" integrity="sha384-7npznLLc7KIzTceSig0bHmrfuGXdsXSl7l3lMTMDYKDnvhq7MPS016Ubl2Mw2pzX">
 
-    <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
-    <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
+    <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
+    <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -56,7 +56,7 @@
       gtag('js', new Date());
       gtag('config', 'G-2ZLYGVE3HN');
     </script>
-    <script src="/js/consent.min.e2ae980727ca3977abf105688dcf1cd127e7548fc4dd7690cf3ca25c3ffc6513.js" data-ga-id="G-2ZLYGVE3HN" defer></script>
+    <script src="/js/consent.min.e2ae980727ca3977abf105688dcf1cd127e7548fc4dd7690cf3ca25c3ffc6513.js" data-ga-id="G-2ZLYGVE3HN" defer integrity="sha384-K/O7YveSJoR6W8ZZZJkGt7APtMpZnSoDFr3eMWGnDZHXsZz8CIRenlnPNYeBgNkT"></script>
 
   </head>
   <body class="docs">
@@ -232,7 +232,7 @@
         <a class="button button-secondary site-cta" href="/download/">Download</a>
       </div>
     </header>
-    <script src="/js/nav.min.f9cb0a1cf5fb98c0ffc9bd2b8aff48c463061d31197aea2cfe97924da2a9a643.js" defer></script>
+    <script src="/js/nav.min.f9cb0a1cf5fb98c0ffc9bd2b8aff48c463061d31197aea2cfe97924da2a9a643.js" defer integrity="sha384-XZLUlApR8Pn9eRDobe0DgHYkFKuT1WBRViK4RWhnBJ8IO8UoaYuH6XYSV2RaEr3r"></script>
 
     <div class="wrap docs-wrap">
       <aside class="docs-sidebar" aria-label="Docs sections">
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.7c2331cf49139c755417aa8ecfafdade.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -982,7 +982,7 @@ every computer you use Blowhorn on follows it. To change it, see
     <div id="pagefind-search-container" class="pagefind-modal__body"></div>
   </div>
 </div>
-<script src="/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+<script src="/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer integrity="sha384-fjph/HssyjkismbYZkDpSCyQCjrP9V7LUIS7BJwYvPVRXW85L0wZUYqdmvAvrhYU"></script>
 
   </body>
 </html>
