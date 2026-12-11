@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5027cc9a1deed4c78839c00b39ed276e.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -821,7 +821,11 @@ see <strong>Nothing new found</strong>, wait a little and check again.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Each keeps a persistent Chrome session. Refresh it with <code>profile auth</code>.
-With a username and password stored in the profile's credential in your
+Under the default extension launch mode this is a sign-in by hand: a session
+that is already signed in is confirmed as it stands; otherwise the sign-in
+page opens, nothing is typed, and you finish signing in.
+With <code>--chrome-launch cdp</code> or <code>persistent</code>, and a username and password
+stored in the profile's credential in your
 account (<code>LI_USERNAME</code> and <code>LI_PASSWORD</code>, <code>X_USERNAME</code> and <code>X_PASSWORD</code>,
 <code>RDDT_USERNAME</code> and <code>RDDT_PASSWORD</code>, written with <code>blowhorn profile set</code>;
 the app never asks for them), the login is attempted for you; otherwise
@@ -841,8 +845,9 @@ the browser opens and you sign in by hand.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform reddit --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>With <code>--headless</code> the browser still opens as a background window and only
-the automated login is attempted; the manual fallback is skipped. A
+<p>With <code>--headless</code> the browser still opens as a background window and the
+manual sign-in is skipped: only the <code>cdp</code> and <code>persistent</code> launch modes
+attempt the automated login. A
 CAPTCHA or second-factor challenge always hands back to you: unattended
 runs never wait for a person.</p>
 <p>LinkedIn, X, Reddit and Hacker News can also work from a <strong>confirmed
@@ -1266,7 +1271,7 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

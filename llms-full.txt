@@ -3672,8 +3672,6 @@ when a connected account is mapped to a profile.
 
 After setup, both walks also check the console a new person sees:
 
-- **Draft notice:** "Your draft was saved" is gone after leaving Home and
-  coming back.
 - **Connect an account** (happy path only, where nothing is connected yet):
   Home's button opens its own step, not the Profiles table. LinkedIn's row
   there says which Chrome profile to sign in to and offers **Open LinkedIn
@@ -4493,6 +4491,32 @@ name: `ERROR` and a non-zero exit when you named the profile, one
 `WARNING` line and the walk continues when `--profile all` reached it.
 Nothing falls back to another profile or to a Blowhorn-owned folder.
 
+## When an account moves to another Chrome profile
+
+It is easy to sign out of a platform in one Chrome profile and sign in again in
+another without noticing that Blowhorn is mapped to the first. Before an
+activity acts, Blowhorn checks who is signed in on the mapped Chrome profile.
+When that is another account, nothing is sent. When nobody is signed in,
+Blowhorn first signs in there with the stored sign-in, and the activity goes on
+if that works. It does not sign in, and stops, when the account appears to have
+moved, or when another profile is signed in to the platform and its saved
+sign-ins could not be read, so it may be this account. When it stops, the
+message says what your other Chrome profiles show:
+
+| the message says | what it means | what to do |
+| --- | --- | --- |
+| the account appears to have moved to a profile | that Chrome profile is signed in to the platform, and the only sign-in it has saved for it is this account's | sign in again on the mapped profile, or run the `blowhorn chrome map` command the message gives |
+| a sign-in for this account is saved in a profile | it is saved there, but Chrome's files do not show it signed in | check that profile in Chrome |
+| the platform is also signed in in a profile | Chrome's files do not say as which account | check that profile in Chrome |
+| the platform is signed in in a profile whose saved sign-ins could not be read | Chrome locks them while that profile is open, so Blowhorn cannot tell whether it is this account | check that profile in Chrome, then sign in again on the mapped profile, or close the other one and run again |
+| a profile's files could not be read | Blowhorn does not know what is signed in there | check that profile in Chrome |
+| your Blowhorn account also records it in a profile | an earlier check or mapping placed the account there | check that profile in Chrome |
+
+Blowhorn never changes a mapping on its own. This check applies when Blowhorn
+drives your Chrome through the extension or attaches to it (the `cdp` launch
+mode, or `auto` when Chrome is ready). A `persistent` run uses Blowhorn's own
+Chrome folders, so it does not look through your profiles.
+
 ## Remove a mapping
 
 ```bash
@@ -4643,7 +4667,11 @@ blowhorn chrome discover                              # records the sign-in as a
 ```
 
 Each keeps a persistent Chrome session. Refresh it with `profile auth`.
-With a username and password stored in the profile's credential in your
+Under the default extension launch mode this is a sign-in by hand: a session
+that is already signed in is confirmed as it stands; otherwise the sign-in
+page opens, nothing is typed, and you finish signing in.
+With `--chrome-launch cdp` or `persistent`, and a username and password
+stored in the profile's credential in your
 account (`LI_USERNAME` and `LI_PASSWORD`, `X_USERNAME` and `X_PASSWORD`,
 `RDDT_USERNAME` and `RDDT_PASSWORD`, written with `blowhorn profile set`;
 the app never asks for them), the login is attempted for you; otherwise
@@ -4655,8 +4683,9 @@ blowhorn profile auth --platform x --profile ada
 blowhorn profile auth --platform reddit --profile ada
 ```
 
-With `--headless` the browser still opens as a background window and only
-the automated login is attempted; the manual fallback is skipped. A
+With `--headless` the browser still opens as a background window and the
+manual sign-in is skipped: only the `cdp` and `persistent` launch modes
+attempt the automated login. A
 CAPTCHA or second-factor challenge always hands back to you: unattended
 runs never wait for a person.
 
@@ -10970,7 +10999,7 @@ blowhorn chrome create-profile [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--sign-in` | string |  | Open on this platform's sign-in page instead of a new tab, so the person signs in there first; the profile is not mapped yet, so no mapping is chosen. For youtube the window opens first on the Blowhorn extension's page that turns YouTube on (choose Allow YouTube); a new Chrome profile has no extension yet, so Chrome shows that page as blocked until you add the extension there. One of linkedin, x, reddit, hn, slack, bluesky, github, youtube |
-| `--profile-directory` | string |  | A Blowhorn profile directory to open: `Blowhorn` or `Blowhorn N` for N of 2 or more. Anything else is refused and nothing opens. With no directory the command picks the first unused Blowhorn directory in Local State. |
+| `--profile-directory` | string |  | The Chrome profile directory to open: Blowhorn's own, `Blowhorn` or `Blowhorn N` for N of 2 or more, or, with `--sign-in`, one of your own that Chrome's Local State lists, such as `Default` or `Profile 5`. Anything else is refused and nothing opens. With no directory the command picks the first unused Blowhorn directory in Local State. |
 | `--json` | boolean | `false` | Emit the report as JSON with a stable shape, for a script or the desktop app |
 | `--platform` | string |  | Accepted and ignored by `blowhorn chrome`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
 | `--pace` | string |  | Accepted by `blowhorn chrome create-profile` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -17117,9 +17146,11 @@ extension. It opens one mapped profile per process, a scheduled job included,
 and refuses by name what the extension cannot do yet. During early access your
 Blowhorn administrator helps you install it.
 
-One case needs another mode today: the extension's typing does not reach X's
-editor or sign-in form, so X posts and X sign-ins stop before anything is
-typed. Run those with `--chrome-launch persistent`.
+One case needs another mode today: in the extension's
+[classic mode](/docs/reference/chrome/#extension-mode-classic-or-background),
+or with an older extension, typing does not reach X's editor or sign-in form, so
+X posts and X sign-ins stop before anything is typed. Run those with
+`--chrome-launch persistent`.
 
 ## Launch Blowhorn's own Chrome
 
@@ -17550,8 +17581,8 @@ Start from what you saw. Each symptom names its fix page.
 
 ## A post did not go out, or might have
 
-- **X post NOT sent under the extension driver.** The extension's typing does
-  not reach X's editor, so the run stops before anything is typed and tells
+- **X post NOT sent under the extension driver.** In classic mode, or with an
+  older extension, typing does not reach X's editor, so the run stops before anything is typed and tells
   you to rerun with `--chrome-launch persistent`. See [Post to X when it will
   not confirm](/docs/how-to/troubleshoot/x-posting/).
 - **The run clicked Post but read nothing after it.** The activity says `clicked,
@@ -17570,9 +17601,9 @@ Start from what you saw. Each symptom names its fix page.
 - **A CAPTCHA or second factor appears mid-run.** The run stops and hands the
   browser back to you. Complete the challenge by hand, then run again. See
   [Fix a sign-in that stopped working](/docs/how-to/troubleshoot/sign-in-problems/).
-- **X sign-in under the extension driver stops at once.** The extension's
-  typing does not reach X's form either. Sign in by hand in the tab, or run
-  with `--chrome-launch cdp`. See [Fix a sign-in that stopped working](/docs/how-to/troubleshoot/sign-in-problems/).
+- **X sign-in under the extension driver stops at once.** In classic mode, or
+  with an older extension, typing does not reach X's form either. Sign in by
+  hand in the tab, or run with `--chrome-launch cdp`. See [Fix a sign-in that stopped working](/docs/how-to/troubleshoot/sign-in-problems/).
 - **Challenges keep coming back in one Chrome profile.** Curious what sites
   can see about that browser? Open the free check at [Blowhorn
   Tells](https://tells.blowhorn.ai/) in that profile. See [Fix a sign-in that
@@ -18027,9 +18058,17 @@ Check the session first without posting anything:
 blowhorn profile auth --platform x --profile ada
 ```
 
-Under the extension driver the walk runs nowhere: the extension's typing does
-not reach X's sign-in form, so sign in by hand in the tab, or run with
-`--chrome-launch cdp` to use the stored credentials.
+Under the default extension launch mode, `profile auth` types nothing. It
+confirms a session that is already signed in; otherwise it opens X's sign-in
+page and waits for you to sign in by hand. With `--chrome-launch cdp` it tries
+the stored credentials.
+
+A run that finds X signed out signs in with the stored credentials itself.
+Under the extension's
+[classic mode](/docs/reference/chrome/#extension-mode-classic-or-background),
+or with an older extension, it stops before typing, because typing does not
+reach X's sign-in form: sign in by hand in the tab, or run with
+`--chrome-launch cdp`.
 
 Blowhorn types only into the sign-in dialog's own field, and only into a field
 a person could actually click. It never navigates the page away, never submits
@@ -18075,7 +18114,7 @@ you sort it out.
 --------------------------------------------------------------------------------
 title: "Post to X when it will not confirm"
 url: https://blowhorn.ai/docs/how-to/troubleshoot/x-posting/index.md
-description: What Blowhorn reads after Post on X, the extension typing limit, and what to check.
+description: What Blowhorn reads after Post on X, the classic-mode typing limit, and what to check.
 --------------------------------------------------------------------------------
 
 
@@ -18086,9 +18125,9 @@ link, or the post's own words in the feed. None of those readings was ever
 captured against the live service, so every one of them is a model, not a
 fact.
 
-## Under the extension driver, nothing is typed
+## Under the extension's classic mode, nothing is typed
 
-The Blowhorn extension's typing in Google Chrome sets X's editor text without the input event X reads,
+In [classic mode](/docs/reference/chrome/#extension-mode-classic-or-background), or with an older Blowhorn extension in Google Chrome, typing sets X's editor text without the input event X reads,
 so X keeps an empty post and Post stays disabled. The run stops before
 anything is typed or clicked:
 
@@ -19517,7 +19556,8 @@ console's main areas.
 - **1. Window controls.** Close, hide and resize, as in any Mac app.
 - **2. The rail.** The column on the left: the places you can go, this computer's
   duty switch and your account button.
-- **3. The screen toolbar.** The screen's tabs, filters and search.
+- **3. The screen toolbar.** The screen's tabs and filters, its one button,
+  and **Search** with its `⌘K` chip in the upper right corner.
 - **4. The main area.** The screen's list, table, calendar or cards.
 - **5. Details window.** Clicking a row opens its details over the screen.
 - **6. The footer.** A status line at the bottom of some screens.
@@ -19544,9 +19584,11 @@ From top to bottom, the popover shows:
 - **Three stats:** items that need you, runs in the last seven days, and the
   success share for that week. A dash means no runs or no reading.
 - **New order**, or **New activity** when Major Blowhorn is off in Settings.
-- **NEXT UP:** the next three due items. **open ›** opens one in Activity.
+- **NEXT UP:** the next three due items. **open ›** opens one in Activity, and
+  **N more ›** opens the rest in Activity.
 - **RECENTLY DONE:** the three newest posts from the last seven days. **↗**
-  opens a post's proof link in Google Chrome.
+  opens a post's proof link in Google Chrome, and **N more ›** opens the rest
+  in Content's **Sent** tab.
 - **Duty:** the **This computer** and **Fleet** switches. Each name opens its
   screen.
 - **Open console**, and an update card when a new version is ready.
@@ -19609,6 +19651,24 @@ places:
 Each screen reads live state when it opens. Until you are signed in and the
 extension is ready, every place but Home is locked. See
 [Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/).
+
+### Search and commands
+
+Press `⌘K`, or choose **Search** in the upper right of a screen, to open the
+command box. Type to narrow what it lists, use the arrow keys to pick and press
+Return to run it.
+
+- **Filter this screen.** On Activity, Routines, History and Profiles, the first
+  line filters the screen's list for what you typed. The filter then shows as a
+  chip beside **Search**. Click its **x** to clear it.
+- **This screen's other actions.** For example, Reload activity and Capture a
+  page from Chrome on Activity, Add sample routines on Routines, and
+  Re-authenticate all profiles on Profiles.
+- **Go anywhere.** Every place on the rail, This computer, Setup and Settings,
+  plus New activity (`⌘N`).
+
+Lists that update on their own, such as History, have no Refresh button.
+Activity reads again when you come back to the window.
 
 ### The duty switch
 
@@ -19735,7 +19795,10 @@ open it. It has three tabs:
 
 - **Accounts:** each connected account. One that needs you reads **Reconnect**.
 - **Browser:** the Google Chrome profiles on this computer. Turn each one on or
-  off for Blowhorn, sign in to accounts, and set up YouTube.
+  off for Blowhorn, sign in to accounts, and set up YouTube. An account's last
+  check, such as **Session valid**, shows only on the Chrome profile Blowhorn
+  uses for that account. Another Chrome profile names the one in use, such as
+  **On in Work.**
   On the Browser tab, a Bluesky switch says what turning it on allows: Blowhorn
   can post, reply, follow and send direct messages as that account. If you are
   signed in to bsky.app in that Chrome profile with the account's own
@@ -19773,7 +19836,7 @@ Home has two tabs:
 
 <figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-performance.webp"><img src="/assets/docs/desktop-app/console-performance.webp" alt="The Performance screen: a period trend, six figures, and cards for the top post, the best time and where it lands." width="1400" height="1141" loading="lazy" decoding="async"></a>
-  <figcaption>Performance. Shown with sample figures when nothing has been collected.</figcaption>
+  <figcaption>Performance.</figcaption>
 </figure>
 
 **Performance** shows how the period went. Pick 30 days, 90 days or 12
@@ -19786,8 +19849,9 @@ name the top post, the best time to post, and where the impressions landed.
 **Details** holds activity per profile, follower health, LinkedIn pages, the
 HTML report and **Collect now**. The screen refreshes every 60 seconds. The
 trend, the engagement chart and the charts inside Details each have
-**Export**, which saves a PNG or a CSV. With no readings of its own, the
-screen shows sample figures and a Sample tag. See
+**Export**, which saves a PNG or a CSV. With no readings yet, the
+screen draws no figures: it offers **Collect now**, which takes the first
+readings. See
 [Collect and read your analytics](/docs/how-to/measure/analytics/).
 
 ## This computer
@@ -21421,6 +21485,11 @@ entry alone (see [its section](#blowhorn-chrome-extension-status)).
 for setup's confirm step (see [its section](#blowhorn-chrome-discover));
 nothing outside that list, and never a saved password or a cookie's
 value beyond the one named there.
+An activity through the extension or an attach (`cdp`, or `auto` with
+Chrome ready) reads saved-login usernames and session cookies from that
+list too: when the mapped Chrome profile does not show the recorded
+account, it reads them in every other Chrome profile before it stops or
+signs in (see [When an account moves to another Chrome profile](/docs/how-to/set-up/map-chrome-profiles/#when-an-account-moves-to-another-chrome-profile)).
 `blowhorn chrome map` also asks Chrome to open a window on the
 extension's pairing page in the mapped Chrome profile, and creates this
 computer's pairing key outside Chrome's directory (see [Pairing](#pairing)).
@@ -21976,6 +22045,10 @@ With the extension driver, a run uses one of two behaviors:
 | bringing the tab forward | never. When Blowhorn needs you it turns the Blowhorn group yellow and opens it, posts a notification when "Tell me when something needs me" is on in Posture, and waits for you to click the tab | the same |
 | no Chrome window open | that profile stops and you are asked to open a Chrome window. Opening one itself would bring Chrome in front of what you are doing. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
 
+In background mode a run keeps working while your Mac's display is asleep or
+its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,
+so its clicks and typing still land.
+
 background is the default. classic keeps the input and debugger behavior of
 the Chrome Web Store build 1.12.10 (synthetic input, the debugger only while
 an action holds it) with the same tab placement as background, and
@@ -22336,9 +22409,12 @@ Blowhorn profile directory, with the same handoff as `open-profile`
 (`open -na "Google Chrome" --args --profile-directory=Blowhorn
 --new-window chrome://newtab/` on macOS). With no directory it opens the
 first unused Blowhorn directory in `Local State`: `Blowhorn`, else
-`Blowhorn 2`, `Blowhorn 3`, and so on. A directory outside that family
-is refused and nothing opens, so the command never touches a profile of
-yours. Chrome makes that profile the
+`Blowhorn 2`, `Blowhorn 3`, and so on. Without `--sign-in`, a directory
+outside that family is refused and nothing opens, so the command never
+touches a profile of yours. With `--sign-in` it also opens a directory of
+your own that `Local State` lists, such as `Default` or `Profile 5`, so
+setup can guide a sign-in in a profile you already have; a directory
+`Local State` does not list is refused and nothing opens. Chrome makes that profile the
 first time and opens the same one every time after, so running it again
 for the same directory makes no second profile. That held in a live check
 on Google Chrome 156,
@@ -24269,7 +24345,7 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
 
   The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads **March**, or **Accept** for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on.
 
-  **Compose**, **Share page** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). When a start fails, the view stays open and its notice reads "Couldn't reach the Blowhorn app." (the app or its command line is missing) or "Didn't start. Try again." Starting means Blowhorn's app launched the run; it does not confirm the run began, so watch the status line.
+  **Compose**, **Share page** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). On a Mac, a start opens the Blowhorn app in the menu bar when it is not running, and the run starts without waiting for it; its window opens only if setup is unfinished or the menu bar icon is off. If Chrome cannot reach Blowhorn's helper at all, the panel opens a tab that opens the app (choose **Open Blowhorn** if Chrome asks) and its notice reads "Opening Blowhorn. Try again once it's open." Nothing starts until you try again. Any other failed start reads "Didn't start. Try again." A start that succeeds means Blowhorn launched the run; it does not confirm the run began, so watch the status line.
 
   Dragging the Blowhorn tab out of its tab group is the same as **Take over**. **Show me** sits under the status line only when Blowhorn offers to be taught a step. How to use them is in [Watch, pause or take over a run in Chrome](/docs/how-to/manage/watch-and-take-over-a-run/).
 - **5. This Chrome profile.** Whether this Chrome profile is linked and ready. Here it reads "Blowhorn needs its app on your Mac," with a setup guide link and **Download the Blowhorn app**. When the app is connected, this section tells you whether the profile is ready, or asks you to map it. It changes by itself while the panel is open ([what the side panel says about your sign-in](/docs/reference/chrome/#what-the-side-panel-says-about-your-sign-in)).

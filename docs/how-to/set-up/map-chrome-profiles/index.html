@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5027cc9a1deed4c78839c00b39ed276e.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -716,6 +716,7 @@
     <li><a href="#let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</a></li>
     <li><a href="#map-a-profile">Map a profile</a></li>
     <li><a href="#check-the-mappings">Check the mappings</a></li>
+    <li><a href="#when-an-account-moves-to-another-chrome-profile">When an account moves to another Chrome profile</a></li>
     <li><a href="#remove-a-mapping">Remove a mapping</a></li>
     <li><a href="#get-your-mappings-back-on-this-computer">Get your mappings back on this computer</a></li>
     <li><a href="#the-chrome-extension-in-that-profile">The Chrome extension in that profile</a></li>
@@ -1092,6 +1093,63 @@ identity no longer holds, why:</p>
 name: <code>ERROR</code> and a non-zero exit when you named the profile, one
 <code>WARNING</code> line and the walk continues when <code>--profile all</code> reached it.
 Nothing falls back to another profile or to a Blowhorn-owned folder.</p>
+<h2 id="when-an-account-moves-to-another-chrome-profile">When an account moves to another Chrome profile</h2><p>It is easy to sign out of a platform in one Chrome profile and sign in again in
+another without noticing that Blowhorn is mapped to the first. Before an
+activity acts, Blowhorn checks who is signed in on the mapped Chrome profile.
+When that is another account, nothing is sent. When nobody is signed in,
+Blowhorn first signs in there with the stored sign-in, and the activity goes on
+if that works. It does not sign in, and stops, when the account appears to have
+moved, or when another profile is signed in to the platform and its saved
+sign-ins could not be read, so it may be this account. When it stops, the
+message says what your other Chrome profiles show:</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">the message says</span></th>
+      <th scope="col" class="table-desc">what it means</th>
+      <th scope="col" class="table-desc">what to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key">the account appears to have moved to a profile</span></td>
+      <td class="table-desc">that Chrome profile is signed in to the platform, and the only sign-in it has saved for it is this account's</td>
+      <td class="table-desc">sign in again on the mapped profile, or run the <code>blowhorn chrome map</code> command the message gives</td>
+    </tr>
+    <tr>
+      <td><span class="table-key">a sign-in for this account is saved in a profile</span></td>
+      <td class="table-desc">it is saved there, but Chrome's files do not show it signed in</td>
+      <td class="table-desc">check that profile in Chrome</td>
+    </tr>
+    <tr>
+      <td><span class="table-key">the platform is also signed in in a profile</span></td>
+      <td class="table-desc">Chrome's files do not say as which account</td>
+      <td class="table-desc">check that profile in Chrome</td>
+    </tr>
+    <tr>
+      <td><span class="table-key">the platform is signed in in a profile whose saved sign-ins could not be read</span></td>
+      <td class="table-desc">Chrome locks them while that profile is open, so Blowhorn cannot tell whether it is this account</td>
+      <td class="table-desc">check that profile in Chrome, then sign in again on the mapped profile, or close the other one and run again</td>
+    </tr>
+    <tr>
+      <td><span class="table-key">a profile's files could not be read</span></td>
+      <td class="table-desc">Blowhorn does not know what is signed in there</td>
+      <td class="table-desc">check that profile in Chrome</td>
+    </tr>
+    <tr>
+      <td><span class="table-key">your Blowhorn account also records it in a profile</span></td>
+      <td class="table-desc">an earlier check or mapping placed the account there</td>
+      <td class="table-desc">check that profile in Chrome</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Blowhorn never changes a mapping on its own. This check applies when Blowhorn
+drives your Chrome through the extension or attaches to it (the <code>cdp</code> launch
+mode, or <code>auto</code> when Chrome is ready). A <code>persistent</code> run uses Blowhorn's own
+Chrome folders, so it does not look through your profiles.</p>
 <h2 id="remove-a-mapping">Remove a mapping</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1177,6 +1235,7 @@ lets a profile post nowhere.</li>
     <li><a href="#let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</a></li>
     <li><a href="#map-a-profile">Map a profile</a></li>
     <li><a href="#check-the-mappings">Check the mappings</a></li>
+    <li><a href="#when-an-account-moves-to-another-chrome-profile">When an account moves to another Chrome profile</a></li>
     <li><a href="#remove-a-mapping">Remove a mapping</a></li>
     <li><a href="#get-your-mappings-back-on-this-computer">Get your mappings back on this computer</a></li>
     <li><a href="#the-chrome-extension-in-that-profile">The Chrome extension in that profile</a></li>
