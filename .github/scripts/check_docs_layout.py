@@ -36,6 +36,12 @@ the macOS app bundle. No Chrome is an error, never a pass.
 
 Usage: check_docs_layout.py [BUILD_DIR] [--page docs/path/index.html ...]
 
+The harness reports each page/width pair as it measures it, and the check
+gives up only when STALL_SECONDS pass with no new pair (or Chrome exits). The
+run's total time grows with the number of docs pages and the machine's load,
+so no fixed limit on it would hold; a limit on the silence between pairs still
+catches a hung page or harness at any size.
+
 Exit status: 0 when every page holds, 1 when a page breaks a rule, 2 when the
 check cannot run (no build, no docs page, no docs page with a table to hold
 the table rules to, no Chrome, no harness result).
@@ -82,7 +88,11 @@ KEY_CAP = 224
 MENU_FRACTION = 0.8
 HARNESS_PATH = "/__docs-layout-harness.html"
 RESULT_PATH = "/__docs-layout-result"
-TIMEOUT_SECONDS = 600
+PROGRESS_PATH = "/__docs-layout-progress"
+# The longest the harness may go without measuring another page/width pair,
+# Chrome's start and the first page load included. One pair takes about a
+# second on a loaded 16-core machine, so this is a hang, never a slow run.
+STALL_SECONDS = 120
 CHROME_NAMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TABLE_MARKER = 'class="table-scroll"'
@@ -107,6 +117,12 @@ const load = (f, src) => new Promise((resolve) => {
   f.src = src;
 });
 const report = (data) => fetch("__RESULT__", { method: "POST", body: JSON.stringify(data) });
+// Tells the check one more pair is measured, so a long run is not taken for
+// a hung one. Not awaited: a lost ping only brings the stall limit closer.
+const progress = (done, path, width) => fetch("__PROGRESS__", {
+  method: "POST",
+  body: JSON.stringify({ done, path, width }),
+}).catch(() => {});
 const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 const shown = (win, el) => !!el && win.getComputedStyle(el).display !== "none" && el.getClientRects().length > 0;
 function navigation(doc, win, width) {
@@ -289,6 +305,7 @@ function measure(doc, win, width) {
         const problems = measure(doc, win, width);
         if (width < __SHELL_BREAKPOINT__) problems.push(...await menuBehaviour(doc, win));
         out.push({ path, width, problems });
+        progress(out.length, path, width);
       }
       f.remove();
     }
@@ -340,6 +357,7 @@ def harness_html(pages: list[str]) -> bytes:
         .replace("__VIEWPORTS__", json.dumps([list(v) for v in VIEWPORTS]))
         .replace("__MIN_COLUMN__", str(MIN_COLUMN_AT_1440))
         .replace("__RESULT__", RESULT_PATH)
+        .replace("__PROGRESS__", PROGRESS_PATH)
         .replace("__TITLE_FRACTION__", str(TITLE_FRACTION))
         .replace("__TITLE_PERCENT__", str(round(TITLE_FRACTION * 100)))
         .replace("__SHELL_BREAKPOINT__", str(SHELL_BREAKPOINT))
@@ -353,8 +371,8 @@ def harness_html(pages: list[str]) -> bytes:
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Serves the built site and the harness page, and takes the harness's
-    one result back as a POST. measure() makes a subclass per run, so no
-    run state is shared between runs."""
+    progress pings and its one result back as POSTs. measure() makes a
+    subclass per run, so no run state is shared between runs."""
 
     harness = b""
     run: "Run"
@@ -370,10 +388,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self) -> None:  # noqa: N802 (http.server API)
-        if self.path != RESULT_PATH:
+        if self.path not in (RESULT_PATH, PROGRESS_PATH):
             self.send_error(404)
             return
         body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        if self.path == PROGRESS_PATH:
+            self.run.advance(body)
+            self.send_response(204)
+            self.end_headers()
+            return
         try:
             self.run.result = json.loads(body)
         except json.JSONDecodeError as err:
@@ -387,11 +410,43 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 class Run:
-    """One harness run: the result the harness posts, and when it arrived."""
+    """One harness run: the result the harness posts, when it arrived, and
+    how far the harness got before it."""
 
     def __init__(self) -> None:
         self.result: dict = {}
         self.done = threading.Event()
+        self.lock = threading.Lock()
+        self.measured = 0
+        self.last = ""
+        # The stall clock starts with the run, just before Chrome, so a
+        # Chrome that never loads the harness fails the same way.
+        self.last_progress = time.monotonic()
+
+    def advance(self, body: bytes) -> None:
+        """Record one progress ping. Pings arrive on the server's threads in
+        any order, so the count only grows. The harness writes every ping,
+        so an unreadable one is a broken harness and ends the run."""
+        try:
+            ping = json.loads(body)
+            done, last = int(ping["done"]), f"{ping['path']} at {ping['width']}px"
+        except (ValueError, KeyError, TypeError) as err:
+            self.result = {"error": f"unreadable progress ping: {err!r}"}
+            self.done.set()
+            return
+        with self.lock:
+            self.last_progress = time.monotonic()
+            if done > self.measured:
+                self.measured, self.last = done, last
+
+    def stalled(self) -> bool:
+        with self.lock:
+            return time.monotonic() - self.last_progress > STALL_SECONDS
+
+    def describe(self, total: int) -> str:
+        with self.lock:
+            where = f" (last {self.last})" if self.last else ""
+            return f"{self.measured} of {total} page/width pair(s) measured{where}"
 
 
 def chrome_command(chrome: str, profile: str, url: str) -> list[str]:
@@ -463,10 +518,9 @@ def measure(build_dir: Path, pages: list[str], chrome: str) -> list[dict]:
                     start_new_session=hasattr(os, "killpg"),
                 )
                 try:
-                    deadline = time.monotonic() + TIMEOUT_SECONDS
-                    while not run.done.wait(1):
+                    while not run.done.wait(min(1.0, STALL_SECONDS)):
                         exited = proc.poll()
-                        if exited is not None or time.monotonic() > deadline:
+                        if exited is not None or run.stalled():
                             break
                 finally:
                     stop_chrome(proc)
@@ -478,7 +532,9 @@ def measure(build_dir: Path, pages: list[str], chrome: str) -> list[dict]:
     if not run.done.is_set():
         if exited is not None:
             raise RuntimeError(f"Chrome exited {exited} before the harness reported: {stderr.strip()[-400:]}")
-        raise RuntimeError(f"the harness did not report within {TIMEOUT_SECONDS}s")
+        raise RuntimeError(
+            f"the harness measured nothing for {STALL_SECONDS}s: {run.describe(len(pages) * len(VIEWPORTS))}"
+        )
     if "error" in run.result:
         raise RuntimeError(f"the harness failed: {run.result['error']}")
     results = run.result.get("results")

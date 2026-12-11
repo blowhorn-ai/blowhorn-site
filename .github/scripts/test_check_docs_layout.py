@@ -18,6 +18,7 @@ import io
 import os
 import signal
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -108,6 +109,41 @@ MENU_BAD = (
 )
 
 
+# Stands in for Chrome where the test is about the run's time limit, not the
+# layout: it pings progress for each pair the way the harness does, PAIRS
+# times at INTERVAL seconds, then posts the result, or with HANG set goes
+# quiet instead.
+FAKE_CHROME = """#!{python}
+import json, sys, time, urllib.request
+base = sys.argv[-1].rsplit("/", 1)[0]
+def post(path, data):
+    urllib.request.urlopen(urllib.request.Request(base + path, data=json.dumps(data).encode(), method="POST"))
+for done in range(1, {pairs} + 1):
+    time.sleep({interval})
+    post("{progress}", {{"done": done, "path": "/docs/good/index.html", "width": 1440}})
+if {hang}:
+    time.sleep(3600)
+post("{result}", {{"results": []}})
+"""
+
+
+def fake_chrome(folder: Path, pairs: int, interval: float, hang: bool) -> str:
+    path = folder / ("hanging-chrome" if hang else "slow-chrome")
+    path.write_text(
+        FAKE_CHROME.format(
+            python=sys.executable,
+            pairs=pairs,
+            interval=interval,
+            hang=hang,
+            progress=layout.PROGRESS_PATH,
+            result=layout.RESULT_PATH,
+        ),
+        encoding="utf-8",
+    )
+    path.chmod(0o755)
+    return str(path)
+
+
 def chrome_or_skip(test: unittest.TestCase) -> None:
     try:
         layout.find_chrome()
@@ -190,6 +226,26 @@ class CheckDocsLayoutTest(unittest.TestCase):
         self.assertEqual(
             killpg.call_args_list,
             [mock.call(4242, signal.SIGTERM), mock.call(4242, signal.SIGKILL)],
+        )
+
+    def test_a_run_longer_than_the_stall_limit_passes_while_it_progresses(self) -> None:
+        # The whole run once had a fixed 600s cap, so 190 docs pages
+        # at 5 widths failed on a loaded machine that was still measuring.
+        # The limit is on silence between pairs, not on the run.
+        chrome = fake_chrome(self.site, pairs=5, interval=0.5, hang=False)
+        with mock.patch.object(layout, "STALL_SECONDS", 1.5):
+            results = layout.measure(self.site, ["/docs/good/index.html"], chrome)
+        self.assertEqual(results, [])
+
+    def test_a_harness_that_stops_progressing_fails_naming_how_far_it_got(self) -> None:
+        chrome = fake_chrome(self.site, pairs=2, interval=0.1, hang=True)
+        with mock.patch.object(layout, "STALL_SECONDS", 1.5):
+            with self.assertRaises(RuntimeError) as caught:
+                layout.measure(self.site, ["/docs/good/index.html", "/docs/bad/index.html"], chrome)
+        self.assertEqual(
+            str(caught.exception),
+            "the harness measured nothing for 1.5s: 2 of 10 page/width pair(s) measured"
+            " (last /docs/good/index.html at 1440px)",
         )
 
     def test_layout_that_holds_the_rules_passes(self) -> None:
