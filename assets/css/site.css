@@ -214,8 +214,13 @@ ul, ol { padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; height: auto; }
 picture { display: block; }
 
-/* Links never underline, anywhere on the site, docs included. One
-  rule for every state; components only change color, never decoration. */
+/* Links never underline, anywhere on the site. One rule for every state;
+  components only change color, never decoration. The one exception is a
+  plain link inside running text on a docs page (p, li, td, dd, blockquote
+  within .docs-page): there colour alone is the only cue, which fails WCAG
+  1.4.1 (measured 2.92:1 light, 1.65:1 dark against body text), so it takes
+  the .tells-docs-card-link underline further down. Classed links (buttons,
+  chips, cards, anchors) and the Major callout are not running text. */
 a,
 a:link,
 a:visited,
@@ -4206,7 +4211,16 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    the card on /download/thanks/. Sleeper Cell's art keeps its black ground
    in a rounded frame, like the cast pages. The docs card lives with the
    docs layout (assets/scss/_styles_project.scss). */
-/* Docs card link (separate from the bar CTA): keep its own underline treatment. */
+/* Docs card link (separate from the bar CTA) and plain links in docs prose
+   share one underline treatment (see "Links never underline" above). */
+.tells-docs-card-link a,
+.docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a) {
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-hairline);
+  text-underline-offset: 3px;
+}
+.tells-docs-card-link a:hover,
+.docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a):hover { text-decoration-thickness: 2px; }
 .tells-docs-card-link a {
   display: inline-flex;
   align-items: center;
@@ -4214,11 +4228,8 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   font-weight: 600;
   white-space: nowrap;
   color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: var(--stroke-hairline);
-  text-underline-offset: 3px;
 }
-.tells-docs-card-link a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+.tells-docs-card-link a:hover { color: var(--link-hover); }
 .tells-docs-card-link svg { flex: none; fill: none; stroke: currentColor; stroke-width: var(--stroke-icon); stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
   .tells-docs-card-link svg { transition: transform 160ms ease; }
