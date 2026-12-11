@@ -1707,7 +1707,7 @@ a.status-link {
   align-items: center;
   padding-inline: 0.4rem;
   padding-block: 0.2rem;
-  font-size: 0.8rem;
+  font-size: 13px;
   line-height: 1;
   color: var(--white);
   text-decoration: none;
@@ -2790,11 +2790,11 @@ body { background: var(--surface); }
   }
 }
 .term-bar {
-  display: flex; align-items: center; gap: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
   min-height: 40px; padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
   background: var(--term-bar);
   border-bottom: 1px solid var(--term-rule);
-  font-family: var(--font-mono); font-size: 12px; line-height: 16px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 16px;
 }
 .term-dots { display: inline-flex; gap: 6px; flex: none; }
 .term-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--coral); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2); }
@@ -2804,13 +2804,13 @@ body { background: var(--surface); }
 .term-lang {
   flex: none; padding: 2px 8px; border-radius: var(--radius-pill);
   border: 1px solid var(--term-rule); color: var(--term-muted);
-  font-size: 11px; letter-spacing: 0.02em;
+  font-size: 13px; letter-spacing: 0.02em;
 }
 .term-copy {
   flex: none; display: inline-flex; align-items: center; gap: 6px;
   min-height: 32px; padding: 0 10px; border-radius: var(--radius-sm);
   border: 1px solid transparent; background: transparent; color: var(--term-muted);
-  font: 500 12px/1 var(--font-sans); cursor: pointer;
+  font: 500 13px/1 var(--font-sans); cursor: pointer;
 }
 .term-copy svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .term-copy:hover { color: var(--term-ink); border-color: var(--term-rule); background: var(--glass-sheen); }
@@ -2827,7 +2827,7 @@ body { background: var(--surface); }
 .term-output .term-body pre { color: var(--term-muted); }
 @media (max-width: 480px) {
   .term-lang { display: none; }
-  .term-body pre { font-size: 12px; padding: var(--space-3); }
+  .term-body pre { padding: var(--space-3); }
 }
 .term .chroma .k, .term .chroma .nt, .term .chroma .kd, .term .chroma .na { color: var(--tk-key); }
 .term .chroma .s, .term .chroma .s1, .term .chroma .s2, .term .chroma .sb, .term .chroma .sd, .term .chroma .se, .term .chroma .l { color: var(--tk-str); }

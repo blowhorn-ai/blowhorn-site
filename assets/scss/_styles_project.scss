@@ -258,8 +258,12 @@
   margin-top: var(--space-6);
 }
 
-.docs-lead {
-  color: var(--ink-muted);
+// Line length: `ch` is the width of "0", wider than the average letter, so
+// 64ch (--text-measure) still allows about 90 characters a line on a tablet.
+// 48ch lands at about 65.
+.docs-main .prose p,
+.docs-main .prose li {
+  max-width: 48ch;
 }
 
 // ---------- Landing: banner, cards, platforms, note ----------
