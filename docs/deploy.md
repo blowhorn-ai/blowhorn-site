@@ -17,7 +17,7 @@ lint and the tests of the scripts that read a workflow file run in
 
 1. It installs the pinned toolchain: Go from [`go.mod`](../go.mod) (Hugo
    fetches Docsy as a Hugo module), Node.js from [`.nvmrc`](../.nvmrc), and
-   Hugo extended and postcss from [`package.json`](../package.json) with
+   Hugo extended, postcss and Dart Sass (`sass-embedded`) from [`package.json`](../package.json) with
    `npm ci`. The checkout has full history so each page's last-modified date
    (sitemap, `llms-full.txt`) comes from git.
 2. `make test-scripts-site` runs the unit tests for the site scripts below.
