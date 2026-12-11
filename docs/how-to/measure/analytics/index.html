@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -708,6 +714,7 @@
     <li><a href="#read-the-history">Read the history</a></li>
     <li><a href="#read-one-activitys-result">Read one activity's result</a></li>
     <li><a href="#read-several-activities-results-at-once">Read several activities' results at once</a></li>
+    <li><a href="#export-a-chart">Export a chart</a></li>
     <li><a href="#import-content-exports">Import content exports</a></li>
     <li><a href="#read-the-html-report">Read the HTML report</a></li>
     <li><a href="#related">Related</a></li>
@@ -784,8 +791,8 @@ row per profile; YouTube reads the 30 days ending yesterday, and a run that
 covers every platform leaves out a profile with no YouTube credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
 figures it read. In the
-app, the &quot;results&quot; screen collects on demand with &quot;collect now&quot; and draws
-the same series.</p>
+app, Performance collects on demand with Collect now, under Details, and
+draws the period you pick.</p>
 <p>If the profile is not signed in to LinkedIn and the sign-in does not take, no
 page is read and nothing is recorded; the run says so. See
 <a href="/docs/how-to/troubleshoot/sign-in-problems/#linkedin">Recover a session</a>.</p>
@@ -874,20 +881,43 @@ reads as unconfirmed, with no link: check the platform before assuming it
 landed or that it did not.</li>
 <li><strong>Reception</strong> (measured): the activity's own impressions, clicks, likes,
 comments, reposts and rates with the date they were read, compared with the
-median of the page's other activities. LinkedIn page activities only today;
-anywhere else it says reception isn't collected, never zero. A delivered
-LinkedIn activity that no export reading matches yet says the same, with
-the reason that no figures match it.</li>
+median of the page's other activities, and every daily reading of them
+stored so far (<code>readings</code> in <code>--json</code>, oldest first), so you can see how the
+figures grew. LinkedIn page activities only today; anywhere else it says
+reception isn't collected, never zero. A delivered LinkedIn activity that no
+export reading matches yet says the same, with the reason that no figures
+match it.</li>
 <li><strong>Follower change</strong> (derived): followers at the reading before the activity
 and the first reading a week after it. It is a correlation, not a cause.</li>
 </ul>
-<p>In the app, the same result is on the activity itself: open it under
-<strong>Activity › Upcoming</strong> and its editor shows a <strong>result</strong> section - delivery
-per profile and platform, reception labelled measured, and the follower
-change labelled derived - read when you open the activity, and again when
-you press its refresh. Under <strong>Activity › History</strong>, picking one of the
-activity's runs shows the same result in place above its log, read when
-you pick it.</p>
+<p>In the app, the same result is on the activity itself. Under <strong>Activity</strong>,
+the <strong>Sent</strong> filter shows each LinkedIn page post's latest impressions on its
+row (a repost's row stays blank: those figures belong to the post it
+reposted, and its Preview reads &quot;Repost of <code>&lt;name&gt;</code>'s post&quot;, or just &quot;Repost&quot;
+when the post's author is unknown). Open a sent post and its <strong>Result</strong> row leads with that figure;
+click it to open the result in place, and <strong>Back</strong> to return to the post:</p>
+<ul>
+<li>Who posted it and when, then a chart of its impressions by the day they
+were read, with one plain sentence about how they grew. The <strong>?</strong> beside the
+chart's title says when and where the figures were read.</li>
+<li><strong>Figures</strong> opens a panel where you can draw the chart as <strong>Line</strong> or
+<strong>Area</strong> and pick up to 3 of the figures that were reported (impressions,
+likes, comments, reposts, clicks). With two or three, each is drawn as a
+share of its own total, so the chart compares when each arrived, and the
+legend carries the totals. Your choice lasts while the result is open; it
+opens on impressions again next time.</li>
+<li>An engagement order (a repost) shows the figures of the post it reposted;
+the dialog's title names whose post it was, so the <strong>Result</strong> row reads just
+the figure. An activity whose figures are not collected (a reply, or any
+platform but LinkedIn pages for now) says so in one line, with the reason
+behind its <strong>?</strong>. A LinkedIn post with no reading yet says the figures
+arrive once analytics runs.</li>
+<li>The follower change shows once it exists, a week after it went out.</li>
+<li><strong>Export</strong>, beside <strong>Figures</strong>, saves the chart as you see it. See
+<a href="#export-a-chart">Export a chart</a>.</li>
+</ul>
+<p>Under <strong>Activity › History</strong>, picking one of the activity's runs shows its
+result in place above its log, read when you pick it.</p>
 <p>A computer that is not connected to a store yet says so in one sentence and
 exits 3.</p>
 <h2 id="read-several-activities-results-at-once">Read several activities' results at once</h2><figure class="term term-prompt" data-lang="bash">
@@ -909,6 +939,40 @@ order given, from one set of reads of your account rather than one per
 activity. A number your queue no longer has is listed as not found instead of
 failing the rest. This is what the app's New order <strong>Debrief</strong> shows in
 Performance for the posts an order just wrote.</p>
+<h2 id="export-a-chart">Export a chart</h2><p>Every chart in the app can be saved as a picture or as its data: an
+activity's result trend, and on <strong>Performance</strong> the period trend, the
+engagement chart, activity per profile and the follower health table.</p>
+<ol>
+<li>Click <strong>Export</strong> at the right of the chart's title.</li>
+<li>Choose <strong>Download PNG</strong> or <strong>Download CSV</strong>, then where to save it.</li>
+</ol>
+<p>The PNG is the chart as it is shown: the figures you picked, Line or Area,
+its axes and legend, in your light or dark theme, at twice the screen's pixel
+density. <strong>Export</strong>, <strong>Figures</strong> and the help <strong>?</strong> are left out.</p>
+<p>The CSV is the data behind the chart, one row per reading, oldest first, in
+UTF-8 with commas. Its first column is the period: <code>date</code> (yyyy-mm-dd) for a
+daily chart, <code>month</code> (yyyy-mm) for the monthly bars, then <code>platform</code> or
+<code>profile</code> for the activity charts. Then one column per figure with its raw
+total. A trend with two or three figures adds one <code>{figure}_share_pct</code> column
+each, the share of that figure's own total, as the chart draws it (a day above
+the latest reading is over 100). A day with
+no reading is an empty cell, never 0. The health table exports every row's
+monthly followers in one file, one row per profile or page and month. The
+Performance trend exports one row per bucket: <code>date</code>, the metric
+(<code>impressions</code>, <code>engagement</code> or <code>followers</code>) and <code>previous</code>. A rate is the
+raw fraction. The engagement dialog exports <code>date</code> and one column per series
+on screen.</p>
+<p>Files are named <code>blowhorn-{activity}-{figures or chart}-{date}</code>, where the
+date is the day you export, and the activity part keeps its first 5 words, at most 40 characters:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn-spring-workshop-post-impressions-likes-reposts-2026-12-08.csv
+</span></span><span class="line"><span class="cl">blowhorn-performance-followers-2026-12-08.png</span></span></code></pre></div></div>
+</figure>
 <h2 id="import-content-exports">Import content exports</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -940,20 +1004,22 @@ it reads the same files and is safe to re-run. If your Blowhorn account
 cannot take the readings during a collection, the collection says so in one
 line with the reason; some readings may have landed, and the backfill run
 later stores the rest without doubling any.</p>
-<p>Three rules govern those daily figures. A day's organic and total new
-followers, and its organic and total reactions, comments, reposts and
-engagement rate, can be negative: LinkedIn subtracts an unfollow, a
-withdrawn reaction, a deleted comment or an undone repost on the day it
-happens, and Blowhorn stores each figure as LinkedIn reports it, never
+<p>Three rules govern those daily figures.</p>
+<ul>
+<li>A day's organic and total new followers, and its organic and total reactions,
+comments, reposts and engagement rate, can be negative. LinkedIn subtracts an
+unfollow, a withdrawn reaction, a deleted comment or an undone repost on the
+day it happens, and Blowhorn stores each figure as LinkedIn reports it, never
 rounded up to zero or dropped. Every other figure (impressions, unique
-impressions, clicks, the sponsored and auto-invited figures, and the
-follower breakdowns) only ever counts up, so a negative one is refused.
-A blank cell in a later export leaves the stored figure
+impressions, clicks, the sponsored and auto-invited figures, and the follower
+breakdowns) only ever counts up, so a negative one is refused.</li>
+<li>A blank cell in a later export leaves the stored figure
 alone -- an export that did not report a figure did not report a zero,
 and did not report that the figure became unknown -- while a blank on a
-day no export has reported reads back as no figure. And two rows for one
-day in one batch combine their figures rather than the last row winning
-outright.</p>
+day no export has reported reads back as no figure.</li>
+<li>Two rows for one day in one batch combine their figures rather than the last
+row winning outright.</li>
+</ul>
 <h2 id="read-the-html-report">Read the HTML report</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -985,7 +1051,7 @@ fresh numbers.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/measure/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1024,6 +1090,7 @@ fresh numbers.</p>
     <li><a href="#read-the-history">Read the history</a></li>
     <li><a href="#read-one-activitys-result">Read one activity's result</a></li>
     <li><a href="#read-several-activities-results-at-once">Read several activities' results at once</a></li>
+    <li><a href="#export-a-chart">Export a chart</a></li>
     <li><a href="#import-content-exports">Import content exports</a></li>
     <li><a href="#read-the-html-report">Read the HTML report</a></li>
     <li><a href="#related">Related</a></li>

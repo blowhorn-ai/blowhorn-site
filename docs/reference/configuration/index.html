@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -737,22 +743,22 @@
 </details><p>How Blowhorn resolves what a run uses, and where its output goes.
 <code>engine/blowhorn/config_schema.py</code> is the one list of options; <code>blowhorn config show</code> prints each with its stored, environment, effective, and
 source values. <code>blowhorn config set</code> edits the file without rewriting
-it: comments, order, and quoting survive, and a <code>null</code> stays <code>null</code>.
-A file that cannot be read as YAML is reported once on stderr and read as
+it: comments, order, and quoting survive, and a <code>null</code> stays <code>null</code>.</p>
+<p>A file that cannot be read as YAML is reported once on stderr and read as
 empty, so <code>--json</code> output stays one JSON document; <code>config set</code> on such
 a file changes nothing and says so. A stored number written in words is
 refused by name (<code>config show --json</code> included). A key written twice keeps
 its last value, as it always has; <code>config set</code> refuses such a file (it says
-it is not valid YAML) so the edit never guesses which of the two you meant.
-The file reads as YAML 1.1 does, in both engines: <code>yes</code>, <code>no</code>, <code>on</code> and
+it is not valid YAML) so the edit never guesses which of the two you meant.</p>
+<p>The file reads as YAML 1.1 does, in both engines. <code>yes</code>, <code>no</code>, <code>on</code> and
 <code>off</code> (in any case) are yes and no, so a text option written <code>off</code> or <code>yes</code>
 is read as that yes or no rather than as the word (quote it, <code>'off'</code>, to
-keep the word); <code>010</code> is eight, and <code>1e3</code> is text.</p>
+keep the word). <code>010</code> is eight, and <code>1e3</code> is text.</p>
 <p>One list of words reads as on, in every yes/no option and every yes/no
 environment variable, whichever engine reads it: <code>1</code>, <code>true</code>, <code>yes</code>, <code>y</code> and
 <code>on</code>, in any case. Everything else - <code>0</code>, <code>false</code>, <code>no</code>, <code>off</code>, an
-empty value, a number such as <code>2</code>, a word it does not know - reads as off.
-A stored <code>null</code> is no value: <code>config show</code> reports the option's built-in,
+empty value, a number such as <code>2</code>, a word it does not know - reads as off.</p>
+<p>A stored <code>null</code> is no value: <code>config show</code> reports the option's built-in,
 while the failure-report opt-out reads it as off. A variable that is on
 until you set it (<code>BLOWHORN_KEYCHAIN</code>, <code>BLOWHORN_ACCOUNT_PREFERENCES</code>) is
 turned off by any value that is not one of those words; leave it unset or
@@ -763,15 +769,16 @@ flag), and they accept the same on words.</p>
 mapping's own keys winning. A number with a leading zero is read in base
 eight (<code>retention_days: 010</code> is 8 days) and <code>0o7</code> is a word, not a
 number, as they always have been; quote a number (<code>'010'</code>) to have it
-read as written. Every command reads the file the same way. <code>config set</code> changes only the key you name:
-a key under an alias (<code>defaults: *base</code>), or under a mapping an anchor
-or a merge shares with another key, is refused by name and the file is
-left as it was, because the change would reach the other key too; write
-that mapping out in full and set the key again. A text it writes is
-quoted whenever any YAML reader could take it for something else
-(<code>profile: '1:30'</code>, not a number), and a file written with CRLF line
-endings keeps them. A quiet-hours time zone must be spelt as the time
-zone database spells it (<code>America/New_York</code>, not <code>america/new_york</code>).</p>
+read as written. Every command reads the file the same way.</p>
+<p><code>config set</code> changes only the key you name. A key under an alias
+(<code>defaults: *base</code>), or under a mapping an anchor or a merge shares with
+another key, is refused by name and the file is left as it was, because the
+change would reach the other key too. Write that mapping out in full and
+set the key again. A text it writes is quoted whenever any YAML reader
+could take it for something else (<code>profile: '1:30'</code>, not a number), and a
+file written with CRLF line endings keeps them. A quiet-hours time zone
+must be spelt as the time zone database spells it (<code>America/New_York</code>, not
+<code>america/new_york</code>).</p>
 <p>Precedence, highest first: the CLI flag, the environment variable, the
 <code>.blowhorn.yaml</code> default, then the built-in. The file lives beside the
 current directory by default (<code>./.blowhorn.yaml</code>); <code>--config</code> points
@@ -1085,8 +1092,11 @@ not read and is not brought into your account.</p>
 <p>No preset can raise a built-in ceiling: the caps are a share of one, never more, and the concurrency values only ever hold runs back at or below the shipped posture (one profile per platform, which <code>standard</code> keeps).</p>
 <p>Any dial you set yourself beats the preset for that dial: your own <code>defaults.pace</code>, <code>defaults.no_mouse_move</code> or <code>defaults.concurrency</code> value is the one that applies, and the rest of the preset still applies around it. A profile with a dial set outside the preset is a <strong>custom</strong> profile. <code>custom</code> is a description, not a fourth preset you can pick: <code>blowhorn risk show</code> names the dials set outside the profile, and <code>blowhorn config show</code> names the preset as a dial's source when the preset is the layer that supplied it.</p>
 <p>The concurrency rows are the values the presets carry, and they are enforced, not just reported: <code>blowhorn risk show</code> reports them, each with the layer that supplied it, and the run gates fall back to the chosen preset when no explicit value sets a key. An explicit environment or file value still beats the preset per key, and a refusal under a preset cap names the preset (for example, &quot;your Cautious profile&quot;). <code>blowhorn config show</code> names <code>risk_profile</code> as the source when the preset is the layer that supplied a key.</p>
-<p>Scheduled jobs on a new profile or a new computer run cautious until the warmup is done, whatever you chose -- the cautious concurrency values included. A run you start yourself is not held by the warmup, only noted; it still follows the caps, quiet hours and outreach setting of the preset you chose. When a run covers several profiles or platforms, a held one is skipped by name and the rest run. To run once anyway, add <code>--ignore-risk</code>, or choose <strong>Do it anyway</strong> next to a held item under Activity › History or in Posture's held back list. Logins are never retried under any preset. Choose a preset in the app on the <strong>Posture</strong> screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the menu-bar popover, which opens Posture) - or with <code>blowhorn risk set</code>; see <a href="#which-choice-wins">Which choice wins</a>. <code>blowhorn risk show</code> says which preset is in effect and where it comes from, and <code>blowhorn risk grid</code> lists every profile on every platform at once. For choosing between the presets in lived terms, see <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>.</p>
-<p>One activity can run under its own preset: set <strong>rules of engagement</strong> in the activity editor, or <code>risk_profile=cautious</code> in the activity's params, and that activity runs cautious (pace, caps share, quiet hours, challenge pause) while the same profile × platform runs standard elsewhere. The activity's detail shows the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>); a run report names <code>schedule</code> as the source when the activity's own value held it. A run you start by hand can override everything for that one run with <code>--risk-profile cautious</code> (before the command word, between a group word and its subcommand, or after it); an unknown value is refused before anything runs. Activities without the field behave exactly as before, and the field is refused on commands the gate does not act on (analytics, report, withdraw, reconcile) rather than accepted and ignored. The value travels on the schedule as its top-level <code>posture</code> field (meshery/schemas v1.3.114, which renamed the proposed <code>riskProfile</code> construct). For now the same value is also kept in the activity's params, so an activity keeps its preset while your Blowhorn account does not yet store the <code>posture</code> field.</p>
+<p>Scheduled jobs on a new profile or a new computer run cautious until the warmup is done, whatever you chose -- the cautious concurrency values included. A run you start yourself is not held by the warmup, only noted; it still follows the caps, quiet hours and outreach setting of the preset you chose. When a run covers several profiles or platforms, a held one is skipped by name and the rest run. To run once anyway, add <code>--ignore-risk</code>, or choose <strong>Do it anyway</strong> next to a held item under Activity › History or in Posture's held back list. Logins are never retried under any preset.</p>
+<p>Choose a preset in the app on the <strong>Posture</strong> screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the menu-bar popover, which opens Posture) - or with <code>blowhorn risk set</code>; see <a href="#which-choice-wins">Which choice wins</a>. <code>blowhorn risk show</code> says which preset is in effect and where it comes from, and <code>blowhorn risk grid</code> lists every profile on every platform at once. For choosing between the presets in lived terms, see <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>.</p>
+<p>One activity can run under its own preset: set <strong>rules of engagement</strong> in the activity editor, or <code>risk_profile=cautious</code> in the activity's params, and that activity runs cautious (pace, caps share, quiet hours, challenge pause) while the same profile × platform runs standard elsewhere. The activity's detail shows the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>); a run report names <code>schedule</code> as the source when the activity's own value held it.</p>
+<p>A run you start by hand can override everything for that one run with <code>--risk-profile cautious</code> (before the command word, between a group word and its subcommand, or after it); an unknown value is refused before anything runs.</p>
+<p>Activities without the field behave exactly as before, and the field is refused on commands the gate does not act on (analytics, report, withdraw, reconcile) rather than accepted and ignored. The value travels on the schedule as its top-level <code>posture</code> field (meshery/schemas v1.3.114, which renamed the proposed <code>riskProfile</code> construct). For now the same value is also kept in the activity's params, so an activity keeps its preset while your Blowhorn account does not yet store the <code>posture</code> field.</p>
 <h3 id="which-choice-wins">Which choice wins</h3><p>A Risk Profile can be chosen at several levels. For one profile on one platform, Blowhorn uses the most specific level that has a choice:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -1139,7 +1149,8 @@ not read and is not brought into your account.</p>
 </div>
 <p><strong>When a platform and a profile both have a choice, the more careful one wins</strong> - cautious before standard before brisk. &quot;LinkedIn cautious for everyone&quot; therefore reaches a profile set to brisk everywhere, and &quot;X brisk for everyone&quot; never loosens a profile set to cautious. A tie is reported as the profile's. To go faster for one profile on one platform, choose that cell.</p>
 <p>On top of every level, scheduled activity on a new profile or a new computer runs cautious for its first 14 days (<a href="#warmup">Warmup</a>).</p>
-<p>A platform's choice is shared: it is written to your organization, so every computer you run Blowhorn on reads the same one, and <code>blowhorn risk show</code> and <code>risk grid</code> say &quot;every computer&quot;. When your organization cannot keep it yet, <code>risk set --platform</code> writes it to <code>defaults.risk_profile_by_platform</code> in this computer's <code>.blowhorn.yaml</code> instead, says so (<code>scope: this_computer</code>, with the reason), and the Posture screen labels it &quot;this computer only&quot;. The organization's choice is read before this computer's file, so when the organization already has a choice for that platform, the command also says that choice still applies on every computer. The organization's choices are written back as a whole map, so a write that cannot be guarded against another admin's change (no <code>ETag</code> on the read) or that would drop a platform this version does not know is kept on this computer the same way; a platform this version does not know is left out when the choices are read. Choosing <code>default</code> for a platform clears both. When the shared choices cannot be read, the platform level reads cautious until they can, so a run holds toward caution rather than falling through to a looser choice.</p>
+<p>A platform's choice is shared: it is written to your organization, so every computer you run Blowhorn on reads the same one, and <code>blowhorn risk show</code> and <code>risk grid</code> say &quot;every computer&quot;. When your organization cannot keep it yet, <code>risk set --platform</code> writes it to <code>defaults.risk_profile_by_platform</code> in this computer's <code>.blowhorn.yaml</code> instead, says so (<code>scope: this_computer</code>, with the reason), and the Posture screen labels it &quot;this computer only&quot;. The organization's choice is read before this computer's file, so when the organization already has a choice for that platform, the command also says that choice still applies on every computer.</p>
+<p>The organization's choices are written back as a whole map, so a write that cannot be guarded against another admin's change (no <code>ETag</code> on the read) or that would drop a platform this version does not know is kept on this computer the same way. A platform this version does not know is left out when the choices are read. Choosing <code>default</code> for a platform clears both. When the shared choices cannot be read, the platform level reads cautious until they can, so a run holds toward caution rather than falling through to a looser choice.</p>
 <p>The platforms a Risk Profile covers are LinkedIn, X, Bluesky, Reddit, Hacker News, Slack and GitHub.</p>
 <h3 id="risk-profile-dials">Risk Profile dials</h3><p>Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop link map in <code>desktop/src/shared/docs-links.ts</code> (<code>RISK_PROFILE_DIAL_DOCS</code>) mirrors this table, so the slider and these docs agree on targets.</p>
 
@@ -1203,7 +1214,8 @@ not read and is not brought into your account.</p>
 <h3 id="outreach">Outreach</h3><p>Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the <a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">YouTube</a> page.</p>
 <h3 id="pause-after-a-challenge">Pause after a challenge</h3><p>How long a profile on a platform is held after a CAPTCHA, checkpoint or restriction page: cautious 72 hours, standard 24 hours, brisk 12 hours, counted from the last such record in the ledger. The hold names the reason and the time it can run again. Blowhorn never solves a CAPTCHA or 2FA prompt; a challenge is left for you.</p>
 <h3 id="retries-of-a-failed-scheduled-job">Retries of a failed scheduled job</h3><p>How many times a failed scheduled job may be tried again: cautious 0, standard 0, brisk 1. A login is never retried under any preset, and a retry is never granted for an unknown outcome (a post may have gone out), a warming profile, or a trigger-now run. This dial is about scheduled jobs; within a run, a failed post is not retried, it moves on.</p>
-<h3 id="warmup">Warmup</h3><p>A new profile or a new Mac runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values <code>risk show</code> reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period. A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.</p>
+<h3 id="warmup">Warmup</h3><p>A new profile or a new Mac runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values <code>risk show</code> reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.</p>
+<p>A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.</p>
 <h3 id="concurrency">Concurrency</h3><p>How much may run at once, in two parts. Runs sharing a platform: cautious and standard <code>platform</code> (one profile at a time on a platform), brisk <code>profile</code> (different profiles may share a platform; one profile is still held to one run on it). Runs at once overall: cautious at most 1, standard and brisk no limit. Both parts are enforced at the run gates, with the layering environment, explicit file value, preset, built-in, per key; a refusal under a preset cap names the preset. The session lock and the scheduler pass slot follow the same values, so <code>risk show</code> and observed enforcement agree with no explicit concurrency value set.</p>
 <h2 id="typing-and-pointer-timing">Typing and pointer timing</h2><p>These dials are not preset values: no preset sets a typing delay or a click hold. They are the shipped behaviour a run types and clicks with, and setting one away from its built-in is a dial set outside the preset, so <code>risk show</code> counts it toward &quot;Custom, based on&quot; just like a pace or concurrency dial. The desktop editor's info buttons link here, one anchor per group.</p>
 
@@ -1241,15 +1253,21 @@ not read and is not brought into your account.</p>
 </div>
 <h3 id="typing-delay">Typing delay</h3><p>The pause band between two keys (<code>defaults.typing_delay_min_ms</code> to <code>defaults.typing_delay_max_ms</code>, built-ins 35 to 165 milliseconds), the random wobble on each pause (<code>defaults.typing_jitter_ms</code>, 9 milliseconds), and how long a whole entry aims to take (<code>defaults.typing_target_duration_s</code>, 20 seconds) before pauses are added. This dial shapes both drivers: the Playwright plan draws its inter-key delay from the band, and the extension session draws its shaped delay from the same band, floored at the band's minimum. A minimum above its maximum is refused at run start, naming the key.</p>
 <h3 id="typing-pauses">Typing pauses</h3><p>Short hesitations between keys (<code>defaults.typing_micro_pause_chance_pct</code>, 7 percent, for <code>defaults.typing_micro_pause_min_ms</code> to <code>defaults.typing_micro_pause_max_ms</code>, 50 to 220 milliseconds) and longer pauses every so many keys (<code>defaults.typing_long_pause_min_chars</code> to <code>defaults.typing_long_pause_max_chars</code>, 45 to 85 keys, for <code>defaults.typing_long_pause_min_ms</code> to <code>defaults.typing_long_pause_max_ms</code>, 350 to 1250 milliseconds). Playwright only: the extension driver sends one key per message and runs no pause plan, so on that driver these dials change nothing, and the editor says so rather than letting them look live.</p>
-<h3 id="typing-mistakes">Typing mistakes</h3><p>Whether a typed entry may include a wrong key that is then corrected (<code>defaults.typing_allow_mistakes</code>, on), how often (<code>defaults.typing_mistake_rate_pct</code>, 3 percent), at most how many per entry (<code>defaults.typing_max_mistakes_per_entry</code>, 4), only in entries at least this long (<code>defaults.typing_mistake_min_text_length</code>, 20 keys), and the pauses around the correction (<code>defaults.typing_mistake_pause_min_ms</code> to <code>defaults.typing_mistake_pause_max_ms</code>, 80 to 350 milliseconds after the wrong key, then <code>defaults.typing_mistake_delay_min_ms</code> to <code>defaults.typing_mistake_delay_max_ms</code>, 55 to 170 milliseconds after the correction). Playwright only, for the same reason as pauses, and never on sign-in: a credential entry is typed exactly, whatever these dials say. Set the rate to 0, or mistakes off, to type with no corrections at all.</p>
-<h3 id="pointer-timing">Pointer timing</h3><p>How long a click stays held (<code>defaults.pointer_click_hold_min_ms</code> to <code>defaults.pointer_click_hold_max_ms</code>, 40 to 140 milliseconds), how long a key stays pressed when a driver sends press and release as two events (<code>defaults.pointer_key_dwell_min_ms</code> to <code>defaults.pointer_key_dwell_max_ms</code>, 25 to 90 milliseconds), and the pause after the pointer arrives before a click (<code>defaults.pointer_hover_pause_min_ms</code> to <code>defaults.pointer_hover_pause_max_ms</code>, 50 to 250 milliseconds). The hover pause is shared by both drivers; the hold and dwell apply where a driver sends the two events, and Playwright's own click and keyboard type keep their own gaps.</p>
+<h3 id="typing-mistakes">Typing mistakes</h3><p>Whether a typed entry may include a wrong key that is then corrected (<code>defaults.typing_allow_mistakes</code>, on), how often (<code>defaults.typing_mistake_rate_pct</code>, 3 percent), at most how many per entry (<code>defaults.typing_max_mistakes_per_entry</code>, 4), only in entries at least this long (<code>defaults.typing_mistake_min_text_length</code>, 20 keys), and the pauses around the correction. Those pauses are <code>defaults.typing_mistake_pause_min_ms</code> to <code>defaults.typing_mistake_pause_max_ms</code>, 80 to 350 milliseconds after the wrong key, then <code>defaults.typing_mistake_delay_min_ms</code> to <code>defaults.typing_mistake_delay_max_ms</code>, 55 to 170 milliseconds after the correction. Playwright only, for the same reason as pauses, and never on sign-in: a credential entry is typed exactly, whatever these dials say. Set the rate to 0, or mistakes off, to type with no corrections at all.</p>
+<h3 id="pointer-timing">Pointer timing</h3><p>How long a click stays held (<code>defaults.pointer_click_hold_min_ms</code> to <code>defaults.pointer_click_hold_max_ms</code>, 40 to 140 milliseconds), how long a key stays pressed when a driver sends press and release as two events (<code>defaults.pointer_key_dwell_min_ms</code> to <code>defaults.pointer_key_dwell_max_ms</code>, 25 to 90 milliseconds), and the pause after the pointer arrives before a click. That pause is <code>defaults.pointer_hover_pause_min_ms</code> to <code>defaults.pointer_hover_pause_max_ms</code>, 50 to 250 milliseconds. The hover pause is shared by both drivers; the hold and dwell apply where a driver sends the two events, and Playwright's own click and keyboard type keep their own gaps.</p>
 <h3 id="humanisation-mode">Humanisation mode</h3><p><code>defaults.humanisation_mode</code> (<code>BLOWHORN_HUMANISATION_MODE</code>) chooses how the dials above become keystrokes, pointer moves and scrolls. <code>v1</code>, the built-in, paces them as Blowhorn always has. <code>v2</code> reads the same dials and shapes them more like a person's:</p>
 <ul>
 <li><strong>Typing</strong> keeps the speed the delay band and the target duration set, but the gap between two keys varies the way a person's does: common letter pairs come faster, a shifted key or two keys under one finger slower, a word now and then in a quick burst. Thinking pauses (the long-pause band) come between words, mostly after a sentence ends. Mistakes keep the mistake dials' rate and cap, and are of several kinds (a neighbouring key, two keys swapped, an extra key, a key left out), sometimes noticed a key or two later and corrected with Backspace.</li>
 <li><strong>The pointer</strong> reaches a target in the time a hand takes for that distance, sometimes passes it and comes back, and rests on it for the hover band (sometimes a little longer, as if reading) before the click, drifting a pixel or two.</li>
 <li><strong>Scrolling</strong> to bring something into view turns the wheel in slowing steps with a pause to read between them, instead of one jump, and sometimes scrolls a little past and back. When the wheel cannot bring it (it sits in a panel of its own, or off to one side), the page's own scroll finishes the job. A click on something off screen still brings it into view in one step.</li>
 </ul>
-<p><code>v2</code> also refuses, by name, an act no person could make: keys typed faster or more evenly than any hand types (a delay band of about 22 milliseconds a key or less is refused for any entry of nine keys or more, rather than typed), a pointer that jumps, or a press on a point that no longer hits what was aimed at. Nothing is typed or pressed, that item of work fails, and nothing is retried. <code>v2</code> applies to runs the Rust engine drives; leave it at <code>v1</code> unless you mean to try it.</p>
+<p><code>v2</code> also refuses, by name, an act no person could make:</p>
+<ul>
+<li>keys typed faster or more evenly than any hand types (a delay band of about 22 milliseconds a key or less is refused for any entry of nine keys or more, rather than typed)</li>
+<li>a pointer that jumps</li>
+<li>a press on a point that no longer hits what was aimed at</li>
+</ul>
+<p>Nothing is typed or pressed, that item of work fails, and nothing is retried. <code>v2</code> applies to runs the Rust engine drives; leave it at <code>v1</code> unless you mean to try it.</p>
 <h2 id="approval-mode">Approval mode</h2><p>Approval before publishing is a Team plan feature. <code>agent</code> and <code>all</code> hold
 only while your organization's plan includes it; no plan includes it yet,
 so today every run resolves the mode to <code>off</code>, whatever
@@ -1266,36 +1284,36 @@ wait, and <code>blowhorn content approve</code> still approves them.</p>
 writes a content activity sets its <code>Approved?</code>, and actions that publish
 without an activity (<code>post --amplify</code>, <code>post --message</code>, <code>follow</code>, an
 invitation, a connection request, an acceptance, an ad-hoc <code>comment</code>, a
-confirmed <code>slack send</code>) publish as run. <code>agent</code> keeps that for a person, but holds
-an agent's work: a caller marked with <code>BLOWHORN_ACTOR=agent</code>, a scheduler
-run, or any run with no terminal attached has its activities stored
-unapproved whatever the payload asked, and its ad-hoc actions are refused
-with a sentence pointing at the queue. <code>all</code> holds every activity and
-every ad-hoc action, whoever wrote it. You at a terminal, or in the app,
-count as a person for writing activities; under <code>all</code> the app's own
-writes wait too, and approval is the separate act either way.</p>
-<p>A schedule job that would publish on its own - a <code>follow</code>, an invitation,
-a connection request, an acceptance, a <code>comment</code> with a target and a
-message, a <code>post</code> with <code>amplify</code> - is a standing instruction to publish
-unapproved, so
-creating one is refused for the same callers: an agent under <code>agent</code>,
-anyone under <code>all</code>. So is changing what an existing one would publish,
-who it publishes as, where, or when: its command, its params, its
-profile, its platform, or its timing (Run At, Next Run At, Recurrence).
-A job that works the queue is never refused, and a job already scheduled
-is not re-judged when the mode changes: it runs as its creator's
-standing instruction.</p>
+confirmed <code>slack send</code>) publish as run.</p>
+<p><code>agent</code> keeps that for a person, but holds an agent's work: a caller marked
+with <code>BLOWHORN_ACTOR=agent</code>, a scheduler run, or any run with no terminal
+attached has its activities stored unapproved whatever the payload asked,
+and its ad-hoc actions are refused with a sentence pointing at the queue.
+<code>all</code> holds every activity and every ad-hoc action, whoever wrote it. You
+at a terminal, or in the app, count as a person for writing activities;
+under <code>all</code> the app's own writes wait too, and approval is the separate act
+either way.</p>
+<p>A schedule job that would publish on its own - a <code>follow</code>, an invitation, a
+connection request, an acceptance, a <code>comment</code> with a target and a message,
+a <code>post</code> with <code>amplify</code> - is a standing instruction to publish unapproved.
+Creating one is therefore refused for the same callers: an agent under
+<code>agent</code>, anyone under <code>all</code>. So is changing what an existing one would
+publish, who it publishes as, where, or when: its command, its params, its
+profile, its platform, or its timing (Run At, Next Run At, Recurrence). A
+job that works the queue is never refused, and a job already scheduled is
+not re-judged when the mode changes: it runs as its creator's standing
+instruction.</p>
 <p>Approval mode is a guard, not a sandbox. Who counts as an agent is read
 from signals, and the signals are environment variables, set by whoever
 launches the process - so a caller that can set its own environment can
-claim to be a person, and no ordering of those claims prevents that.
-The one case precedence does settle is the scheduler: a tick is
+claim to be a person, and no ordering of those claims prevents that.</p>
+<p>The one case precedence does settle is the scheduler: a tick is
 unattended, so a scheduler run counts as an agent whatever
 <code>BLOWHORN_ACTOR</code> says. The <a href="/docs/reference/mcp-server/">MCP server</a> is the same: it
 sets <code>BLOWHORN_ACTOR=agent</code> on every command it runs and ignores any
 other value in its environment. <code>BLOWHORN_ACTOR=human</code> still lets a
 non-interactive human script count as the person, and is forgeable by
-exactly the caller it lets through; a proof no environment claim gives -
+exactly the caller it lets through. A proof no environment claim gives -
 the app proving itself over a channel only it holds, or a tick proven
 by its parent process - is future work, not this mode.</p>
 <p>The door is <code>blowhorn content approve &lt;activity&gt;</code>: it sets <code>Approved?</code>
@@ -1383,14 +1401,15 @@ one line -- <code>x.post:3, x.follow:20</code> -- and beats the file per action.
 <code>blowhorn config show</code> reports every platform and action with its
 built-in ceiling, your value when set, and the effective (lower) number.</p>
 <p>A cap that cannot be read (a zero, a negative or fractional count, an unknown
-platform or action) never uncaps the account: scheduled jobs and hand runs
+platform or action) never uncaps the account. Scheduled jobs and hand runs
 for that platform, or for that profile when it is the <code>Daily Caps</code> attribute,
 are held with the entry named until it is fixed, and <code>config show</code> lists the
 caps as <code>invalid</code> with the reason.</p>
 <h2 id="output-logging">Output logging</h2><p>The daily log is a copy; the terminal streams are never dropped, piped
 or not. A line holding text that cannot be written as UTF-8 (a byte that
 was not UTF-8 in an argument, say) is written with that part escaped
-(<code>\udcff</code>), never left out. The directory resolves as <code>--log-dir</code>, then <code>BLOWHORN_LOG_DIR</code>,
+(<code>\udcff</code>), never left out.</p>
+<p>The directory resolves as <code>--log-dir</code>, then <code>BLOWHORN_LOG_DIR</code>,
 then <code>defaults.logs.directory</code>, then the checkout's <code>data/logs/</code>. That
 directory is the parent. Each signed-in account keeps its own logs under
 <code>accounts/&lt;user id&gt;</code> inside it (the account id, never a name or an email).
@@ -1398,11 +1417,12 @@ Before you are signed in, Blowhorn writes under <code>machine/</code>. History a
 failure reports show only the account that is signed in; failure reports and
 support requests are queued in that same account or computer folder. A
 <code>blowhorn diagnostics</code> command given <code>--log-dir &lt;dir&gt;</code> queues and reads them
-in <code>&lt;dir&gt;/failure-diagnostics</code> and <code>&lt;dir&gt;/support-requests</code> instead. The first run
-after an upgrade moves logs it can attribute into that account and keeps
-the rest under <code>_unattributed/</code>. It does not delete them. A default
-that cannot be used fails silently; a directory you named reports why.
-Only files the retention pass recognizes by name are ever deleted:
+in <code>&lt;dir&gt;/failure-diagnostics</code> and <code>&lt;dir&gt;/support-requests</code> instead.</p>
+<p>The first run after an upgrade moves logs it can attribute into that
+account and keeps the rest under <code>_unattributed/</code>. It does not delete them.
+A default that cannot be used fails silently; a directory you named reports
+why.</p>
+<p>Only files the retention pass recognizes by name are ever deleted:
 daily logs past their days (30 by default), and the three dateless
 capture files rolling past their size bound. Per-job logs, the ledger,
 and the scheduler heartbeat live beneath the same directory and are
@@ -1424,7 +1444,7 @@ per-command flag.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/configuration.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

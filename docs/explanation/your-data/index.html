@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -712,42 +718,42 @@
 Nothing here is a step; for the sharing behind it see
 <a href="/docs/explanation/how-it-works/">How Blowhorn works</a>.</p>
 <p>On your computer: the app with the engine it carries, the engine's folder
-(<code>~/Library/Application Support/Blowhorn/home</code>, or a contributor's checkout),
-and your browser sessions.
-Browser sessions, meaning the cookies your browser keeps for LinkedIn, X,
-Reddit and Hacker News, live in your Chrome profiles, where you made
-them; Blowhorn reads them there and copies none of them elsewhere, with
-one exception: a Slack workspace session you capture is kept in your account, below.
-bsky.app keeps its sign-in in Chrome's storage instead of a cookie. When
+(<code>~/Library/Application Support/Blowhorn/home</code>, or a contributor's checkout), and your
+browser sessions. Browser sessions, meaning the cookies your browser keeps for
+LinkedIn, X, Reddit and Hacker News, live in your Chrome profiles, where you made them.
+Blowhorn reads them there and copies none of them elsewhere, with one exception: a
+Slack workspace session you capture is kept in your account, below.</p>
+<p>bsky.app keeps its sign-in in Chrome's storage instead of a cookie. When
 Blowhorn looks for your accounts in a Chrome profile, it reads that one
 stored sign-in in memory and keeps only who is signed in, whether the
 sign-in is good, when it ends, and whether it was made with your own
 password or an app password. The sign-in's tokens are never written,
-logged, shown, or sent to your account. Every
-password, token and app password a run signs in with is a credential in
-your account, never a file on your computer. Every action
-Blowhorn takes runs on one of your computers; Blowhorn never signs in or
-acts for you from a server. The daily
-logs, the run ledger copy, and the scheduler heartbeat live under the
-log directory. The sign-in to your account lives in your keychain, or in a 0600
-<code>cloud-token</code> file beside <code>cloud.yaml</code> outside the engine's folder. A plan attestation, once fetched, is kept in your keychain
-for the offline grace.</p>
+logged, shown, or sent to your account.</p>
+<p>Every password, token and app password a run signs in with is a credential in your
+account, never a file on your computer. Every action Blowhorn takes runs on one of your
+computers; Blowhorn never signs in or acts for you from a server.</p>
+<p>The daily logs, the run ledger copy, and the scheduler heartbeat live under the log
+directory. The sign-in to your account lives in your keychain, or in a 0600
+<code>cloud-token</code> file beside <code>cloud.yaml</code> outside the engine's folder. A plan attestation,
+once fetched, is kept in your keychain for the offline grace.</p>
 <p>In your account: the content activities, the schedule, the
 profiles, the ledgers, the run history, and the analytics. Keeping them
 in one account is what lets you install Blowhorn on any number of computers,
-your own or your teammates', and run them as one: every computer works from
+your own or your teammates', and run them as one. Every computer works from
 the same queue, and the computers coordinate through it, so the same post
-isn't sent from two of them, and your analytics cover every computer. Your account holds platform credentials too: GitHub tokens, Hacker News
+isn't sent from two of them, and your analytics cover every computer.</p>
+<p>Your account holds platform credentials too: GitHub tokens, Hacker News
 passwords, and Slack tokens and captured sessions. For profiles set up
 before October 2026, it also holds the LinkedIn, X, Reddit and Bluesky
-passwords copied in when those profiles moved to your account. A Bluesky app password
-that Blowhorn makes for you can read and send direct messages as well as post; it is kept
-only in the profile's Bluesky credential, and turning Bluesky off does not delete it on
-Bluesky (delete it in bsky.app, Settings, Privacy and security, App passwords). To make it,
-Blowhorn reads your bsky.app sign-in in memory for a moment and never keeps it. It records
-which Google Chrome profile each Blowhorn profile uses on each computer: the computer's
-name, the Chrome profile's folder and display name, and the Google
-account signed in to that Chrome profile. A computer that isn't signed in to your account runs nothing.</p>
+passwords copied in when those profiles moved to your account.</p>
+<p>A Bluesky app password that Blowhorn makes for you can read and send direct messages as
+well as post; it is kept only in the profile's Bluesky credential, and turning Bluesky
+off does not delete it on Bluesky (delete it in bsky.app, Settings, Privacy and
+security, App passwords). To make it, Blowhorn reads your bsky.app sign-in in memory
+for a moment and never keeps it. It records which Google Chrome profile each Blowhorn
+profile uses on each computer: the computer's name, the Chrome profile's folder and
+display name, and the Google account signed in to that Chrome profile. A computer that
+isn't signed in to your account runs nothing.</p>
 <p>On the platforms: whatever Blowhorn published, amplified, or followed
 as you, under your name, subject to each destination's own retention.
 A published post is the platform's copy; Blowhorn keeps the link and
@@ -758,8 +764,8 @@ on your computer. Every action Blowhorn takes is executed on one of your compute
 through your Chrome profile or a platform's API; your account keeps the
 queue and results in sync and does not act for you from a server. The
 one browser session the app keeps in your account is your Slack workspace
-session, saved as that profile's Slack credential.
-Platform credentials such as tokens and passwords are a different
+session, saved as that profile's Slack credential.</p>
+<p>Platform credentials such as tokens and passwords are a different
 matter: they live in your account, as the
 <a href="https://blowhorn.ai/legal/privacy/">privacy page</a> describes. What a run records, such as a new post's link and its
 outcome, goes to your account as described above. The extension makes no
@@ -777,17 +783,21 @@ failure cause per day. Nothing leaves your computer until Blowhorn offers a plac
 only, and <code>blowhorn diagnostics show</code> prints exactly what would be
 sent. A sent report is anonymous: it carries no account name, no
 email, and no post text.</p>
-<p>A report carries exactly these fields: a report id, when the failure
-happened and when it was first seen that day, how many times it
-happened that day, the app (its kind, version, build and channel),
-your operating system (name, version and architecture), the failure
-(its surface, its cause name, its code, a redacted one-sentence
-message, and how many scheduler ticks it skipped), the schema
-contract versions this build speaks, and - only while you are signed
-in - the installation id for your account. It never carries a config
-file, a log, browser data, a platform account name, a profile name, a
-path, a token, or an email. Host names in the message are reduced to
-&quot;cloud&quot; or &quot;custom&quot; before anything is queued.</p>
+<p>A report carries exactly these fields:</p>
+<ul>
+<li>a report id</li>
+<li>when the failure happened and when it was first seen that day</li>
+<li>how many times it happened that day</li>
+<li>the app (its kind, version, build and channel)</li>
+<li>your operating system (name, version and architecture)</li>
+<li>the failure (its surface, its cause name, its code, a redacted
+one-sentence message, and how many scheduler ticks it skipped)</li>
+<li>the schema contract versions this build speaks</li>
+<li>only while you are signed in, the installation id for your account</li>
+</ul>
+<p>It never carries a config file, a log, browser data, a platform account name, a profile
+name, a path, a token, or an email. Host names in the message are reduced to &quot;cloud&quot; or
+&quot;custom&quot; before anything is queued.</p>
 <p>Cloud keeps a sent report for 90 days, then deletes it. A report you
 queue is cleared from your computer once Cloud accepts it; one Cloud
 refuses stays queued and is retried with a growing delay, at most a
@@ -795,8 +805,8 @@ day apart.</p>
 <p>You can turn reports off: Posture has a &quot;Send failure reports&quot; switch
 in the &quot;Where your sign-ins live&quot; card,
 and <code>blowhorn config set defaults.diagnostics.enabled false</code> does the
-same from the command line. Off means nothing is queued or sent.
-The contact support dialog, at a failure line, sends a separate
+same from the command line. Off means nothing is queued or sent.</p>
+<p>The contact support dialog, at a failure line, sends a separate
 message only when you submit it: a category, your message, and your
 email only if you typed one in, plus the report id only if you left
 &quot;include the failure report&quot; checked. Your message is cleaned the way a
@@ -833,7 +843,7 @@ every computer you use Blowhorn on follows it. To change it, see
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 4, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/your-data.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -1134,9 +1140,12 @@ place, when:</p>
 </table>
 </div>
 <p>Under the extension default, <code>blowhorn profile auth</code> is a sign-in by
-hand: it opens the platform's sign-in page once in your mapped Chrome
-profile, types nothing, and waits a bounded time for you to finish
-signing in, then confirms the session once.</p>
+hand. It first opens the platform's signed-in page (the feed, home, or
+front page) in your mapped Chrome profile and reads the session there:
+a session that already reads as signed in is confirmed as it stands, with
+no sign-in asked for. Otherwise it opens the platform's sign-in page
+once, types nothing, and waits a bounded time for you to finish signing
+in, then confirms the session once.</p>
 <h2 id="blowhorn-chrome-status"><code>blowhorn chrome status</code></h2><p>Whether Google Chrome is installed, whether it is running, and whether
 its debugging switch is on. On macOS the installed path is
 <code>/Applications/Google Chrome.app</code>, then <code>~/Applications/Google Chrome.app</code>
@@ -1252,15 +1261,21 @@ nothing is written. A launcher an earlier version of Blowhorn left
 running its older Python native host is moved to <code>blowhorn-host</code> by the
 next install, setup or ensure, which says so. <code>--native-host python</code> is
 refused: that host is gone.</p>
-<h3 id="what-the-side-panel-says-about-your-sign-in">What the side panel says about your sign-in</h3><p>The extension asks the native host whether you are signed in to your
+<h3 id="what-the-side-panel-says-about-your-sign-in">What the side panel says about your sign-in</h3><p>An open side panel changes by itself, with no click or reopen. When you
+sign in or out or switch organization, or when the Blowhorn app finishes
+setup or records which Blowhorn profile this Chrome profile is mapped to,
+the native host tells the extension within a few seconds and the panel's
+<strong>This Chrome profile</strong> section and the toolbar button follow. A mapping
+made only from the command line reaches the panel after the app next
+reads the mappings.</p>
+<p>The extension asks the native host whether you are signed in to your
 Blowhorn account each time the side panel opens or comes back into view,
 whenever it reconnects to the host, and while the panel is checking. The
 host reads the answer from what this computer keeps for your sign-in
 (the saved token and the account it belongs to) at that moment, so it
 holds whether the Blowhorn app is running or not, and a sign-out shows
 as one as soon as <code>blowhorn auth logout</code> (or the app's Sign out) has
-finished. When a sign-in, sign-out or organization switch happens while
-the panel is open, the host tells the extension within a few seconds.</p>
+finished.</p>
 <p>If the host cannot read your sign-in (for example while your keychain is
 locked), the panel says &quot;Blowhorn couldn't read your sign-in.&quot; and
 offers <strong>Check again</strong>; it never says you are signed out when it does
@@ -1935,7 +1950,10 @@ and <code>other_handles</code>:</p>
 </div>
 <p><code>other_handles</code> lists the other Bluesky accounts bsky.app holds signed
 in there, besides the one in <code>username</code>; it is reported only, and
-nothing is done with them. The document's <code>mappings</code> lists every mapping on this computer, each with
+nothing is done with them. Bluesky's cell also carries
+<code>app_password_from_session</code>: <code>true</code> when the sign-in is good and
+<code>session_kind</code> is <code>full</code>, meaning confirm
+can make the app password itself (see the confirm document below). The document's <code>mappings</code> lists every mapping on this computer, each with
 its <code>profile</code>, <code>directory</code>, <code>platforms</code>, <code>identity</code> and <code>detail</code> (the
 sentence a run through it would be refused with, or <code>null</code>), including
 one whose Chrome profile is gone (<code>identity</code> <code>missing</code>): <code>profiles</code>
@@ -2031,6 +2049,35 @@ is written: its result carries <code>&quot;code&quot;: &quot;blowhorn-engine-102
 <code>error</code> naming the platform, so a handle alone is never kept as a
 connected account. Check the secret first with <code>blowhorn profile verify</code>.
 A username omitted from the document is re-read from discovery.</p>
+<p>Instead of an app password, a Bluesky entry may ask Blowhorn to make one
+from bsky.app's sign-in in the Chrome profile being confirmed:</p>
+<figure class="term" data-lang="json">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">JSON</span>
+    <span class="term-lang" aria-hidden="true">JSON</span>
+    <button type="button" class="term-copy" aria-label="Copy JSON to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;assignments&#34;</span><span class="p">:</span> <span class="p">[{</span><span class="nt">&#34;directory&#34;</span><span class="p">:</span> <span class="s2">&#34;Profile 1&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;platforms&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;bluesky&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;attach&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="nt">&#34;username&#34;</span><span class="p">:</span> <span class="s2">&#34;alice.bsky.social&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">                            <span class="nt">&#34;app_password_from_session&#34;</span><span class="p">:</span> <span class="kc">true</span><span class="p">}}}]}</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>It works only when bsky.app is signed in there with your main password,
+as the account the entry names. Blowhorn makes an app password named
+<code>Blowhorn &lt;profile&gt;</code> that can read and send direct messages, checks it
+signs in and reaches your direct messages, and stores it in your
+Blowhorn account, as <code>blowhorn profile auth --platform bluesky --from-chrome</code> does. Bluesky is attached only when that worked. If it
+did not, Bluesky is left as it was, the other platforms are confirmed as sent, and
+the reason says what to do (most often: paste an app password instead).
+An entry with both <code>app_password</code> and <code>app_password_from_session</code> is
+refused before anything is written. Each result then carries <code>bluesky</code>:
+<code>{&quot;outcome&quot;, &quot;handle&quot;, &quot;name&quot;, &quot;reason&quot;}</code>, where <code>outcome</code> is <code>created</code>,
+<code>refused</code>, <code>created_not_read</code>, <code>not_eligible</code> or, on a dry run,
+<code>would_create</code>. The password is never in it.</p>
 <p>An account is a connection in your Blowhorn account linked to the profile with
 <code>addConnectionToProfile</code>, the only way an account becomes a profile's. Its
 name is the username, and its <code>metadata.url</code> is the account page
@@ -2167,7 +2214,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 5, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

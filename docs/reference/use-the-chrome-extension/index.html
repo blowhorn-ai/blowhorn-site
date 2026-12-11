@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -725,11 +731,26 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
   <figcaption>The side panel, docked on the right of a Chrome window. Shown with the Blowhorn app not connected yet, so the toolbar button is grey and the profile section asks you to install the app. The picture predates the status line and the bar at the bottom; the list below is the panel as it is now.</figcaption>
 </figure>
 <ul>
-<li><strong>1. The toolbar button.</strong> Opens and closes the side panel. When Blowhorn needs you, the button shows <strong>!</strong>.</li>
-<li><strong>2. The status line.</strong> With nothing running, the heading reads <strong>Standing by</strong> and one line reads &quot;Blowhorn's work shows here.&quot; During a run, one line shows a dot and the status: the current step, or <strong>Working</strong>, <strong>Paused</strong>, <strong>Needs you</strong>, <strong>You have control</strong>, <strong>Stopped by you</strong>, or <strong>Done</strong>. The elapsed time shows while Blowhorn is working, paused, or waiting on you.</li>
-<li><strong>3. The run area.</strong> The task, then the status line. <strong>Details</strong> opens the address and each step. It never shows what was typed. A <strong>?</strong> beside the status line says: &quot;The debugging bar means Blowhorn is typing. It can show in other windows.&quot;</li>
-<li><strong>4. The control bar.</strong> Fixed to the bottom in every state, same three buttons: <strong>Stop</strong>, <strong>Pause</strong> or <strong>Resume</strong>, and <strong>Take over</strong> or <strong>Give back</strong>. While nothing is running <strong>Stop</strong> and <strong>Pause</strong> stay in place and are disabled, and the right-hand button reads <strong>New activity</strong>: it opens a New activity view for the current page on the same bar, with <strong>Back</strong> to return. When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as <strong>Limit</strong>, <strong>Older than</strong> and <strong>Withdraw now</strong> (unchecked, so a withdraw only previews). When the page has several, the title is <strong>This post</strong> for a post you can answer or rally, or <strong>New activity</strong> otherwise, and the view lists the choices. <strong>Answer the line</strong> and <strong>Compose</strong> include a message, a <strong>Snippets</strong> hook (Snippets are not in this version), and a compact <strong>Media</strong> well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is <strong>No orders here</strong>, the current link is shown, and the run button reads <strong>Share page</strong>. A tip on that title lists the sites Blowhorn works on. The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads <strong>March</strong>, or <strong>Accept</strong> for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on. <strong>Compose</strong>, <strong>Share page</strong> and a Slack <strong>Answer the line</strong> cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the <strong>Media</strong> well (media does not go with a start yet). When a start fails, the view stays open and its notice reads &quot;Couldn't reach the Blowhorn app.&quot; (the app or its command line is missing) or &quot;Didn't start. Try again.&quot; Starting means Blowhorn's app launched the run; it does not confirm the run began, so watch the status line. Dragging the Blowhorn tab out of its tab group is the same as <strong>Take over</strong>. <strong>Show me</strong> sits under the status line only when Blowhorn offers to be taught a step. How to use them is in <a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run in Chrome</a>.</li>
-<li><strong>5. This Chrome profile.</strong> Whether this Chrome profile is linked and ready. Here it reads &quot;Blowhorn needs its app on your Mac,&quot; with a setup guide link and <strong>Download the Blowhorn app</strong>. When the app is connected, this section tells you whether the profile is ready, or asks you to map it.</li>
+<li>
+<p><strong>1. The toolbar button.</strong> Opens and closes the side panel. When Blowhorn needs you, the button shows <strong>!</strong>.</p>
+</li>
+<li>
+<p><strong>2. The status line.</strong> With nothing running, the heading reads <strong>Standing by</strong> and one line reads &quot;Blowhorn's work shows here.&quot; During a run, one line shows a dot and the status: the current step, or <strong>Working</strong>, <strong>Paused</strong>, <strong>Needs you</strong>, <strong>You have control</strong>, <strong>Stopped by you</strong>, or <strong>Done</strong>. The elapsed time shows while Blowhorn is working, paused, or waiting on you.</p>
+</li>
+<li>
+<p><strong>3. The run area.</strong> The task, then the status line. <strong>Details</strong> opens the address and each step. It never shows what was typed. A <strong>?</strong> beside the status line says: &quot;The debugging bar means Blowhorn is typing. It can show in other windows.&quot;</p>
+</li>
+<li>
+<p><strong>4. The control bar.</strong> Fixed to the bottom in every state, same three buttons: <strong>Stop</strong>, <strong>Pause</strong> or <strong>Resume</strong>, and <strong>Take over</strong> or <strong>Give back</strong>. While nothing is running <strong>Stop</strong> and <strong>Pause</strong> stay in place and are disabled, and the right-hand button reads <strong>New activity</strong>: it opens a New activity view for the current page on the same bar, with <strong>Back</strong> to return.</p>
+<p>When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as <strong>Limit</strong>, <strong>Older than</strong> and <strong>Withdraw now</strong> (unchecked, so a withdraw only previews). When the page has several, the title is <strong>This post</strong> for a post you can answer or rally, or <strong>New activity</strong> otherwise, and the view lists the choices.</p>
+<p><strong>Answer the line</strong> and <strong>Compose</strong> include a message, a <strong>Snippets</strong> hook (Snippets are not in this version), and a compact <strong>Media</strong> well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is <strong>No orders here</strong>, the current link is shown, and the run button reads <strong>Share page</strong>. A tip on that title lists the sites Blowhorn works on.</p>
+<p>The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads <strong>March</strong>, or <strong>Accept</strong> for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on.</p>
+<p><strong>Compose</strong>, <strong>Share page</strong> and a Slack <strong>Answer the line</strong> cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the <strong>Media</strong> well (media does not go with a start yet). When a start fails, the view stays open and its notice reads &quot;Couldn't reach the Blowhorn app.&quot; (the app or its command line is missing) or &quot;Didn't start. Try again.&quot; Starting means Blowhorn's app launched the run; it does not confirm the run began, so watch the status line.</p>
+<p>Dragging the Blowhorn tab out of its tab group is the same as <strong>Take over</strong>. <strong>Show me</strong> sits under the status line only when Blowhorn offers to be taught a step. How to use them is in <a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run in Chrome</a>.</p>
+</li>
+<li>
+<p><strong>5. This Chrome profile.</strong> Whether this Chrome profile is linked and ready. Here it reads &quot;Blowhorn needs its app on your Mac,&quot; with a setup guide link and <strong>Download the Blowhorn app</strong>. When the app is connected, this section tells you whether the profile is ready, or asks you to map it. It changes by itself while the panel is open (<a href="/docs/reference/chrome/#what-the-side-panel-says-about-your-sign-in">what the side panel says about your sign-in</a>).</p>
+</li>
 </ul>
 <h2 id="the-toolbar-button">The toolbar button</h2><figure class="docs-figure">
   <a href="/assets/docs/chrome-extension/toolbar-button.webp"><img src="/assets/docs/chrome-extension/toolbar-button.webp" alt="The right side of Chrome's toolbar, showing the star, the grey Blowhorn button, the Extensions puzzle piece, a separator, the profile button, and the Chrome menu." width="700" height="113" loading="lazy" decoding="async"></a>
@@ -756,7 +777,7 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 6, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-chrome-extension.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -794,8 +800,8 @@ console rail, or on the menu-bar popover's <strong>This computer</strong> row: i
 this computer runs scheduled work and <strong>Off duty</strong> while it is held. The
 switch's position and colour say which, and a click changes it. ⌘⇧P does the
 same, and so does the <strong>On duty</strong> item in the Scheduler menu. It takes one click
-and no reason. Home's Fleet card shows the same switch on this computer's row.
-While this computer is off duty, the app also skips its session probe, so
+and no reason. Home's Fleet card shows the same switch on this computer's row.</p>
+<p>While this computer is off duty, the app also skips its session probe, so
 it opens no browser at all. The popover shows its Off duty board in place
 of NEXT UP: what holds this computer, and the items waiting until you reenlist.</p>
 <h2 id="pause-every-computer-or-one-activity">Pause every computer, or one activity</h2><figure class="term term-prompt" data-lang="bash">
@@ -820,22 +826,27 @@ computer sharing it honours them on its next claim; the flagless pause never
 touches your account. In the app every scope is one duty switch, reading
 <strong>On duty</strong> or <strong>Off duty</strong>:</p>
 <ul>
-<li><strong>This computer</strong> - the rail's switch, the popover's <strong>This computer</strong>
-switch, and this computer's row on Home's Fleet card, the flagless pause above.</li>
-<li><strong>The fleet</strong> (every computer running your activities, <code>--all</code>) - the
+<li>
+<p><strong>This computer</strong> - the rail's switch, the popover's <strong>This computer</strong>
+switch, and this computer's row on Home's Fleet card, the flagless pause above.</p>
+</li>
+<li>
+<p><strong>The fleet</strong> (every computer running your activities, <code>--all</code>) - the
 switch in the header of Home's Fleet card, <strong>Take leave for the fleet</strong> in
 Posture, or the popover's <strong>Fleet</strong> switch, which takes no reason. On Home,
 the switch opens an optional reason under the header with two buttons: <strong>Save</strong>
 takes leave with the reason you typed, and <strong>Skip</strong> takes leave with no reason.
 Escape closes the reason and takes nothing. Clicking away keeps it open and
 takes nothing either. If the leave cannot be written, the reason stays put so
-you can press Save or Skip again. While the fleet is off duty,
-the card names who took it off duty by their photo and first name (the photo
-opens their public profile), shows the reason in quotes when one was given,
-and a Since line with the full date and time on hover; when the account that
-took leave cannot be named, it says &quot;someone on your team&quot;. Each computer's
-switch is held until the fleet is back on duty.</li>
-<li><strong>This order</strong> (<code>--activity N</code>) - the duty switch on the item's row in the
+you can press Save or Skip again.</p>
+<p>While the fleet is off duty, the card names who took it off duty by their
+photo and first name (the photo opens their public profile), shows the reason
+in quotes when one was given, and a Since line with the full date and time on
+hover. When the account that took leave cannot be named, it says &quot;someone on
+your team&quot;. Each computer's switch is held until the fleet is back on duty.</p>
+</li>
+<li>
+<p><strong>This order</strong> (<code>--activity N</code>) - the duty switch on the item's row in the
 Routines list or on its calendar chip, reading <strong>On duty</strong> or <strong>Off duty</strong>,
 and the same hold in the item's details as <strong>On watch</strong> or <strong>Off watch</strong>.
 Off watch opens an optional reason under the switch: <strong>Save</strong> sends the
@@ -843,7 +854,8 @@ reason, <strong>Skip</strong> sends none, and Escape sends nothing. Clicking awa
 the reason open and sends nothing. If the hold cannot be written, the reason
 stays so you can press Save or Skip again. While it is held, the item's
 details (click the item and it opens in a dialog, a box over the screen)
-show who held it, when and why where the <strong>When</strong> row opens, with <strong>Resume</strong>.</li>
+show who held it, when and why where the <strong>When</strong> row opens, with <strong>Resume</strong>.</p>
+</li>
 </ul>
 <p>Home's Fleet card puts one switch on every computer in the list. This
 computer's switch is the same as the rail's. Another computer's switch shows
@@ -880,16 +892,17 @@ them out on their own.</p>
 the database's spelling, so <code>TZ=america/new_york</code> is <code>America/New_York</code>),
 otherwise the zone <code>/etc/localtime</code> links to, and otherwise the current
 offset labeled <code>local time (ABBR)</code>. A zone you set yourself still has to
-be the database's exact spelling. In the app, the
-same two fields sit under Settings, in the defaults card's quiet hours
-group; clearing the window there turns quiet hours off. While a window is
-in force and this computer is off duty, the menu-bar popover's Off duty
-board says so - <code>quiet until 07:00</code>, the window's end. An activity due inside the window is not claimed and not failed: it
-stays due and runs on the first pass after the window ends, the way a
-paused activity carries forward.
-<code>blowhorn schedule list</code> marks it <code>held (quiet hours)</code> with the window and
-the hour it lifts, and <code>blowhorn schedule why N</code> names quiet hours as the
-reason. Nothing is stored; the hold is computed from the clock on every pass.</p>
+be the database's exact spelling.</p>
+<p>In the app, the same two fields sit under Settings, in the defaults card's quiet
+hours group; clearing the window there turns quiet hours off. While a window is
+in force and this computer is off duty, the menu-bar popover's Off duty board
+says so - <code>quiet until 07:00</code>, the window's end.</p>
+<p>An activity due inside the window is not claimed and not failed: it stays due
+and runs on the first pass after the window ends, the way a paused activity
+carries forward. <code>blowhorn schedule list</code> marks it <code>held (quiet hours)</code> with the
+window and the hour it lifts, and <code>blowhorn schedule why N</code> names quiet hours as
+the reason. Nothing is stored; the hold is computed from the clock on every
+pass.</p>
 <p>A profile whose audience keeps different hours carries its own: set its
 <strong>Quiet Hours</strong> and <strong>Quiet Hours Time Zone</strong> settings and they win over the
 defaults for that profile's activities, each key on its own.</p>
@@ -908,7 +921,7 @@ only - a command you run by hand is yours, exactly as a pause never stops one.</
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 25, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/pause.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

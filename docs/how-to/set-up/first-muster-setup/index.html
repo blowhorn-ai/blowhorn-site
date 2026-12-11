@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -710,60 +716,71 @@
 </details><p>The guided setup opens by itself the first time you open Blowhorn, and every
 time after that until you finish it. If you quit partway, or come back with
 Home's <strong>Finish setting up</strong>, it checks what is already done and opens
-straight on the first step that isn't, with one line saying so. Once you are
-signed in, you can also leave it with <strong>Finish later</strong>: that finishes setup
-only when everything setup needs is in place (you are signed in, the engine
-answers, and the extension is ready). Short of that, the wizard closes for
-this session and opens again the next time you open Blowhorn, with Home's
-<strong>Finish setting up</strong> naming what is left. The sign-in screens don't offer
-it, since you still need to sign in, and neither do the organization pick or
-the step that sets up your account. It never asks
-whether to pick up first. If your sign-in ended, it asks you to sign in once,
-then picks up the same way. If you are signed out when you open Blowhorn, it
-starts at Sign in. Uninstalling removes that progress with the sign-in, so
-the next open is a first muster. If you set Blowhorn up before this setup
-existed and you are still signed in, it doesn't open by itself. Updating
-alone never opens it again; it reopens by itself, from the first step, only
-when a new version of Blowhorn needs something your earlier setup did not do.</p>
+straight on the first step that isn't, with one line saying so.</p>
+<p>Once you are signed in, you can also leave it with <strong>Finish later</strong>: that
+finishes setup only when everything setup needs is in place (you are signed
+in, the engine answers, and the extension is ready). Short of that, the
+wizard closes for this session and opens again the next time you open
+Blowhorn, with Home's <strong>Finish setting up</strong> naming what is left. The sign-in
+screens don't offer it, since you still need to sign in, and neither do the
+organization pick or the step that sets up your account.</p>
+<p>It never asks whether to pick up first. If your sign-in ended, it asks you
+to sign in once, then picks up the same way. If you are signed out when you
+open Blowhorn, it starts at Sign in. Uninstalling removes that progress with
+the sign-in, so the next open is a first muster.</p>
+<p>If you set Blowhorn up before this setup existed and you are still signed
+in, it doesn't open by itself. Updating alone never opens it again; it
+reopens by itself, from the first step, only when a new version of Blowhorn
+needs something your earlier setup did not do.</p>
 <ul>
-<li><strong>Sign in:</strong> one screen does the welcoming and the signing in: Major
+<li>
+<p><strong>Sign in:</strong> one screen does the welcoming and the signing in: Major
 Blowhorn says hello and asks for your papers. Sign in to your Blowhorn
 account, or choose <strong>Create account</strong>.
 The first screen also has <strong>Watch the intro</strong>, a short video from the Blowhorn
 YouTube channel. It does not play by itself, and the app asks YouTube for nothing
-until you press it.
-Both open your browser and bring you straight back to the app. Create
+until you press it.</p>
+<p>Both open your browser and bring you straight back to the app. Create
 account opens the sign-up page, and once you confirm your email the
 app moves on by itself. Once you are signed in, setup goes straight on
 to setting up your account, with no <strong>Next</strong> to press; if your account
 belongs to more than one organization, it stops there for you to pick
-one. Point at an organization, or move to it with the keyboard, to see its
+one.</p>
+<p>Point at an organization, or move to it with the keyboard, to see its
 description and its ID, which tell apart two organizations with the same
 name. <strong>Back</strong> from the next step still shows who you are signed in as,
-with <strong>Not you? Sign out</strong>. There is no extra page asking you to allow it. If the browser attempt fails, or you close it before
-finishing, <strong>Cancel</strong> on
-the waiting screen stops the wait right away - you never have to wait
-it out - and <strong>Open it again</strong> ends the old attempt and starts a fresh
-one. See <a href="/docs/how-to/set-up/create-an-account/">Create a Blowhorn account</a>.</li>
-<li><strong>Google Chrome first:</strong> before the welcome, and again before setup
+with <strong>Not you? Sign out</strong>.</p>
+<p>There is no extra page asking you to allow it. If the browser attempt
+fails, or you close it before finishing, <strong>Cancel</strong> on the waiting screen
+stops the wait right away - you never have to wait it out - and <strong>Open it
+again</strong> ends the old attempt and starts a fresh one. See <a href="/docs/how-to/set-up/create-an-account/">Create a
+Blowhorn account</a>.</p>
+</li>
+<li>
+<p><strong>Google Chrome first:</strong> before the welcome, and again before setup
 picks up a computer that is already signed in, Blowhorn checks Google
 Chrome. While that check blocks, it is the only screen, and it moves on
-by itself once Google Chrome is usable. With no Google Chrome on this
-computer, the screen says Blowhorn works inside Google Chrome and asks
-you to install it. <strong>Get Google Chrome</strong> opens Google's download page.
-A Google Chrome older than Blowhorn needs says to update it to that
-version or newer, then relaunch it. <strong>How to update</strong> opens Google's
-update steps. A Google Chrome that has never been opened says to open
-it once so it can set itself up. <strong>Open Google Chrome</strong> opens it. If
-Google Chrome does not open, the screen says so: open it yourself, then
-come back to Blowhorn and setup carries on.
-Google Chrome is found in your computer's Applications folder or in
+by itself once Google Chrome is usable.</p>
+<p>With no Google Chrome on this computer, the screen says Blowhorn works
+inside Google Chrome and asks you to install it. <strong>Get Google Chrome</strong>
+opens Google's download page. A Google Chrome older than Blowhorn needs
+says to update it to that version or newer, then relaunch it. <strong>How to
+update</strong> opens Google's update steps. A Google Chrome that has never been
+opened says to open it once so it can set itself up. <strong>Open Google
+Chrome</strong> opens it. If Google Chrome does not open, the screen says so:
+open it yourself, then come back to Blowhorn and setup carries on.
+Signing in does not need Google Chrome, so each of these screens also
+offers <strong>Sign in</strong> while you are signed out: a Chrome problem never
+keeps you out of your account.</p>
+<p>Google Chrome is found in your computer's Applications folder or in
 your own <code>~/Applications</code>. Each of these screens watches on its own,
 about every 15 seconds and again when you come back to Blowhorn's
 window, and carries on as soon as the check passes. There is no
 <strong>Check again</strong> and no <strong>Back</strong> on them. If Safari or another browser
-is your default, that note waits for Blowhorn's own window.</li>
-<li><strong>Blowhorn won't interrupt you:</strong> one screen says Blowhorn is a Google
+is your default, that note waits for Blowhorn's own window.</p>
+</li>
+<li>
+<p><strong>Blowhorn won't interrupt you:</strong> one screen says Blowhorn is a Google
 Chrome extension. It is added to each Chrome profile you turn on in the
 next step, and it works in a Chrome window of its own, so you keep using
 your computer while it posts, likes and connects for you. <strong>What's a Google
@@ -772,8 +789,10 @@ such as Safari, is your default, the screen says it stays your default:
 there is nothing to change. <strong>Continue</strong> moves on. The row of five steps
 across the top (Mission, Sign in, Browser, Profiles, First activity) shows
 where you are on every screen, and <strong>Back</strong> at the bottom left returns to
-the screen before.</li>
-<li><strong>Assign troops:</strong> Blowhorn shows what it found in each Chrome
+the screen before.</p>
+</li>
+<li>
+<p><strong>Profiles:</strong> Blowhorn shows what it found in each Chrome
 profile: the Google account, and the platform accounts signed in or
 saved there. Mark each Chrome profile and each account <strong>in use</strong> or
 <strong>not in use</strong>. For a profile that isn't in Blowhorn yet, confirm the
@@ -781,59 +800,64 @@ name it will be created under. The profiles you mark in use are the ones
 the next step installs into, and a profile you mark not in use is left
 alone. Chrome's main profile is not listed here, since Blowhorn never
 works in it; a main profile an earlier setup already mapped is listed
-and keeps its switch. If the main profile is the only one you have, the screen
-reads <strong>Blowhorn needs a Google Chrome profile of its own</strong>: choose
+and keeps its switch.</p>
+<p>If the main profile is the only one you have, the screen
+reads <strong>Blowhorn needs a Google Chrome profile of its own</strong>. Choose
 <strong>Create Blowhorn's Chrome profile</strong>, and Google Chrome is asked to open a new window
 in a profile of Blowhorn's own (Chrome should make the profile the
 first time, and open the same one after). Your main profile is left
-untouched. Sign in there once to LinkedIn, X and the rest. Until an
-account is signed in on Blowhorn's profile, a message above the list
-says: in Blowhorn's Google Chrome window, sign in to the accounts
-Blowhorn posts from. The list stays under it. <strong>Open the window
-again</strong> reopens the last sign-in page Blowhorn opened, or the window
-itself. If that window does not open, Blowhorn says why beside the
-button. The app looks again about every 15 seconds, and when you come
-back to its window, and the message goes once an account is signed in
-there. You can add the rest later, any time.
-A platform with no account signed in has <strong>Set
+untouched. Sign in there once to LinkedIn, X and the rest.</p>
+<p>Until an account is signed in on Blowhorn's profile, a message above the
+list says: in Blowhorn's Google Chrome window, sign in to the accounts
+Blowhorn posts from. The list stays under it. <strong>Open the window again</strong>
+reopens the last sign-in page Blowhorn opened, or the window itself. If
+that window does not open, Blowhorn says why beside the button. The app
+looks again about every 15 seconds, and when you come back to its window,
+and the message goes once an account is signed in there. You can add the
+rest later, any time.</p>
+<p>A platform with no account signed in has <strong>Set
 up</strong>. Its <strong>Open in Chrome</strong> opens that Chrome profile on the platform's
 sign-in page, before you confirm too, and saves nothing. Sign in there,
 then come back: the app notices the sign-in by itself (it looks when you
 return to its window and about every 15 seconds), or choose <strong>Discover</strong>.
 If none of the profiles you turned on is signed in to an account yet, a
 note beside <strong>Confirm</strong> says so. You can still confirm and add accounts
-later from Profiles.
-Rather add a profile yourself? The steps are under <strong>What's a Google
-Chrome profile?</strong> on that screen. On <strong>Confirm</strong>, Blowhorn creates the profiles you marked in use,
-saves the handles (and a GitHub token or Bluesky app password once
-<strong>Check</strong> has signed in with it), and maps each of those Chrome profiles. A profile you mark
-not in use is recorded that way: its mapping on this computer is
+later from Profiles.</p>
+<p>Rather add a profile yourself? The steps are under <strong>What's a Google
+Chrome profile?</strong> on that screen.</p>
+<p>On <strong>Confirm</strong>, Blowhorn creates the profiles you marked in use, saves the
+handles (and a GitHub token or Bluesky app password once <strong>Check</strong> has
+signed in with it), and maps each of those Chrome profiles. A profile you
+mark not in use is recorded that way: its mapping on this computer is
 removed, and a run of every profile skips it. A profile you had already
 excluded stays excluded. Marking it in use again removes that skip only
-when this screen added it. The Blowhorn profile and its saved sign-in
-stay. An account you mark not in use is skipped on this computer, and
-its saved sign-in stays too. Nothing is created or
-installed until you confirm. See
-<a href="/docs/how-to/set-up/map-chrome-profiles/">Map Chrome profiles</a>.</li>
-<li><strong>Getting ready:</strong> Blowhorn finds your Chrome profiles, then says what it
+when this screen added it.</p>
+<p>The Blowhorn profile and its saved sign-in stay. An account you mark not
+in use is skipped on this computer, and its saved sign-in stays too.
+Nothing is created or installed until you confirm. See <a href="/docs/how-to/set-up/map-chrome-profiles/">Map Chrome
+profiles</a>.</p>
+</li>
+<li>
+<p><strong>Getting ready:</strong> Blowhorn finds your Chrome profiles, then says what it
 installs - the Chrome extension in the profiles you marked in use, plus a
 helper, the <code>blowhorn</code>, <code>blowhorn-axi</code> and <code>blowhorn-mcp</code> commands for the whole
 computer - and waits for your <strong>Continue</strong> before writing anything. It
 adds its extension only to the profiles you marked in use on Confirm
 troops, one at a time: Chrome opens Blowhorn's page in each, and you click
 <strong>Enable now</strong> (or <strong>Add to Chrome</strong>) there. There is no administrator
-prompt and no profile you left out is touched. Each step shows as it
-runs, and the disabled <strong>Next</strong> carries the time left; <strong>Continue</strong> stays
-on screen while the install runs, reading <strong>Installing…</strong>, and if it takes
-longer than usual, <strong>Start again</strong> says so itself. A profile that already has the extension on
-needs nothing. One ready profile you chose
-is enough to go on. If Google Chrome is on this computer but has never
+prompt and no profile you left out is touched.</p>
+<p>Each step shows as it runs, and the disabled <strong>Next</strong> carries the time
+left; <strong>Continue</strong> stays on screen while the install runs, reading
+<strong>Installing…</strong>, and if it takes longer than usual, <strong>Start again</strong> says
+so itself. A profile that already has the extension on needs nothing. One
+ready profile you chose is enough to go on.</p>
+<p>If Google Chrome is on this computer but has never
 been opened, setup stops on its own screen before the welcome, and
 again here if that changed, and asks you to open Google Chrome once.
 Chrome creates its profile list on that first open, and there is no
 list for Blowhorn to read before it. The same screen appears when you
-reopen Blowhorn already signed in, or come back to a setup you left.
-A chosen profile whose Blowhorn extension is behind the version this
+reopen Blowhorn already signed in, or come back to a setup you left.</p>
+<p>A chosen profile whose Blowhorn extension is behind the version this
 app needs stops on its own screen too, including when you reopen
 Blowhorn already signed in: <strong>Update in</strong> that profile
 opens the extension's store page there, and the app carries on once
@@ -842,8 +866,10 @@ why in the lower-right corner and the screen keeps its one message.
 <strong>Check again</strong> stays on Getting ready for the install itself. If a step
 does stop with something wrong, its screen says what stopped in one
 sentence, and <strong>Copy details</strong> keeps the full details for support. See
-<a href="/docs/how-to/set-up/install-the-chrome-extension/">Install the Chrome extension</a>.</li>
-<li><strong>First activity:</strong> pick a platform to start with. Platforms with an
+<a href="/docs/how-to/set-up/install-the-chrome-extension/">Install the Chrome extension</a>.</p>
+</li>
+<li>
+<p><strong>First activity:</strong> pick a platform to start with. Platforms with an
 account you signed in to come first, and the rest say they need an account
 first. Then add a sample activity for that platform: each one says what it
 does, when it runs and what it needs, and <strong>Add</strong> puts it in Activity held,
@@ -851,9 +877,12 @@ off, until you turn it on. <strong>See every sample activity</strong> opens the 
 list. Or choose <strong>Start from New activity</strong> to make your own with that
 platform already picked. <strong>Skip for now</strong> finishes guided setup, and Home
 won't ask for a first activity again. See
-<a href="/docs/reference/sample-activities/">Sample activities</a>.</li>
-<li><strong>Home:</strong> you're done. Connect your platform accounts any time. See
-<a href="/docs/how-to/set-up/platform-accounts/">Platform accounts</a>.</li>
+<a href="/docs/reference/sample-activities/">Sample activities</a>.</p>
+</li>
+<li>
+<p><strong>Home:</strong> you're done. Connect your platform accounts any time. See
+<a href="/docs/how-to/set-up/platform-accounts/">Platform accounts</a>.</p>
+</li>
 </ul>
 <h2 id="leaving-a-chrome-profile-out">Leaving a Chrome profile out</h2><p>A Chrome profile you leave unchecked on Confirm troops is not in use, and
 guided setup leaves it alone: it gets no extension from this setup, no
@@ -867,32 +896,40 @@ until you remove it there yourself (in that profile, open
 again, never maps that profile, and its being ready there counts for
 nothing here.</p>
 <h2 id="the-rest-of-the-app-stays-limited-until-getting-ready">The rest of the app stays limited until Getting ready</h2><ul>
-<li><strong>Limited until then:</strong> the rail's places (Dashboard stays open), and the <strong>+</strong> New activity button,
-stay locked until you're signed in and the extension is ready. Home, and
-any place you already opened, stay on screen, and anything that would
-take you somewhere else - a rail item, the menu bar's buttons, a capture
-link - brings you back to Home instead. There is no separate training
-page. While the guided setup is open it fills the window, with no rail
-beside it; sign in from the sign-in step. The
-rail does not add another Sign in, and it hides this computer's status
-until you are signed in. After setup, if you are signed out, Home's
-<strong>Finish setting up</strong> opens the guided setup again. The menu bar shows
-<strong>Welcome to Blowhorn</strong> and one <strong>Open Blowhorn</strong> button, which opens the
-console, instead of a pause or an error; signed in with the extension not
-ready yet, it shows <strong>Finish setting up</strong> and the same one button. When you are
-signed in, the account button stays usable, so you can still sign out or
-open the docs.</li>
-<li><strong>It checks for real:</strong> the lock reads your actual sign-in and extension
+<li>
+<p><strong>Limited until then:</strong> the rail's places (Dashboard stays open), and the
+<strong>+</strong> New activity button, stay locked until you're signed in and the
+extension is ready. Home, and any place you already opened, stay on
+screen, and anything that would take you somewhere else - a rail item, the
+menu bar's buttons, a capture link - brings you back to Home instead.</p>
+<p>There is no separate training page. While the guided setup is open it
+fills the window, with no rail beside it; sign in from the sign-in step.
+The rail does not add another Sign in, and it hides this computer's status
+until you are signed in.</p>
+<p>After setup, if you are signed out, Home's <strong>Finish setting up</strong> opens the
+guided setup again. The menu bar shows <strong>Welcome to Blowhorn</strong> and one
+<strong>Open Blowhorn</strong> button, which opens the console, instead of a pause or
+an error; signed in with the extension not ready yet, it shows <strong>Finish
+setting up</strong> and the same one button. When you are signed in, the account
+button stays usable, so you can still sign out or open the docs.</p>
+</li>
+<li>
+<p><strong>It checks for real:</strong> the lock reads your actual sign-in and extension
 state each time you come back to the window, so signing out later locks it
 again until you sign back in. The extension counts as ready once it's
 turned on in at least one Chrome profile, set to install by your
 organization's policy, or answering. Getting ready never adds the
-extension twice: once Chrome is set to add it, it writes nothing again.</li>
-<li><strong>Open it again any time:</strong> choose <strong>guided setup</strong> at the bottom of
-Settings.</li>
-<li><strong>Missing tools come first:</strong> if Blowhorn's own tools aren't set up on this
+extension twice: once Chrome is set to add it, it writes nothing again.</p>
+</li>
+<li>
+<p><strong>Open it again any time:</strong> choose <strong>guided setup</strong> at the bottom of
+Settings.</p>
+</li>
+<li>
+<p><strong>Missing tools come first:</strong> if Blowhorn's own tools aren't set up on this
 computer yet, the Setup screen shows first. See
-<a href="/docs/how-to/set-up/install-the-app/">Install the app</a>.</li>
+<a href="/docs/how-to/set-up/install-the-app/">Install the app</a>.</p>
+</li>
 </ul>
 <h2 id="going-back-and-forward-is-safe">Going back and forward is safe</h2><ul>
 <li><strong>Next checks first:</strong> each step checks that its work is really done (you're
@@ -912,7 +949,7 @@ including when your progress couldn't be saved.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 7, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/first-muster-setup.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

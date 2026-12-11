@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -713,25 +719,25 @@
   </ul>
 </div>
 </details><p>An AI assistant that connects to Blowhorn over MCP gets no powers of
-its own. The hosted server at <code>https://mcp.blowhorn.ai</code> serves
-23 tools at Cloud 1.0.415: 13 read tools and 10 write tools. The writes
-add or change content in your queue, create or change schedules, pause
-or stop an organization's scheduled work, or upload an image or video
-through your Google Drive. They do not publish, approve or run
-anything:
-your desktop app posts what they write, on your own schedule. Writes
-you make in the app,
-or through the CLI, keep the rules below. This page explains how those
-pieces fit together. The
-setup steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
+its own. The hosted server at <code>https://mcp.blowhorn.ai</code> serves 37 tools
+at Cloud 1.0.416 and later: 27 reads and ten writes. The reads show
+your queue, profiles, connections, schedules, approval requests and
+activity. The writes add or change content in your queue, create or
+change schedules, pause or stop an organization's scheduled work, or
+upload an image or video through your Google Drive.</p>
+<p>None of them
+publishes, approves or runs anything on demand, and none reads a
+secret: your desktop app posts what they write, on your own schedule.
+Writes you make in the app, or through the CLI, keep the rules below.
+This page explains how those pieces fit together. The setup steps are
+in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>, and the exact rules are
 in the <a href="/docs/reference/mcp-server/">MCP server reference</a>.</p>
 <h2 id="a-thin-layer-over-the-cli">A thin layer over the CLI</h2><p>The desktop app's process holds no Blowhorn logic of its own. When it
 runs a tool, it runs the matching <code>blowhorn</code> command on your computer
 and hands back what it printed. The hosted server does not do that:
-it serves 23 tools at Cloud 1.0.415, 13 reads and 10 writes that add or
-change content and schedules and never publish, approve or run
-anything. There is one
+its tools read and write your Blowhorn account directly, as described
+<a href="#the-hosted-server">below</a>. There is one
 tool per command on the desktop process, built
 from the same command descriptions the CLI reference is built from,
 except a few that are hidden by default (see below). A new command
@@ -754,10 +760,10 @@ on the record it just acted on, such as marking a content item as
 posted, does not count as changing what already exists. A
 destructive tool may change or remove something that is already
 there: it edits, overwrites, deletes, unfollows, pauses or stops.
-Where a command could do either, it counts as destructive. A client
-may ask you only before a destructive call, so keep in mind that an
-additive call still reaches the outside world: a post is new, and it
-is also public.</p>
+Where a command could do either, it counts as destructive.</p>
+<p>A client may ask you only before a destructive call, so keep in mind
+that an additive call still reaches the outside world: a post is new,
+and it is also public.</p>
 <p>Hints are advice to the client. Many clients use them to decide when
 to ask you before a call. The rules below are what Blowhorn itself
 enforces, whatever the client does with the hints.</p>
@@ -794,8 +800,9 @@ a single call. It is not your approval in the app. If you want to see
 every post before it goes out, use the approval mode and the queue on a
 plan that includes it, not a confirmed call.</p>
 <p>Under approval mode <code>off</code>, which is every run's mode until your plan
-includes approval before publishing, nothing waits. An assistant's
-confirmed writes keep the approval it sets, and a confirmed action
+includes approval before publishing, no approval step holds a ready
+item. An assistant's confirmed writes keep the approval it sets (an
+item stays a draft unless marked ready), and a confirmed action
 publishes. Until then, leave calls unconfirmed (they run as dry runs)
 and confirm only what you have read.</p>
 <h2 id="secrets-stay-out-of-the-conversation">Secrets stay out of the conversation</h2><p>The assistant never needs your platform credentials. The commands
@@ -810,42 +817,78 @@ an argument can itself be a secret.</p>
 <h2 id="the-hosted-server">The hosted server</h2><p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>
 (Streamable HTTP). The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>. Sign-in is OAuth 2.1 with
-dynamic client registration and PKCE, or a Bearer Cloud API token.
-Cloud 1.0.415 serves 23 tools through it. Thirteen
-reads: <code>listContentItems</code>, <code>getContentItem</code>, <code>getEvents</code>,
-<code>getConnections</code>, <code>getPlatformSessions</code>, <code>listSchedules</code>,
-<code>getScheduleById</code>, <code>getMediaAssetQuota</code>, <code>listMediaAssets</code>,
-<code>getMediaAsset</code>, <code>getChromeProfileMappings</code>, <code>getOrgSchedulePause</code> and
-<code>getOrgScheduleStop</code>. Ten writes: <code>insertContentItem</code>,
-<code>updateContentItem</code>, <code>updateContentItemFields</code>, <code>retractContentItem</code>,
-<code>createMediaAsset</code>, <code>completeMediaAsset</code>, <code>createSchedule</code>,
-<code>updateSchedule</code>, <code>updateOrgSchedulePause</code> and
-<code>updateOrgScheduleStop</code>. Newer Cloud versions add more tools; <code>tools/list</code> shows the current set.
-The content and media writes need the <code>content:write</code> scope, the
-schedule writes <code>createSchedule</code> and <code>updateSchedule</code> need
-<code>schedule:write</code>, and <code>updateOrgSchedulePause</code> and
-<code>updateOrgScheduleStop</code> need <code>controls:write</code>. Approval before publishing is a plan feature
-(see <a href="https://blowhorn.ai/pricing">Pricing</a>), and no plan includes it
-yet. Your desktop app posts an item only when two gates agree: it is
-marked ready, and your account does not hold it for approval. Until
-your plan includes approval, an AI app's write is never held, so an
-item it marks ready is posted on your own schedule and one it leaves
-unmarked waits as a draft for you: the app still does the posting, and
-the hosted server has no tool that publishes, approves or runs anything.
-Its schedule tools can create or change schedules and pause or stop an
-organization's scheduled work. Once your plan includes approval, what an AI app writes is
-held until a person approves it, even when the app marked it ready.</p>
-<p>What holds the hosted writes is not an approval step. A token without
-<code>content:write</code> is refused with <code>403 insufficient_scope</code>. Each
-organization has a daily cap on items created by AI apps, and a create
-past it answers <code>429</code>. Send an <code>idempotencyKey</code>
-argument on <code>insertContentItem</code> so a retry is safe. Send <code>expectedFingerprint</code>
-from the latest read on <code>updateContentItem</code>; a stale value answers 409
-and changes nothing. Those hosted writes do not use the dry-run and
-confirm path above, so read a draft with the assistant before you let
-it write, and grant <code>content:write</code> only to an AI app you trust to add
-to your queue. Pausing your schedule in the app stops what it wrote
-from going out.</p>
+dynamic client registration and PKCE, or a Bearer API token. The
+<a href="/docs/reference/mcp-server/#the-hosted-gateway">MCP server reference</a>
+lists each tool with its classification, scope and inputs, and the
+tools the next Cloud release adds. Every call, read or write, is
+recorded as an event in your Blowhorn activity.</p>
+<p>The hosted server has no dry run. What keeps you in control there is
+this:</p>
+<ul>
+<li>
+<p><strong>Each tool needs its own scope.</strong> The client asks for scopes when
+you sign in, and Blowhorn's consent screen shows one line for each,
+such as &quot;Read your content and uploaded media&quot; or &quot;Create, change and
+cancel your schedules, never delete them&quot;. A connection granted only
+read scopes can never write, and a tool whose scope is missing is
+refused with <code>403 insufficient_scope</code>. A scope never adds a
+permission you lack, and some permissions no scope carries, such as
+deciding an approval or deleting a schedule. A Bearer API token acts
+with your own permissions.</p>
+</li>
+<li>
+<p><strong>AI apps never approve their own work.</strong> No tool approves or denies
+a request or lifts an approval hold, and Blowhorn refuses an AI app's
+sign-in on those routes. An assistant can read what waits
+(<code>listRequests</code>, <code>getRequest</code>), never decide it.</p>
+</li>
+<li>
+<p><strong>AI apps never read a secret.</strong> No tool returns a password, token,
+cookie or credential, and none lists or changes your API tokens or
+platform credentials. Values under secret-named keys are redacted
+before a result leaves.</p>
+</li>
+<li>
+<p><strong>Two gates decide what posts.</strong> Your desktop app posts an item only
+when it is marked ready and nothing holds it for approval. Whether an
+AI app's write is held follows your plan: approval before publishing
+is a plan feature (see <a href="https://blowhorn.ai/pricing">Pricing</a>), and
+no plan includes it yet. Until your plan includes it, an AI app's
+write is never held, so an item it marks ready is posted on your own
+schedule and one it leaves unmarked waits as a draft for you. Once
+your plan includes it, everything an AI app writes is held until a
+person approves it in the app's <strong>Held for approval</strong> list, even when
+the app marked it ready.</p>
+<p>The app also cannot then arm a schedule
+that acts on a platform by itself (a follow, an invitation, a
+connection request, an acceptance, a comment that carries its
+message, or a post set to amplify), except as a dry run. See
+<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a>.</p>
+</li>
+<li>
+<p><strong>Sensitive writes are labeled.</strong> Taking an item back out of the
+queue, cancelling a schedule and stopping all scheduled work can end
+something a person set up. They carry the MCP destructive hint, so a
+careful client asks you before each one.</p>
+</li>
+<li>
+<p><strong>Some tools need your plan.</strong> The content, upload and approval tools
+need a Blowhorn plan. Without one, the call is refused with
+<code>plan_required</code> and does nothing; the refusal says what the plan
+lacks and that an organization admin or owner can change it.</p>
+</li>
+<li>
+<p><strong>Limits hold every AI app.</strong> Each organization has a daily cap on
+items and another on schedules created by AI apps (the reference
+lists the <a href="/docs/reference/mcp-server/#status-handling">tool error each answers</a>). An edit must name
+the version it read (<code>expectedFingerprint</code> or <code>expectedUpdatedAt</code>), so
+a stale edit changes nothing, and a retry with the same
+<code>idempotencyKey</code> creates nothing twice.</p>
+</li>
+</ul>
+<p>Read a draft with the assistant before you let it write, and grant
+<code>content:write</code> only to an AI app you trust to add to your queue.
+Pausing your schedule in the app stops what it wrote from going out.</p>
 <p>The desktop app also ships a process that runs on your computer over
 stdio. That process is not the way to connect a client. Approvals for
 writes you make in the app, or through the CLI, still follow the rules
@@ -863,7 +906,7 @@ end to end</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 7, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/mcp-and-safety.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -702,7 +708,8 @@
 through a dry run of the first post, and Create account on its own. It uses the app you just built
 (<code>desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway Google Chrome
 profile. It does not sign in to a social platform, and it does not open your
-own Chrome profile. The throwaway Chrome has two profiles, as a person's now
+own Chrome profile.</p>
+<p>The throwaway Chrome has two profiles, as a person's now
 does: Chrome's main profile, started once and left empty, and a second profile
 set aside for Blowhorn, which gets the extension and any planted logins. The
 walk passes the Chrome profile intro and checks that the Chrome profiles screen
@@ -837,13 +844,13 @@ a leftover registration from an earlier run is reported, never removed.</p>
 prints at the start: <code>shots/</code> holds a screenshot per step, <code>logs/electron.log</code>
 the app's output, and <code>run.json</code> each step's outcome. When the next-run step ran, <code>run.json</code> also
 records the rail's duty kind and whether this Mac's service is registered, so a failure says which
-branch it took. A failure names the step,
-leaves a screenshot of that screen, and records the failure in <code>run.json</code>. If
-the local Cloud stand-in raises, the check stops and prints that error. The
-folder is git-ignored and nothing prunes it, so delete old runs when you no
-longer need them. Pass <code>ONBOARDING_E2E_ARTIFACTS</code> to put the screenshots and
-the log in a directory you choose; <code>run.json</code> is then written only if that
-directory is inside <code>data/cache/e2e/</code> or <code>BLOWHORN_LIVE_EVIDENCE_DIR</code>.</p>
+branch it took.</p>
+<p>A failure names the step, leaves a screenshot of that screen, and records the failure
+in <code>run.json</code>. If the local Cloud stand-in raises, the check stops and prints that
+error. The folder is git-ignored and nothing prunes it, so delete old runs when you no
+longer need them. Pass <code>ONBOARDING_E2E_ARTIFACTS</code> to put the screenshots and the log
+in a directory you choose; <code>run.json</code> is then written only if that directory is inside
+<code>data/cache/e2e/</code> or <code>BLOWHORN_LIVE_EVIDENCE_DIR</code>.</p>
 <p>A desktop release runs this check once, after it makes the DMG, with
 <code>--app</code> pointed at the app inside the mounted DMG. A broken onboarding
 stops the release there, before anything is published.
@@ -855,28 +862,27 @@ stays closed, including on macOS.</p>
 and <code>--password-store=basic</code>. A user-data directory outside that temp
 directory is refused. Every Chrome Blowhorn itself starts on that folder
 during the check, such as the extension's store page during setup, carries
-the same two switches, so macOS never shows &quot;Keychain Not Found&quot;. The
-check also sets <code>BLOWHORN_MUTE_AUDIO=1</code>, so the app and every Chrome it
-starts stay silent. On macOS it is quiet too (<code>BLOWHORN_QUIET_WINDOWS=1</code>):
-the app's window stays invisible and never takes the focus, and the
-throwaway Google Chrome starts with no window, so you can keep working
-while it runs. Run it with <code>BLOWHORN_QUIET_WINDOWS=0</code> to watch the windows. The
-throwaway Chrome profile has no Google account, like many people's: the
-email in the wizard is what finds the person in the local Cloud. The happy
-path ends by checking that <code>blowhorn chrome profiles --json</code> still reports
-identity <code>ok</code> for the Chrome profile it mapped. A <code>drift</code> there means the
-mapping no longer matches what Chrome shows, and every later run of that
-profile would be refused. The check runs only in the installed Google Chrome
-and loads the unpacked extension into it over the debugging pipe. If Google
-Chrome is missing, or will not load the extension, the check stops and says so.
-It never downloads or falls back to another browser. The check also sets
-<code>BLOWHORN_KEYCHAIN=0</code>, so the engine keeps the fixture token in the
-throwaway home and does not write the login keychain.</p>
+the same two switches, so macOS never shows &quot;Keychain Not Found&quot;.</p>
+<p>The check also sets <code>BLOWHORN_MUTE_AUDIO=1</code>, so the app and every Chrome it starts
+stay silent. On macOS it is quiet too (<code>BLOWHORN_QUIET_WINDOWS=1</code>): the app's window
+stays invisible and never takes the focus, and the throwaway Google Chrome starts with
+no window, so you can keep working while it runs. Run it with
+<code>BLOWHORN_QUIET_WINDOWS=0</code> to watch the windows.</p>
+<p>The throwaway Chrome profile has no Google account, like many people's: the email in
+the wizard is what finds the person in the local Cloud. The happy path ends by
+checking that <code>blowhorn chrome profiles --json</code> still reports identity <code>ok</code> for the
+Chrome profile it mapped. A <code>drift</code> there means the mapping no longer matches what
+Chrome shows, and every later run of that profile would be refused.</p>
+<p>The check runs only in the installed Google Chrome and loads the unpacked extension
+into it over the debugging pipe. If Google Chrome is missing, or will not load the
+extension, the check stops and says so. It never downloads or falls back to another
+browser. The check also sets <code>BLOWHORN_KEYCHAIN=0</code>, so the engine keeps the fixture
+token in the throwaway home and does not write the login keychain.</p>
 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 19, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/check-onboarding.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

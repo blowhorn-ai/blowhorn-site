@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -793,9 +799,14 @@ Chrome 142.0.7444.176, and the same day on signed Google Chrome
 145.0.7632.160. Chrome for Testing builds used below the floor are not
 product quality evidence. One check failed on every build in that
 measurement, including installed Chrome 155: the dedicated attach Chrome's
-<code>webdriver</code> reading. The same check failed in the Chrome 158 run below.</p>
+<code>webdriver</code> reading. The same check failed in the Chrome 158 run below.
+Those failures came from how the check opened its page, not from what
+Chrome reported: the attach Chrome starts without a window and ignores a
+page address on its command line, so the page never loaded and no
+reading was taken. Opened the way Blowhorn opens its pages, the check
+passes in the Chrome 157.0.8103.51 run below.</p>
 <h3 id="tested-chrome">Tested Chrome</h3><p>The quality lane is pinned to Google Chrome 155. Recorded branded Google
-Chrome quality runs cover 155 through 158, most recently 158.0.8127.36 for
+Chrome quality runs cover 155 through 158, most recently 157.0.8103.51 for
 the combined quality suite. They do not cover every release from 155
 through 158.</p>
 
@@ -835,6 +846,12 @@ through 158.</p>
       <td class="table-desc">pair-tab-close</td>
     </tr>
     <tr>
+      <td><span class="table-key">157.0.8103.51</span></td>
+      <td>2026-12-10, macOS</td>
+      <td>3.0.11</td>
+      <td class="table-desc">combined quality suite: 32 passed, 3 failed</td>
+    </tr>
+    <tr>
       <td><span class="table-key">157.0.8103.52</span></td>
       <td>2026-11-23</td>
       <td>2.13.0, 2.14.0, 2.14.1</td>
@@ -849,10 +866,15 @@ through 158.</p>
   </tbody>
 </table>
 </div>
-<p>The Chrome 158 row is the most recent combined quality suite. Its one
-failure is the dedicated attach Chrome's <code>webdriver</code> reading, the same
-check that failed on every build in the 2026-10-21 floor measurement,
-including installed Chrome 155. The Chrome 157 row is a later, narrower
+<p>The Chrome 157.0.8103.51 row is the most recent combined quality suite.
+Its three failures are input tests (clicks and a key press) that passed
+and then failed their cleanup, because the test harness left a request on
+its local web server unfinished; they are not something Chrome reported.
+The dedicated attach Chrome's <code>webdriver</code> reading passed in that run. The
+Chrome 158.0.8127.36 row is the earlier combined run. Its one failure is
+that <code>webdriver</code> reading, the same check that failed on every build in the
+2026-10-21 floor measurement, including installed Chrome 155, for the
+reason given above. The Chrome 157.0.8103.52 row is a narrower
 attach-chrome run. No newer quality record than these rows is in this set.</p>
 <h3 id="per-feature-chrome-minimums">Per-feature Chrome minimums</h3><p>Only Chrome minimums Blowhorn enforces or relies on, above the 142 floor.</p>
 
@@ -1067,6 +1089,48 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
     </tr>
     <tr>
+      <td><span class="table-key"><code>approvals approve</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>approvals deny</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">hidden</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>approvals list</code></span></td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>rust</td>
+      <td>no</td>
+      <td class="table-desc">ro</td>
+      <td>-</td>
+      <td>yes</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><code>auth anonymous-usage-stats</code></span></td>
       <td>-</td>
       <td>-</td>
@@ -1215,7 +1279,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>-</td>
       <td>-</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
@@ -1229,7 +1293,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>-</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
@@ -1285,7 +1349,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>-</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
@@ -1736,7 +1800,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>no</td>
       <td class="table-desc">write</td>
       <td>-</td>
-      <td>-</td>
+      <td>yes</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>follow</code></span></td>
@@ -2307,7 +2371,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>-</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
@@ -2461,7 +2525,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
@@ -2475,7 +2539,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
@@ -2489,7 +2553,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
@@ -2503,7 +2567,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
@@ -2517,7 +2581,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">write</td>
       <td>-</td>
       <td>yes</td>
@@ -2531,7 +2595,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">ro</td>
       <td>-</td>
       <td>yes</td>
@@ -2544,7 +2608,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>yes</td>
       <td>yes</td>
-      <td>rust, part</td>
+      <td>rust</td>
       <td>no</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
@@ -2573,7 +2637,7 @@ Offline behavior is a plans question, not a requirements one: see
       <td>yes</td>
       <td>-</td>
       <td>rust</td>
-      <td>no</td>
+      <td>yes</td>
       <td class="table-desc">destructive</td>
       <td>-</td>
       <td>yes</td>
@@ -2719,7 +2783,7 @@ Offline behavior is a plans question, not a requirements one: see
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 7, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/requirements.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

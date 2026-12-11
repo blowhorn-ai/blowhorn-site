@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -713,22 +719,21 @@
 &quot;month&quot; or &quot;list&quot; above it, and the screen remembers your choice. Clicking a
 day in the month opens that day, and the day view becomes the one it
 remembers.</p>
-<p>To add one, press the round <strong>+</strong> button in the lower right (or ⌘N) and
-under When to march choose <strong>Repeat it?</strong> and a standing order, or click a free time
-in the day or week calendar to start one at that time. A standing order opens the
-routine editor on the profiles you picked, and runs on one platform, so pick only
-one under Dispatch to. (The rest of that
-window, New order, queues a one-off post or runs an action such as an invite
-once; see
-<a href="/docs/reference/use-the-desktop-app/#new-order">Use the desktop app</a>.) The routine editor has the
-command, the browser route, and the exact call, for a case those choices do not
-cover. A command that only runs in one place, such as accept on LinkedIn, can
-only be saved for that place. One you saved on &quot;all&quot; before keeps running there.
-When you edit it, the editor picks that place for you and says so, and saving
-stores it. <code>blowhorn schedule upsert</code> does the same when your change names no
-platform, and prints one line saying it did. Before you save it, <strong>Dry fire</strong> in
-the editor rehearses the routine as you have it and stops before acting, so
-nothing is sent or changed.</p>
+<p>To add one, press the round <strong>+</strong> button in the lower right (or ⌘N) and under When to
+march choose <strong>Repeat it?</strong> and a standing order, or click a free time in the day or
+week calendar to start one at that time. A standing order opens the routine editor on
+the profiles you picked, and runs on one platform, so pick only one under Dispatch to.
+(The rest of that window, New order, queues a one-off post or runs an action such as an
+invite once; see <a href="/docs/reference/use-the-desktop-app/#new-order">Use the desktop
+app</a>.)</p>
+<p>The routine editor has the command, the browser route, and the exact call, for a case
+those choices do not cover. A command that only runs in one place, such as accept on
+LinkedIn, can only be saved for that place. One you saved on &quot;all&quot; before keeps running
+there. When you edit it, the editor picks that place for you and says so, and saving
+stores it. <code>blowhorn schedule upsert</code> does the same when your change names no platform,
+and prints one line saying it did.</p>
+<p>Before you save it, <strong>Dry fire</strong> in the editor rehearses the routine as you have it and
+stops before acting, so nothing is sent or changed.</p>
 <p>To move a job, drag its next time to another time. Only the next one moves, and
 only to a time still ahead; the dashed times after it follow on their own. From
 the keyboard, open the job and choose &quot;edit&quot;, then change &quot;when&quot;.</p>
@@ -748,7 +753,8 @@ each starter routine with its character, what it does and when it runs. Tick the
 you want, then add them. A starter routine can be ticked only once the platform it needs
 is connected to its profile; until then it says which connection to make. Starter
 routines are added to what you have, and they never replace or edit routines you
-already set up. A starter routine that was added is greyed out for the rest of that
+already set up.</p>
+<p>A starter routine that was added is greyed out for the rest of that
 visit, so adding again never makes a second copy; if an add stops partway, the ones
 that landed stay added and the rest can be ticked again. Once you have routines, the
 &quot;add sample routines…&quot; button stays in the Routines header, so you can add starter
@@ -771,7 +777,10 @@ time. The pill beside its title puts it <strong>On hold</strong> or back <strong
     </button>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule list
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule list --due-only</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule list --due-only
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># The first 50 activities. With --json the answer says whether more remain.</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule list --limit <span class="m">50</span> --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Check every activity against the supported schema before it costs you a pass:</p>
@@ -888,7 +897,7 @@ profile's choice: see <a href="/docs/how-to/settings/choose-your-rules-of-engage
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 10, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/schedule-a-job.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

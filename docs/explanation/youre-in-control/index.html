@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -764,15 +770,16 @@ profile it belongs to. A run refused by that rule is told which profile
 is holding the platform, and anything it was carrying for that platform
 stays queued for a later run; its other platforms are not affected. The
 rule covers the API platforms (Slack, Bluesky, GitHub) as well as the
-browser ones. A queued Slack post whose session has expired is refreshed
-before the run takes the platform's lock, so the refresh -- which opens
-that same session -- is never refused by the run's own lock. If you would rather let different profiles act on the same
-platform at once, set the option to <code>profile</code> in Posture or in
-<code>.blowhorn.yaml</code>, and the one-profile-one-platform rule above still holds
-either way. This behaviour lives in your rules of engagement (see &quot;Your
-rules of engagement&quot; below): Safety on and Weapons tight keep <code>platform</code>,
-Weapons free sets <code>profile</code>, and an explicit option you set yourself still beats the
-preset for that dial.</p>
+browser ones.</p>
+<p>A queued Slack post whose session has expired is refreshed before the run
+takes the platform's lock, so the refresh -- which opens that same session
+-- is never refused by the run's own lock. If you would rather let different
+profiles act on the same platform at once, set the option to <code>profile</code> in
+Posture or in <code>.blowhorn.yaml</code>, and the one-profile-one-platform rule above
+still holds either way. This behaviour lives in your rules of engagement
+(see &quot;Your rules of engagement&quot; below): Safety on and Weapons tight keep
+<code>platform</code>, Weapons free sets <code>profile</code>, and an explicit option you set
+yourself still beats the preset for that dial.</p>
 <!-- Video placeholder: "Blowhorn limits itself to what a human could do". Two runs for the same profile and platform; the second waits. -->
 <h2 id="will-i-get-banned">Will I get banned?</h2><p>Nobody can promise that for any tool, and we won't. Platforms change
 their rules, and automation can still be blocked or sessions broken,
@@ -848,50 +855,52 @@ feature: it holds only while your organization's plan includes approval
 before publishing. No plan includes it yet, so for now the mode stays
 <code>off</code> whatever you set, and the app shows <strong>Require approval before
 publishing</strong> switched off and unavailable. Until then, keep an agent on
-dry run and on jobs that work the queue, and use pause. On a plan that
-includes it, set
-<code>defaults.approval.mode</code> to <code>agent</code> and an agent can draft and queue all
-day, but it cannot make anything publish on its own: activities it
-writes are stored unapproved whatever it asked for, and actions that
-publish without an activity - a one-off <code>follow</code>, an invitation, a
-connection request, an acceptance, a <code>post --message</code>, a confirmed
-Slack send - are refused with a sentence pointing at the queue. You approve from the
-queue with <code>blowhorn content approve &lt;activity&gt;</code>, or with the approve
-control beside a waiting activity in the app, which runs the same verb;
-either way it records your name and the time in the activity's
-<code>Approved by</code> column. An agent cannot approve its own work: <code>content approve</code> refuses an agent caller
-outright, in every mode. Set the mode to <code>all</code> and the same holding
-applies to every writer, you included; leave it <code>off</code> and the queue
-works the way it always has, with <code>Approved?</code> as the writer's own word.
-Blowhorn counts a caller as an agent when it is marked
+dry run and on jobs that work the queue, and use pause.</p>
+<p>On a plan that includes it, set <code>defaults.approval.mode</code> to <code>agent</code> and an
+agent can draft and queue all day, but it cannot make anything publish on
+its own. Activities it writes are stored unapproved whatever it asked for,
+and actions that publish without an activity - a one-off <code>follow</code>, an
+invitation, a connection request, an acceptance, a <code>post --message</code>, a
+confirmed Slack send - are refused with a sentence pointing at the queue.</p>
+<p>You approve from the queue with <code>blowhorn content approve &lt;activity&gt;</code>, or
+with the approve control beside a waiting activity in the app, which runs
+the same verb; either way it records your name and the time in the
+activity's <code>Approved by</code> column. An agent cannot approve its own work:
+<code>content approve</code> refuses an agent caller outright, in every mode. Set the
+mode to <code>all</code> and the same holding applies to every writer, you included;
+leave it <code>off</code> and the queue works the way it always has, with <code>Approved?</code>
+as the writer's own word.</p>
+<p>Blowhorn counts a caller as an agent when it is marked
 <code>BLOWHORN_ACTOR=agent</code>, when the run is the scheduler's, or when no
 terminal is attached; you at a terminal, or in the app, count as a
 person. Jobs you schedule are your standing instructions and run as you
-set them up - which is why creating one is held to the same rule: a job
+set them up - which is why creating one is held to the same rule. A job
 that publishes on its own (a follow, an invitation, a connection
 request, an acceptance, a comment carrying its target and message, a
 post set to amplify) cannot be created by an agent under <code>agent</code>, or by
-anyone under <code>all</code>, and neither can a change to such a job's profile,
-platform or timing. Give
-the agent a job that works the queue instead; its activities still
-wait for your approval. Give the agent dry run first,
-and pause any scope the moment something looks off. Lifting a pause
-takes <code>blowhorn schedule resume</code>, or an explicit <code>--ignore-pause</code> on a
-single run.</p>
+anyone under <code>all</code>. Neither can a change to such a job's profile,
+platform or timing.</p>
 <p>An agent that connects over MCP gets the same dry-run-first rule from
 the server itself: the <a href="/docs/reference/mcp-server/">MCP server</a> runs
-every changing tool with <code>--dry-run</code> unless the call confirms it, and
-it marks every call as an agent call, whatever its own environment
+every changing tool with <code>--dry-run</code> unless the call confirms it. It
+marks every call as an agent call, whatever its own environment
 says, so the approval mode above applies to them on a plan that includes it. A confirmed MCP call is still an agent call, not a person's
-approval in the app: it cannot approve its own queued work. The
-hosted server at <code>https://mcp.blowhorn.ai</code> is different: its ten
-writes at Cloud 1.0.415 (four save, change or retract content, two
-upload media, and four create or change schedules or pause or stop an
-organization's scheduled work) have no dry run, and until your plan includes approval
-before publishing, what they write is not held for approval: what they
-mark ready goes out on your own schedule, and what they leave unmarked
-waits as a draft. Its limits are the <code>content:write</code> scope and a daily cap
-per organization (<a href="/docs/explanation/mcp-and-safety/#the-hosted-server">How the MCP server keeps you in
+approval in the app: it cannot approve its own queued work.</p>
+<p>The hosted server at <code>https://mcp.blowhorn.ai</code> is different. It serves 37
+tools at Cloud 1.0.416 and later, 27 reads and ten writes. Its writes
+(four save, change or retract content, two upload media, and four
+create or change schedules or pause or stop an organization's scheduled
+work) have no dry run. Each tool needs its own scope, which you grant
+when the assistant signs in, so a connection granted only read scopes
+cannot write. No hosted tool approves, publishes or reads a secret.</p>
+<p>Until your plan includes approval before publishing, what an AI app
+writes is not held for approval: what it marks ready goes out on your
+own schedule, and what it leaves unmarked waits as a draft. Once your
+plan includes it, what an AI app writes waits in the desktop app's
+<strong>Held for approval</strong> list until a person approves it
+(<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a>).
+A daily cap per organization limits what AI apps create
+(<a href="/docs/explanation/mcp-and-safety/#the-hosted-server">How the MCP server keeps you in
 control</a>).</p>
 <!-- Video placeholder: "Handing approval to an AI agent". An agent queues activities, dry-runs them, and a pause stops the next claim. -->
 <h2 id="every-control-and-where-it-lives">Every control, and where it lives</h2>
@@ -929,6 +938,12 @@ control</a>).</p>
       <td class="table-desc">On the Team plan: an agent's activities and ad-hoc actions - or everyone's, under <code>all</code> - wait for a person's approval; the approval records who and when. Off until your plan includes it</td>
       <td class="table-desc"><code>defaults.approval.mode</code> (<code>off</code>, <code>agent</code>, <code>all</code>); <strong>Require approval before publishing</strong> in Posture; <code>blowhorn content approve</code>; <code>BLOWHORN_ACTOR</code> marks an agent caller</td>
       <td><a href="/docs/reference/configuration/#approval-mode">Configuration</a></td>
+    </tr>
+    <tr>
+      <td><span class="table-key">Held for approval</span></td>
+      <td class="table-desc">On a plan that includes approval before publishing: what an AI app writes through the hosted server waits until a person approves or denies it. Approving lifts the hold only; a draft stays a draft. AI apps can't decide</td>
+      <td class="table-desc">Home's <strong>Needs you</strong>, <strong>Review N held posts</strong>; <code>blowhorn approvals list</code>, <code>approve</code> and <code>deny</code></td>
+      <td><a href="/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Pause (Off duty in the app)</span></td>
@@ -1041,16 +1056,17 @@ together: <strong>Safety on</strong> (slow and careful; stored as <code>cautious
 <strong>Weapons tight</strong> (the default, normal pace; <code>standard</code>) or <strong>Weapons
 free</strong> (fast, and more noticeable; <code>brisk</code>). The CLI, the config file and
 the reference keep the stored values and call the setting the Risk
-Profile. It covers the pace, pointer movement, caps, spacing between
+Profile.</p>
+<p>It covers the pace, pointer movement, caps, spacing between
 actions, quiet hours, outreach, the pause after a sign-in challenge, and
-how much runs at once: Safety on is meant to run one thing at a time,
+how much runs at once. Safety on is meant to run one thing at a time,
 Weapons tight to keep one profile per platform at a time, and Weapons
 free to let different profiles share a platform (<code>blowhorn risk show</code>
 reports these values, and the run gates enforce them when no explicit
-concurrency value sets them). Pick
-Safety on for a new account or an unattended run, and Weapons free for
-an established one you are watching. A new profile or a new computer
-runs under Safety on until it has some history, whatever you chose.</p>
+concurrency value sets them).</p>
+<p>Pick Safety on for a new account or an unattended run, and Weapons free for
+an established one you are watching. A new profile or a new computer runs
+under Safety on until it has some history, whatever you chose.</p>
 <p>Any single dial you set yourself wins over the preset for that dial,
 and the rest of the preset still applies around it. A profile with a
 dial set outside its preset is a custom profile: custom is a description of
@@ -1086,7 +1102,7 @@ holds that profile's scheduled activities whatever preset is in force.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 7, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/youre-in-control.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -763,13 +769,13 @@ the choice for everyone, a track from Safety on (slow end, in the
 brand's teal blue) through Weapons tight (teal) to Weapons free (fast
 end, in coral). The same choice shows as a mini-slider in
 the menu-bar popover, which opens Posture, and changing it anywhere
-changes it everywhere. Or use
-<code>blowhorn risk set cautious</code>. <code>blowhorn risk show</code> says which preset is
-in effect and where it came from, and <code>blowhorn risk grid</code> lists every
-profile on every platform. Any single dial you set yourself wins over
-the preset for that dial, and the rest of the preset still applies
-around it; a profile with a dial set outside the preset is a custom
-profile, not a fourth preset you can pick.</p>
+changes it everywhere.</p>
+<p>Or use <code>blowhorn risk set cautious</code>. <code>blowhorn risk show</code> says which preset
+is in effect and where it came from, and <code>blowhorn risk grid</code> lists every
+profile on every platform. Any single dial you set yourself wins over the
+preset for that dial, and the rest of the preset still applies around it; a
+profile with a dial set outside the preset is a custom profile, not a fourth
+preset you can pick.</p>
 <h2 id="set-one-platform-for-everyone">Set one platform for everyone</h2><p>To run one platform more carefully for every profile, for example
 LinkedIn on Safety on while the rest stay on Weapons tight:</p>
 <ol>
@@ -795,15 +801,14 @@ LinkedIn on Safety on while the rest stay on Weapons tight:</p>
 Blowhorn on uses it. If your organization cannot keep it yet, it is saved on
 this computer only: the command says <code>scope: this_computer</code> with the reason,
 the app says so in one line under the grid, and the chip's slider reads
-<strong>Set here, on this computer only</strong>. Each grid cell shows only its rules of
-engagement (Safety on, Weapons tight or Weapons free), or Warming with the
-preset it returns to under it; hold the
-pointer over a chip to see where its choice comes from. Your organization's choice for that platform comes
-first, so when it already has one, the command says it still applies on
-every computer and this computer's choice has no effect until an
-organization admin clears it. Choose <strong>Follows Everyone</strong> under the same
-chip's slider, or run <code>blowhorn risk set default --platform linkedin</code>, to
-clear it.</p>
+<strong>Set here, on this computer only</strong>.</p>
+<p>Each grid cell shows only its rules of engagement (Safety on, Weapons tight
+or Weapons free), or Warming with the preset it returns to under it; hold the
+pointer over a chip to see where its choice comes from. Your organization's
+choice for that platform comes first, so when it already has one, the command
+says it still applies on every computer and this computer's choice has no
+effect until an organization admin clears it. Choose <strong>Follows Everyone</strong>
+under the same chip's slider, or run <code>blowhorn risk set default --platform linkedin</code>, to clear it.</p>
 <h2 id="set-one-profile-or-one-profile-on-one-platform">Set one profile, or one profile on one platform</h2><ul>
 <li><strong>One profile on every platform:</strong> pick the chip in that profile's
 <strong>Every platform</strong> column and move its slider, or
@@ -839,13 +844,14 @@ will use, and you change them in Posture.</p>
 <h2 id="adjust-the-limits-yourself">Adjust the limits yourself</h2><p>Under the grid, <strong>The limits Blowhorn keeps</strong> starts from the preset: change
 the pace and daily caps per platform in <strong>by platform</strong> (pick a platform by its
 logo, then slide each cap), and the other limits below it, including typing and
-pointer timing. Each change saves as you make it. The header reads &quot;Custom, based on Weapons tight, 3 dials changed&quot; once
+pointer timing. Each change saves as you make it.</p>
+<p>The header reads &quot;Custom, based on Weapons tight, 3 dials changed&quot; once
 dials move, and <strong>reset to preset</strong> puts every dial back. No dial may exceed a
 built-in ceiling: your own cap can only lower a ceiling, never raise it.
 <strong>Require approval before publishing</strong>, under when and who says yes, is a Team
 plan feature: it is off, and you cannot turn it on until your plan includes it.
-Hover it, or move focus to it, and choose <strong>See plans</strong> to compare plans.
-Two dials carry a driver note: pauses and mistakes run on the Playwright
+Hover it, or move focus to it, and choose <strong>See plans</strong> to compare plans.</p>
+<p>Two dials carry a driver note: pauses and mistakes run on the Playwright
 driver only. The extension driver, which types through the Blowhorn
 extension in Google Chrome, sends one key per message and runs no
 pause plan, so on that driver it types with the shaped delay from the delay
@@ -948,16 +954,16 @@ has the model Google published, read 2026-11-24.</li>
 has history - 14 days, whatever preset you picked. Its caps ramp over
 those 14 days, from about a quarter of Safety on's caps on day one
 (about 1 LinkedIn post a day) to Safety on's full caps by day 14, and
-only then does your chosen preset take over. You can still choose a preset
-while a profile warms up: on the Posture screen its cells keep reading
-<strong>Warming</strong>, and the line under each chip names the preset you chose
-(&quot;then Weapons free&quot;), which takes over when the warm-up ends. The 14 days start at the
-first run that reached the platform: a run that failed before it did
-anything there, such as one stopped because Chrome was missing, does not
-start them. A profile idle longer
-than the 15-day ledger window warms up again. A run you start yourself
-is not held by the warmup, only warned about, and it follows your
-chosen preset's caps, quiet hours and outreach.</p>
+only then does your chosen preset take over.</p>
+<p>You can still choose a preset while a profile warms up: on the Posture screen
+its cells keep reading <strong>Warming</strong>, and the line under each chip names the
+preset you chose (&quot;then Weapons free&quot;), which takes over when the warm-up
+ends. The 14 days start at the first run that reached the platform: a run
+that failed before it did anything there, such as one stopped because Chrome
+was missing, does not start them. A profile idle longer than the 15-day
+ledger window warms up again. A run you start yourself is not held by the
+warmup, only warned about, and it follows your chosen preset's caps, quiet
+hours and outreach.</p>
 <h2 id="if-you-are-still-unsure">If you are still unsure</h2><ul>
 <li>New account, or you will not watch it: Safety on.</li>
 <li>Established account, normal use: Weapons tight.</li>
@@ -973,8 +979,8 @@ the <strong>Each platform</strong> row.</li>
 the same profile and platform runs under Weapons tight: open the
 activity, open its <strong>Rules</strong> row and set <strong>rules of engagement</strong> (inherit
 means the activity's own choice is blank, exactly as before); it saves as
-you choose.
-From the terminal the same value is <code>risk_profile=cautious</code> in the
+you choose.</p>
+<p>From the terminal the same value is <code>risk_profile=cautious</code> in the
 activity's params. The Rules row then says the activity's own preset, and its
 troubleshooting facts (under the Log row) say the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>), and while the profile is warming
 it also says what the tick enforces (<code>warming: runs Safety on for now</code>). An activity without one profile and one platform names no
@@ -990,7 +996,7 @@ above it: the 14-day warm-up, and a limit the platform publishes.</p>
 Blowhorn goes past it: not an activity's own choice, not Weapons free, not
 your own dials, not a setting in <code>.blowhorn.yaml</code> or the environment, not
 <code>--ignore-risk</code> and not <strong>do it now</strong>. Blowhorn cuts any cap that would go
-past one down to it, and says so: the run prints which setting asked for
+past one down to it, and says so. The run prints which setting asked for
 more and the platform's page it read the limit from, and the routine editor
 says <code>this routine stops at …</code> under <strong>rules of engagement</strong> when the preset
 you pick would go past it. When the limit is already reached for the day,
@@ -1041,7 +1047,7 @@ Blowhorn reads them again on a schedule.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/choose-your-rules-of-engagement.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -883,7 +889,7 @@ someone approves them in Activity.</li>
 <li><strong>Cancel</strong> closes the order without saving.</li>
 </ul>
 <p>After you deploy, the debrief lists each platform and when its posts go out.
-<strong>Debrief</strong> opens Performance filtered to this order's posts. If a platform
+<strong>Debrief</strong> opens Performance on this order's posts. If a platform
 refuses, the debrief lists each refusal with <strong>Re-engage</strong> to retry or
 <strong>Withdraw</strong> to drop it. What already went out is never sent twice.</p>
 <h2 id="activity">Activity</h2><figure class="docs-figure">
@@ -894,6 +900,10 @@ refuses, the debrief lists each refusal with <strong>Re-engage</strong> to retry
 <ul>
 <li><strong>List</strong> and <strong>Calendar</strong> show the same items. Calendar has day, week and
 month views.</li>
+<li>The first time Activity or its routines load, <strong>List</strong> shows the first rows
+while the rest are read, and the footer says &quot;loading the rest&quot;. Scrolling to
+the end shows more as they arrive. Counts and the calendar wait for the whole
+list, so a number you see is never a partial one.</li>
 <li><strong>Filters</strong> narrows by time (Past, Upcoming), recurrence (Once, Recurring),
 status and date range.</li>
 <li><strong>History</strong> is Activity with Past on and Upcoming off. Click a run to see
@@ -924,10 +934,11 @@ off for Blowhorn, sign in to accounts, and set up YouTube.
 On the Browser tab, a Bluesky switch says what turning it on allows: Blowhorn
 can post, reply, follow and send direct messages as that account. If you are
 signed in to bsky.app in that Chrome profile with the account's own
-password, the switch makes the app password for you: the row reads &quot;Making
-an app password with Bluesky...&quot;, then shows the account signed in, and you
-paste nothing. If Blowhorn can't do that, the switch goes back off and the
-row says why in one line. Any other case opens the app password panel, which
+password, you paste nothing: saving the card makes the app password, named
+<code>Blowhorn &lt;profile&gt;</code>. If Blowhorn can't make it, Bluesky is left as it was
+and the row says why in one line, with <strong>Add app password</strong> to paste one
+instead. Setup's Confirm troops step works the same way. Any other case opens
+the app password panel, which
 starts with one line for its case: not signed in to bsky.app, signed in with
 an app password, a sign-in that needs bsky.app opened once, or signed in as a
 different account than the profile's. In setup and in Profiles, an app password
@@ -950,12 +961,21 @@ that has signed out.</li>
 <li><strong>Resources:</strong> tips, videos and the latest articles from Blowhorn.</li>
 </ul>
 <h2 id="performance">Performance</h2><figure class="docs-figure">
-  <a href="/assets/docs/desktop-app/console-performance.webp"><img src="/assets/docs/desktop-app/console-performance.webp" alt="The Performance screen: filters for time, profiles and platforms, a bar chart of activity by platform over 30 days, and a table of what each profile did over the last 30 days." width="1400" height="1141" loading="lazy" decoding="async"></a>
-  <figcaption>Performance over the last 30 days. Shown with demo data.</figcaption>
+  <a href="/assets/docs/desktop-app/console-performance.webp"><img src="/assets/docs/desktop-app/console-performance.webp" alt="The Performance screen: a period trend, six figures, and cards for the top post, the best time and where it lands." width="1400" height="1141" loading="lazy" decoding="async"></a>
+  <figcaption>Performance. Shown with sample figures when nothing has been collected.</figcaption>
 </figure>
-<p><strong>Performance</strong> shows followers, growth and activity for each profile. It has
-three tabs: <strong>Activity</strong>, <strong>History</strong> and <strong>Report</strong>. It refreshes every 60
-seconds, and <strong>Collect now</strong> gathers fresh numbers. See
+<p><strong>Performance</strong> shows how the period went. Pick 30 days, 90 days or 12
+months, a day, week or month grain, and all accounts or one. The chart draws
+impressions, engagement or followers, and Compare adds the previous period as
+a dashed line. Six figures sit under it: followers, engagement, clicks,
+reach, posts and click rate. A figure that was not collected says &quot;Not
+collected yet&quot;. Engagement opens the rate by platform or by type. Three cards
+name the top post, the best time to post, and where the impressions landed.
+<strong>Details</strong> holds activity per profile, follower health, LinkedIn pages, the
+HTML report and <strong>Collect now</strong>. The screen refreshes every 60 seconds. The
+trend, the engagement chart and the charts inside Details each have
+<strong>Export</strong>, which saves a PNG or a CSV. With no readings of its own, the
+screen shows sample figures and a Sample tag. See
 <a href="/docs/how-to/measure/analytics/">Collect and read your analytics</a>.</p>
 <h2 id="this-computer">This computer</h2><p>Open This computer from its row on Home's Fleet card, or from the warning line
 above the duty switch. It shows whether this computer is on duty, the
@@ -1040,7 +1060,7 @@ See <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first m
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 6, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-desktop-app.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

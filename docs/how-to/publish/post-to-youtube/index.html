@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="true" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul">
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -869,7 +875,8 @@ Studio opens, not shortened. <code>&lt;</code> and <code>&gt;</code> are refused
 <p>Once the file is attached, Studio has already saved the upload as
 private, including during a dry fire through Google Chrome or a walk
 that later stops. Delete that draft in YouTube Studio if you do not want
-it. Blowhorn records that leftover draft for the row on this computer.
+it.</p>
+<p>Blowhorn records that leftover draft for the row on this computer.
 A later post of the same row (the same file, channel, title, description
 and visibility) is held, and the file is not attached again. The run
 summary for that hold says &quot;held (Studio draft to resolve)&quot;. A hold for
@@ -904,14 +911,14 @@ been live-verified, the same row is sent as a resumable upload under
 your own OAuth client. The file goes in chunks (8 MiB by default, in
 256 KiB units). If the connection drops, the next run of the same row
 (same file, channel and metadata) resumes from the last byte YouTube
-confirmed, never from a byte it did not. After six failures in a row
-with no progress (with exponential backoff capped at 64 seconds), the
-row is held and the session is kept for the next run. If the last chunk
-went out and nothing could be read after it, the activity is recorded as
-sent, outcome not read, and is not blindly retried. A quota,
-<code>uploadLimitExceeded</code>, rate-limit or 429 answer holds the row instead of
-failing it, and stops further Data API work for the rest of the run.
-This path has not been live-checked.</p>
+confirmed, never from a byte it did not.</p>
+<p>After six failures in a row with no progress (with exponential backoff
+capped at 64 seconds), the row is held and the session is kept for the
+next run. If the last chunk went out and nothing could be read after it,
+the activity is recorded as sent, outcome not read, and is not blindly
+retried. A quota, <code>uploadLimitExceeded</code>, rate-limit or 429 answer holds
+the row instead of failing it, and stops further Data API work for the
+rest of the run. This path has not been live-checked.</p>
 <p>On the Data API path no Visibility page is walked. The visibility is
 sent with the upload and read back from YouTube's answer; a different
 visibility, or none, is reported but does not undo the upload, which
@@ -1085,20 +1092,21 @@ recorded as done.</p>
 <p>Each profile may send 10 comments, 10 replies and 20 likes a day, and
 may publish 2 Posts-tab posts and make 5 subscribes. Those ceilings are
 Blowhorn's own. YouTube publishes no daily count for any of them (read
-2026-11-24; the pages are on the
-<a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">YouTube reference</a>).
+2026-11-24; the pages are on the <a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">YouTube
+reference</a>).
 They are not the Risk Profile ceilings Posture uses, and they are not
-the Data API project quota. A dry run counts its planned rows against
-those ceilings for the rest of the same run, so it holds what the real
-run would; it does not stamp the activity. With a Data API consent
-these go through the API; without one they go through the signed-in
-watch page. A Data API quota, rate-limit or 429 answer holds the row
-and stops further API work for the rest of the run. The project's quota
-budget is shared by every profile in the run, because the quota belongs
-to your API project, not to one profile. Posture does not set that
-budget. Set <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code> and
-<code>BLOWHORN_YOUTUBE_API_DAILY_UNITS</code> if you want a count before the API
-answers. Google gives <code>videos.insert</code> its own bucket of 100 calls a
+the Data API project quota.</p>
+<p>A dry run counts its planned rows against those ceilings for the rest of
+the same run, so it holds what the real run would; it does not stamp the
+activity. With a Data API consent these go through the API; without one
+they go through the signed-in watch page. A Data API quota, rate-limit
+or 429 answer holds the row and stops further API work for the rest of
+the run.</p>
+<p>The project's quota budget is shared by every profile in the run,
+because the quota belongs to your API project, not to one profile.
+Posture does not set that budget. Set <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code>
+and <code>BLOWHORN_YOUTUBE_API_DAILY_UNITS</code> if you want a count before the
+API answers. Google gives <code>videos.insert</code> its own bucket of 100 calls a
 day, separate from the 10,000 units for other methods (quota calculator,
 read 2026-11-24). Blowhorn's configured unit pool does not split that
 bucket out, and it does not hard-code either number.</p>
@@ -1183,7 +1191,7 @@ the HTML report.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/post-to-youtube.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

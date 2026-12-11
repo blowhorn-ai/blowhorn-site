@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -773,7 +779,8 @@ of its entry, so an email address is never sent in its place.</p>
 <p>Some mappings cannot be sent at all: a Chrome folder name that contains <code>/</code>,
 <code>\</code>, <code>:</code>, <code>@</code> or a control character (DEL included), is <code>.</code> or <code>..</code>, or is only
 spaces; a profile with no id that can be sent; the same mapping twice; more
-than 64 mappings. The list replaces your account's whole list, so sending the
+than 64 mappings.</p>
+<p>The list replaces your account's whole list, so sending the
 rest would remove those from your account, and a later sign-in would then
 remove them from this computer too. So while this computer holds one, nothing
 is sent: not the list, and not the sign-ins either. One <code>Blowhorn:</code> line on
@@ -878,17 +885,18 @@ changed and when its newest mapping was made or changed. Removing a mapping
 with <code>blowhorn chrome unmap</code> is a change, so it wins over an older list.</p>
 <p>A rebuilt mapping takes the Chrome profile's name and account from this
 computer's Chrome. It is not rebuilt when Chrome here no longer has that
-profile, when Chrome now names it differently than the list did, when the
-list does not name the Chrome profile at all, or when another Blowhorn profile already has that Chrome profile here.
-A mapping whose Blowhorn profile is gone is no longer registered, so it is
-named in a <code>Blowhorn:</code> line and dropped, and it never holds the rest. Every
-other one not rebuilt is named in a <code>Blowhorn:</code> line. When any of those cannot
-be rebuilt, the whole read-back is held: the mapping file here is left exactly
-as it was (or absent), and no list and no sign-ins are sent, at that sign-in or
-the next, so your account keeps its copy. Open Chrome so the profile exists,
-or map or unmap here with <code>blowhorn chrome map</code> and <code>blowhorn chrome unmap</code>.
-A rebuilt mapping is for the platforms the list named,
-or the profile's default when it named none.</p>
+profile, when Chrome now names it differently than the list did, when the list
+does not name the Chrome profile at all, or when another Blowhorn profile
+already has that Chrome profile here. A mapping whose Blowhorn profile is gone
+is no longer registered, so it is named in a <code>Blowhorn:</code> line and dropped, and
+it never holds the rest. Every other one not rebuilt is named in a <code>Blowhorn:</code>
+line.</p>
+<p>When any of those cannot be rebuilt, the whole read-back is held: the mapping
+file here is left exactly as it was (or absent), and no list and no sign-ins
+are sent, at that sign-in or the next, so your account keeps its copy. Open
+Chrome so the profile exists, or map or unmap here with <code>blowhorn chrome map</code>
+and <code>blowhorn chrome unmap</code>. A rebuilt mapping is for the platforms the list
+named, or the profile's default when it named none.</p>
 <p>Mappings are compared by Blowhorn profile, Chrome profile and platforms. A
 Blowhorn profile renamed, or a Chrome profile Chrome now names differently, is
 not a difference: the list sent after the read-back carries the names as they
@@ -948,7 +956,7 @@ each mapped Chrome profile holds.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 4, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome-profile-mappings.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

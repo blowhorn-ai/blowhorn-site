@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -802,23 +808,30 @@ only the app's interpreter link.</li>
 the command exits 1. A real run that cannot read the sign-in in the Keychain
 exits 1 as well, and leaves that item in place.</p>
 <p>When the Keychain is turned off for Blowhorn (<code>BLOWHORN_KEYCHAIN=0</code>), the two
-Keychain items are <em>skipped</em>, not failed: the run exits 0 if everything else
-succeeded, and each skipped item says that the Keychain was not checked because it
-is turned off, that an item saved before it was turned off may remain, and the
-command that removes it (<code>security delete-generic-password -s ai.blowhorn.cloud-token -a default</code>
-for the sign-in). A real Keychain error is still a failure.</p>
+Keychain items are <em>skipped</em>, not failed. The run exits 0 if everything else
+succeeded, and each skipped item says that the Keychain was not checked because
+it is turned off, that an item saved before it was turned off may remain, and the
+command that removes it (<code>security delete-generic-password -s ai.blowhorn.cloud-token -a default</code> for the sign-in). A real Keychain error is
+still a failure.</p>
 <p>The sign-in on this computer is removed on every run, with or without <code>--purge</code>:
 the Keychain item, <code>cloud.yaml</code>, the <code>cloud-token</code> file beside it, and the
 guided setup progress (<code>onboarding-progress.json</code>). The next time you open
 Blowhorn it starts as a first run. A signed-in session that actually survived
 is the only case that can pick up a setup you left partway.</p>
-<p>Kept at the end, and named: the store connection file an older version
-wrote (<code>~/.config/blowhorn/store.yaml</code>; Blowhorn no longer reads it), the rest of the app's state
-under <code>~/Library/Application Support/Blowhorn</code> (its preferences, its engine
-record and, for the engine the app carries, that engine's folder <code>home/</code>),
-Blowhorn's own Chrome trees and service sockets (<code>~/.blowhorn</code>), the per-user Library state, the checkout's
-<code>data/cache/</code>, <code>data/accounts/</code> and <code>data/machine/</code> (which hold each account's runtime state on this computer), and
-the scheduler pause file. A <code>data/profiles/</code> folder left by an older version is
+<p>Kept at the end, and named:</p>
+<ul>
+<li>the store connection file an older version
+wrote (<code>~/.config/blowhorn/store.yaml</code>; Blowhorn no longer reads it)</li>
+<li>the rest of the app's state under <code>~/Library/Application Support/Blowhorn</code> (its
+preferences, its engine record and, for the engine the app carries, that
+engine's folder <code>home/</code>)</li>
+<li>Blowhorn's own Chrome trees and service sockets (<code>~/.blowhorn</code>)</li>
+<li>the per-user Library state</li>
+<li>the checkout's <code>data/cache/</code>, <code>data/accounts/</code> and <code>data/machine/</code> (which hold
+each account's runtime state on this computer)</li>
+<li>the scheduler pause file</li>
+</ul>
+<p>A <code>data/profiles/</code> folder left by an older version is
 never named and never touched: your profiles live in your Blowhorn account.</p>
 <p>The checkout itself (for example <code>~/code/blowhorn</code>, with <code>tools/uninstall.sh</code> in it)
 is never removed, under any flag, and the summary names it. Delete that folder
@@ -827,12 +840,12 @@ yourself if you no longer need it. The engine's <code>home/</code> is not a chec
 <p>The summary ends by saying your Blowhorn account was not touched: your
 profiles, content items, schedules and run history live in your account, not on
 this computer, and no flag removes them.</p>
-<h2 id="uninstall-from-the-app">Uninstall from the app</h2><p>In Settings, on the <strong>Background &amp; updates</strong> page, <strong>uninstall Blowhorn…</strong> opens a confirm dialog and quits the
-app; a helper the app leaves behind then runs the same command above,
-once the app is gone (the command refuses while the app is running, so
-the helper waits for it to quit first). It runs the engine the app
-carries, not the <code>blowhorn</code> command on your <code>PATH</code>, so it works for an
-install from the disk image even when that command was never set up.</p>
+<h2 id="uninstall-from-the-app">Uninstall from the app</h2><p>In Settings, on the <strong>Background &amp; updates</strong> page, <strong>uninstall Blowhorn…</strong> opens
+a confirm dialog and quits the app. A helper the app leaves behind then runs the
+same command above, once the app is gone (the command refuses while the app is
+running, so the helper waits for it to quit first). It runs the engine the app
+carries, not the <code>blowhorn</code> command on your <code>PATH</code>, so it works for an install
+from the disk image even when that command was never set up.</p>
 <p>By default your local data stays, exactly as with the plain command.
 Turn on <strong>also remove the local data</strong> in the dialog for the <code>--purge</code>
 scope instead. The shared store is never touched, under either choice.</p>
@@ -939,11 +952,17 @@ the other flags, including <code>--log-dir</code>, go to the native command unch
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <h2 id="when-it-refuses">When it refuses</h2><p>The real run removes nothing while any of these is running, and names it (a
-dry run names them too, above its preview): a scheduler tick, a pass of the background service, a run
-holding the extension bridge, the desktop app (yours, or another macOS
-user's on this Mac: <code>/Applications/Blowhorn.app</code> is one app for every user),
-another macOS user's background service (it runs from the same app),
-or run records still waiting in the local spool for your account. Send those records first:</p>
+dry run names them too, above its preview):</p>
+<ul>
+<li>a scheduler tick</li>
+<li>a pass of the background service</li>
+<li>a run holding the extension bridge</li>
+<li>the desktop app (yours, or another macOS
+user's on this Mac: <code>/Applications/Blowhorn.app</code> is one app for every user)</li>
+<li>another macOS user's background service (it runs from the same app)</li>
+<li>or run records still waiting in the local spool for your account</li>
+</ul>
+<p>Send those records first:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1018,7 +1037,7 @@ keeps the sign-in you already have.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/manage/uninstall.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

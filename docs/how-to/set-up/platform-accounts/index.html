@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -721,11 +727,16 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>One section per platform. LinkedIn, X, and Reddit sign in by hand in your
-Google Chrome; Bluesky takes a handle and an app password; GitHub takes a token;
-Hacker News takes a username and password, or a confirmed Chrome session;
-Slack takes a captured session; YouTube takes a Chrome sign-in, the
-channel's address and, for analytics and the Data API, your own OAuth consent.</p>
+</details><p>One section per platform.</p>
+<ul>
+<li>LinkedIn, X, and Reddit sign in by hand in your Google Chrome.</li>
+<li>Bluesky takes a handle and an app password.</li>
+<li>GitHub takes a token.</li>
+<li>Hacker News takes a username and password, or a confirmed Chrome session.</li>
+<li>Slack takes a captured session.</li>
+<li>YouTube takes a Chrome sign-in, the channel's address and, for analytics
+and the Data API, your own OAuth consent.</li>
+</ul>
 <p>Do the mapping first
 (<a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a>):
 every browser sign-in below opens in the profile's mapped Chrome.</p>
@@ -742,7 +753,7 @@ the account is the <code>id</code>.</p>
 <p>When nobody is signed in on LinkedIn, X, Reddit or Hacker News, Blowhorn
 signs in first, the way that platform's activities always have (with the
 login the profile stores, or by waiting for you when the run is not
-headless), and then makes the same check on whoever is signed in. It never
+headless). Then it makes the same check on whoever is signed in. It never
 acts before that check passes.</p>
 <p>It also stops when it cannot tell who is signed in (the sign-in did not
 take, a challenge is in the way, or the page names no single account), and
@@ -774,17 +785,23 @@ tab. Pick the Google Chrome profile on the left and find LinkedIn on the right. 
 <strong>Set up</strong>: it says which Chrome profile to use (&quot;Open the Work Chrome profile and
 sign in to LinkedIn there&quot;). Choose <strong>Open in Chrome</strong> to open that Chrome profile on
 LinkedIn's sign-in page, sign in there, then choose <strong>Discover</strong> at the top of the
-list. Once Blowhorn sees the sign-in, it records it as the profile's account in your
+list.</p>
+<p>Once Blowhorn sees the sign-in, it records it as the profile's account in your
 Blowhorn account, and the row says it found you signed in. Home's <strong>Connect an account</strong>
 button opens the same steps for your own profile. The set-up steps hold only that
 guidance and <strong>Open in Chrome</strong>: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
 username and password is set up from Terminal only (below).</p>
 <p><strong>Discover</strong> reads <strong>Checking…</strong> while Blowhorn reads your Chrome
-profiles, then says what it found: the platforms it found in each Chrome
+profiles, then says what it found:</p>
+<ul>
+<li>the platforms it found in each Chrome
 profile, which are new since your last check and which are no longer
-signed in (Blowhorn then marks that account disconnected), <strong>Nothing new
-found</strong>, or why it couldn't read Chrome. Setup's Confirm troops step and the <strong>Browser</strong> tab of any profile answer the
+signed in (Blowhorn then marks that account disconnected)</li>
+<li><strong>Nothing new found</strong></li>
+<li>or why it couldn't read Chrome</li>
+</ul>
+<p>Setup's Confirm troops step and the <strong>Browser</strong> tab of any profile answer the
 same way. Chrome saves a new sign-in to disk
 about 30 seconds after you sign in, so if you signed in a moment ago and
 see <strong>Nothing new found</strong>, wait a little and check again.</p>
@@ -829,16 +846,17 @@ the automated login is attempted; the manual fallback is skipped. A
 CAPTCHA or second-factor challenge always hands back to you: unattended
 runs never wait for a person.</p>
 <p>LinkedIn, X, Reddit and Hacker News can also work from a <strong>confirmed
-Chrome session</strong> instead of a stored password or typed username: when
+Chrome session</strong> instead of a stored password or typed username. When
 setup's Confirm step found you signed in to one of them in a Chrome
 profile and you confirmed it, the profile holds a session key naming that
 Chrome profile (<code>LI_CHROME_SESSION</code>, <code>X_CHROME_SESSION</code>,
 <code>RDDT_CHROME_SESSION</code>, <code>HN_CHROME_SESSION</code>), and runs use the session in
-the mapped Chrome profile. Setup does not ask for your username: the
-session is the account, and a background session check reads the account
-name off the signed-in page and records it when the profile has none yet.
-If that session signs out, sign in again in Chrome; there is no password
-for Blowhorn to fall back to unless you store one too.</p>
+the mapped Chrome profile.</p>
+<p>Setup does not ask for your username: the session is the account, and a
+background session check reads the account name off the signed-in page and
+records it when the profile has none yet. If that session signs out, sign in
+again in Chrome; there is no password for Blowhorn to fall back to unless you
+store one too.</p>
 <h3 id="record-your-linkedin-page">Record your LinkedIn page</h3><p>Blowhorn finds your LinkedIn sign-in, which is an email, never your
 <code>/in/</code> name. Without that name it cannot tell your own posts from anyone
 else's, so it skips any <code>Amplify</code> row on LinkedIn for the profile and says
@@ -1149,7 +1167,8 @@ answer on 127.0.0.1, then stores <code>YT_OAUTH_REFRESH_TOKEN</code> and
 <code>YT_OAUTH_SCOPES</code> in the profile's YouTube credential, with the client
 from step 3 when it came from the environment. If you refuse, close the
 page or let the five minutes pass, nothing is stored; run the command
-again. If your Blowhorn account does not accept YouTube connections yet,
+again.</p>
+<p>If your Blowhorn account does not accept YouTube connections yet,
 the summary says so and nothing is stored, and running the command again
 does not help until it does. In the rare case Blowhorn also cannot remove
 the credential it saved for that account, the summary names that
@@ -1247,7 +1266,7 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 6, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

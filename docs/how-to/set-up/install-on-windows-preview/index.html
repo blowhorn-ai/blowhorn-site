@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -748,10 +754,12 @@ to:</p>
 administrator password. Windows SmartScreen shows &quot;Windows protected
 your PC&quot;, because the preview is signed with our own preview certificate
 (<code>CN=Blowhorn Preview</code>), not yet with a publisher certificate. Choose
-<strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<strong>More info</strong>: it shows &quot;Publisher: Unknown publisher&quot; for the preview,
+which is expected. Then choose <strong>Run anyway</strong>.</p>
 </li>
 <li>
-<p>Open <strong>Blowhorn</strong> from the Start menu.</p>
+<p>The installer opens Blowhorn when it finishes. Later, open <strong>Blowhorn</strong>
+from the Start menu.</p>
 </li>
 </ol>
 <p>The app is installed in <code>%LOCALAPPDATA%\Programs\blowhorn-desktop</code> (for
@@ -846,17 +854,22 @@ your own signed-in Chrome.</p>
 </li>
 <li>
 <p>More of what the app's screens read and write, which earlier previews
-refused with &quot;not available on Windows yet&quot;: the suggested Chrome
-connections (<code>blowhorn chrome suggest</code>), the extension mode
-(<code>blowhorn chrome extension-mode</code>), the Chrome profiles you mark as not in use
-(<code>blowhorn chrome remember</code>), what a dropped link is
-(<code>blowhorn classify-url</code>), your Google Drive connections
-(<code>blowhorn storage</code>), the Profiles screen's read (<code>blowhorn profile status</code>,
-without <code>--check-sessions</code>), checking a Bluesky app password or GitHub token
-(<code>blowhorn profile verify</code>), the starter schedule
-(<code>blowhorn schedule bootstrap</code>), and the saved support packages and failure
-reports (<code>blowhorn diagnostics opened</code>, <code>reports</code>, <code>report</code> and <code>spool</code>).
-These were tried on one Windows 11 computer before sign-in; the ones that
+refused with &quot;not available on Windows yet&quot;:</p>
+<ul>
+<li>the suggested Chrome connections (<code>blowhorn chrome suggest</code>)</li>
+<li>the extension mode (<code>blowhorn chrome extension-mode</code>)</li>
+<li>the Chrome profiles you mark as not in use (<code>blowhorn chrome remember</code>)</li>
+<li>what a dropped link is (<code>blowhorn classify-url</code>)</li>
+<li>your Google Drive connections (<code>blowhorn storage</code>)</li>
+<li>the Profiles screen's read (<code>blowhorn profile status</code>, without
+<code>--check-sessions</code>)</li>
+<li>checking a Bluesky app password or GitHub token
+(<code>blowhorn profile verify</code>)</li>
+<li>the starter schedule (<code>blowhorn schedule bootstrap</code>)</li>
+<li>the saved support packages and failure reports
+(<code>blowhorn diagnostics opened</code>, <code>reports</code>, <code>report</code> and <code>spool</code>)</li>
+</ul>
+<p>These were tried on one Windows 11 computer before sign-in; the ones that
 read your account are not yet tried against a real account on Windows.</p>
 </li>
 <li>
@@ -883,39 +896,79 @@ the folder the app's Service tab names in its Logs row. Tried on one
 Windows 11 computer, before sign-in. To read the package back and send it,
 see <a href="#send-a-support-package">Send a support package</a>.</p>
 </li>
+<li>
+<p>Slack as one of your profiles: <code>blowhorn slack send</code>, <code>edit</code>, <code>delete</code> and
+<code>react</code>, and the <code>slack profiles</code> and <code>slack whoami</code> reads. They use the
+Slack sign-in your profile already holds in your Blowhorn account and open
+no browser. Built and tested elsewhere, not yet tried on a real Windows
+computer.</p>
+</li>
+<li>
+<p>The <code>blowhorn</code>, <code>blowhorn-axi</code> and <code>blowhorn-mcp</code> commands in any new
+terminal. When you press <strong>Continue</strong> in setup, the app adds its own folder,
+<code>%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin</code>, to your user
+<code>PATH</code> (never the computer-wide one), and keeps it there on every start.
+Terminals already open keep their old <code>PATH</code>: open a new one. Removing the
+app takes the folder off your <code>PATH</code> again. <code>npx blowhorn-axi</code> finds the
+same <code>blowhorn-axi.exe</code>, with or without the <code>PATH</code> entry. Built and tested
+elsewhere, not yet tried on a real Windows computer.</p>
+</li>
 </ul>
 <h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
-<li>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
+<li>
+<p>Capturing a Slack sign-in for a profile (<code>blowhorn profile auth --platform slack</code>): it opens Chrome, so it waits on the Chrome extension below. Capture
+it on macOS; the Windows app then uses it.</p>
+</li>
+<li>
+<p>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
 Windows engine does not answer says so plainly, points you to
-<code>blowhorn --help</code> for the ones it does, and changes nothing.</li>
-<li>The background service that runs your schedule when you sign in to Windows:
+<code>blowhorn --help</code> for the ones it does, and changes nothing.</p>
+</li>
+<li>
+<p>The background service that runs your schedule when you sign in to Windows:
 the app sets it up the first time it starts and it runs a pass, but the only
 scheduled command a Windows computer can run so far is <code>report</code>. A schedule
 row for any other command is left for another computer to run, and
 <code>blowhorn schedule why</code> says so. Nobody has yet watched it start at a real
-sign-in.</li>
-<li>The Chrome extension doing anything with the app. The app registers the
-connection for your user when it starts, Chrome starts it, and
-<code>blowhorn chrome map</code> opens the connect page, but finishing the pairing and
-acting on a page have not been tried on Windows yet. The app cannot yet tell
-whether the extension is connected (<code>blowhorn chrome extension-status</code> is
-not available on Windows yet), so setup does not show it.</li>
-<li>From the app on Windows, these are not available yet: the first-run setup
-step (<code>blowhorn setup</code>), finding the accounts signed in to your Chrome
-profiles and confirming them (<code>blowhorn chrome discover</code> and
-<code>chrome confirm</code>), installing the extension in every Chrome profile and
-turning it on in one (<code>chrome extension-install --all-profiles</code>,
-<code>chrome extension-enable</code>), opening a profile's Chrome window
-(<code>chrome open-profile</code>, <code>chrome create-profile</code>), the front tab
-(<code>chrome active-tab</code>), stopping every computer (<code>blowhorn stop --all</code>),
-checking sign-ins (<code>blowhorn profile status --check-sessions</code>), signing in
-to a platform (<code>blowhorn profile auth</code>), collecting analytics, and a dry run
-of a post (<code>blowhorn post --dry-run</code>).</li>
-<li>The tray icon, notifications and every screen after sign-in: nobody has yet
-checked them on a real Windows computer. Tell us what you see.</li>
-<li><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
-yet. See <a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</li>
-<li>Windows Store packaging and a publisher-signed installer.</li>
+sign-in.</p>
+</li>
+<li>
+<p>A live connection and page action through the Chrome extension have not
+been verified on Windows. The app registers the native host for your user,
+and <code>blowhorn chrome map</code> opens the connect page. Check <code>blowhorn chrome --help</code>
+on your installed build before using <code>extension-status</code>, <code>discover</code> or
+<code>create-profile</code>: those commands are not in every preview. An answered
+hello from <code>extension-status</code> confirms the extension and host can talk; a
+manifest or registration by itself does not. See
+<a href="/docs/how-to/troubleshoot/extension-connection/#windows-preview">Windows extension troubleshooting</a>.</p>
+</li>
+<li>
+<p>From the app on Windows, these are not available yet:</p>
+<ul>
+<li>the first-run setup step (<code>blowhorn setup</code>)</li>
+<li>confirming the accounts in your Chrome profiles (<code>chrome confirm</code>)</li>
+<li>installing the extension in every Chrome profile and turning it on in
+one (<code>chrome extension-install --all-profiles</code>, <code>chrome extension-enable</code>)</li>
+<li>opening a profile's Chrome window (<code>chrome open-profile</code>)</li>
+<li>the front tab (<code>chrome active-tab</code>)</li>
+<li>stopping every computer (<code>blowhorn stop --all</code>)</li>
+<li>checking sign-ins (<code>blowhorn profile status --check-sessions</code>)</li>
+<li>signing in to a platform (<code>blowhorn profile auth</code>)</li>
+<li>collecting analytics</li>
+<li>a dry run of a post (<code>blowhorn post --dry-run</code>)</li>
+</ul>
+</li>
+<li>
+<p>The tray icon, notifications and every screen after sign-in: nobody has yet
+checked them on a real Windows computer. Tell us what you see.</p>
+</li>
+<li>
+<p><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
+yet. See <a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</p>
+</li>
+<li>
+<p>Windows Store packaging and a publisher-signed installer.</p>
+</li>
 </ul>
 <h2 id="send-a-support-package">Send a support package</h2><p>A support package is read and approved by you before anything leaves your
 computer. <a href="/docs/reference/support-packages/">Reviewed support packages</a>
@@ -1026,9 +1079,14 @@ stopped when you sign in again.</strong> (On macOS a stop lasts until your next
 sign-in.) <code>blowhorn service status</code> then says it was stopped by you, which is
 not a failure. <code>blowhorn service start</code>, or opening Blowhorn again, turns it
 back on. <code>blowhorn service uninstall</code> removes the task altogether.</p>
-<h2 id="update-and-remove">Update and remove</h2><p>To update, download the newer installer from the
-<a href="https://blowhorn.ai/download/">download page</a> and run it over the old one;
-your data stays in your Blowhorn account. The app keeps its own settings on
+<h2 id="update-and-remove">Update and remove</h2><p>To update, quit Blowhorn from its tray icon, download the newer installer
+from the <a href="https://blowhorn.ai/download/">download page</a> and run it over the
+old one; your data stays in your Blowhorn account. If Blowhorn is still open,
+the installer waits at &quot;Installing, please wait...&quot; and opens a second,
+small dialog, &quot;Blowhorn is running. Click OK to close it. If it doesn't close,
+try closing it manually.&quot;, that can sit
+behind the progress window. Choose <strong>OK</strong> and the install carries on. The
+installer reopens Blowhorn when it is done. The app keeps its own settings on
 this computer in <code>%APPDATA%\Blowhorn</code> (for example
 <code>C:\Users\me\AppData\Roaming\Blowhorn</code>). Earlier previews kept them in
 <code>%APPDATA%\Blowhorn Dev</code>: the first time a newer preview opens, it copies them
@@ -1049,7 +1107,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 7, 2026
+  Last modified December 11, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

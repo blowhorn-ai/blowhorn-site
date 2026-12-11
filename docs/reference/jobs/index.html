@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.4c06da26b401e4ffb344b8fe5cf9202f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.a6e2d53a40596471b92d5ecb0f582c05.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -295,7 +295,9 @@
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docshow-topublish-li">
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
-      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
     <a href="/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
@@ -474,6 +476,8 @@
     <a href="/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliaccept"><span class="">accept</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclianalytics-li">
     <a href="/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliapprovals-li">
+    <a href="/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliapprovals"><span class="">approvals</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliauth-li">
     <a href="/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliauth"><span class="">auth</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclichrome-li">
@@ -630,6 +634,8 @@
     <a href="/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1027-li">
     <a href="/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceapi-li">
     <a href="/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsreferenceapi"><span class="">API reference</span></a>
   </li>
@@ -704,6 +710,8 @@
   <ul>
     <li><a href="#the-activity">The activity</a></li>
     <li><a href="#param-values">Param values</a></li>
+    <li><a href="#schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</a></li>
+    <li><a href="#dry-runs-cancelled-schedules-and-a-content-item-target">Dry runs, cancelled schedules and a content item target</a></li>
     <li><a href="#recurrence">Recurrence</a></li>
     <li><a href="#driver-mode">Driver mode</a></li>
     <li><a href="#risk-profile">Risk Profile</a></li>
@@ -758,13 +766,16 @@ and an activity whose lease lapsed is reclaimable by the next pass.</p>
 <p><code>blowhorn schedule list</code> shows each activity and whether it is due.
 <code>blowhorn schedule get</code> returns one activity with all fields.
 <code>blowhorn schedule upsert</code> creates or updates an activity from a JSON
-payload (<code>--activity</code> names the activity; <code>--expected-fingerprint</code> rejects the
-write when the activity changed underneath you). An update that gives a
+payload (<code>--activity</code> names the activity; a new activity's number is
+assigned by your Blowhorn account and printed when the create lands; <code>--expected-fingerprint</code> rejects the
+write when the activity changed underneath you).</p>
+<p>An update that gives a
 completed or failed activity a new <code>Next Run At</code>, or changes its <code>Run At</code>,
 schedules it again on the same activity: <code>Status</code> becomes <code>scheduled</code> and
 <code>Retry Count</code> 0, so it gets its full <code>Max Retries</code> again, and its last run
 and last error are kept. Raising <code>Max Retries</code> alone does not (see
-<a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a>). <code>blowhorn schedule delete</code>
+<a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a>).</p>
+<p><code>blowhorn schedule delete</code>
 removes an activity by number. <code>blowhorn schedule validate</code> checks every activity
 against the schema and names every reason one fails; an activity whose command
 cannot be scheduled is named once, for its command. <code>blowhorn schedule bootstrap</code> previews or writes a
@@ -772,8 +783,43 @@ starter set. <code>blowhorn schedule trigger-now</code> forces one activity to r
 immediately instead of waiting for the pass. A Risk Profile hold, including
 while a profile is warming up, keeps that run from starting until you confirm
 or pass <code>--ignore-risk</code>. A limit the platform publishes still applies.</p>
-<h2 id="param-values">Param values</h2><p>A param whose type the activity catalog fixes is refused when it does not parse, with the same wording on every surface. An integer param (<code>limit</code>, <code>lookback</code>, <code>older_than</code>, <code>sample</code>) must be a whole number, and a boolean param (<code>headless</code>, <code>headed</code>, <code>verbose</code>, <code>apply</code>, and the reconcile flag) must be true or false (<code>1</code>, <code>true</code>, <code>yes</code>, <code>on</code>, <code>y</code>, and their false counterparts). <code>blowhorn schedule upsert</code>, the MCP <code>schedule_upsert</code> tool, and the desktop editor all refuse the write, so a typo like <code>limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass skips it, and <code>schedule list</code> and <code>schedule why</code> name the bad param, until a corrected upsert replaces it. An empty param value is absent, and the run takes the flag's default.</p>
+<h2 id="param-values">Param values</h2><p>A param whose type the activity catalog fixes is refused when it does not parse, with the same wording on every surface. An integer param (<code>limit</code>, <code>lookback</code>, <code>older_than</code>, <code>sample</code>) must be a whole number, and a boolean param (<code>headless</code>, <code>headed</code>, <code>verbose</code>, <code>apply</code>, and the reconcile flag) must be true or false (<code>1</code>, <code>true</code>, <code>yes</code>, <code>on</code>, <code>y</code>, and their false counterparts).</p>
+<p><code>blowhorn schedule upsert</code>, the MCP <code>schedule_upsert</code> tool, and the desktop editor all refuse the write, so a typo like <code>limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass never runs it, and <code>schedule list</code> and <code>schedule why</code> name the bad param, until a corrected upsert replaces it.</p>
+<p>When such an activity falls due, the pass claims it only to record why in your Blowhorn account: its last outcome reads failed, with <code>Blowhorn cannot run this schedule:</code> and the reasons as its last error, so whoever made the schedule sees the cause there too. An empty param value is absent, and the run takes the flag's default.</p>
 <p>A new write must also carry every param the activity catalog marks required for its command (<code>follow</code> needs <code>target</code>, for example). <code>blowhorn schedule upsert</code>, the MCP <code>schedule_upsert</code> tool, and the desktop editor refuse a write without one in the same words, for example <code>Missing param “target” for command “follow”: an unattended run cannot do without it</code>, because a scheduled run has no one to ask and would fail every time. The rule applies to new writes only: an activity stored before it still loads and runs.</p>
+<h2 id="schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</h2><p>Your Blowhorn account numbers every schedule (<code>params.rowNumber</code>). A schedule
+that reaches the pass with no number, or two live schedules that share one,
+never fail the whole list: the other activities still run. Such a schedule
+is never run. When it falls due, the pass claims it to record why in your
+Blowhorn account, as above, naming it by its name and id.</p>
+<h2 id="dry-runs-cancelled-schedules-and-a-content-item-target">Dry runs, cancelled schedules and a content item target</h2>
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Schedule field</span></th>
+      <th scope="col" class="table-desc">What the pass does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code>dryRun</code> true</span></td>
+      <td class="table-desc">Runs the activity with <code>--dry-run</code>: it rehearses, writes its run record, and never posts or acts on a platform. An activity that reaches Hacker News, whose dry run still signs in, is held and never claimed</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>status</code> <code>cancelled</code></span></td>
+      <td class="table-desc">Never due and never claimed, <code>trigger-now</code> included, until it is set to <code>scheduled</code> or <code>pending</code> again</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>targetType</code> <code>content_item</code> with a <code>targetId</code></span></td>
+      <td class="table-desc">A <code>post</code> activity posts that one content item and no other item of its queue; any other activity ignores the target</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>A run that wrote its run record releases its claim with the record's event
+(<code>outcomeEventId</code>), so your Blowhorn account links the schedule's last outcome to the
+run's detail.</p>
 <h2 id="recurrence">Recurrence</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -821,37 +867,41 @@ default, which is the extension. Naming <code>extension</code>, <code>cdp</code>
 job, outranking your account setting; a tick forced to <code>extension</code> with
 <code>--chrome-launch</code> keeps that mode. A job pinned to a driver that
 cannot do the work is refused by name before anything opens.</p>
-<h2 id="risk-profile">Risk Profile</h2><p>An activity may carry its own Risk Profile: set the <code>Risk Profile</code>
+<h2 id="risk-profile">Risk Profile</h2><p>An activity may carry its own Risk Profile. Set the <code>Risk Profile</code>
 column to <code>cautious</code>, <code>standard</code> or <code>brisk</code> (or write
-<code>risk_profile=cautious</code> in its Params), and that activity runs that
+<code>risk_profile=cautious</code> in its Params; your Blowhorn account stores it as the
+schedule's <code>posture</code>), and that activity runs that
 preset end to end (pace, caps, quiet hours and the pause after a
-sign-in challenge) while the same profile on the same platform runs
+sign-in challenge). The same profile on the same platform runs
 its usual preset everywhere else. Leave it blank and the activity
 inherits the profile's preset, exactly as before. A hold or a run
 report names the source as <code>schedule</code> when the activity's own setting
 decided it. <code>blowhorn schedule list</code> shows each activity's own setting,
-the preset it effectively runs and where that preset came from. The
-app's activity editor and the <strong>Rules</strong> row of the item's details dialog show the same column as <strong>rules of
-engagement</strong>, with <code>cautious</code> as Safety on, <code>standard</code> as Weapons tight
-and <code>brisk</code> as Weapons free; the stored value does not change.</p>
+the preset it effectively runs and where that preset came from.</p>
+<p>The app's activity editor and the <strong>Rules</strong> row of the item's details dialog
+show the same column as <strong>rules of engagement</strong>, with <code>cautious</code> as Safety on,
+<code>standard</code> as Weapons tight and <code>brisk</code> as Weapons free; the stored value does
+not change.</p>
 <p>The activity's own setting is kept as set, looser than the profile's or
 the platform's choice or not; it is never pulled back to the Posture
 page. Only the warm-up and a limit the platform itself publishes stand
-above it. <code>blowhorn schedule get &lt;activity&gt; --json</code> carries
+above it.</p>
+<p><code>blowhorn schedule get &lt;activity&gt; --json</code> carries
 <code>published_limits</code>: each limit the platform publishes on the activity's
 action (count, window, the platform's page and the day it was read), and
-<code>above</code>, the presets whose cap for that profile would go past it. A cap
-that would go past one is cut to it, and the tick prints
-<code>Activity N: the brisk setting would allow … so this stops at …</code>. An
-activity whose published window is already full is held as
-<code>held by X's published limit (…)</code>, a <code>trigger-now</code> included. <code>--ignore-risk</code>
-passes the other Posture checks for that one run and still stops at the
-platform's own limit. The limits themselves
-are listed under
-<a href="/docs/how-to/settings/choose-your-rules-of-engagement/#a-limit-the-platform-publishes-is-the-one-hard-stop">A limit the platform publishes is the one hard stop</a>.</p>
+<code>above</code>, the presets whose cap for that profile would go past it.</p>
+<p>A cap that would go past one is cut to it, and the tick prints <code>Activity N: the brisk setting would allow … so this stops at …</code>. An activity whose
+published window is already full is held as <code>held by X's published limit (…)</code>,
+a <code>trigger-now</code> included. <code>--ignore-risk</code> passes the other Posture checks for
+that one run and still stops at the platform's own limit. The limits
+themselves are listed under <a href="/docs/how-to/settings/choose-your-rules-of-engagement/#a-limit-the-platform-publishes-is-the-one-hard-stop">A limit the platform publishes is the one hard
+stop</a>.</p>
 <h2 id="visibility">Visibility</h2><p>An activity may carry its own visibility: write <code>visibility=private</code>
 in its Params and that activity's completed runs stay inside your org,
-never appearing in the public activity feed on blowhorn.ai. Leave the
+never appearing in the public activity feed on blowhorn.ai. Your Blowhorn account
+stores it as the schedule's <code>visibility</code> (<code>public</code>, <code>org</code> or <code>private</code>);
+<code>org</code> keeps runs off the public feed as <code>private</code> does.</p>
+<p>Leave the
 entry out, or set it to <code>public</code>, and the activity follows your
 account's <a href="/docs/how-to/settings/share-activity/">Share my activity publicly</a>
 setting. The account setting still wins: with it off, nothing from any
@@ -906,7 +956,7 @@ exactly what they said.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 25, 2026
+  Last modified December 9, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/jobs.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -941,6 +991,8 @@ exactly what they said.</p>
   <ul>
     <li><a href="#the-activity">The activity</a></li>
     <li><a href="#param-values">Param values</a></li>
+    <li><a href="#schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</a></li>
+    <li><a href="#dry-runs-cancelled-schedules-and-a-content-item-target">Dry runs, cancelled schedules and a content item target</a></li>
     <li><a href="#recurrence">Recurrence</a></li>
     <li><a href="#driver-mode">Driver mode</a></li>
     <li><a href="#risk-profile">Risk Profile</a></li>
