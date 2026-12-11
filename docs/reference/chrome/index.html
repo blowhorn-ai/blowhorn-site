@@ -40,7 +40,7 @@
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" as="style" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
 <link href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" rel="stylesheet" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.313388d565e7d033974399856829693b6c06dd225c8eacfb27128274d1f56605.css" integrity="sha384-7npznLLc7KIzTceSig0bHmrfuGXdsXSl7l3lMTMDYKDnvhq7MPS016Ubl2Mw2pzX">
+<link rel="stylesheet" href="/css/site.min.e597babfc0cfa86f0d79cf386447b3b31ff8094d75826b1026891d59389f16a0.css" integrity="sha384-TazEu40O2aQS85mf4X/c5oxtm2ofReLqinEBBXVi5yi/MdjRUQpEBAdOd/HeZFKY">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.7c2331cf49139c755417aa8ecfafdade.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.5027cc9a1deed4c78839c00b39ed276e.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1552,8 +1552,17 @@ real input. That is what lets X posting, threads, replies and X credential
 sign-in run under the extension in background mode: X's editor and sign-in
 form read their own input handling, which a written field value never
 reaches. In classic mode typing writes the field's value or text with no
-input event, and those X flows refuse by name there. Clearing a field
-before typing stays a page-side clear in both modes.</p>
+input event, and those X flows refuse by name there.</p>
+<p>Background typing also reaches editors that keep their text in paragraphs or
+formatted spans, and text of several lines. Classic typing refuses such an
+editor, because writing its text would remove those elements.</p>
+<p>Clearing a field follows the input row as well. In background mode it is a
+select-all and a Backspace through the debugger, so an editor that keeps its
+own copy of the text empties that copy too. A field that is already empty gets
+no key. A field that holds text but does not take focus is refused
+(<code>not_focused</code>) before any key is sent, and one that still holds text
+afterwards fails <code>not_cleared</code>. In classic mode, and with an extension too old
+for this, the field's value or text is removed by the extension's page script.</p>
 <p>A single key press (Enter to send a comment, Escape to close a dialog, a
 select-all before replacing a post's text) follows the input row too. In
 background mode it is a real key through the debugger, so a select-all
@@ -1635,7 +1644,11 @@ whether any bridge socket answered at all and <code>detail</code> naming why. It
 lock, the same lock <code>blowhorn chrome extension-status</code> writes.</p>
 <h2 id="blowhorn-chrome-extension-status"><code>blowhorn chrome extension-status</code></h2><p>Whether the extension is installed, which version answers, and whether
 it says connected. A version older than the run needs is the
-<code>extension_outdated</code> refusal above.</p>
+<code>extension_outdated</code> refusal above. On Windows, when the bridge socket is
+missing and the command confirms the extension is absent from the checked
+Chrome profiles, it may point you to the Chrome Web Store. Add Blowhorn in
+the Google Chrome profile you use. Reloading Chrome does not add the extension.
+The command checks per-user install routes, not every computer-wide policy.</p>
 <p>It also reads each Chrome profile's <code>Secure Preferences</code>, then
 <code>Preferences</code>, under the Chrome data directory for the extension's entry,
 and lists every profile whose entry came from the Chrome Web Store
@@ -1849,7 +1862,10 @@ asked to open exits 1.</p>
 </figure>
 <p>The survey behind setup's Confirm troops step: for every Chrome profile,
 who it is and which platform accounts it holds, with nothing applied.
-It reads only this allowlist, and nothing else in Chrome's directory:</p>
+On Windows, if Google Chrome is installed but has never opened at its default
+data location, <code>blowhorn chrome discover --local</code> returns an empty profile list.
+Open Google Chrome once, then run discovery again.</p>
+<p>It reads only this allowlist, and nothing else in Chrome's directory:</p>
 <ul>
 <li><code>Local State</code> and each profile's <code>Preferences</code>: the profile's
 directory, display name and Google account identity fields (<code>name</code>,
