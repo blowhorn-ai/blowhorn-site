@@ -1,0 +1,1241 @@
+<!DOCTYPE html><html lang="en" data-theme="reveille">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      (function () {
+        var allowed = ["signal","reveille","refresh"], param = "theme", q = null, i;
+        try { q = new URLSearchParams(window.location.search).get(param); } catch (e) {}
+        if (!q) return;
+        for (i = 0; i < allowed.length; i++) {
+          if (allowed[i] === q) {
+            document.documentElement.setAttribute('data-theme', q);
+            return;
+          }
+        }
+      })();
+    </script>
+<title>Install the Windows preview: Blowhorn</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Install, update and remove the early Blowhorn build for Windows, and what it does and does not do yet.">
+    <link rel="canonical" href="/pr-preview/pr-1010/docs/how-to/set-up/install-on-windows-preview/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Blowhorn">
+    <meta property="og:title" content="Install the Windows preview: Blowhorn">
+    <meta property="og:description" content="Install, update and remove the early Blowhorn build for Windows, and what it does and does not do yet.">
+    <meta property="og:url" content="/pr-preview/pr-1010/docs/how-to/set-up/install-on-windows-preview/">
+    <meta property="og:image" content="/pr-preview/pr-1010/assets/brand/marketing/blowhorn-og-1200x630.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@blowhorn_ai">
+    <meta name="twitter:title" content="Install the Windows preview: Blowhorn">
+    <meta name="twitter:description" content="Install, update and remove the early Blowhorn build for Windows, and what it does and does not do yet.">
+    <meta name="twitter:image" content="/pr-preview/pr-1010/assets/brand/marketing/blowhorn-og-1200x630.png">
+    <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
+
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
+    <link rel="icon" href="/pr-preview/pr-1010/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/pr-preview/pr-1010/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/pr-preview/pr-1010/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1010/scss/main.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/pr-preview/pr-1010/css/site.min.313388d565e7d033974399856829693b6c06dd225c8eacfb27128274d1f56605.css">
+
+    <script src="/pr-preview/pr-1010/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
+    <script src="/pr-preview/pr-1010/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
+
+  </head>
+  <body class="docs">
+    <a class="skip-link ui" href="#main">Skip to content</a><svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="glyph-menubar" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+        <path d="M3 9h18"></path>
+        <path d="M7 6.5h.01M10 6.5h.01"></path>
+        <path d="M8 14h8M8 17h5"></path>
+      </symbol>
+      <symbol id="glyph-terminal" viewBox="0 0 24 24">
+        <path d="M5 7l5 5-5 5"></path>
+        <path d="M12 17h7"></path>
+      </symbol>
+      <symbol id="glyph-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </symbol>
+      <symbol id="glyph-extension" viewBox="0 0 24 24">
+        <path d="M10 4a2 2 0 1 1 4 0v1h3a1 1 0 0 1 1 1v3h-1a2 2 0 1 0 0 4h1v4a1 1 0 0 1-1 1h-4v-1a2 2 0 1 0-4 0v1H5a1 1 0 0 1-1-1v-4h1a2 2 0 1 0 0-4H4V6a1 1 0 0 1 1-1h5z"></path>
+      </symbol>
+      <symbol id="glyph-download" viewBox="0 0 24 24">
+        <path d="M12 4v11"></path>
+        <path d="M7 11l5 5 5-5"></path>
+        <path d="M4 19h16"></path>
+      </symbol>
+    </svg>
+<header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/pr-preview/pr-1010/" aria-label="Blowhorn home" data-is-home="false">
+          <img class="logo-on-light" src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-lockup-horizontal.svg" alt="Blowhorn" width="176" height="44">
+          <img class="logo-on-dark" src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-lockup-horizontal-on-dark.svg" alt="" width="176" height="44">
+        </a>
+        <button type="button" class="mm-toggle" aria-expanded="false" aria-controls="site-menu" hidden>
+          <span class="mm-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="mm-toggle-text">Menu</span>
+        </button>
+        <nav class="site-nav" id="site-menu" aria-label="Primary">
+          <ul class="mm-list">
+            <li class="mm-item">
+              <button type="button" class="mm-trigger" aria-expanded="false" aria-controls="mm-product">Product<span class="mm-chev" aria-hidden="true"></span></button>
+              <div class="mm-panel mm-panel-cards" id="mm-product">
+                <ul class="mm-cards">
+                  <li><a class="mm-card card-stamp" href="https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf">
+                    <span class="mm-card-art">
+                      <span class="iface-art iface-art-extension" aria-hidden="true"><span class="ia-panel ia-browser"><span class="ia-tabstrip">
+  <span class="ia-lights"><i></i><i></i><i></i></span>
+  <span class="ia-tab on"><svg class="ia-mark" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.3 10.6v6M12 16.6v-6M12 12.6c0-1.4 1-2.2 2.2-2.2 1.3 0 2.1.9 2.1 2.3v3.9"/><circle cx="8.3" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+<span class="ia-tab-title">Feed | LinkedIn</span><span class="ia-tab-x"></span>
+  </span>
+  <span class="ia-tab ia-tab-bg"><i class="ia-fav f-mail"></i><span class="ia-tab-title">Inbox</span></span>
+  <span class="ia-tab-new"></span>
+</span>
+<span class="ia-toolbar">
+  <svg class="ia-nav" viewBox="0 0 30 10" width="30" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2L2 5l3 3M2 5h6"/><path class="ia-nav-off" d="M14 2l3 3-3 3M17 5h-6"/><path d="M28 5a3 3 0 1 1-1-2.2M27.4 1.2v1.8h-1.8"/></svg>
+  <span class="ia-omni"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M1.5 3h4M7.5 3h1M1.5 7h1M4.5 7h4"/><circle cx="6.5" cy="3" r="1"/><circle cx="3.5" cy="7" r="1"/></svg><span class="ia-mono">linkedin.com/feed</span></span><img class="ia-pin" src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-app-icon.svg" alt="" width="11" height="11"><span class="ia-avatar"></span>
+</span>
+<span class="ia-bookmarks"><span class="ia-bm"><i class="ia-fav f-docs"></i>Docs</span><span class="ia-bm"><i class="ia-fav f-cal"></i>Calendar</span><span class="ia-bm"><i class="ia-fav f-team"></i>Team</span></span>
+<span class="ia-page">
+      <span class="ia-card"><span class="ia-who"><i class="ia-face"></i><span class="ia-line w45"></span></span><span class="ia-line w75"></span><span class="ia-line w60"></span></span>
+      <span class="ia-row sweep"><span class="ia-line w50"></span><span class="ia-pill ok">Sent as you</span></span>
+    </span>
+  </span></span>
+
+                      <img class="mm-card-chrome" src="/pr-preview/pr-1010/assets/platforms/google-chrome-logo.svg" alt="" width="28" height="28">
+                    </span>
+                    <span class="mm-card-title">Browser extension</span>
+                    <span class="mm-card-desc">Blowhorn inside your own browser, where the work happens</span>
+                    <span class="mm-card-arrow" aria-hidden="true"></span>
+                  </a></li>
+                  <li><a class="mm-card card-plain" href="https://cloud.blowhorn.ai">
+                    <span class="iface-art iface-art-web" aria-hidden="true"><span class="ia-panel ia-browser"><span class="ia-tabstrip">
+  <span class="ia-lights"><i></i><i></i><i></i></span>
+  <span class="ia-tab on"><img src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-app-icon.svg" alt="" width="9" height="9"><span class="ia-tab-title">Blowhorn</span><span class="ia-tab-x"></span>
+  </span>
+  <span class="ia-tab ia-tab-bg"><i class="ia-fav f-mail"></i><span class="ia-tab-title">Inbox</span></span>
+  <span class="ia-tab-new"></span>
+</span>
+<span class="ia-toolbar">
+  <svg class="ia-nav" viewBox="0 0 30 10" width="30" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2L2 5l3 3M2 5h6"/><path class="ia-nav-off" d="M14 2l3 3-3 3M17 5h-6"/><path d="M28 5a3 3 0 1 1-1-2.2M27.4 1.2v1.8h-1.8"/></svg>
+  <span class="ia-omni"><svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M1.5 3h4M7.5 3h1M1.5 7h1M4.5 7h4"/><circle cx="6.5" cy="3" r="1"/><circle cx="3.5" cy="7" r="1"/></svg><span class="ia-mono">cloud.blowhorn.ai</span></span><span class="ia-avatar"></span>
+</span>
+<span class="ia-bookmarks"><span class="ia-bm"><i class="ia-fav f-docs"></i>Docs</span><span class="ia-bm"><i class="ia-fav f-cal"></i>Calendar</span><span class="ia-bm"><i class="ia-fav f-team"></i>Team</span></span>
+<span class="ia-page">
+      <span class="ia-page-head"><span class="ia-page-title">Activity</span><span class="ia-live"><i></i>Live</span></span>
+      <span class="ia-rows">
+        <span class="ia-row sweep"><svg class="ia-mark" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.3 10.6v6M12 16.6v-6M12 12.6c0-1.4 1-2.2 2.2-2.2 1.3 0 2.1.9 2.1 2.3v3.9"/><circle cx="8.3" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+<span class="ia-state live"><i></i>Ready</span><span class="ia-prev">Launch day, 9:30</span></span>
+        <span class="ia-row"><svg class="ia-mark" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="14" rx="7.5" ry="5.5"/><path d="M12 8.5l1.2-4.5 3.3.9M9.5 16.5c1.5 1.2 3.5 1.2 5 0"/><circle cx="17.5" cy="5" r="1.2"/></svg>
+<span class="ia-state wait"><i></i>Needs you</span><span class="ia-prev">AMA thread</span></span>
+        <span class="ia-row"><svg class="ia-mark" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+<span class="ia-state done"><i></i>Sent</span><span class="ia-prev">v1.42 is out</span></span>
+      </span>
+    </span>
+  </span></span>
+
+                    <span class="mm-card-title">Web app</span>
+                    <span class="mm-card-desc">Your queue from any browser, at cloud.blowhorn.ai</span>
+                    <span class="mm-card-arrow" aria-hidden="true"></span>
+                  </a></li>
+                  <li><a class="mm-card card-dispatch" href="/pr-preview/pr-1010/ai/blowhorn-axi/">
+                    <span class="iface-art iface-art-cli" aria-hidden="true"><span class="ia-panel ia-term">
+    <span class="ia-bar"><span class="ia-lights"><i></i><i></i><i></i></span><span class="ia-caption">zsh · blowhorn</span></span>
+    <span class="ia-code"><span class="ia-cline"><b>$</b> blowhorn post launch.md --dry-run</span><span class="ia-cline ok">✓ rehearsed · 3 voices, nothing sent</span><span class="ia-cline"><b>$</b> blowhorn post launch.md --go <span class="ia-cursor"></span></span></span>
+  </span></span>
+
+                    <span class="mm-card-title">Command line</span>
+                    <span class="mm-card-desc">Every action as a command: for you, scripts and agents</span>
+                    <span class="mm-card-arrow" aria-hidden="true"></span>
+                  </a></li>
+                  <li><a class="mm-card card-field" href="/pr-preview/pr-1010/ai/mcp/">
+                    <span class="iface-art iface-art-mcp" aria-hidden="true"><span class="ia-panel ia-diagram">
+    <span class="ia-flow">
+      <span class="ia-chip"><span class="ia-chip-name">Claude</span><span class="ia-chip-sub">assistant</span></span>
+      <span class="ia-link"><i class="ia-pulse"></i></span>
+      <span class="ia-chip ia-chip-hub"><span class="ia-chip-name">MCP</span><span class="ia-chip-sub">tools/list</span></span>
+      <span class="ia-link"><i class="ia-pulse d2"></i></span>
+      <span class="ia-chip"><img src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-app-icon.svg" alt="" width="14" height="14"><span class="ia-chip-sub">Blowhorn</span></span>
+    </span>
+    <span class="ia-mono ia-diagram-note">post · amplify · schedule · approval rules on</span>
+  </span></span>
+
+                    <span class="mm-card-title">MCP server</span>
+                    <span class="mm-card-desc">Plug Blowhorn into Claude and other AI assistants</span>
+                    <span class="mm-card-arrow" aria-hidden="true"></span>
+                  </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="mm-item">
+              <button type="button" class="mm-trigger" aria-expanded="false" aria-controls="mm-solutions">Solutions<span class="mm-chev" aria-hidden="true"></span></button>
+              <div class="mm-panel mm-panel-wide" id="mm-solutions">
+                <div class="mm-group">
+                  <p class="mm-group-title"><a href="/pr-preview/pr-1010/for/">By role</a></p>
+                  <ul class="mm-links"><li><a class="mm-link" href="/pr-preview/pr-1010/for/devrel/"><span class="mm-link-title">DevRel</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/marketing/"><span class="mm-link-title">Marketing managers</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/founders/"><span class="mm-link-title">Founders</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/open-source/"><span class="mm-link-title">Open source maintainers</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/community/"><span class="mm-link-title">Community managers</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/agencies/"><span class="mm-link-title">Agencies and consultants</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/for/social-media/"><span class="mm-link-title">Social media managers</span></a></li>
+                  </ul>
+                </div>
+                <div class="mm-group">
+                  <p class="mm-group-title"><a href="/pr-preview/pr-1010/use-cases/">By use case</a></p>
+                  <ul class="mm-links"><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/launch-day/"><span class="mm-link-title">Launch day</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/open-source-release/"><span class="mm-link-title">Open source release</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/conference/"><span class="mm-link-title">Conference</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/linkedin-outreach/"><span class="mm-link-title">LinkedIn hygiene</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/team-amplification/"><span class="mm-link-title">Team amplification</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/use-cases/agent-publishing/"><span class="mm-link-title">Agent publishing</span></a></li>
+                  </ul>
+                </div>
+                <div class="mm-group">
+                  <p class="mm-group-title"><a href="/pr-preview/pr-1010/solutions/">By category</a></p>
+                  <ul class="mm-links"><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/developer-distribution/"><span class="mm-link-title">Developer distribution</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/employee-advocacy/"><span class="mm-link-title">Employee advocacy</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/distributed-teams/"><span class="mm-link-title">Distributed teams</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/social-scheduling/"><span class="mm-link-title">Social scheduling</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/linkedin-automation/"><span class="mm-link-title">LinkedIn automation</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/solutions/multi-profile/"><span class="mm-link-title">Multi-profile</span></a></li>
+                  </ul>
+                </div>
+                <div class="mm-group">
+                  <p class="mm-group-title"><a href="/pr-preview/pr-1010/ai/">AI native</a></p>
+                  <ul class="mm-links"><li><a class="mm-link" href="/pr-preview/pr-1010/agents/"><span class="mm-link-title">Agentic AI marketing</span><span class="mm-link-desc">Let your AI agent run the launch</span></a></li>
+                  </ul>
+                </div>
+                <div class="mm-group">
+                  <p class="mm-group-title">Works with</p>
+                  <ul class="mm-links mm-compact"><li><a class="mm-link" href="/pr-preview/pr-1010/agents/claude-code/"><span class="mm-link-title">Claude Code</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/opencode/"><span class="mm-link-title">OpenCode</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/pi/"><span class="mm-link-title">Pi</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/codex/"><span class="mm-link-title">Codex</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/grok/"><span class="mm-link-title">Grok</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/grok-bot/"><span class="mm-link-title">Grok Bot</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/deepseek/"><span class="mm-link-title">DeepSeek</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/agents/cli/"><span class="mm-link-title">CLI</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="mm-item"><a class="mm-top" href="/pr-preview/pr-1010/integrations/">Integrations</a></li>
+            <li class="mm-item"><a class="mm-top" href="/pr-preview/pr-1010/compare/">Compare</a></li>
+            <li class="mm-item">
+              <button type="button" class="mm-trigger" aria-expanded="false" aria-controls="mm-resources">Resources<span class="mm-chev" aria-hidden="true"></span></button>
+              <div class="mm-panel mm-panel-links" id="mm-resources">
+                <ul class="mm-links mm-cols-3"><li><a class="mm-link" href="/pr-preview/pr-1010/docs/"><span class="mm-link-title">Docs</span><span class="mm-link-desc">Set up, how-to guides and reference</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/resources/videos/"><span class="mm-link-title">Videos</span><span class="mm-link-desc">Short films and walkthroughs</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/resources/articles/"><span class="mm-link-title">Articles</span><span class="mm-link-desc">Product intelligence and tips</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/field-manual/"><span class="mm-link-title">Field Manual</span><span class="mm-link-desc">What each feed rewards and punishes</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/docs/reference/support/"><span class="mm-link-title">Get help</span><span class="mm-link-desc">Support and troubleshooting</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/support/"><span class="mm-link-title">Support</span><span class="mm-link-desc">Contact the team, or start with the docs</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/major/"><span class="mm-link-title">Meet Major</span><span class="mm-link-desc">Our mascot and his troops</span></a></li><li><a class="mm-link" href="/pr-preview/pr-1010/brand/"><span class="mm-link-title">Brand</span><span class="mm-link-desc">Logo, colors and the brand kit</span></a></li><li><a class="mm-link" href="https://tells.blowhorn.ai/?utm_source=blowhorn.ai&amp;utm_medium=referral&amp;utm_campaign=tells&amp;utm_content=nav"><span class="mm-link-title">Am I a Bot?</span><span class="mm-link-desc">Free check: what sites can see about your browser</span></a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="mm-item"><a class="mm-top" href="/pr-preview/pr-1010/pricing/">Pricing</a></li>
+            <li class="mm-item mm-item-download"><a class="button button-secondary mm-download" href="/pr-preview/pr-1010/download/">Download</a></li>
+          </ul>
+        </nav>
+        <a class="button button-secondary site-cta" href="/pr-preview/pr-1010/download/">Download</a>
+      </div>
+    </header>
+    <script src="/pr-preview/pr-1010/js/nav.min.f9cb0a1cf5fb98c0ffc9bd2b8aff48c463061d31197aea2cfe97924da2a9a643.js" defer></script>
+
+    <div class="wrap docs-wrap">
+      <aside class="docs-sidebar" aria-label="Docs sections">
+<div id="td-sidebar-menu" class="td-sidebar__inner">
+  <form class="td-sidebar__search d-flex align-items-center">
+    <div class="td-search td-search--offline">
+      <div class="td-search__icon"></div>
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/pr-preview/pr-1010/offline-search-index.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <button type="submit" class="visually-hidden">Search this site…</button>
+    </div>
+    <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
+  </form>
+  <nav class="td-sidebar-nav collapse" id="td-section-nav"
+      aria-label="Docs">
+    <ul class="td-sidebar-nav__section pe-md-3 ul-0">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-pr-previewpr-1010docs-li">
+    <a href="/pr-preview/pr-1010/docs/" title="Blowhorn docs" class="align-left ps-0 td-sidebar-link td-sidebar-link__section tree-root" id="m-pr-previewpr-1010docs"><span class="">Docs</span></a>
+    <ul class="ul-1" id="m-pr-previewpr-1010docs-ul">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docstutorials-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/tutorials/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docstutorials"><span class="">Get started</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docstutorials-ul"><span class="visually-hidden">Get started</span></button></div>
+    <ul class="ul-2 foldable" id="m-pr-previewpr-1010docstutorials-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docstutorialsgetting-started-li">
+    <a href="/pr-preview/pr-1010/docs/tutorials/getting-started/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docstutorialsgetting-started"><span class="">Getting started with the Blowhorn CLI</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docstutorialsdesktop-quickstart-li">
+    <a href="/pr-preview/pr-1010/docs/tutorials/desktop-quickstart/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docstutorialsdesktop-quickstart"><span class="">Getting started with the desktop app</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docstutorialsfirst-mcp-connection-li">
+    <a href="/pr-preview/pr-1010/docs/tutorials/first-mcp-connection/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docstutorialsfirst-mcp-connection"><span class="">Connect an assistant and read your queue</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-pr-previewpr-1010docshow-to-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-to"><span class="">How-to guides</span></a><button type="button" class="td-sidebar-fold" aria-expanded="true" aria-controls="m-pr-previewpr-1010docshow-to-ul"><span class="visually-hidden">How-to guides</span></button></div>
+    <ul class="ul-2 foldable" id="m-pr-previewpr-1010docshow-to-ul">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-pr-previewpr-1010docshow-toset-up-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/set-up/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-toset-up"><span class="">Set up</span></a><button type="button" class="td-sidebar-fold" aria-expanded="true" aria-controls="m-pr-previewpr-1010docshow-toset-up-ul"><span class="visually-hidden">Set up</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-toset-up-ul">
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upinstall-the-app-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/install-the-app/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upinstall-the-app"><span class="">Install the app</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-pr-previewpr-1010docshow-toset-upinstall-on-windows-preview-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/install-on-windows-preview/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upinstall-on-windows-preview"><span class="td-sidebar-nav-active-item">Install the Windows preview</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upsign-in-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/sign-in/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upsign-in"><span class="">Sign in</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upfirst-muster-setup-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/first-muster-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upfirst-muster-setup"><span class="">Set up Blowhorn at first muster</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upcreate-an-account-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/create-an-account/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upcreate-an-account"><span class="">Create a Blowhorn account</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upfinish-setup-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/finish-setup/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upfinish-setup"><span class="">Finish setup on this computer</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upcheck-onboarding-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/check-onboarding/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upcheck-onboarding"><span class="">Check that onboarding still finishes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upcreate-an-account-as-an-agent-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/create-an-account-as-an-agent/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upcreate-an-account-as-an-agent"><span class="">Create an account as an agent</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upinstall-the-chrome-extension-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upmap-chrome-profiles-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upadd-a-profile-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/add-a-profile/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upadd-a-profile"><span class="">Add a profile</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upplatform-accounts-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upturn-on-bluesky-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/turn-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upturn-on-bluesky"><span class="">Turn on Bluesky</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upconnect-google-drive-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/connect-google-drive/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upconnect-google-drive"><span class="">Connect Google Drive</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toset-upconnect-mcp-client-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/set-up/connect-mcp-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toset-upconnect-mcp-client"><span class="">Connect an AI assistant over MCP</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-topublish-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-topublish-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishapprove-ai-app-posts-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishpost-content-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishpost-content"><span class="">Post content</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishmanage-the-content-worksheet-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/manage-the-content-worksheet/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishmanage-the-content-worksheet"><span class="">Manage the content queue</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishamplify-a-post-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/amplify-a-post/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishamplify-a-post"><span class="">Amplify an existing post</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishamplify-on-github-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/amplify-on-github/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishamplify-on-github"><span class="">Amplify an issue or pull request on GitHub</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishpost-to-reddit-and-bluesky-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/post-to-reddit-and-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishpost-to-reddit-and-bluesky"><span class="">Post to Reddit and Bluesky</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishpost-to-hacker-news-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/post-to-hacker-news/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishpost-to-hacker-news"><span class="">Post to Hacker News</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishpost-to-youtube-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/post-to-youtube/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishpost-to-youtube"><span class="">Post to YouTube</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishreply-to-a-post-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/reply-to-a-post/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishreply-to-a-post"><span class="">Reply to a post</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-topublishsend-a-slack-message-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/publish/send-a-slack-message/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-topublishsend-a-slack-message"><span class="">Send a Slack message</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-togrow-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/grow/" title="Grow your audience" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-togrow"><span class="">Grow</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-togrow-ul"><span class="visually-hidden">Grow</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-togrow-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowfollow-on-github-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/follow-on-github/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowfollow-on-github"><span class="">Follow accounts</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowstar-on-github-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/star-on-github/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowstar-on-github"><span class="">Star repositories on GitHub</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowfind-on-bluesky-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/find-on-bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowfind-on-bluesky"><span class="">Find conversations on Bluesky</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowbuild-a-github-audience-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/build-a-github-audience/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowbuild-a-github-audience"><span class="">Build a GitHub audience</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowfind-on-github-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/find-on-github/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowfind-on-github"><span class="">Find issues and pull requests on GitHub</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowaccept-invitations-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/accept-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowaccept-invitations"><span class="">Accept incoming invitations</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowsquatter-sweep-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/squatter-sweep/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowsquatter-sweep"><span class="">Sweep stalled GitHub assignments</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-togrowwithdraw-invitations-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/grow/withdraw-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-togrowwithdraw-invitations"><span class="">Withdraw stale invitations</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-toschedule-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/schedule/" title="Schedule and automate" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-toschedule"><span class="">Schedule</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-toschedule-ul"><span class="visually-hidden">Schedule</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-toschedule-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toscheduleschedule-a-job-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/schedule/schedule-a-job/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toscheduleschedule-a-job"><span class="">Schedule a job</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toschedulepause-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/schedule/pause/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toschedulepause"><span class="">Pause and resume posting</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toschedulewhy-not-run-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/schedule/why-not-run/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toschedulewhy-not-run"><span class="">Find out why a job did not run</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-toschedulebackground-service-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/schedule/background-service/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-toschedulebackground-service"><span class="">Keep posting when the app is closed</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-tomeasure-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/measure/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-tomeasure"><span class="">Measure</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-tomeasure-ul"><span class="visually-hidden">Measure</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-tomeasure-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomeasureanalytics-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/measure/analytics/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomeasureanalytics"><span class="">Collect and read your analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomeasurereview-runs-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/measure/review-runs/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomeasurereview-runs"><span class="">Review what ran</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-tosettings-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/settings/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-tosettings"><span class="">Settings</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-tosettings-ul"><span class="visually-hidden">Settings</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-tosettings-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingschoose-your-rules-of-engagement-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/choose-your-rules-of-engagement/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingschoose-your-rules-of-engagement"><span class="">Choose your rules of engagement</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingsdefaults-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/defaults/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingsdefaults"><span class="">Change your defaults</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingsappearance-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/appearance/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingsappearance"><span class="">Change how the app looks</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingslaunch-mode-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/launch-mode/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingslaunch-mode"><span class="">Choose how Blowhorn reaches Chrome</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingswhere-blowhorn-works-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/where-blowhorn-works/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingswhere-blowhorn-works"><span class="">Choose where Blowhorn works in Chrome</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingsshare-usage-data-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/share-usage-data/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingsshare-usage-data"><span class="">Turn anonymous usage data on or off</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tosettingsshare-activity-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/settings/share-activity/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tosettingsshare-activity"><span class="">Share your activity publicly or keep it in your org</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-totroubleshoot-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/" title="Troubleshooting" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-totroubleshoot"><span class="">Troubleshoot</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-totroubleshoot-ul"><span class="visually-hidden">Troubleshoot</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-totroubleshoot-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshoottroubleshooting-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/troubleshooting/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshoottroubleshooting"><span class="">Troubleshooting</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootclicked-not-confirmed-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/clicked-not-confirmed/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootclicked-not-confirmed"><span class="">Settle something Blowhorn could not confirm</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootsign-in-problems-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/sign-in-problems/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootsign-in-problems"><span class="">Fix a sign-in that stopped working</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootx-posting-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/x-posting/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootx-posting"><span class="">Post to X when it will not confirm</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootextension-connection-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/extension-connection/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootextension-connection"><span class="">Fix the Chrome extension connection</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootstore-unavailable-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/store-unavailable/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootstore-unavailable"><span class="">Fix cannot reach your account</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootengine-wont-start-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/engine-wont-start/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootengine-wont-start"><span class="">Fix Blowhorn when its engine won&#39;t start</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootdiagnostics-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/diagnostics/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootdiagnostics"><span class="">Run a diagnostics check with Tells</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootbounces-in-dock-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/bounces-in-dock/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootbounces-in-dock"><span class="">The Blowhorn desktop app bounces in my dock and won&#39;t start. Why?</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootdamaged-cant-be-opened-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/damaged-cant-be-opened/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootdamaged-cant-be-opened"><span class="">Fix &#34;Blowhorn is damaged and can&#39;t be opened&#34;</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-totroubleshootrun-tells-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/run-tells/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-totroubleshootrun-tells"><span class="">Run Blowhorn Tells</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docshow-tomanage-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/how-to/manage/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docshow-tomanage"><span class="">Manage</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docshow-tomanage-ul"><span class="visually-hidden">Manage</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docshow-tomanage-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomanagewatch-and-take-over-a-run-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/manage/watch-and-take-over-a-run/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomanagewatch-and-take-over-a-run"><span class="">Watch, pause or take over a run in Chrome</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomanageupdate-blowhorn-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/manage/update-blowhorn/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomanageupdate-blowhorn"><span class="">Update Blowhorn</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomanageuninstall-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/manage/uninstall/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomanageuninstall"><span class="">Uninstall Blowhorn</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docshow-tomanagepackage-the-chrome-extension-li">
+    <a href="/pr-preview/pr-1010/docs/how-to/manage/package-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docshow-tomanagepackage-the-chrome-extension"><span class="">Package the Chrome extension</span></a>
+  </li>
+    </ul>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docsreference-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/reference/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsreference"><span class="">Reference</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docsreference-ul"><span class="visually-hidden">Reference</span></button></div>
+    <ul class="ul-2 foldable" id="m-pr-previewpr-1010docsreference-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecontent-item-contract-li">
+    <a href="/pr-preview/pr-1010/docs/reference/content-item-contract/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecontent-item-contract"><span class="">Content item contract</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1000-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-desktop-1000/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1000"><span class="">blowhorn-desktop-1000</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1001-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-desktop-1001/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1001"><span class="">blowhorn-desktop-1001</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencerequirements-li">
+    <a href="/pr-preview/pr-1010/docs/reference/requirements/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencerequirements"><span class="">System requirements</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceuse-the-desktop-app-li">
+    <a href="/pr-preview/pr-1010/docs/reference/use-the-desktop-app/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceuse-the-desktop-app"><span class="">The Blowhorn app, screen by screen</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docsreferenceplatforms-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/reference/platforms/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsreferenceplatforms"><span class="">Platforms</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docsreferenceplatforms-ul"><span class="visually-hidden">Platforms</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docsreferenceplatforms-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsactions-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/actions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsreferenceplatformsactions"><span class="">All actions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformslinkedin-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/linkedin/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformslinkedin"><span class="">LinkedIn</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsx-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/x/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsx"><span class="">X (Twitter)</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsreddit-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/reddit/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsreddit"><span class="">Reddit</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformshacker-news-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/hacker-news/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformshacker-news"><span class="">Hacker News</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsslack-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/slack/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsslack"><span class="">Slack</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsbluesky-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/bluesky/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsbluesky"><span class="">Bluesky</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsgithub-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/github/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsgithub"><span class="">GitHub</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsyoutube-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/youtube/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsyoutube"><span class="">YouTube</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsinstagram-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/instagram/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsinstagram"><span class="">Instagram</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformstiktok-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/tiktok/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformstiktok"><span class="">TikTok</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatformsfacebook-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecontent-queue-li">
+    <a href="/pr-preview/pr-1010/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencejobs-li">
+    <a href="/pr-preview/pr-1010/docs/reference/jobs/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencejobs"><span class="">Job options and schedules</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docsreferencecli-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/reference/cli/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsreferencecli"><span class="">CLI reference</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docsreferencecli-ul"><span class="visually-hidden">CLI reference</span></button></div>
+    <ul class="ul-3 foldable" id="m-pr-previewpr-1010docsreferencecli-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliblowhorn-axi-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/blowhorn-axi/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliblowhorn-axi"><span class="">blowhorn-axi</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclishared-flags-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/shared-flags/" title="blowhorn shared flags" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclishared-flags"><span class="">Shared flags</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliaccept-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/accept/" title="blowhorn accept" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliaccept"><span class="">accept</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclianalytics-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/analytics/" title="blowhorn analytics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclianalytics"><span class="">analytics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliapprovals-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/approvals/" title="blowhorn approvals" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliapprovals"><span class="">approvals</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliauth-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/auth/" title="blowhorn auth" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliauth"><span class="">auth</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclichrome-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/chrome/" title="blowhorn chrome" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclichrome"><span class="">chrome</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliclassify-url-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliclassify-url"><span class="">classify-url</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclicomment-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliconfig-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclicontent-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclicontent"><span class="">content</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclidesktop-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/desktop/" title="blowhorn desktop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclidesktop"><span class="">desktop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclidiagnostics-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/diagnostics/" title="blowhorn diagnostics" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclidiagnostics"><span class="">diagnostics</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclifind-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/find/" title="blowhorn find" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclifind"><span class="">find</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclifollow-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/follow/" title="blowhorn follow" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclifollow"><span class="">follow</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecligithub-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/github/" title="blowhorn github" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecligithub"><span class="">github</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliinvite-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/invite/" title="blowhorn invite" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliinvite"><span class="">invite</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliorg-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/org/" title="blowhorn org" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliorg"><span class="">org</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliplatforms-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/platforms/" title="blowhorn platforms" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliplatforms"><span class="">platforms</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclipost-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/post/" title="blowhorn post" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclipost"><span class="">post</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliprofile-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/profile/" title="blowhorn profile" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliprofile"><span class="">profile</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclireport-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/report/" title="blowhorn report" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclireport"><span class="">report</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclirisk-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/risk/" title="blowhorn risk" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclirisk"><span class="">risk</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclischedule-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/schedule/" title="blowhorn schedule" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclischedule"><span class="">schedule</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliservice-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/service/" title="blowhorn service" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliservice"><span class="">service</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclisetup-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/setup/" title="blowhorn setup" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclisetup"><span class="">setup</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclislack-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/slack/" title="blowhorn slack" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclislack"><span class="">slack</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclisource-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/source/" title="blowhorn source" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclisource"><span class="">source</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclistar-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/star/" title="blowhorn star" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclistar"><span class="">star</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclistop-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/stop/" title="blowhorn stop" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclistop"><span class="">stop</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclistorage-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/storage/" title="blowhorn storage" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclistorage"><span class="">storage</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceclistore-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/store/" title="blowhorn store" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceclistore"><span class="">store</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliunfollow-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/unfollow/" title="blowhorn unfollow" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliunfollow"><span class="">unfollow</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliuninstall-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/uninstall/" title="blowhorn uninstall" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliuninstall"><span class="">uninstall</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliupgrade-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/upgrade/" title="blowhorn upgrade" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliupgrade"><span class="">upgrade</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencecliwithdraw-li">
+    <a href="/pr-preview/pr-1010/docs/reference/cli/withdraw/" title="blowhorn withdraw" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencecliwithdraw"><span class="">withdraw</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencepost-li">
+    <a href="/pr-preview/pr-1010/docs/reference/post/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencepost"><span class="">Posting: pending activities and platform behavior</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceprofiles-li">
+    <a href="/pr-preview/pr-1010/docs/reference/profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceprofiles"><span class="">Profile reference</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceconfiguration-li">
+    <a href="/pr-preview/pr-1010/docs/reference/configuration/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceconfiguration"><span class="">Configuration reference</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencemessages-li">
+    <a href="/pr-preview/pr-1010/docs/reference/messages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencemessages"><span class="">Messages and exit codes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceextension-permissions-li">
+    <a href="/pr-preview/pr-1010/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplans-li">
+    <a href="/pr-preview/pr-1010/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencereleases-li">
+    <a href="/pr-preview/pr-1010/docs/reference/releases/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencereleases"><span class="">Release notes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencesupport-li">
+    <a href="/pr-preview/pr-1010/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencesupport"><span class="">Get help</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencechrome-li">
+    <a href="/pr-preview/pr-1010/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencechrome"><span class="">Chrome reference</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencemcp-server-li">
+    <a href="/pr-preview/pr-1010/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencemcp-server"><span class="">MCP server</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencepython-client-li">
+    <a href="/pr-preview/pr-1010/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencepython-client"><span class="">Python client library</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceuse-the-chrome-extension-li">
+    <a href="/pr-preview/pr-1010/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codes-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codes"><span class="">Error codes</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceplatform-sessions-li">
+    <a href="/pr-preview/pr-1010/docs/reference/platform-sessions/" title="Platform sessions in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceplatform-sessions"><span class="">Platform sessions</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencechrome-profile-mappings-li">
+    <a href="/pr-preview/pr-1010/docs/reference/chrome-profile-mappings/" title="Chrome profile mappings in your account" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencechrome-profile-mappings"><span class="">Chrome profile mappings</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencesupport-packages-li">
+    <a href="/pr-preview/pr-1010/docs/reference/support-packages/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencesupport-packages"><span class="">Reviewed support packages</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferencesample-activities-li">
+    <a href="/pr-preview/pr-1010/docs/reference/sample-activities/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferencesample-activities"><span class="">Sample activities</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1002-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-desktop-1002/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1002"><span class="">blowhorn-desktop-1002</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1003-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-desktop-1003/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-desktop-1003"><span class="">blowhorn-desktop-1003</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1000-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1000/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1000"><span class="">blowhorn-engine-1000</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1001-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1001/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1001"><span class="">blowhorn-engine-1001</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1002-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1002/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1002"><span class="">blowhorn-engine-1002</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1003-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1003/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1003"><span class="">blowhorn-engine-1003</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1004-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1004/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1004"><span class="">blowhorn-engine-1004</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1005-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1005/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1005"><span class="">blowhorn-engine-1005</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1006-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1006/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1006"><span class="">blowhorn-engine-1006</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1007-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1007/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1007"><span class="">blowhorn-engine-1007</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1008-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1008/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1008"><span class="">blowhorn-engine-1008</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1009-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1009/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1009"><span class="">blowhorn-engine-1009</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1010-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1010/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1010"><span class="">blowhorn-engine-1010</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1011-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1011/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1011"><span class="">blowhorn-engine-1011</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1012-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1012/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1012"><span class="">blowhorn-engine-1012</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1013-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1013/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1013"><span class="">blowhorn-engine-1013</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1014-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1014/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1014"><span class="">blowhorn-engine-1014</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1015-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1015/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1015"><span class="">blowhorn-engine-1015</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1016-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1016/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1016"><span class="">blowhorn-engine-1016</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1017-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1017/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1017"><span class="">blowhorn-engine-1017</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1018-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1018/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1018"><span class="">blowhorn-engine-1018</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1019-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1019/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1019"><span class="">blowhorn-engine-1019</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1020-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1020/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1020"><span class="">blowhorn-engine-1020</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1021-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1021/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1021"><span class="">blowhorn-engine-1021</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1022-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1022/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1022"><span class="">blowhorn-engine-1022</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1023-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1023/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1023"><span class="">blowhorn-engine-1023</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1024-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1024/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1024"><span class="">blowhorn-engine-1024</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1025-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1025/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1025"><span class="">blowhorn-engine-1025</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1026-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1026/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1026"><span class="">blowhorn-engine-1026</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1027-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1027/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1027"><span class="">blowhorn-engine-1027</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1028-li">
+    <a href="/pr-preview/pr-1010/docs/reference/error-codes/blowhorn-engine-1028/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsreferenceerror-codesblowhorn-engine-1028"><span class="">blowhorn-engine-1028</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsreferenceapi-li">
+    <a href="/pr-preview/pr-1010/docs/reference/api/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsreferenceapi"><span class="">API reference</span></a>
+  </li>
+    </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-pr-previewpr-1010docsexplanation-li">
+    <div class="td-sidebar-row"><a href="/pr-preview/pr-1010/docs/explanation/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1010docsexplanation"><span class="">Explanation</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1010docsexplanation-ul"><span class="visually-hidden">Explanation</span></button></div>
+    <ul class="ul-2 foldable" id="m-pr-previewpr-1010docsexplanation-ul" hidden>
+      <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationhow-it-works-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/how-it-works/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationhow-it-works"><span class="">How Blowhorn works</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationyour-data-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/your-data/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationyour-data"><span class="">Where your data lives</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationeligibility-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/eligibility/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationeligibility"><span class="">Who can post as whom</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationyour-own-chrome-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/your-own-chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationyour-own-chrome"><span class="">Why Blowhorn uses your own browser</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationreliability-and-anti-bot-design-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/reliability-and-anti-bot-design/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationreliability-and-anti-bot-design"><span class="">How Blowhorn paces itself</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationnever-twice-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/never-twice/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationnever-twice"><span class="">How Blowhorn avoids repeat posts</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationscheduling-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/scheduling/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationscheduling"><span class="">How scheduling works</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationdistribution-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/distribution/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationdistribution"><span class="">What runs when the app is closed</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationinvitation-safety-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/invitation-safety/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationinvitation-safety"><span class="">Why flagged invitations are skipped</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationanalytics-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/analytics/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationanalytics"><span class="">What the analytics numbers mean</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationplans-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationplans"><span class="">Plans, offline use and lapses</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationyoure-in-control-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/youre-in-control/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationyoure-in-control"><span class="">You&#39;re in control</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1010docsexplanationmcp-and-safety-li">
+    <a href="/pr-preview/pr-1010/docs/explanation/mcp-and-safety/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1010docsexplanationmcp-and-safety"><span class="">How the MCP server keeps you in control</span></a>
+  </li>
+    </ul>
+  </li>
+    </ul>
+  </li>
+    </ul>
+  </nav>
+</div>
+      </aside>
+      <main id="main" class="docs-main">
+        <nav aria-label="breadcrumb" class="td-breadcrumbs">
+  <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/pr-preview/pr-1010/docs/">Docs</a></li><li class="breadcrumb-item"><a href="/pr-preview/pr-1010/docs/how-to/">How-to guides</a></li><li class="breadcrumb-item"><a href="/pr-preview/pr-1010/docs/how-to/set-up/">Set up</a></li>
+  </ol>
+</nav><div class="prose prose-fluid docs-page">
+  <div class="docs-page-header">
+  <h1 class="h1">Install the Windows preview</h1>
+  <div class="docs-page-actions">
+    <button
+      type="button"
+      class="docs-copy-md"
+      data-copy-markdown
+      data-md-source="index.md"
+      data-md-title="Install the Windows preview"
+      data-md-url="/pr-preview/pr-1010/docs/how-to/set-up/install-on-windows-preview/"
+      data-llms-url="/pr-preview/pr-1010/llms.txt"
+      aria-label="Copy this page as Markdown"
+    >
+      <svg class="docs-copy-md-icon docs-copy-md-icon--copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <svg class="docs-copy-md-icon docs-copy-md-icon--check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span data-copy-markdown-label>Copy as Markdown</span>
+    </button>
+    <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
+  </div>
+</div>
+<p class="body-lg docs-lead">Install, update and remove the early Blowhorn build for Windows, and what it does and does not do yet.</p>
+<details class="docs-toc-inline">
+  <summary>On this page</summary>
+  <div class="docs-toc-inline__list">
+  <ul>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
+    <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
+    <li><a href="#what-does-not-work-yet">What does not work yet</a></li>
+    <li><a href="#send-a-support-package">Send a support package</a></li>
+    <li><a href="#stop-the-background-service">Stop the background service</a></li>
+    <li><a href="#update-and-remove">Update and remove</a></li>
+  </ul>
+</div>
+</details><p>Install the early preview of Blowhorn for Windows. It is a test build for a
+few people: the parts listed below work, and a good deal is not there yet. If
+you want the full app today, use a Mac (<a href="/pr-preview/pr-1010/docs/how-to/set-up/install-the-app/">Install the app</a>).</p>
+<h2 id="install">Install</h2><p>Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.</p>
+<ol>
+<li>
+<p>Download the installer (<code>Blowhorn-&lt;version&gt;-x64-setup.exe</code>) from the
+Windows card on the <a href="https://blowhorn.ai/download/">download page</a>, which
+also links its <code>.sha256</code> file. Both are on the latest Blowhorn release on
+the
+<a href="https://github.com/blowhorn-ai/blowhorn-site/releases">blowhorn-site releases</a>
+page too, next to the Mac disk image. (Up to version 3.0.4, each installer
+was a separate <strong>Blowhorn for Windows (preview)</strong> release there.)</p>
+</li>
+<li>
+<p>To check the download first, in PowerShell, in the folder you saved them
+to:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">Blowhorn</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span><span class="n">-x64-setup</span><span class="p">.</span><span class="py">exe</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The hash must match the one in the <code>.sha256</code> file.</p>
+</li>
+<li>
+<p>Run the installer. It installs for your user only and asks for no
+administrator password. Windows SmartScreen shows &quot;Windows protected
+your PC&quot;, because the preview is signed with our own preview certificate
+(<code>CN=Blowhorn Preview</code>), not yet with a publisher certificate. Choose
+<strong>More info</strong>: it shows &quot;Publisher: Unknown publisher&quot; for the preview,
+which is expected. Then choose <strong>Run anyway</strong>.</p>
+</li>
+<li>
+<p>The installer opens Blowhorn when it finishes. Later, open <strong>Blowhorn</strong>
+from the Start menu.</p>
+</li>
+</ol>
+<p>The app is installed in <code>%LOCALAPPDATA%\Programs\blowhorn-desktop</code> (for
+example <code>C:\Users\me\AppData\Local\Programs\blowhorn-desktop</code>).</p>
+<p>The release also carries <code>Blowhorn-Preview.cer</code>, the public half of the
+preview certificate, if you want to compare its fingerprint with the one in
+the release notes. You do not need to import it to install.</p>
+<h2 id="run-the-blowhorn-command">Run the <code>blowhorn</code> command</h2><p>The installer does not put <code>blowhorn</code> on your <code>PATH</code> yet, so a terminal does
+not know the command by its name. The program is in the app's own folder:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe</span></span></code></pre></div></div>
+</figure>
+<p>Every <code>blowhorn ...</code> command on this page means that program. To run it by
+its short name in PowerShell, give it an alias first:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Set-Alias</span> <span class="n">blowhorn</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="p">-</span><span class="n">-version</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The alias lasts until you close that PowerShell window. To have it in every
+new window, add the <code>Set-Alias</code> line to your PowerShell profile (<code>notepad $PROFILE</code> opens it, and offers to create it if there is none).</p>
+<p>In Command Prompt, or without the alias, run it by its full path:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">&#34;%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34; --version</span></span></code></pre></div></div>
+</figure>
+<p>The command, the app and the background service share one folder for their
+settings (<code>.blowhorn.yaml</code>), this computer's pause and their logs:
+<code>%LOCALAPPDATA%\Blowhorn\home</code> (for example
+<code>C:\Users\me\AppData\Local\Blowhorn\home</code>). A setting you change in the app
+is the one the command and the service read, and the other way round.</p>
+<h2 id="what-works-in-the-preview">What works in the preview</h2><ul>
+<li>
+<p>Installing and removing the app, silently or with the wizard, with no
+administrator rights.</p>
+</li>
+<li>
+<p>The app opening to its setup, and the menu bar hidden until you press Alt.
+Setup checks Google Chrome before anything else: if Google Chrome is
+missing, older than 142 or has never been opened, the first screen asks for
+that (for example &quot;Open Google Chrome once so it can set itself up&quot;), and
+carries on by itself once it is done. If its button does not open Google
+Chrome, the screen says so: open it from the Start menu, then come back to
+Blowhorn. The welcome screen and its sign-in
+button come after. The tray icon is drawn white on a dark
+taskbar and black on a light one, so it can be seen.</p>
+</li>
+<li>
+<p>The app registering its Chrome connection and its start-at-sign-in task for
+your user when it starts, with no extra step from you, and the uninstaller
+removing both.</p>
+</li>
+<li>
+<p>The engine's own commands, with no Python on your computer: its version
+(<code>blowhorn --version</code>), its settings (<code>blowhorn config show</code>), and what each
+platform can do (<code>blowhorn platforms capabilities</code>).</p>
+</li>
+<li>
+<p><code>blowhorn --help</code> lists the commands this version answers on Windows, and
+<code>blowhorn &lt;command&gt; --help</code> explains each one. A command that is not in
+that list is not available on Windows yet.</p>
+</li>
+<li>
+<p>Account, profile, schedule and content reads, as the native engine answers
+them. These are built and tested elsewhere and not yet tried against a real
+account on Windows.</p>
+</li>
+<li>
+<p>Seeing your Google Chrome and its profiles, and connecting a Blowhorn profile
+to one: <code>blowhorn chrome status</code>, <code>blowhorn chrome profiles</code>,
+<code>blowhorn chrome map</code> (which opens the connect page in that Chrome profile) and
+<code>blowhorn chrome unmap</code>. These are tested on a throwaway Chrome, not yet on
+your own signed-in Chrome.</p>
+</li>
+<li>
+<p>More of what the app's screens read and write, which earlier previews
+refused with &quot;not available on Windows yet&quot;:</p>
+<ul>
+<li>the suggested Chrome connections (<code>blowhorn chrome suggest</code>)</li>
+<li>the extension mode (<code>blowhorn chrome extension-mode</code>)</li>
+<li>the Chrome profiles you mark as not in use (<code>blowhorn chrome remember</code>)</li>
+<li>what a dropped link is (<code>blowhorn classify-url</code>)</li>
+<li>your Google Drive connections (<code>blowhorn storage</code>)</li>
+<li>the Profiles screen's read (<code>blowhorn profile status</code>, without
+<code>--check-sessions</code>)</li>
+<li>checking a Bluesky app password or GitHub token
+(<code>blowhorn profile verify</code>)</li>
+<li>the starter schedule (<code>blowhorn schedule bootstrap</code>)</li>
+<li>the saved support packages and failure reports
+(<code>blowhorn diagnostics opened</code>, <code>reports</code>, <code>report</code> and <code>spool</code>)</li>
+</ul>
+<p>These were tried on one Windows 11 computer before sign-in; the ones that
+read your account are not yet tried against a real account on Windows.</p>
+</li>
+<li>
+<p>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
+ask for help. It needs two folders: <code>--log-dir</code>, the logs to read, and
+<code>--output</code>, a new folder to create (it must not exist yet). In PowerShell,
+with the alias above:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-log-dir</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Blowhorn\home\data\logs\machine&#34;</span> <span class="p">-</span><span class="n">-output</span> <span class="s2">&#34;</span><span class="nv">$env:USERPROFILE</span><span class="s2">\Desktop\blowhorn-support&#34;</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>It writes <code>support.tgz</code> into the new folder and uploads nothing. <code>machine</code>
+is the logs folder before anyone is signed in; once you are signed in, use
+the folder the app's Service tab names in its Logs row. Tried on one
+Windows 11 computer, before sign-in. To read the package back and send it,
+see <a href="#send-a-support-package">Send a support package</a>.</p>
+</li>
+<li>
+<p>Slack as one of your profiles: <code>blowhorn slack send</code>, <code>edit</code>, <code>delete</code> and
+<code>react</code>, and the <code>slack profiles</code> and <code>slack whoami</code> reads. They use the
+Slack sign-in your profile already holds in your Blowhorn account and open
+no browser. Built and tested elsewhere, not yet tried on a real Windows
+computer.</p>
+</li>
+<li>
+<p>The <code>blowhorn</code>, <code>blowhorn-axi</code> and <code>blowhorn-mcp</code> commands in any new
+terminal. When you press <strong>Continue</strong> in setup, the app adds its own folder,
+<code>%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin</code>, to your user
+<code>PATH</code> (never the computer-wide one), and keeps it there on every start.
+Terminals already open keep their old <code>PATH</code>: open a new one. Removing the
+app takes the folder off your <code>PATH</code> again. <code>npx blowhorn-axi</code> finds the
+same <code>blowhorn-axi.exe</code>, with or without the <code>PATH</code> entry. Built and tested
+elsewhere, not yet tried on a real Windows computer.</p>
+</li>
+</ul>
+<h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
+<li>
+<p>Capturing a Slack sign-in for a profile (<code>blowhorn profile auth --platform slack</code>): it opens Chrome, so it waits on the Chrome extension below. Capture
+it on macOS; the Windows app then uses it.</p>
+</li>
+<li>
+<p>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
+Windows engine does not answer says so plainly, points you to
+<code>blowhorn --help</code> for the ones it does, and changes nothing.</p>
+</li>
+<li>
+<p>The background service that runs your schedule when you sign in to Windows:
+the app sets it up the first time it starts and it runs a pass, but the only
+scheduled command a Windows computer can run so far is <code>report</code>. A schedule
+row for any other command is left for another computer to run, and
+<code>blowhorn schedule why</code> says so. Nobody has yet watched it start at a real
+sign-in.</p>
+</li>
+<li>
+<p>A live connection and page action through the Chrome extension have not
+been verified on Windows. The app registers the native host for your user,
+and <code>blowhorn chrome map</code> opens the connect page. Check <code>blowhorn chrome --help</code>
+on your installed build before using <code>extension-status</code>, <code>discover</code> or
+<code>create-profile</code>: those commands are not in every preview. An answered
+hello from <code>extension-status</code> confirms the extension and host can talk; a
+manifest or registration by itself does not. See
+<a href="/pr-preview/pr-1010/docs/how-to/troubleshoot/extension-connection/#windows-preview">Windows extension troubleshooting</a>.</p>
+</li>
+<li>
+<p>From the app on Windows, these are not available yet:</p>
+<ul>
+<li>the first-run setup step (<code>blowhorn setup</code>)</li>
+<li>confirming the accounts in your Chrome profiles (<code>chrome confirm</code>)</li>
+<li>installing the extension in every Chrome profile and turning it on in
+one (<code>chrome extension-install --all-profiles</code>, <code>chrome extension-enable</code>)</li>
+<li>opening a profile's Chrome window (<code>chrome open-profile</code>)</li>
+<li>the front tab (<code>chrome active-tab</code>)</li>
+<li>stopping every computer (<code>blowhorn stop --all</code>)</li>
+<li>checking sign-ins (<code>blowhorn profile status --check-sessions</code>)</li>
+<li>signing in to a platform (<code>blowhorn profile auth</code>)</li>
+<li>collecting analytics</li>
+<li>a dry run of a post (<code>blowhorn post --dry-run</code>)</li>
+</ul>
+</li>
+<li>
+<p>The tray icon, notifications and every screen after sign-in: nobody has yet
+checked them on a real Windows computer. Tell us what you see.</p>
+</li>
+<li>
+<p><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
+yet. See <a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</p>
+</li>
+<li>
+<p>Windows Store packaging and a publisher-signed installer.</p>
+</li>
+</ul>
+<h2 id="send-a-support-package">Send a support package</h2><p>A support package is read and approved by you before anything leaves your
+computer. <a href="/pr-preview/pr-1010/docs/reference/support-packages/">Reviewed support packages</a>
+explains each step and what the package holds. Windows previews up to 3.0.5
+run only the first command below and answer that the others are not available;
+with one of those, make the package and write to
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a>.</p>
+<p>In PowerShell, with the alias above:</p>
+<ol>
+<li>
+<p>Make the package and read it back. Neither command uploads anything.</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nv">$review</span> <span class="p">=</span> <span class="s2">&#34;</span><span class="nv">$env:USERPROFILE</span><span class="s2">\Desktop\blowhorn-support&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-log-dir</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Blowhorn\home\data\logs\machine&#34;</span> <span class="p">-</span><span class="n">-output</span> <span class="nv">$review</span> <span class="p">-</span><span class="n">-json</span>
+</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">bundle-preview</span> <span class="p">-</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\support.tgz&#34;</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The preview prints every file in the package and the package's <code>sha256</code>.
+Read all of it.</p>
+</li>
+<li>
+<p>Save what you want to tell us as <code>feedback.json</code> in that folder:</p>
+<figure class="term" data-lang="json">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">JSON</span>
+    <span class="term-lang" aria-hidden="true">JSON</span>
+    <button type="button" class="term-copy" aria-label="Copy JSON to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;reason&#34;</span><span class="p">:</span> <span class="s2">&#34;issue&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;message&#34;</span><span class="p">:</span> <span class="s2">&#34;Expected: ... Actual: ... Steps to reproduce: ...&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;contactPreference&#34;</span><span class="p">:</span> <span class="s2">&#34;anonymous&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Then prepare the case, with the <code>sha256</code> from the preview in place of
+<code>ARCHIVE_SHA256</code>. This is still on your computer only:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">case-prepare</span> <span class="p">-</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\support.tgz&#34;</span> <span class="p">-</span><span class="n">-feedback</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\feedback.json&#34;</span> <span class="p">-</span><span class="n">-state</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\case.json&#34;</span> <span class="p">-</span><span class="n">-approve-sha256</span> <span class="n">ARCHIVE_SHA256</span> <span class="p">-</span><span class="n">-api-base</span> <span class="n">https</span><span class="err">:</span><span class="p">//</span><span class="n">cloud</span><span class="p">.</span><span class="py">blowhorn</span><span class="p">.</span><span class="py">ai</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>It prints your feedback as it will be sent and a <code>requestSha256</code>. Keep
+<code>case.json</code> to yourself: it is the private record a retry uses.</p>
+</li>
+<li>
+<p>Send it, with that <code>requestSha256</code> in place of <code>REQUEST_SHA256</code>. This is
+the one step that uploads:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <span class="term-lang" aria-hidden="true">POWERSHELL</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="n">diagnostics</span> <span class="nb">case-send</span> <span class="p">-</span><span class="n">-state</span><span class="o">-file</span> <span class="s2">&#34;</span><span class="nv">$review</span><span class="s2">\case.json&#34;</span> <span class="p">-</span><span class="n">-approve-sha256</span> <span class="n">ARCHIVE_SHA256</span> <span class="p">-</span><span class="n">-approve-feedback-sha256</span> <span class="n">REQUEST_SHA256</span> <span class="p">-</span><span class="n">-json</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>An answer with a <code>packageReference</code> and <code>&quot;state&quot;: &quot;pending&quot;</code> or
+<code>&quot;submitted&quot;</code> means your package arrived. <code>&quot;error&quot;: &quot;no-client-key&quot;</code> means
+this build of the preview carries no support key: nothing was sent and
+trying again will not help, so write to
+<a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the form at
+<a href="https://blowhorn.ai/support/">blowhorn.ai/support</a> instead. Any other
+error says whether trying again can help (<code>retryable</code>). To try again, run
+the same <code>case-send</code> command; never run <code>case-prepare</code> a second time for
+the same report.</p>
+</li>
+</ol>
+<p>Tried on one Windows 11 computer: steps 1 and 2, and step 3 as far as
+<code>no-client-key</code>. A send that arrives has not been tried from Windows yet.</p>
+<h2 id="stop-the-background-service">Stop the background service</h2><figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn service stop</span></span></code></pre></div></div>
+</figure>
+<p>stops the background service: it lets a pass in flight finish, then turns the
+service's start-at-sign-in task off. <strong>On Windows a stopped service stays
+stopped when you sign in again.</strong> (On macOS a stop lasts until your next
+sign-in.) <code>blowhorn service status</code> then says it was stopped by you, which is
+not a failure. <code>blowhorn service start</code>, or opening Blowhorn again, turns it
+back on. <code>blowhorn service uninstall</code> removes the task altogether.</p>
+<h2 id="update-and-remove">Update and remove</h2><p>To update, quit Blowhorn from its tray icon, download the newer installer
+from the <a href="https://blowhorn.ai/download/">download page</a> and run it over the
+old one; your data stays in your Blowhorn account. If Blowhorn is still open,
+the installer waits at &quot;Installing, please wait...&quot; and opens a second,
+small dialog, &quot;Blowhorn is running. Click OK to close it. If it doesn't close,
+try closing it manually.&quot;, that can sit
+behind the progress window. Choose <strong>OK</strong> and the install carries on. The
+installer reopens Blowhorn when it is done. The app keeps its own settings on
+this computer in <code>%APPDATA%\Blowhorn</code> (for example
+<code>C:\Users\me\AppData\Roaming\Blowhorn</code>). Earlier previews kept them in
+<code>%APPDATA%\Blowhorn Dev</code>: the first time a newer preview opens, it copies them
+across, so you are not asked to set up again, and it leaves the old folder as
+it is.</p>
+<p>Earlier previews also kept the engine's settings and logs for the app in a
+<code>home</code> folder inside that app folder, apart from the ones the background
+service and the command used in <code>%LOCALAPPDATA%\Blowhorn\home</code>. The first
+time a newer preview opens, it copies whatever that <code>home</code> folder has and
+<code>%LOCALAPPDATA%\Blowhorn\home</code> lacks into <code>%LOCALAPPDATA%\Blowhorn\home</code>, once.
+It never replaces a file already there: where both had a <code>.blowhorn.yaml</code>, the
+one in <code>%LOCALAPPDATA%\Blowhorn\home</code> stays, and the app's earlier copy is left
+in <code>%APPDATA%\Blowhorn Dev\home</code> for you to compare. To remove Blowhorn, open <strong>Settings, Apps,
+Installed apps</strong>, choose <strong>Blowhorn</strong> and <strong>Uninstall</strong>. The uninstaller
+removes the app, its Chrome connection and its start-at-sign-in task, and
+leaves your data folder alone.</p>
+
+  <footer class="docs-page-footer">
+    <div class="docs-page-meta">
+      <div class="td-page-meta__lastmod">
+  Last modified December 11, 2026
+</div>
+<a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
+  </footer>
+</div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
+  <li><a href="/pr-preview/pr-1010/docs/how-to/set-up/install-the-app/" aria-label="Previous - Install the app" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
+  <li><a href="/pr-preview/pr-1010/docs/how-to/set-up/sign-in/" aria-label="Next - Sign in" class="btn btn-primary">Next<span class="ms-1">→</span></a></li>
+</ul>
+
+        <div class="docs-rail-cards-end">
+<div class="tells-docs-card docs-rail-card docs-rail-card-end">
+  <p class="label">Free tool</p>
+  <p class="tells-docs-card-title">Am I a Bot?</p>
+  <p class="tells-docs-card-text">See what sites can read about your Chrome profile.</p>
+  <p class="tells-docs-card-link"><a href="https://tells.blowhorn.ai/?utm_source=blowhorn.ai&amp;utm_medium=referral&amp;utm_campaign=tells&amp;utm_content=docs">Run the check<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"></path></svg></a></p>
+</div>
+
+<div class="docs-support-card card-dispatch docs-rail-card docs-rail-card-end">
+  <p class="label">Support</p>
+  <p class="docs-support-card-title">Stuck on something?</p>
+  <p class="docs-support-card-text">Email us and a person on the team will help.</p>
+  <p class="docs-support-card-link"><a href="mailto:support@blowhorn.ai?subject=Docs%20question%3A%20Install%20the%20Windows%20preview">support@blowhorn.ai</a></p>
+</div>
+        </div>
+      </main>
+      <aside class="docs-toc" aria-label="On this page"><div class="td-toc" data-proofer-ignore>
+<div class="td-toc-title">
+      <span class="td-toc-title__text">On this page</span>
+      <a class="td-toc-title__link" title="Top of page" href="#"><span class="visually-hidden">Top of page</span></a>
+      <button type="button" class="td-toc-toggle" data-toc-toggle aria-expanded="true"><span class="td-toc-toggle__label visually-hidden">Hide table of contents</span></button>
+    </div>
+    <nav id="TableOfContents" aria-label="On this page">
+  <ul>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
+    <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
+    <li><a href="#what-does-not-work-yet">What does not work yet</a></li>
+    <li><a href="#send-a-support-package">Send a support package</a></li>
+    <li><a href="#stop-the-background-service">Stop the background service</a></li>
+    <li><a href="#update-and-remove">Update and remove</a></li>
+  </ul>
+</nav>
+</div>
+
+<div class="tells-docs-card docs-rail-card docs-rail-card-toc">
+  <p class="label">Free tool</p>
+  <p class="tells-docs-card-title">Am I a Bot?</p>
+  <p class="tells-docs-card-text">See what sites can read about your Chrome profile.</p>
+  <p class="tells-docs-card-link"><a href="https://tells.blowhorn.ai/?utm_source=blowhorn.ai&amp;utm_medium=referral&amp;utm_campaign=tells&amp;utm_content=docs">Run the check<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"></path></svg></a></p>
+</div>
+
+<div class="docs-support-card card-dispatch docs-rail-card docs-rail-card-toc">
+  <p class="label">Support</p>
+  <p class="docs-support-card-title">Stuck on something?</p>
+  <p class="docs-support-card-text">Email us and a person on the team will help.</p>
+  <p class="docs-support-card-link"><a href="mailto:support@blowhorn.ai?subject=Docs%20question%3A%20Install%20the%20Windows%20preview">support@blowhorn.ai</a></p>
+</div>
+
+      </aside>
+    </div><footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-panel glass">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a class="footer-logo" href="/pr-preview/pr-1010/" aria-label="Blowhorn home">
+                <img class="logo-on-light" src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-lockup-horizontal.svg" alt="Blowhorn" width="168" height="42">
+                <img class="logo-on-dark" src="/pr-preview/pr-1010/assets/brand/logo/blowhorn-lockup-horizontal-on-dark.svg" alt="" width="168" height="42">
+              </a>
+              <p class="footer-tagline">Your voice, at full volume.</p>
+              <nav class="footer-social" aria-label="Blowhorn on social media">
+                <ul>
+                  <li><a href="https://x.com/blowhorn_ai" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="/pr-preview/pr-1010/assets/platforms/x-logo-black.png" alt="" width="20" height="20"></a></li>
+                  <li><a href="https://www.youtube.com/@blowhorn-ai" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="/pr-preview/pr-1010/assets/platforms/youtube-simple-icons.svg" alt="" width="20" height="20"></a></li>
+                  <li><a href="https://www.facebook.com/BlowhornAI" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/pr-preview/pr-1010/assets/platforms/facebook-simple-icons.svg" alt="" width="20" height="20"></a></li>
+                  <li><a href="https://github.com/blowhorn-ai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="/pr-preview/pr-1010/assets/platforms/github-invertocat-black.svg" alt="" width="20" height="20"></a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer-news">
+              <form class="newsletter" name="newsletter" method="post" action="https://api.blowhorn.ai/api/subscribe">
+              <label class="newsletter-label ui" for="newsletter-email">Subscribe to our newsletter</label>
+              <div class="newsletter-row">
+                <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="Email address" required>
+                <button class="button button-primary" type="submit">Subscribe</button>
+              </div>
+              <input type="hidden" name="source_page" value="/pr-preview/pr-1010/docs/how-to/set-up/install-on-windows-preview/">
+              <p class="signup-honeypot" aria-hidden="true">
+                <label for="newsletter-email-website">Website</label>
+                <input id="newsletter-email-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </p>
+            </form>
+
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Footer">
+            <ul>
+              <li><a href="/pr-preview/pr-1010/docs/">Docs</a></li>
+              <li><a href="/pr-preview/pr-1010/support/">Support</a></li>
+              <li><a href="/pr-preview/pr-1010/pricing/">Pricing</a></li>
+              <li><a href="/pr-preview/pr-1010/brand/">Brand</a></li>
+              <li><a href="/pr-preview/pr-1010/legal/">Trust Center</a></li>
+              <li><a class="status-link" href="https://layer5.statuspage.io" target="_blank" rel="noreferrer">Status <span class="pulse-icon" aria-hidden="true"></span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom caption">
+          <span>&copy; 2026 Layer5, Inc.</span>
+          <span>All product names are trademarks of their respective owners. Blowhorn is not affiliated with or endorsed by them.</span>
+        </div>
+      </div>
+    </footer>
+
+
+<script src="/pr-preview/pr-1010/js/docs.js" defer></script>
+
+
+<div id="pagefind-search-modal" class="pagefind-modal" hidden role="dialog" aria-modal="true" aria-label="Search site">
+  <div class="pagefind-modal__backdrop" data-pagefind-close></div>
+  <div class="pagefind-modal__dialog">
+    <div class="pagefind-modal__header">
+      <span class="pagefind-modal__title">Search</span>
+      <div class="pagefind-modal__actions">
+        <kbd class="pagefind-modal__kbd">Esc</kbd>
+        <button type="button" class="pagefind-modal__close" data-pagefind-close aria-label="Close search">&times;</button>
+      </div>
+    </div>
+    <div id="pagefind-search-container" class="pagefind-modal__body"></div>
+  </div>
+</div>
+<script src="/pr-preview/pr-1010/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+
+  </body>
+</html>
