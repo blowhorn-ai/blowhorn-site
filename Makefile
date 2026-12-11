@@ -163,7 +163,14 @@ SOURCE_DIR ?= product
 # The private blowhorn clone that config/internal/hugo.toml mounts
 # (module import github.com/blowhorn-ai/blowhorn, replaced with this directory).
 BLOWHORN_DIR ?= ../blowhorn
-BLOWHORN_ABS = $(abspath $(BLOWHORN_DIR))
+# make's abspath splits its argument on spaces, so a path such as
+# ".../Application Support/blowhorn" would become two words. Swap each space
+# for a marker abspath leaves alone, then swap it back. Quote BLOWHORN_ABS in
+# every recipe that uses it.
+empty :=
+space := $(empty) $(empty)
+BLOWHORN_SPACE_MARK := ^blowhorn-space^
+BLOWHORN_ABS = $(subst $(BLOWHORN_SPACE_MARK),$(space),$(abspath $(subst $(space),$(BLOWHORN_SPACE_MARK),$(BLOWHORN_DIR))))
 BLOWHORN_MODULE := github.com/blowhorn-ai/blowhorn
 DOCS_DIR ?= content/en/docs
 # Where `make api-reference-export` writes the public API spec (the value of

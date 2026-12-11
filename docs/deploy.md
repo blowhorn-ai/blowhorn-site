@@ -476,7 +476,9 @@ repository, and only the internal environment mounts it.
 
 The internal targets need a blowhorn clone at `BLOWHORN_DIR`
 (default `../blowhorn`, beside this clone) and fail with a clear error when it
-is missing. blowhorn's Makefile has the same four targets
+is missing. The path may be relative or absolute and may contain spaces (such as
+a clone under `~/Library/Application Support`); `test_blowhorn_dir.py` holds
+that, and any recipe that reads `BLOWHORN_ABS` quotes it. blowhorn's Makefile has the same four targets
 (`site`, `site-internal`, `site-build`, `site-internal-build`), which run
 these with `BLOWHORN_SITE_DIR` (default `../blowhorn-site`).
 
