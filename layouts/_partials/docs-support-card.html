@@ -5,7 +5,7 @@
   any width. The mailto subject names the page the reader was on.
   Context: dict "page" and "where" (toc or end). */ -}}
 {{- if partial "tells-show.html" .page }}
-{{- with site.Data.support }}
+{{- with hugo.Data.support }}
 {{- /* urlquery writes a space as "+", which a mailto subject shows literally (RFC 6068 wants %20); a real "+" is already %2B. */ -}}
 {{- $subject := replace (printf "%s: %s" .docs.subject $.page.LinkTitle | urlquery) "+" "%20" }}
 <div class="docs-support-card card-dispatch docs-rail-card docs-rail-card-{{ $.where }}">

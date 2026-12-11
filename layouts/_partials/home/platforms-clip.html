@@ -15,8 +15,8 @@
   the fewest and most actions so the differences are in the caption text;
   the strip itself lists every platform's actions. */ -}}
 {{- $featured := slice -}}
-{{- range site.Data.integrations.platforms -}}
-  {{- with index site.Data.platforms .id }}{{ $featured = $featured | append . }}{{ end -}}
+{{- range hugo.Data.integrations.platforms -}}
+  {{- with index hugo.Data.platforms .id }}{{ $featured = $featured | append . }}{{ end -}}
 {{- end -}}
 {{- $min := 99 -}}{{- $max := 0 -}}{{- $minName := "" -}}{{- $maxName := "" -}}
 {{- range $featured -}}
