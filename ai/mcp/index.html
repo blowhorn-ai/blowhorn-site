@@ -237,7 +237,7 @@
         <section class="agent-section agent-wire" aria-labelledby="setup-title">
           <div class="section-head">
             <h2 id="setup-title" class="h2">Plug it into your assistant</h2>
-            <p class="muted">Point your MCP client at Blowhorn&#39;s hosted server at https://mcp.blowhorn.ai. Streamable HTTP with OAuth 2.1 or Bearer token fallback. For Claude Code, one command connects it. Cursor, VS Code, and Claude Desktop configure in JSON.</p>
+            <p class="muted">Point your MCP client at Blowhorn&#39;s hosted server at https://mcp.blowhorn.ai. Streamable HTTP with OAuth 2.1 or Bearer token fallback. For Claude Code, one command connects it. Claude Desktop uses a custom connector. Cursor and VS Code can use JSON.</p>
           </div>
           <div class="tabs" data-tabs data-tabs-group="mcp-client" data-tabs-id="mcp-config">
   <div class="tabs-list">
@@ -308,26 +308,19 @@
 </figure><p class="caption muted">In your project, add to <code>.vscode/mcp.json</code>. If sign-in does not complete, add <code>"headers": { "Authorization": "Bearer &lt;token&gt;" }</code>.</p>
   </div>
   <div class="tabs-panel" id="mcp-config-claude-desktop" data-tab-panel="claude-desktop" data-tab-index="3">
-    <figure class="term" data-lang="json">
+    <figure class="term" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">claude_desktop_config.json</span>
-    <span class="term-lang" aria-hidden="true">JSON</span>
-    <button type="button" class="term-copy" aria-label="Copy claude_desktop_config.json to clipboard" hidden>
+    <span class="term-title">Server URL</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+    <button type="button" class="term-copy" aria-label="Copy Server URL to clipboard" hidden>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">  <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure><p class="caption muted">Open <b>Settings &gt; Developer &gt; Edit Config</b> in Claude Desktop, add to <code>claude_desktop_config.json</code>, save and restart.</p>
+</figure><p class="caption muted">In Claude Desktop, open <b>Plugins</b> (called <b>Customize</b> in some versions), then <b>Connectors</b>. Select <b>Add custom connector</b>. If you see an <b>Add</b> menu, choose <b>Custom</b>, then <b>Web</b>.</p><p class="caption muted">Name the connector <b>Blowhorn</b>, paste the URL above into the <b>Server URL</b> field, and follow the sign-in prompts.</p>
   </div>
   <div class="tabs-panel" id="mcp-config-windsurf" data-tab-panel="windsurf" data-tab-index="4">
     <figure class="term" data-lang="json">
