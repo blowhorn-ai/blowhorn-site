@@ -30,7 +30,7 @@ The Chrome extension ships through the Chrome Web Store, not from this repositor
 
 | | |
 |---|---|
-| Site configuration | [`hugo.toml`](hugo.toml); the pinned toolchain is [`go.mod`](go.mod) (Docsy as a Hugo module), [`package.json`](package.json) (Hugo extended, postcss) and [`.nvmrc`](.nvmrc) (Node.js) |
+| Site configuration | [`hugo.toml`](hugo.toml); the pinned toolchain is [`go.mod`](go.mod) (Docsy as a Hugo module), [`package.json`](package.json) (Hugo extended, postcss, Dart Sass) and [`.nvmrc`](.nvmrc) (Node.js) |
 | Pages | [`content/en/`](content/en/): the home page's front matter, the Trust Center and its privacy and terms pages ([`legal/`](content/en/legal/)), the onboarding pages and short redirect paths at the root (`welcome.md`, `signup.md`, ...), and the [`docs/`](content/en/docs/) section scaffold (landing, quadrant, group, and CLI indexes) in Markdown |
 | Templates | [`layouts/`](layouts/): the home page ([`home.html`](layouts/home.html)), the shared shell ([`baseof.html`](layouts/baseof.html)), the Trust Center hub ([`trust-center.html`](layouts/trust-center.html)), the legal pages ([`legal.html`](layouts/legal.html)), the onboarding pages ([`onboarding.html`](layouts/onboarding.html)), the redirect pages ([`redirect.html`](layouts/redirect.html)), the 404 page, the header, footer and icon sprite partials, the `llms.txt` and Markdown outputs, and the Docsy-based docs shell ([`layouts/docs/`](layouts/docs/)) |
 | Styles and script | [`assets/css/site.css`](assets/css/site.css) and [`assets/js/download.js`](assets/js/download.js) (the /download/ page); Hugo minifies and fingerprints both. The docs section's Blowhorn skin over Docsy is [`assets/scss/`](assets/scss/), with its sidebar toggle and offline search in [`assets/js/`](assets/js/) |
@@ -44,10 +44,10 @@ The Chrome extension ships through the Chrome Web Store, not from this repositor
 
 ## Working on the site
 
-You need Go (Hugo modules), Node.js and npm (the pinned Hugo extended and postcss come from `package.json`), Python 3 with PyYAML (the check scripts' tests in `make check` parse YAML), and `make`. `make setup` installs only the npm side; add PyYAML once with `python3 -m pip install --user pyyaml`, or on Homebrew's Python, which refuses a plain install, `python3 -m pip install --user --break-system-packages pyyaml`. The build targets mirror the blowhorn repository's website targets; the [layer5io/docs](https://github.com/layer5io/docs/blob/master/Makefile) names (`build-production`, `build-internal`, `preview-internal`) are kept as aliases. `make help` lists every target.
+You need Go (Hugo modules), Node.js and npm (the pinned Hugo extended, postcss and Dart Sass come from `package.json`), Python 3 with PyYAML (the check scripts' tests in `make check` parse YAML), and `make`. `make setup` installs only the npm side; add PyYAML once with `python3 -m pip install --user pyyaml`, or on Homebrew's Python, which refuses a plain install, `python3 -m pip install --user --break-system-packages pyyaml`. The build targets mirror the blowhorn repository's website targets; the [layer5io/docs](https://github.com/layer5io/docs/blob/master/Makefile) names (`build-production`, `build-internal`, `preview-internal`) are kept as aliases. `make help` lists every target.
 
 ```bash
-make setup             # npm install: the pinned Hugo extended and postcss
+make setup             # npm install: the pinned Hugo extended, postcss and Dart Sass
 make site              # serve at http://localhost:1313 with live reload
 make serve             # serve once, without live reload
 make build             # local build with draft, future and expired content

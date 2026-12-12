@@ -22,7 +22,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 blowhorn.ai is Hugo with Docsy as a Hugo module, built like layer5io/docs. Run
 `make setup` once (npm install) for the pinned toolchain (the dependency check
-also accepts system `hugo` and `postcss`), install PyYAML for the script tests (README),
+also accepts system `hugo` and `postcss`; Dart Sass always comes from the pinned `sass-embedded` through `tools/sass/sass`, which `npm run _hugo` puts first on PATH), install PyYAML for the script tests (README),
 then `make site`
 (live reload, http://localhost:1313) or `make site-build` (writes `public/`).
 `make check` is exactly what CI runs. Go must be on PATH: Hugo fetches Docsy through it.

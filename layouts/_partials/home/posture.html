@@ -7,7 +7,7 @@
   summary, with every dial behind a disclosure. The selected pose bobs unless
   the reader asks for less motion; a stop with a "loop" clip plays it instead,
   only while selected and on screen (assets/js/posture.js). */ -}}
-{{- $p := site.Data.posture -}}
+{{- $p := hugo.Data.posture -}}
 {{- if not $p }}{{ errorf "signal home: data/posture.json is missing" }}{{ end -}}
 {{- $docs := site.GetPage $p.docs -}}
 {{- if not $docs }}{{ errorf "data/posture.json: docs %q is not a page" $p.docs }}{{ end -}}

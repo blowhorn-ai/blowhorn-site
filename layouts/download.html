@@ -54,8 +54,8 @@
 {{- end }}
 
 {{ define "main" }}
-    {{- $version := site.Data.download.version }}
-    {{- $windows := site.Data.download.windows }}
+    {{- $version := hugo.Data.download.version }}
+    {{- $windows := hugo.Data.download.windows }}
     {{- $repo := "https://github.com/blowhorn-ai/blowhorn-site" }}
     {{- $thanks := "download/thanks/" | relURL }}
     {{- $dmgName := printf "Blowhorn-%s-mac-universal.dmg" $version }}
@@ -268,12 +268,12 @@
                 <p>Click it on any page to start a Blowhorn post from that page, its title and the text you selected.</p>
                 <p class="download-req caption">Requires the Blowhorn Mac app and Google Chrome</p>
                 <p class="actions">
-                  <a class="button button-secondary" {{ printf "href=\"%s\"" (site.Data.bookmarklet.code | htmlEscape) | safeHTMLAttr }}>{{ site.Data.bookmarklet.name }}</a>
+                  <a class="button button-secondary" {{ printf "href=\"%s\"" (hugo.Data.bookmarklet.code | htmlEscape) | safeHTMLAttr }}>{{ hugo.Data.bookmarklet.name }}</a>
                   <span class="caption muted">Drag to your Google Chrome bookmarks bar</span>
                 </p>
                 <p class="meta caption"><span><a href="{{ "docs/how-to/publish/manage-the-content-worksheet/#capture-a-page-from-the-browser" | relURL }}">How to add it</a></span></p>
               </div>
-              {{- with site.Data.bookmarklet.video }}
+              {{- with hugo.Data.bookmarklet.video }}
               {{- $sources := slice (dict "src" (.webm | relURL) "type" "video/webm") (dict "src" (.mp4 | relURL) "type" "video/mp4") }}
               <div class="download-card-media">
                 <button type="button" class="video-card-poster download-video" data-play-video data-title="{{ .label }}" data-sources="{{ $sources | jsonify }}" data-poster="{{ .poster | relURL }}" aria-label="Play video: {{ .label }}, {{ .duration }}" aria-describedby="bookmarklet-video-desc">
@@ -340,7 +340,7 @@
         </aside>
       </div>
     </main>
-    {{- if site.Data.bookmarklet.video }}
+    {{- if hugo.Data.bookmarklet.video }}
     {{ partial "video-dialog.html" . }}
     {{- end }}
 {{- end }}
@@ -348,7 +348,7 @@
 {{ define "scripts" }}
     {{- $js := resources.Get "js/download.js" | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer></script>
-    {{- if site.Data.bookmarklet.video }}
+    {{- if hugo.Data.bookmarklet.video }}
     {{- partial "filter-script.html" "js/resources.js" }}
     {{- end }}
 {{- end }}
