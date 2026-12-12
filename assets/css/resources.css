@@ -482,6 +482,8 @@ a.tag-chip {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+/* Cast art keeps its black ground, as in .role-art. */
+.article-card-poster.is-cover { background: var(--near-black); }
 .article-card-play { font-size: 0.7em; }
 @media (min-width: 640px) {
   .article-card.has-poster:not(.is-featured) { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
@@ -498,6 +500,16 @@ a.tag-chip {
 }
 .article-video { margin: 20px 0 24px; }
 .article-video video { width: 100%; height: auto; display: block; }
+/* An article's hero art: the frame of .tag-art and .role-art. */
+.article-cover { margin: var(--space-6) 0; max-width: 40rem; }
+.article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background: var(--near-black);
+}
 
 /* Server-rendered pager (Hugo paginator). */
 .pager {
