@@ -97,11 +97,11 @@ blowhorn content list --platform x
 blowhorn content get 12 --json
 
 # Create an activity: it takes the next activity number, which is never reused.
-blowhorn content upsert --payload '{"Platform":"linkedin","Profile":"company","Message Text":"Our v2.0 release is out","Approved?":"yes"}'
+blowhorn content save --payload '{"Platform":"linkedin","Profile":"company","Message Text":"Our v2.0 release is out","Approved?":"yes"}'
 
 # Update in place: the payload is merged over the activity; columns it does not
 # name are left as they were.
-blowhorn content upsert --activity 12 --payload '{"Approved?":"yes"}'
+blowhorn content save --activity 12 --payload '{"Approved?":"yes"}'
 
 # Approve an activity, recording who approved it and when in `Approved by`.
 # Under approval mode (defaults.approval.mode) this is the door activities

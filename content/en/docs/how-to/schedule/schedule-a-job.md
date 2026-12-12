@@ -27,7 +27,7 @@ The routine editor has the command, the browser route, and the exact call, for a
 those choices do not cover. A command that only runs in one place, such as accept on
 LinkedIn, can only be saved for that place. One you saved on "all" before keeps running
 there. When you edit it, the editor picks that place for you and says so, and saving
-stores it. `blowhorn schedule upsert` does the same when your change names no platform,
+stores it. `blowhorn schedule save` does the same when your change names no platform,
 and prints one line saying it did.
 
 Before you save it, **Dry fire** in the editor rehearses the routine as you have it and
@@ -114,11 +114,11 @@ activity:
 
 ```bash
 blowhorn schedule get 4
-blowhorn schedule upsert --payload '{"Command": "post", "Profile": "all", "Recurrence": "daily"}'
+blowhorn schedule save --payload '{"Command": "post", "Profile": "all", "Recurrence": "daily"}'
 blowhorn schedule delete 4
 ```
 
-`upsert` and `delete` accept the fingerprint `schedule get` returns, and refuse
+`save` and `delete` accept the fingerprint `schedule get` returns, and refuse
 a stale edit rather than writing over someone else's change.
 
 To move a job, change its `Run At`. Its next run moves with it unless the same
@@ -132,7 +132,7 @@ At`, `Last Error` and `Last Log Path`. Raising `Max Retries` alone does not run
 it again, and a payload that sets `Status` itself decides the status instead.
 
 ```bash
-blowhorn schedule upsert --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}'
+blowhorn schedule save --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}'
 ```
 
 ## What a job can run

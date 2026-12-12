@@ -94,7 +94,7 @@ These settings are rejected on a non-YouTube activity. This payload is
 refused:
 
 ```bash
-blowhorn content upsert --payload '{"Platform":"LinkedIn","Profile":"your-profile","Message Text":"Hello from the launch.","Visibility":"private","Approved?":"yes"}'
+blowhorn content save --payload '{"Platform":"LinkedIn","Profile":"your-profile","Message Text":"Hello from the launch.","Visibility":"private","Approved?":"yes"}'
 ```
 
 The refusal names the setting: `Visibility is a YouTube setting; a
@@ -167,7 +167,7 @@ sends the activity back exactly as stored with only those values changed.
 | unread | Clicked, outcome not read: the sending control was clicked and no confirmation was read back. Not pending again, and not done. "Date Promoted" carries `clicked, outcome not read` and no promotion link is written |
 | draft | Not marked ready: `Approved?` is not `yes` |
 | held | Marked ready, and held for approval in your Blowhorn account; posted once it is approved there |
-| invalid | Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored "Promote On" that cannot be read as a time makes only that activity invalid - `content list --json` gives the reason in its `problem` and the rest of the queue is read and posted as usual. Fix it with `content upsert --activity N` and a good time, or delete it; `content approve` refuses it until then |
+| invalid | Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored "Promote On" that cannot be read as a time makes only that activity invalid - `content list --json` gives the reason in its `problem` and the rest of the queue is read and posted as usual. Fix it with `content save --activity N` and a good time, or delete it; `content approve` refuses it until then |
 | unsupported | Names a platform no command in scope acts on |
 
 Clearing an unread activity's "Date Promoted" tries the activity again. Neither a

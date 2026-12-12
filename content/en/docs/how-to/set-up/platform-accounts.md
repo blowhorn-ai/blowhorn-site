@@ -106,12 +106,14 @@ Each keeps a persistent Chrome session. Refresh it with `profile auth`.
 Under the default extension launch mode this is a sign-in by hand: a session
 that is already signed in is confirmed as it stands; otherwise the sign-in
 page opens, nothing is typed, and you finish signing in.
-With `--chrome-launch cdp` or `persistent`, and a username and password
+With `--chrome-launch cdp`, and a username and password
 stored in the profile's credential in your
 account (`LI_USERNAME` and `LI_PASSWORD`, `X_USERNAME` and `X_PASSWORD`,
 `RDDT_USERNAME` and `RDDT_PASSWORD`, written with `blowhorn profile set`;
 the app never asks for them), the login is attempted for you; otherwise
 the browser opens and you sign in by hand.
+The `persistent` launch mode, including `auto` when your Chrome is not
+ready to attach, is refused for `profile auth` and signs nothing in.
 
 ```bash
 blowhorn profile auth --platform linkedin --profile ada
@@ -120,8 +122,8 @@ blowhorn profile auth --platform reddit --profile ada
 ```
 
 With `--headless` the browser still opens as a background window and the
-manual sign-in is skipped: only the `cdp` and `persistent` launch modes
-attempt the automated login. A
+manual sign-in is skipped: only the `cdp` launch mode
+attempts the automated login. A
 CAPTCHA or second-factor challenge always hands back to you: unattended
 runs never wait for a person.
 

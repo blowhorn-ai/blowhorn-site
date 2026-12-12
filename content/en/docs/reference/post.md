@@ -21,7 +21,7 @@ anything, opening no browser and hitting no API. `--dry-run` walks the
 whole run, printing what would go out, and marks nothing done.
 
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
-the post's values (the fields `content upsert` takes, naming one Profile and
+the post's values (the fields `content save` takes, naming one Profile and
 one Platform) arrive as JSON on stdin and take the same dry run, printing
 each stage as it is reached (`Dry fire · signin · signed in to LinkedIn`).
 It writes nothing to your Blowhorn account - no post, routine, ledger entry
