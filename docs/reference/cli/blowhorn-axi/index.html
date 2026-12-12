@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -756,7 +754,7 @@
     <li><a href="#blowhorn-axi-content-get">blowhorn-axi content get</a></li>
     <li><a href="#blowhorn-axi-content-list">blowhorn-axi content list</a></li>
     <li><a href="#blowhorn-axi-content-posts">blowhorn-axi content posts</a></li>
-    <li><a href="#blowhorn-axi-content-upsert">blowhorn-axi content upsert</a></li>
+    <li><a href="#blowhorn-axi-content-save">blowhorn-axi content save</a></li>
     <li><a href="#blowhorn-axi-schedule-bootstrap">blowhorn-axi schedule bootstrap</a></li>
     <li><a href="#blowhorn-axi-schedule-delete">blowhorn-axi schedule delete</a></li>
     <li><a href="#blowhorn-axi-schedule-destinations">blowhorn-axi schedule destinations</a></li>
@@ -768,7 +766,7 @@
     <li><a href="#blowhorn-axi-schedule-status">blowhorn-axi schedule status</a></li>
     <li><a href="#blowhorn-axi-schedule-tick">blowhorn-axi schedule tick</a></li>
     <li><a href="#blowhorn-axi-schedule-trigger-now">blowhorn-axi schedule trigger-now</a></li>
-    <li><a href="#blowhorn-axi-schedule-upsert">blowhorn-axi schedule upsert</a></li>
+    <li><a href="#blowhorn-axi-schedule-save">blowhorn-axi schedule save</a></li>
     <li><a href="#blowhorn-axi-schedule-validate">blowhorn-axi schedule validate</a></li>
     <li><a href="#blowhorn-axi-schedule-why">blowhorn-axi schedule why</a></li>
     <li><a href="#blowhorn-axi-diagnostics-bundle">blowhorn-axi diagnostics bundle</a></li>
@@ -1057,7 +1055,7 @@
     </tr>
     <tr>
       <td><span class="table-key"><a href="#blowhorn-axi-content-get"><code>blowhorn-axi content get</code></a></span></td>
-      <td class="table-desc">Print one post by number: every column, its state, its validation problems, and the fingerprint that content upsert and content delete take as <code>--expected-fingerprint</code>.</td>
+      <td class="table-desc">Print one post by number: every column, its state, its validation problems, and the fingerprint that content save and content delete take as <code>--expected-fingerprint</code>.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="#blowhorn-axi-content-list"><code>blowhorn-axi content list</code></a></span></td>
@@ -1068,7 +1066,7 @@
       <td class="table-desc">List the posts as one list: every post in the content queue with its own schedule inline, then the schedule's jobs as rows of their own, labelled by their command.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-axi-content-upsert"><code>blowhorn-axi content upsert</code></a></span></td>
+      <td><span class="table-key"><a href="#blowhorn-axi-content-save"><code>blowhorn-axi content save</code></a></span></td>
       <td class="table-desc">Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names.</td>
     </tr>
     <tr>
@@ -1116,7 +1114,7 @@
       <td class="table-desc">Force a specific scheduled action to run immediately.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-axi-schedule-upsert"><code>blowhorn-axi schedule upsert</code></a></span></td>
+      <td><span class="table-key"><a href="#blowhorn-axi-schedule-save"><code>blowhorn-axi schedule save</code></a></span></td>
       <td class="table-desc">Create or update a scheduled action from a JSON payload.</td>
     </tr>
     <tr>
@@ -5405,7 +5403,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-content-get">blowhorn-axi content get</h2><p>Print one post by number: every column, its state, its validation problems, and the fingerprint that content upsert and content delete take as <code>--expected-fingerprint</code>.</p>
+<h2 id="blowhorn-axi-content-get">blowhorn-axi content get</h2><p>Print one post by number: every column, its state, its validation problems, and the fingerprint that content save and content delete take as <code>--expected-fingerprint</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -5723,14 +5721,14 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-content-upsert">blowhorn-axi content upsert</h2><p>Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. Without <code>--activity</code> a new activity is created; with <code>--activity</code> the payload is merged over that activity. Needs <code>--confirm</code>; without it nothing is written. <code>--expected-fingerprint</code> refuses the write if the activity changed since it was read.</p>
+<h2 id="blowhorn-axi-content-save">blowhorn-axi content save</h2><p>Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. Without <code>--activity</code> a new activity is created; with <code>--activity</code> the payload is merged over that activity. Needs <code>--confirm</code>; without it nothing is written. <code>--expected-fingerprint</code> refuses the write if the activity changed since it was read.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="term-title">output</span>
     <span class="term-lang" aria-hidden="true">Text</span>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn-axi content upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--thread-id THREAD_ID] [--reply-to-id REPLY_TO_ID] [--thread-index THREAD_INDEX] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn-axi content save [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--thread-id THREAD_ID] [--reply-to-id REPLY_TO_ID] [--thread-index THREAD_INDEX] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]</span></span></code></pre></div></div>
 </figure>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -5824,8 +5822,8 @@
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;x&#34;,&#34;Profile&#34;:&#34;work&#34;,&#34;Message Text&#34;:&#34;hello&#34;}&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;x&#34;,&#34;Profile&#34;:&#34;work&#34;,&#34;Message Text&#34;:&#34;hello&#34;}&#39;</span> --confirm</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;x&#34;,&#34;Profile&#34;:&#34;work&#34;,&#34;Message Text&#34;:&#34;hello&#34;}&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;x&#34;,&#34;Profile&#34;:&#34;work&#34;,&#34;Message Text&#34;:&#34;hello&#34;}&#39;</span> --confirm</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: text.</p>
@@ -7032,14 +7030,14 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-schedule-upsert">blowhorn-axi schedule upsert</h2><p>Create or update a scheduled action from a JSON payload. Needs <code>--confirm</code>; without it nothing is written. <code>--expected-fingerprint</code> refuses the write if the activity changed since it was read.</p>
+<h2 id="blowhorn-axi-schedule-save">blowhorn-axi schedule save</h2><p>Create or update a scheduled action from a JSON payload. Needs <code>--confirm</code>; without it nothing is written. <code>--expected-fingerprint</code> refuses the write if the activity changed since it was read.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="term-title">output</span>
     <span class="term-lang" aria-hidden="true">Text</span>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn-axi schedule upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn-axi schedule save [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]</span></span></code></pre></div></div>
 </figure>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -7115,8 +7113,8 @@
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi schedule upsert --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span>
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi schedule upsert --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span> --confirm</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi schedule save --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi schedule save --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span> --confirm</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: text.</p>
@@ -7339,7 +7337,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-diagnostics-bundle">blowhorn-axi diagnostics bundle</h2><p>Collect a private, redacted support package locally. Nothing is uploaded. Read only the selected scoped log directory, never other accounts or browser profiles. Needs <code>--confirm</code>; without it nothing is written and blowhorn is not called, because the child has no <code>--dry-run</code>.</p>
+<h2 id="blowhorn-axi-diagnostics-bundle">blowhorn-axi diagnostics bundle</h2><p>Collect a private, redacted support package locally. Nothing is uploaded. Read only the log root you name (or one scoped folder in it), never other accounts or browser profiles. Needs <code>--confirm</code>; without it nothing is written and blowhorn is not called, because the child has no <code>--dry-run</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -7370,7 +7368,7 @@
       <td><span class="table-key"><code>--log-dir</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Scoped log directory to read; no other accounts or browser profiles are read</td>
+      <td class="table-desc">Log root to read (or one scoped folder in it); no other accounts or browser profiles are read</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>--confirm</code></span></td>
@@ -13493,7 +13491,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 10, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/blowhorn-axi.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -13574,7 +13572,7 @@
     <li><a href="#blowhorn-axi-content-get">blowhorn-axi content get</a></li>
     <li><a href="#blowhorn-axi-content-list">blowhorn-axi content list</a></li>
     <li><a href="#blowhorn-axi-content-posts">blowhorn-axi content posts</a></li>
-    <li><a href="#blowhorn-axi-content-upsert">blowhorn-axi content upsert</a></li>
+    <li><a href="#blowhorn-axi-content-save">blowhorn-axi content save</a></li>
     <li><a href="#blowhorn-axi-schedule-bootstrap">blowhorn-axi schedule bootstrap</a></li>
     <li><a href="#blowhorn-axi-schedule-delete">blowhorn-axi schedule delete</a></li>
     <li><a href="#blowhorn-axi-schedule-destinations">blowhorn-axi schedule destinations</a></li>
@@ -13586,7 +13584,7 @@
     <li><a href="#blowhorn-axi-schedule-status">blowhorn-axi schedule status</a></li>
     <li><a href="#blowhorn-axi-schedule-tick">blowhorn-axi schedule tick</a></li>
     <li><a href="#blowhorn-axi-schedule-trigger-now">blowhorn-axi schedule trigger-now</a></li>
-    <li><a href="#blowhorn-axi-schedule-upsert">blowhorn-axi schedule upsert</a></li>
+    <li><a href="#blowhorn-axi-schedule-save">blowhorn-axi schedule save</a></li>
     <li><a href="#blowhorn-axi-schedule-validate">blowhorn-axi schedule validate</a></li>
     <li><a href="#blowhorn-axi-schedule-why">blowhorn-axi schedule why</a></li>
     <li><a href="#blowhorn-axi-diagnostics-bundle">blowhorn-axi diagnostics bundle</a></li>

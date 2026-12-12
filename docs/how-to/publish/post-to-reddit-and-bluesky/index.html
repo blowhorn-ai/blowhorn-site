@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -728,7 +726,7 @@ with <code>blowhorn post</code>.</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;reddit&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Title&#34;:&#34;Our v2.0 release is out&#34;,&#34;Message Text&#34;:&#34;What is new in this release...&#34;,&#34;Destination&#34;:&#34;r/devops&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;reddit&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Title&#34;:&#34;Our v2.0 release is out&#34;,&#34;Message Text&#34;:&#34;What is new in this release...&#34;,&#34;Destination&#34;:&#34;r/devops&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform reddit --profile company --dry-run
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform reddit --profile company</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
@@ -750,7 +748,7 @@ thread at word boundaries:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;bluesky&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Message Text&#34;:&#34;Our v2.0 release is out...&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;bluesky&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Message Text&#34;:&#34;Our v2.0 release is out...&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform bluesky --profile company --dry-run
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform bluesky --profile company</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
@@ -771,7 +769,7 @@ retried: re-running it would post the landed part twice. Read the run's
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;bluesky&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Amplify&#34;:&#34;https://bsky.app/profile/yourproject.bsky.social/post/abc&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;bluesky&#34;,&#34;Profile&#34;:&#34;company&#34;,&#34;Amplify&#34;:&#34;https://bsky.app/profile/yourproject.bsky.social/post/abc&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Paste the link exactly as Bluesky's <strong>Copy link to post</strong> gives it. A link
@@ -791,7 +789,7 @@ the Reddit session and the Bluesky login each run needs.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 23, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/post-to-reddit-and-bluesky.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

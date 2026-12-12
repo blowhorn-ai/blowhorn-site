@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -804,6 +802,18 @@ even when your session could delete it in Slack. A successful delete marks
 the send ledger entry deleted: deleting again answers locally as already
 deleted, and editing a deleted message is refused as <code>already_deleted</code>,
 both without calling Slack.</p>
+<p>Before a confirmed send, edit, delete or reaction, Blowhorn asks Slack who
+your credential signs in as. If that is not the Slack member your profile's
+account records, it stops with <code>wrong_account</code> and sends nothing. That
+happens when the session you captured belongs to someone else, for example
+after you signed in to Slack as another person in the Chrome profile you
+captured it from. Capture the right session again with
+<code>blowhorn profile auth --platform slack</code>, then run the command again.</p>
+<p>It also checks that the credential signs in to the workspace your profile's
+account is in. If it signs in to another workspace, it stops with
+<code>wrong_workspace</code> and sends nothing: Blowhorn writes only to the workspace
+the account records. If that workspace is the one you meant, capture its
+session again with <code>blowhorn profile auth --platform slack --workspace &lt;workspace&gt;</code>.</p>
 <h2 id="send-the-queued-activities">Send the queued activities</h2><p>Queue activities with <code>Platform</code> set to Slack. Put where each message goes in
 <code>Amplify</code> (<code>#channel</code>, <code>@user</code>, or a Slack channel or message link), or a
 Slack message link in <code>Comment on</code> for a thread reply. <code>Destination</code> only
@@ -841,7 +851,7 @@ the activities a run reads.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/send-a-slack-message.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

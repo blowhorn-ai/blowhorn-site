@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -774,8 +772,8 @@ When you pass explicit profile names with <code>--profile your-profile,second-pr
 <li><code>cdp</code> attaches to a Chrome that is already open (it must be <code>ready</code> per <code>blowhorn chrome status</code>; your daily Chrome asks you to Allow the first connection of the run, a <a href="/docs/reference/chrome/#a-dedicated-attach-chrome-no-allow-dialog">dedicated attach Chrome</a> does not, and the run works in its own visible window)</li>
 <li><code>auto</code> attaches when Chrome is ready and launches otherwise, saying <code>using blowhorn chrome (persistent): &lt;next step&gt;</code> once on stderr when it falls back.</li>
 </ul>
-<p>Resolved as the flag, then <code>BLOWHORN_CHROME_LAUNCH</code>, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code>, then the built-in <code>extension</code>. <code>BLOWHORN_EXTENSION_ROLLBACK=1</code> selects <code>persistent</code> in place of <code>BLOWHORN_BROWSER_DRIVER=extension</code>, the file's value or the built-in. Any other value is refused before anything runs, naming the four. Every browser run needs the profile mapped with <code>blowhorn chrome map</code> first, in either mode: an unmapped profile you named is <code>ERROR</code> and exit 1, one reached through <code>--profile all</code> is one <code>WARNING</code> line and the walk continues.</p>
-<p>A job <code>blowhorn schedule tick</code> or <code>trigger-now</code> runs resolves its own driver: the job's driver mode, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code>, then the built-in <code>extension</code>, with <code>BLOWHORN_EXTENSION_ROLLBACK=1</code> beating a job's <code>extension</code> as it beats <code>BLOWHORN_BROWSER_DRIVER=extension</code>, the file's value and the built-in. <code>blowhorn schedule tick</code> and <code>trigger-now</code> hand their <code>--chrome-launch</code> to every job they run, and a <code>tick</code> with none of its own leaves the launch mode unset so each job resolves its own. An explicit <code>--chrome-launch</code> on the tick still wins. <code>trigger-now</code> keeps a launch mode only when <code>--chrome-launch</code> or <code>BLOWHORN_CHROME_LAUNCH</code> chose it; otherwise its job resolves its own mode the same way.</p>
+<p>Resolved as the flag, then <code>BLOWHORN_CHROME_LAUNCH</code>, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code>, then the built-in <code>extension</code>. Any other value is refused before anything runs, naming the four. Every browser run needs the profile mapped with <code>blowhorn chrome map</code> first, in either mode: an unmapped profile you named is <code>ERROR</code> and exit 1, one reached through <code>--profile all</code> is one <code>WARNING</code> line and the walk continues.</p>
+<p>A job <code>blowhorn schedule tick</code> or <code>trigger-now</code> runs resolves its own driver: the job's driver mode, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code>, then the built-in <code>extension</code>. <code>blowhorn schedule tick</code> and <code>trigger-now</code> hand their <code>--chrome-launch</code> to every job they run, and a <code>tick</code> with none of its own leaves the launch mode unset so each job resolves its own. An explicit <code>--chrome-launch</code> on the tick still wins. <code>trigger-now</code> keeps a launch mode only when <code>--chrome-launch</code> or <code>BLOWHORN_CHROME_LAUNCH</code> chose it; otherwise its job resolves its own mode the same way.</p>
 <p>A forced <code>cdp</code> against a Chrome that is not ready is refused with <code>chrome status</code>'s next-step sentence; the run tells you to click Allow before it connects and waits up to 120 seconds for it; a connection still unanswered then is refused by name. A job <code>schedule tick</code> runs is unattended: it is told nothing and waits 20 seconds, so it fails by name rather than hangs. <code>trigger-now</code> is attended and gets the 120-second window and the notice. <code>blowhorn chrome status</code> shows the mode a run would use right now; see <a href="/docs/reference/chrome/#launch-modes">Launch modes</a> and <a href="/docs/how-to/settings/launch-mode/">Choose how Blowhorn reaches Chrome</a>.</p>
 <p><code>--pace</code> controls the speed of randomised delays between actions. Use a preset name (<code>fast</code> = 0.5×, <code>normal</code> = 1.0×, <code>slow</code> = 2.0×) or any positive number as a multiplier (e.g. <code>--pace 0.25</code> for quarter-speed delays, <code>--pace 3</code> for triple). The default is <code>normal</code>. Can also be set via the <code>BLOWHORN_PACE</code> env var or the <code>pace</code> key in <code>.blowhorn.yaml</code> defaults; the precedence is always the flag, then the env var, then the config key.</p>
 <p><code>--pace</code> is a global flag: every command and subcommand accepts it, and so does the root, so <code>blowhorn --pace slow post --profile your-profile</code>, <code>blowhorn schedule --pace slow tick</code> and <code>blowhorn post --profile your-profile --pace slow</code> all mean the same thing (the flag nearest the subcommand wins when more than one is given). Commands that never sleep - <code>auth</code>, <code>config</code>, <code>desktop</code>, <code>service</code>, <code>store</code>, <code>uninstall</code>, <code>setup</code>, the read-only <code>schedule</code> and <code>profile</code> subcommands, <code>report</code>, <code>analytics history</code> / <code>operations</code> - still accept it, still resolve it through the same chain and still reject an unrecognised value. But it changes nothing about how they run beyond the <code>Pace</code> column of the <code>-v</code> summary. Each of them says exactly that in its own <code>--help</code> rather than implying a delay it never takes.</p>
@@ -847,7 +845,7 @@ and checked against it, so a page says what <code>--help</code> says.</p>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/content/"><code>blowhorn content</code></a></span></td>
-      <td class="table-desc">blowhorn content: approve, delete, get, list, posts, upsert.</td>
+      <td class="table-desc">blowhorn content: approve, delete, get, list, posts, save.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/desktop/"><code>blowhorn desktop</code></a></span></td>
@@ -899,7 +897,7 @@ and checked against it, so a page says what <code>--help</code> says.</p>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/schedule/"><code>blowhorn schedule</code></a></span></td>
-      <td class="table-desc">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.</td>
+      <td class="table-desc">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/service/"><code>blowhorn service</code></a></span></td>
@@ -1126,6 +1124,16 @@ replays as deleted), and a send whose answer was never recorded (interrupted, st
 <p>Every <code>slack</code> command takes <code>--json</code>, prints no secret, opens no browser, and chooses the credential with
 <code>--slack-auth</code>. Exit codes: 0 sent, replayed or previewed; 1 refused; 2 usage or key conflict; 3 store
 unavailable or a contended key; 4 outcome unknown; 5 rate-limited (with <code>retry_after</code>).</p>
+<p>Before a confirmed <code>send</code>, <code>edit</code>, <code>delete</code> or <code>react</code> writes anything, it asks Slack who the chosen
+credential signs in as (<code>auth.test</code>) and holds that to the Slack workspace and member the profile's account
+records. A credential that signs in to another workspace is <code>wrong_workspace</code>, whatever member it names, since a
+Slack member id names someone only inside one workspace; Blowhorn writes to no workspace but the account's. Another
+member is <code>wrong_account</code>; an answer that names nobody, or that cannot be read, is <code>account_not_confirmed</code>; a
+profile with no single Slack account to hold it to is <code>no_recorded_account</code>. Each exits 1 with nothing sent and nothing
+written to the send ledger, and its <code>message</code> names the recorded member and, when Slack named one, the
+signed-in one. An account that records only its
+workspace takes the first member Slack names in that workspace and keeps it. A credential Slack refuses there is
+<code>auth_expired</code>, and a rate-limited check is <code>ratelimited</code> (exit 5). A dry run makes no such call.</p>
 <p><code>slack edit</code> (<code>chat.update</code>) and <code>slack delete</code> (<code>chat.delete</code>) change only a message the same profile sent with
 <code>slack send</code>: your account's send ledger must hold that <code>ts</code> for that profile, or the result is
 <code>not_sent_by_profile</code> before any Slack call; <code>edit</code> takes its new text as <code>send</code> does. A successful delete
@@ -1382,7 +1390,7 @@ own command's activity of the table, so a <code>github</code> schedule activity 
 </span></span><span class="line"><span class="cl">blowhorn schedule resume --activity 7
 </span></span><span class="line"><span class="cl">blowhorn schedule why 7 --json
 </span></span><span class="line"><span class="cl">blowhorn schedule get 7 --json
-</span></span><span class="line"><span class="cl">blowhorn schedule upsert --payload &#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39; --json
+</span></span><span class="line"><span class="cl">blowhorn schedule save --payload &#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39; --json
 </span></span><span class="line"><span class="cl">blowhorn schedule delete 7 --json
 </span></span><span class="line"><span class="cl">blowhorn desktop status --json
 </span></span><span class="line"><span class="cl">blowhorn service status --json
@@ -1482,7 +1490,7 @@ direct messages, and stores it; it needs no switch, and <code>--dry-run</code> s
     <p>blowhorn config: get, path, set, show.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/content/">blowhorn content</a></h5>
-    <p>blowhorn content: approve, delete, get, list, posts, upsert.</p>
+    <p>blowhorn content: approve, delete, get, list, posts, save.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/desktop/">blowhorn desktop</a></h5>
     <p>blowhorn desktop: activity-kinds, build, install, start, status, update-channel.</p>
@@ -1521,7 +1529,7 @@ direct messages, and stores it; it needs no switch, and <code>--dry-run</code> s
     <p>blowhorn risk: grid, set, show.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/schedule/">blowhorn schedule</a></h5>
-    <p>blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.</p>
+    <p>blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/service/">blowhorn service</a></h5>
     <p>blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.</p>

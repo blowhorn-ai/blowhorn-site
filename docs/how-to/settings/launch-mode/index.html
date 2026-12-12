@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -756,8 +754,7 @@ X posts and X sign-ins stop before anything is typed. Run those with
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --profile ada --chrome-launch persistent</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>For one shell instead of one run: <code>BLOWHORN_CHROME_LAUNCH=persistent</code>. To move
-the whole process back to launching: <code>BLOWHORN_EXTENSION_ROLLBACK=1</code>.</p>
+<p>For one shell instead of one run: <code>BLOWHORN_CHROME_LAUNCH=persistent</code>.</p>
 <p>The run launches Blowhorn's own Chrome from its automation directory, with
 your mapped Chrome directory as the profile inside it. No allow dialog ever,
 and it runs beside your open daily Chrome without contending for its lock.
@@ -771,6 +768,10 @@ is what a site's own scripts see while a flow waits for them;
 the visible posture is what keeps a flow's waits running at pace. A
 <code>--headless</code> request becomes this window, and the unattended argv does not
 change.</p>
+<p>A locked screen or a sleeping display covers that window too, which is the
+usual state of an idle Mac at a scheduled run. Blowhorn keeps its tab visible
+to the page through Chrome's focus emulation, so the run's clicks and typing
+land at their usual pace while your Mac is locked.</p>
 <h2 id="attach-to-the-chrome-you-have-open">Attach to the Chrome you have open</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -895,17 +896,15 @@ crashed Chrome is cleared, not refused.</li>
 <h2 id="one-scheduled-job-its-own-driver">One scheduled job, its own driver</h2><p>A job names its driver in its <code>Driver Mode</code>: <code>default</code>, <code>extension</code>,
 <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code> or <code>persistent</code>. The two
 <code>extension-</code> values pick the extension and its <a href="/docs/reference/chrome/#extension-mode-classic-or-background">mode</a>
-for that job. Set &quot;browser driver&quot; in the job editor, or the key on <code>blowhorn schedule upsert</code>. The choice belongs to that job alone and applies to nothing
+for that job. Set &quot;browser driver&quot; in the job editor, or the key on <code>blowhorn schedule save</code>. The choice belongs to that job alone and applies to nothing
 else in the pass.</p>
-<p>Two explicit overrides still win over the job: a launch mode forced on the
+<p>One explicit override still wins over the job: a launch mode forced on the
 whole tick (<code>--chrome-launch</code> on the tick, or <code>BLOWHORN_CHROME_LAUNCH</code> in its
-environment), and <code>BLOWHORN_EXTENSION_ROLLBACK=1</code> over a job set to
-<code>extension</code>. A tick forced to <code>extension</code> still runs an <code>extension-classic</code>
+environment). A tick forced to <code>extension</code> still runs an <code>extension-classic</code>
 or <code>extension-background</code> job in that job's mode, since the driver is the one
 it asked for. The job's log names the driver it used and says when an override
 beat it.</p>
-<h2 id="where-the-setting-is-read">Where the setting is read</h2><p>Top wins over everything below it, with one exception: the rollback switch
-also beats a job set to <code>extension</code>, and it replaces whatever the file says.</p>
+<h2 id="where-the-setting-is-read">Where the setting is read</h2><p>Top wins over everything below it.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -931,10 +930,6 @@ also beats a job set to <code>extension</code>, and it replaces whatever the fil
     <tr>
       <td><span class="table-key">debugging</span></td>
       <td class="table-desc"><code>BLOWHORN_BROWSER_DRIVER=cdp</code> (no file key, no flag)</td>
-    </tr>
-    <tr>
-      <td><span class="table-key">whole process fallback</span></td>
-      <td class="table-desc"><code>BLOWHORN_EXTENSION_ROLLBACK=1</code> selects launching unless a layer above decides - a job's <code>cdp</code> or <code>persistent</code>, or the variable's <code>auto</code>, <code>cdp</code> or <code>persistent</code>; a job's <code>extension</code>, the variable's <code>extension</code> and the file's value all give way to it</td>
     </tr>
     <tr>
       <td><span class="table-key">this checkout</span></td>
@@ -1006,7 +1001,7 @@ argv, each job resolves its own driver.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/launch-mode.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

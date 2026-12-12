@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -765,7 +763,7 @@ and an activity whose lease lapsed is reclaimable by the next pass.</p>
 </div>
 <p><code>blowhorn schedule list</code> shows each activity and whether it is due.
 <code>blowhorn schedule get</code> returns one activity with all fields.
-<code>blowhorn schedule upsert</code> creates or updates an activity from a JSON
+<code>blowhorn schedule save</code> creates or updates an activity from a JSON
 payload (<code>--activity</code> names the activity; a new activity's number is
 assigned by your Blowhorn account and printed when the create lands; <code>--expected-fingerprint</code> rejects the
 write when the activity changed underneath you).</p>
@@ -784,9 +782,9 @@ immediately instead of waiting for the pass. A Risk Profile hold, including
 while a profile is warming up, keeps that run from starting until you confirm
 or pass <code>--ignore-risk</code>. A limit the platform publishes still applies.</p>
 <h2 id="param-values">Param values</h2><p>A param whose type the activity catalog fixes is refused when it does not parse, with the same wording on every surface. An integer param (<code>limit</code>, <code>lookback</code>, <code>older_than</code>, <code>sample</code>) must be a whole number, and a boolean param (<code>headless</code>, <code>headed</code>, <code>verbose</code>, <code>apply</code>, and the reconcile flag) must be true or false (<code>1</code>, <code>true</code>, <code>yes</code>, <code>on</code>, <code>y</code>, and their false counterparts).</p>
-<p><code>blowhorn schedule upsert</code>, the MCP <code>schedule_upsert</code> tool, and the desktop editor all refuse the write, so a typo like <code>limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass never runs it, and <code>schedule list</code> and <code>schedule why</code> name the bad param, until a corrected upsert replaces it.</p>
+<p><code>blowhorn schedule save</code>, the MCP <code>schedule_save</code> tool, and the desktop editor all refuse the write, so a typo like <code>limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass never runs it, and <code>schedule list</code> and <code>schedule why</code> name the bad param, until a corrected save replaces it.</p>
 <p>When such an activity falls due, the pass claims it only to record why in your Blowhorn account: its last outcome reads failed, with <code>Blowhorn cannot run this schedule:</code> and the reasons as its last error, so whoever made the schedule sees the cause there too. An empty param value is absent, and the run takes the flag's default.</p>
-<p>A new write must also carry every param the activity catalog marks required for its command (<code>follow</code> needs <code>target</code>, for example). <code>blowhorn schedule upsert</code>, the MCP <code>schedule_upsert</code> tool, and the desktop editor refuse a write without one in the same words, for example <code>Missing param “target” for command “follow”: an unattended run cannot do without it</code>, because a scheduled run has no one to ask and would fail every time. The rule applies to new writes only: an activity stored before it still loads and runs.</p>
+<p>A new write must also carry every param the activity catalog marks required for its command (<code>follow</code> needs <code>target</code>, for example). <code>blowhorn schedule save</code>, the MCP <code>schedule_save</code> tool, and the desktop editor refuse a write without one in the same words, for example <code>Missing param “target” for command “follow”: an unattended run cannot do without it</code>, because a scheduled run has no one to ask and would fail every time. The rule applies to new writes only: an activity stored before it still loads and runs.</p>
 <h2 id="schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</h2><p>Your Blowhorn account numbers every schedule (<code>params.rowNumber</code>). A schedule
 that reaches the pass with no number, or two live schedules that share one,
 never fail the whole list: the other activities still run. Such a schedule
@@ -956,7 +954,7 @@ exactly what they said.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/jobs.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

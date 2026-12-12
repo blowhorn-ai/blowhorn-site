@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -717,10 +715,10 @@
 </div>
 </details><p>A content item is what the owning service persists for one queued post, and what <code>blowhorn content list</code>, <code>content get</code>, and <code>content posts</code> read back. This page is the contract the generated code references: the TypeScript <code>ContentItem</code> type, the <code>ContentThread</code> schema, and the CLI reference all point here, so a change to the item's shape starts here.</p>
 <h2 id="row-number-and-fingerprint">Row number and fingerprint</h2><p>Each item carries a row number, unique across the live content items of the organization, assigned by the server on insert. Each item also carries a fingerprint: a hex digest the server computes over the item's canonical values (<code>data</code>, <code>profile</code>, <code>rowNumber</code> and, when set, <code>rulesOfEngagement</code> and <code>mediaAssetIds</code>), typed so null, empty string, zero, and false differ. An item without those fields hashes exactly as it did before they existed.</p>
-<p>Updates are conditional on the fingerprint the writer read: <code>content upsert --activity N --expected-fingerprint &lt;fingerprint&gt;</code> is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.</p>
+<p>Updates are conditional on the fingerprint the writer read: <code>content save --activity N --expected-fingerprint &lt;fingerprint&gt;</code> is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.</p>
 <h2 id="rules-of-engagement">Rules of engagement</h2><p>An item may carry its own rules of engagement, which can only tighten.</p>
 <h2 id="media-assets">Media assets</h2><p>An item may name uploaded files in <code>mediaAssetIds</code>: at most 20 distinct ids of <code>ready</code> media assets of the organization, in posting order. Ids only, never addresses. The server checks each id when the item is written; the app checks each again when it posts the item, because an asset can expire or be deleted in between. How the app attaches them, and why a row can fail on them, is in <a href="/docs/reference/content-queue/#media-assets-on-a-post">Media assets on a post</a>.</p>
-<p>The app's own writes (<code>content upsert</code>, and the post run's write-back of <code>Date Promoted</code>) never send <code>mediaAssetIds</code>, so they keep the stored list.</p>
+<p>The app's own writes (<code>content save</code>, and the post run's write-back of <code>Date Promoted</code>) never send <code>mediaAssetIds</code>, so they keep the stored list.</p>
 <h2 id="threads">Threads</h2><p>A thread is one chain of content items under one root: the root, then its replies in order. Threads do not nest, and deleting an item leaves the references to it in place. A reply names its parent by item id, which no column holds: the thread identity sits beside the item's values, not in them.</p>
 <ul>
 <li>The root carries no thread fields at all. It is the <code>threadId</code> its replies name, and it counts as position 0.</li>
@@ -729,11 +727,11 @@
 </ul>
 <p>Writing a chain:</p>
 <ul>
-<li>Your Blowhorn account no longer takes the thread links on a write: <code>threadId</code>, <code>replyToId</code> and <code>threadIndex</code> are no longer part of the content item payload, and a write that carries them is refused. A <code>blowhorn content upsert</code> that names a chain is refused before anything is sent, with a sentence naming the dropped fields and the flags to leave off. The rules below are what the flags are still checked against first.</li>
-<li>Upsert accepts a thread identity on create only (<code>blowhorn content upsert --thread-id &lt;root id&gt; --reply-to-id &lt;parent id&gt; --thread-index &lt;n&gt;</code>). <code>threadIndex</code> is required exactly when <code>threadId</code> is given and is at least 1; <code>replyToId</code> requires <code>threadId</code>.</li>
+<li>Your Blowhorn account no longer takes the thread links on a write: <code>threadId</code>, <code>replyToId</code> and <code>threadIndex</code> are no longer part of the content item payload, and a write that carries them is refused. A <code>blowhorn content save</code> that names a chain is refused before anything is sent, with a sentence naming the dropped fields and the flags to leave off. The rules below are what the flags are still checked against first.</li>
+<li><code>content save</code> accepts a thread identity on create only (<code>blowhorn content save --thread-id &lt;root id&gt; --reply-to-id &lt;parent id&gt; --thread-index &lt;n&gt;</code>). <code>threadIndex</code> is required exactly when <code>threadId</code> is given and is at least 1; <code>replyToId</code> requires <code>threadId</code>.</li>
 <li>A field named in both spellings (<code>threadId</code> and <code>thread_id</code>, and the same for the other two) with different values is refused too, so a caller typo cannot silently win; the same value in both spellings is accepted.</li>
 <li>An update carrying thread fields is refused unless they equal what is already stored.</li>
-<li>A chain is written root first: the root's upsert returns the id its replies name as <code>threadId</code>.</li>
+<li>A chain is written root first: saving the root returns the id its replies name as <code>threadId</code>.</li>
 </ul>
 <p>Reading a chain:</p>
 <ul>
@@ -751,7 +749,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/content-item-contract.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

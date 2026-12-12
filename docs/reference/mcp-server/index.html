@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="td-sidebar-nav-active-item">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -800,7 +798,7 @@ into two tools:</p>
 <code>unfollow</code>, <code>accept</code>, <code>withdraw</code>, <code>find</code>, and <code>source</code>, plus the
 connection, invitation, and reconciliation actions.</li>
 <li><strong>Manage</strong> - profiles, content, schedules, risk, and config:
-<code>profile list</code>, <code>profile status</code>, <code>content list</code>, <code>content upsert</code>,
+<code>profile list</code>, <code>profile status</code>, <code>content list</code>, <code>content save</code>,
 <code>schedule list</code>, <code>schedule trigger-now</code>, <code>risk show</code>, and
 <code>config show</code>, among others.</li>
 <li><strong>Connect</strong> - the sign-ins and the browser: <code>auth status</code>,
@@ -1110,7 +1108,7 @@ invitation, a new record or a reaction. Blowhorn's own bookkeeping on
 the record it just acted on, such as marking a content item as posted,
 does not count as changing what exists.</p>
 <p>True means it may delete, overwrite, replace or undo existing state: an
-upsert, a set, an edit, a delete, an unfollow, a withdrawal, a pause or
+save, a set, an edit, a delete, an unfollow, a withdrawal, a pause or
 a stop. Where the command's code leaves it unclear, the tool is marked
 destructive. A client may use the hint to ask you before a destructive
 call; an additive call still reaches the outside world, so it is still a
@@ -2909,13 +2907,13 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
 </div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
   <li><a href="/docs/reference/chrome/" aria-label="Previous - Chrome reference" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
-  <li><a href="/docs/reference/python-client/" aria-label="Next - Python client library" class="btn btn-primary">Next<span class="ms-1">→</span></a></li>
+  <li><a href="/docs/reference/use-the-chrome-extension/" aria-label="Next - The Chrome extension, at a glance" class="btn btn-primary">Next<span class="ms-1">→</span></a></li>
 </ul>
 
         <div class="docs-rail-cards-end">

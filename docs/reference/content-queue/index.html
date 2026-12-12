@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -951,7 +949,7 @@ refused:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content upsert --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;LinkedIn&#34;,&#34;Profile&#34;:&#34;your-profile&#34;,&#34;Message Text&#34;:&#34;Hello from the launch.&#34;,&#34;Visibility&#34;:&#34;private&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;LinkedIn&#34;,&#34;Profile&#34;:&#34;your-profile&#34;,&#34;Message Text&#34;:&#34;Hello from the launch.&#34;,&#34;Visibility&#34;:&#34;private&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The refusal names the setting: <code>Visibility is a YouTube setting; a LinkedIn activity does not take it (leave it blank)</code>. The same sentence
@@ -1042,7 +1040,7 @@ sends the activity back exactly as stored with only those values changed.</p>
     </tr>
     <tr>
       <td><span class="table-key">invalid</span></td>
-      <td class="table-desc">Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code>content list --json</code> gives the reason in its <code>problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content upsert --activity N</code> and a good time, or delete it; <code>content approve</code> refuses it until then</td>
+      <td class="table-desc">Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code>content list --json</code> gives the reason in its <code>problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content save --activity N</code> and a good time, or delete it; <code>content approve</code> refuses it until then</td>
     </tr>
     <tr>
       <td><span class="table-key">unsupported</span></td>
@@ -1066,7 +1064,7 @@ retry nor a drop is a run's to decide: the run records, you decide.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/content-queue.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -263,7 +263,10 @@ open it. It has three tabs:
   off for Blowhorn, sign in to accounts, and set up YouTube. An account's last
   check, such as **Session valid**, shows only on the Chrome profile Blowhorn
   uses for that account. Another Chrome profile names the one in use, such as
-  **On in Work.**
+  **On in Work.** When the profile has several Chrome profiles and none is
+  chosen for an account, Blowhorn won't use that account until you choose one:
+  the account is off on every Chrome profile, each reads **Choose which Chrome
+  profile to use for X**, and turning it on in one Chrome profile chooses it.
   On the Browser tab, a Bluesky switch says what turning it on allows: Blowhorn
   can post, reply, follow and send direct messages as that account. If you are
   signed in to bsky.app in that Chrome profile with the account's own

@@ -64,10 +64,10 @@ Exit codes:
 | [`blowhorn-axi analytics pages`](#blowhorn-axi-analytics-pages) | List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization. |
 | [`blowhorn-axi content approve`](#blowhorn-axi-content-approve) | Approve one activity by number, so a post run may publish it, and record who approved it and when. |
 | [`blowhorn-axi content delete`](#blowhorn-axi-content-delete) | Delete one activity by number. |
-| [`blowhorn-axi content get`](#blowhorn-axi-content-get) | Print one post by number: every column, its state, its validation problems, and the fingerprint that content upsert and content delete take as `--expected-fingerprint`. |
+| [`blowhorn-axi content get`](#blowhorn-axi-content-get) | Print one post by number: every column, its state, its validation problems, and the fingerprint that content save and content delete take as `--expected-fingerprint`. |
 | [`blowhorn-axi content list`](#blowhorn-axi-content-list) | List the content queue's activities with their state and, for each, the profiles a post run would select it for right now. |
 | [`blowhorn-axi content posts`](#blowhorn-axi-content-posts) | List the posts as one list: every post in the content queue with its own schedule inline, then the schedule's jobs as rows of their own, labelled by their command. |
-| [`blowhorn-axi content upsert`](#blowhorn-axi-content-upsert) | Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. |
+| [`blowhorn-axi content save`](#blowhorn-axi-content-save) | Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. |
 | [`blowhorn-axi schedule bootstrap`](#blowhorn-axi-schedule-bootstrap) | Preview or write a validated schedule starter set. |
 | [`blowhorn-axi schedule delete`](#blowhorn-axi-schedule-delete) | Delete a scheduled action by number. |
 | [`blowhorn-axi schedule destinations`](#blowhorn-axi-schedule-destinations) | List the post destinations that belong to an organization rather than to a person and whether this organization has each one. |
@@ -79,7 +79,7 @@ Exit codes:
 | [`blowhorn-axi schedule status`](#blowhorn-axi-schedule-status) | Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state. |
 | [`blowhorn-axi schedule tick`](#blowhorn-axi-schedule-tick) | Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses. |
 | [`blowhorn-axi schedule trigger-now`](#blowhorn-axi-schedule-trigger-now) | Force a specific scheduled action to run immediately. |
-| [`blowhorn-axi schedule upsert`](#blowhorn-axi-schedule-upsert) | Create or update a scheduled action from a JSON payload. |
+| [`blowhorn-axi schedule save`](#blowhorn-axi-schedule-save) | Create or update a scheduled action from a JSON payload. |
 | [`blowhorn-axi schedule validate`](#blowhorn-axi-schedule-validate) | Validate the schedule's actions against the supported schema. |
 | [`blowhorn-axi schedule why`](#blowhorn-axi-schedule-why) | Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it. |
 | [`blowhorn-axi diagnostics bundle`](#blowhorn-axi-diagnostics-bundle) | Collect a private, redacted support package locally. |
@@ -1492,7 +1492,7 @@ Output: text.
 
 ## blowhorn-axi content get
 
-Print one post by number: every column, its state, its validation problems, and the fingerprint that content upsert and content delete take as `--expected-fingerprint`.
+Print one post by number: every column, its state, its validation problems, and the fingerprint that content save and content delete take as `--expected-fingerprint`.
 
 ```text
 blowhorn-axi content get [-h] [--activity ACTIVITY] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run]
@@ -1587,12 +1587,12 @@ Output: text.
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 | `3` | The shared store could not be reached |
 
-## blowhorn-axi content upsert
+## blowhorn-axi content save
 
 Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. Without `--activity` a new activity is created; with `--activity` the payload is merged over that activity. Needs `--confirm`; without it nothing is written. `--expected-fingerprint` refuses the write if the activity changed since it was read.
 
 ```text
-blowhorn-axi content upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--thread-id THREAD_ID] [--reply-to-id REPLY_TO_ID] [--thread-index THREAD_INDEX] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]
+blowhorn-axi content save [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--thread-id THREAD_ID] [--reply-to-id REPLY_TO_ID] [--thread-index THREAD_INDEX] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]
 ```
 
 | Flag | Type | Default | Description |
@@ -1612,8 +1612,8 @@ blowhorn-axi content upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--ex
 Examples:
 
 ```bash
-blowhorn-axi content upsert --payload '{"Platform":"x","Profile":"work","Message Text":"hello"}'
-blowhorn-axi content upsert --payload '{"Platform":"x","Profile":"work","Message Text":"hello"}' --confirm
+blowhorn-axi content save --payload '{"Platform":"x","Profile":"work","Message Text":"hello"}'
+blowhorn-axi content save --payload '{"Platform":"x","Profile":"work","Message Text":"hello"}' --confirm
 ```
 
 Output: text.
@@ -1987,12 +1987,12 @@ Output: text.
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 | `3` | The shared store could not be reached |
 
-## blowhorn-axi schedule upsert
+## blowhorn-axi schedule save
 
 Create or update a scheduled action from a JSON payload. Needs `--confirm`; without it nothing is written. `--expected-fingerprint` refuses the write if the activity changed since it was read.
 
 ```text
-blowhorn-axi schedule upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]
+blowhorn-axi schedule save [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--expected-fingerprint EXPECTED_FINGERPRINT] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]
 ```
 
 | Flag | Type | Default | Description |
@@ -2009,8 +2009,8 @@ blowhorn-axi schedule upsert [-h] [--payload PAYLOAD] [--activity ACTIVITY] [--e
 Examples:
 
 ```bash
-blowhorn-axi schedule upsert --payload '{"Command":"report","Profile":"all","Run At":"2026-03-12 08:00:00"}'
-blowhorn-axi schedule upsert --payload '{"Command":"report","Profile":"all","Run At":"2026-03-12 08:00:00"}' --confirm
+blowhorn-axi schedule save --payload '{"Command":"report","Profile":"all","Run At":"2026-03-12 08:00:00"}'
+blowhorn-axi schedule save --payload '{"Command":"report","Profile":"all","Run At":"2026-03-12 08:00:00"}' --confirm
 ```
 
 Output: text.
@@ -2085,7 +2085,7 @@ Output: text.
 
 ## blowhorn-axi diagnostics bundle
 
-Collect a private, redacted support package locally. Nothing is uploaded. Read only the selected scoped log directory, never other accounts or browser profiles. Needs `--confirm`; without it nothing is written and blowhorn is not called, because the child has no `--dry-run`.
+Collect a private, redacted support package locally. Nothing is uploaded. Read only the log root you name (or one scoped folder in it), never other accounts or browser profiles. Needs `--confirm`; without it nothing is written and blowhorn is not called, because the child has no `--dry-run`.
 
 ```text
 blowhorn-axi diagnostics bundle [-h] [--output OUTPUT] [--log-dir LOG_DIR] [--confirm] [--dry-run]
@@ -2094,7 +2094,7 @@ blowhorn-axi diagnostics bundle [-h] [--output OUTPUT] [--log-dir LOG_DIR] [--co
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--output` | string |  | New private directory to create; it must not already exist |
-| `--log-dir` | string |  | Scoped log directory to read; no other accounts or browser profiles are read |
+| `--log-dir` | string |  | Log root to read (or one scoped folder in it); no other accounts or browser profiles are read |
 | `--confirm` | boolean | `false` | Write the private support package; without it nothing is written |
 | `--dry-run` | boolean | `false` | Nothing is written and blowhorn is not called |
 

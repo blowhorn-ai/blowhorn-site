@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -730,7 +728,7 @@ app</a>.)</p>
 those choices do not cover. A command that only runs in one place, such as accept on
 LinkedIn, can only be saved for that place. One you saved on &quot;all&quot; before keeps running
 there. When you edit it, the editor picks that place for you and says so, and saving
-stores it. <code>blowhorn schedule upsert</code> does the same when your change names no platform,
+stores it. <code>blowhorn schedule save</code> does the same when your change names no platform,
 and prints one line saying it did.</p>
 <p>Before you save it, <strong>Dry fire</strong> in the editor rehearses the routine as you have it and
 stops before acting, so nothing is sent or changed.</p>
@@ -846,11 +844,11 @@ activity:</p>
     </button>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule get <span class="m">4</span>
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --payload <span class="s1">&#39;{&#34;Command&#34;: &#34;post&#34;, &#34;Profile&#34;: &#34;all&#34;, &#34;Recurrence&#34;: &#34;daily&#34;}&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --payload <span class="s1">&#39;{&#34;Command&#34;: &#34;post&#34;, &#34;Profile&#34;: &#34;all&#34;, &#34;Recurrence&#34;: &#34;daily&#34;}&#39;</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule delete <span class="m">4</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>upsert</code> and <code>delete</code> accept the fingerprint <code>schedule get</code> returns, and refuse
+<p><code>save</code> and <code>delete</code> accept the fingerprint <code>schedule get</code> returns, and refuse
 a stale edit rather than writing over someone else's change.</p>
 <p>To move a job, change its <code>Run At</code>. Its next run moves with it unless the same
 payload sets <code>Next Run At</code> itself.</p>
@@ -868,7 +866,7 @@ it again, and a payload that sets <code>Status</code> itself decides the status 
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --activity <span class="m">4</span> --payload <span class="s1">&#39;{&#34;Run At&#34;: &#34;2026-10-20 09:00:00&#34;}&#39;</span></span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">4</span> --payload <span class="s1">&#39;{&#34;Run At&#34;: &#34;2026-10-20 09:00:00&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <h2 id="what-a-job-can-run">What a job can run</h2><p>A job runs one Blowhorn command with its own profiles, platforms and
@@ -897,7 +895,7 @@ profile's choice: see <a href="/docs/how-to/settings/choose-your-rules-of-engage
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 10, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/schedule-a-job.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

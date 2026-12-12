@@ -14,12 +14,12 @@
       })();
     </script>
 <title>blowhorn schedule: Blowhorn</title>
-    <meta name="description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.">
+    <meta name="description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
     <link rel="canonical" href="https://blowhorn.ai/docs/reference/cli/schedule/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="blowhorn schedule: Blowhorn">
-    <meta property="og:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.">
+    <meta property="og:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
     <meta property="og:url" content="https://blowhorn.ai/docs/reference/cli/schedule/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="blowhorn schedule: Blowhorn">
-    <meta name="twitter:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.">
+    <meta name="twitter:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -703,7 +701,7 @@
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
   </div>
 </div>
-<p class="body-lg docs-lead">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, status, tick, trigger-now, upsert, validate, why.</p>
+<p class="body-lg docs-lead">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</p>
 <details class="docs-toc-inline">
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
@@ -717,10 +715,10 @@
     <li><a href="#blowhorn-schedule-list">blowhorn schedule list</a></li>
     <li><a href="#blowhorn-schedule-pause">blowhorn schedule pause</a></li>
     <li><a href="#blowhorn-schedule-resume">blowhorn schedule resume</a></li>
+    <li><a href="#blowhorn-schedule-save">blowhorn schedule save</a></li>
     <li><a href="#blowhorn-schedule-status">blowhorn schedule status</a></li>
     <li><a href="#blowhorn-schedule-tick">blowhorn schedule tick</a></li>
     <li><a href="#blowhorn-schedule-trigger-now">blowhorn schedule trigger-now</a></li>
-    <li><a href="#blowhorn-schedule-upsert">blowhorn schedule upsert</a></li>
     <li><a href="#blowhorn-schedule-validate">blowhorn schedule validate</a></li>
     <li><a href="#blowhorn-schedule-why">blowhorn schedule why</a></li>
   </ul>
@@ -774,6 +772,10 @@
       <td class="table-desc">Resume scheduled processing after <code>blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up.</td>
     </tr>
     <tr>
+      <td><span class="table-key"><a href="#blowhorn-schedule-save"><code>schedule save</code></a></span></td>
+      <td class="table-desc">Create or update a scheduled action from a JSON payload.</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><a href="#blowhorn-schedule-status"><code>schedule status</code></a></span></td>
       <td class="table-desc">Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.</td>
     </tr>
@@ -784,10 +786,6 @@
     <tr>
       <td><span class="table-key"><a href="#blowhorn-schedule-trigger-now"><code>schedule trigger-now</code></a></span></td>
       <td class="table-desc">Force a specific scheduled action to run immediately.</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-upsert"><code>schedule upsert</code></a></span></td>
-      <td class="table-desc">Create or update a scheduled action from a JSON payload.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="#blowhorn-schedule-validate"><code>schedule validate</code></a></span></td>
@@ -1491,6 +1489,91 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code>--json</code>, text otherwise.</p>
+<h2 id="blowhorn-schedule-save">blowhorn schedule save</h2><p>Create or update a scheduled action from a JSON payload. Giving a completed or failed activity a new Next Run At, or a Run At that changes, schedules it again in place with a fresh retry budget (Status scheduled, Retry Count 0; its last run and last error are kept); raising Max Retries alone does not.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn schedule save [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Flag</span></th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col" class="table-desc">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code>--payload</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">JSON object representing scheduled action fields</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--activity</code></span></td>
+      <td>integer</td>
+      <td></td>
+      <td class="table-desc">Activity number to update; omit to create a new activity</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Reject the write if the current activity fingerprint no longer matches</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--json</code></span></td>
+      <td>boolean</td>
+      <td><code>false</code></td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--platform</code></span></td>
+      <td>string</td>
+      <td><code>all</code></td>
+      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--pace</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule save</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>--risk-profile</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule save</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code>--config</code>, <code>--log-dir</code>, <code>--profile</code>, <code>--exclude</code>, <code>--headless</code>, <code>--chrome-launch</code>, <code>--headed</code>, <code>--dry-run</code>, <code>--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span> --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Run At&#34;:&#34;2026-03-13 08:00:00&#34;}&#39;</span> --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">4</span> --payload <span class="s1">&#39;{&#34;Next Run At&#34;:&#34;2026-10-20 09:00:00&#34;}&#39;</span> --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Enabled&#34;:&#34;FALSE&#34;}&#39;</span> --expected-fingerprint 3f2a1c --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code>--json</code>, text otherwise.</p>
 <h2 id="blowhorn-schedule-status">blowhorn schedule status</h2><p>Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -1685,7 +1768,7 @@
       <td><span class="table-key"><code>--payload-stdin</code></span></td>
       <td>boolean</td>
       <td><code>false</code></td>
-      <td class="table-desc">Dry fire one routine that is not saved: read one schedule row's values as JSON on stdin (the fields <code>schedule upsert</code> takes, naming one Command, Profile and Platform) and walk it through the dry run as far as the action stops, printing each stage as it is reached. Needs <code>--dry-run</code>; no activity number is given, and <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no schedule row, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
+      <td class="table-desc">Dry fire one routine that is not saved: read one schedule row's values as JSON on stdin (the fields <code>schedule save</code> takes, naming one Command, Profile and Platform) and walk it through the dry run as far as the action stops, printing each stage as it is reached. Needs <code>--dry-run</code>; no activity number is given, and <code>--profile</code> and <code>--platform</code> are not read. Writes nothing - no schedule row, ledger entry or run record. Hacker News is refused, because its dry run signs in.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>--ignore-pause</code></span></td>
@@ -1749,91 +1832,6 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule trigger-now <span class="m">7</span> --ignore-pause
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule trigger-now <span class="m">7</span> --ignore-risk
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule trigger-now --dry-run --payload-stdin</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>Output: json with <code>--json</code>, text otherwise.</p>
-<h2 id="blowhorn-schedule-upsert">blowhorn schedule upsert</h2><p>Create or update a scheduled action from a JSON payload. Giving a completed or failed activity a new Next Run At, or a Run At that changes, schedules it again in place with a fresh retry budget (Status scheduled, Retry Count 0; its last run and last error are kept); raising Max Retries alone does not.</p>
-<figure class="term term-output" data-lang="text">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">output</span>
-    <span class="term-lang" aria-hidden="true">Text</span>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn schedule upsert [OPTIONS]</span></span></code></pre></div></div>
-</figure>
-
-<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
-<table>
-  <thead>
-    <tr>
-      <th scope="col"><span class="table-key">Flag</span></th>
-      <th scope="col">Type</th>
-      <th scope="col">Default</th>
-      <th scope="col" class="table-desc">Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><span class="table-key"><code>--payload</code></span></td>
-      <td>string</td>
-      <td></td>
-      <td class="table-desc">JSON object representing scheduled action fields</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--activity</code></span></td>
-      <td>integer</td>
-      <td></td>
-      <td class="table-desc">Activity number to update; omit to create a new activity</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--expected-fingerprint</code></span></td>
-      <td>string</td>
-      <td></td>
-      <td class="table-desc">Reject the write if the current activity fingerprint no longer matches</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--json</code></span></td>
-      <td>boolean</td>
-      <td><code>false</code></td>
-      <td class="table-desc">Emit machine-readable JSON output</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--platform</code></span></td>
-      <td>string</td>
-      <td><code>all</code></td>
-      <td class="table-desc">Platform filter for <code>blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code>all</code> applies no filter, so every scheduled activity is included)</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--pace</code></span></td>
-      <td>string</td>
-      <td></td>
-      <td class="table-desc">Accepted by <code>blowhorn schedule upsert</code> because <code>--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>--risk-profile</code></span></td>
-      <td>string</td>
-      <td></td>
-      <td class="table-desc">Accepted by <code>blowhorn schedule upsert</code> because <code>--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code>--config</code>, <code>--log-dir</code>, <code>--profile</code>, <code>--exclude</code>, <code>--headless</code>, <code>--chrome-launch</code>, <code>--headed</code>, <code>--dry-run</code>, <code>--verbose</code>.</p>
-<p>Examples:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span> --json
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Run At&#34;:&#34;2026-03-13 08:00:00&#34;}&#39;</span> --json
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --activity <span class="m">4</span> --payload <span class="s1">&#39;{&#34;Next Run At&#34;:&#34;2026-10-20 09:00:00&#34;}&#39;</span> --json
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule upsert --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Enabled&#34;:&#34;FALSE&#34;}&#39;</span> --expected-fingerprint 3f2a1c --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code>--json</code>, text otherwise.</p>
@@ -1990,7 +1988,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 10, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/schedule.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -2032,10 +2030,10 @@
     <li><a href="#blowhorn-schedule-list">blowhorn schedule list</a></li>
     <li><a href="#blowhorn-schedule-pause">blowhorn schedule pause</a></li>
     <li><a href="#blowhorn-schedule-resume">blowhorn schedule resume</a></li>
+    <li><a href="#blowhorn-schedule-save">blowhorn schedule save</a></li>
     <li><a href="#blowhorn-schedule-status">blowhorn schedule status</a></li>
     <li><a href="#blowhorn-schedule-tick">blowhorn schedule tick</a></li>
     <li><a href="#blowhorn-schedule-trigger-now">blowhorn schedule trigger-now</a></li>
-    <li><a href="#blowhorn-schedule-upsert">blowhorn schedule upsert</a></li>
     <li><a href="#blowhorn-schedule-validate">blowhorn schedule validate</a></li>
     <li><a href="#blowhorn-schedule-why">blowhorn schedule why</a></li>
   </ul>

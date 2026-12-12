@@ -60,7 +60,7 @@ into two tools:
   `unfollow`, `accept`, `withdraw`, `find`, and `source`, plus the
   connection, invitation, and reconciliation actions.
 - **Manage** - profiles, content, schedules, risk, and config:
-  `profile list`, `profile status`, `content list`, `content upsert`,
+  `profile list`, `profile status`, `content list`, `content save`,
   `schedule list`, `schedule trigger-now`, `risk show`, and
   `config show`, among others.
 - **Connect** - the sign-ins and the browser: `auth status`,
@@ -294,7 +294,7 @@ the record it just acted on, such as marking a content item as posted,
 does not count as changing what exists.
 
 True means it may delete, overwrite, replace or undo existing state: an
-upsert, a set, an edit, a delete, an unfollow, a withdrawal, a pause or
+save, a set, an edit, a delete, an unfollow, a withdrawal, a pause or
 a stop. Where the command's code leaves it unclear, the tool is marked
 destructive. A client may use the hint to ask you before a destructive
 call; an additive call still reaches the outside world, so it is still a

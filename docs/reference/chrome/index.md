@@ -230,7 +230,10 @@ How the run reaches Chrome once the mapping holds:
   re-activated so it takes no focus. A minimized or app-hidden window
   puts the page into `visibilityState: 'hidden'` with timers throttled to
   about one second; the visible
-  posture is what keeps a flow's waits running at pace.
+  posture is what keeps a flow's waits running at pace. A locked screen or
+  a sleeping display covers the window as well, so Blowhorn keeps its tab
+  visible to the page with focus emulation, and a run on a locked Mac
+  clicks and types at its usual pace.
 
 Chrome is never launched headless and never replaced with bundled
 Chromium: a headless run would announce itself to every site.
@@ -621,13 +624,11 @@ so its clicks and typing still land.
 
 background is the default. classic keeps the input and debugger behavior of
 the Chrome Web Store build 1.12.10 (synthetic input, the debugger only while
-an action holds it) with the same tab placement as background, and
-`BLOWHORN_EXTENSION_ROLLBACK=classic` forces it on a computer.
+an action holds it) with the same tab placement as background.
 Where the mode comes from, top wins:
 
 | layer | spelling |
 | --- | --- |
-| this computer | `BLOWHORN_EXTENSION_ROLLBACK=classic` forces classic |
 | one scheduled job | its `Driver Mode`: `extension-classic` or `extension-background` |
 | your account | the extension mode on Settings, Chrome extension (saved as `extensionMode` in your Blowhorn preferences, so it follows you to every computer) |
 | nothing set | background |
@@ -718,12 +719,9 @@ window on a desktop you are not looking at still reads as hidden to
 the page, so a desktop is a place to keep the work, not a way to hide
 it from detection.
 
-`BLOWHORN_EXTENSION_ROLLBACK=1` still swaps the driver for Blowhorn's own
-Chrome as before; it says nothing about the mode. `0`, `false` and `off` read
-as unset; any other value is refused before the run starts. On Settings the
+On Settings the
 selector is your account setting; the description under it is the mode this
-computer runs, and the card says when the variable overrides the account or
-holds a refused value. The features a
+computer runs. The features a
 mode sets are `placement`, `first_page`, `lease_at_goto`, `quiet_screenshot`,
 `checkpoint_front` and `trusted_input`. `first_page` is background only: a new
 Blowhorn tab first loads a blank page that belongs to the extension, then the

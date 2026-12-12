@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8985785d5d915800d2b9ad4a4ba1aa3b.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -560,8 +560,6 @@
     <a href="/docs/reference/chrome/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docsreferencechrome"><span class="td-sidebar-nav-active-item">Chrome reference</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemcp-server-li">
     <a href="/docs/reference/mcp-server/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemcp-server"><span class="">MCP server</span></a>
-  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencepython-client-li">
-    <a href="/docs/reference/python-client/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencepython-client"><span class="">Python client library</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceuse-the-chrome-extension-li">
     <a href="/docs/reference/use-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceuse-the-chrome-extension"><span class="">The Chrome extension, at a glance</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceerror-codes-li">
@@ -951,7 +949,10 @@ the automation directory, in a normal window placed off to the side
 re-activated so it takes no focus. A minimized or app-hidden window
 puts the page into <code>visibilityState: 'hidden'</code> with timers throttled to
 about one second; the visible
-posture is what keeps a flow's waits running at pace.</li>
+posture is what keeps a flow's waits running at pace. A locked screen or
+a sleeping display covers the window as well, so Blowhorn keeps its tab
+visible to the page with focus emulation, and a run on a locked Mac
+clicks and types at its usual pace.</li>
 </ul>
 <p>Chrome is never launched headless and never replaced with bundled
 Chromium: a headless run would announce itself to every site.</p>
@@ -1410,8 +1411,7 @@ its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,
 so its clicks and typing still land.</p>
 <p>background is the default. classic keeps the input and debugger behavior of
 the Chrome Web Store build 1.12.10 (synthetic input, the debugger only while
-an action holds it) with the same tab placement as background, and
-<code>BLOWHORN_EXTENSION_ROLLBACK=classic</code> forces it on a computer.
+an action holds it) with the same tab placement as background.
 Where the mode comes from, top wins:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -1423,10 +1423,6 @@ Where the mode comes from, top wins:</p>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td><span class="table-key">this computer</span></td>
-      <td class="table-desc"><code>BLOWHORN_EXTENSION_ROLLBACK=classic</code> forces classic</td>
-    </tr>
     <tr>
       <td><span class="table-key">one scheduled job</span></td>
       <td class="table-desc">its <code>Driver Mode</code>: <code>extension-classic</code> or <code>extension-background</code></td>
@@ -1535,12 +1531,9 @@ is one click by you in a Mission Control Blowhorn opens for you. A
 window on a desktop you are not looking at still reads as hidden to
 the page, so a desktop is a place to keep the work, not a way to hide
 it from detection.</p>
-<p><code>BLOWHORN_EXTENSION_ROLLBACK=1</code> still swaps the driver for Blowhorn's own
-Chrome as before; it says nothing about the mode. <code>0</code>, <code>false</code> and <code>off</code> read
-as unset; any other value is refused before the run starts. On Settings the
+<p>On Settings the
 selector is your account setting; the description under it is the mode this
-computer runs, and the card says when the variable overrides the account or
-holds a refused value. The features a
+computer runs. The features a
 mode sets are <code>placement</code>, <code>first_page</code>, <code>lease_at_goto</code>, <code>quiet_screenshot</code>,
 <code>checkpoint_front</code> and <code>trusted_input</code>. <code>first_page</code> is background only: a new
 Blowhorn tab first loads a blank page that belongs to the extension, then the
@@ -2241,7 +2234,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 12, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
