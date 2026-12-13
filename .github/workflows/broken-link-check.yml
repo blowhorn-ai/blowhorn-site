@@ -80,6 +80,62 @@ jobs:
           python3 - <<'PY'
           import os
           import pathlib
+          import re
+
+          ROW = re.compile(r"\* \[(\d+)\] <([^>]+)>")
+
+          # One listing per broken link. Lychee reports every error under the
+          # page it was found on, so a site-wide element (the header subscribe
+          # form, the footer X link) prints the same row on hundreds of pages.
+          # Collapse each link that fails on more than one page into a single
+          # "found on N pages" row, and drop exact repeats of the same link
+          # within one page.
+          def dedupe_report(report):
+              head, sections, tail = [], [], []
+              current = None
+              for line in report.splitlines():
+                  if line.startswith("### Errors in "):
+                      current = [line, []]
+                      sections.append(current)
+                  elif line.startswith("* [") and current is not None:
+                      current[1].append(line)
+                  elif not line.strip():
+                      continue
+                  elif sections:
+                      current = None
+                      tail.append(line)
+                  else:
+                      head.append(line)
+              groups = {}
+              for heading, rows in sections:
+                  seen, kept = set(), []
+                  for row in rows:
+                      match = ROW.match(row)
+                      key = (match.group(1), match.group(2)) if match else row
+                      if key in seen:
+                          continue
+                      seen.add(key)
+                      kept.append(row)
+                      if match:
+                          groups.setdefault(key, []).append((heading, row))
+                  rows[:] = kept
+              repeated = {key: hits for key, hits in groups.items() if len(hits) > 1}
+              out = list(head)
+              if repeated:
+                  out.append("## Errors repeated across pages")
+                  out.append("")
+                  for (status, url), hits in sorted(repeated.items(), key=lambda item: -len(item[1])):
+                      pages = sorted({heading[len("### Errors in "):] for heading, _ in hits})
+                      shown = ", ".join(pages[:3])
+                      more = f" and {len(pages) - 3} more" if len(pages) > 3 else ""
+                      out.append(f"* [{status}] <{url}> | found on {len(pages)} pages ({shown}{more})")
+                  out.append("")
+              for heading, rows in sections:
+                  rows[:] = [row for row in rows if not (ROW.match(row) and (ROW.match(row).group(1), ROW.match(row).group(2)) in repeated)]
+                  if rows:
+                      out.extend([heading, ""] + rows + [""])
+              out.extend(tail)
+              return "\n".join(out)
 
           PAYLOAD_LIMIT = 58000  # leaves room for headers under the 65,536 cap
           run_url = os.environ["RUN_URL"]
@@ -91,7 +147,9 @@ jobs:
                   "links on https://blowhorn.ai.\n\nThe complete list of "
                   "broken links follows in this issue"
               )
-              report = report_path.read_text(encoding="utf-8", errors="replace")
+              report = dedupe_report(
+                  report_path.read_text(encoding="utf-8", errors="replace")
+              )
           else:
               mode = "failure"
               exit_code = os.environ.get("LYCHEE_EXIT_CODE") or "none"
