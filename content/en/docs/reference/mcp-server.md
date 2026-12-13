@@ -1249,11 +1249,10 @@ changes that); see [Options and environment](#options-and-environment).
 
 The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
-negotiated protocol 2025-11-25 and listed its tools. The live check
-is `tests/test_copilot_cli_mcp_live.py`, and its hermetic half is the
-contract suite's `mcp-call-*` cases (`make contract-tests`): a read
-call answers, a state-changing call dry-runs, and one with no dry-run
-path refuses without confirmation. That check exercises the process. Clients still
+negotiated protocol 2025-11-25 and listed its tools. No test repeats
+that run under a third-party client now; the contract suite's `mcp-call-*` cases (`make contract-tests`) still check
+that a read call answers, a state-changing call dry-runs, and one with
+no dry-run path refuses without confirmation. Those cases exercise the process. Clients still
 connect to the hosted server.
 
 ## Catalog listings
