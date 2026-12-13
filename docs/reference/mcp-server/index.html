@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.799949cf3bef6a208dae2d58ccaeee78.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.26103ab5f2fb2e792158cc205f6fd017.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -2845,11 +2845,10 @@ most 600 seconds by default (<code>BLOWHORN_MCP_TIMEOUT</code>, or <code>--timeo
 changes that); see <a href="/docs/reference/mcp-server/#options-and-environment">Options and environment</a>.</p>
 <p>The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
-negotiated protocol 2025-11-25 and listed its tools. The live check
-is <code>tests/test_copilot_cli_mcp_live.py</code>, and its hermetic half is the
-contract suite's <code>mcp-call-*</code> cases (<code>make contract-tests</code>): a read
-call answers, a state-changing call dry-runs, and one with no dry-run
-path refuses without confirmation. That check exercises the process. Clients still
+negotiated protocol 2025-11-25 and listed its tools. No test repeats
+that run under a third-party client now; the contract suite's <code>mcp-call-*</code> cases (<code>make contract-tests</code>) still check
+that a read call answers, a state-changing call dry-runs, and one with
+no dry-run path refuses without confirmation. Those cases exercise the process. Clients still
 connect to the hosted server.</p>
 <h2 id="catalog-listings">Catalog listings</h2><p>The server is listed in the
 <a href="https://registry.modelcontextprotocol.io/">official MCP Registry</a> as
@@ -2907,7 +2906,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026
+  Last modified December 13, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
