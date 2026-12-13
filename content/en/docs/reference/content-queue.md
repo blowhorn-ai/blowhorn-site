@@ -177,6 +177,8 @@ retry nor a drop is a run's to decide: the run records, you decide.
 
 Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a `thread · N` line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See [Content item contract](/docs/reference/content-item-contract/).
 
+A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held ("held (waiting for its parent)" in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (`--dry-run`) records no link, so it shows such a reply held even when its parent would post in the same run.
+
 ## Related
 
 - [Manage the content queue](/docs/how-to/publish/manage-the-content-worksheet/) - add, edit, and approve activities.

@@ -75,7 +75,7 @@ LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of t
 list.
 
 Once Blowhorn sees the sign-in, it records it as the profile's account in your
-Blowhorn account, and the row says it found you signed in. Home's **Connect an account**
+Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
 button opens the same steps for your own profile. The set-up steps hold only that
 guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
