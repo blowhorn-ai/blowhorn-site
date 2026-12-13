@@ -757,12 +757,13 @@ own after a change to anything the internal build is made from:
   that secret is empty. A newer matching push cancels a hook run still in
   progress, and the newer run sends its own SHA.
 
-  The hook's path list is kept by hand, apart from the mounts here, and on
-  blowhorn `master` it does not name every mounted folder. A merge that
-  touches only folders missing from it, or any merge while the hook does not
-  run, waits for the poll above (about 15-45 minutes). When the internal build
-  mounts a new blowhorn folder, add it to the hook's `on.push.paths` in
-  blowhorn as well as to the sparse checkout and the poll here.
+  The hook's path list matches the folders the internal build mounts, and it
+  must be kept in step with them. The list is kept by hand, apart from the
+  mounts here. When the internal build mounts a new blowhorn folder, add it to
+  the hook's `on.push.paths` in blowhorn as well as to the sparse checkout and
+  the poll here. A list that falls out of step leaves a merge touching only the
+  unlisted folders to wait for the poll above (about 15-45 minutes), and any
+  merge waits that way while the hook does not run.
 
   Any other client with a token that can dispatch on this repository sends
   the same event, with `blowhorn_ref` a SHA or `master` (the default):
