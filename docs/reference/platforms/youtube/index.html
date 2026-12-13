@@ -37,10 +37,10 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" as="style" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
-<link href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" rel="stylesheet" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7c6f639dd06f53a9fb79108f6b6aa0547de79b76ba4cba8e2196455011b4520b.css" as="style" integrity="sha256-fG9jndBvU6n7eRCPa2qgVH3nm3a6TLqOIZZFUBG0Ugs=" crossorigin="anonymous">
+<link href="/scss/main.min.7c6f639dd06f53a9fb79108f6b6aa0547de79b76ba4cba8e2196455011b4520b.css" rel="stylesheet" integrity="sha256-fG9jndBvU6n7eRCPa2qgVH3nm3a6TLqOIZZFUBG0Ugs=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.4ac8611bb720fa422b4e1b68806ac88cf272271f8be0b0e4687b2319083a3a79.css" integrity="sha384-CZR6hDIp+T9W7MYjNtE5I24Onn8mcA3oepO2DdFWqytJ3nldW3M2twyeK4/9TEps">
+<link rel="stylesheet" href="/css/site.min.6d642bcafbe85d852de279ec16f85b80074957f3369540a9295abfad004a9e91.css" integrity="sha384-sXYS43D2Wg8QX2OVv6FN/+Ta5xBLXXxGpK7kDITkfO7WEMHhwBptiV0CIDp1OgAS">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.882efdb9f3df391ab40f273d1813c0ec.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -851,13 +851,13 @@ not a custom thumbnail for a video, and Blowhorn does not call
 <p><strong>Analytics.</strong> <code>blowhorn analytics --platform youtube</code> reads your
 channel's and videos' figures through the YouTube Analytics and Data APIs, using the
 profile's own OAuth consent (its <code>YT_OAUTH_*</code> keys; see
-<a href="#the-data-api-consent">The Data API consent</a>). These are read-only
+<a href="/docs/reference/platforms/youtube/#the-data-api-consent">The Data API consent</a>). These are read-only
 metrics: Blowhorn never writes or changes figures on YouTube.</p>
 <p>A profile without a consent is skipped. <code>--platform all</code> reads YouTube for
 every profile with a YouTube credential and leaves the others out; naming
 <code>--platform youtube</code> for a profile with no credential says what is missing.
 How long figures are kept, and what happens when you take the consent back,
-is in <a href="#how-long-youtube-figures-are-kept">How long YouTube figures are
+is in <a href="/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are
 kept</a>.</p>
 <p>With that consent in place, uploads, comments, replies and likes go
 through the Data API too, instead of Google Chrome; uploads on that
@@ -908,7 +908,7 @@ opens one. The steps, including creating the OAuth client, are in
 tries to refresh it deletes only that profile's stored YouTube figures,
 forgets the consent, and asks you to give it again. Other profiles'
 figures, read under consents that still hold, stay. Details are in
-<a href="#taking-the-data-api-consent-back">Taking the Data API consent back</a>.</p>
+<a href="/docs/reference/platforms/youtube/#taking-the-data-api-consent-back">Taking the Data API consent back</a>.</p>
 <h2 id="taking-the-data-api-consent-back">Taking the Data API consent back</h2><p><code>blowhorn profile auth --platform youtube --profile &lt;profile&gt; --revoke</code> takes
 the consent back at once: it revokes the refresh token at Google, deletes the
 YouTube figures Blowhorn kept for that profile and clears
@@ -967,7 +967,7 @@ shows another channel, the activity stops with nothing published.</li>
 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5 subscribes a
 day, counted across every run that day. They are Blowhorn's own. The
 table, the pages checked, and how they differ from Posture are under
-<a href="#per-profile-daily-ceilings">Per-profile daily ceilings</a>. An activity
+<a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">Per-profile daily ceilings</a>. An activity
 past its ceiling waits for the next day. A dry run counts its planned
 rows against those ceilings for the rest of the same run, so it holds
 what the real run would; it does not stamp the activity, so the count
@@ -1000,7 +1000,7 @@ upload reads the visibility back from YouTube's answer and reports one
 other than the row asked for; the upload has already happened, so it is
 not undone.</p>
 <h2 id="data-api-project-quota">Data API project quota</h2><p>The Data API project's quota is a separate budget from the
-<a href="#per-profile-daily-ceilings">per-profile daily ceilings</a> and from
+<a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">per-profile daily ceilings</a> and from
 Posture. It is shared by every profile in a run.
 Google changes the quota model, so no unit cost and no daily figure is
 hard-coded. Read on 2026-11-24, the

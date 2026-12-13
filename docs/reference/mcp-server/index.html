@@ -37,10 +37,10 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" as="style" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
-<link href="/scss/main.min.351974655913ce736527a080570dc3884a86f39417eb760f6a066237fbe2ccf7.css" rel="stylesheet" integrity="sha256-NRl0ZVkTznNlJ6CAVw3DiEqG85QX63YPagZiN/vizPc=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7c6f639dd06f53a9fb79108f6b6aa0547de79b76ba4cba8e2196455011b4520b.css" as="style" integrity="sha256-fG9jndBvU6n7eRCPa2qgVH3nm3a6TLqOIZZFUBG0Ugs=" crossorigin="anonymous">
+<link href="/scss/main.min.7c6f639dd06f53a9fb79108f6b6aa0547de79b76ba4cba8e2196455011b4520b.css" rel="stylesheet" integrity="sha256-fG9jndBvU6n7eRCPa2qgVH3nm3a6TLqOIZZFUBG0Ugs=" crossorigin="anonymous">
 
-<link rel="stylesheet" href="/css/site.min.4ac8611bb720fa422b4e1b68806ac88cf272271f8be0b0e4687b2319083a3a79.css" integrity="sha384-CZR6hDIp+T9W7MYjNtE5I24Onn8mcA3oepO2DdFWqytJ3nldW3M2twyeK4/9TEps">
+<link rel="stylesheet" href="/css/site.min.6d642bcafbe85d852de279ec16f85b80074957f3369540a9295abfad004a9e91.css" integrity="sha384-sXYS43D2Wg8QX2OVv6FN/+Ta5xBLXXxGpK7kDITkfO7WEMHhwBptiV0CIDp1OgAS">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.42dedfcd6ede467f6386e4905d03c665.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.882efdb9f3df391ab40f273d1813c0ec.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -758,13 +758,13 @@ queue, profiles, connections, schedules, approval requests and
 activity, writes content items and media, and can create or change
 schedules and pause or stop an organization's scheduled work. It never
 publishes, approves, runs anything on demand or reads a secret (see
-<a href="#the-hosted-gateway">The hosted gateway</a> below). The rest of this page
+<a href="/docs/reference/mcp-server/#the-hosted-gateway">The hosted gateway</a> below). The rest of this page
 describes the process the desktop app
 ships, which speaks stdio and is not a client configuration.</p>
 <p>That process is generated, not hand-written. The app's
 <code>blowhorn mcp-server</code> binary carries the bundle compiled in from
 <code>schemas/dist/openapi.yaml</code> and builds one tool per operation, except
-the few <a href="#hidden-tools">hidden by default</a>, named by the operation id
+the few <a href="/docs/reference/mcp-server/#hidden-tools">hidden by default</a>, named by the operation id
 (<code>post</code>, <code>schedule_trigger_now</code>, <code>profile_list</code>, and so on). A few
 commands are split into two tools, so a distinct form gets its own
 tool: a read-only check, a fleet-wide scope, or a sign-up form. The
@@ -778,7 +778,7 @@ flags and arguments, taken from the same schemas the CLI reference is
 built from.</p>
 <h2 id="how-it-relates-to-the-cli-and-to-blowhorn-axi">How it relates to the CLI and to blowhorn-axi</h2><p>There are two agent doors into the same commands, and they differ in
 how the agent talks, not in what it can do, apart from the few
-tools the MCP server <a href="#hidden-tools">hides by default</a>.</p>
+tools the MCP server <a href="/docs/reference/mcp-server/#hidden-tools">hides by default</a>.</p>
 <p>The MCP server is the standard plug: any MCP client can discover one
 tool per command and call it over the protocol.
 <a href="/docs/reference/cli/blowhorn-axi/">blowhorn-axi</a> is the agent command line: an agent
@@ -791,7 +791,7 @@ in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant ove
 MCP</a>.</p>
 <h2 id="tour-of-the-tools">Tour of the tools</h2><p>The tools are grouped the way the command bundle groups them, and a
 group's tools cover the commands in it, no more and no less, except
-the few that are <a href="#hidden-tools">hidden by default</a> and the few split
+the few that are <a href="/docs/reference/mcp-server/#hidden-tools">hidden by default</a> and the few split
 into two tools:</p>
 <ul>
 <li><strong>Act</strong> - the outward actions: <code>post</code>, <code>comment</code>, <code>follow</code>,
@@ -820,7 +820,7 @@ the command there for its flags, its examples, and its exit codes.</p>
 URL in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>.</p>
 <p>The desktop app writes <code>blowhorn-mcp</code> to <code>~/.local/bin</code> (version 1.61.0
-or later; see <a href="#the-blowhorn-mcp-command">The blowhorn-mcp command</a>),
+or later; see <a href="/docs/reference/mcp-server/#the-blowhorn-mcp-command">The blowhorn-mcp command</a>),
 and so does a checkout install (<code>tools/install.sh</code>). That command
 starts the app's process over stdio. Any arguments after the command
 go to the server unchanged, so <code>~/.local/bin/blowhorn-mcp --list-tools</code>
@@ -967,12 +967,12 @@ the app's home rather than the client's directory.</p>
     <tr>
       <td><span class="table-key"><code>--allow-hidden-tool NAME</code></span></td>
       <td><code>BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS</code></td>
-      <td class="table-desc">Serve one <a href="#hidden-tools">hidden tool</a> by name. The flag repeats; the variable takes a comma-separated list; the two combine.</td>
+      <td class="table-desc">Serve one <a href="/docs/reference/mcp-server/#hidden-tools">hidden tool</a> by name. The flag repeats; the variable takes a comma-separated list; the two combine.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>--metrics-port PORT</code></span></td>
       <td><code>BLOWHORN_MCP_METRICS_PORT</code></td>
-      <td class="table-desc">Serve <a href="#metrics">metrics</a> on <code>http://127.0.0.1:PORT/metrics</code>. Off when neither is set; the flag wins over the variable. <code>0</code> picks a free port.</td>
+      <td class="table-desc">Serve <a href="/docs/reference/mcp-server/#metrics">metrics</a> on <code>http://127.0.0.1:PORT/metrics</code>. Off when neither is set; the flag wins over the variable. <code>0</code> picks a free port.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>--list-tools</code></span></td>
@@ -1151,7 +1151,7 @@ unknown argument, and the refusal says <code>remove belongs to slack_unreact</co
 The base tool's description ends by naming each split-out argument and
 the tool that takes it, since the command summary it shares with the CLI
 still mentions them.</p>
-<p>When the tool that owns a split-out argument is <a href="#hidden-tools">hidden</a>
+<p>When the tool that owns a split-out argument is <a href="/docs/reference/mcp-server/#hidden-tools">hidden</a>
 and not served, the refusal says that tool is labeled experimental and
 is not available for use, as <code>chrome_attach_chrome</code> does for <code>action</code>
 <code>uninstall-agent</code>. A split-out tool needs its own form: <code>slack_unreact</code>
@@ -1441,7 +1441,7 @@ the name the client sent.</li>
 <li><code>outcome</code> is <code>ok</code> (the command ran and succeeded), <code>error</code> (the call
 failed or named no tool) or <code>refused</code> (a change the server would not
 run without <code>confirm</code>, or <code>confirm</code> with <code>dry_run</code>; see
-<a href="#dry-run-first-confirm-to-act">Dry run first</a>).</li>
+<a href="/docs/reference/mcp-server/#dry-run-first-confirm-to-act">Dry run first</a>).</li>
 <li><code>kind</code> is <code>timeout</code>, <code>cli_not_found</code>, <code>nonzero_exit</code>, <code>refused</code>,
 <code>invalid_arguments</code>, <code>unknown_tool</code>, <code>tool_error</code> (a failed result no
 other kind names), or one of the JSON-RPC errors <code>parse_error</code>,
@@ -1530,11 +1530,11 @@ process instead and logs it on stderr.</p>
     </tr>
     <tr>
       <td><span class="table-key">Annotations</span></td>
-      <td class="table-desc">Each tool's four hints come from its operation's <code>x-mcp</code> in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose <code>x-mcp</code> says <code>readOnly</code>: <code>readOnlyHint</code> and <code>idempotentHint</code> true, <code>destructiveHint</code> and <code>openWorldHint</code> false. Any other tool: <code>readOnlyHint</code> and <code>idempotentHint</code> false, <code>openWorldHint</code> true, and <code>destructiveHint</code> true only when <code>x-mcp</code> also says <code>destructive</code>; see <a href="#destructive-and-additive-tools">Destructive and additive tools</a>. A tool with <code>expose</code> false is no tool unless it is <a href="#hidden-tools">opted in</a>; one with no <code>x-mcp</code>, or one that does not match <code>McpOperation</code>, stops the server from starting.</td>
+      <td class="table-desc">Each tool's four hints come from its operation's <code>x-mcp</code> in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose <code>x-mcp</code> says <code>readOnly</code>: <code>readOnlyHint</code> and <code>idempotentHint</code> true, <code>destructiveHint</code> and <code>openWorldHint</code> false. Any other tool: <code>readOnlyHint</code> and <code>idempotentHint</code> false, <code>openWorldHint</code> true, and <code>destructiveHint</code> true only when <code>x-mcp</code> also says <code>destructive</code>; see <a href="/docs/reference/mcp-server/#destructive-and-additive-tools">Destructive and additive tools</a>. A tool with <code>expose</code> false is no tool unless it is <a href="/docs/reference/mcp-server/#hidden-tools">opted in</a>; one with no <code>x-mcp</code>, or one that does not match <code>McpOperation</code>, stops the server from starting.</td>
     </tr>
     <tr>
       <td><span class="table-key">Results</span></td>
-      <td class="table-desc">A text content item with the command's output; a <code>--json</code> command's output is the JSON text. A session on <code>2025-06-18</code> or later also gets <code>outputSchema</code> on each JSON tool and <code>structuredContent</code> in its results; see <a href="#structured-output">Structured output</a>.</td>
+      <td class="table-desc">A text content item with the command's output; a <code>--json</code> command's output is the JSON text. A session on <code>2025-06-18</code> or later also gets <code>outputSchema</code> on each JSON tool and <code>structuredContent</code> in its results; see <a href="/docs/reference/mcp-server/#structured-output">Structured output</a>.</td>
     </tr>
     <tr>
       <td><span class="table-key">Errors</span></td>
@@ -1545,7 +1545,7 @@ process instead and logs it on stderr.</p>
 </div>
 <h2 id="what-it-does-not-do">What it does not do</h2><p>It serves stdio only. It does not serve Streamable HTTP, OAuth, or
 per-organization scoping. Those belong to the hosted Blowhorn MCP
-server, documented in <a href="#the-hosted-gateway">The hosted gateway</a>. Asking this server for HTTP
+server, documented in <a href="/docs/reference/mcp-server/#the-hosted-gateway">The hosted gateway</a>. Asking this server for HTTP
 refuses at startup:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1588,7 +1588,7 @@ client registration can run.</p>
 and ten writes. Earlier Cloud releases served fewer: 23 at 1.0.415, 15
 at 1.0.412 through 1.0.414, and 14 at 1.0.405 through 1.0.411. The next
 Cloud release adds more reads; they are listed under
-<a href="#coming-in-the-next-cloud-release">Coming in the next Cloud release</a>
+<a href="/docs/reference/mcp-server/#coming-in-the-next-cloud-release">Coming in the next Cloud release</a>
 and are not available before it. <code>tools/list</code> shows the set your
 connection has today. The server also serves the resource
 <code>cloud://account/context</code> (who you are, your organizations, your plan
@@ -1611,7 +1611,7 @@ or deletes. No tool both reads and writes under a read's name.</p>
 <p><strong>Plan-gated</strong> says the tool needs a Blowhorn plan. In an organization
 whose plan does not include it, the call is refused with the
 <code>plan_required</code> tool error and does nothing
-(<a href="#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>).
+(<a href="/docs/reference/mcp-server/#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>).
 The tools that read your account, profiles, connections, schedules and
 activity are never plan-gated, so an assistant can always find out
 where you stand.</p>
@@ -1703,7 +1703,7 @@ where you stand.</p>
       <td>Write</td>
       <td><code>content:write</code></td>
       <td>Yes</td>
-      <td class="table-desc">Starts the upload of an image or video to your Google Drive and answers a one-file upload URL (<a href="#upload-images-and-video">Upload images and video</a>)</td>
+      <td class="table-desc">Starts the upload of an image or video to your Google Drive and answers a one-file upload URL (<a href="/docs/reference/mcp-server/#upload-images-and-video">Upload images and video</a>)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>completeMediaAsset</code></span></td>
@@ -1857,7 +1857,7 @@ where you stand.</p>
       <td>Read</td>
       <td><code>connections:read</code></td>
       <td>No</td>
-      <td class="table-desc">Lists where each social account is signed in (<a href="#where-an-account-is-signed-in">Where an account is signed in</a>)</td>
+      <td class="table-desc">Lists where each social account is signed in (<a href="/docs/reference/mcp-server/#where-an-account-is-signed-in">Where an account is signed in</a>)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>getChromeProfileMappings</code></span></td>
@@ -2174,7 +2174,7 @@ a tool error. A content item has the shape in the
     <tr>
       <td><span class="table-key"><code>getPlatformSessions</code></span></td>
       <td class="table-desc">Optional: <code>platform</code>, <code>handle</code>, <code>installationId</code>, <code>state</code>, <code>page</code>, <code>pageSize</code></td>
-      <td class="table-desc">A page: <code>locations</code>, <code>page</code>, <code>pageSize</code> and <code>totalCount</code> (<a href="#where-an-account-is-signed-in">Where an account is signed in</a>)</td>
+      <td class="table-desc">A page: <code>locations</code>, <code>page</code>, <code>pageSize</code> and <code>totalCount</code> (<a href="/docs/reference/mcp-server/#where-an-account-is-signed-in">Where an account is signed in</a>)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>getChromeProfileMappings</code></span></td>
@@ -2449,7 +2449,7 @@ Never retry a tool error in a loop.</p>
     <tr>
       <td><span class="table-key"><code>plan_required</code></span></td>
       <td class="table-desc">The organization's plan does not include what the tool needs. Nothing was done</td>
-      <td class="table-desc">Tell the person; see <a href="#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>. Do not retry until the plan changes</td>
+      <td class="table-desc">Tell the person; see <a href="/docs/reference/mcp-server/#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>. Do not retry until the plan changes</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>insufficient_scope</code></span></td>
@@ -2526,7 +2526,7 @@ requests a minute for each network address. Past either, it answers
 <code>429</code> with <code>Retry-After</code> set to the seconds left in the window, and the
 refused request is not sent to Cloud. A refusal from Cloud carries an
 error code in its text, such as those in the
-<a href="#upload-images-and-video">upload error table</a>.</p>
+<a href="/docs/reference/mcp-server/#upload-images-and-video">upload error table</a>.</p>
 <h3 id="when-your-plan-does-not-include-a-tool">When your plan does not include a tool</h3><p>A plan-gated tool in an organization whose plan does not include what
 it needs answers the <code>plan_required</code> tool error and does nothing. Every
 Blowhorn plan, Blowhorn Free included, includes the plan-gated tools; an
@@ -2688,7 +2688,7 @@ seconds later.</p>
 <p>Errors (<code>meshery_cloud-3870</code> to <code>meshery_cloud-3882</code>). Through MCP each
 one arrives as a tool error, not as an HTTP status: the result has
 <code>isError</code> true and its text starts <code>Cloud answered &lt;status&gt;.</code>, with the
-status in the HTTP column (<a href="#status-handling">Status handling</a>). No
+status in the HTTP column (<a href="/docs/reference/mcp-server/#status-handling">Status handling</a>). No
 <code>Retry-After</code> header reaches the client:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -2838,11 +2838,11 @@ enforce;</li>
 <p>Mark a field in its component's source YAML under <code>schemas/components/</code>,
 with a one-line reason, then run <code>make schemas-bundle</code>. The server runs
 the same check at startup and does not start when it fails.</p>
-<p>Both also check the <a href="#metrics">metric catalog</a> in the bundle, and refuse
+<p>Both also check the <a href="/docs/reference/mcp-server/#metrics">metric catalog</a> in the bundle, and refuse
 one that does not conform, as serving does. With metrics on, read them
 with <code>curl -s http://127.0.0.1:9465/metrics</code>. A tool call may run at
 most 600 seconds by default (<code>BLOWHORN_MCP_TIMEOUT</code>, or <code>--timeout</code>,
-changes that); see <a href="#options-and-environment">Options and environment</a>.</p>
+changes that); see <a href="/docs/reference/mcp-server/#options-and-environment">Options and environment</a>.</p>
 <p>The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
 negotiated protocol 2025-11-25 and listed its tools. The live check
