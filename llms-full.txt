@@ -3678,12 +3678,12 @@ login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
 and mapped to the new profile. `blowhorn profile accounts` has to list it
 too. Without the cookie, no LinkedIn account may be recorded. In both walks,
-Home's Connect an account step must match the local Cloud: it is done only
+Home's Connect a social account step must match the local Cloud: it is done only
 when a connected account is mapped to a profile.
 
 After setup, both walks also check the console a new person sees:
 
-- **Connect an account** (happy path only, where nothing is connected yet):
+- **Connect a social account** (happy path only, where nothing is connected yet):
   Home's button opens its own step, not the Profiles table. LinkedIn's row
   there says which Chrome profile to sign in to and offers **Open LinkedIn
   sign-in** and **Check again**, with no form field.
@@ -4058,8 +4058,12 @@ is missing, then follow its one button:
   it again; it appears only when a new version of Blowhorn needs
   something the earlier setup did not do.
 - **Sign in** - opens the app's sign-in.
-- **Map this profile in Blowhorn** - opens the app's mapping screen for
-  this Chrome profile.
+- **Map this profile in Blowhorn** - the extension is connected to the
+  app, but this Chrome profile is not linked to a Blowhorn profile yet,
+  so Blowhorn will not act here. The panel shows both facts; the button
+  opens the app's mapping screen for this Chrome profile. If this is
+  your main Chrome profile, create a dedicated one first, then map that
+  one instead.
 
 When everything is in place the panel names the linked Blowhorn
 profile and signed-in account, and offers **Change mapping**. The app
@@ -4650,7 +4654,7 @@ LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of t
 list.
 
 Once Blowhorn sees the sign-in, it records it as the profile's account in your
-Blowhorn account, and the row says it found you signed in. Home's **Connect an account**
+Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
 button opens the same steps for your own profile. The set-up steps hold only that
 guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
@@ -6017,6 +6021,11 @@ link. Re-running an activity that already went out is safe. A Bluesky repost
 is guarded the same way: the thread read shows whether this profile already
 reposted it, and a re-run records it done with the amplify URL as its link
 instead of reposting a second time.
+
+A Reddit upvote reads the Upvote button first, because pressing it again
+takes the upvote back. An upvoted thread is recorded as done. When the
+button does not say whether it is already pressed, nothing is clicked: the
+activity stays pending and the run says it could not read the upvote.
 
 ## When your account cannot be updated
 
@@ -12995,14 +13004,14 @@ Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `-
 Examples:
 
 ```bash
-blowhorn invite --profile james --page Meshery --limit 25 --dry-run
-blowhorn invite --profile personal --page Layer5 --source scrape --limit 20
-blowhorn invite --profile personal,work --page Layer5 --source scrape --limit 50
-blowhorn invite --profile personal --page Meshery --source Connections.csv --limit 25
-blowhorn invite --profile personal --page Kanvas --limit 0
-blowhorn invite --profile personal --page Layer5 --held
-blowhorn invite --profile personal --page Layer5 --requeue https://www.linkedin.com/in/example
-blowhorn invite --profile personal --page Layer5 --dismiss https://www.linkedin.com/in/example
+blowhorn invite --profile james --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 25 --dry-run
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 20
+blowhorn invite --profile personal,work --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 50
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source Connections.csv --limit 25
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 0
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --held
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --requeue https://www.linkedin.com/in/example
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --dismiss https://www.linkedin.com/in/example
 ```
 
 Output: json with `--json`, text otherwise.
@@ -20170,6 +20179,8 @@ retry nor a drop is a run's to decide: the run records, you decide.
 
 Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a `thread · N` line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See [Content item contract](/docs/reference/content-item-contract/).
 
+A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held ("held (waiting for its parent)" in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (`--dry-run`) records no link, so it shows such a reply held even when its parent would post in the same run.
+
 ## Related
 
 - [Manage the content queue](/docs/how-to/publish/manage-the-content-worksheet/) - add, edit, and approve activities.
@@ -20384,7 +20395,15 @@ An activity is pending when "Approved?" says `yes` or `true`, "Date Promoted"
 is empty, "Promote On" is due or blank, and the profile and platform
 resolve. `--check-queue` lists the pending activities without publishing
 anything, opening no browser and hitting no API. `--dry-run` walks the
-whole run, printing what would go out, and marks nothing done.
+whole run, printing what would go out, and marks nothing done. Its summary
+is a simulation, not a publishing result: simulated rows are counted under
+`Simulated`, never `Succeeded`, the status reads `simulation completed -
+publishing not validated`, and the stages under the summary say which were
+validated (queue validation, and authentication where a sign-in or
+credential check ran) and which were skipped (compose editor interaction,
+text input and post submission; the editor stages are not applicable on an
+API platform). A dry run that simulates cleanly therefore does not prove
+the editor or typing would work on the real run.
 
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
 the post's values (the fields `content save` takes, naming one Profile and
@@ -22635,7 +22654,7 @@ also lists your organization's Blowhorn profile names (`profile_names`)
 and its members (`members`: `id`, `name`, `email`), the same lists
 `blowhorn profile list` and `blowhorn org members` give. The desktop
 app's setup shows a `--dry-run` survey first, then runs this one to
-record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect a social account step and every
 other computer learn the account is connected. `blowhorn profile status
 --check-sessions` records its LinkedIn, X and Reddit verdicts the same
 way.

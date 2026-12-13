@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.882efdb9f3df391ab40f273d1813c0ec.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.799949cf3bef6a208dae2d58ccaeee78.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1052,6 +1052,7 @@ sends the activity back exactly as stored with only those values changed.</p>
 <p>Clearing an unread activity's &quot;Date Promoted&quot; tries the activity again. Neither a
 retry nor a drop is a run's to decide: the run records, you decide.</p>
 <h2 id="threads">Threads</h2><p>Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a <code>thread · N</code> line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See <a href="/docs/reference/content-item-contract/">Content item contract</a>.</p>
+<p>A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held (&quot;held (waiting for its parent)&quot; in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (<code>--dry-run</code>) records no link, so it shows such a reply held even when its parent would post in the same run.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/publish/manage-the-content-worksheet/">Manage the content queue</a> - add, edit, and approve activities.</li>
 <li><a href="/docs/how-to/publish/post-content/">Preview and publish queued posts</a> - the run that reads the activities.</li>
@@ -1064,7 +1065,7 @@ retry nor a drop is a run's to decide: the run records, you decide.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026
+  Last modified December 13, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/content-queue.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

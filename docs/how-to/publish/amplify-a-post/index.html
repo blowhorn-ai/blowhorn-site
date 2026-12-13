@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.882efdb9f3df391ab40f273d1813c0ec.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.799949cf3bef6a208dae2d58ccaeee78.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -810,6 +810,10 @@ link. Re-running an activity that already went out is safe. A Bluesky repost
 is guarded the same way: the thread read shows whether this profile already
 reposted it, and a re-run records it done with the amplify URL as its link
 instead of reposting a second time.</p>
+<p>A Reddit upvote reads the Upvote button first, because pressing it again
+takes the upvote back. An upvoted thread is recorded as done. When the
+button does not say whether it is already pressed, nothing is clicked: the
+activity stays pending and the run says it could not read the upvote.</p>
 <h2 id="when-your-account-cannot-be-updated">When your account cannot be updated</h2><p>The <code>Date Promoted</code> write happens after the amplify went out, so losing
 it does not undo anything: it hides it. The activity stays pending and the
 next run acts again, which the guards above make a no-op rather
@@ -836,7 +840,7 @@ the rule behind the guards.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 18, 2026
+  Last modified December 13, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/amplify-a-post.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

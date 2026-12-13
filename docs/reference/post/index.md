@@ -18,7 +18,15 @@ An activity is pending when "Approved?" says `yes` or `true`, "Date Promoted"
 is empty, "Promote On" is due or blank, and the profile and platform
 resolve. `--check-queue` lists the pending activities without publishing
 anything, opening no browser and hitting no API. `--dry-run` walks the
-whole run, printing what would go out, and marks nothing done.
+whole run, printing what would go out, and marks nothing done. Its summary
+is a simulation, not a publishing result: simulated rows are counted under
+`Simulated`, never `Succeeded`, the status reads `simulation completed -
+publishing not validated`, and the stages under the summary say which were
+validated (queue validation, and authentication where a sign-in or
+credential check ran) and which were skipped (compose editor interaction,
+text input and post submission; the editor stages are not applicable on an
+API platform). A dry run that simulates cleanly therefore does not prove
+the editor or typing would work on the real run.
 
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
 the post's values (the fields `content save` takes, naming one Profile and

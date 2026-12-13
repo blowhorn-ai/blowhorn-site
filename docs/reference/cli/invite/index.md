@@ -33,14 +33,14 @@ Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `-
 Examples:
 
 ```bash
-blowhorn invite --profile james --page Meshery --limit 25 --dry-run
-blowhorn invite --profile personal --page Layer5 --source scrape --limit 20
-blowhorn invite --profile personal,work --page Layer5 --source scrape --limit 50
-blowhorn invite --profile personal --page Meshery --source Connections.csv --limit 25
-blowhorn invite --profile personal --page Kanvas --limit 0
-blowhorn invite --profile personal --page Layer5 --held
-blowhorn invite --profile personal --page Layer5 --requeue https://www.linkedin.com/in/example
-blowhorn invite --profile personal --page Layer5 --dismiss https://www.linkedin.com/in/example
+blowhorn invite --profile james --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 25 --dry-run
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 20
+blowhorn invite --profile personal,work --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 50
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source Connections.csv --limit 25
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 0
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --held
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --requeue https://www.linkedin.com/in/example
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --dismiss https://www.linkedin.com/in/example
 ```
 
 Output: json with `--json`, text otherwise.

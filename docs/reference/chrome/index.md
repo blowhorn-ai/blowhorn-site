@@ -1165,7 +1165,7 @@ also lists your organization's Blowhorn profile names (`profile_names`)
 and its members (`members`: `id`, `name`, `email`), the same lists
 `blowhorn profile list` and `blowhorn org members` give. The desktop
 app's setup shows a `--dry-run` survey first, then runs this one to
-record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect a social account step and every
 other computer learn the account is connected. `blowhorn profile status
 --check-sessions` records its LinkedIn, X and Reddit verdicts the same
 way.
