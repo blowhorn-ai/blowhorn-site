@@ -316,7 +316,10 @@ class RawBuildTest(unittest.TestCase):
     def build_with(self, mutate):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        site = Path(tmp.name) / "site"
+        # resolve(): macOS's temp folder sits under /var, a link to /private/var. Hugo's
+        # node permissions allow reads below the project only, and postcss-load-config
+        # resolving through the link reads /var itself, which they refuse.
+        site = Path(tmp.name).resolve() / "site"
         site.mkdir()
         for name in ("hugo.toml", "go.mod", "go.sum", "package.json", "postcss.config.js"):
             shutil.copy(ROOT / name, site / name)
