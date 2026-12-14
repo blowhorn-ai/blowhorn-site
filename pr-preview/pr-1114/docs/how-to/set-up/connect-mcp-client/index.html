@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -778,7 +778,7 @@ server is the one advertised in
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource</code>. A
 client that cannot finish that sign-in sends a Blowhorn API token as
 <code>Authorization: Bearer &lt;token&gt;</code>. Create the token in
-<a href="#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Put no other
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Put no other
 secret in a client config.</p>
 <p>What the hosted server is, and how it relates to the desktop app's own
 process, is in the <a href="/pr-preview/pr-1114/docs/reference/mcp-server/">MCP server reference</a>.
@@ -830,7 +830,7 @@ queue</a> first.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Replace <code>&lt;token&gt;</code> with the token from
-<a href="#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Restart the
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Restart the
 client after you save the config. Most clients only pick up a new
 server on restart.</p>
 <h2 id="connect-your-client">Connect your client</h2><h3 id="claude-desktop">Claude Desktop</h3><p>Open <strong>Settings</strong>, then <strong>Developer</strong>, then <strong>Edit Config</strong>, and add the
@@ -930,7 +930,7 @@ OAuth sign-in.</p>
 </figure>
 <p>Add <code>&quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer &lt;token&gt;&quot; }</code> when sign-in
 does not complete. For GitHub Copilot in the terminal, see
-<a href="#github-copilot-cli">GitHub Copilot CLI</a>.</p>
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#github-copilot-cli">GitHub Copilot CLI</a>.</p>
 <h3 id="github-copilot-cli">GitHub Copilot CLI</h3><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -985,7 +985,7 @@ the workspace:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <h3 id="windsurf-devin-desktop">Windsurf (Devin Desktop)</h3><p>Add an MCP server with the URL <code>https://mcp.blowhorn.ai</code>. Use the
-same JSON entry as <a href="#the-server-url">The server URL</a>, including the
+same JSON entry as <a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#the-server-url">The server URL</a>, including the
 Bearer header when Windsurf does not finish OAuth.</p>
 <h3 id="gemini-cli">Gemini CLI</h3><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1129,7 +1129,7 @@ connector dialog offers a header, send <code>Authorization: Bearer &lt;token&gt;
 with an API token made while signed in to that account.</p>
 <p>If a client cannot finish OAuth, send a Blowhorn API token as
 <code>Authorization: Bearer &lt;token&gt;</code> instead. The steps are in
-<a href="#get-a-blowhorn-api-token">Get a Blowhorn API token</a>.</p>
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>.</p>
 <p>If the bot reports <code>401 Unauthorized</code> when it connects, the OAuth
 sign-in did not finish, or a Bearer header is missing or malformed.
 Sign in again, or use the header <code>Authorization: Bearer &lt;token&gt;</code> with
@@ -1139,7 +1139,7 @@ new token and update the header. If you connected before 20 November
 2026, sign in once more: the sign-in address changed, so the client
 registers again and completes sign-in once. If you opened the URL in a
 browser and saw a JSON error, that is expected: see
-<a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</p>
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</p>
 <h3 id="arcade">Arcade</h3><p>Arcade connects to the hosted server. Do not create a new Arcade
 server or deploy one. Register the existing hosted server as a Remote
 MCP.</p>
@@ -1247,7 +1247,7 @@ refused with <code>401 invalid_token</code>.</p>
 others, and delete the downloaded file once the token is in the
 client. To stop using a token, delete it from the same page with the
 <strong>Delete</strong> icon in its row, or see
-<a href="#revoke-a-leaked-token">Revoke a leaked token</a>.</p>
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#revoke-a-leaked-token">Revoke a leaked token</a>.</p>
 <h3 id="opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</h3><p><code>https://mcp.blowhorn.ai</code> is an endpoint for MCP clients. A client
 sends each request as a JSON-RPC <code>POST</code>. A browser that opens the URL
 gets a short page that says what the address is and shows the server
@@ -1350,7 +1350,7 @@ server changed after this page did: the
 <a href="/pr-preview/pr-1114/docs/reference/mcp-server/#the-hosted-gateway">MCP server reference</a>
 has the current table.</li>
 <li><strong>A browser shows a short page or a JSON error at the server URL.</strong> That is expected. See
-<a href="#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</li>
+<a href="/pr-preview/pr-1114/docs/how-to/set-up/connect-mcp-client/#opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</a>.</li>
 </ul>
 <h2 id="related">Related</h2><ul>
 <li><a href="/pr-preview/pr-1114/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a> -

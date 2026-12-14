@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -762,7 +762,7 @@ requirements.</p>
 <p>Blowhorn looks for <code>/Applications/Google Chrome.app</code> or
 <code>~/Applications/Google Chrome.app</code> on macOS, and on Linux for <code>google-chrome</code>,
 then <code>google-chrome-stable</code>, in every <code>PATH</code> directory, then
-<code>/opt/google/chrome/chrome</code> (<a href="#linux">Linux</a>). A candidate that resolves to
+<code>/opt/google/chrome/chrome</code> (<a href="/pr-preview/pr-1114/docs/reference/chrome/#linux">Linux</a>). A candidate that resolves to
 Chromium or Chrome for Testing, such as a <code>google-chrome</code> symlink onto
 Chromium, is skipped and the search continues; when no branded Chrome remains,
 every browser-backed command refuses with one sentence instead of starting a
@@ -774,7 +774,7 @@ newer.</p>
 <code>Local State</code> and <code>DevToolsActivePort</code>, and nothing else, with one
 exception: <code>blowhorn chrome discover</code> also reads bsky.app's stored
 sign-in (its <code>BSKY_STORAGE</code> entry) in memory, to report who is signed in
-(see <a href="#blowhorn-chrome-discover">its section</a>). It never reads cookies,
+(see <a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-discover">its section</a>). It never reads cookies,
 saved passwords, any other storage, or the keychain. It writes nothing
 there and opens no browser, DevTools, or network connection. Whether
 Chrome is running is one bounded process lookup, scoped to that data
@@ -785,9 +785,9 @@ own default directory, so when <code>chrome.data_dir</code> (or
 does not count as running on it. These commands are the
 exceptions. <code>blowhorn chrome extension-status</code> also reads each Chrome
 profile's <code>Secure Preferences</code> and <code>Preferences</code> for the extension's
-entry alone (see <a href="#blowhorn-chrome-extension-status">its section</a>).
+entry alone (see <a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-extension-status">its section</a>).
 <code>blowhorn chrome discover</code> reads an allowlisted set of identity fields
-for setup's confirm step (see <a href="#blowhorn-chrome-discover">its section</a>);
+for setup's confirm step (see <a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-discover">its section</a>);
 nothing outside that list, and never a saved password or a cookie's
 value beyond the one named there.
 An activity through the extension or an attach (<code>cdp</code>, or <code>auto</code> with
@@ -797,16 +797,16 @@ account, it reads them in every other Chrome profile before it stops or
 signs in (see <a href="/pr-preview/pr-1114/docs/how-to/set-up/map-chrome-profiles/#when-an-account-moves-to-another-chrome-profile">When an account moves to another Chrome profile</a>).
 <code>blowhorn chrome map</code> also asks Chrome to open a window on the
 extension's pairing page in the mapped Chrome profile, and creates this
-computer's pairing key outside Chrome's directory (see <a href="#pairing">Pairing</a>).
+computer's pairing key outside Chrome's directory (see <a href="/pr-preview/pr-1114/docs/reference/chrome/#pairing">Pairing</a>).
 <code>blowhorn chrome extension-enable</code> asks Chrome to open a window on the
 extension's Chrome Web Store page in each Chrome profile you name (see
-<a href="#blowhorn-chrome-extension-enable">its section</a>).
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-extension-enable">its section</a>).
 <code>blowhorn chrome open</code> asks Chrome to open its main profile with no page,
 so a Chrome that has never been opened can write its local state (see
-<a href="#blowhorn-chrome-open">its section</a>).
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-open">its section</a>).
 <code>blowhorn chrome open-profile</code> asks Chrome to open a window in the
 Chrome profile a Blowhorn profile is mapped to (see
-<a href="#blowhorn-chrome-open-profile">its section</a>). When no Chrome is
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-open-profile">its section</a>). When no Chrome is
 running, any of them starts Chrome to open that window and leaves it
 running; none drives anything in it.</p>
 <h2 id="what-it-never-opens-and-when-it-never-starts-chrome">What it never opens, and when it never starts Chrome</h2><p>Blowhorn never opens a real Chrome profile folder directly. The Chrome
@@ -941,7 +941,10 @@ interrupts once per profile: opening Blowhorn's tab hands the running
 Chrome a new window through <code>open -na</code>, which brings Chrome forward
 once per profile, and the refocus afterwards is best effort, because
 since macOS 14 activation is a request the system may refuse. A
-scheduled <code>cdp</code> pass pays that interrupt once per profile too.</li>
+scheduled <code>cdp</code> pass pays that interrupt once per profile too. That
+tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
+focus emulation, and a <code>cdp</code> run on a locked Mac clicks and types at
+its usual pace.</li>
 <li>Launch (<code>persistent</code>): the run launches Blowhorn's own Chrome from
 the automation directory, in a normal window placed off to the side
 (2500,60), never minimized and never hidden, with the previous app
@@ -958,7 +961,7 @@ Chromium: a headless run would announce itself to every site.</p>
 <h3 id="the-extension-default">The extension default</h3><p>The extension driver launches no Playwright. It starts Chrome in one
 case: when Chrome is closed and the extension's bridge is missing, a run
 opens Chrome on its mapped profile and waits for the extension to come
-up (see <a href="#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a>).
+up (see <a href="/pr-preview/pr-1114/docs/reference/chrome/#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a>).
 Otherwise it starts nothing. One
 mapped profile holds the bridge per run; a second run that wants it
 while it is held stops with <code>another blowhorn run holds the Chrome extension bridge (pid &lt;pid&gt;)</code>, naming the run that holds it, and does
@@ -987,7 +990,7 @@ timer.
 Blowhorn opens Chrome without asking, and never closes or restarts it.
 Before it opens Chrome it reads the extension's entry in that profile's
 <code>Secure Preferences</code> and <code>Preferences</code>, as
-<a href="#blowhorn-chrome-extension-status"><code>blowhorn chrome extension-status</code></a>
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#blowhorn-chrome-extension-status"><code>blowhorn chrome extension-status</code></a>
 does, and nothing else there.</p>
 <p>The run stops at once, naming the cause and what to do, when one of the
 following happens. Each has its own error code, printed after the
@@ -1155,14 +1158,14 @@ in, then confirms the session once.</p>
 its debugging switch is on. On macOS the installed path is
 <code>/Applications/Google Chrome.app</code>, then <code>~/Applications/Google Chrome.app</code>
 (the first one there wins); on Linux it is the lookup in
-<a href="#requirements">Requirements</a>. A missing Chrome stops the run with
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#requirements">Requirements</a>. A missing Chrome stops the run with
 <code>ChromeNotInstalled</code> before any driver starts.</p>
 <h2 id="flags">Flags</h2><p><code>--profile</code> and <code>--chrome-profile</code> pin one Chrome profile for one run.
 <code>--chrome-launch</code> pins the launch mode for one run. <code>--pace</code>,
 <code>--headless</code>, and <code>--dry-run</code> behave as they do everywhere.</p>
 <h2 id="linux">Linux</h2><p>The <code>extension</code> and <code>persistent</code> drivers run on Linux as on macOS; the
 <code>cdp</code> attach driver is macOS only. Chrome is found as in
-<a href="#requirements">Requirements</a>. Everything else on this page reads
+<a href="/pr-preview/pr-1114/docs/reference/chrome/#requirements">Requirements</a>. Everything else on this page reads
 the same.</p>
 <h2 id="a-dedicated-attach-chrome-no-allow-dialog">A dedicated attach Chrome (no Allow dialog)</h2><p><code>blowhorn chrome attach-chrome</code> starts a second Chrome on a tree of
 its own (<code>~/.blowhorn/attach-chrome</code>), open to remote debugging, so
@@ -1241,7 +1244,7 @@ profile's data directory when nothing is there yet, and re-probes hello
 once. If the socket is still missing, the run fails naming what was
 repaired and the one remaining step, usually to launch or relaunch
 Chrome with that profile; when Chrome is closed, the run opens it
-instead (see <a href="#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a>). A profile already carrying a Chrome Web Store
+instead (see <a href="/pr-preview/pr-1114/docs/reference/chrome/#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a>). A profile already carrying a Chrome Web Store
 install is left alone: Chrome's updater owns it, and Blowhorn never
 forces a store update. While another run holds the bridge, no ensure
 runs. The same ensure runs ahead of a run with
@@ -2007,7 +2010,7 @@ also lists your organization's Blowhorn profile names (<code>profile_names</code
 and its members (<code>members</code>: <code>id</code>, <code>name</code>, <code>email</code>), the same lists
 <code>blowhorn profile list</code> and <code>blowhorn org members</code> give. The desktop
 app's setup shows a <code>--dry-run</code> survey first, then runs this one to
-record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect a social account step and every
 other computer learn the account is connected. <code>blowhorn profile status --check-sessions</code> records its LinkedIn, X and Reddit verdicts the same
 way.</p>
 <h2 id="blowhorn-chrome-confirm"><code>blowhorn chrome confirm</code></h2><figure class="term term-prompt" data-lang="bash">
@@ -2233,7 +2236,7 @@ can run side by side. See <a href="/pr-preview/pr-1114/docs/explanation/youre-in
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026
+  Last modified December 14, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

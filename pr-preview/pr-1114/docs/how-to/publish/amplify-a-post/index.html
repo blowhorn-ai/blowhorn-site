@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -809,6 +809,10 @@ link. Re-running an activity that already went out is safe. A Bluesky repost
 is guarded the same way: the thread read shows whether this profile already
 reposted it, and a re-run records it done with the amplify URL as its link
 instead of reposting a second time.</p>
+<p>A Reddit upvote reads the Upvote button first, because pressing it again
+takes the upvote back. An upvoted thread is recorded as done. When the
+button does not say whether it is already pressed, nothing is clicked: the
+activity stays pending and the run says it could not read the upvote.</p>
 <h2 id="when-your-account-cannot-be-updated">When your account cannot be updated</h2><p>The <code>Date Promoted</code> write happens after the amplify went out, so losing
 it does not undo anything: it hides it. The activity stays pending and the
 next run acts again, which the guards above make a no-op rather
@@ -835,7 +839,7 @@ the rule behind the guards.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 18, 2026
+  Last modified December 13, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/amplify-a-post.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

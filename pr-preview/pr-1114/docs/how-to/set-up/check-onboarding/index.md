@@ -34,12 +34,12 @@ login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
 and mapped to the new profile. `blowhorn profile accounts` has to list it
 too. Without the cookie, no LinkedIn account may be recorded. In both walks,
-Home's Connect an account step must match the local Cloud: it is done only
+Home's Connect a social account step must match the local Cloud: it is done only
 when a connected account is mapped to a profile.
 
 After setup, both walks also check the console a new person sees:
 
-- **Connect an account** (happy path only, where nothing is connected yet):
+- **Connect a social account** (happy path only, where nothing is connected yet):
   Home's button opens its own step, not the Profiles table. LinkedIn's row
   there says which Chrome profile to sign in to and offers **Open LinkedIn
   sign-in** and **Check again**, with no form field.

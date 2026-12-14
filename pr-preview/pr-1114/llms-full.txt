@@ -1688,7 +1688,7 @@ Use `blowhorn -h` (or `blowhorn --help`) to view help and command examples.
 
 **Every command's `--help` carries a description specific to that command and at least one worked example**, and commands with genuinely distinct modes carry one example per mode - a source, a platform, a sentinel value, or the preview-then-`--apply` pair. Where a command has a `--dry-run` or a preview posture, at least one example leads with it, so nothing in the help text sends, posts, or connects for real without saying so. Sentinel values are spelled out rather than left to be discovered: `--limit 0` means target-only mode on `follow` and "no limit" on `schedule tick`.
 
-This is a standing rule, not a one-off pass. `tests/test_cli_help_coverage.py` enforces it structurally - every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command. No two commands may share a description or an examples block. Every example in every epilog is parsed by the real argument parser, so an example naming an option that does not exist fails the suite. A new command therefore cannot ship without contextual help and examples.
+This is a standing rule, not a one-off pass. Every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command, and no two commands may share a description or an examples block; no test checks that part now. Every example in every epilog must name a real command and real flags, and `every_help_example_names_a_real_command_and_real_flags` (`engine/rust/cli/src/native/help.rs`) fails when one does not. A new command must not ship without contextual help and examples.
 
 The `blowhorn` command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which `tools/install.sh` creates (`pip install -r engine/requirements.txt` fills a fresh one). That hand-off, and the Python engine with it, is being retired.
 
@@ -4118,12 +4118,12 @@ login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
 and mapped to the new profile. `blowhorn profile accounts` has to list it
 too. Without the cookie, no LinkedIn account may be recorded. In both walks,
-Home's Connect an account step must match the local Cloud: it is done only
+Home's Connect a social account step must match the local Cloud: it is done only
 when a connected account is mapped to a profile.
 
 After setup, both walks also check the console a new person sees:
 
-- **Connect an account** (happy path only, where nothing is connected yet):
+- **Connect a social account** (happy path only, where nothing is connected yet):
   Home's button opens its own step, not the Profiles table. LinkedIn's row
   there says which Chrome profile to sign in to and offers **Open LinkedIn
   sign-in** and **Check again**, with no form field.
@@ -4498,8 +4498,12 @@ is missing, then follow its one button:
   it again; it appears only when a new version of Blowhorn needs
   something the earlier setup did not do.
 - **Sign in** - opens the app's sign-in.
-- **Map this profile in Blowhorn** - opens the app's mapping screen for
-  this Chrome profile.
+- **Map this profile in Blowhorn** - the extension is connected to the
+  app, but this Chrome profile is not linked to a Blowhorn profile yet,
+  so Blowhorn will not act here. The panel shows both facts; the button
+  opens the app's mapping screen for this Chrome profile. If this is
+  your main Chrome profile, create a dedicated one first, then map that
+  one instead.
 
 When everything is in place the panel names the linked Blowhorn
 profile and signed-in account, and offers **Change mapping**. The app
@@ -5227,8 +5231,11 @@ LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of t
 list.
 
 Once Blowhorn sees the sign-in, it records it as the profile's account in your
-Blowhorn account, and the row says it found you signed in. Home's **Connect an account**
-button opens the same steps for your own profile. The set-up steps hold only that
+Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
+button opens the same steps for your own profile. Home offers it only once Blowhorn has read
+your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
+social account is what's missing; while your accounts can't be read, Home offers no button
+rather than guess. The set-up steps hold only that
 guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
 username and password is set up from Terminal only (below).
@@ -6594,6 +6601,11 @@ link. Re-running an activity that already went out is safe. A Bluesky repost
 is guarded the same way: the thread read shows whether this profile already
 reposted it, and a re-run records it done with the amplify URL as its link
 instead of reposting a second time.
+
+A Reddit upvote reads the Upvote button first, because pressing it again
+takes the upvote back. An upvoted thread is recorded as done. When the
+button does not say whether it is already pressed, nothing is clicked: the
+activity stays pending and the run says it could not read the upvote.
 
 ## When your account cannot be updated
 
@@ -13572,14 +13584,14 @@ Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `-
 Examples:
 
 ```bash
-blowhorn invite --profile james --page Meshery --limit 25 --dry-run
-blowhorn invite --profile personal --page Layer5 --source scrape --limit 20
-blowhorn invite --profile personal,work --page Layer5 --source scrape --limit 50
-blowhorn invite --profile personal --page Meshery --source Connections.csv --limit 25
-blowhorn invite --profile personal --page Kanvas --limit 0
-blowhorn invite --profile personal --page Layer5 --held
-blowhorn invite --profile personal --page Layer5 --requeue https://www.linkedin.com/in/example
-blowhorn invite --profile personal --page Layer5 --dismiss https://www.linkedin.com/in/example
+blowhorn invite --profile james --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 25 --dry-run
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 20
+blowhorn invite --profile personal,work --page '<YOUR_LINKEDIN_ADMIN_URL>' --source scrape --limit 50
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --source Connections.csv --limit 25
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --limit 0
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --held
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --requeue https://www.linkedin.com/in/example
+blowhorn invite --profile personal --page '<YOUR_LINKEDIN_ADMIN_URL>' --dismiss https://www.linkedin.com/in/example
 ```
 
 Output: json with `--json`, text otherwise.
@@ -16628,7 +16640,9 @@ fresh set of retries.
 If you have no routines yet, the screen offers "add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
 you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. Starter
+is connected to its profile; until then it says which connection to make. When
+Blowhorn can't read your connections, it says so instead and nothing can be ticked
+until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 
@@ -17865,6 +17879,11 @@ One step can still bring Chrome forward for a moment: when a `cdp` run proves
 which profile it is in, it hands Chrome a `--new-window` command line so the
 right profile opens the proof tab. That handoff is kept because the profile
 proof depends on it.
+
+That window is Blowhorn's own, so a locked screen or a sleeping display may
+cover it. Blowhorn keeps its tab visible to the page through Chrome's focus
+emulation, so a scheduled `cdp` run clicks and types at its usual pace while
+your Mac is locked.
 
 ### 3. Keep it up for scheduled jobs {#section-3-keep-it-up-for-scheduled-jobs}
 
@@ -19850,8 +19869,8 @@ is removed.
 
 Open each image at full size before you upload it, then upload them on the
 dashboard's **Store listing** tab and use **Save draft**; the listing goes to
-Google only when someone submits it for review. `tests/test_store_assets.py`
-checks that every file the table names exists at its exact size.
+Google only when someone submits it for review. Nothing checks that every file
+the table names exists at its exact size now, so check each one yourself.
 
 ## Update an installed Chrome extension
 
@@ -20397,7 +20416,8 @@ closes.
 
 The round **+** button in the lower right of every screen opens **New order**.
 You can also press ⌘N. Press and hold the button to fan out shortcuts for each
-kind of order and each connected platform.
+kind of order and each connected platform. When Blowhorn can't read which
+accounts are connected, the fan offers every platform.
 
 <figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-new-order.webp"><img src="/assets/docs/desktop-app/console-new-order.webp" alt="The New order window over the dimmed console, open on step 1 Dispatch to with platform tiles for LinkedIn, X, Reddit, Bluesky, Slack and GitHub, and the later steps From the desk of, The message, Landing zone and When to march waiting below." width="1400" height="1141" loading="lazy" decoding="async"></a>
@@ -20827,6 +20847,8 @@ retry nor a drop is a run's to decide: the run records, you decide.
 
 Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a `thread · N` line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See [Content item contract](/docs/reference/content-item-contract/).
 
+A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held ("held (waiting for its parent)" in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (`--dry-run`) records no link, so it shows such a reply held even when its parent would post in the same run.
+
 ## Related
 
 - [Manage the content queue](/docs/how-to/publish/manage-the-content-worksheet/) - add, edit, and approve activities.
@@ -21041,7 +21063,15 @@ An activity is pending when "Approved?" says `yes` or `true`, "Date Promoted"
 is empty, "Promote On" is due or blank, and the profile and platform
 resolve. `--check-queue` lists the pending activities without publishing
 anything, opening no browser and hitting no API. `--dry-run` walks the
-whole run, printing what would go out, and marks nothing done.
+whole run, printing what would go out, and marks nothing done. Its summary
+is a simulation, not a publishing result: simulated rows are counted under
+`Simulated`, never `Succeeded`, the status reads `simulation completed -
+publishing not validated`, and the stages under the summary say which were
+validated (queue validation, and authentication where a sign-in or
+credential check ran) and which were skipped (compose editor interaction,
+text input and post submission; the editor stages are not applicable on an
+API platform). A dry run that simulates cleanly therefore does not prove
+the editor or typing would work on the real run.
 
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
 the post's values (the fields `content save` takes, naming one Profile and
@@ -22369,7 +22399,10 @@ How the run reaches Chrome once the mapping holds:
   Chrome a new window through `open -na`, which brings Chrome forward
   once per profile, and the refocus afterwards is best effort, because
   since macOS 14 activation is a request the system may refuse. A
-  scheduled `cdp` pass pays that interrupt once per profile too.
+  scheduled `cdp` pass pays that interrupt once per profile too. That
+  tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
+  focus emulation, and a `cdp` run on a locked Mac clicks and types at
+  its usual pace.
 - Launch (`persistent`): the run launches Blowhorn's own Chrome from
   the automation directory, in a normal window placed off to the side
   (2500,60), never minimized and never hidden, with the previous app
@@ -23311,7 +23344,7 @@ also lists your organization's Blowhorn profile names (`profile_names`)
 and its members (`members`: `id`, `name`, `email`), the same lists
 `blowhorn profile list` and `blowhorn org members` give. The desktop
 app's setup shows a `--dry-run` survey first, then runs this one to
-record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect an account step and every
+record the sign-ins. The desktop app's Discover runs this survey, which is how Home's Connect a social account step and every
 other computer learn the account is connected. `blowhorn profile status
 --check-sessions` records its LinkedIn, X and Reddit verdicts the same
 way.
@@ -24790,11 +24823,10 @@ changes that); see [Options and environment](#options-and-environment).
 
 The process is also checked under a real third-party client: GitHub
 Copilot CLI 1.0.116 opened a stdio session with it on 2026-11-26,
-negotiated protocol 2025-11-25 and listed its tools. The live check
-is `tests/test_copilot_cli_mcp_live.py`, and its hermetic half is the
-contract suite's `mcp-call-*` cases (`make contract-tests`): a read
-call answers, a state-changing call dry-runs, and one with no dry-run
-path refuses without confirmation. That check exercises the process. Clients still
+negotiated protocol 2025-11-25 and listed its tools. No test repeats
+that run under a third-party client now; the contract suite's `mcp-call-*` cases (`make contract-tests`) still check
+that a read call answers, a state-changing call dry-runs, and one with
+no dry-run path refuses without confirmation. Those cases exercise the process. Clients still
 connect to the hosted server.
 
 ## Catalog listings

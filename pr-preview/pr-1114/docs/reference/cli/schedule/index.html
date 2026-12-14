@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -735,63 +735,63 @@
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-bootstrap"><code>schedule bootstrap</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-bootstrap"><code>schedule bootstrap</code></a></span></td>
       <td class="table-desc">Preview or write a validated schedule starter set.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-delete"><code>schedule delete</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-delete"><code>schedule delete</code></a></span></td>
       <td class="table-desc">Delete a scheduled action by number.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-destinations"><code>schedule destinations</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-destinations"><code>schedule destinations</code></a></span></td>
       <td class="table-desc">List the post destinations that belong to an organization rather than to a person -- the organization blogs today -- and whether this organization has each one.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-duty"><code>schedule duty</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-duty"><code>schedule duty</code></a></span></td>
       <td class="table-desc">Say whether the fleet is on duty: whether this computer is paused, whether someone paused every computer in your organization, and whether everything is stopped, with who did it, when and why.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-fleet"><code>schedule fleet</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-fleet"><code>schedule fleet</code></a></span></td>
       <td class="table-desc">List every computer sharing your schedule whose background service has reported lately, and whether each is on duty, read from the last scheduler pass it recorded in the store.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-get"><code>schedule get</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-get"><code>schedule get</code></a></span></td>
       <td class="table-desc">Return a single scheduled action with all fields.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-list"><code>schedule list</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-list"><code>schedule list</code></a></span></td>
       <td class="table-desc">List scheduled actions and whether they are currently due.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-pause"><code>schedule pause</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-pause"><code>schedule pause</code></a></span></td>
       <td class="table-desc">Pause all scheduled processing: every tick keeps running but claims no activities until <code>blowhorn schedule resume</code>, and due times carry forward.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-resume"><code>schedule resume</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-resume"><code>schedule resume</code></a></span></td>
       <td class="table-desc">Resume scheduled processing after <code>blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-save"><code>schedule save</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-save"><code>schedule save</code></a></span></td>
       <td class="table-desc">Create or update a scheduled action from a JSON payload.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-status"><code>schedule status</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-status"><code>schedule status</code></a></span></td>
       <td class="table-desc">Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-tick"><code>schedule tick</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-tick"><code>schedule tick</code></a></span></td>
       <td class="table-desc">Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under &lt;log-dir&gt;/scheduler/.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-trigger-now"><code>schedule trigger-now</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-trigger-now"><code>schedule trigger-now</code></a></span></td>
       <td class="table-desc">Force a specific scheduled action to run immediately.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-validate"><code>schedule validate</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-validate"><code>schedule validate</code></a></span></td>
       <td class="table-desc">Validate the schedule's actions against the supported schema.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="#blowhorn-schedule-why"><code>schedule why</code></a></span></td>
+      <td><span class="table-key"><a href="/pr-preview/pr-1114/docs/reference/cli/schedule/#blowhorn-schedule-why"><code>schedule why</code></a></span></td>
       <td class="table-desc">Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it.</td>
     </tr>
   </tbody>

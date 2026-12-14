@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -850,13 +850,13 @@ not a custom thumbnail for a video, and Blowhorn does not call
 <p><strong>Analytics.</strong> <code>blowhorn analytics --platform youtube</code> reads your
 channel's and videos' figures through the YouTube Analytics and Data APIs, using the
 profile's own OAuth consent (its <code>YT_OAUTH_*</code> keys; see
-<a href="#the-data-api-consent">The Data API consent</a>). These are read-only
+<a href="/pr-preview/pr-1114/docs/reference/platforms/youtube/#the-data-api-consent">The Data API consent</a>). These are read-only
 metrics: Blowhorn never writes or changes figures on YouTube.</p>
 <p>A profile without a consent is skipped. <code>--platform all</code> reads YouTube for
 every profile with a YouTube credential and leaves the others out; naming
 <code>--platform youtube</code> for a profile with no credential says what is missing.
 How long figures are kept, and what happens when you take the consent back,
-is in <a href="#how-long-youtube-figures-are-kept">How long YouTube figures are
+is in <a href="/pr-preview/pr-1114/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are
 kept</a>.</p>
 <p>With that consent in place, uploads, comments, replies and likes go
 through the Data API too, instead of Google Chrome; uploads on that
@@ -907,7 +907,7 @@ opens one. The steps, including creating the OAuth client, are in
 tries to refresh it deletes only that profile's stored YouTube figures,
 forgets the consent, and asks you to give it again. Other profiles'
 figures, read under consents that still hold, stay. Details are in
-<a href="#taking-the-data-api-consent-back">Taking the Data API consent back</a>.</p>
+<a href="/pr-preview/pr-1114/docs/reference/platforms/youtube/#taking-the-data-api-consent-back">Taking the Data API consent back</a>.</p>
 <h2 id="taking-the-data-api-consent-back">Taking the Data API consent back</h2><p><code>blowhorn profile auth --platform youtube --profile &lt;profile&gt; --revoke</code> takes
 the consent back at once: it revokes the refresh token at Google, deletes the
 YouTube figures Blowhorn kept for that profile and clears
@@ -966,7 +966,7 @@ shows another channel, the activity stops with nothing published.</li>
 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5 subscribes a
 day, counted across every run that day. They are Blowhorn's own. The
 table, the pages checked, and how they differ from Posture are under
-<a href="#per-profile-daily-ceilings">Per-profile daily ceilings</a>. An activity
+<a href="/pr-preview/pr-1114/docs/reference/platforms/youtube/#per-profile-daily-ceilings">Per-profile daily ceilings</a>. An activity
 past its ceiling waits for the next day. A dry run counts its planned
 rows against those ceilings for the rest of the same run, so it holds
 what the real run would; it does not stamp the activity, so the count
@@ -999,7 +999,7 @@ upload reads the visibility back from YouTube's answer and reports one
 other than the row asked for; the upload has already happened, so it is
 not undone.</p>
 <h2 id="data-api-project-quota">Data API project quota</h2><p>The Data API project's quota is a separate budget from the
-<a href="#per-profile-daily-ceilings">per-profile daily ceilings</a> and from
+<a href="/pr-preview/pr-1114/docs/reference/platforms/youtube/#per-profile-daily-ceilings">per-profile daily ceilings</a> and from
 Posture. It is shared by every profile in a run.
 Google changes the quota model, so no unit cost and no daily figure is
 hard-coded. Read on 2026-11-24, the

@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.e40e40ba987b5a34425e42dfe54a09cba8eb488c96d19d2282a8b9d77a0aa676.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.5d3181e18d1fc93ce44c824b18814374067ecf64a56a5e591df69916467274f3.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -714,7 +714,7 @@
   </ul>
 </div>
 </details><p>Every command, the flags they share, and how a profile is resolved. Each command's flags and
-examples are on <a href="#command-pages">its own page</a>.</p>
+examples are on <a href="/pr-preview/pr-1114/docs/reference/cli/#command-pages">its own page</a>.</p>
 <aside class="major-says card-paper" aria-label="The Major says">
   <img class="major-says-art" src="/pr-preview/pr-1114/assets/brand/mascot/locked-6/major-6-head.webp" alt="" width="56" height="56" loading="lazy">
   <div class="major-says-copy">
@@ -735,7 +735,7 @@ examples are on <a href="#command-pages">its own page</a>.</p>
 <p>Legacy <code>--action ...</code> mode is removed.
 Use <code>blowhorn -h</code> (or <code>blowhorn --help</code>) to view help and command examples.</p>
 <p><strong>Every command's <code>--help</code> carries a description specific to that command and at least one worked example</strong>, and commands with genuinely distinct modes carry one example per mode - a source, a platform, a sentinel value, or the preview-then-<code>--apply</code> pair. Where a command has a <code>--dry-run</code> or a preview posture, at least one example leads with it, so nothing in the help text sends, posts, or connects for real without saying so. Sentinel values are spelled out rather than left to be discovered: <code>--limit 0</code> means target-only mode on <code>follow</code> and &quot;no limit&quot; on <code>schedule tick</code>.</p>
-<p>This is a standing rule, not a one-off pass. <code>tests/test_cli_help_coverage.py</code> enforces it structurally - every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command. No two commands may share a description or an examples block. Every example in every epilog is parsed by the real argument parser, so an example naming an option that does not exist fails the suite. A new command therefore cannot ship without contextual help and examples.</p>
+<p>This is a standing rule, not a one-off pass. Every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command, and no two commands may share a description or an examples block; no test checks that part now. Every example in every epilog must name a real command and real flags, and <code>every_help_example_names_a_real_command_and_real_flags</code> (<code>engine/rust/cli/src/native/help.rs</code>) fails when one does not. A new command must not ship without contextual help and examples.</p>
 <p>The <code>blowhorn</code> command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which <code>tools/install.sh</code> creates (<code>pip install -r engine/requirements.txt</code> fills a fresh one). That hand-off, and the Python engine with it, is being retired.</p>
 <p>Global flags (available on all commands):</p>
 <figure class="term term-output" data-lang="text">
