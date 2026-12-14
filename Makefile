@@ -507,6 +507,10 @@ test-asset-catalog:
 test-image-lightbox:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/image-lightbox.test.mjs
 
+## Unit tests for card variant reassignment after a grid filter changes.
+test-card-deal:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/card-deal.test.mjs
+
 ## Unit tests for the home platforms clip highlight: which segment each time maps to, and that the highlight follows the film.
 test-platforms-clip:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/platforms-clip.test.mjs
@@ -527,8 +531,8 @@ SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildca
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, internal worker, support and win11 packaging-split tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-support test-build-windows
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, card deal, platforms clip, internal worker, support and win11 packaging-split tests. What site.yml runs.
+test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-card-deal test-platforms-clip test-support test-build-windows
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows.
@@ -808,6 +812,7 @@ clean:
 	test-activity-feed \
 	test-download \
 	test-image-lightbox \
+	test-card-deal \
 	preview-internal \
 	check-blowhorn \
 	test-scripts \
