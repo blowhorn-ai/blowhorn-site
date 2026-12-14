@@ -185,6 +185,13 @@ class BuildWindowsWorkflowTest(unittest.TestCase):
         self.assertEqual(steps["Chrome, the app and the uninstaller"].get("if"), "${{ !cancelled() }}")
         self.assertNotIn("if", steps["Install, run the engine, uninstall"])
 
+    def test_a_failed_smoke_keeps_the_chrome_lab_s_install_record(self):
+        steps = {step.get("name"): step for step in self.doc["jobs"]["smoke-windows"]["steps"]}
+        keep = steps["Keep the install and uninstall record"]
+        self.assertEqual(keep["if"], "${{ failure() }}")
+        self.assertEqual(keep["with"]["path"], "${{ runner.temp }}/lab-record/")
+        self.assertIn('LAB_LOG_DIR="$RUNNER_TEMP/lab-record"', steps["Chrome, the app and the uninstaller"]["run"])
+
     def test_the_smoke_script_prints_labels_never_program_output(self):
         script = (WORKFLOW.parents[1] / "scripts" / "build-windows" / "smoke.py").read_text()
         self.assertIn("capture_output=True", script)

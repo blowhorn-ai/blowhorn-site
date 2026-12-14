@@ -402,7 +402,17 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           installers=(dist/*.exe)
-          LAB_SCREENSHOT_DIR="$RUNNER_TEMP/shots" python .github/scripts/build-windows/chrome_lab.py "${installers[0]}"
+          LAB_SCREENSHOT_DIR="$RUNNER_TEMP/shots" LAB_LOG_DIR="$RUNNER_TEMP/lab-record" python .github/scripts/build-windows/chrome_lab.py "${installers[0]}"
+
+      # The installer and the uninstaller write no log; this is the lab's record of them.
+      - name: Keep the install and uninstall record
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blowhorn-install-record
+          path: ${{ runner.temp }}/lab-record/
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Keep the app screenshot
         if: always()
