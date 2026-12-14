@@ -24142,7 +24142,7 @@ a tool error. A content item has the shape in the
 |------|--------|--------|
 | `listContentItems` | Optional: `search`, `profile`, `order` (`rowNumber`, `createdAt` or `updatedAt`), `page`, `pageSize` | A page of content items |
 | `getContentItem` | Required: `contentItemId` | The content item |
-| `getMentionAliases` | Optional: `entity` (repeatable), `platform` (`linkedin`, `x`, `bluesky`, `reddit` or `slack`), `search`, `order`, `page`, `pageSize` | A page of confirmed handles, each for one person or company on one platform |
+| `getMentionAliases` | Optional: `entity` (repeatable), `platform` (a platform name, such as `linkedin` or `x`), `search`, `order`, `page`, `pageSize` | A page of confirmed handles, each for one person or company on one platform |
 | `insertContentItem` | Required: `profile`. Optional: `data` (the content values), `mediaAssetIds`, `idempotencyKey` (sent to Cloud as the `Idempotency-Key` header), `rowNumber`. Leave `approvalPolicy` out: an AI app that sets it is refused | The saved content item |
 | `updateContentItem` | Required: `contentItemId`, `profile`, `expectedFingerprint` (from the latest read). Optional: `data`, `mediaAssetIds`, `rowNumber`. Leave `approvalPolicy` out, or send the stored value | The saved content item |
 | `updateContentItemFields` | Required: `contentItemId`, `expectedFingerprint` (from the latest read). Optional: `data` (only the keys to change; a key sent as null is removed), `profile`, `rowNumber`, `mediaAssetIds`. Leave `approvalPolicy` out: an AI app that changes it is refused | The saved content item |
