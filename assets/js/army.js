@@ -68,7 +68,7 @@
     var fallback = macs.querySelector('.army-mac .soldier'), html = '';
     for (var m = 0; m < count; m++) {
       var src = soldiers.length ? soldiers[m % soldiers.length] : fallback.getAttribute('src');
-      html += '<li class="army-mac' + (m === claim ? ' is-on' : '') + (added && m === count - 1 ? ' is-new' : '') + '"><img class="soldier" src="' + src + '" alt="" width="44" height="44">' +
+      html += '<li class="army-mac' + (m === claim ? ' is-on' : '') + (added && m === count - 1 ? ' is-new' : '') + '"><img class="soldier" src="' + src + '" alt="" width="44" height="44" loading="lazy" decoding="async">' +
         '<span class="army-mac-name">Computer ' + (m + 1) + '</span><span class="army-mac-tag">' + (halted ? 'halted' : m === claim ? 'on it' : 'standing by') + '</span></li>';
     }
     macs.innerHTML = html;

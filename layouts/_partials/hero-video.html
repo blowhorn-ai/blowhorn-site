@@ -11,7 +11,7 @@
 <figure class="hero-film" data-hero-film data-loop="{{ $pb.loop }}" data-sound="{{ $pb.sound }}" data-end="{{ $pb.end }}" aria-labelledby="hero-art-title">
   <figcaption class="visually-hidden"><span id="hero-art-title">{{ .label }}</span>. {{ .description }}</figcaption>
   <div class="hero-film-frame" data-film="frame">
-    <video controls{{ if not $pb.sound }} muted{{ end }}{{ if $pb.loop }} loop{{ end }} playsinline preload="metadata" width="{{ .width }}" height="{{ .height }}" poster="{{ .poster | relURL }}" aria-labelledby="hero-art-title">
+    <video controls{{ if not $pb.sound }} muted{{ end }}{{ if $pb.loop }} loop{{ end }} playsinline preload="none" width="{{ .width }}" height="{{ .height }}" poster="{{ .poster | relURL }}" aria-labelledby="hero-art-title">
       <source src="{{ .webm | relURL }}" type="video/webm">
       <source src="{{ .mp4 | relURL }}" type="video/mp4">
     </video>

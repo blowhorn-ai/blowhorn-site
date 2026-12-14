@@ -1,0 +1,52 @@
+{{- /* Home-v2 hero: the production hero of the Signal home page (rendered by
+  home/signal.html in place of the former copy-and-film hero). Copy and CTA
+  come from the shared hero data. The h1 keeps the site-contract id
+  hero-title and the stage wordmark carries hero-art-title, which the former
+  film figcaption carried. The fallback logo img is the first-paint paint;
+  the 3D canvas replaces it only after the deferred bundle loads. */ -}}
+{{- $rotation := partial "hero-rotation.html" . -}}
+{{- $hero := index (where $rotation.heroes "id" $rotation.default) 0 -}}
+{{- $logo := "assets/brand/logo/blowhorn-icon.svg" | relURL -}}
+<section class="home-v2-hero" aria-labelledby="hero-title" data-home-v2 data-logo-src="{{ $logo }}">
+  <div class="wrap home-v2-grid">
+    <div class="home-v2-copy" data-home-v2-copy>
+      <h1 class="display-xl home-v2-title" id="hero-title" data-home-v2-headline>
+        <span class="visually-hidden">Let your AI give the orders. Blowhorn follows them.</span>
+        <span class="home-v2-title-line" aria-hidden="true"><span class="home-v2-title-word">Let</span> <span class="home-v2-title-word">your</span> <span class="home-v2-title-word">AI</span> <span class="home-v2-title-word">give</span></span>
+        <span class="home-v2-title-line" aria-hidden="true"><span class="home-v2-title-word">the</span> <span class="home-v2-title-word">orders.</span></span>
+        <span class="home-v2-title-line home-v2-title-accent" aria-hidden="true"><span class="home-v2-title-word">Blowhorn</span> <span class="home-v2-title-word">follows</span></span>
+        <span class="home-v2-title-line home-v2-title-accent" aria-hidden="true"><span class="home-v2-title-word">them.</span></span>
+      </h1>
+      <p class="body-lg home-v2-tagline" data-home-v2-subheading>{{ hugo.Data.hero.tagline }}</p>
+      <div class="hero-actions home-v2-actions" data-home-v2-actions>
+        {{ partial "download-button.html" (dict) }}
+        {{- $href := $hero.cta.href -}}
+        {{- if not (hasPrefix $href "#") -}}
+          {{- $href = (site.GetPage $href).RelPermalink -}}
+          {{- if not $href -}}{{ errorf "data/hero.json: %s cta.href is not a page" $hero.id }}{{- end -}}
+        {{- end }}
+        <a class="button button-secondary home-v2-secondary" href="{{ $href }}">{{ $hero.cta.label }}</a>
+      </div>
+    </div>
+
+    <figure class="home-v2-stage" data-home-v2-stage aria-hidden="true">
+      <div class="home-v2-stage-glow"></div>
+      <svg class="home-v2-wave-static" viewBox="0 0 220 120" aria-hidden="true" focusable="false"><path d="M12 60 Q82 8 204 18"/><path d="M12 60 Q99 60 214 60"/><path d="M12 60 Q82 112 204 102"/></svg>
+      <div class="home-v2-stage-panels">
+        <div class="home-v2-panel home-v2-panel-one"><span class="label">ONE MESSAGE</span><strong class="ui">Every profile</strong></div>
+        <div class="home-v2-panel home-v2-panel-two"><span class="label">YOUR VOICE</span><strong class="ui">Posted as you</strong></div>
+      </div>
+      <canvas class="home-v2-canvas" data-home-v2-canvas aria-hidden="true"></canvas>
+      {{- /* Hero poster INLINED (1a): the logo SVG markup is read from the same
+        static file the desktop 3D loader fetches later via data-logo-src, so
+        there is one source of truth and no request on the LCP path. No
+        decoding="async" (irrelevant inline). The stage figure is aria-hidden,
+        so the svg's own role/label are stripped here. */}}
+      {{- $poster := readFile "static/assets/brand/logo/blowhorn-icon.svg" -}}
+      {{- $poster = replace $poster "<svg" "<svg class=\"home-v2-fallback\" aria-hidden=\"true\" focusable=\"false\" width=\"420\" height=\"420\"" -}}
+      {{- $poster = replace $poster " role=\"img\" aria-label=\"Blowhorn icon\"" "" -}}
+      {{ $poster | safeHTML }}
+      <p class="display home-v2-wordmark" id="hero-art-title">Blowhorn</p>
+    </figure>
+  </div>
+</section>

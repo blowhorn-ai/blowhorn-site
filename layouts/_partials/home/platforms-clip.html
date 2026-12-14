@@ -28,7 +28,7 @@
   <figcaption class="visually-hidden"><span id="plat-clip-title">{{ $clip.label }}</span>. {{ $clip.description }} Supported actions differ by platform, from {{ $min }} on {{ $minName }} to {{ $max }} on {{ $maxName }}.</figcaption>
   {{- range $theme := slice "light" "dark" }}
   {{- with index $clip $theme }}
-  <video class="plat-clip-video logo-on-{{ $theme }}" controls muted loop playsinline preload="metadata" width="{{ $clip.width }}" height="{{ $clip.height }}" poster="{{ .poster | relURL }}" aria-labelledby="plat-clip-title">
+  <video class="plat-clip-video logo-on-{{ $theme }}" controls muted loop playsinline preload="none" width="{{ $clip.width }}" height="{{ $clip.height }}" poster="{{ .poster | relURL }}" aria-labelledby="plat-clip-title">
     <source src="{{ .webm | relURL }}" type="video/webm">
     <source src="{{ .mp4 | relURL }}" type="video/mp4">
   </video>

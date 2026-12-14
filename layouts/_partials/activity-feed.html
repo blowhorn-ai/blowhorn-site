@@ -83,7 +83,7 @@
         <span class="af-badges" data-activity-badges>
           {{- range $shown -}}
             {{- if .logo -}}
-              <span class="af-platform-badge" title="{{ .name }}"><img src="{{ .logo }}" alt="{{ .name }}" width="16" height="16"></span>
+              <span class="af-platform-badge" title="{{ .name }}"><img src="{{ .logo }}" alt="{{ .name }}" width="16" height="16" loading="lazy" decoding="async"></span>
             {{- else -}}
               <span class="af-platform-badge af-badge-initial" title="{{ .name }}" role="img" aria-label="{{ .name }}">{{ upper (substr .name 0 1) }}</span>
             {{- end -}}

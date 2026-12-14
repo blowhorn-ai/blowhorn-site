@@ -30,6 +30,28 @@
   font-style: normal;
   font-display: swap;
 }
+/* Metric-matched fallbacks (mirror critical.css): Arial scaled/overridden to
+   each family's hhea + x-height metrics so the swap causes no layout shift. */
+@font-face {
+  font-family: "Bricolage Grotesque Fallback";
+  src: local("Arial");
+  font-weight: 200 800;
+  font-style: normal;
+  size-adjust: 102%;
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial");
+  font-weight: 400 600;
+  font-style: normal;
+  size-adjust: 98%;
+  ascent-override: 97%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "JetBrains Mono";
   src: url("../assets/brand/fonts/JetBrainsMono-Regular.woff2") format("woff2");
@@ -113,8 +135,8 @@
   --ambient-4: rgba(0, 179, 159, 0.12);
 
   /* Type */
-  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", "Instrument Sans", "Instrument Sans Fallback", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Spacing, 4px base */
@@ -859,6 +881,11 @@ body.docs { --measure: var(--measure-docs); }
   .mm-toggle { display: inline-flex; margin-left: auto; order: 2; }
   .site-cta { display: none; }
   .site-nav { order: 4; flex-basis: 100%; margin-left: 0; }
+  /* Collapse the menu from the first paint when scripts run. nav.js is deferred, so
+     waiting for .is-enhanced paints the open list and then shifts the whole page. */
+  @media (scripting: enabled) {
+    .site-header:not(.is-enhanced) .site-nav { display: none; }
+  }
   .site-header.is-enhanced .site-nav {
     display: none;
     position: absolute;
@@ -1068,6 +1095,48 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 @media (min-width: 960px) {
   .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Peer card grids share equal-height tracks from tablet up. Track size follows
+   the tallest card in that grid; one-column mobile cards keep natural height.
+   Custom grids join this list only when their card count is fixed in
+   card-deal.html. .proof-grid is not on it: its featured quote takes a whole
+   row, and equal tracks would stretch that row to the height of the tallest
+   testimonial row, leaving a gap between the quote and the person. Its rows
+   size to their own cards. */
+@media (min-width: 640px) {
+  .grid-2, .grid-3, .grid-4,
+  .mm-cards, .agent-grid, .pricing-grid,
+  .resource-types, .video-grid, .card-specimens {
+    grid-auto-rows: 1fr;
+  }
+}
+
+/* Progressive narrative reveal. JS adds these classes only to off-screen,
+   non-interactive sections after its motion and observer checks pass. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-motion-pending {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--site-motion-delay, 0ms);
+  }
+  /* Cards move one by one: a deeper rise that settles, or a slide from the
+     card's own side in a two-column grid. Transform and opacity only. */
+  .site-motion-pending.site-motion-card { transform: translateY(24px) scale(0.985); }
+  .site-motion-pending.site-motion-from-left { transform: translateX(-26px); }
+  .site-motion-pending.site-motion-from-right { transform: translateX(26px); }
+  .site-motion-pending.site-motion-entered {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-motion-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* The card structure. cards.css owns the fill, the edge and the text colour. */
@@ -2419,8 +2488,11 @@ body { background: var(--surface); }
 .brand-rules li + li { margin-top: var(--space-2); }
 .bubble-specimens { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .bubble-specimens .ui { margin: 0; }
-/* Cards specimen (brand page): the five surfaces in a grid, the glass panel alone below. */
-.card-specimens { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+/* Cards specimen (brand page): fixed columns match card-deal.html; the glass
+   panel remains alone below the five card variants. */
+.card-specimens { list-style: none; padding: 0; margin: 0 0 var(--space-8); display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .card-specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .card-specimens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card-specimens .label, .card-specimen-glass .label { margin: 0; }
 .card-specimens .ui, .card-specimen-glass .ui { margin: var(--space-2) 0 0; }
 .card-specimens .caption, .card-specimen-glass .caption { margin: var(--space-2) 0 0; }
@@ -3612,12 +3684,15 @@ a.card.docs-card > * { margin-top: 0; }
 .af-name { font-size: 17px; line-height: 24px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .af-org { color: var(--af-muted); font-weight: 500; }
 .af-dot { margin: 0 6px; }
-.af-meta { font-size: 14px; line-height: 20px; color: var(--af-muted) !important; }
+.af-meta { font-size: 14px; line-height: 20px; color: var(--af-muted) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .af-handle { color: var(--af-ink); font-weight: 500; }
 .af-handle:not([hidden])::after { content: "\00B7"; margin: 0 6px; color: var(--af-muted); font-weight: 400; }
 .af-line {
   font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em;
-  min-height: calc(2em * 1.35); overflow-wrap: anywhere; text-wrap: pretty;
+  /* A fixed three-line box, so the card never changes size. The script
+     (fitLine in activity-feed.js) steps a long line's type down to fit it. */
+  block-size: calc(3 * 1.35 * 20px); overflow: hidden;
+  overflow-wrap: anywhere; text-wrap: pretty;
 }
 .af-progress { display: flex; align-items: center; gap: 10px; min-height: 16px; }
 .af-swatch {
@@ -3665,7 +3740,7 @@ a.card.docs-card > * { margin-top: 0; }
 
 @media (max-width: 599px) {
   .activity-feed { --af-avatar: 52px; --af-pad: 18px; gap: 16px; border-radius: 22px; }
-  .af-line { font-size: 19px; min-height: calc(3em * 1.35); }
+  .af-line { font-size: 19px; block-size: calc(3 * 1.35 * 19px); }
   .af-name { font-size: 17px; }
   .af-platform-badge { width: 22px; height: 22px; }
   .af-platform-badge img { width: 13px; height: 13px; }

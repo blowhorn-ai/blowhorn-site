@@ -4,5 +4,20 @@
   variants at a stable URL, /assets/brand/cards.css, so tells.blowhorn.ai can
   <link> the same file. */ -}}
 {{- (resources.Get "css/cards.css" | resources.Copy "assets/brand/cards.css").Publish }}
+{{- $critical := resources.Get "css/critical.css" | minify -}}
+<style>{{ $critical.Content | safeCSS }}</style>
+{{- /* A print stylesheet downloads without blocking the first paint. The capture-phase
+  listener restores screen styles as soon as each sheet loads; noscript keeps CSS
+  available when JavaScript is off. No inline event handlers: harden_html.py and
+  the production CSP forbid them. */ -}}
+<script>
+  document.addEventListener("load", function (event) {
+    var link = event.target;
+    if (link && link.tagName === "LINK" && link.hasAttribute("data-deferred-stylesheet")) {
+      link.media = "all";
+    }
+  }, true);
+</script>
 {{- $css := slice (resources.Get "css/site.css") (resources.Get "css/themes.css") (resources.Get "css/home-signal.css") (resources.Get "css/action-matrix.css") (resources.Get "css/resources.css")  (resources.Get "css/cards.css") (resources.Get "css/calm.css") | resources.Concat "css/site.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" media="print" data-deferred-stylesheet>
+<noscript><link rel="stylesheet" href="{{ $css.RelPermalink }}"></noscript>

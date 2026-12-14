@@ -389,28 +389,29 @@
             <h2 id="cards-title" class="h2">Cards</h2>
             <p class="muted">Five surfaces for cards, one for a floating panel. Pick the variant by what the content is, and never give two neighbours in a row or a column the same one. No card has a stripe on one edge.</p>
           </div>
+          {{- $cardSpecimenDeal := partial "card-deal.html" (dict "n" 5 "grid" "card-specimens" "deal" (slice "card-paper" "card-dispatch" "card-stamp" "card-field" "card-plain")) -}}
           <ul class="card-specimens">
-            <li class="card card-paper">
+            <li class="card {{ index $cardSpecimenDeal 0 }}">
               <p class="label">Field order</p>
               <p class="ui"><code>card-paper</code></p>
               <p class="caption">Major's voice, testimonials, the one featured item in a section. Cream paper, near-black outline, hard shadow. Keeps its colours in dark mode.</p>
             </li>
-            <li class="card card-dispatch">
+            <li class="card {{ index $cardSpecimenDeal 1 }}">
               <p class="label">Dispatch</p>
               <p class="ui"><code>card-dispatch</code></p>
               <p class="caption">Developer notes, API and JSON facts, commands. Near-black with a dashed teal edge and a mono prompt.</p>
             </li>
-            <li class="card card-stamp">
+            <li class="card {{ index $cardSpecimenDeal 2 }}">
               <p class="label">Stamp</p>
               <p class="ui"><code>card-stamp</code></p>
               <p class="caption">Facts, stats, guarantees, proof points, compliance. No fill, a 2px ink edge, a boxed label.</p>
             </li>
-            <li class="card card-field">
+            <li class="card {{ index $cardSpecimenDeal 3 }}">
               <p class="label">Field</p>
               <p class="ui"><code>card-field</code></p>
               <p class="caption">Feature and explanation grids, the common case. A flat tint with no edge.</p>
             </li>
-            <li class="card card-plain">
+            <li class="card {{ index $cardSpecimenDeal 4 }}">
               <p class="label">Plain</p>
               <p class="ui"><code>card-plain</code></p>
               <p class="caption">Secondary lists and link lists. No fill, one hairline on every side.</p>

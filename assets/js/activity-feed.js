@@ -679,6 +679,8 @@ function paintBadges(root, item, platforms) {
       const img = doc.createElement("img");
       img.setAttribute("src", net.logo);
       img.setAttribute("alt", net.name);
+      img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
       img.setAttribute("width", "16");
       img.setAttribute("height", "16");
       badge.appendChild(img);
@@ -701,6 +703,27 @@ function paintBadges(root, item, platforms) {
     stack.appendChild(more);
   }
   stack.hidden = stack.children.length === 0;
+}
+
+/* The card keeps one size. The line box is a fixed three lines (site.css), so
+   a long line steps its type down until it fits instead of growing the card.
+   Anything that is not a laid-out element is left alone. */
+export const LINE_FIT_MIN_PX = 14;
+const LINE_FIT_STEP_PX = 0.5;
+
+export function fitLine(line) {
+  if (!line || !line.style || typeof line.style.removeProperty !== "function") return;
+  if (typeof line.scrollHeight !== "number" || typeof line.clientHeight !== "number") return;
+  line.style.removeProperty("font-size");
+  if (!line.clientHeight) return;
+  const view = line.ownerDocument && line.ownerDocument.defaultView;
+  if (!view || typeof view.getComputedStyle !== "function") return;
+  let size = parseFloat(view.getComputedStyle(line).fontSize);
+  if (!(size > 0)) return;
+  while (line.scrollHeight > line.clientHeight + 1 && size > LINE_FIT_MIN_PX) {
+    size = Math.max(LINE_FIT_MIN_PX, size - LINE_FIT_STEP_PX);
+    line.style.fontSize = `${size}px`;
+  }
 }
 
 export function paintActivity(root, item, flags = {}) {
@@ -753,6 +776,7 @@ export function paintActivity(root, item, flags = {}) {
   paintAvatar(root, item, name);
   paintBadges(root, item, platforms);
   if (nameSlot) nameSlot.textContent = name;
+  fitLine(line);
 }
 
 export function paintEmpty(root) {
@@ -944,6 +968,10 @@ export function mountActivityFeed(root, options = {}) {
     rotation.start();
   }
 
+  // A width change or a late font load re-wraps the line; fit it again.
+  const refit = () => { if (!destroyed) fitLine(slot(root, "[data-activity-line]")); };
+  listen(listeners, view, "resize", refit);
+  if (doc.fonts && doc.fonts.ready && typeof doc.fonts.ready.then === "function") doc.fonts.ready.then(refit);
   listen(listeners, doc, "visibilitychange", () => {
     if (rotation) rotation.onVisibility();
   });
@@ -1047,10 +1075,25 @@ export function readEmbeddedFeed(doc) {
   }
 }
 
+/* The live feed is a production feature. On any other origin (localhost,
+   previews, staging) fetching cloud.blowhorn.ai only costs a CORS-blocked
+   request and console errors, and the card falls back to the bundled
+   examples anyway - so do not fetch at all there. A missing location (unit
+   tests, SSR) carries no origin signal and keeps the old behavior. */
+export const PRODUCTION_FEED_HOSTS = Object.freeze(["blowhorn.ai", "www.blowhorn.ai"]);
+const PRODUCTION_FEED_HOST_SET = new Set(PRODUCTION_FEED_HOSTS);
+
+export function isProductionPage(locationLike) {
+  if (!locationLike || typeof locationLike.hostname !== "string" || !locationLike.hostname) return true;
+  return PRODUCTION_FEED_HOST_SET.has(locationLike.hostname.toLowerCase());
+}
+
 /* The transport for a feed URL, or null when the card has none (the bundled
-   examples only). Only an https URL is accepted. No cookies or credentials
-   are sent. */
-export function feedTransport(url, fetchFn) {
+   examples only). Only an https URL is accepted, and only from a production
+   page origin (see isProductionPage). No cookies or credentials are sent;
+   any failure is caught by createFeedSource and falls back silently. */
+export function feedTransport(url, fetchFn, pageLocation) {
+  if (!isProductionPage(pageLocation)) return null;
   if (!isHttpsUrl(url || "", LIMITS.profileUrl)) return null;
   const doFetch = fetchFn || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
   if (!doFetch) return null;
@@ -1069,7 +1112,7 @@ export function boot(doc) {
   const feedUrl = root.getAttribute("data-feed-url");
   return mountActivityFeed(root, {
     now: () => Date.now(),
-    source: createFeedSource({ transport: feedTransport(feedUrl), fallback }),
+    source: createFeedSource({ transport: feedTransport(feedUrl, undefined, documentRef.location), fallback }),
   });
 }
 
@@ -1103,6 +1146,8 @@ export const BlowhornActivityFeed = {
   mountActivityFeed,
   readEmbeddedFeed,
   feedTransport,
+  isProductionPage,
+  PRODUCTION_FEED_HOSTS,
   boot,
 };
 

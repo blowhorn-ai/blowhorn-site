@@ -4,6 +4,15 @@
     {{- $rot := partial "hero-rotation.html" . -}}
     {{- $mrot := partial "machines-rotation.html" . -}}
     <main id="main" class="home-signal">
+      {{- /* Hero selection is the home page front-matter flag hero3d
+        (content/en/_index.md): true renders the home-v2 3D hero (headline,
+        tagline and CTAs from the shared hero data; the 3D logo loads after
+        first paint, see home.html's deferred loader); false restores the
+        former Signal copy-and-film hero below. One line reverts. */}}
+      {{- if eq .Params.hero3d true }}
+      {{- partial "home/home-v2.html" . }}
+      {{- partial "hero-demo.html" . }}
+      {{- else }}
       <section class="hero hero-signal" aria-labelledby="hero-title">
         {{- $film := in $rot.medias "video" }}
         <div class="wrap hero-grid{{ if $film }} has-film{{ end }}">
@@ -33,6 +42,7 @@
         </div>
         {{- partial "hero-demo.html" . }}
       </section>
+      {{- end }}
 
       {{- partial "social-proof.html" (dict "slot" "ticker") }}
 
@@ -103,7 +113,7 @@
             <li>
               <a class="role-card card card-link {{ partial "card-variant.html" (dict "i" $i "grid" "grid-3" "n" (len $roles)) }}" href="{{ printf "for/%s/" $role.slug | relURL }}">
                 <span class="role-art">
-                  <img src="{{ $role.art.src | relURL }}" alt="{{ $role.art.alt }}" width="320" height="240" loading="lazy">
+                  <img src="{{ $role.art.src | relURL }}" alt="{{ $role.art.alt }}" width="320" height="240" loading="lazy" decoding="async">
                 </span>
                 <h3 class="h3">{{ $role.name }}</h3>
                 <p>{{ $role.headline }}</p>
@@ -131,8 +141,8 @@
         <div class="wrap">
           <div class="major-card card-paper">
             <figure class="major-figure">
-              {{- /* Eager, matching Reveille: native loading=lazy is skipped by Playwright full-page screenshots, which never scroll this card into view, so Chromium never fetches the webp and only the yellow disc paints. */ -}}
-              <img src="{{ "assets/brand/mascot/locked-6/major-6-hat-left.webp" | relURL }}" alt="Major Blowhorn, a teal rooster in a drill sergeant's campaign hat, pointing and shouting into his bullhorn" width="657" height="560">
+              {{- /* Below the fold: defer the cast sprite so it does not compete with the hero. */ -}}
+              <img src="{{ "assets/brand/mascot/locked-6/major-6-hat-left.webp" | relURL }}" alt="Major Blowhorn, a teal rooster in a drill sergeant's campaign hat, pointing and shouting into his bullhorn" width="657" height="560" loading="lazy" decoding="async">
             </figure>
             <div class="major-copy">
               {{- $major := hugo.Data.integrations.major -}}
@@ -209,7 +219,7 @@
       <section id="download" class="section cta-signal" aria-labelledby="download-title">
         <div class="wrap cta-inner">
           {{- partial "social-proof.html" (dict "slot" "closing") }}
-          <img class="download-cta-icon" src="{{ "assets/brand/logo/blowhorn-app-icon.svg" | relURL }}" alt="" width="64" height="64" loading="lazy">
+          <img class="download-cta-icon" src="{{ "assets/brand/logo/blowhorn-app-icon.svg" | relURL }}" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="section-head section-head-center">
             <p class="label">Download</p>
             <h2 id="download-title" class="display">Own your voice. Command your agents.</h2>

@@ -1,25 +1,36 @@
-// Signal home section reveals (layouts/_partials/home/signal.html).
-// Each section.section below the hero settles in once as it scrolls into
-// view: opacity and a 20px rise, about 0.65s. The eyebrow, headline and
-// lede stagger by 0.08s and land a beat before the body. Motion's
-// animate, inView and stagger only (layouts/home.html builds this file
-// with js.Build). Readers who ask for less motion, or without the script,
-// see every section as drawn. The hidden start is set here, never in CSS.
-// Nothing already on screen is hidden. A hash jump or focus inside a
-// hidden section shows it at once, with no animation. .iface-art is left
-// to ai-cards.js.
+// Signal home reveals (layouts/_partials/home/signal.html).
+// Every piece of each section.section below the hero settles in on its own
+// as it scrolls into view, and settles in again each time it comes back:
+// opacity and a rise, about 0.65s. The eyebrow, headline and lede arrive a
+// beat apart; the blocks beside them follow. A group of cards (a grid or a
+// row of quotes) does not move as one block: each card settles in on its
+// own, so a card low in a tall section animates when you reach it, not
+// before. In a two-column grid on a wide screen the cards slide in from
+// their own side. Motion's animate and inView only (layouts/home.html
+// builds this file with js.Build). Transform and opacity only. Readers who
+// ask for less motion, or without the script, see every section as drawn.
+// The hidden start is set here, never in CSS. Nothing already on screen is
+// hidden. A hash jump or focus inside a hidden section shows it at once,
+// with no animation. .iface-art is left to ai-cards.js.
 import { animate } from 'motion/mini';
-import { inView, stagger } from 'motion';
+import { inView } from 'motion';
 
 const main = document.querySelector('main.home-signal');
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (main && !reduce && 'IntersectionObserver' in window) {
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (main && !motionQuery.matches && 'IntersectionObserver' in window) {
   const ease = [0.2, 0.7, 0.2, 1];
-  const duration = 0.65;
-  const shift = 'translateY(20px)';
-  const rest = 'translateY(0px)';
-  const step = 0.08;
-  const jobs = new Map();
+  const lift = { duration: 0.65, from: 'translateY(20px)', to: 'translateY(0px)' };
+  const settle = { duration: 0.7, from: 'translate3d(0px, 26px, 0px) scale(0.985)', to: 'translate3d(0px, 0px, 0px) scale(1)' };
+  const slideLeft = 'translate3d(-28px, 0px, 0px) scale(1)';
+  const slideRight = 'translate3d(28px, 0px, 0px) scale(1)';
+  const step = 0.07;
+  const lastStep = 8;
+  const cardGroups = '.grid, .agent-grid, .proof-grid, .pricing-grid, .proof-band';
+  const wide = window.matchMedia('(min-width: 640px)');
+  const items = new Map();
+  let queue = [];
+  let queued = false;
+  let live = true;
 
   function sectionOf(node) {
     let el = node && node.nodeType === 1 ? node : null;
@@ -50,114 +61,168 @@ if (main && !reduce && 'IntersectionObserver' in window) {
     return !el.matches('.iface-art');
   }
 
-  // Headline bits stagger on their own. Everything else in the section
-  // (each .section-body and the other blocks beside the head) follows
-  // one beat later. Ancestors of the head stay put, so a parent opacity
-  // cannot flatten that stagger.
-  function pieces(section) {
+  // A group of two or more items (a card grid, a row of quotes): they move
+  // one by one and the group itself stays put, so a parent opacity cannot
+  // flatten the stagger. The items are the group's direct children, which
+  // is the <li> when the card inside it is a link.
+  function itemsOf(el) {
+    if (!el.matches(cardGroups)) return [];
+    const kids = [...el.children].filter(keep);
+    return kids.length >= 2 ? kids : [];
+  }
+
+  function add(list, el, motion, from) {
+    list.push({ el, duration: motion.duration, from: from || motion.from, to: motion.to, state: 'shown', anim: null, token: null });
+  }
+
+  // Headline bits, each block beside the head, and each card of a group.
+  // Ancestors of the head stay put, so a parent opacity cannot flatten the
+  // stagger.
+  function piecesOf(section) {
+    const list = [];
     const head = section.querySelector('.section-head');
-    if (!head) {
+    const blocks = [];
+    if (head) {
+      [...head.children].filter(keep).forEach((el) => add(list, el, lift));
+      let node = head;
+      while (node && node !== section) {
+        const parent = node.parentElement;
+        if (!parent) break;
+        [...parent.children].forEach((child) => {
+          if (child !== node && keep(child)) blocks.push(child);
+        });
+        node = parent;
+      }
+    } else {
       const root = section.querySelector(':scope > .wrap') || section;
-      return { head: [], rest: [...root.children].filter(keep) };
+      [...root.children].filter(keep).forEach((child) => blocks.push(child));
     }
-    const headBits = [...head.children].filter(keep);
-    const rest = [];
-    let node = head;
-    while (node && node !== section) {
-      const parent = node.parentElement;
-      if (!parent) break;
-      [...parent.children].forEach((child) => {
-        if (child !== node && keep(child)) rest.push(child);
+    blocks.forEach((block) => {
+      const group = itemsOf(block);
+      if (!group.length) {
+        add(list, block, lift);
+        return;
+      }
+      const twoUp = block.classList.contains('grid-2') && wide.matches;
+      group.forEach((card, index) => {
+        add(list, card, settle, twoUp ? (index % 2 === 0 ? slideLeft : slideRight) : null);
       });
-      node = parent;
-    }
-    return { head: headBits, rest };
-  }
-
-  function clear(els) {
-    els.forEach((el) => {
-      el.style.removeProperty('opacity');
-      el.style.removeProperty('transform');
     });
+    return list;
   }
 
-  function stop(job) {
-    if (!job.stop) return;
-    try { job.stop(); } catch (err) { /* already finished */ }
+  function clear(item) {
+    item.el.style.removeProperty('opacity');
+    item.el.style.removeProperty('transform');
+  }
+
+  function stop(item) {
+    item.token = null;
+    if (!item.anim) return;
+    try { item.anim.stop(); } catch (err) { /* already finished */ }
+    item.anim = null;
+  }
+
+  function hide(item) {
+    stop(item);
+    item.el.style.opacity = '0';
+    item.el.style.transform = item.from;
+    item.state = 'hidden';
   }
 
   // Motion writes the end keyframes inline, including translateY(0). That
   // still boxes descendants (hover, view timelines, the other home
   // scripts), so drop both properties once the motion is done.
-  function finish(job, token) {
-    if (job.token !== token) return;
-    job.token = null;
-    job.done = true;
-    stop(job);
-    clear(job.targets);
+  function finish(item, token) {
+    if (item.token !== token) return;
+    stop(item);
+    clear(item);
+    item.state = 'shown';
   }
 
-  function showNow(section) {
-    const job = jobs.get(section);
-    if (!job || job.done) return;
-    job.token = null;
-    job.done = true;
-    stop(job);
-    clear(job.targets);
+  function showNow(item) {
+    stop(item);
+    clear(item);
+    item.state = 'shown';
   }
 
-  function play(section) {
-    const job = jobs.get(section);
-    if (!job || job.done || job.played) return;
-    job.played = true;
+  function play(item, delay) {
+    stop(item);
     const token = {};
-    job.token = token;
-    const to = { opacity: 1, transform: rest };
-    const anims = [];
-    if (job.head.length) {
-      anims.push(animate(job.head, to, { duration, delay: stagger(step), ease }));
+    item.token = token;
+    item.state = 'playing';
+    const anim = animate(item.el, { opacity: 1, transform: item.to }, { duration: item.duration, delay, ease });
+    item.anim = anim;
+    window.setTimeout(() => finish(item, token), (item.duration + delay + 0.05) * 1000);
+    anim.then(() => finish(item, token), () => {});
+  }
+
+  // Everything that entered in the same moment plays in page order, a
+  // short beat apart, so a row of cards settles left to right and a head
+  // lands before its body. One item entering alone plays at once.
+  function flush() {
+    queued = false;
+    const batch = queue.filter((item) => item.state === 'hidden');
+    queue = [];
+    batch.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    batch.forEach((item, index) => play(item, Math.min(index, lastStep) * step));
+  }
+
+  function enter(item) {
+    if (item.state !== 'hidden') return;
+    queue.push(item);
+    if (!queued) {
+      queued = true;
+      window.requestAnimationFrame(flush);
     }
-    if (job.rest.length) {
-      anims.push(animate(job.rest, to, { duration, delay: job.head.length * step, ease }));
-    }
-    job.stop = () => anims.forEach((anim) => anim.stop());
-    const end = duration + job.head.length * step;
-    window.setTimeout(() => finish(job, token), (end + 0.05) * 1000);
-    Promise.all(anims.map((anim) => anim.then(() => {}, () => {}))).then(() => finish(job, token));
+  }
+
+  // Off screen again: put it back, so it settles in again next time. Not
+  // while focus is inside it, and not once reduced motion has been asked.
+  function leave(item) {
+    queue = queue.filter((queuedItem) => queuedItem !== item);
+    if (!live || item.el.contains(document.activeElement)) return;
+    hide(item);
   }
 
   const jumped = hashSection();
   const focused = sectionOf(document.activeElement);
 
   main.querySelectorAll(':scope > section.section').forEach((section) => {
-    if (section === jumped || section === focused || onScreen(section)) return;
-    const part = pieces(section);
-    const targets = part.head.concat(part.rest);
-    if (!targets.length) return;
-    targets.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = shift;
+    const showAtOnce = section === jumped || section === focused;
+    piecesOf(section).forEach((item) => {
+      items.set(item.el, item);
+      if (!showAtOnce && !onScreen(item.el)) hide(item);
     });
-    jobs.set(section, {
-      head: part.head,
-      rest: part.rest,
-      targets,
-      done: false,
-      played: false,
-      token: null,
-      stop: null,
+  });
+
+  if (items.size) {
+    inView([...items.keys()], (el) => {
+      const item = items.get(el);
+      enter(item);
+      return () => leave(item);
+    }, { amount: 'some' });
+  }
+
+  function showSection(section) {
+    items.forEach((item) => {
+      if (sectionOf(item.el) === section) showNow(item);
     });
-    // No leave callback: inView drops the observer after the first enter,
-    // so a section never hides again.
-    inView(section, () => { play(section); }, { amount: 'some' });
+  }
+
+  motionQuery.addEventListener?.('change', (event) => {
+    if (!event.matches) return;
+    live = false;
+    queue = [];
+    items.forEach((item) => showNow(item));
   });
 
   window.addEventListener('hashchange', () => {
     const section = hashSection();
-    if (section) showNow(section);
+    if (section) showSection(section);
   });
   main.addEventListener('focusin', (event) => {
     const section = sectionOf(event.target);
-    if (section) showNow(section);
+    if (section) showSection(section);
   });
 }

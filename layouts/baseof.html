@@ -14,6 +14,8 @@
 
     {{ partial "footer.html" . }}
     {{- block "scripts" . }}{{ end }}
+    {{- $siteMotion := resources.Get "js/site-motion.js" | minify | fingerprint }}
+    <script src="{{ $siteMotion.RelPermalink }}" defer></script>
     {{- $codeCard := resources.Get "js/code-card.js" | minify | fingerprint }}
     <script src="{{ $codeCard.RelPermalink }}" defer></script>
     {{- partial "docs-attribution.html" . }}

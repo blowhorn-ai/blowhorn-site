@@ -194,12 +194,15 @@ ffmpeg -i film.mp4 -c:v libx264 -profile:v high -crf 25 -tune animation -preset 
 ffmpeg -i film.mp4 -c:v libvpx-vp9 -crf 38 -b:v 0 -row-mt 1 -c:a libopus -b:a 48k -ac 1 static/assets/video/battalion-thunder.webm
 ```
 
-The poster is a still, not a frame of the film:
-`static/assets/video/battalion-thunder-poster-megaphone.webp`, 1920 x 1080,
-in the Locked-6 cartoon style. Major Blowhorn sounds off from a rock while the
-General, Recruit Chicks on a MacBook and an iMac, and the Sleeper Cell fall in.
-The chicks' screens carry the Blowhorn icon. Keep the middle of any poster
-clear, since the Play the film button sits there.
+The poster is a still, not a frame of the film. The hero uses the 960 x 540
+`static/assets/video/battalion-thunder-poster-megaphone-960.webp`, derived from
+the 1920 x 1080 master `static/assets/video/battalion-thunder-poster-megaphone.webp`
+with `cwebp -q 82 -m 6 -resize 960 540`. This keeps the Slow 4G LCP request small;
+resource video pages can still use the master. The art is in the Locked-6 cartoon
+style. Major Blowhorn sounds off from a rock while the General, Recruit Chicks on
+a MacBook and an iMac, and the Sleeper Cell fall in. The chicks' screens carry the
+Blowhorn icon. Keep the middle of any poster clear, since the Play the film button
+sits there.
 
 ## Adding a hero
 

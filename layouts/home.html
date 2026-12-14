@@ -8,8 +8,23 @@
   home-reveille. ?theme= swaps tokens only, not this layout. */ -}}
 {{ define "head" }}
     {{- partial "home-head.html" . }}
-    {{- if or (eq hugo.Environment "development") (eq hugo.Environment "dev") }}
+    {{- $theme := partial "theme.html" . -}}
+    {{- $isDev := or (eq hugo.Environment "development") (eq hugo.Environment "dev") -}}
+    {{- if $isDev }}
     {{- partial "hero-switch-css.html" . }}
+    {{- end }}
+    {{- $hero3d := or (eq $theme.home "home-v2") (eq .Params.hero3d true) -}}
+    {{- /* Front-matter hero3d (content/en/_index.md) is the single switch for
+      the home-v2 3D hero promotion; false restores the Signal film hero. */}}
+    {{- if $hero3d }}
+    {{- /* The home-v2 hero: its logo SVG poster is inlined in the HTML
+      (home/home-v2.html), so there is no preload for it - the file is only
+      fetched later by the deferred desktop 3D loader. Its CSS is inlined
+      so the hero paints with the critical CSS. Never preload the 3D bundle. */}}
+    {{- $homeV2CSS := resources.Get "css/home-v2.css" | minify | fingerprint }}
+    <style>{{ $homeV2CSS.Content | safeCSS }}</style>
+    <link rel="stylesheet" href="{{ $homeV2CSS.RelPermalink }}" media="print" data-deferred-stylesheet>
+    <noscript><link rel="stylesheet" href="{{ $homeV2CSS.RelPermalink }}"></noscript>
     {{- end }}
 {{- end }}
 
@@ -19,13 +34,16 @@
 
 {{ define "main" }}
     {{- $theme := partial "theme.html" . -}}
+    {{- $isDev := or (eq hugo.Environment "development") (eq hugo.Environment "dev") -}}
     {{- if eq $theme.home "reveille" -}}
       {{ partial "home/reveille.html" . }}
+    {{- else if eq $theme.home "home-v2" -}}
+      {{ partial "home/home-v2.html" . }}
     {{- else -}}
       {{ partial "home/signal.html" . }}
-    {{- partial "home/risk-profile.html" . }}
+      {{- partial "home/risk-profile.html" . }}
     {{- end -}}
-    {{- if or (eq hugo.Environment "development") (eq hugo.Environment "dev") }}
+    {{- if $isDev }}
     {{- partial "hero-switch.html" . }}
     {{- end }}
 {{- end }}
@@ -36,8 +54,15 @@
     {{- if eq $theme.home "reveille" -}}
     {{- $army := resources.Get "js/army.js" | minify | fingerprint }}
     <script src="{{ $army.RelPermalink }}" defer></script>
-    {{- else -}}
-    {{- $signal := slice (resources.Get "js/home-signal.js") (resources.Get "js/card-deal.js") (resources.Get "js/action-filter.js") (resources.Get "js/machines.js") (resources.Get "js/hero-video.js") (resources.Get "js/platforms-clip.js") (resources.Get "js/posture.js") | resources.Concat "js/home-signal.js" | minify | fingerprint }}
+    {{- else if ne $theme.home "home-v2" -}}
+    {{- $hero3d := eq .Params.hero3d true -}}
+    {{- /* hero-video.js stays out only while hero3d renders the 3D hero: no
+      [data-hero-film] remains on this page. hero3d: false restores it with
+      the Signal film hero. */}}
+    {{- $signal := slice (resources.Get "js/home-signal.js") (resources.Get "js/card-deal.js") (resources.Get "js/action-filter.js") (resources.Get "js/machines.js") (resources.Get "js/platforms-clip.js") (resources.Get "js/posture.js") | resources.Concat "js/home-signal.js" | minify | fingerprint -}}
+    {{- if not $hero3d -}}
+    {{- $signal = slice (resources.Get "js/home-signal.js") (resources.Get "js/card-deal.js") (resources.Get "js/action-filter.js") (resources.Get "js/machines.js") (resources.Get "js/hero-video.js") (resources.Get "js/platforms-clip.js") (resources.Get "js/posture.js") | resources.Concat "js/home-signal.js" | minify | fingerprint -}}
+    {{- end -}}
     <script src="{{ $signal.RelPermalink }}" defer></script>
     {{- $aiCards := resources.Get "js/ai-cards.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
     <script src="{{ $aiCards.RelPermalink }}" defer></script>
@@ -46,4 +71,33 @@
     {{- end -}}
     {{- $cycle := resources.Get "js/hero-cycle.js" | minify | fingerprint }}
     <script src="{{ $cycle.RelPermalink }}" defer></script>
+    {{- $hero3d := or (eq $theme.home "home-v2") (eq .Params.hero3d true) -}}
+    {{- if $hero3d }}
+    {{- /* The 3D hero bundle (three, gsap, lenis) must never block or compete
+      with first paint: this loader imports it only after load + idle, and
+      not at all on small screens, low-power or save-data devices, or under
+      reduced motion, where the static logo poster stays. The bundle is an
+      esbuild IIFE, so a dynamic import() executes it in place. */}}
+    {{- $homeV2 := resources.Get "js/home-v2.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+    <script type="module" data-home-v2-bundle="{{ $homeV2.RelPermalink }}">
+      (function () {
+        var el = document.querySelector("[data-home-v2-bundle]");
+        if (!el) return;
+        var src = el.getAttribute("data-home-v2-bundle");
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+        var lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+          (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || conn.saveData;
+        if (lowPower) return;
+        if (window.matchMedia("(max-width: 40rem)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        function start() { import(src).catch(function () {}); }
+        function schedule() {
+          if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2500 });
+          else setTimeout(start, 600);
+        }
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      })();
+    </script>
+    {{- end }}
 {{ end }}

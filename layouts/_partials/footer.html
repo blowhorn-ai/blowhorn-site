@@ -12,15 +12,15 @@
           <div class="footer-top">
             <div class="footer-brand">
               <a class="footer-logo" href="{{ "" | relURL }}" aria-label="Blowhorn home">
-                <img class="logo-on-light" src="{{ "assets/brand/logo/blowhorn-lockup-horizontal.svg" | relURL }}" alt="Blowhorn" width="168" height="42">
-                <img class="logo-on-dark" src="{{ "assets/brand/logo/blowhorn-lockup-horizontal-on-dark.svg" | relURL }}" alt="" width="168" height="42">
+                <img loading="lazy" decoding="async" class="logo-on-light" src="{{ "assets/brand/logo/blowhorn-lockup-horizontal.svg" | relURL }}" alt="Blowhorn" width="168" height="42">
+                <img loading="lazy" decoding="async" class="logo-on-dark" src="{{ "assets/brand/logo/blowhorn-lockup-horizontal-on-dark.svg" | relURL }}" alt="" width="168" height="42">
               </a>
               <p class="footer-tagline">Your voice, at full volume.</p>
               {{- with hugo.Data.social_links.links }}
               <nav class="footer-social" aria-label="Blowhorn on social media">
                 <ul>
                   {{- range . }}
-                  <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}"><img src="{{ .icon | relURL }}" alt="" width="20" height="20"></a></li>
+                  <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}"><img loading="lazy" decoding="async" src="{{ .icon | relURL }}" alt="" width="20" height="20"></a></li>
                   {{- end }}
                 </ul>
               </nav>

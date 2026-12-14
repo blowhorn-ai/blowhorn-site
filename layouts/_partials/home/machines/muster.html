@@ -30,15 +30,15 @@
     <figure class="machines-card card-stamp machines-formation">
       <p class="machines-strength"><span class="machines-dot" aria-hidden="true"></span><span data-muster="unit">Squad</span> strength: <span data-muster="count">11</span> computers</p>
       <div class="machines-formation-grid" data-troops="{{ delimit $urls " " }}">
-        {{- range $i, $_ := seq 11 }}<img src="{{ index $urls (mod $i (len $urls)) }}" alt="" width="480" height="270" loading="lazy">{{ end }}
+        {{- range $i, $_ := seq 11 }}<img src="{{ index $urls (mod $i (len $urls)) }}" alt="" width="480" height="270" loading="lazy" decoding="async">{{ end }}
         <span class="machines-add" data-machines-static>+</span>
         <button type="button" class="machines-add" data-muster="enlist" aria-label="Enlist another computer" hidden>+</button>
       </div>
       <div class="machines-formation-front">
-        <span class="machines-front-unit"><img src="{{ "assets/brand/cast/recruit-chick-imac.webp" | relURL }}" alt="" width="480" height="270" loading="lazy"><span class="machines-unit-label">Desk rig</span></span>
-        <span class="machines-front-unit"><img src="{{ "assets/brand/cast/recruit-chick-laptop-lap.webp" | relURL }}" alt="" width="480" height="270" loading="lazy"><span class="machines-unit-label">Laptop</span></span>
+        <span class="machines-front-unit"><img src="{{ "assets/brand/cast/recruit-chick-imac.webp" | relURL }}" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="machines-unit-label">Desk rig</span></span>
+        <span class="machines-front-unit"><img src="{{ "assets/brand/cast/recruit-chick-laptop-lap.webp" | relURL }}" alt="" width="480" height="270" loading="lazy" decoding="async"><span class="machines-unit-label">Laptop</span></span>
         {{ partial "bubble.html" (dict "text" "Fall in, recruits." "class" "machines-say" "variant" "command" "tail" "right" "id" "machines-muster-say" "live" "polite") }}
-        <img class="machines-major" src="{{ "assets/brand/cast/major-6-hat-left-horn.webp" | relURL }}" alt="Major Blowhorn calling the roll through his bullhorn" width="480" height="270" loading="lazy">
+        <img class="machines-major" src="{{ "assets/brand/cast/major-6-hat-left-horn.webp" | relURL }}" alt="Major Blowhorn calling the roll through his bullhorn" width="480" height="270" loading="lazy" decoding="async">
       </div>
       <figcaption class="machines-note">Coordinated so the same post isn't sent from two computers.</figcaption>
     </figure>

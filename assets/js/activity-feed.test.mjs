@@ -25,10 +25,13 @@ import {
   mountActivityFeed,
   boot,
   feedTransport,
+  isProductionPage,
   BADGE_CAP,
   resolveNetwork,
   networksFor,
   badgeStack,
+  fitLine,
+  LINE_FIT_MIN_PX,
 } from "./activity-feed.js";
 
 const sourceText = readFileSync(new URL("./activity-feed.js", import.meta.url), "utf8");
@@ -652,6 +655,23 @@ test("feedTransport takes only an https URL and sends no credentials", async () 
   assert.equal(calls[0].init.headers.accept, "application/json");
 });
 
+test("feedTransport never fetches from a non-production page origin", () => {
+  const url = "https://cloud.blowhorn.ai/api/events/feed?page=0&pagesize=20";
+  const fetchFn = async () => response(200, live([]));
+  // Localhost and previews: no transport at all, so no CORS console error.
+  assert.equal(feedTransport(url, fetchFn, { hostname: "127.0.0.1" }), null);
+  assert.equal(feedTransport(url, fetchFn, { hostname: "localhost" }), null);
+  assert.equal(feedTransport(url, fetchFn, { hostname: "preview.example.test" }), null);
+  assert.equal(isProductionPage({ hostname: "127.0.0.1" }), false);
+  // Production origins keep the live feed.
+  assert.equal(typeof feedTransport(url, fetchFn, { hostname: "blowhorn.ai" }), "function");
+  assert.equal(typeof feedTransport(url, fetchFn, { hostname: "www.blowhorn.ai" }), "function");
+  assert.equal(isProductionPage({ hostname: "blowhorn.ai" }), true);
+  // No location signal (tests/SSR): old behavior, transport still built.
+  assert.equal(typeof feedTransport(url, fetchFn), "function");
+  assert.equal(isProductionPage(null), true);
+});
+
 test("max-age is capped at 30 seconds", () => {
   assert.equal(MAX_LIVE_TTL_MS, 30000);
   assert.equal(parseMaxAge("max-age=10"), 10000);
@@ -1070,4 +1090,44 @@ test("validation treats null optional fields as absent instead of failing the it
   assert.equal(normalized.valid, true);
   assert.equal(normalized.dropped, 0);
   assert.equal(normalized.items.length, 1);
+});
+
+// The card keeps one size: a long line steps its type down to fit the fixed box.
+function fitFixture(heightAt) {
+  const line = {
+    clientHeight: 81,
+    style: {
+      fontSize: "",
+      removeProperty(key) { if (key === "font-size") this.fontSize = ""; },
+    },
+    ownerDocument: { defaultView: { getComputedStyle: () => ({ fontSize: "20px" }) } },
+  };
+  Object.defineProperty(line, "scrollHeight", {
+    get() { return heightAt(parseFloat(line.style.fontSize || "20")); },
+  });
+  return line;
+}
+
+test("fitLine leaves a line that already fits at its own size", () => {
+  const line = fitFixture(() => 81);
+  fitLine(line);
+  assert.equal(line.style.fontSize, "");
+});
+
+test("fitLine steps the type down until the line fits the box", () => {
+  const line = fitFixture((size) => (size > 17 ? 108 : 81));
+  fitLine(line);
+  assert.ok(parseFloat(line.style.fontSize) <= 17);
+  assert.ok(parseFloat(line.style.fontSize) >= LINE_FIT_MIN_PX);
+});
+
+test("fitLine never goes below the minimum size", () => {
+  const line = fitFixture(() => 500);
+  fitLine(line);
+  assert.equal(parseFloat(line.style.fontSize), LINE_FIT_MIN_PX);
+});
+
+test("fitLine ignores nodes that are not laid out", () => {
+  assert.doesNotThrow(() => fitLine(null));
+  assert.doesNotThrow(() => fitLine({ style: { setProperty() {} } }));
 });
