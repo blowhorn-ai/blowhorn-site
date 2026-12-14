@@ -166,7 +166,9 @@ needs something your earlier setup did not do.
   why in the lower-right corner and the screen keeps its one message.
   **Check again** stays on Getting ready for the install itself. If a step
   does stop with something wrong, its screen says what stopped in one
-  sentence, and **Copy details** keeps the full details for support. See
+  sentence, and **Copy details** keeps the details for support: the command
+  that failed, the Blowhorn version, the exit code and the reason, with tokens,
+  email addresses and your user folder's name left out. See
   [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
 - **First activity:** pick a platform to start with. Platforms with an
   account you signed in to come first, and the rest say they need an account

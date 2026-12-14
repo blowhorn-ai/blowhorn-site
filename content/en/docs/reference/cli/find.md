@@ -31,7 +31,7 @@ blowhorn find [OPTIONS]
 | `--repo` | string, repeatable |  | GitHub only: search only in owner/name repositories (repeatable, or comma-delimited) |
 | `--type` | string | `all` | GitHub only: issue, pr, or all (default: all) |
 | `--state` | string | `open` | GitHub only: open, closed, or all (default: open) |
-| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--subreddit` | string |  | Reddit only: search one subreddit, by its name or a link to it |
 | `--window` | string |  | Reddit only, with `--sort` top: hour, day, week, month, year or all |
 | `--json` | boolean | `false` | Write one JSON document instead of the tables: one batch per platform searched, each with its discussion records, status and failures. Text output is unchanged without this flag. |
 | `--platform` | string |  | Platform scope for `blowhorn find`. One of: bluesky, github, reddit, all (`all` means every platform listed here) |

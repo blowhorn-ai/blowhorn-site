@@ -34,7 +34,11 @@ followed.
    any mix of them. Under **Or run**, choose **Watch keywords**.
 3. Pick the profile the watch searches as.
 4. Type the **keywords**. Quote a phrase to keep it together. On Reddit you can
-   also name one **subreddit**, and when **sort by** is **top**, how far back it
+   also search one **subreddit**: type its name, such as `kubernetes` or
+   `r/kubernetes`, or paste a link to it or to any post in it, such as
+   `https://www.reddit.com/r/kubernetes/`. The watch saves the subreddit's name.
+   A link that names no subreddit, such as a person's page or a search, is
+   refused, saying so. When **sort by** is **top**, choose how far back it
    reaches with **time window**.
 5. In **When to march**, choose **Now** to watch once, or **Schedule** and turn
    on **Repeat** to keep watching. A repeating watch searches one platform: with
@@ -75,9 +79,9 @@ results it read and how many are new, and lists the new ones. On the first run
 every result is new; run the same command again and only what appeared since is
 listed.
 
-The same profile, platform, keywords and filters are the same watch. `--limit`
-changes how many results each platform reads, from 1 to 100, not which watch
-it is. A number outside that range is refused, never cut to fit.
+The same profile, platform, keywords and filters are the same watch, and a
+subreddit's name and a link to it are the same filter. `--limit` changes how
+many results each platform reads, from 1 to 100, not which watch it is. A number outside that range is refused, never cut to fit.
 
 Add `--json` to get one document with the watch's name, the run number and,
 for each platform, the ids of its new results.

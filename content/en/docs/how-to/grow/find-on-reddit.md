@@ -59,7 +59,7 @@ GitHub.
 
 | Flag | Effect |
 | --- | --- |
-| `--subreddit <name>` | Search one subreddit, named without `r/` |
+| `--subreddit <name>` | Search one subreddit, by its name (`kubernetes` or `r/kubernetes`) or a link to it or to a post in it (`https://www.reddit.com/r/kubernetes/`); a link that names no subreddit is refused |
 | `--sort latest` or `top` | Newest first (the default) or highest ranked |
 | `--window hour`, `day`, `week`, `month`, `year` or `all` | With `--sort top` only |
 | `--limit <number>` | Stop once this many posts are read, 1 to 100 (a number outside that is refused) |
