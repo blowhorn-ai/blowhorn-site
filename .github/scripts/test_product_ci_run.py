@@ -399,10 +399,11 @@ class RunStepsTest(unittest.TestCase):
 
     def test_rust_steps_run_make_cli_rust_tests(self):
         steps = run.rust_steps()
-        self.assertEqual([step.label for step in steps], ["playwright import boundary", "test suite"])
-        self.assertEqual(steps[0].argv, ("make", "engine-playwright-imports"))
-        self.assertEqual(steps[1].argv, ("make", "cli-rust-tests", "CONTRACT_ENGINES=rust"))
-        self.assertEqual(steps[1].counts, "cargo")
+        # Oracle: run 49228930974. The product deleted `make engine-playwright-imports` with its
+        # Python engine, so a first step naming it failed the Linux gates in 0 s on every commit.
+        self.assertEqual([step.label for step in steps], ["test suite"])
+        self.assertEqual(steps[0].argv, ("make", "cli-rust-tests", "CONTRACT_ENGINES=rust"))
+        self.assertEqual(steps[0].counts, "cargo")
 
 
 
