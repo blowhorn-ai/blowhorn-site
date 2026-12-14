@@ -168,7 +168,8 @@ closes.
 
 The round **+** button in the lower right of every screen opens **New order**.
 You can also press ⌘N. Press and hold the button to fan out shortcuts for each
-kind of order and each connected platform.
+kind of order and each connected platform. When Blowhorn can't read which
+accounts are connected, the fan offers every platform.
 
 <figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-new-order.webp"><img src="/assets/docs/desktop-app/console-new-order.webp" alt="The New order window over the dimmed console, open on step 1 Dispatch to with platform tiles for LinkedIn, X, Reddit, Bluesky, Slack and GitHub, and the later steps From the desk of, The message, Landing zone and When to march waiting below." width="1400" height="1141" loading="lazy" decoding="async"></a>

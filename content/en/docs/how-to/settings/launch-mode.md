@@ -132,6 +132,11 @@ which profile it is in, it hands Chrome a `--new-window` command line so the
 right profile opens the proof tab. That handoff is kept because the profile
 proof depends on it.
 
+That window is Blowhorn's own, so a locked screen or a sleeping display may
+cover it. Blowhorn keeps its tab visible to the page through Chrome's focus
+emulation, so a scheduled `cdp` run clicks and types at its usual pace while
+your Mac is locked.
+
 ### 3. Keep it up for scheduled jobs {#section-3-keep-it-up-for-scheduled-jobs}
 
 ```bash
