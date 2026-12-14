@@ -3150,13 +3150,21 @@ is the one the command and the service read, and the other way round.
   hello from `extension-status` confirms the extension and host can talk; a
   manifest or registration by itself does not. See
   [Windows extension troubleshooting](/docs/how-to/troubleshoot/extension-connection/#windows-preview).
+- The setup steps after Profiles: confirming the accounts in your Chrome
+  profiles (`blowhorn chrome confirm`), opening a Chrome profile's window
+  (`blowhorn chrome open-profile`) and opening the extension's Chrome Web Store
+  page in the profiles you chose (`blowhorn chrome extension-enable`). They are
+  tested on a throwaway Chrome, not yet on your own signed-in Chrome. On
+  Windows the app registers the Chrome native host itself when setup reaches
+  Getting ready, so setup no longer needs `blowhorn setup`. If a step stops,
+  **Copy details for support** copies the command that failed, the Blowhorn
+  version, the exit code and the reason; it leaves out tokens, email addresses
+  and your user folder's name.
 - From the app on Windows, these are not available yet:
 
-  - the first-run setup step (`blowhorn setup`)
-  - confirming the accounts in your Chrome profiles (`chrome confirm`)
-  - installing the extension in every Chrome profile and turning it on in
-    one (`chrome extension-install --all-profiles`, `chrome extension-enable`)
-  - opening a profile's Chrome window (`chrome open-profile`)
+  - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
+  - installing the extension in every Chrome profile
+    (`chrome extension-install --all-profiles`)
   - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
@@ -3441,7 +3449,9 @@ needs something your earlier setup did not do.
   why in the lower-right corner and the screen keeps its one message.
   **Check again** stays on Getting ready for the install itself. If a step
   does stop with something wrong, its screen says what stopped in one
-  sentence, and **Copy details** keeps the full details for support. See
+  sentence, and **Copy details** keeps the details for support: the command
+  that failed, the Blowhorn version, the exit code and the reason, with tokens,
+  email addresses and your user folder's name left out. See
   [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
 - **First activity:** pick a platform to start with. Platforms with an
   account you signed in to come first, and the rest say they need an account
@@ -4296,6 +4306,11 @@ computer skips that account. Marking that account in use later clears the
 skip for the Blowhorn profile, including a refusal recorded on another
 Chrome profile. The credential stays.
 The next time you open Confirm troops, those activities start unchecked.
+
+A row says "Signed in" only while the site's login cookie in that Chrome
+profile has not expired, and "Signed in as" only when the session itself
+names the account. "Saved login for" is a username saved in that profile,
+which may not be the account signed in now.
 
 Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
@@ -11054,7 +11069,7 @@ Output: json with `--json`, text otherwise.
 
 Report, for every Chrome profile, the platform accounts discovery can see there -- the read behind onboarding's confirm screen. For each profile: its directory, display name and signed-in Google account (from `Local State`, as `chrome profiles` reads them), the Blowhorn profile it is mapped to, the platform rows discovery found, a proposed Blowhorn profile slug, whether that slug is free, and how the Google email resolves against the organization's Blowhorn users.
 
-A platform row is a saved-login username and whether a session is live. The usernames come from the profile's `Login Data` and `Login Data For Account`, for an allowlist of hosts only (linkedin.com, x.com and twitter.com, reddit.com, news.ycombinator.com, github.com, bsky.app and bsky.social, slack.com): only the realm and the username are ever selected -- the password column is a blob Chrome encrypts, and it is never selected, decrypted or copied. Whether a session is live comes from cookie names in `Cookies` or `Network/Cookies`: presence only, never a value, except GitHub's `dotcom_user`, whose value is the login name itself and so is the GitHub username when a session is live. Hacker News's `user` cookie is not read at all: its value bundles the username with a session secret. History and LevelDB are never opened -- a visit is not an identity. No browser opens, and a file Chrome holds locked reads as 'not found', never as an error. Nothing is written to Chrome. For each Chrome profile mapped here and in use, whose identity holds, a LinkedIn, X or Reddit sign-in it is picked for is recorded as that profile's account in your Blowhorn account, and a sign-in that ended marks the account disconnected; nothing is deleted, and `--local` and `--dry-run` record nothing. A not-in-use row for a directory Chrome no longer has is dropped from the record beside the config file.
+A platform row is a saved-login username, whether the account is signed in and, when the session itself says, who is signed in. The usernames come from the profile's `Login Data` and `Login Data For Account`, for an allowlist of hosts only (linkedin.com, x.com and twitter.com, reddit.com, news.ycombinator.com, github.com, bsky.app and bsky.social, slack.com): only the realm and the username are ever selected -- the password column is a blob Chrome encrypts, and it is never selected, decrypted or copied. A platform is signed in only while its login cookie in `Cookies` or `Network/Cookies` has not expired: LinkedIn's `li_at`, X's `auth_token`, Reddit's `reddit_session`, Hacker News's `user`, GitHub's `user_session` and Slack's `d`. Only each one's presence and expiry are read, never its value; one with no expiry lasts as long as Chrome keeps it. The one cookie value read is GitHub's `dotcom_user`, the login name itself, which names the signed-in account when Chrome holds it unencrypted and `user_session` has not expired. Bluesky's sign-in comes from the one entry bsky.app keeps in `Local Storage`. History is never opened -- a visit is not an identity. No browser opens, and a file Chrome holds locked reads as 'not found', never as an error. Nothing is written to Chrome. For each Chrome profile mapped here and in use, whose identity holds, a LinkedIn, X or Reddit sign-in it is picked for is recorded as that profile's account in your Blowhorn account, and a sign-in that ended marks the account disconnected; nothing is deleted, and `--local` and `--dry-run` record nothing. A not-in-use row for a directory Chrome no longer has is dropped from the record beside the config file.
 
 The resolution answers the create rule without creating: `one` (the email names exactly one Blowhorn user in the organization; that user's Cloud social links ride along, shown on the confirm screen but never treated as permission to post), `several` (the member candidates, for a picker), `none` (no member holds the email), or `no-email` (nobody is signed in to that Chrome profile). `--json` emits the whole survey with a stable shape, for the desktop app. A store that cannot be reached is the named cause and exit 3; an unreadable profile list is one sentence and exit 1.
 
@@ -12477,7 +12492,7 @@ blowhorn find [OPTIONS]
 | `--repo` | string, repeatable |  | GitHub only: search only in owner/name repositories (repeatable, or comma-delimited) |
 | `--type` | string | `all` | GitHub only: issue, pr, or all (default: all) |
 | `--state` | string | `open` | GitHub only: open, closed, or all (default: open) |
-| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--subreddit` | string |  | Reddit only: search one subreddit, by its name or a link to it |
 | `--window` | string |  | Reddit only, with `--sort` top: hour, day, week, month, year or all |
 | `--json` | boolean | `false` | Write one JSON document instead of the tables: one batch per platform searched, each with its discussion records, status and failures. Text output is unchanged without this flag. |
 | `--platform` | string |  | Platform scope for `blowhorn find`. One of: bluesky, github, reddit, all (`all` means every platform listed here) |
@@ -15566,7 +15581,7 @@ GitHub.
 
 | Flag | Effect |
 | --- | --- |
-| `--subreddit <name>` | Search one subreddit, named without `r/` |
+| `--subreddit <name>` | Search one subreddit, by its name (`kubernetes` or `r/kubernetes`) or a link to it or to a post in it (`https://www.reddit.com/r/kubernetes/`); a link that names no subreddit is refused |
 | `--sort latest` or `top` | Newest first (the default) or highest ranked |
 | `--window hour`, `day`, `week`, `month`, `year` or `all` | With `--sort top` only |
 | `--limit <number>` | Stop once this many posts are read, 1 to 100 (a number outside that is refused) |
@@ -15823,7 +15838,11 @@ followed.
    any mix of them. Under **Or run**, choose **Watch keywords**.
 3. Pick the profile the watch searches as.
 4. Type the **keywords**. Quote a phrase to keep it together. On Reddit you can
-   also name one **subreddit**, and when **sort by** is **top**, how far back it
+   also search one **subreddit**: type its name, such as `kubernetes` or
+   `r/kubernetes`, or paste a link to it or to any post in it, such as
+   `https://www.reddit.com/r/kubernetes/`. The watch saves the subreddit's name.
+   A link that names no subreddit, such as a person's page or a search, is
+   refused, saying so. When **sort by** is **top**, choose how far back it
    reaches with **time window**.
 5. In **When to march**, choose **Now** to watch once, or **Schedule** and turn
    on **Repeat** to keep watching. A repeating watch searches one platform: with
@@ -15864,9 +15883,9 @@ results it read and how many are new, and lists the new ones. On the first run
 every result is new; run the same command again and only what appeared since is
 listed.
 
-The same profile, platform, keywords and filters are the same watch. `--limit`
-changes how many results each platform reads, from 1 to 100, not which watch
-it is. A number outside that range is refused, never cut to fit.
+The same profile, platform, keywords and filters are the same watch, and a
+subreddit's name and a link to it are the same filter. `--limit` changes how
+many results each platform reads, from 1 to 100, not which watch it is. A number outside that range is refused, never cut to fit.
 
 Add `--json` to get one document with the watch's name, the run number and,
 for each platform, the ids of its new results.
@@ -16179,7 +16198,7 @@ blowhorn watch [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--query`, `-q` | string |  | Words to watch for; quote a phrase to keep it together |
-| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--subreddit` | string |  | Reddit only: search one subreddit, by its name or a link to it |
 | `--sort` | string |  | Ranking order (default: latest). One of `latest`, `top`. |
 | `--window` | string |  | Reddit only, with `--sort` top: how far back to read. One of `hour`, `day`, `week`, `month`, `year`, `all`. |
 | `--limit` | integer | `25` | Max results each platform reads per run. From 1 to 100. |
@@ -19858,16 +19877,16 @@ What each public command needs, and which engine answers it:
 | `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome active-tab` | - | - | - | - | yes | - | rust | no | ro | - | yes |
 | `chrome attach-chrome` | - | - | - | - | - | - | rust | no | destructive | - | yes |
-| `chrome confirm` | - | - | yes | yes | yes | - | rust | no | destructive | - | yes |
+| `chrome confirm` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
 | `chrome create-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome discover` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
-| `chrome extension-enable` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome extension-enable` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome extension-install` | - | - | yes | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome extension-mode` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome extension-status` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `chrome map` | - | - | yes | - | - | - | rust | yes | destructive | - | yes |
 | `chrome open` | - | - | yes | - | - | - | rust | yes | write | - | yes |
-| `chrome open-profile` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome open-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome remember` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `chrome spaces-setup` | - | - | yes | - | - | - | rust | no | write | - | yes |
@@ -21586,6 +21605,13 @@ write your account refuses names the person and stops the run before its
 next platform action, so the run halts rather than acting without
 recording.
 
+A value your account would not take, such as a title, message or note
+over its length limit or a link without `http://` or `https://`, is
+refused before anything is sent. The sentence names the value and its
+limit (`Comment on must be a link that starts with http:// or https://
+and has no spaces. Nothing was sent.`) and the command exits 1. Change
+the value and run again.
+
 ## Eligibility and plans
 
 A profile you named that is eligible for nothing in scope stops the run
@@ -22547,6 +22573,11 @@ the same Blowhorn preferences, so it follows you to every computer. Set it on
 Settings, Chrome extension, or with `blowhorn chrome extension-mode --group
 open` (`default` clears it). A run reads it once when it starts.
 
+Chrome freezes the page of a tab in a collapsed group, so while a run reads or
+acts on its page Blowhorn opens the group, and closes it again once the run has
+had no page step in flight for 30 seconds. A group you opened yourself, or one
+the setting keeps open, is left as it is.
+
 Where Blowhorn's tab lives is another account setting, saved as `chromeWindow`
 the same way:
 
@@ -22774,7 +22805,9 @@ directory with a `Preferences` file (Chrome's main profile directory,
 true, false, or null when no version was read (unknown never blocks).
 `state` is:
 
-- `enabled` - the extension is in that profile and turned on.
+- `enabled` - the extension is in that profile and turned on. Chrome can
+  keep an entry for an extension a profile does not have (no manifest and
+  no folder behind it); that reads as `absent`.
 - `disabled` - it is in that profile and turned off. The external route
   always adds it this way until you turn it on there.
 - `removed` - Chrome added it from the external-extensions file and you
@@ -22953,6 +22986,13 @@ On Windows, if Google Chrome is installed but has never opened at its default
 data location, `blowhorn chrome discover --local` returns an empty profile list.
 Open Google Chrome once, then run discovery again.
 
+Who is signed in and which login was saved are reported apart.
+`signed_in_as` appears only when the session itself names the account
+(GitHub's `dotcom_user`, or the handle in bsky.app's stored sign-in).
+`username` is that name when there is one, and otherwise the username
+of a saved login, which says an account was once typed into this
+profile, not who is signed in now.
+
 It reads only this allowlist, and nothing else in Chrome's directory:
 
 - `Local State` and each profile's `Preferences`: the profile's
@@ -22966,19 +23006,18 @@ It reads only this allowlist, and nothing else in Chrome's directory:
 - Each profile's `Login Data` (read-only): the saved-login **username**
   for an allowlist of hosts only - LinkedIn, X, Reddit, Hacker News,
   GitHub, Bluesky and Slack. Never the password column, never form data.
-- Each profile's `Cookies`: the **value** of GitHub's `dotcom_user`
-  cookie alone (the signed-in GitHub account), and for LinkedIn, X,
-  Reddit and Slack only whether a session cookie is **present** -
-  never its value, and never the encrypted value of anything. Hacker
-  News's session cookie is not read at all.
-- Each profile's `Cookies`, for the same session cookies: the
-  `expires_utc` **timestamp** of the session cookie, reported per
-  platform as `session_expires_at` (ISO-8601 UTC, `null` when the
-  cookie is a session cookie with no expiry, or when the platform has
-  no session cookie in the allowlist - Hacker News, and Bluesky, whose
-  expiry comes from its stored sign-in below).
-  The timestamp is metadata, never a cookie value: GitHub's expiry
-  comes from `user_session`, not from `dotcom_user`.
+- Each profile's `Cookies`: for the login cookie of LinkedIn
+  (`li_at`), X (`auth_token`), Reddit (`reddit_session`), Hacker News
+  (`user`), GitHub (`user_session`) and Slack (`d`), only whether it is
+  **present** and its `expires_utc` **timestamp** - never its value, and
+  never the encrypted value of anything. A platform is signed in only
+  while its login cookie has not expired; one with no expiry lasts as
+  long as Chrome keeps it. The timestamp is metadata, reported per
+  platform as `session_expires_at` (ISO-8601 UTC, `null` when signed out
+  or when the cookie has no expiry; Bluesky's comes from its stored
+  sign-in below). One value is read: GitHub's `dotcom_user` cookie, a
+  public login name, which names the signed-in account when Chrome holds
+  it unencrypted and `user_session` has not expired.
 - Each profile's `Local Storage`: one entry only, the `BSKY_STORAGE`
   value bsky.app keeps there, because bsky.app keeps its sign-in in
   the browser's storage rather than in a cookie. From it discovery keeps
@@ -23046,8 +23085,9 @@ profile, so the text form prints its refusal too. Under `--local`
 `mappings` is empty. Discovery writes nothing to Chrome, and the social links it shows are
 never treated as permission to post. The discovery card reads
 `session_expires_at` for each signed-in platform: a session whose
-expiry is ahead reads "Signed in as `<identifier>`", and a session that
-is expired, expiring within 7 days, or whose expiry could not be read
+expiry is ahead reads "Signed in", with "as `<signed_in_as>`" when the
+session names the account and "Saved login for `<username>`" beside it
+otherwise. One that has no expiry, or has passed it since the survey,
 reads "Session found, may be expired." The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.

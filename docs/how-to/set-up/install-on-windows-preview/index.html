@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.76ce47b3b6600dc6e39dfbe845792481.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.e2496229bca8f60b477db4382a059301.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -949,13 +949,23 @@ manifest or registration by itself does not. See
 <a href="/docs/how-to/troubleshoot/extension-connection/#windows-preview">Windows extension troubleshooting</a>.</p>
 </li>
 <li>
+<p>The setup steps after Profiles: confirming the accounts in your Chrome
+profiles (<code>blowhorn chrome confirm</code>), opening a Chrome profile's window
+(<code>blowhorn chrome open-profile</code>) and opening the extension's Chrome Web Store
+page in the profiles you chose (<code>blowhorn chrome extension-enable</code>). They are
+tested on a throwaway Chrome, not yet on your own signed-in Chrome. On
+Windows the app registers the Chrome native host itself when setup reaches
+Getting ready, so setup no longer needs <code>blowhorn setup</code>. If a step stops,
+<strong>Copy details for support</strong> copies the command that failed, the Blowhorn
+version, the exit code and the reason; it leaves out tokens, email addresses
+and your user folder's name.</p>
+</li>
+<li>
 <p>From the app on Windows, these are not available yet:</p>
 <ul>
-<li>the first-run setup step (<code>blowhorn setup</code>)</li>
-<li>confirming the accounts in your Chrome profiles (<code>chrome confirm</code>)</li>
-<li>installing the extension in every Chrome profile and turning it on in
-one (<code>chrome extension-install --all-profiles</code>, <code>chrome extension-enable</code>)</li>
-<li>opening a profile's Chrome window (<code>chrome open-profile</code>)</li>
+<li>the first-run setup command (<code>blowhorn setup</code>), which assumes a Unix shell</li>
+<li>installing the extension in every Chrome profile
+(<code>chrome extension-install --all-profiles</code>)</li>
 <li>the front tab (<code>chrome active-tab</code>)</li>
 <li>stopping every computer (<code>blowhorn stop --all</code>)</li>
 <li>checking sign-ins (<code>blowhorn profile status --check-sessions</code>)</li>
@@ -1113,7 +1123,7 @@ leaves your data folder alone.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 14, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

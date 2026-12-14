@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.76ce47b3b6600dc6e39dfbe845792481.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.e2496229bca8f60b477db4382a059301.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -751,7 +751,11 @@ permission: see <a href="/docs/how-to/grow/watch-keywords/#let-a-watch-read-redd
 any mix of them. Under <strong>Or run</strong>, choose <strong>Watch keywords</strong>.</li>
 <li>Pick the profile the watch searches as.</li>
 <li>Type the <strong>keywords</strong>. Quote a phrase to keep it together. On Reddit you can
-also name one <strong>subreddit</strong>, and when <strong>sort by</strong> is <strong>top</strong>, how far back it
+also search one <strong>subreddit</strong>: type its name, such as <code>kubernetes</code> or
+<code>r/kubernetes</code>, or paste a link to it or to any post in it, such as
+<code>https://www.reddit.com/r/kubernetes/</code>. The watch saves the subreddit's name.
+A link that names no subreddit, such as a person's page or a search, is
+refused, saying so. When <strong>sort by</strong> is <strong>top</strong>, choose how far back it
 reaches with <strong>time window</strong>.</li>
 <li>In <strong>When to march</strong>, choose <strong>Now</strong> to watch once, or <strong>Schedule</strong> and turn
 on <strong>Repeat</strong> to keep watching. A repeating watch searches one platform: with
@@ -797,9 +801,9 @@ own. Marking a finding changes nothing on the platform.</p>
 results it read and how many are new, and lists the new ones. On the first run
 every result is new; run the same command again and only what appeared since is
 listed.</p>
-<p>The same profile, platform, keywords and filters are the same watch. <code>--limit</code>
-changes how many results each platform reads, from 1 to 100, not which watch
-it is. A number outside that range is refused, never cut to fit.</p>
+<p>The same profile, platform, keywords and filters are the same watch, and a
+subreddit's name and a link to it are the same filter. <code>--limit</code> changes how
+many results each platform reads, from 1 to 100, not which watch it is. A number outside that range is refused, never cut to fit.</p>
 <p>Add <code>--json</code> to get one document with the watch's name, the run number and,
 for each platform, the ids of its new results.</p>
 <h2 id="keep-watching-on-a-schedule">Keep watching on a schedule</h2><p>From the command line, save the watch as a scheduled job. It needs its keywords:</p>
