@@ -90,6 +90,11 @@
     }
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    // Move focus inside the dialog right away so keyboard users are not
+    // left on the opener while Pagefind loads (or if it fails to load).
+    // focusInput() moves focus to the search input once Pagefind is ready.
+    var closeButton = modal.querySelector('[data-pagefind-close]');
+    if (closeButton && typeof closeButton.focus === 'function') closeButton.focus();
     loadPagefind(function () {
       setTimeout(function () {
         if (modal && !modal.hidden) focusInput();

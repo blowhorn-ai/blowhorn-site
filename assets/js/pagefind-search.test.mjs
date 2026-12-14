@@ -92,6 +92,7 @@ function loadPagefindSearch({ autoLoadScript = true } = {}) {
   for (const node of [openerBtn, closeBtn, backdrop, searchInput, resultLink, modal, container]) {
     node._ownerDoc = doc;
   }
+  modal._queryOne = closeBtn;
   modal._queryAll = [closeBtn, searchInput, resultLink];
   modal._contains = new Set([closeBtn, searchInput, resultLink, container]);
 
@@ -231,12 +232,27 @@ test('closing and reopening while loading still focuses input after script onloa
   assert.equal(env.doc.activeElement, env.searchInput);
 });
 
+test('focus moves inside the dialog on open, before Pagefind finishes loading', () => {
+  const env = loadPagefindSearch({ autoLoadScript: false });
+  env.dispatchClick(env.openerBtn);
+
+  // The load callback has not run yet, but focus must already be inside
+  // the dialog rather than on the opener behind it.
+  assert.equal(env.modal.hidden, false);
+  assert.equal(env.doc.activeElement, env.closeBtn);
+
+  env.createdScripts[0].onload();
+  env.flushTimers();
+  assert.equal(env.doc.activeElement, env.searchInput);
+});
+
 test('script load error resets loading flag and renders error notice', () => {
   const env = loadPagefindSearch({ autoLoadScript: false });
   env.dispatchClick(env.openerBtn);
   env.createdScripts[0].onerror();
 
   assert.match(env.container.innerHTML, /Search index is not available yet/);
+  assert.equal(env.doc.activeElement, env.closeBtn);
 
   env.dispatchKeydown({ key: 'Escape' });
   env.dispatchClick(env.openerBtn);
