@@ -433,9 +433,11 @@ def main(installer):
         uninstaller = next(iter(sorted(app.glob("Uninstall*.exe"))), None)
         if uninstaller:
             record(f"processes running from the install folder before uninstall: {smoke.running_from(app)}")
+            record(f"processes named blowhorn* before uninstall: {smoke.running_named_like_the_app()}")
             removed = run([str(uninstaller), "/S", f"_?={app}"])
             record(f"uninstall exit {exit_code(removed)}")
             record(f"processes running from the install folder after uninstall: {smoke.running_from(app)}")
+            record(f"processes named blowhorn* after uninstall: {smoke.running_named_like_the_app()}")
             # What the app and the explicit registration left for the uninstaller to remove.
             key_left = run(["reg", "query", HOST_KEY, "/ve"])
             ok &= say("uninstall removed the native host registration", not (key_left and key_left.returncode == 0))

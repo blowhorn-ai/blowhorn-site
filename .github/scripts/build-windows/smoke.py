@@ -379,10 +379,20 @@ def running_from(folder):
     """The names (letters, digits, dots and dashes only) of the processes whose program sits under `folder`, with how
     many of each; what keeps an uninstaller from deleting its files. Nothing else about a process leaves here."""
     quoted = str(folder).replace("'", "''")
+    return running_where(f"$_.Path -and $_.Path.StartsWith('{quoted}', 'OrdinalIgnoreCase')")
+
+
+def running_named_like_the_app():
+    """The same names and counts for every process named blowhorn*, wherever it runs from: the uninstaller's running
+    check goes by name."""
+    return running_where("$_.ProcessName -like 'blowhorn*'")
+
+
+def running_where(condition):
+    """`name x count` of the processes `condition` keeps, or `none`, or why the query failed."""
     script = (
         "$ErrorActionPreference = 'SilentlyContinue'; "
-        f"$root = '{quoted}'; "
-        "Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($root, 'OrdinalIgnoreCase') } "
+        f"Get-Process | Where-Object {{ {condition} }} "
         "| ForEach-Object { $_.ProcessName } | Sort-Object | Group-Object | ForEach-Object { '{0}x{1}' -f $_.Name, $_.Count }; "
         "exit 0"
     )
