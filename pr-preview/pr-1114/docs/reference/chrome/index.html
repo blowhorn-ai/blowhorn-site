@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.797bff35e9c1d2ba79dd5b44c513adc303bbda0a98822d54ea495669765476de.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -1452,6 +1452,10 @@ Where the mode comes from, top wins:</p>
 account setting: collapsed (the default) or open, saved as <code>chromeGroup</code> in
 the same Blowhorn preferences, so it follows you to every computer. Set it on
 Settings, Chrome extension, or with <code>blowhorn chrome extension-mode --group open</code> (<code>default</code> clears it). A run reads it once when it starts.</p>
+<p>Chrome freezes the page of a tab in a collapsed group, so while a run reads or
+acts on its page Blowhorn opens the group, and closes it again once the run has
+had no page step in flight for 30 seconds. A group you opened yourself, or one
+the setting keeps open, is left as it is.</p>
 <p>Where Blowhorn's tab lives is another account setting, saved as <code>chromeWindow</code>
 the same way:</p>
 
@@ -1679,7 +1683,9 @@ directory with a <code>Preferences</code> file (Chrome's main profile directory,
 true, false, or null when no version was read (unknown never blocks).
 <code>state</code> is:</p>
 <ul>
-<li><code>enabled</code> - the extension is in that profile and turned on.</li>
+<li><code>enabled</code> - the extension is in that profile and turned on. Chrome can
+keep an entry for an extension a profile does not have (no manifest and
+no folder behind it); that reads as <code>absent</code>.</li>
 <li><code>disabled</code> - it is in that profile and turned off. The external route
 always adds it this way until you turn it on there.</li>
 <li><code>removed</code> - Chrome added it from the external-extensions file and you
@@ -1879,6 +1885,12 @@ who it is and which platform accounts it holds, with nothing applied.
 On Windows, if Google Chrome is installed but has never opened at its default
 data location, <code>blowhorn chrome discover --local</code> returns an empty profile list.
 Open Google Chrome once, then run discovery again.</p>
+<p>Who is signed in and which login was saved are reported apart.
+<code>signed_in_as</code> appears only when the session itself names the account
+(GitHub's <code>dotcom_user</code>, or the handle in bsky.app's stored sign-in).
+<code>username</code> is that name when there is one, and otherwise the username
+of a saved login, which says an account was once typed into this
+profile, not who is signed in now.</p>
 <p>It reads only this allowlist, and nothing else in Chrome's directory:</p>
 <ul>
 <li><code>Local State</code> and each profile's <code>Preferences</code>: the profile's
@@ -1892,19 +1904,18 @@ it never opens the photo file itself.</li>
 <li>Each profile's <code>Login Data</code> (read-only): the saved-login <strong>username</strong>
 for an allowlist of hosts only - LinkedIn, X, Reddit, Hacker News,
 GitHub, Bluesky and Slack. Never the password column, never form data.</li>
-<li>Each profile's <code>Cookies</code>: the <strong>value</strong> of GitHub's <code>dotcom_user</code>
-cookie alone (the signed-in GitHub account), and for LinkedIn, X,
-Reddit and Slack only whether a session cookie is <strong>present</strong> -
-never its value, and never the encrypted value of anything. Hacker
-News's session cookie is not read at all.</li>
-<li>Each profile's <code>Cookies</code>, for the same session cookies: the
-<code>expires_utc</code> <strong>timestamp</strong> of the session cookie, reported per
-platform as <code>session_expires_at</code> (ISO-8601 UTC, <code>null</code> when the
-cookie is a session cookie with no expiry, or when the platform has
-no session cookie in the allowlist - Hacker News, and Bluesky, whose
-expiry comes from its stored sign-in below).
-The timestamp is metadata, never a cookie value: GitHub's expiry
-comes from <code>user_session</code>, not from <code>dotcom_user</code>.</li>
+<li>Each profile's <code>Cookies</code>: for the login cookie of LinkedIn
+(<code>li_at</code>), X (<code>auth_token</code>), Reddit (<code>reddit_session</code>), Hacker News
+(<code>user</code>), GitHub (<code>user_session</code>) and Slack (<code>d</code>), only whether it is
+<strong>present</strong> and its <code>expires_utc</code> <strong>timestamp</strong> - never its value, and
+never the encrypted value of anything. A platform is signed in only
+while its login cookie has not expired; one with no expiry lasts as
+long as Chrome keeps it. The timestamp is metadata, reported per
+platform as <code>session_expires_at</code> (ISO-8601 UTC, <code>null</code> when signed out
+or when the cookie has no expiry; Bluesky's comes from its stored
+sign-in below). One value is read: GitHub's <code>dotcom_user</code> cookie, a
+public login name, which names the signed-in account when Chrome holds
+it unencrypted and <code>user_session</code> has not expired.</li>
 <li>Each profile's <code>Local Storage</code>: one entry only, the <code>BSKY_STORAGE</code>
 value bsky.app keeps there, because bsky.app keeps its sign-in in
 the browser's storage rather than in a cookie. From it discovery keeps
@@ -1992,8 +2003,9 @@ profile, so the text form prints its refusal too. Under <code>--local</code>
 <code>mappings</code> is empty. Discovery writes nothing to Chrome, and the social links it shows are
 never treated as permission to post. The discovery card reads
 <code>session_expires_at</code> for each signed-in platform: a session whose
-expiry is ahead reads &quot;Signed in as <code>&lt;identifier&gt;</code>&quot;, and a session that
-is expired, expiring within 7 days, or whose expiry could not be read
+expiry is ahead reads &quot;Signed in&quot;, with &quot;as <code>&lt;signed_in_as&gt;</code>&quot; when the
+session names the account and &quot;Saved login for <code>&lt;username&gt;</code>&quot; beside it
+otherwise. One that has no expiry, or has passed it since the survey,
 reads &quot;Session found, may be expired.&quot; The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.</p>

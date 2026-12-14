@@ -642,6 +642,11 @@ the same Blowhorn preferences, so it follows you to every computer. Set it on
 Settings, Chrome extension, or with `blowhorn chrome extension-mode --group
 open` (`default` clears it). A run reads it once when it starts.
 
+Chrome freezes the page of a tab in a collapsed group, so while a run reads or
+acts on its page Blowhorn opens the group, and closes it again once the run has
+had no page step in flight for 30 seconds. A group you opened yourself, or one
+the setting keeps open, is left as it is.
+
 Where Blowhorn's tab lives is another account setting, saved as `chromeWindow`
 the same way:
 
@@ -869,7 +874,9 @@ directory with a `Preferences` file (Chrome's main profile directory,
 true, false, or null when no version was read (unknown never blocks).
 `state` is:
 
-- `enabled` - the extension is in that profile and turned on.
+- `enabled` - the extension is in that profile and turned on. Chrome can
+  keep an entry for an extension a profile does not have (no manifest and
+  no folder behind it); that reads as `absent`.
 - `disabled` - it is in that profile and turned off. The external route
   always adds it this way until you turn it on there.
 - `removed` - Chrome added it from the external-extensions file and you
@@ -1048,6 +1055,13 @@ On Windows, if Google Chrome is installed but has never opened at its default
 data location, `blowhorn chrome discover --local` returns an empty profile list.
 Open Google Chrome once, then run discovery again.
 
+Who is signed in and which login was saved are reported apart.
+`signed_in_as` appears only when the session itself names the account
+(GitHub's `dotcom_user`, or the handle in bsky.app's stored sign-in).
+`username` is that name when there is one, and otherwise the username
+of a saved login, which says an account was once typed into this
+profile, not who is signed in now.
+
 It reads only this allowlist, and nothing else in Chrome's directory:
 
 - `Local State` and each profile's `Preferences`: the profile's
@@ -1061,19 +1075,18 @@ It reads only this allowlist, and nothing else in Chrome's directory:
 - Each profile's `Login Data` (read-only): the saved-login **username**
   for an allowlist of hosts only - LinkedIn, X, Reddit, Hacker News,
   GitHub, Bluesky and Slack. Never the password column, never form data.
-- Each profile's `Cookies`: the **value** of GitHub's `dotcom_user`
-  cookie alone (the signed-in GitHub account), and for LinkedIn, X,
-  Reddit and Slack only whether a session cookie is **present** -
-  never its value, and never the encrypted value of anything. Hacker
-  News's session cookie is not read at all.
-- Each profile's `Cookies`, for the same session cookies: the
-  `expires_utc` **timestamp** of the session cookie, reported per
-  platform as `session_expires_at` (ISO-8601 UTC, `null` when the
-  cookie is a session cookie with no expiry, or when the platform has
-  no session cookie in the allowlist - Hacker News, and Bluesky, whose
-  expiry comes from its stored sign-in below).
-  The timestamp is metadata, never a cookie value: GitHub's expiry
-  comes from `user_session`, not from `dotcom_user`.
+- Each profile's `Cookies`: for the login cookie of LinkedIn
+  (`li_at`), X (`auth_token`), Reddit (`reddit_session`), Hacker News
+  (`user`), GitHub (`user_session`) and Slack (`d`), only whether it is
+  **present** and its `expires_utc` **timestamp** - never its value, and
+  never the encrypted value of anything. A platform is signed in only
+  while its login cookie has not expired; one with no expiry lasts as
+  long as Chrome keeps it. The timestamp is metadata, reported per
+  platform as `session_expires_at` (ISO-8601 UTC, `null` when signed out
+  or when the cookie has no expiry; Bluesky's comes from its stored
+  sign-in below). One value is read: GitHub's `dotcom_user` cookie, a
+  public login name, which names the signed-in account when Chrome holds
+  it unencrypted and `user_session` has not expired.
 - Each profile's `Local Storage`: one entry only, the `BSKY_STORAGE`
   value bsky.app keeps there, because bsky.app keeps its sign-in in
   the browser's storage rather than in a cookie. From it discovery keeps
@@ -1141,8 +1154,9 @@ profile, so the text form prints its refusal too. Under `--local`
 `mappings` is empty. Discovery writes nothing to Chrome, and the social links it shows are
 never treated as permission to post. The discovery card reads
 `session_expires_at` for each signed-in platform: a session whose
-expiry is ahead reads "Signed in as `<identifier>`", and a session that
-is expired, expiring within 7 days, or whose expiry could not be read
+expiry is ahead reads "Signed in", with "as `<signed_in_as>`" when the
+session names the account and "Saved login for `<username>`" beside it
+otherwise. One that has no expiry, or has passed it since the survey,
 reads "Session found, may be expired." The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.

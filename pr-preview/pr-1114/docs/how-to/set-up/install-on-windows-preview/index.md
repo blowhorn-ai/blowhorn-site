@@ -176,13 +176,21 @@ is the one the command and the service read, and the other way round.
   hello from `extension-status` confirms the extension and host can talk; a
   manifest or registration by itself does not. See
   [Windows extension troubleshooting](/docs/how-to/troubleshoot/extension-connection/#windows-preview).
+- The setup steps after Profiles: confirming the accounts in your Chrome
+  profiles (`blowhorn chrome confirm`), opening a Chrome profile's window
+  (`blowhorn chrome open-profile`) and opening the extension's Chrome Web Store
+  page in the profiles you chose (`blowhorn chrome extension-enable`). They are
+  tested on a throwaway Chrome, not yet on your own signed-in Chrome. On
+  Windows the app registers the Chrome native host itself when setup reaches
+  Getting ready, so setup no longer needs `blowhorn setup`. If a step stops,
+  **Copy details for support** copies the command that failed, the Blowhorn
+  version, the exit code and the reason; it leaves out tokens, email addresses
+  and your user folder's name.
 - From the app on Windows, these are not available yet:
 
-  - the first-run setup step (`blowhorn setup`)
-  - confirming the accounts in your Chrome profiles (`chrome confirm`)
-  - installing the extension in every Chrome profile and turning it on in
-    one (`chrome extension-install --all-profiles`, `chrome extension-enable`)
-  - opening a profile's Chrome window (`chrome open-profile`)
+  - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
+  - installing the extension in every Chrome profile
+    (`chrome extension-install --all-profiles`)
   - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)

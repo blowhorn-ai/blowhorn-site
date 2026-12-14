@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.797bff35e9c1d2ba79dd5b44c513adc303bbda0a98822d54ea495669765476de.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -734,6 +734,11 @@ and nothing was marked done.</p>
 write your account refuses names the person and stops the run before its
 next platform action, so the run halts rather than acting without
 recording.</p>
+<p>A value your account would not take, such as a title, message or note
+over its length limit or a link without <code>http://</code> or <code>https://</code>, is
+refused before anything is sent. The sentence names the value and its
+limit (<code>Comment on must be a link that starts with http:// or https:// and has no spaces. Nothing was sent.</code>) and the command exits 1. Change
+the value and run again.</p>
 <h2 id="eligibility-and-plans">Eligibility and plans</h2><p>A profile you named that is eligible for nothing in scope stops the run
 with the reason and exits 1. <code>--profile all</code> skips such profiles
 quietly instead. A run the organization's plan does not cover exits 1;
@@ -831,7 +836,7 @@ names.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 14, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/messages.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -17,7 +17,7 @@ blowhorn watch [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--query`, `-q` | string |  | Words to watch for; quote a phrase to keep it together |
-| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--subreddit` | string |  | Reddit only: search one subreddit, by its name or a link to it |
 | `--sort` | string |  | Ranking order (default: latest). One of `latest`, `top`. |
 | `--window` | string |  | Reddit only, with `--sort` top: how far back to read. One of `hour`, `day`, `week`, `month`, `year`, `all`. |
 | `--limit` | integer | `25` | Max results each platform reads per run. From 1 to 100. |
