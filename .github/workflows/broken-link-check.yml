@@ -30,6 +30,15 @@ jobs:
           grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's/<[^>]*>//g' | sort -u > blowhorn-urls.txt
           test -s blowhorn-urls.txt
 
+      # What the check deliberately does not report, so the tracking issue
+      # lists links a person can fix:
+      #   401 and 403  the page exists but refuses an automated check (an
+      #                auth-only endpoint such as mcp.blowhorn.ai, or a site
+      #                that blocks bots). A removed page answers 404 or 410.
+      #   api.blowhorn.ai/api/   the signup and support form endpoints accept
+      #                POST only, so a plain GET always answers 404.
+      #   github.com/blowhorn-ai/blowhorn/   a private repository, so an
+      #                anonymous request always answers 404.
       - name: Check for broken links
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
@@ -40,9 +49,11 @@ jobs:
             --timeout 30
             --max-retries 2
             --max-redirects 10
-            --accept "100..=103,200..=299,302,429"
+            --accept "100..=103,200..=299,302,401,403,429"
             --exclude "^mailto:"
             --exclude "^tel:"
+            --exclude "^https://api[.]blowhorn[.]ai/api/"
+            --exclude "^https://github[.]com/blowhorn-ai/blowhorn/"
             --exclude-all-private
             --files-from blowhorn-urls.txt
           fail: false
