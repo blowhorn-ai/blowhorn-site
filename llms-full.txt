@@ -1449,7 +1449,7 @@ url: https://blowhorn.ai/docs/how-to/grow/index.md
 description: Follow, find conversations, and build an audience.
 --------------------------------------------------------------------------------
 
-Follow and unfollow accounts on X, Bluesky, and GitHub, find conversations on Bluesky, build a GitHub audience from a repository, and handle LinkedIn invitations: accept the welcome ones, withdraw the stale ones.
+Follow and unfollow accounts on X, Bluesky, and GitHub, find conversations on Bluesky, GitHub and Reddit, watch keywords so you see only what is new, build a GitHub audience from a repository, and handle LinkedIn invitations: accept the welcome ones, withdraw the stale ones.
 
 
 --------------------------------------------------------------------------------
@@ -1689,7 +1689,7 @@ For commands that support multi-profile execution (`post`, `accept`, `follow`, `
 
 All commands accept `--dry-run`, but they do not all preview the same amount. `post`, `report`, `find`, `withdraw`, and `accept` run their real pipeline with every write suppressed, so they print what *would* happen. (`withdraw` goes further: preview is its default and it acts only when you pass `--apply` - for it `--dry-run` simply forces the preview it would have produced anyway. `accept` does the same on the received-invitations page. It opens the page, resolves the same Accept controls a real run would click, names everyone it found, and clicks nobody - see [Accepting incoming invitations](/docs/how-to/grow/accept-invitations/).)
 
-The remaining action commands - `follow`, `unfollow`, `comment`, and `analytics` - stop immediately and report `dry-run: no changes made` without doing any work.
+The remaining action commands - `follow`, `unfollow`, and `analytics` - stop immediately and report `dry-run: no changes made` without doing any work. `comment --target --message --dry-run` checks the profile, that it can act for the platform, and that the address is a post the platform can be commented on; it prints what it would send, or exits non-zero with the reason when a check fails.
 
 - `source --platform github` lists the audience and, on `--dry-run`, writes nothing; a real run stores one row per login and prints no email address.
 - `follow --platform github` and `star` are the exceptions inside that list: neither has a browser to stop before. So follow's preview performs the real follower walk and names exactly who would be followed - see [Previewing a GitHub follow run](/docs/how-to/grow/follow-on-github/#previewing-a-github-follow-run). And star's preview reads each repository's star state and names exactly which would be starred, issuing no PUT - see [Star repositories on GitHub](/docs/how-to/grow/star-on-github/).
@@ -1707,7 +1707,7 @@ The remaining action commands - `follow`, `unfollow`, `comment`, and `analytics`
 
 Either way nothing is published.
 
-Because the `COMMAND SUMMARY` footer is shown only when `-v` / `--verbose` is used, a dry run of one of the stop-early commands prints nothing at all without `-v` - except `source --platform github`, which lists the audience it would store. That silence is expected, not a failure.
+Because the `COMMAND SUMMARY` footer is shown only when `-v` / `--verbose` is used, a dry run of one of the stop-early commands (not `comment --target`, which prints its result) prints nothing at all without `-v` - except `source --platform github`, which lists the audience it would store. That silence is expected, not a failure.
 
 ## Command pages
 
@@ -1730,7 +1730,8 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn content`](/docs/reference/cli/content/) | blowhorn content: approve, delete, get, list, posts, save. |
 | [`blowhorn desktop`](/docs/reference/cli/desktop/) | blowhorn desktop: activity-kinds, build, install, start, status, update-channel. |
 | [`blowhorn diagnostics`](/docs/reference/cli/diagnostics/) | blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send. |
-| [`blowhorn find`](/docs/reference/cli/find/) | Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn find`](/docs/reference/cli/find/) | Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn findings`](/docs/reference/cli/findings/) | blowhorn findings: list, mark. |
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
@@ -1752,6 +1753,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this Mac's local data from an earlier home into this one. |
+| [`blowhorn watch`](/docs/reference/cli/watch/) | Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. |
 | [`blowhorn withdraw`](/docs/reference/cli/withdraw/) | Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. |
 | [Shared flags and exit codes](/docs/reference/cli/shared-flags/) | The flags most blowhorn commands take, and its exit codes. |
 | [`blowhorn-axi`](/docs/reference/cli/blowhorn-axi/) | Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface. |
@@ -2055,7 +2057,7 @@ Command → supported platforms (central mapping):
 | `comment` | `reddit`, `linkedin`, `bluesky`, `all` |
 | `analytics` | `linkedin`, `x`, `bluesky`, `all` |
 | `report` | `all` |
-| `find` | `bluesky`, `all` |
+| `find` | `bluesky`, `github`, `reddit`, `all` |
 | `profile` | `linkedin`, `x`, `reddit`, `slack`, `bluesky`, `all` |
 | `config` | `all` |
 | `schedule` | every platform above (see below) |
@@ -4626,6 +4628,11 @@ when the profile records no account for the platform yet. To fix each:
   new account, unmap the old one with
   `blowhorn profile accounts <profile> --unmap <id>`, sign in as the new
   account, and run `blowhorn profile status --check-sessions`, which records it.
+- **The signed-in page names no username.** Blowhorn asks the platform's own
+  account endpoint (Reddit and LinkedIn) for it in the same session. If that
+  gives no name either, the run stops as "account not confirmed" rather than
+  "wrong account"; a different user id or a different name still stops as a
+  wrong account. Run `blowhorn profile status --check-sessions` and try again.
 - **Nobody was signed in, and the sign-in did not take.** Sign in by hand in
   the profile's mapped Chrome profile (below), then run the activity again.
 - **No account is recorded.** Run `blowhorn profile status --check-sessions`
@@ -12441,14 +12448,14 @@ real visit by a real account, so Hacker News can rate-limit it like one.
 --------------------------------------------------------------------------------
 title: "blowhorn find"
 url: https://blowhorn.ai/docs/reference/cli/find/index.md
-description: Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters.
+description: Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters.
 --------------------------------------------------------------------------------
 
 <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
 <a id="blowhorn-find"></a>
 
-Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed, never posted, and no browser is opened.
+Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed and nothing is ever posted. Bluesky and GitHub are searched through their APIs. Reddit is searched in the profile's own signed-in Google Chrome, paced and within daily limits, and only while the reddit_reading setting is on (off by default).
 
 ```text
 blowhorn find [OPTIONS]
@@ -12456,7 +12463,7 @@ blowhorn find [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--query`, `-q` | string |  | Search query string (Lucene syntax supported) |
+| `--query`, `-q` | string |  | Words to search for; quote a phrase to keep it together. Bluesky also takes Lucene syntax |
 | `--sort` | string |  | Ranking order: `top` or `latest` (default: latest) |
 | `--since` | string |  | Filter posts after date (YYYY-MM-DD) |
 | `--until` | string |  | Filter posts before date (YYYY-MM-DD) |
@@ -12466,12 +12473,14 @@ blowhorn find [OPTIONS]
 | `--domain` | string |  | Filter by linked domain |
 | `--url` | string |  | Filter by linked URL |
 | `--tag` | string |  | Filter by hashtag(s), comma-delimited |
-| `--limit` | integer | `25` | Max results (1-100, default 25) |
+| `--limit` | integer | `25` | Max results. From 1 to 100. |
 | `--repo` | string, repeatable |  | GitHub only: search only in owner/name repositories (repeatable, or comma-delimited) |
 | `--type` | string | `all` | GitHub only: issue, pr, or all (default: all) |
 | `--state` | string | `open` | GitHub only: open, closed, or all (default: open) |
+| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--window` | string |  | Reddit only, with `--sort` top: hour, day, week, month, year or all |
 | `--json` | boolean | `false` | Write one JSON document instead of the tables: one batch per platform searched, each with its discussion records, status and failures. Text output is unchanged without this flag. |
-| `--platform` | string |  | Platform scope for `blowhorn find`. One of: bluesky, github, all (`all` means every platform listed here) |
+| `--platform` | string |  | Platform scope for `blowhorn find`. One of: bluesky, github, reddit, all (`all` means every platform listed here) |
 | `--pace` | string |  | Pace of the random delays between `blowhorn find` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
@@ -12486,58 +12495,89 @@ blowhorn find --query "cloud native" --since 2026-03-01 --until 2026-04-01
 blowhorn find --query "kubernetes" --tag meshery --lang en --limit 50
 blowhorn find --platform github --query "service mesh" --limit 25
 blowhorn find --platform github --query "meshery" --repo meshery/meshery --type issue --state open
+blowhorn find --platform reddit --profile personal --query "service mesh"
+blowhorn find --platform reddit --profile personal --query "gitops" --subreddit kubernetes --sort top --window week
 ```
 
 Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn follow"
-url: https://blowhorn.ai/docs/reference/cli/follow/index.md
-description: Follow accounts on X, Bluesky, or GitHub.
+title: "blowhorn findings"
+url: https://blowhorn.ai/docs/reference/cli/findings/index.md
+description: blowhorn findings: list, mark.
 --------------------------------------------------------------------------------
 
 <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
-<a id="blowhorn-follow"></a>
+The `blowhorn findings` commands. Each one's `--help` prints the same text.
 
-Follow accounts on X, Bluesky, or GitHub. `--limit` 0 is target-only mode: the `--target` handle itself is followed and nothing else. With a positive `--limit`, `--target` is only the seed - the run follows up to `--limit` accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its `--dry-run` performs the real follower walk and names exactly who would be followed.
+| Command | What it does |
+| --- | --- |
+| [`findings list`](#blowhorn-findings-list) | List what your keyword watches have found, newest first. |
+| [`findings mark`](#blowhorn-findings-mark) | Mark a finding handled, ignored, snoozed or new. |
+
+## blowhorn findings list
+
+List what your keyword watches have found, newest first. Findings are kept on this computer, for the chosen organization. What a discussion said is kept for 7 days after it was last seen, and its link and your decision for 90. A discussion seen removed or deleted is not listed.
 
 ```text
-blowhorn follow [OPTIONS]
+blowhorn findings list [OPTIONS]
 ```
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
-| `--target` | string |  | Target account handle (comma-delimited when `--limit` 0) |
-| `--limit` | integer | `20` | Max follows; 0 means target-only mode |
-| `--platform` | string |  | Platform scope for `blowhorn follow`. One of: bluesky, github, x, all (`all` means every platform listed here) |
-| `--pace` | string |  | Pace of the random delays between `blowhorn follow` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+| `--watch` | string |  | Only this watch, by the name `findings list` shows |
+| `--state` | string | `all` | Only findings in this state: new, snoozed, handled, ignored or all |
+| `--limit` | integer | `50` | The most findings to list |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn findings`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn findings list` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn findings list` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
 
 Examples:
 
 ```bash
-blowhorn follow --profile personal --target mesheryio --dry-run -v
-blowhorn follow --profile all --target jijillery --limit 0
-blowhorn follow --profile all --target jijillery,mia --limit 0
-blowhorn follow --profile personal --target mesheryio --limit 25
-blowhorn follow --profile company,work --target mia --limit 0
-blowhorn follow --platform github --profile personal --target meshery --limit 5 --dry-run -v
-blowhorn follow --platform github --profile personal --target meshery --limit 25
-blowhorn follow --platform github --profile personal --target meshery --limit 25 --dry-run
-blowhorn follow --platform github --profile personal --target acme --limit 0
-blowhorn follow --platform github --profile personal --target acme,meshery,kanvas --limit 0
-blowhorn follow --platform github --profile personal --target acme,meshery --limit 0 --dry-run
-blowhorn follow --platform github --profile all --target meshery --limit 10
-blowhorn follow --platform github --profile company,work --target meshery --limit 10
-blowhorn follow --platform github --profile all --target meshery --limit 10 --exclude personal
+blowhorn findings list
+blowhorn findings list --watch activity-42 --state new --json
 ```
 
-Output: text.
+Output: json with `--json`, text otherwise.
+
+## blowhorn findings mark
+
+Mark a finding handled, ignored, snoozed or new. A snoozed finding becomes new again at `--until`, or after 7 days. Without `--watch` it is marked in every watch that holds it. Nothing is sent to any platform. `--dry-run` changes nothing.
+
+```text
+blowhorn findings mark [OPTIONS] finding_id state
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `finding_id` | yes | The finding's id, as `findings list` shows it |
+| `state` | yes | handled, ignored, snoozed or new |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--watch` | string |  | Only this watch, by the name `findings list` shows |
+| `--until` | string |  | With snoozed: the date (2027-01-31) or time the finding becomes new again |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn findings`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn findings mark` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn findings mark` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn findings mark reddit:t3_abc123 handled
+blowhorn findings mark reddit:t3_abc123 snoozed --until 2027-01-31
+```
+
+Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -12924,6 +12964,55 @@ the Data API project's unit budget, because nothing is sent.
 
 
 --------------------------------------------------------------------------------
+title: "blowhorn follow"
+url: https://blowhorn.ai/docs/reference/cli/follow/index.md
+description: Follow accounts on X, Bluesky, or GitHub.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-follow"></a>
+
+Follow accounts on X, Bluesky, or GitHub. `--limit` 0 is target-only mode: the `--target` handle itself is followed and nothing else. With a positive `--limit`, `--target` is only the seed - the run follows up to `--limit` accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its `--dry-run` performs the real follower walk and names exactly who would be followed.
+
+```text
+blowhorn follow [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
+| `--target` | string |  | Target account handle (comma-delimited when `--limit` 0) |
+| `--limit` | integer | `20` | Max follows; 0 means target-only mode |
+| `--platform` | string |  | Platform scope for `blowhorn follow`. One of: bluesky, github, x, all (`all` means every platform listed here) |
+| `--pace` | string |  | Pace of the random delays between `blowhorn follow` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn follow --profile personal --target mesheryio --dry-run -v
+blowhorn follow --profile all --target jijillery --limit 0
+blowhorn follow --profile all --target jijillery,mia --limit 0
+blowhorn follow --profile personal --target mesheryio --limit 25
+blowhorn follow --profile company,work --target mia --limit 0
+blowhorn follow --platform github --profile personal --target meshery --limit 5 --dry-run -v
+blowhorn follow --platform github --profile personal --target meshery --limit 25
+blowhorn follow --platform github --profile personal --target meshery --limit 25 --dry-run
+blowhorn follow --platform github --profile personal --target acme --limit 0
+blowhorn follow --platform github --profile personal --target acme,meshery,kanvas --limit 0
+blowhorn follow --platform github --profile personal --target acme,meshery --limit 0 --dry-run
+blowhorn follow --platform github --profile all --target meshery --limit 10
+blowhorn follow --platform github --profile company,work --target meshery --limit 10
+blowhorn follow --platform github --profile all --target meshery --limit 10 --exclude personal
+```
+
+Output: text.
+
+
+--------------------------------------------------------------------------------
 title: "blowhorn github"
 url: https://blowhorn.ai/docs/reference/cli/github/index.md
 description: blowhorn github: squatters.
@@ -13021,47 +13110,6 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn org"
-url: https://blowhorn.ai/docs/reference/cli/org/index.md
-description: blowhorn org: members.
---------------------------------------------------------------------------------
-
-<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
-
-The `blowhorn org` commands. Each one's `--help` prints the same text.
-
-| Command | What it does |
-| --- | --- |
-| [`org members`](#blowhorn-org-members) | List the members of your organization on Blowhorn. |
-
-## blowhorn org members
-
-List the members of your organization on Blowhorn. Each one's user id, name and email, read once from the organization's member list. These are the people a profile can represent: the id is the userId `profile create` and `profile update` take.
-
-```text
-blowhorn org members [OPTIONS]
-```
-
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--json` | boolean | `false` | Emit machine-readable JSON output |
-| `--platform` | string |  | Accepted and ignored by `blowhorn org`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
-| `--pace` | string |  | Accepted by `blowhorn org members` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn org members` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
-
-Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
-
-Examples:
-
-```bash
-blowhorn org members
-blowhorn org members --json
-```
-
-Output: json with `--json`, text otherwise.
-
-
---------------------------------------------------------------------------------
 title: "Reply to a post"
 url: https://blowhorn.ai/docs/how-to/publish/reply-to-a-post/index.md
 description: Comment on LinkedIn, Reddit, and Bluesky activities, and reply on X.
@@ -13132,43 +13180,41 @@ holds anything, the activity is a comment and never a submission.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn platforms"
-url: https://blowhorn.ai/docs/reference/cli/platforms/index.md
-description: blowhorn platforms: capabilities.
+title: "blowhorn org"
+url: https://blowhorn.ai/docs/reference/cli/org/index.md
+description: blowhorn org: members.
 --------------------------------------------------------------------------------
 
 <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
-The `blowhorn platforms` commands. Each one's `--help` prints the same text.
+The `blowhorn org` commands. Each one's `--help` prints the same text.
 
 | Command | What it does |
 | --- | --- |
-| [`platforms capabilities`](#blowhorn-platforms-capabilities) | Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. |
+| [`org members`](#blowhorn-org-members) | List the members of your organization on Blowhorn. |
 
-## blowhorn platforms capabilities
+## blowhorn org members
 
-Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. A fact with no value is not on record and is never enforced. `--platform` reads one platform; `--stale` keeps only the platforms with a fact past its review date.
+List the members of your organization on Blowhorn. Each one's user id, name and email, read once from the organization's member list. These are the people a profile can represent: the id is the userId `profile create` and `profile update` take.
 
 ```text
-blowhorn platforms capabilities [OPTIONS]
+blowhorn org members [OPTIONS]
 ```
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
-| `--platform` | string |  | Platform scope for `blowhorn platforms`. One of: bluesky, facebook, github, hn, instagram, linkedin, reddit, slack, tiktok, x, youtube, all (`all` means every platform listed here) |
-| `--stale` | boolean | `false` | Keep only the platforms with a fact past their review date |
-| `--pace` | string |  | Accepted by `blowhorn platforms capabilities` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn platforms capabilities` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+| `--platform` | string |  | Accepted and ignored by `blowhorn org`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn org members` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn org members` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
 
 Examples:
 
 ```bash
-blowhorn platforms capabilities
-blowhorn platforms capabilities --platform x --json
-blowhorn platforms capabilities --stale
+blowhorn org members
+blowhorn org members --json
 ```
 
 Output: json with `--json`, text otherwise.
@@ -13296,6 +13342,49 @@ cannot read sends every queued activity to `#general`.
 - [Post content](/docs/how-to/publish/post-content/) - running `blowhorn post` in general.
 - [Manage the content queue](/docs/how-to/publish/manage-the-content-worksheet/) - queueing
   the activities a run reads.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn platforms"
+url: https://blowhorn.ai/docs/reference/cli/platforms/index.md
+description: blowhorn platforms: capabilities.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+The `blowhorn platforms` commands. Each one's `--help` prints the same text.
+
+| Command | What it does |
+| --- | --- |
+| [`platforms capabilities`](#blowhorn-platforms-capabilities) | Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. |
+
+## blowhorn platforms capabilities
+
+Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. A fact with no value is not on record and is never enforced. `--platform` reads one platform; `--stale` keeps only the platforms with a fact past its review date.
+
+```text
+blowhorn platforms capabilities [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Platform scope for `blowhorn platforms`. One of: bluesky, facebook, github, hn, instagram, linkedin, reddit, slack, tiktok, x, youtube, all (`all` means every platform listed here) |
+| `--stale` | boolean | `false` | Keep only the platforms with a fact past their review date |
+| `--pace` | string |  | Accepted by `blowhorn platforms capabilities` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn platforms capabilities` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn platforms capabilities
+blowhorn platforms capabilities --platform x --json
+blowhorn platforms capabilities --stale
+```
+
+Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -13813,44 +13902,6 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn report"
-url: https://blowhorn.ai/docs/reference/cli/report/index.md
-description: Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).
---------------------------------------------------------------------------------
-
-<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
-
-<a id="blowhorn-report"></a>
-
-Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn page figures come from the store. When the store has none, the report says so and still writes the X history and the rest. Run `blowhorn analytics` first if you want fresh numbers.
-
-```text
-blowhorn report [OPTIONS]
-```
-
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--no-open` | boolean | `false` | Write analytics_report.html without opening a browser |
-| `--json` | boolean | `false` | Emit machine-readable JSON output |
-| `--platform` | string |  | Platform scope. `blowhorn report` is not platform-specific, so the only accepted value is `all` (the default) |
-| `--pace` | string |  | Accepted by `blowhorn report` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn report` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
-
-Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
-
-Examples:
-
-```bash
-blowhorn report --dry-run
-blowhorn report
-blowhorn report --no-open --json
-blowhorn analytics --profile personal && blowhorn report -v
-```
-
-Output: json with `--json`, text otherwise.
-
-
---------------------------------------------------------------------------------
 title: "Follow accounts"
 url: https://blowhorn.ai/docs/how-to/grow/follow-on-github/index.md
 description: Follow accounts on X, Bluesky, and GitHub, and unfollow on Bluesky.
@@ -13955,6 +14006,44 @@ and stops, rather than failing once per account.
   worth endorsing, from every selected profile.
 - [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
   the session, login, or token each platform follows with.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn report"
+url: https://blowhorn.ai/docs/reference/cli/report/index.md
+description: Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-report"></a>
+
+Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn page figures come from the store. When the store has none, the report says so and still writes the X history and the rest. Run `blowhorn analytics` first if you want fresh numbers.
+
+```text
+blowhorn report [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--no-open` | boolean | `false` | Write analytics_report.html without opening a browser |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Platform scope. `blowhorn report` is not platform-specific, so the only accepted value is `all` (the default) |
+| `--pace` | string |  | Accepted by `blowhorn report` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn report` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn report --dry-run
+blowhorn report
+blowhorn report --no-open --json
+blowhorn analytics --profile personal && blowhorn report -v
+```
+
+Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -14531,6 +14620,112 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
+title: "Star repositories on GitHub"
+url: https://blowhorn.ai/docs/how-to/grow/star-on-github/index.md
+description: Star GitHub repositories from every selected profile, over the REST API.
+--------------------------------------------------------------------------------
+
+
+Star one or more GitHub repositories from every selected profile.
+`blowhorn star` is a public endorsement by the acting account, so every
+repository in a run is named by the operator on the command line, never
+derived from a list the tool already holds. No browser opens. GitHub
+runs over the REST API end to end.
+
+## Before the first run
+
+Store a token as the profile's `GH_TOKEN`:
+
+```bash
+blowhorn profile set personal GH_TOKEN=<redacted>
+```
+
+The token lands in the profile's GitHub credential in your account. A
+classic token needs the `repo` scope, which covers both public and
+private repositories; a fine-grained token needs read and write on
+**Starring**. An installation token from a GitHub App is not a
+substitute: it acts as the app installation rather than as you, so it
+cannot star as the operator. Then check the token without starring
+anything:
+
+```bash
+blowhorn profile status --profile personal --check-platform github
+```
+
+## Star from the command line
+
+```bash
+# Preview: reads each repository's star state for real and names exactly
+# which would be starred, issuing no PUT.
+blowhorn star --platform github --profile personal --repo acme/widgets --dry-run
+
+# Star one repository from a single profile.
+blowhorn star --platform github --profile personal --repo acme/widgets
+
+# Star two repositories from every profile that holds a GH_TOKEN.
+blowhorn star --platform github --profile all --repo acme/widgets --repo meshery/meshery
+
+# A github.com URL names the same repository as owner/name.
+blowhorn star --platform github --profile personal --repo https://github.com/acme/widgets
+
+# Star from an explicit subset of profiles rather than all of them.
+blowhorn star --platform github --profile company,work --repo acme/widgets
+
+# Hold one profile out of this run.
+blowhorn star --platform github --profile all --repo acme/widgets --exclude personal
+```
+
+`--platform github` is required: star acts on GitHub only, and any
+other platform, including `all`, is refused. Star cannot be scheduled:
+it stars only the repositories named on the command line.
+
+## Who runs
+
+`--profile all` expands to the roster profiles that hold a `GH_TOKEN`;
+a profile you name that holds none is reported and skipped, and the
+rest run. Naming profiles explicitly makes `--exclude` inert, as
+everywhere else. Starring your own repository is ordinary on GitHub, so
+there is no self-exclusion: leave that profile out with `--exclude`
+when you do not want it.
+
+## Already starred is not an error
+
+A repository the profile already starred is counted apart, never
+re-credited: the summary's `Starred` column counts only repositories
+this run newly starred, and `Already` counts the ones already there.
+A second run therefore stars nothing twice. A live run exits 0 only
+when at least one repository was confirmed and every attempted
+repository was confirmed by at least one profile; a `--dry-run` never
+fails for confirming nothing, only when it could not produce a preview
+for any profile at all.
+
+## A 404 that means the token, not the repository
+
+GitHub answers `404` rather than `403` for a token lacking the scope,
+so "that repository is gone" and "your token cannot star" look
+identical by status. Blowhorn reads the cause off the response's own
+scope headers and says which scope is missing and which command stores
+a reissued token, instead of reporting "Not Found". When the headers
+show no shortfall, the status is reported as it came back.
+
+A shortfall belongs to the token, so the run explains it once for that
+profile, in full, and stops that profile's starring, rather than
+failing once per repository. Every other profile in the run is still
+tried.
+
+## Related
+
+- [Follow accounts](/docs/how-to/grow/follow-on-github/) - the other GitHub path that
+  acts per profile, and the same 404 diagnosis for follows.
+- [Amplify an issue or pull request on GitHub](/docs/how-to/publish/amplify-on-github/) -
+  the other GitHub path, and the same 404 diagnosis for reactions.
+- [Build a GitHub audience](/docs/how-to/grow/build-a-github-audience/) - list a
+  repository's people into your account first.
+- [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
+  storing and checking the token.
+
+
+--------------------------------------------------------------------------------
 title: "blowhorn service"
 url: https://blowhorn.ai/docs/reference/cli/service/index.md
 description: blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.
@@ -14843,112 +15038,6 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "Star repositories on GitHub"
-url: https://blowhorn.ai/docs/how-to/grow/star-on-github/index.md
-description: Star GitHub repositories from every selected profile, over the REST API.
---------------------------------------------------------------------------------
-
-
-Star one or more GitHub repositories from every selected profile.
-`blowhorn star` is a public endorsement by the acting account, so every
-repository in a run is named by the operator on the command line, never
-derived from a list the tool already holds. No browser opens. GitHub
-runs over the REST API end to end.
-
-## Before the first run
-
-Store a token as the profile's `GH_TOKEN`:
-
-```bash
-blowhorn profile set personal GH_TOKEN=<redacted>
-```
-
-The token lands in the profile's GitHub credential in your account. A
-classic token needs the `repo` scope, which covers both public and
-private repositories; a fine-grained token needs read and write on
-**Starring**. An installation token from a GitHub App is not a
-substitute: it acts as the app installation rather than as you, so it
-cannot star as the operator. Then check the token without starring
-anything:
-
-```bash
-blowhorn profile status --profile personal --check-platform github
-```
-
-## Star from the command line
-
-```bash
-# Preview: reads each repository's star state for real and names exactly
-# which would be starred, issuing no PUT.
-blowhorn star --platform github --profile personal --repo acme/widgets --dry-run
-
-# Star one repository from a single profile.
-blowhorn star --platform github --profile personal --repo acme/widgets
-
-# Star two repositories from every profile that holds a GH_TOKEN.
-blowhorn star --platform github --profile all --repo acme/widgets --repo meshery/meshery
-
-# A github.com URL names the same repository as owner/name.
-blowhorn star --platform github --profile personal --repo https://github.com/acme/widgets
-
-# Star from an explicit subset of profiles rather than all of them.
-blowhorn star --platform github --profile company,work --repo acme/widgets
-
-# Hold one profile out of this run.
-blowhorn star --platform github --profile all --repo acme/widgets --exclude personal
-```
-
-`--platform github` is required: star acts on GitHub only, and any
-other platform, including `all`, is refused. Star cannot be scheduled:
-it stars only the repositories named on the command line.
-
-## Who runs
-
-`--profile all` expands to the roster profiles that hold a `GH_TOKEN`;
-a profile you name that holds none is reported and skipped, and the
-rest run. Naming profiles explicitly makes `--exclude` inert, as
-everywhere else. Starring your own repository is ordinary on GitHub, so
-there is no self-exclusion: leave that profile out with `--exclude`
-when you do not want it.
-
-## Already starred is not an error
-
-A repository the profile already starred is counted apart, never
-re-credited: the summary's `Starred` column counts only repositories
-this run newly starred, and `Already` counts the ones already there.
-A second run therefore stars nothing twice. A live run exits 0 only
-when at least one repository was confirmed and every attempted
-repository was confirmed by at least one profile; a `--dry-run` never
-fails for confirming nothing, only when it could not produce a preview
-for any profile at all.
-
-## A 404 that means the token, not the repository
-
-GitHub answers `404` rather than `403` for a token lacking the scope,
-so "that repository is gone" and "your token cannot star" look
-identical by status. Blowhorn reads the cause off the response's own
-scope headers and says which scope is missing and which command stores
-a reissued token, instead of reporting "Not Found". When the headers
-show no shortfall, the status is reported as it came back.
-
-A shortfall belongs to the token, so the run explains it once for that
-profile, in full, and stops that profile's starring, rather than
-failing once per repository. Every other profile in the run is still
-tried.
-
-## Related
-
-- [Follow accounts](/docs/how-to/grow/follow-on-github/) - the other GitHub path that
-  acts per profile, and the same 404 diagnosis for follows.
-- [Amplify an issue or pull request on GitHub](/docs/how-to/publish/amplify-on-github/) -
-  the other GitHub path, and the same 404 diagnosis for reactions.
-- [Build a GitHub audience](/docs/how-to/grow/build-a-github-audience/) - list a
-  repository's people into your account first.
-- [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
-  storing and checking the token.
-
-
---------------------------------------------------------------------------------
 title: "blowhorn setup"
 url: https://blowhorn.ai/docs/reference/cli/setup/index.md
 description: Set up Blowhorn on this computer, safely and repeatably.
@@ -14983,6 +15072,45 @@ blowhorn setup --yes --json
 ```
 
 Output: json with `--json`, text otherwise.
+
+
+--------------------------------------------------------------------------------
+title: "Find conversations on Bluesky"
+url: https://blowhorn.ai/docs/how-to/grow/find-on-bluesky/index.md
+description: Search Bluesky posts by query, date, author, and other filters.
+--------------------------------------------------------------------------------
+
+
+Search Bluesky for posts matching a query, with date, author, and
+relevancy filters. Read-only: results are printed, never posted, and no
+browser opens.
+
+```bash
+# Name the query. It is required.
+blowhorn find --query "developer relations" --profile company
+
+# Newest or most relevant first.
+blowhorn find --query "developer relations" --sort latest --profile company
+blowhorn find --query "developer relations" --sort top --profile company
+
+# Narrow by date, author, mention, language, linked domain, URL, or tag.
+blowhorn find --query "developer relations" --since 2026-09-01 --until 2026-10-01 --profile company
+blowhorn find --query "developer relations" --author yourproject.bsky.social --profile company
+blowhorn find --query "developer relations" --tag opensource --limit 10 --profile company
+```
+
+The query takes Lucene syntax. `--limit` takes 1 to 100 and defaults to
+25; a number outside that is refused. The run authenticates as the profile, so the profile needs its
+Bluesky login stored first.
+
+## Related
+
+- [Follow accounts](/docs/how-to/grow/follow-on-github/) - follow the accounts worth
+  following.
+- [Post to Reddit and Bluesky](/docs/how-to/publish/post-to-reddit-and-bluesky/) -
+  join the conversations worth joining.
+- [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
+  the Bluesky login the search runs with.
 
 
 --------------------------------------------------------------------------------
@@ -15193,82 +15321,6 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "Find conversations on Bluesky"
-url: https://blowhorn.ai/docs/how-to/grow/find-on-bluesky/index.md
-description: Search Bluesky posts by query, date, author, and other filters.
---------------------------------------------------------------------------------
-
-
-Search Bluesky for posts matching a query, with date, author, and
-relevancy filters. Read-only: results are printed, never posted, and no
-browser opens.
-
-```bash
-# Name the query. It is required.
-blowhorn find --query "developer relations" --profile company
-
-# Newest or most relevant first.
-blowhorn find --query "developer relations" --sort latest --profile company
-blowhorn find --query "developer relations" --sort top --profile company
-
-# Narrow by date, author, mention, language, linked domain, URL, or tag.
-blowhorn find --query "developer relations" --since 2026-09-01 --until 2026-10-01 --profile company
-blowhorn find --query "developer relations" --author yourproject.bsky.social --profile company
-blowhorn find --query "developer relations" --tag opensource --limit 10 --profile company
-```
-
-The query takes Lucene syntax. `--limit` takes 1 to 100 and defaults to
-25. The run authenticates as the profile, so the profile needs its
-Bluesky login stored first.
-
-## Related
-
-- [Follow accounts](/docs/how-to/grow/follow-on-github/) - follow the accounts worth
-  following.
-- [Post to Reddit and Bluesky](/docs/how-to/publish/post-to-reddit-and-bluesky/) -
-  join the conversations worth joining.
-- [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
-  the Bluesky login the search runs with.
-
-
---------------------------------------------------------------------------------
-title: "blowhorn source"
-url: https://blowhorn.ai/docs/reference/cli/source/index.md
-description: GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.
---------------------------------------------------------------------------------
-
-<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
-
-<a id="blowhorn-source"></a>
-
-GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. A GitHub run lists the audience with the profile's stored `GH_TOKEN`. `--dry-run` lists that audience and writes nothing. Addresses are not printed. It does not follow, connect, or send mail.
-
-```text
-blowhorn source [OPTIONS]
-```
-
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--repo` | string, repeatable |  | GitHub only, repeatable: a repository as owner/name. At least one is required |
-| `--audience` | string |  | GitHub only: which people to list (default stargazers). One of owner, contributors, forks, stargazers, watchers, subscribers, issues; all is their union and applies only when you type it |
-| `--limit` | integer |  | Maximum people examined in the run (default: no limit) |
-| `--platform` | string |  | Platform scope for `blowhorn source`. One of: github (any other platform, including `all`, is rejected) |
-| `--pace` | string |  | Pace of the random delays between `blowhorn source` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
-
-Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
-
-Examples:
-
-```bash
-blowhorn source --platform github --profile personal --repo acme/widgets --audience stargazers --dry-run
-blowhorn source --platform github --profile personal --repo acme/widgets --repo meshery/meshery --audience contributors --limit 100 --dry-run
-```
-
-Output: text.
-
-
---------------------------------------------------------------------------------
 title: "Build a GitHub audience"
 url: https://blowhorn.ai/docs/how-to/grow/build-a-github-audience/index.md
 description: List a repository's stargazers, contributors, or watchers into your account.
@@ -15305,27 +15357,28 @@ required. `--limit` caps the people examined in the run.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn star"
-url: https://blowhorn.ai/docs/reference/cli/star/index.md
-description: Star GitHub repositories.
+title: "blowhorn source"
+url: https://blowhorn.ai/docs/reference/cli/source/index.md
+description: GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.
 --------------------------------------------------------------------------------
 
 <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
-<a id="blowhorn-star"></a>
+<a id="blowhorn-source"></a>
 
-Star GitHub repositories. From every selected profile, over the REST API with no browser: `--platform` github `--repo` owner/repo, repeatable. Already-starred repositories are counted apart, never re-credited. `--dry-run` reads each repository's star state for real and names exactly which would be starred, issuing no PUT. A live run exits 0 only when at least one repository was confirmed and every attempted repository was confirmed by at least one profile. Star cannot be scheduled: it stars only the repositories named on the command line.
+GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. A GitHub run lists the audience with the profile's stored `GH_TOKEN`. `--dry-run` lists that audience and writes nothing. Addresses are not printed. It does not follow, connect, or send mail.
 
 ```text
-blowhorn star [OPTIONS]
+blowhorn source [OPTIONS]
 ```
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
-| `--repo` | string, repeatable |  | GitHub only, repeatable: a repository as owner/name, or a github.com URL for one. At least one is required |
-| `--platform` | string |  | Platform scope for `blowhorn star`. One of: github (any other platform, including `all`, is rejected) |
-| `--pace` | string |  | Pace of the random delays between `blowhorn star` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--repo` | string, repeatable |  | GitHub only, repeatable: a repository as owner/name. At least one is required |
+| `--audience` | string |  | GitHub only: which people to list (default stargazers). One of owner, contributors, forks, stargazers, watchers, subscribers, issues; all is their union and applies only when you type it |
+| `--limit` | integer |  | Maximum people examined in the run (default: no limit) |
+| `--platform` | string |  | Platform scope for `blowhorn source`. One of: github (any other platform, including `all`, is rejected) |
+| `--pace` | string |  | Pace of the random delays between `blowhorn source` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
@@ -15333,11 +15386,8 @@ Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `-
 Examples:
 
 ```bash
-blowhorn star --platform github --profile personal --repo acme/widgets --dry-run
-blowhorn star --platform github --profile personal --repo acme/widgets
-blowhorn star --platform github --profile all --repo acme/widgets --repo meshery/meshery
-blowhorn star --platform github --profile company,work --repo acme/widgets
-blowhorn star --platform github --profile all --repo acme/widgets --exclude personal
+blowhorn source --platform github --profile personal --repo acme/widgets --audience stargazers --dry-run
+blowhorn source --platform github --profile personal --repo acme/widgets --repo meshery/meshery --audience contributors --limit 100 --dry-run
 ```
 
 Output: text.
@@ -15414,6 +15464,149 @@ rate-limit answers (`Retry-After`, `x-ratelimit-remaining` and
   following.
 - [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
   the GitHub token the search runs with.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn star"
+url: https://blowhorn.ai/docs/reference/cli/star/index.md
+description: Star GitHub repositories.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-star"></a>
+
+Star GitHub repositories. From every selected profile, over the REST API with no browser: `--platform` github `--repo` owner/repo, repeatable. Already-starred repositories are counted apart, never re-credited. `--dry-run` reads each repository's star state for real and names exactly which would be starred, issuing no PUT. A live run exits 0 only when at least one repository was confirmed and every attempted repository was confirmed by at least one profile. Star cannot be scheduled: it stars only the repositories named on the command line.
+
+```text
+blowhorn star [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
+| `--repo` | string, repeatable |  | GitHub only, repeatable: a repository as owner/name, or a github.com URL for one. At least one is required |
+| `--platform` | string |  | Platform scope for `blowhorn star`. One of: github (any other platform, including `all`, is rejected) |
+| `--pace` | string |  | Pace of the random delays between `blowhorn star` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn star --platform github --profile personal --repo acme/widgets --dry-run
+blowhorn star --platform github --profile personal --repo acme/widgets
+blowhorn star --platform github --profile all --repo acme/widgets --repo meshery/meshery
+blowhorn star --platform github --profile company,work --repo acme/widgets
+blowhorn star --platform github --profile all --repo acme/widgets --exclude personal
+```
+
+Output: text.
+
+
+--------------------------------------------------------------------------------
+title: "Find posts on Reddit"
+url: https://blowhorn.ai/docs/how-to/grow/find-on-reddit/index.md
+description: Search Reddit by keywords in your own signed-in Google Chrome, narrow by subreddit and time, and know what a stop means.
+--------------------------------------------------------------------------------
+
+Search Reddit's own search page for posts that match your keywords. The search
+runs in the Google Chrome profile mapped to your Blowhorn profile, signed in as
+you, at a person's pace. It is read-only: nothing is posted, voted on or
+followed.
+
+## Before you start
+
+- Map your Chrome profile and add the Blowhorn extension, as in
+  [Map your Chrome profiles](/docs/how-to/set-up/map-chrome-profiles/). Keep the
+  extension up to date: an older one cannot read Reddit.
+- Sign in to Reddit in that Chrome profile yourself. A search never signs in
+  for you.
+- The profile needs its Reddit account recorded, so that Blowhorn can check who
+  is signed in before it reads. If a search says no account is recorded, run
+  `blowhorn profile status --check-sessions --profile <name>`.
+- Your account needs the **Read Reddit** permission. Your organization's admin
+  gives it by adding the Platform Read keychain to your role. Without it the
+  search skips Reddit, says your account does not hold Read Reddit, and reads
+  nothing from Reddit; a search on `all` still searches the other platforms.
+
+## Turn Reddit reading on
+
+Reddit reading is off until you turn it on. In the app, turn on **Reddit
+reading** in Settings, Advanced. On the command line:
+
+```bash
+blowhorn config set defaults.reddit_reading true
+```
+
+To turn it off again, set it to `false`.
+
+## Search
+
+```bash
+# See the page a search would open. Nothing is opened or read.
+blowhorn find --platform reddit --profile personal --query "service mesh" --dry-run
+
+# Newest posts first (the default).
+blowhorn find --platform reddit --profile personal --query "service mesh"
+
+# One subreddit, the top posts of the past week.
+blowhorn find --platform reddit --profile personal --query "gitops" --subreddit kubernetes --sort top --window week
+```
+
+Removed and deleted posts are left out, and the results heading says how many.
+Add `--json` to get one document with the posts, their addresses and whether the
+search finished.
+
+With Reddit reading on, `--platform all` searches Reddit after Bluesky and
+GitHub.
+
+## Narrow a search
+
+| Flag | Effect |
+| --- | --- |
+| `--subreddit <name>` | Search one subreddit, named without `r/` |
+| `--sort latest` or `top` | Newest first (the default) or highest ranked |
+| `--window hour`, `day`, `week`, `month`, `year` or `all` | With `--sort top` only |
+| `--limit <number>` | Stop once this many posts are read, 1 to 100 (a number outside that is refused) |
+
+Reddit's search page has no equivalent for the other `find` filters, such as
+`--since` or `--author`, so a Reddit search refuses them by name.
+
+## When a search stops
+
+One run opens at most 10 search pages, and one profile at most 50 Reddit pages in
+a day on this computer, with a pause of several seconds between pages. Each run
+also counts the two pages that check who is signed in, so a run starts only while
+at least one search page of the day is left. A run that reaches
+`--limit` or the end of the results stops there.
+
+A search also stops at the first sign that Reddit does not want the page read.
+Posts read before the stop are still shown.
+
+| What you are told | What to do |
+| --- | --- |
+| Reddit sent the read to its sign-in page, or nobody is signed in | Sign in to Reddit in your own Chrome |
+| Reddit is asking for a human check | Complete it in your own Chrome |
+| Reddit refused the read (403) or asked for a pause (429) | Leave it until tomorrow |
+| Blowhorn could not read or save the day's Reddit count on this computer | Check that your user can write to Blowhorn's folder, then run it again |
+
+After Reddit sends the read to its sign-in page, asks for a human check, refuses
+or asks for a pause, Blowhorn reads no more Reddit pages for that profile until
+tomorrow. The same applies once the day's 50 pages are used. A later search
+that day is held, not failed: `--json` reports it as `held`, with the reason.
+
+The day's count is kept on this computer. When Blowhorn cannot read or save it,
+or cannot keep a stop Reddit asked for, the search reports a failure instead of
+a hold, and `--json` gives the cause `local_state_unavailable`, because without
+the count Blowhorn cannot tell how much of the day is left.
+
+## Related
+
+- [`blowhorn find`](/docs/reference/cli/find/) - every flag.
+- [Reddit](/docs/reference/platforms/reddit/) - what Blowhorn does on Reddit.
+- [Why Blowhorn uses your own browser](/docs/explanation/your-own-chrome/) - why the search runs in your Chrome.
 
 
 --------------------------------------------------------------------------------
@@ -15595,43 +15788,155 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn store"
-url: https://blowhorn.ai/docs/reference/cli/store/index.md
-description: Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.
+title: "Watch keywords"
+url: https://blowhorn.ai/docs/how-to/grow/watch-keywords/index.md
+description: Keep searching Bluesky, GitHub and Reddit for your keywords, see only what is new each time, and mark what you have dealt with.
 --------------------------------------------------------------------------------
 
-<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+A watch searches Bluesky, GitHub and Reddit for your keywords as one profile,
+and keeps what it finds on this computer, so each run tells you only what is
+new since the last one. It is read-only: nothing is posted, voted on or
+followed.
 
-<a id="blowhorn-store"></a>
+## Before you start
 
-Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. `--replay-spool` also drains the results already waiting in the local write-back spool; apart from it, nothing here writes anything.
+- You need your organization's permission to watch keywords. Ask your
+  organization's admin for the **Watch Keywords** permission. Without it,
+  `blowhorn watch` searches nothing and says so, and the app's New order does
+  not offer **Watch keywords**. `blowhorn find` needs no Watch Keywords
+  permission.
+- Set up each platform the watch searches as you would for a search:
+  [Find conversations on Bluesky](/docs/how-to/grow/find-on-bluesky/),
+  [Find issues and pull requests on GitHub](/docs/how-to/grow/find-on-github/) and
+  [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/).
+- To include Reddit, turn Reddit reading on: in the app, **Reddit reading** in
+  Settings, Advanced; on the command line,
+  `blowhorn config set defaults.reddit_reading true`. With it off, a watch on
+  `all` searches Bluesky and GitHub and says Reddit was not searched, and the
+  app offers no watch on Reddit. Reading Reddit also needs the **Read Reddit**
+  permission: see [Let a watch read Reddit](#let-a-watch-read-reddit).
 
-Exits 0 when the store is usable and 3 when it is not -- the same code every other command uses for an unreachable store, so a wrapper can tell an outage from a failed job. `--json` emits the check as one object: ok, exitCode, cause, error, organization, reachable, spoolDepth, warnings, rungs, replay and cloud; configured is always true, and configPath, configMode, dsn, tunnel, serverVersion, schema and validation are always null.
+## Watch from the app
 
-```text
-blowhorn store [OPTIONS]
-```
+1. Press the round **+** to open New order.
+2. In **Dispatch to**, pick the platforms to search: Bluesky, GitHub, Reddit or
+   any mix of them. Under **Or run**, choose **Watch keywords**.
+3. Pick the profile the watch searches as.
+4. Type the **keywords**. Quote a phrase to keep it together. On Reddit you can
+   also name one **subreddit**, and when **sort by** is **top**, how far back it
+   reaches with **time window**.
+5. In **When to march**, choose **Now** to watch once, or **Schedule** and turn
+   on **Repeat** to keep watching. A repeating watch searches one platform: with
+   several picked, make one order per platform. Press **Lock it in**, then
+   **Run now** or **Schedule** to send it.
 
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--json` | boolean | `false` | Emit the check as machine-readable JSON (the shape the desktop app's Setup row reads) |
-| `--replay-spool` | boolean | `false` | Write out the results waiting in the local write-back spool now, rather than leaving them for the next run to drain, and report how many write-backs were pushed, kept and dropped. An entry whose activity no longer exists is named and dropped from the pending file (the month's ledger still holds it); nothing else is ever deleted. With `--dry-run` it writes nothing and reports what the run without it would have done |
-| `--platform` | string |  | Accepted and ignored by `blowhorn store`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
-| `--pace` | string |  | Accepted by `blowhorn store` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn store` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+To read what the watches found, open Activity and press **Findings** in its
+toolbar. It shows only once you have a watch routine. The tabs sort findings
+into **New**, **Snoozed**, **Handled**, **Ignored** and **All**. On each
+finding:
 
-Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+- **Open** shows the discussion on its platform.
+- On **New**, **Mark** opens **Mark handled**, **Ignore** and **Snooze a
+  week**; each takes it off the tab. On the other tabs, **Move to new** brings
+  it back.
+- **Refresh** reads the findings again. The list does not refresh on its own.
+- When your watches have found more than one read shows, the list says it
+  shows the newest of how many.
 
-Examples:
+Findings stay on the computer that ran the watch, so another computer shows its
+own. Marking a finding changes nothing on the platform.
+
+## Run a watch
 
 ```bash
-blowhorn store
-blowhorn store --json
-blowhorn store --replay-spool
-blowhorn store --replay-spool --dry-run
+# See what a watch would search. Nothing is read or kept.
+blowhorn watch --profile personal --query "service mesh" --dry-run
+
+# Bluesky and GitHub, and Reddit while Reddit reading is on.
+blowhorn watch --profile personal --query "service mesh"
+
+# GitHub only.
+blowhorn watch --platform github --profile personal --query "retry storm"
 ```
 
-Output: json with `--json`, text otherwise.
+The first line names the watch and the run. Each platform then says how many
+results it read and how many are new, and lists the new ones. On the first run
+every result is new; run the same command again and only what appeared since is
+listed.
+
+The same profile, platform, keywords and filters are the same watch. `--limit`
+changes how many results each platform reads, from 1 to 100, not which watch
+it is. A number outside that range is refused, never cut to fit.
+
+Add `--json` to get one document with the watch's name, the run number and,
+for each platform, the ids of its new results.
+
+## Keep watching on a schedule
+
+From the command line, save the watch as a scheduled job. It needs its keywords:
+
+```bash
+blowhorn schedule save --payload '{"Command": "watch", "Profile": "personal", "Platform": "all", "Recurrence": "daily", "Params": "query=service mesh"}'
+```
+
+A scheduled watch keeps its findings under the job's number, so editing its
+keywords keeps what it already found. Pausing and stopping hold it as they hold
+any job: see [Pause and resume posting](/docs/how-to/schedule/pause/).
+
+## Let a watch read Reddit
+
+A watch reads Reddit only when your account holds the **Read Reddit**
+permission. Your organization's admin gives it by adding the Platform Read
+keychain to your role. It is the same for every watch: one you run yourself,
+one on a schedule, and one an AI app runs for you.
+
+Without the permission, the watch still searches the other platforms and says
+Reddit was skipped because your account does not hold Read Reddit. Nothing is
+read from Reddit.
+
+## Read and mark what it found
+
+```bash
+# Everything your watches have found, newest first.
+blowhorn findings list
+
+# Only what is new in one watch.
+blowhorn findings list --watch activity-42 --state new
+```
+
+Once you have dealt with a finding, mark it so it stops showing as new:
+
+```bash
+blowhorn findings mark <finding-id> handled
+blowhorn findings mark <finding-id> ignored
+blowhorn findings mark <finding-id> snoozed
+```
+
+A snoozed finding becomes new again after 7 days. What a discussion said is kept
+for 7 days after a watch last saw it, and its link and your mark for 90. A post
+seen removed or deleted is not listed again.
+
+## When a watch stops
+
+- Each run checks your permission first. Without it, or when it can't be
+  checked (you're offline, say), nothing is searched. Run it again once you
+  have the permission or are back online.
+- When your organization has stopped all work, a watch reads nothing and says it
+  was cancelled.
+- When a run is told to stop partway, what it read before the stop is kept,
+  and the platforms it had not reached yet are recorded as cancelled.
+- When Blowhorn cannot read or save the day's Reddit count on this computer, the
+  Reddit search fails rather than being held. Check that your user can write to
+  Blowhorn's folder, then run it again.
+- A Reddit read stops at a sign-in page, a human check, a refusal or a request
+  to pause, as in [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/#when-a-search-stops).
+  The other platforms' results are still kept.
+
+## Related
+
+- [`blowhorn watch`](/docs/reference/cli/watch/) - every flag.
+- [`blowhorn findings`](/docs/reference/cli/findings/) - listing and marking.
+- [Schedule a job](/docs/how-to/schedule/schedule-a-job/) - more on scheduled jobs.
 
 
 --------------------------------------------------------------------------------
@@ -15692,6 +15997,46 @@ underneath the run, and continuing would click blindly down a list.
   the rule behind the skip.
 - [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/) -
   the LinkedIn session the walk runs with.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn store"
+url: https://blowhorn.ai/docs/reference/cli/store/index.md
+description: Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-store"></a>
+
+Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. `--replay-spool` also drains the results already waiting in the local write-back spool; apart from it, nothing here writes anything.
+
+Exits 0 when the store is usable and 3 when it is not -- the same code every other command uses for an unreachable store, so a wrapper can tell an outage from a failed job. `--json` emits the check as one object: ok, exitCode, cause, error, organization, reachable, spoolDepth, warnings, rungs, replay and cloud; configured is always true, and configPath, configMode, dsn, tunnel, serverVersion, schema and validation are always null.
+
+```text
+blowhorn store [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit the check as machine-readable JSON (the shape the desktop app's Setup row reads) |
+| `--replay-spool` | boolean | `false` | Write out the results waiting in the local write-back spool now, rather than leaving them for the next run to drain, and report how many write-backs were pushed, kept and dropped. An entry whose activity no longer exists is named and dropped from the pending file (the month's ledger still holds it); nothing else is ever deleted. With `--dry-run` it writes nothing and reports what the run without it would have done |
+| `--platform` | string |  | Accepted and ignored by `blowhorn store`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn store` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn store` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn store
+blowhorn store --json
+blowhorn store --replay-spool
+blowhorn store --replay-spool --dry-run
+```
+
+Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -15816,29 +16161,31 @@ Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
-title: "blowhorn withdraw"
-url: https://blowhorn.ai/docs/reference/cli/withdraw/index.md
-description: Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations.
+title: "blowhorn watch"
+url: https://blowhorn.ai/docs/reference/cli/watch/index.md
+description: Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new.
 --------------------------------------------------------------------------------
 
 <!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
 
-<a id="blowhorn-withdraw"></a>
+<a id="blowhorn-watch"></a>
 
-Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. People only, never Pages. Previews by default; clicks only with `--apply`.
+Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. Read-only: nothing is ever posted. Schedule it with `blowhorn schedule save` to keep watching a topic, and read and mark what it found with `blowhorn findings`. Reddit is read only while the reddit_reading setting is on, and only when your account holds the Read Reddit permission.
 
 ```text
-blowhorn withdraw [OPTIONS]
+blowhorn watch [OPTIONS]
 ```
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--older-than` | integer | `21` | Minimum days an invitation must have been pending to be eligible. LinkedIn renders only relative ages, and one worded in a way Blowhorn cannot read is always kept and reported under Unreadable. |
-| `--limit` | integer | `20` | Maximum withdrawals confirmed in one run. A click is not a withdrawal: only a card confirmed gone from the sent list counts. 0 means withdraw nothing. |
-| `--apply` | boolean | `false` | Actually withdraw. Without it the run clicks nothing and only lists what it would withdraw. LinkedIn blocks resending to a withdrawn person for up to 3 weeks, so this is not reversible; `--dry-run` overrides this flag. |
-| `--platform` | string |  | Platform scope for `blowhorn withdraw`. One of: linkedin, all (`all` means every platform listed here) |
-| `--json` | boolean | `false` | Emit machine-readable JSON output |
-| `--pace` | string |  | Pace of the random delays between `blowhorn withdraw` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--query`, `-q` | string |  | Words to watch for; quote a phrase to keep it together |
+| `--subreddit` | string |  | Reddit only: search one subreddit, named without the r/ prefix |
+| `--sort` | string |  | Ranking order (default: latest). One of `latest`, `top`. |
+| `--window` | string |  | Reddit only, with `--sort` top: how far back to read. One of `hour`, `day`, `week`, `month`, `year`, `all`. |
+| `--limit` | integer | `25` | Max results each platform reads per run. From 1 to 100. |
+| `--json` | boolean | `false` | Write one JSON document instead of the text: the watch, the run number, and one batch per platform searched with the ids of its new findings. |
+| `--platform` | string |  | Platform scope for `blowhorn watch`. One of: bluesky, github, reddit, all (`all` means every platform listed here) |
+| `--pace` | string |  | Pace of the random delays between `blowhorn watch` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
@@ -15846,9 +16193,10 @@ Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `-
 Examples:
 
 ```bash
-blowhorn withdraw --profile personal
-blowhorn withdraw --profile personal --apply
-blowhorn withdraw --profile personal --older-than 60 --limit 40 --apply
+blowhorn watch --platform github --profile personal --query "service mesh"
+blowhorn watch --profile personal --query "gitops" --dry-run
+blowhorn watch --platform reddit --profile personal --query "gitops" --subreddit kubernetes
+blowhorn watch --platform github --profile personal --query "retry storm" --json
 ```
 
 Output: json with `--json`, text otherwise.
@@ -15934,6 +16282,45 @@ blowhorn github squatters --repo owner/name --dry-run --nudge-after-days 21
 
 - [GitHub](/docs/reference/platforms/github/) - every GitHub action, side by side.
 - [blowhorn github](/docs/reference/cli/github/) - the command reference.
+
+
+--------------------------------------------------------------------------------
+title: "blowhorn withdraw"
+url: https://blowhorn.ai/docs/reference/cli/withdraw/index.md
+description: Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations.
+--------------------------------------------------------------------------------
+
+<!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
+
+<a id="blowhorn-withdraw"></a>
+
+Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. People only, never Pages. Previews by default; clicks only with `--apply`.
+
+```text
+blowhorn withdraw [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--older-than` | integer | `21` | Minimum days an invitation must have been pending to be eligible. LinkedIn renders only relative ages, and one worded in a way Blowhorn cannot read is always kept and reported under Unreadable. |
+| `--limit` | integer | `20` | Maximum withdrawals confirmed in one run. A click is not a withdrawal: only a card confirmed gone from the sent list counts. 0 means withdraw nothing. |
+| `--apply` | boolean | `false` | Actually withdraw. Without it the run clicks nothing and only lists what it would withdraw. LinkedIn blocks resending to a withdrawn person for up to 3 weeks, so this is not reversible; `--dry-run` overrides this flag. |
+| `--platform` | string |  | Platform scope for `blowhorn withdraw`. One of: linkedin, all (`all` means every platform listed here) |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--pace` | string |  | Pace of the random delays between `blowhorn withdraw` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn withdraw --profile personal
+blowhorn withdraw --profile personal --apply
+blowhorn withdraw --profile personal --older-than 60 --limit 40 --apply
+```
+
+Output: json with `--json`, text otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -16150,9 +16537,11 @@ blowhorn schedule save --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}
 ## What a job can run
 
 A job runs one Blowhorn command with its own profiles, platforms and
-parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`
-and `report` are schedulable. `find` is not:
-it prints search results and changes nothing.
+parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`,
+`report` and `watch` are schedulable. `find` is not:
+it prints search results and changes nothing. A scheduled `watch` keeps what
+each run finds and lists only what is new: see
+[Watch keywords](/docs/how-to/grow/watch-keywords/).
 
 `Recurrence` takes `once`, `hourly`, `daily`, `weekly`, `monthly`, or
 `every:<minutes>` for a minute count. A job whose profile is `all` runs for
@@ -19507,7 +19896,9 @@ What each public command needs, and which engine answers it:
 | `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `diagnostics case-prepare` | - | - | - | - | yes | - | rust | yes | write | - | yes |
 | `diagnostics case-send` | - | - | - | - | yes | - | rust | yes | write | - | yes |
-| `find` | - | - | - | yes | yes | yes | rust | no | write | - | yes |
+| `find` | >=142, branded | >=1.23.1 | - | yes | yes | yes | rust | no | write | - | yes |
+| `findings list` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `findings mark` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
 | `follow` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | write | yes | - |
 | `github squatters` | - | - | - | - | yes | yes | rust | no | destructive | - | - |
 | `invite` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust | no | write | yes | yes |
@@ -19576,6 +19967,7 @@ What each public command needs, and which engine answers it:
 | `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
 | `uninstall` | - | - | yes | yes | yes | - | rust | no | hidden | - | yes |
 | `upgrade` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `watch` | >=142, branded | >=1.23.1 | - | yes | yes | yes | rust | no | write | yes | yes |
 | `withdraw` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust | no | destructive | yes | yes |
 
 <!-- END commands -->
@@ -19776,6 +20168,9 @@ one-line summary, and you can press it to change it.
    amplifies a link. Only kinds that every picked platform supports are
    offered. **Or run** lists one-off actions, such as **Accept invitations** on
    LinkedIn, **Follow accounts** on X, or **Collect analytics** on YouTube.
+   **Watch keywords** searches Bluesky, GitHub and Reddit, and shows only with
+   your organization's permission. See
+   [Watch keywords](/docs/how-to/grow/watch-keywords/).
 2. **From the desk of.** Pick one or more profiles. Each profile sends its own
    copy to each platform, so two platforms from two profiles makes four posts.
 3. **The message.** Type the post, with a character count. Type `@` to tag
@@ -19794,6 +20189,8 @@ The buttons at the bottom:
 - **Post now** or **Schedule** adds one post per platform and profile to the
   queue. When [approval mode](/docs/reference/configuration/#approval-mode) is
   `all` on a plan that includes it, the button reads **Send for approval**.
+  An action, such as **Watch keywords** or **Follow**, posts nothing, so its
+  button reads **Run now** and the line beside it says when it runs.
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -19824,6 +20221,13 @@ Activity holds every post, routine and past run in one place.
   list, so a number you see is never a partial one.
 - **Filters** narrows by time (Past, Upcoming), recurrence (Once, Recurring),
   status and date range.
+- **Findings** shows once you have a keyword watch routine. It lists what
+  your watches found, newest first, in **New**, **Snoozed**, **Handled**,
+  **Ignored** and **All** tabs, with the number of new findings beside the
+  title. Each finding has **Open**; on **New** it also has **Mark**, which
+  opens **Mark handled**, **Ignore** and **Snooze a week**, and on the other
+  tabs **Move to new**. See
+  [Watch keywords](/docs/how-to/grow/watch-keywords/#watch-from-the-app).
 - **History** is Activity with Past on and Upcoming off. Click a run to see
   what ran, how it ended and its log. A run that went through but did less
   than expected is marked done with a one-line result beside it, such as
@@ -20414,7 +20818,7 @@ validated (queue validation, and authentication where a sign-in or
 credential check ran) and which were skipped (compose editor interaction,
 text input and post submission; the editor stages are not applicable on an
 API platform). A dry run that simulates cleanly therefore does not prove
-the editor or typing would work on the real run.
+the editor or typing would work on the real run. A dry run whose profile the account check refuses (signed in as another account, or no account confirmed) ends with exit 1 and says the reason whole above the summary table, so a script can tell it from a passing rehearsal.
 
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
 the post's values (the fields `content save` takes, naming one Profile and
@@ -20807,6 +21211,7 @@ environment variables.
 | `defaults.typing_allow_mistakes`, `defaults.typing_mistake_rate_pct`, `defaults.typing_max_mistakes_per_entry`, `defaults.typing_mistake_min_text_length`, `defaults.typing_mistake_delay_min_ms`, `defaults.typing_mistake_delay_max_ms`, `defaults.typing_mistake_pause_min_ms`, `defaults.typing_mistake_pause_max_ms` | `BLOWHORN_TYPING_ALLOW_MISTAKES`, `BLOWHORN_TYPING_MISTAKE_RATE_PCT`, `BLOWHORN_TYPING_MAX_MISTAKES_PER_ENTRY`, `BLOWHORN_TYPING_MISTAKE_MIN_TEXT_LENGTH`, `BLOWHORN_TYPING_MISTAKE_DELAY_MIN_MS`, `BLOWHORN_TYPING_MISTAKE_DELAY_MAX_MS`, `BLOWHORN_TYPING_MISTAKE_PAUSE_MIN_MS`, `BLOWHORN_TYPING_MISTAKE_PAUSE_MAX_MS` | on, 3, 4, 20, 55, 170, 80, 350 | Whether a typed entry may include a wrong key that is then corrected, how often, and the pauses around the correction. Playwright only, never on sign-in (see below) |
 | `defaults.pointer_click_hold_min_ms`, `defaults.pointer_click_hold_max_ms`, `defaults.pointer_key_dwell_min_ms`, `defaults.pointer_key_dwell_max_ms`, `defaults.pointer_hover_pause_min_ms`, `defaults.pointer_hover_pause_max_ms` | `BLOWHORN_POINTER_CLICK_HOLD_MIN_MS`, `BLOWHORN_POINTER_CLICK_HOLD_MAX_MS`, `BLOWHORN_POINTER_KEY_DWELL_MIN_MS`, `BLOWHORN_POINTER_KEY_DWELL_MAX_MS`, `BLOWHORN_POINTER_HOVER_PAUSE_MIN_MS`, `BLOWHORN_POINTER_HOVER_PAUSE_MAX_MS` | 40, 140, 25, 90, 50, 250 | How long a click stays held, how long a key stays pressed, and the pause after the pointer arrives before a click, all in milliseconds (see below) |
 | `defaults.humanisation_mode` | `BLOWHORN_HUMANISATION_MODE` | `v1` | How typing, the pointer and scrolling are paced from the dials above: `v1` as Blowhorn has always paced them, or `v2`, shaped more like a person's, with anything a person could not do refused (see below) |
+| `defaults.reddit_reading` | `BLOWHORN_REDDIT_READING` | off | Whether Blowhorn reads Reddit: `find --platform reddit` and `watch --platform reddit`, and Reddit inside `--platform all`. Off, a Reddit search or watch is refused, `find --platform all` leaves Reddit out, and `watch --platform all` searches the rest and says Reddit was not searched. In the app, it is **Reddit reading** in Settings, Advanced. See [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/) |
 | `defaults.logs.directory` | `BLOWHORN_LOG_DIR` | `data/logs/` in the checkout | Where daily logs go |
 | `defaults.logs.retention_days` | `BLOWHORN_LOG_RETENTION_DAYS` | 30 | Days of daily logs kept; 0 keeps all |
 | `defaults.diagnostics.enabled` | `BLOWHORN_DIAGNOSTICS_ENABLED` | on | Queue and send anonymous failure reports (see [Failure reports](/docs/explanation/your-data/#failure-reports)); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (`1`, `true`, `yes`, `y` or `on`, in any case) turns them on; anything else written there (`false`, `0`, an empty value) turns them off |
@@ -22955,7 +23360,7 @@ the few that are [hidden by default](#hidden-tools) and the few split
 into two tools:
 
 - **Act** - the outward actions: `post`, `comment`, `follow`,
-  `unfollow`, `accept`, `withdraw`, `find`, and `source`, plus the
+  `unfollow`, `accept`, `withdraw`, `find`, `watch`, and `source`, plus the
   connection, invitation, and reconciliation actions.
 - **Manage** - profiles, content, schedules, risk, and config:
   `profile list`, `profile status`, `content list`, `content save`,
@@ -24304,8 +24709,26 @@ Posting needs the subreddit in "Destination" or, for an upvote, in
 "Message Text". Both `post` and `comment` act on comment activities; an activity
 already marked done is never acted on twice.
 
+## Reading Reddit
+
+`blowhorn find --platform reddit` searches Reddit's own search page in the
+Chrome profile mapped to your Blowhorn profile, signed in as you. Blowhorn does
+not read Reddit through an API, a feed or a server of its own. A search is
+read-only and never signs in for you. `blowhorn watch` reads Reddit the same
+way to keep watching your keywords, and a scheduled watch reads it only when
+that watch allows it.
+
+Reading is off unless `defaults.reddit_reading` is on
+([configuration](/docs/reference/configuration/)). One run loads at most 10 search pages and
+one profile at most 50 Reddit pages a day on a computer, the two that check who
+is signed in included, 4 to 12 seconds apart before the run's pace. Reading stops for the day when Reddit sends a read to its sign-in
+page, asks for a human check, or answers 403 or 429. Removed and deleted posts
+are never returned.
+
 ## Related
 
+- [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/) - turn reading on and search.
+- [Watch keywords](/docs/how-to/grow/watch-keywords/) - keep searching and see only what is new.
 - [All platforms](/docs/reference/platforms/) - every platform, side by side.
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.

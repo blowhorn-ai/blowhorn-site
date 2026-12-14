@@ -139,9 +139,11 @@ blowhorn schedule save --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}
 ## What a job can run
 
 A job runs one Blowhorn command with its own profiles, platforms and
-parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`
-and `report` are schedulable. `find` is not:
-it prints search results and changes nothing.
+parameters. `post`, `comment`, `follow`, `accept`, `withdraw`, `analytics`,
+`report` and `watch` are schedulable. `find` is not:
+it prints search results and changes nothing. A scheduled `watch` keeps what
+each run finds and lists only what is new: see
+[Watch keywords](/docs/how-to/grow/watch-keywords/).
 
 `Recurrence` takes `once`, `hourly`, `daily`, `weekly`, `monthly`, or
 `every:<minutes>` for a minute count. A job whose profile is `all` runs for
