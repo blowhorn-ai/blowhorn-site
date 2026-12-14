@@ -34,8 +34,26 @@ Posting needs the subreddit in "Destination" or, for an upvote, in
 "Message Text". Both `post` and `comment` act on comment activities; an activity
 already marked done is never acted on twice.
 
+## Reading Reddit
+
+`blowhorn find --platform reddit` searches Reddit's own search page in the
+Chrome profile mapped to your Blowhorn profile, signed in as you. Blowhorn does
+not read Reddit through an API, a feed or a server of its own. A search is
+read-only and never signs in for you. `blowhorn watch` reads Reddit the same
+way to keep watching your keywords, and a scheduled watch reads it only when
+that watch allows it.
+
+Reading is off unless `defaults.reddit_reading` is on
+([configuration](/docs/reference/configuration/)). One run loads at most 10 search pages and
+one profile at most 50 Reddit pages a day on a computer, the two that check who
+is signed in included, 4 to 12 seconds apart before the run's pace. Reading stops for the day when Reddit sends a read to its sign-in
+page, asks for a human check, or answers 403 or 429. Removed and deleted posts
+are never returned.
+
 ## Related
 
+- [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/) - turn reading on and search.
+- [Watch keywords](/docs/how-to/grow/watch-keywords/) - keep searching and see only what is new.
 - [All platforms](/docs/reference/platforms/) - every platform, side by side.
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.

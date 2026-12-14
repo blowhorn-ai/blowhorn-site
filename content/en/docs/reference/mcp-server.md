@@ -57,7 +57,7 @@ the few that are [hidden by default](#hidden-tools) and the few split
 into two tools:
 
 - **Act** - the outward actions: `post`, `comment`, `follow`,
-  `unfollow`, `accept`, `withdraw`, `find`, and `source`, plus the
+  `unfollow`, `accept`, `withdraw`, `find`, `watch`, and `source`, plus the
   connection, invitation, and reconciliation actions.
 - **Manage** - profiles, content, schedules, risk, and config:
   `profile list`, `profile status`, `content list`, `content save`,
