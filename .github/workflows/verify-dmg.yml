@@ -130,16 +130,13 @@ jobs:
           test -f product/engine/rust/rust-toolchain.toml
           (cd product/engine/rust && rustup toolchain install)
 
-      - name: Install the desktop package and the walk's venv
+      - name: Install the desktop package
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/build-dmg"
           (cd product/desktop && python3 ../../.github/scripts/build-dmg/timed_run.py \
             --label "desktop install" --timeout-minutes 10 --log "$RUNNER_TEMP/build-dmg/install.log" \
             -- pnpm install --frozen-lockfile --ignore-scripts)
-          (cd product && python3 -m venv venv && python3 ../.github/scripts/build-dmg/timed_run.py \
-            --label "walk venv" --timeout-minutes 10 --log "$RUNNER_TEMP/build-dmg/venv.log" \
-            -- venv/bin/python -m pip install --disable-pip-version-check -r engine/requirements-dev.txt)
 
       - name: Let LaunchServices start Chrome on the runner
         run: bash .github/scripts/build-dmg/prepare_chrome.sh

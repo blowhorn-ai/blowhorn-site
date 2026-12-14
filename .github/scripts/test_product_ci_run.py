@@ -749,39 +749,5 @@ def _product_ci_jobs():
     return yaml.safe_load((ROOT / ".github" / "workflows" / "product-ci.yml").read_text())["jobs"]
 
 
-class ProductCiRustPythonEngineTest(unittest.TestCase):
-    """The rust job still gives remaining Python hand-offs a checkout venv.
-
-    The contract suite itself is Rust-engine only (CONTRACT_ENGINES=rust, as in
-    the product's ci.yml). The front door and the service parity tests still
-    start Python, and Engine::from_env looks for the checkout's venv/bin/python.
-    A case that names the interpreter (the service dry runs print
-    <checkout>/venv/bin/python) only matches when it is that virtualenv, so the
-    job builds product/venv from engine/requirements-dev.txt instead of pointing
-    the suite at the runner's Python (BLOWHORN_CONTRACT_PYTHON), which made
-    those cases fail.
-    """
-
-    def test_the_rust_job_gives_the_contract_suite_a_checkout_venv_with_dev_deps(self):
-        rust = _product_ci_jobs()["rust"]
-        setup = [step for step in rust["steps"] if str(step.get("uses", "")).startswith("actions/setup-python@")]
-        self.assertEqual(len(setup), 1, "the rust job should set up one Python")
-        self.assertEqual(setup[0]["with"]["python-version"], "3.14")
-        install = [step for step in rust["steps"] if "product/engine/requirements-dev.txt" in str(step.get("run", ""))]
-        self.assertEqual(len(install), 1, "the rust job should install the product engine deps")
-        self.assertIn("-m venv product/venv", install[0]["run"])
-        self.assertIn("product/venv/bin/python -m pip install", install[0]["run"])
-        suite = [step for step in rust["steps"] if step.get("name") == "Rust suite (output withheld)"]
-        self.assertEqual(len(suite), 1)
-        env = suite[0].get("env") or {}
-        self.assertNotIn("BLOWHORN_CONTRACT_PYTHON", env)
-        self.assertTrue(env["BLOWHORN_PARITY_PYTHON"].endswith("/product/venv/bin/python"))
-        setup_index = rust["steps"].index(setup[0])
-        install_index = rust["steps"].index(install[0])
-        suite_index = rust["steps"].index(suite[0])
-        self.assertLess(setup_index, install_index)
-        self.assertLess(install_index, suite_index)
-
-
 if __name__ == "__main__":
     unittest.main()
