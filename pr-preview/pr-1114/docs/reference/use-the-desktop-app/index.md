@@ -185,6 +185,9 @@ one-line summary, and you can press it to change it.
    amplifies a link. Only kinds that every picked platform supports are
    offered. **Or run** lists one-off actions, such as **Accept invitations** on
    LinkedIn, **Follow accounts** on X, or **Collect analytics** on YouTube.
+   **Watch keywords** searches Bluesky, GitHub and Reddit, and shows only with
+   your organization's permission. See
+   [Watch keywords](/docs/how-to/grow/watch-keywords/).
 2. **From the desk of.** Pick one or more profiles. Each profile sends its own
    copy to each platform, so two platforms from two profiles makes four posts.
 3. **The message.** Type the post, with a character count. Type `@` to tag
@@ -203,6 +206,8 @@ The buttons at the bottom:
 - **Post now** or **Schedule** adds one post per platform and profile to the
   queue. When [approval mode](/docs/reference/configuration/#approval-mode) is
   `all` on a plan that includes it, the button reads **Send for approval**.
+  An action, such as **Watch keywords** or **Follow**, posts nothing, so its
+  button reads **Run now** and the line beside it says when it runs.
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -233,6 +238,13 @@ Activity holds every post, routine and past run in one place.
   list, so a number you see is never a partial one.
 - **Filters** narrows by time (Past, Upcoming), recurrence (Once, Recurring),
   status and date range.
+- **Findings** shows once you have a keyword watch routine. It lists what
+  your watches found, newest first, in **New**, **Snoozed**, **Handled**,
+  **Ignored** and **All** tabs, with the number of new findings beside the
+  title. Each finding has **Open**; on **New** it also has **Mark**, which
+  opens **Mark handled**, **Ignore** and **Snooze a week**, and on the other
+  tabs **Move to new**. See
+  [Watch keywords](/docs/how-to/grow/watch-keywords/#watch-from-the-app).
 - **History** is Activity with Past on and Upcoming off. Click a run to see
   what ran, how it ended and its log. A run that went through but did less
   than expected is marked done with a one-line result beside it, such as

@@ -77,7 +77,7 @@ For commands that support multi-profile execution (`post`, `accept`, `follow`, `
 
 All commands accept `--dry-run`, but they do not all preview the same amount. `post`, `report`, `find`, `withdraw`, and `accept` run their real pipeline with every write suppressed, so they print what *would* happen. (`withdraw` goes further: preview is its default and it acts only when you pass `--apply` - for it `--dry-run` simply forces the preview it would have produced anyway. `accept` does the same on the received-invitations page. It opens the page, resolves the same Accept controls a real run would click, names everyone it found, and clicks nobody - see [Accepting incoming invitations](/docs/how-to/grow/accept-invitations/).)
 
-The remaining action commands - `follow`, `unfollow`, `comment`, and `analytics` - stop immediately and report `dry-run: no changes made` without doing any work.
+The remaining action commands - `follow`, `unfollow`, and `analytics` - stop immediately and report `dry-run: no changes made` without doing any work. `comment --target --message --dry-run` checks the profile, that it can act for the platform, and that the address is a post the platform can be commented on; it prints what it would send, or exits non-zero with the reason when a check fails.
 
 - `source --platform github` lists the audience and, on `--dry-run`, writes nothing; a real run stores one row per login and prints no email address.
 - `follow --platform github` and `star` are the exceptions inside that list: neither has a browser to stop before. So follow's preview performs the real follower walk and names exactly who would be followed - see [Previewing a GitHub follow run](/docs/how-to/grow/follow-on-github/#previewing-a-github-follow-run). And star's preview reads each repository's star state and names exactly which would be starred, issuing no PUT - see [Star repositories on GitHub](/docs/how-to/grow/star-on-github/).
@@ -95,7 +95,7 @@ The remaining action commands - `follow`, `unfollow`, `comment`, and `analytics`
 
 Either way nothing is published.
 
-Because the `COMMAND SUMMARY` footer is shown only when `-v` / `--verbose` is used, a dry run of one of the stop-early commands prints nothing at all without `-v` - except `source --platform github`, which lists the audience it would store. That silence is expected, not a failure.
+Because the `COMMAND SUMMARY` footer is shown only when `-v` / `--verbose` is used, a dry run of one of the stop-early commands (not `comment --target`, which prints its result) prints nothing at all without `-v` - except `source --platform github`, which lists the audience it would store. That silence is expected, not a failure.
 
 ## Command pages
 
@@ -118,7 +118,8 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn content`](/docs/reference/cli/content/) | blowhorn content: approve, delete, get, list, posts, save. |
 | [`blowhorn desktop`](/docs/reference/cli/desktop/) | blowhorn desktop: activity-kinds, build, install, start, status, update-channel. |
 | [`blowhorn diagnostics`](/docs/reference/cli/diagnostics/) | blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send. |
-| [`blowhorn find`](/docs/reference/cli/find/) | Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn find`](/docs/reference/cli/find/) | Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn findings`](/docs/reference/cli/findings/) | blowhorn findings: list, mark. |
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
@@ -140,6 +141,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this Mac's local data from an earlier home into this one. |
+| [`blowhorn watch`](/docs/reference/cli/watch/) | Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. |
 | [`blowhorn withdraw`](/docs/reference/cli/withdraw/) | Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. |
 | [Shared flags and exit codes](/docs/reference/cli/shared-flags/) | The flags most blowhorn commands take, and its exit codes. |
 | [`blowhorn-axi`](/docs/reference/cli/blowhorn-axi/) | Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface. |
@@ -443,7 +445,7 @@ Command → supported platforms (central mapping):
 | `comment` | `reddit`, `linkedin`, `bluesky`, `all` |
 | `analytics` | `linkedin`, `x`, `bluesky`, `all` |
 | `report` | `all` |
-| `find` | `bluesky`, `all` |
+| `find` | `bluesky`, `github`, `reddit`, `all` |
 | `profile` | `linkedin`, `x`, `reddit`, `slack`, `bluesky`, `all` |
 | `config` | `all` |
 | `schedule` | every platform above (see below) |

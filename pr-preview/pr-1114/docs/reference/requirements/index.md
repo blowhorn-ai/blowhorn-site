@@ -202,7 +202,9 @@ What each public command needs, and which engine answers it:
 | `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `diagnostics case-prepare` | - | - | - | - | yes | - | rust | yes | write | - | yes |
 | `diagnostics case-send` | - | - | - | - | yes | - | rust | yes | write | - | yes |
-| `find` | - | - | - | yes | yes | yes | rust | no | write | - | yes |
+| `find` | >=142, branded | >=1.23.1 | - | yes | yes | yes | rust | no | write | - | yes |
+| `findings list` | - | - | - | - | - | - | rust | yes | ro | - | yes |
+| `findings mark` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
 | `follow` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | write | yes | - |
 | `github squatters` | - | - | - | - | yes | yes | rust | no | destructive | - | - |
 | `invite` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust | no | write | yes | yes |
@@ -271,6 +273,7 @@ What each public command needs, and which engine answers it:
 | `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
 | `uninstall` | - | - | yes | yes | yes | - | rust | no | hidden | - | yes |
 | `upgrade` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `watch` | >=142, branded | >=1.23.1 | - | yes | yes | yes | rust | no | write | yes | yes |
 | `withdraw` | >=142, branded | >=1.23.1 | yes | yes | yes | - | rust | no | destructive | yes | yes |
 
 <!-- END commands -->

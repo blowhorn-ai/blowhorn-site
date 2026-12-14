@@ -435,7 +435,9 @@
         if (label) label.textContent = 'Copied';
         status.textContent = 'Copied';
       }, function () {
-        status.textContent = 'Copy failed. Select the text and press Command C.';
+        btn.classList.remove('is-copied');
+        if (label) label.textContent = 'Copy failed';
+        status.textContent = 'Copy failed. Select the text and copy it manually.';
       }).then(function () {
         clearTimeout(timer);
         timer = setTimeout(function () {
