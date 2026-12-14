@@ -4655,7 +4655,10 @@ list.
 
 Once Blowhorn sees the sign-in, it records it as the profile's account in your
 Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
-button opens the same steps for your own profile. The set-up steps hold only that
+button opens the same steps for your own profile. Home offers it only once Blowhorn has read
+your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
+social account is what's missing; while your accounts can't be read, Home offers no button
+rather than guess. The set-up steps hold only that
 guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
 username and password is set up from Terminal only (below).
@@ -16060,7 +16063,9 @@ fresh set of retries.
 If you have no routines yet, the screen offers "add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
 you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. Starter
+is connected to its profile; until then it says which connection to make. When
+Blowhorn can't read your connections, it says so instead and nothing can be ticked
+until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 
@@ -17297,6 +17302,11 @@ One step can still bring Chrome forward for a moment: when a `cdp` run proves
 which profile it is in, it hands Chrome a `--new-window` command line so the
 right profile opens the proof tab. That handoff is kept because the profile
 proof depends on it.
+
+That window is Blowhorn's own, so a locked screen or a sleeping display may
+cover it. Blowhorn keeps its tab visible to the page through Chrome's focus
+emulation, so a scheduled `cdp` run clicks and types at its usual pace while
+your Mac is locked.
 
 ### 3. Keep it up for scheduled jobs {#section-3-keep-it-up-for-scheduled-jobs}
 
@@ -19749,7 +19759,8 @@ closes.
 
 The round **+** button in the lower right of every screen opens **New order**.
 You can also press ⌘N. Press and hold the button to fan out shortcuts for each
-kind of order and each connected platform.
+kind of order and each connected platform. When Blowhorn can't read which
+accounts are connected, the fan offers every platform.
 
 <figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-new-order.webp"><img src="/assets/docs/desktop-app/console-new-order.webp" alt="The New order window over the dimmed console, open on step 1 Dispatch to with platform tiles for LinkedIn, X, Reddit, Bluesky, Slack and GitHub, and the later steps From the desk of, The message, Landing zone and When to march waiting below." width="1400" height="1141" loading="lazy" decoding="async"></a>
@@ -21712,7 +21723,10 @@ How the run reaches Chrome once the mapping holds:
   Chrome a new window through `open -na`, which brings Chrome forward
   once per profile, and the refocus afterwards is best effort, because
   since macOS 14 activation is a request the system may refuse. A
-  scheduled `cdp` pass pays that interrupt once per profile too.
+  scheduled `cdp` pass pays that interrupt once per profile too. That
+  tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
+  focus emulation, and a `cdp` run on a locked Mac clicks and types at
+  its usual pace.
 - Launch (`persistent`): the run launches Blowhorn's own Chrome from
   the automation directory, in a normal window placed off to the side
   (2500,60), never minimized and never hidden, with the previous app

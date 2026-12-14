@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.26103ab5f2fb2e792158cc205f6fd017.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f4053be58d9896d0c839f39b65626afd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -942,7 +942,10 @@ interrupts once per profile: opening Blowhorn's tab hands the running
 Chrome a new window through <code>open -na</code>, which brings Chrome forward
 once per profile, and the refocus afterwards is best effort, because
 since macOS 14 activation is a request the system may refuse. A
-scheduled <code>cdp</code> pass pays that interrupt once per profile too.</li>
+scheduled <code>cdp</code> pass pays that interrupt once per profile too. That
+tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
+focus emulation, and a <code>cdp</code> run on a locked Mac clicks and types at
+its usual pace.</li>
 <li>Launch (<code>persistent</code>): the run launches Blowhorn's own Chrome from
 the automation directory, in a normal window placed off to the side
 (2500,60), never minimized and never hidden, with the previous app
@@ -2234,7 +2237,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 13, 2026
+  Last modified December 14, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

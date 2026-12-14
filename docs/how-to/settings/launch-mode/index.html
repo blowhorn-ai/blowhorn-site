@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.26103ab5f2fb2e792158cc205f6fd017.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f4053be58d9896d0c839f39b65626afd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -856,6 +856,10 @@ the recorded port is listened on by the Chrome holding the tree (its
 which profile it is in, it hands Chrome a <code>--new-window</code> command line so the
 right profile opens the proof tab. That handoff is kept because the profile
 proof depends on it.</p>
+<p>That window is Blowhorn's own, so a locked screen or a sleeping display may
+cover it. Blowhorn keeps its tab visible to the page through Chrome's focus
+emulation, so a scheduled <code>cdp</code> run clicks and types at its usual pace while
+your Mac is locked.</p>
 <h3 id="section-3-keep-it-up-for-scheduled-jobs">3. Keep it up for scheduled jobs</h3><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1001,7 +1005,7 @@ argv, each job resolves its own driver.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026
+  Last modified December 14, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/launch-mode.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

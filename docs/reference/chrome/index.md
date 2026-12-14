@@ -223,7 +223,10 @@ How the run reaches Chrome once the mapping holds:
   Chrome a new window through `open -na`, which brings Chrome forward
   once per profile, and the refocus afterwards is best effort, because
   since macOS 14 activation is a request the system may refuse. A
-  scheduled `cdp` pass pays that interrupt once per profile too.
+  scheduled `cdp` pass pays that interrupt once per profile too. That
+  tab is Blowhorn's own, so Blowhorn keeps it visible to the page with
+  focus emulation, and a `cdp` run on a locked Mac clicks and types at
+  its usual pace.
 - Launch (`persistent`): the run launches Blowhorn's own Chrome from
   the automation directory, in a normal window placed off to the side
   (2500,60), never minimized and never hidden, with the previous app

@@ -52,7 +52,9 @@ fresh set of retries.
 If you have no routines yet, the screen offers "add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
 you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. Starter
+is connected to its profile; until then it says which connection to make. When
+Blowhorn can't read your connections, it says so instead and nothing can be ticked
+until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 

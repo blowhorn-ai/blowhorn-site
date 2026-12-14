@@ -76,7 +76,10 @@ list.
 
 Once Blowhorn sees the sign-in, it records it as the profile's account in your
 Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
-button opens the same steps for your own profile. The set-up steps hold only that
+button opens the same steps for your own profile. Home offers it only once Blowhorn has read
+your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
+social account is what's missing; while your accounts can't be read, Home offers no button
+rather than guess. The set-up steps hold only that
 guidance and **Open in Chrome**: they have no fields to fill in and never ask for a
 password. An account Blowhorn should sign in to for you with a stored
 username and password is set up from Terminal only (below).
