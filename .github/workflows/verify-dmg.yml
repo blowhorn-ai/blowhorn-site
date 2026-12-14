@@ -141,13 +141,18 @@ jobs:
       - name: Let LaunchServices start Chrome on the runner
         run: bash .github/scripts/build-dmg/prepare_chrome.sh
 
+      # A plain checkout build, not the product's check-host-target-build.mjs:
+      # that script asserts every crate is Fresh after a release's engine build,
+      # so on this runner, which builds no engine first, it compiles everything
+      # and then fails by design.
       - name: Build the checkout's Rust binaries the verify launches against
         run: |
           set -euo pipefail
           export PATH="$HOME/.cargo/bin:$PATH"
-          python3 .github/scripts/build-dmg/timed_run.py \
+          cd product
+          python3 "$GITHUB_WORKSPACE/.github/scripts/build-dmg/timed_run.py" \
             --label "checkout rust binaries" --timeout-minutes 30 --log "$RUNNER_TEMP/build-dmg/engine.log" \
-            -- node product/desktop/scripts/check-host-target-build.mjs --build --repo "$PWD/product"
+            -- tools/bin/xtask.sh build-engine --checkout
 
       - name: Verify the DMG (output withheld)
         env:

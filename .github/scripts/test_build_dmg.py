@@ -979,6 +979,18 @@ class BuildDmgEncryptedLogWorkflowTest(unittest.TestCase):
                 first_secret = min(i for i, step in enumerate(steps) if "secrets." in yaml.dump(step))
                 self.assertLess(names.index("Install age"), first_secret)
 
+    def test_both_mac_jobs_build_when_the_linux_gates_are_skipped_and_take_the_effort(self):
+        # Oracle: run 49240545375, an adhoc effort 1 build whose Mac job was skipped because the
+        # Linux gates it needs were skipped at that effort, so it built no DMG and still went green.
+        workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "build-dmg.yml").read_text())
+        for job_id, mode in (("build-mac-adhoc", "adhoc"), ("build-mac-signed", "developer-id")):
+            with self.subTest(job=job_id):
+                job = workflow["jobs"][job_id]
+                self.assertIn("linux-green", job["needs"])
+                self.assertEqual(job["if"], f"${{{{ !cancelled() && !failure() && needs.validate.outputs.mode == '{mode}' }}}}")
+                mac = next(step for step in job["steps"] if str(step.get("uses", "")).startswith("./.github/actions/build-dmg-mac"))
+                self.assertEqual(mac["with"]["effort"], "${{ needs.validate.outputs.effort }}")
+
     def test_the_import_step_deletes_the_passphrase_once_the_keychain_holds_the_identity(self):
         action = yaml.safe_load((ROOT / ".github" / "actions" / "build-dmg-mac" / "action.yml").read_text())
         steps = action["runs"]["steps"]
@@ -1276,6 +1288,14 @@ class VerifyDmgWorkflowTest(unittest.TestCase):
         self.assertEqual(uploads[0]["if"], "failure()")
         self.assertEqual(uploads[0]["with"]["path"], "${{ runner.temp }}/build-dmg-encrypted/*.age")
         self.assertEqual(uploads[0]["with"]["name"].replace("${{ github.run_attempt }}", "2"), encrypted_log.BUILD_DMG.artifact("adhoc", "2"))
+
+    def test_the_checkout_build_is_a_plain_build_not_the_release_fresh_check(self):
+        # Oracle: run 49240596632. check-host-target-build.mjs --build fails whenever a crate
+        # compiles, since a release runs it after the engine build; this job builds no engine first.
+        run = next(step["run"] for step in self.workflow["jobs"]["verify"]["steps"] if step.get("name") == "Build the checkout's Rust binaries the verify launches against")
+        self.assertIn("-- tools/bin/xtask.sh build-engine --checkout", run)
+        self.assertNotIn("check-host-target-build", run)
+        self.assertNotIn("--host-target", run)
 
     def test_the_verify_runs_privately_and_prints_only_focus_and_timing_lines(self):
         run = next(step["run"] for step in self.workflow["jobs"]["verify"]["steps"] if step.get("name") == "Verify the DMG (output withheld)")

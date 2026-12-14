@@ -197,7 +197,7 @@ is green skips the gates and goes from about 80 minutes to about 40.
 
 ### Release effort on the GitHub-hosted job
 
-The release script's effort level reaches the GitHub-hosted job as an optional `effort` (0, 1 or 2) in the `build-dmg`
+The release script's effort level reaches the GitHub-hosted job, signed or adhoc, as an optional `effort` (0, 1 or 2) in the `build-dmg`
 dispatch payload, or as the `effort` input of a manual dispatch (default 2). 2 runs the Linux gates (or reuses a
 green run), the DMG verification, the packaged smoke, the upgrade smoke and the onboarding walk. 1 (the older
 `skip_all_checks`) skips the Linux gates and the app launches and keeps the DMG verification. 0 also skips the DMG
