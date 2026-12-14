@@ -515,12 +515,13 @@ them, so a step can be rehearsed locally:
 
 | Target | Inputs | Does |
 |---|---|---|
-| `dmg-resolve` | `IN_VERSION`, `IN_URL`, `IN_ARCH`, `IN_DRAFT`, optional `IN_NOTES`, optional `IN_WINDOWS_RUN_ID`, `GITHUB_OUTPUT` | validates the inputs and writes `notes.md` |
+| `dmg-resolve` | `IN_VERSION`, `IN_URL`, `IN_ARCH`, `IN_DRAFT`, optional `IN_NOTES`, optional `IN_WINDOWS_RUN_ID`, optional `IN_DMG_RUN_ID`, `GITHUB_OUTPUT` | validates the inputs and writes `notes.md` |
 | `dmg-windows` | optional `WINDOWS_RUN_ID`, `VERSION`, `GH_TOKEN` (`actions: read`), `GH_REPO`, `PRODUCT_TOKEN` (read-only product token), optional `GITHUB_OUTPUT` | without a run id, nothing; with one, verifies the `build-windows.yml` run and stages its installer, `.sha256` and `Blowhorn-Preview.cer` in `dist/windows/` |
 | `dmg-download` | `DMG_URL`, optional `DMG_SOURCE_TOKEN` | downloads to `dist/source.dmg` over HTTPS only; the token goes only to GitHub hosts |
+| `dmg-cli` | optional `DMG_RUN_ID`, `VERSION`, `GH_TOKEN` (`actions: read`), `GH_REPO`, `PRODUCT_TOKEN`, optional `GITHUB_OUTPUT`, and `dist/source.dmg` | without a run id, nothing; with one, verifies the developer-id `build-dmg.yml` run against the downloaded DMG and stages its CLI tarball and `.sha256` in `dist/cli/` |
 | `dmg-package` | `VERSION`, `ARCH`, and the `notes.md` that `dmg-resolve` wrote | runs `check-dmg.sh`, names the versioned and `Blowhorn-mac.dmg` assets, writes `SHA256SUMS.txt`, moves `notes.md` into `dist/` |
 | `dmg-verify` | (macOS only, optional, not a publish-dmg.yml step) | `hdiutil verify`, `codesign`, `spctl` and `stapler validate` on each DMG in `dist/` |
-| `dmg-release` | `GH_TOKEN`, `GH_REPO`, `VERSION`, `PRERELEASE`, `DRAFT`, `GITHUB_SHA`, optional `GITHUB_STEP_SUMMARY`, optional `CLI_TARBALL_WAIT`, optional `CLI_TARBALL_POLL` | creates a draft with the DMG and SHA256SUMS, plus `dist/windows/` when staged, whose digests it reads back; when not staying a draft, a stable release waits for the CLI tarball and its .sha256, then publishes; refuses an existing tag |
+| `dmg-release` | `GH_TOKEN`, `GH_REPO`, `VERSION`, `PRERELEASE`, `DRAFT`, `GITHUB_SHA`, optional `GITHUB_STEP_SUMMARY`, optional `CLI_TARBALL_WAIT`, optional `CLI_TARBALL_POLL` | creates a draft with the DMG and SHA256SUMS, plus `dist/windows/` and `dist/cli/` when staged, whose digests it reads back; when not staying a draft, a stable release with no staged tarball waits for the CLI tarball and its .sha256, then publishes; refuses an existing tag |
 | `dmg-pin-download` | `VERSION`, `DRAFT`, `PRERELEASE`, `GH_TOKEN`, a master checkout that can push | after a public stable release, pushes `data/download.json` (with `windows` when the release carries the installer) and starts `site.yml`. On retry, starts `site.yml` for an existing pin if master has no successful or pending run |
 | `dmg-sync-docs` | `VERSION`, `DRAFT`, `GH_TOKEN` | after a public release, starts `sync-docs.yml` at `desktop-VERSION` |
 
