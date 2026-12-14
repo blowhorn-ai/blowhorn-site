@@ -385,6 +385,7 @@ run's inputs have the same names):
 | `draft` | no | `false` publishes; anything else (and absent) leaves a draft |
 | `notes` | no | Markdown put above the generated Download and SHA-256 sections |
 | `windows_run_id` | no | Id of the `build-windows.yml` run from step 2, as a string or a number. Absent or empty: Mac only |
+| `dmg_run_id` | no | Id of the developer-id `build-dmg.yml` run that built this DMG, as a string or a number. Its `blowhorn-cli-tarball` artifact (kept 1 day) is attached to the release, so no Mac is needed. Absent or empty: the publish waits `CLI_TARBALL_WAIT` (1800 s) for a tarball uploaded to the draft. A prerelease carries no tarball and ignores it |
 
 ```bash
 gh api repos/blowhorn-ai/blowhorn-site/dispatches \
@@ -393,7 +394,8 @@ gh api repos/blowhorn-ai/blowhorn-site/dispatches \
   -F 'client_payload[dmg_url]=https://api.github.com/repos/blowhorn-ai/blowhorn/releases/assets/<id>' \
   -F 'client_payload[arch]=universal' \
   -F 'client_payload[draft]=false' \
-  -f 'client_payload[windows_run_id]=<build-windows run id>'
+  -f 'client_payload[windows_run_id]=<build-windows run id>' \
+  -f 'client_payload[dmg_run_id]=<build-dmg run id>'
 ```
 
 **What the publish checks** (`make dmg-windows`, `.github/scripts/publish-dmg/windows.py`,
@@ -534,3 +536,20 @@ way (blowhorn-mcp publishes from its own repository,
 https://github.com/blowhorn-ai/blowhorn-mcp, with that repository's
 `publish.yml`): its steps are `npm-fetch`, `npm-verify`,
 `npm-publish` and `npm-confirm`, backed by `.github/scripts/publish-npm/`.
+
+**CLI tarball from the signed build** (`make dmg-cli`, `.github/scripts/publish-dmg/dmg_run.py`, in the
+`fetch` job after the DMG is downloaded). With `dmg_run_id`, the publish checks, and fails with nothing
+created unless all hold:
+
+- the run is this repository's `build-dmg.yml` and completed with `success`;
+- its run name names this version and the product commit that `desktop-vX.Y.Z` (or
+  `refs/releases/desktop-vX.Y.Z`) points at;
+- its `blowhorn-desktop-dmg` manifest is `developer-id`, names the same version and commit, and its
+  `sha256` equals the digest of the DMG just downloaded;
+- its `blowhorn-cli-tarball` artifact holds exactly `blowhorn-cli-X.Y.Z-macos-universal.tar.gz` and its
+  `.sha256`, and the `.sha256` matches the tarball.
+
+`release.sh` then attaches both files in the same `gh release create`, reads their digests back from the
+draft, and publishes without waiting. Both artifacts are kept 1 day: when one has expired the publish
+fails and says so; re-run `build-dmg.yml` in developer-id mode for the same ref and version and send the new
+run id.

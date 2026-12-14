@@ -109,7 +109,7 @@ include .github/build/Makefile.show-help.mk
 #   check              site-check, test-scripts and workflow-check.
 #   ci                 setup-ci, then every check site.yml and workflow-checks.yml run.
 #   dmg-check          Sanity-check a disk image: make dmg-check DMG=path/to/file.dmg
-#   dmg-resolve, dmg-windows, dmg-download, dmg-package, dmg-release,
+#   dmg-resolve, dmg-windows, dmg-download, dmg-cli, dmg-package, dmg-release,
 #   dmg-pin-download, dmg-sync-docs
 #                      The steps of publish-dmg.yml (see docs/distribution.md).
 #   dmg-verify         Optional local macOS check of a packaged DMG's
@@ -700,6 +700,10 @@ dmg-resolve:
 dmg-windows:
 	python3 .github/scripts/publish-dmg/windows.py
 
+## publish-dmg step 2b: with DMG_RUN_ID, verify that build-dmg.yml run (version, desktop-v tag commit, developer-id manifest matching the downloaded DMG, tarball sha256) and stage its CLI tarball and .sha256 in dist/cli/; without it, do nothing.
+dmg-cli:
+	python3 .github/scripts/publish-dmg/dmg_run.py
+
 ## publish-dmg step 2: download DMG_URL to dist/source.dmg over HTTPS (DMG_SOURCE_TOKEN only to GitHub hosts).
 dmg-download:
 	.github/scripts/publish-dmg/download.sh
@@ -835,6 +839,7 @@ clean:
 	dmg-resolve \
 	dmg-windows \
 	dmg-download \
+	dmg-cli \
 	dmg-package \
 	dmg-verify \
 	dmg-release \
