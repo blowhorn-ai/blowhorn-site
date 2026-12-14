@@ -28,6 +28,10 @@
     <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
     <link rel="icon" href="{{ "assets/brand/logo/blowhorn-favicon-32.svg" | relURL }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ "assets/brand/logo/blowhorn-apple-touch-icon-180.png" | relURL }}">
+    {{- /* Preload site.css's @font-face fonts (keep in step) so they load with the CSS, not after it. crossorigin avoids a double download. */ -}}
+    {{- range slice "BricolageGrotesque-Variable" "InstrumentSans-Regular" "InstrumentSans-Medium" "InstrumentSans-SemiBold" "JetBrainsMono-Regular" "JetBrainsMono-Medium" }}
+    <link rel="preload" href="{{ printf "assets/brand/fonts/%s.woff2" . | relURL }}" as="font" type="font/woff2" crossorigin>
+    {{- end }}
     {{- partial "brand-css.html" . }}
     {{- partial "analytics.html" . }}
     {{- if ne .Kind "404" }}
