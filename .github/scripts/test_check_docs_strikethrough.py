@@ -36,6 +36,16 @@ class Findings(unittest.TestCase):
         findings = check.findings_for_html(html, "upper.html")
         self.assertEqual(len(findings), 1)
 
+    def test_del_in_comment_passes(self):
+        html = "<main><!-- <del>example</del> --><p>~/Library</p></main>"
+        findings = check.findings_for_html(html, "comment.html")
+        self.assertEqual(findings, [])
+
+    def test_del_in_script_passes(self):
+        html = '<main><script type="application/json">{"x": "<del>"}</script></main>'
+        findings = check.findings_for_html(html, "script.html")
+        self.assertEqual(findings, [])
+
 
 class BuildDir(unittest.TestCase):
     def test_finds_only_docs_pages(self):

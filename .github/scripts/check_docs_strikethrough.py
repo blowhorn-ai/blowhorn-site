@@ -4,7 +4,8 @@
 Goldmark's strikethrough extension is off in hugo.toml (issue #1146). Before
 that, bare ~/ paths in the generated CLI reference paired as ~~ and rendered as
 <del>, hiding real paths from readers. This check scans the built docs pages
-and fails if any <del> tag appears, so a config change or a raw HTML tag cannot
+and fails if any <del> element appears, so a config change or a raw HTML tag
+cannot
 bring the bug back silently.
 
 Usage:
@@ -14,18 +15,35 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
-DEL_TAG = re.compile(r"<del(?:\s[^>]*)?>", re.IGNORECASE)
+
+class DelCounter(HTMLParser):
+    """Count real <del> start tags, ignoring comments and script text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.count = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "del":
+            self.count += 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "del":
+            self.count += 1
 
 
 def findings_for_html(html: str, label: str) -> list[str]:
-    """Return one failure per <del> tag in one HTML document."""
+    """Return one failure per <del> element in one HTML document."""
+    parser = DelCounter()
+    parser.feed(html)
+    parser.close()
     return [
         f"{label}: contains a <del> element; strikethrough must stay off in docs"
-        for _ in DEL_TAG.finditer(html)
+        for _ in range(parser.count)
     ]
 
 
