@@ -45,7 +45,8 @@ lint and the tests of the scripts that read a workflow file run in
      ([`check-site-contract.py`](../.github/scripts/check-site-contract.py)).
 4. On `master` only (a push or a manual run), `public/` is uploaded as
    `site-production-build`. Pull request checks do not upload this artifact.
-5. After the checks pass, the `deploy` job downloads that exact build and
+5. After the checks pass, the `deploy` job downloads that exact build,
+   [verifies its security files](security-headers.md#securitytxt), and
    publishes it to `gh-pages` with `peaceiris/actions-gh-pages`. The job has
    `contents: write`, sets `CNAME` to `blowhorn.ai`, and adds `.nojekyll`.
    `keep_files: true` preserves `pr-preview/` when production is updated.
