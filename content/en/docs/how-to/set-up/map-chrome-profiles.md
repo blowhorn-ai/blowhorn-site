@@ -284,7 +284,9 @@ blowhorn chrome map ada 'Profile 7' --for linkedin,slack  # Work: LinkedIn and S
 A run uses the Chrome profile mapped `--for` its platform; else the only one;
 else the one mapped with no `--for` (or `--default`). Otherwise it stops and
 names the command that chooses one. Naming a platform with `--for` moves it
-off the profile's other mappings on that computer. A
+off the profile's other mappings on that computer, and `--for` replaces
+the list: a platform the directory had and the new list leaves out is no longer
+chosen for it, which `chrome map` and its `--dry-run` name. A
 directory still held by a profile you have since deleted is released the
 moment you map another profile to it; the command says so.
 
