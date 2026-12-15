@@ -357,6 +357,10 @@ validate-html: site-build
 check-docs-headings:
 	python3 .github/scripts/check_docs_headings.py $(or $(HEADINGS_DIR),$(BUILD_DIR))
 
+## Fail if a built docs page contains a <del> element (strikethrough is off in hugo.toml; issue #1146).
+check-docs-strikethrough: site-build
+	python3 .github/scripts/check_docs_strikethrough.py $(BUILD_DIR)
+
 ## Build for production, then fail if a page, or a stylesheet or script it loads, requests another host.
 check-third-party: site-build
 	python3 .github/scripts/check-third-party.py $(BUILD_DIR)
@@ -421,7 +425,7 @@ check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
-site-check: check-schemas validate-html check-docs-headings check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image
+site-check: check-schemas validate-html check-docs-headings check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image
 
 ## Production build, then fail if any built page or script links to /releases/latest/download (an axi release can hold Latest; build download URLs from data/download.json).
 check-download-links: site-build
@@ -803,6 +807,7 @@ clean:
 	setup-ci \
 	validate-html \
 	check-docs-headings \
+	check-docs-strikethrough \
 	check-third-party \
 	check-security-headers \
 	check-urls \

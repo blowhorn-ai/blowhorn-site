@@ -75,6 +75,11 @@ renderSegments = ["public"]
 
 [markup]
   [markup.goldmark]
+    [markup.goldmark.extensions]
+      # Nothing on the site uses strikethrough. Bare ~/ paths in the generated CLI
+      # reference pair as ~~ and turn into <del> (issue #1146);
+      # check-docs-strikethrough fails the build if docs output contains <del>.
+      strikethrough = false
     # Straight quotes and three dots, as the hand-written pages always had.
     [markup.goldmark.extensions.typographer]
       disable = true
