@@ -151,8 +151,10 @@ reads its own profiles' rows from them until its first change, which
 starts its own copy from those rows alone.
 
 `blowhorn chrome profiles` lists every profile Chrome knows, with the
-directory name and the display identity. Chrome does not have to be
-running. `blowhorn chrome suggest` prints a proposed mapping for every
+directory name and the display identity, then any mapping on this computer
+whose directory Chrome no longer lists, marked missing with the exact
+`blowhorn chrome unmap` command that removes it; `--json` carries those
+under `stale_mappings`. Chrome does not have to be running. `blowhorn chrome suggest` prints a proposed mapping for every
 Blowhorn profile your account knows. `blowhorn chrome map <profile>
 <directory>` writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. `blowhorn chrome unmap
@@ -1162,7 +1164,7 @@ never treated as permission to post. The discovery card reads
 expiry is ahead reads "Signed in", with "as `<signed_in_as>`" when the
 session names the account and "Saved login for `<username>`" beside it
 otherwise. One that has no expiry, or has passed it since the survey,
-reads "Session found, may be expired." A sign-in whose cookie file
+reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
 in Chrome.", never "Not found yet". The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
