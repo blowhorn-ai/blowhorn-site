@@ -54,6 +54,18 @@ is signed in included, 4 to 12 seconds apart before the run's pace. Reading stop
 page, asks for a human check, or answers 403 or 429. Removed and deleted posts
 are never returned.
 
+### Subreddits you have joined
+
+`blowhorn communities --platform reddit --profile <name>` lists the subreddits
+your Reddit account has joined, from a list kept on your computer, and opens no
+browser. `--refresh` reads the list again from Reddit's own joined-subreddits
+page in the same Chrome profile and keeps it. That read loads up to 5 pages of
+100, counts against the same 50 pages a day, and needs `defaults.reddit_reading`
+on. It is never run on a timer, so the list changes only when you ask. A list
+read as a different Reddit account than the profile's is never shown, and a
+failed or held refresh leaves the kept list as it was. The list says when it was
+read, and when Reddit had more joined subreddits than one read holds.
+
 ## Related
 
 - [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/) - turn reading on and search.

@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.adb0549627468881d4909d3019fe5117907961ebe0b5f8bda6dd220dd3d27dbf.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -291,7 +291,7 @@
     <div class="td-sidebar-row"><a href="/pr-preview/pr-1114/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1114docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1114docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-pr-previewpr-1114docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts-li">
-    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishpost-content-li">
     <a href="/pr-preview/pr-1114/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishmanage-the-content-worksheet-li">
@@ -487,6 +487,8 @@
     <a href="/pr-preview/pr-1114/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicomment-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicommunities-li">
+    <a href="/pr-preview/pr-1114/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferencecliconfig-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicontent-li">
@@ -963,21 +965,19 @@ refused:</p>
 is used for <code>Short</code> and <code>Community</code>, and for any other non-YouTube
 platform.</p>
 <h2 id="approval">Approval</h2><p><code>Approved?</code> is the gate, and <code>draft</code> is what an unapproved activity reads
-as. Who may set it is a policy - approval mode, <code>defaults.approval.mode</code>
-(see <a href="/pr-preview/pr-1114/docs/reference/configuration/#approval-mode">Configuration</a>). Approval mode is a
-Team plan feature: until your plan includes approval before publishing,
-the mode is <code>off</code> whatever it is set to, and whoever writes an activity
-sets its <code>Approved?</code>. Activities that already wait stay waiting until a
-person approves them. With <code>agent</code> or <code>all</code> in force, a
-held caller's activity is stored with <code>Approved?</code> unset whatever its
-payload asked, and waits like any other draft. A run never picks it up:
+as. Whoever writes an activity sets its <code>Approved?</code>, except on a plan that
+includes approval before publishing (a Team plan feature no plan includes
+yet). There, an account that does not hold the Decide Content Item
+Approvals permission has its activities stored with <code>Approved?</code> unset,
+whatever the payload asked (see <a href="/pr-preview/pr-1114/docs/reference/configuration/#approval-before-publishing">Approval before
+publishing</a>). A held activity
+waits like any other draft. A run never picks it up:
 <code>get_posts_to_process</code> reads <code>yes</code> and <code>true</code> as approved and everything
 else - <code>no</code>, blank, anything - as not approved.</p>
-<p><code>blowhorn content approve &lt;activity&gt;</code> is the person's door: it sets
-<code>Approved?</code> and writes the <code>Approved by</code> record. The desktop app's
-Content screen runs the same verb from the approve control beside a
-waiting activity - the app's calls run as the person at it, so the
-record is the same either way. The record names the approver's signed-in
+<p><code>blowhorn content approve &lt;activity&gt;</code> sets <code>Approved?</code> and writes the
+<code>Approved by</code> record. The desktop app's Content screen runs the same
+verb from the approve control beside a waiting activity, so the record is
+the same either way. The record names the approver's signed-in
 identity from the cloud session cache when there is one, else the local
 user name, with the time. The desktop app shows an email there as the
 display name of the profile whose person has that email, and shows no name
@@ -985,17 +985,18 @@ when no profile matches; the stored record is unchanged.</p>
 <p>The record is a record, not a claim: no payload
 can set it, editing an approved activity keeps it, un-approving an
 activity clears it, and approving an already-approved or missing activity
-is refused. An agent-signalled caller is refused by the command itself,
-in every mode: approval is a person's act.</p>
+is refused. On a plan that includes approval before publishing, so is an
+account that does not hold the permission.</p>
 <h3 id="two-gates">Two gates</h3><p>An activity is posted only when both of these say yes:</p>
 <ol>
 <li><strong>Marked ready.</strong> Its <code>Approved?</code> is <code>yes</code> (what <code>content approve</code> and
 the approve control set). An activity that is not is a <code>draft</code>.</li>
 <li><strong>Not held for approval.</strong> Your Blowhorn account holds an activity for
 approval when it was written under a policy that requires approval -
-for example, an AI app's write when your plan includes approval before
-publishing. Until someone with the right to decide approves it (in the
-desktop app's <strong>Held for approval</strong> list, or with <code>blowhorn approvals approve</code>; see <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a>),
+for example, a write by anyone without the Decide Content Item
+Approvals permission, an AI app included, when your plan includes
+approval before publishing. Until someone with the right to decide approves it (in the
+desktop app's <strong>Held for approval</strong> list, or with <code>blowhorn approvals approve</code>; see <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>),
 a marked-ready activity reads as <code>held</code> and no run picks it up.
 Approving lifts the hold only: a draft stays a draft. An
 activity your account never held, and any activity read from an
@@ -1072,7 +1073,7 @@ retry nor a drop is a run's to decide: the run records, you decide.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 13, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/content-queue.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1205,7 +1206,7 @@ retry nor a drop is a run's to decide: the run records, you decide.</p>
     <div id="pagefind-search-container" class="pagefind-modal__body"></div>
   </div>
 </div>
-<script src="/pr-preview/pr-1114/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+<script src="/pr-preview/pr-1114/js/pagefind-search.min.aa25b0e310f74e8f66712b4e7f7b2e2721a19ed26944caf1e768c91a4d0a1452.js" defer></script>
 
   </body>
 </html>

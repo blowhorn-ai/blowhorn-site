@@ -14,7 +14,7 @@ Open **Activity** in the rail and switch to its **Routines** view. It opens on a
 day in the month opens that day, and the day view becomes the one it
 remembers.
 
-To add one, press the round **+** button in the lower right (or ⌘N) and under When to
+To add one, press the round **+** button in the lower right (or ⌘N, Ctrl+N on Windows) and under When to
 march choose **Repeat it?** and a standing order, or click a free time in the day or
 week calendar to start one at that time. A standing order opens the routine editor on
 the profiles you picked, and runs on one platform, so pick only one under Dispatch to.

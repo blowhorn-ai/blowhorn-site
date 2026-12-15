@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.adb0549627468881d4909d3019fe5117907961ebe0b5f8bda6dd220dd3d27dbf.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -291,7 +291,7 @@
     <div class="td-sidebar-row"><a href="/pr-preview/pr-1114/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1114docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1114docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-pr-previewpr-1114docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts-li">
-    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishpost-content-li">
     <a href="/pr-preview/pr-1114/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishmanage-the-content-worksheet-li">
@@ -487,6 +487,8 @@
     <a href="/pr-preview/pr-1114/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicomment-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicommunities-li">
+    <a href="/pr-preview/pr-1114/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferencecliconfig-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicontent-li">
@@ -717,7 +719,7 @@
     <li><a href="#what-the-server-tells-the-assistant">What the server tells the assistant</a></li>
     <li><a href="#dry-run-first-confirm-to-act">Dry run first, confirm to act</a></li>
     <li><a href="#some-tools-stay-out-of-reach">Some tools stay out of reach</a></li>
-    <li><a href="#approvals-stay-with-a-person">Approvals stay with a person</a></li>
+    <li><a href="#approval-follows-the-accounts-permission">Approval follows the account's permission</a></li>
     <li><a href="#secrets-stay-out-of-the-conversation">Secrets stay out of the conversation</a></li>
     <li><a href="#the-hosted-server">The hosted server</a></li>
     <li><a href="#related">Related</a></li>
@@ -789,27 +791,25 @@ settings in your client's config. Each tool is named on its own, so
 opening one never opens the rest, and a name that is not a hidden
 tool stops the server at startup instead of being quietly ignored. An
 opted-in tool is still a dry run until the call confirms it.</p>
-<h2 id="approvals-stay-with-a-person">Approvals stay with a person</h2><p>The server marks every call it runs as an agent's
-(<code>BLOWHORN_ACTOR=agent</code>), whatever its own environment says. Setting
-<code>BLOWHORN_ACTOR=human</code> in a client's config does not change that: the
-server ignores it and says so when it starts, so no config can make an
-assistant look like a person. Blowhorn's approval mode reads that mark.
-Approval mode is a Team plan feature: on a plan that includes approval
-before publishing, under approval mode <code>agent</code> or <code>all</code>, what an
-assistant queues waits for a person, and its ad-hoc actions are held the
-same way. No plan includes it yet, so for now the mode is <code>off</code>.</p>
-<p>Approving is a person's act. The approve command refuses an agent
-caller in every mode, so an assistant can queue work but cannot
-approve it. On this server, <code>confirm</code> is the assistant's go-ahead for
-a single call. It is not your approval in the app. If you want to see
-every post before it goes out, use the approval mode and the queue on a
-plan that includes it, not a confirmed call.</p>
-<p>Under approval mode <code>off</code>, which is every run's mode until your plan
-includes approval before publishing, no approval step holds a ready
-item. An assistant's confirmed writes keep the approval it sets (an
-item stays a draft unless marked ready), and a confirmed action
-publishes. Until then, leave calls unconfirmed (they run as dry runs)
-and confirm only what you have read.</p>
+<h2 id="approval-follows-the-accounts-permission">Approval follows the account's permission</h2><p>The local server runs every call with the Blowhorn account signed in on
+your computer. An assistant can do what that account can do, and
+Blowhorn does not try to tell an assistant from a person: a mark on a
+call is only a claim, and whoever sets up the call could change it. A
+permission is checked against your account, so it holds whoever is
+asking.</p>
+<p>That is how approval before publishing works, on a Team plan that
+includes it. An account without the Decide Content Item Approvals
+permission has what it queues held, cannot approve it, and cannot
+publish around the queue. An account with the permission is not held,
+and neither is an assistant using it. To have an assistant's posts wait
+for you, sign the assistant's computer in to an account that does not
+hold the permission.</p>
+<p>No plan includes the feature yet, so for now nothing is held. An
+assistant's confirmed writes keep the approval it sets (an item stays a
+draft unless marked ready), a confirmed approval approves, and a
+confirmed action publishes. On this server, <code>confirm</code> is the go-ahead
+for a single call. Leave calls unconfirmed (they run as dry runs) and
+confirm only what you have read.</p>
 <h2 id="secrets-stay-out-of-the-conversation">Secrets stay out of the conversation</h2><p>The assistant never needs your platform credentials. The commands
 read them the way they always do, from your Blowhorn account
 and your computer. On the way back, the server replaces any value
@@ -855,20 +855,23 @@ before a result leaves.</p>
 </li>
 <li>
 <p><strong>Two gates decide what posts.</strong> Your desktop app posts an item only
-when it is marked ready and nothing holds it for approval. Whether an
-AI app's write is held follows your plan: approval before publishing
-is a plan feature (see <a href="https://blowhorn.ai/pricing">Pricing</a>), and
-no plan includes it yet. Until your plan includes it, an AI app's
-write is never held, so an item it marks ready is posted on your own
-schedule and one it leaves unmarked waits as a draft for you. Once
-your plan includes it, everything an AI app writes is held until a
-person approves it in the app's <strong>Held for approval</strong> list, even when
-the app marked it ready.</p>
-<p>The app also cannot then arm a schedule
-that acts on a platform by itself (a follow, an invitation, a
-connection request, an acceptance, a comment that carries its
+when it is marked ready and nothing holds it for approval. Whether a
+write is held follows your plan and the writer's permissions, never
+whether a person or an AI app made it. Approval before publishing is a
+plan feature (see <a href="https://blowhorn.ai/pricing">Pricing</a>), and no plan
+includes it yet. Until your plan includes it, no write is held for
+lack of a permission, so an item an AI app marks ready is posted on
+your own schedule and one it leaves unmarked waits as a draft for you.
+Once your plan includes it, a write by anyone without the <strong>Decide
+Content Item Approvals</strong> permission is held until someone who has it
+approves it in the app's <strong>Held for approval</strong> list, even when the
+item is marked ready. An AI app's connection never carries that
+permission, so everything an AI app writes is held.</p>
+<p>Anyone without that permission, an AI app included, also cannot then
+arm a schedule that acts on a platform by itself (a follow, an
+invitation, a connection request, an acceptance, a comment that carries its
 message, or a post set to amplify), except as a dry run. See
-<a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a>.</p>
+<a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>.</p>
 </li>
 <li>
 <p><strong>Sensitive writes are labeled.</strong> Taking an item back out of the
@@ -883,9 +886,12 @@ need a Blowhorn plan. Without one, the call is refused with
 lacks and that an organization admin or owner can change it.</p>
 </li>
 <li>
-<p><strong>Limits hold every AI app.</strong> Each organization has a daily cap on
-items and another on schedules created by AI apps (the reference
-lists the <a href="/pr-preview/pr-1114/docs/reference/mcp-server/#status-handling">tool error each answers</a>). An edit must name
+<p><strong>Limits hold every writer.</strong> Your plan sets how many items and how
+many schedules your organization may create each day (UTC). Each
+count takes in everything the organization created that day, by a
+person, the desktop app or an AI app, so an AI app cannot use more
+than the plan allows (the reference lists the
+<a href="/pr-preview/pr-1114/docs/reference/mcp-server/#status-handling">tool error each answers</a>). An edit must name
 the version it read (<code>expectedFingerprint</code> or <code>expectedUpdatedAt</code>), so
 a stale edit changes nothing, and a retry with the same
 <code>idempotencyKey</code> creates nothing twice.</p>
@@ -911,7 +917,7 @@ end to end</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/mcp-and-safety.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -948,7 +954,7 @@ end to end</li>
     <li><a href="#what-the-server-tells-the-assistant">What the server tells the assistant</a></li>
     <li><a href="#dry-run-first-confirm-to-act">Dry run first, confirm to act</a></li>
     <li><a href="#some-tools-stay-out-of-reach">Some tools stay out of reach</a></li>
-    <li><a href="#approvals-stay-with-a-person">Approvals stay with a person</a></li>
+    <li><a href="#approval-follows-the-accounts-permission">Approval follows the account's permission</a></li>
     <li><a href="#secrets-stay-out-of-the-conversation">Secrets stay out of the conversation</a></li>
     <li><a href="#the-hosted-server">The hosted server</a></li>
     <li><a href="#related">Related</a></li>
@@ -1041,7 +1047,7 @@ end to end</li>
     <div id="pagefind-search-container" class="pagefind-modal__body"></div>
   </div>
 </div>
-<script src="/pr-preview/pr-1114/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+<script src="/pr-preview/pr-1114/js/pagefind-search.min.aa25b0e310f74e8f66712b4e7f7b2e2721a19ed26944caf1e768c91a4d0a1452.js" defer></script>
 
   </body>
 </html>

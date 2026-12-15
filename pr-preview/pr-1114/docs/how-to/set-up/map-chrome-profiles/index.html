@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.adb0549627468881d4909d3019fe5117907961ebe0b5f8bda6dd220dd3d27dbf.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -291,7 +291,7 @@
     <div class="td-sidebar-row"><a href="/pr-preview/pr-1114/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1114docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1114docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-pr-previewpr-1114docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts-li">
-    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishpost-content-li">
     <a href="/pr-preview/pr-1114/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishmanage-the-content-worksheet-li">
@@ -487,6 +487,8 @@
     <a href="/pr-preview/pr-1114/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicomment-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicommunities-li">
+    <a href="/pr-preview/pr-1114/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferencecliconfig-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicontent-li">
@@ -818,7 +820,11 @@ The next time you open Confirm troops, those activities start unchecked.</p>
 <p>A row says &quot;Signed in&quot; only while the site's login cookie in that Chrome
 profile has not expired, and &quot;Signed in as&quot; only when the session itself
 names the account. &quot;Saved login for&quot; is a username saved in that profile,
-which may not be the account signed in now.</p>
+which may not be the account signed in now. &quot;Couldn't read the sign-in in
+Chrome.&quot; means Blowhorn could not open that profile's cookie file, so it does
+not know whether the profile is signed in; wait a moment and choose
+<strong>Discover</strong> again. Nothing about that sign-in is saved to your Blowhorn account
+until it can be read.</p>
 <p>Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
 (Bluesky) or a token (GitHub). Paste it and choose <strong>Check</strong>: Blowhorn
@@ -906,6 +912,14 @@ Chrome does not have to be running.</li>
 Chrome silently creates a new, empty profile for any directory name it does
 not know, so <code>blowhorn chrome map</code> refuses a directory that is not in this
 list rather than recording it.</p>
+<p>A mapping whose directory Chrome no longer lists - after you switch Chrome
+data directories, or delete a Chrome profile - is named after the list as a
+stale mapping, with the profile and platforms it belongs to and the exact
+<code>blowhorn chrome unmap &lt;profile&gt; &quot;&lt;directory&gt;&quot;</code> command that removes it.
+Nothing is removed silently: a run that would use a stale mapping refuses by
+name, names the mappings that still hold, and gives that unmap command, so
+clearing one stale mapping never needs <code>--replace</code> and never drops the
+mappings that still hold.</p>
 <h2 id="let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1029,7 +1043,9 @@ which is how you confirm a profile after Chrome's name or account changed.</p>
 <p>A run uses the Chrome profile mapped <code>--for</code> its platform; else the only one;
 else the one mapped with no <code>--for</code> (or <code>--default</code>). Otherwise it stops and
 names the command that chooses one. Naming a platform with <code>--for</code> moves it
-off the profile's other mappings on that computer. A
+off the profile's other mappings on that computer, and <code>--for</code> replaces
+the list: a platform the directory had and the new list leaves out is no longer
+chosen for it, which <code>chrome map</code> and its <code>--dry-run</code> name. A
 directory still held by a profile you have since deleted is released the
 moment you map another profile to it; the command says so.</p>
 <h2 id="check-the-mappings">Check the mappings</h2><figure class="term term-prompt" data-lang="bash">
@@ -1082,7 +1098,7 @@ identity no longer holds, why:</p>
     <tr>
       <td><span class="table-key"><code>Profile 5 (missing)</code></span></td>
       <td class="table-desc">Chrome no longer has that directory</td>
-      <td class="table-desc"><code>blowhorn chrome profiles</code>, then map the profile again</td>
+      <td class="table-desc"><code>blowhorn chrome profiles</code> names it as a stale mapping with its exact <code>blowhorn chrome unmap</code> command; remove it, or map the profile to a directory Chrome still lists</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>Profile 5 (unknown)</code></span></td>
@@ -1203,7 +1219,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1339,7 +1355,7 @@ lets a profile post nowhere.</li>
     <div id="pagefind-search-container" class="pagefind-modal__body"></div>
   </div>
 </div>
-<script src="/pr-preview/pr-1114/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+<script src="/pr-preview/pr-1114/js/pagefind-search.min.aa25b0e310f74e8f66712b4e7f7b2e2721a19ed26944caf1e768c91a4d0a1452.js" defer></script>
 
   </body>
 </html>

@@ -151,8 +151,10 @@ reads its own profiles' rows from them until its first change, which
 starts its own copy from those rows alone.
 
 `blowhorn chrome profiles` lists every profile Chrome knows, with the
-directory name and the display identity. Chrome does not have to be
-running. `blowhorn chrome suggest` prints a proposed mapping for every
+directory name and the display identity, then any mapping on this computer
+whose directory Chrome no longer lists, marked missing with the exact
+`blowhorn chrome unmap` command that removes it; `--json` carries those
+under `stale_mappings`. Chrome does not have to be running. `blowhorn chrome suggest` prints a proposed mapping for every
 Blowhorn profile your account knows. `blowhorn chrome map <profile>
 <directory>` writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. `blowhorn chrome unmap
@@ -1102,10 +1104,15 @@ It reads only this allowlist, and nothing else in Chrome's directory:
   into memory and read there: Chrome's lock on them is never taken and
   nothing in the folder is written.
 
-No history, no other storage entry, no other profile file. A database
-Chrome has locked or that does not parse reads as "not found", never as
-an error. A locked SQLite database is waited on for one second at
-most. The Local Storage files are never locked and never waited on:
+No history, no other storage entry, no other profile file. A missing
+database reads as "not found", never as an error. A `Cookies` file that
+is there but cannot be read - Chrome has it locked, it cannot be opened,
+or it does not parse - is never read as signed out: each platform whose
+sign-in is a cookie carries `session_unread: true` beside
+`signed_in: false`, the text form says "sign-in not read", and
+discovery records nothing about those sign-ins in your Blowhorn account.
+`session_unread` is absent when the sign-in was read. A locked SQLite
+database is waited on for one second at most. The Local Storage files are never locked and never waited on:
 they are copied into memory, and if the storage changes while it is
 copied it is read once more, then reads as "not found". Profiles are read a
 few at a time, so a computer with many Chrome profiles does not wait
@@ -1157,7 +1164,9 @@ never treated as permission to post. The discovery card reads
 expiry is ahead reads "Signed in", with "as `<signed_in_as>`" when the
 session names the account and "Saved login for `<username>`" beside it
 otherwise. One that has no expiry, or has passed it since the survey,
-reads "Session found, may be expired." The expiry is not yet stored
+reads only "Session found", never signed in. A sign-in whose cookie file
+could not be read (`session_unread`) reads "Couldn't read the sign-in
+in Chrome.", never "Not found yet". The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.
 
@@ -1172,7 +1181,9 @@ picks this Chrome profile for:
   to the profile, or reuses the one it already maps;
 - a sign-in that ended marks that account `disconnected`. Nothing is
   deleted or unmapped;
-- an account the profile turned off (`ignored`) is left as it is.
+- an account the profile turned off (`ignored`) is left as it is;
+- a sign-in that could not be read (`session_unread`) records nothing:
+  the account stays as it was, `connected` included.
 
 `--json` lists what was recorded in `accounts` (`profile`, `platform`,
 `outcome` - `created`, `reconnected`, `disconnected`, `unchanged` or
@@ -1214,7 +1225,8 @@ naming the directory when `session` is set; `GH_TOKEN`; `BLUESKY_HANDLE`
 with `BLUESKY_APP_PASSWORD`), never in a file on this computer; then write
 the mapping with `chrome map`'s own checks; then record each attached
 platform's username as the profile's account there; then record the
-attached LinkedIn, X and Reddit sign-ins, as `chrome discover` does. Both
+attached LinkedIn, X and Reddit sign-ins, as `chrome discover` does, and,
+as there, nothing for a sign-in whose cookie file could not be read. Both
 land in each result's `accounts`. A LinkedIn sign-in with no saved
 username still becomes the account, and `session` alone writes
 `LI_CHROME_SESSION` with no `LI_USERNAME`; any other username platform

@@ -40,7 +40,7 @@
     <link rel="icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/pr-preview/pr-1114/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link href="/pr-preview/pr-1114/scss/main.css" rel="stylesheet">
 
-<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.d8262e3df98a458ae81412268c702b10ac5a8d7feda835e050a484e31fd57f20.css">
+<link rel="stylesheet" href="/pr-preview/pr-1114/css/site.min.adb0549627468881d4909d3019fe5117907961ebe0b5f8bda6dd220dd3d27dbf.css">
 
     <script src="/pr-preview/pr-1114/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js"></script>
     <script src="/pr-preview/pr-1114/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js"></script>
@@ -291,7 +291,7 @@
     <div class="td-sidebar-row"><a href="/pr-preview/pr-1114/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-pr-previewpr-1114docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-pr-previewpr-1114docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-pr-previewpr-1114docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts-li">
-    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/pr-preview/pr-1114/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishpost-content-li">
     <a href="/pr-preview/pr-1114/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docshow-topublishmanage-the-content-worksheet-li">
@@ -487,6 +487,8 @@
     <a href="/pr-preview/pr-1114/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicomment-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicommunities-li">
+    <a href="/pr-preview/pr-1114/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferencecliconfig-li">
     <a href="/pr-preview/pr-1114/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-pr-previewpr-1114docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-pr-previewpr-1114docsreferenceclicontent-li">
@@ -881,8 +883,10 @@ before Blowhorn kept them this way stay where they were: each organization
 reads its own profiles' rows from them until its first change, which
 starts its own copy from those rows alone.</p>
 <p><code>blowhorn chrome profiles</code> lists every profile Chrome knows, with the
-directory name and the display identity. Chrome does not have to be
-running. <code>blowhorn chrome suggest</code> prints a proposed mapping for every
+directory name and the display identity, then any mapping on this computer
+whose directory Chrome no longer lists, marked missing with the exact
+<code>blowhorn chrome unmap</code> command that removes it; <code>--json</code> carries those
+under <code>stale_mappings</code>. Chrome does not have to be running. <code>blowhorn chrome suggest</code> prints a proposed mapping for every
 Blowhorn profile your account knows. <code>blowhorn chrome map &lt;profile&gt; &lt;directory&gt;</code> writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. <code>blowhorn chrome unmap &lt;profile&gt;</code> removes one mapping. A mapping is identity, never
 permission: it says where the run acts, not what it may do, and there
@@ -1931,10 +1935,15 @@ them, and puts no token in <code>--json</code>. The storage files are copied
 into memory and read there: Chrome's lock on them is never taken and
 nothing in the folder is written.</li>
 </ul>
-<p>No history, no other storage entry, no other profile file. A database
-Chrome has locked or that does not parse reads as &quot;not found&quot;, never as
-an error. A locked SQLite database is waited on for one second at
-most. The Local Storage files are never locked and never waited on:
+<p>No history, no other storage entry, no other profile file. A missing
+database reads as &quot;not found&quot;, never as an error. A <code>Cookies</code> file that
+is there but cannot be read - Chrome has it locked, it cannot be opened,
+or it does not parse - is never read as signed out: each platform whose
+sign-in is a cookie carries <code>session_unread: true</code> beside
+<code>signed_in: false</code>, the text form says &quot;sign-in not read&quot;, and
+discovery records nothing about those sign-ins in your Blowhorn account.
+<code>session_unread</code> is absent when the sign-in was read. A locked SQLite
+database is waited on for one second at most. The Local Storage files are never locked and never waited on:
 they are copied into memory, and if the storage changes while it is
 copied it is read once more, then reads as &quot;not found&quot;. Profiles are read a
 few at a time, so a computer with many Chrome profiles does not wait
@@ -2006,7 +2015,9 @@ never treated as permission to post. The discovery card reads
 expiry is ahead reads &quot;Signed in&quot;, with &quot;as <code>&lt;signed_in_as&gt;</code>&quot; when the
 session names the account and &quot;Saved login for <code>&lt;username&gt;</code>&quot; beside it
 otherwise. One that has no expiry, or has passed it since the survey,
-reads &quot;Session found, may be expired.&quot; The expiry is not yet stored
+reads only &quot;Session found&quot;, never signed in. A sign-in whose cookie file
+could not be read (<code>session_unread</code>) reads &quot;Couldn't read the sign-in
+in Chrome.&quot;, never &quot;Not found yet&quot;. The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.</p>
 <p>For LinkedIn, X and Reddit the account is the browser sign-in, so
@@ -2020,7 +2031,9 @@ connection of that kind, <code>connected</code>, with no credential) and maps it
 to the profile, or reuses the one it already maps;</li>
 <li>a sign-in that ended marks that account <code>disconnected</code>. Nothing is
 deleted or unmapped;</li>
-<li>an account the profile turned off (<code>ignored</code>) is left as it is.</li>
+<li>an account the profile turned off (<code>ignored</code>) is left as it is;</li>
+<li>a sign-in that could not be read (<code>session_unread</code>) records nothing:
+the account stays as it was, <code>connected</code> included.</li>
 </ul>
 <p><code>--json</code> lists what was recorded in <code>accounts</code> (<code>profile</code>, <code>platform</code>,
 <code>outcome</code> - <code>created</code>, <code>reconnected</code>, <code>disconnected</code>, <code>unchanged</code> or
@@ -2075,7 +2088,8 @@ naming the directory when <code>session</code> is set; <code>GH_TOKEN</code>; <c
 with <code>BLUESKY_APP_PASSWORD</code>), never in a file on this computer; then write
 the mapping with <code>chrome map</code>'s own checks; then record each attached
 platform's username as the profile's account there; then record the
-attached LinkedIn, X and Reddit sign-ins, as <code>chrome discover</code> does. Both
+attached LinkedIn, X and Reddit sign-ins, as <code>chrome discover</code> does, and,
+as there, nothing for a sign-in whose cookie file could not be read. Both
 land in each result's <code>accounts</code>. A LinkedIn sign-in with no saved
 username still becomes the account, and <code>session</code> alone writes
 <code>LI_CHROME_SESSION</code> with no <code>LI_USERNAME</code>; any other username platform
@@ -2256,7 +2270,7 @@ can run side by side. See <a href="/pr-preview/pr-1114/docs/explanation/youre-in
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -2419,7 +2433,7 @@ can run side by side. See <a href="/pr-preview/pr-1114/docs/explanation/youre-in
     <div id="pagefind-search-container" class="pagefind-modal__body"></div>
   </div>
 </div>
-<script src="/pr-preview/pr-1114/js/pagefind-search.min.cdfa592c0e9f6ccfc38627d1202a85bcc87de961bdf7e8b10ea8a521ed3f4fc0.js" defer></script>
+<script src="/pr-preview/pr-1114/js/pagefind-search.min.aa25b0e310f74e8f66712b4e7f7b2e2721a19ed26944caf1e768c91a4d0a1452.js" defer></script>
 
   </body>
 </html>
