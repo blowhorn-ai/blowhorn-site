@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.0c46690c9d202c1e4ca4cb077e883c3f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.458486af468fd3cae5769d65a53f38a7.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1932,10 +1932,15 @@ them, and puts no token in <code>--json</code>. The storage files are copied
 into memory and read there: Chrome's lock on them is never taken and
 nothing in the folder is written.</li>
 </ul>
-<p>No history, no other storage entry, no other profile file. A database
-Chrome has locked or that does not parse reads as &quot;not found&quot;, never as
-an error. A locked SQLite database is waited on for one second at
-most. The Local Storage files are never locked and never waited on:
+<p>No history, no other storage entry, no other profile file. A missing
+database reads as &quot;not found&quot;, never as an error. A <code>Cookies</code> file that
+is there but cannot be read - Chrome has it locked, it cannot be opened,
+or it does not parse - is never read as signed out: each platform whose
+sign-in is a cookie carries <code>session_unread: true</code> beside
+<code>signed_in: false</code>, the text form says &quot;sign-in not read&quot;, and
+discovery records nothing about those sign-ins in your Blowhorn account.
+<code>session_unread</code> is absent when the sign-in was read. A locked SQLite
+database is waited on for one second at most. The Local Storage files are never locked and never waited on:
 they are copied into memory, and if the storage changes while it is
 copied it is read once more, then reads as &quot;not found&quot;. Profiles are read a
 few at a time, so a computer with many Chrome profiles does not wait
@@ -2007,7 +2012,9 @@ never treated as permission to post. The discovery card reads
 expiry is ahead reads &quot;Signed in&quot;, with &quot;as <code>&lt;signed_in_as&gt;</code>&quot; when the
 session names the account and &quot;Saved login for <code>&lt;username&gt;</code>&quot; beside it
 otherwise. One that has no expiry, or has passed it since the survey,
-reads &quot;Session found, may be expired.&quot; The expiry is not yet stored
+reads &quot;Session found, may be expired.&quot; A sign-in whose cookie file
+could not be read (<code>session_unread</code>) reads &quot;Couldn't read the sign-in
+in Chrome.&quot;, never &quot;Not found yet&quot;. The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.</p>
 <p>For LinkedIn, X and Reddit the account is the browser sign-in, so
@@ -2021,7 +2028,9 @@ connection of that kind, <code>connected</code>, with no credential) and maps it
 to the profile, or reuses the one it already maps;</li>
 <li>a sign-in that ended marks that account <code>disconnected</code>. Nothing is
 deleted or unmapped;</li>
-<li>an account the profile turned off (<code>ignored</code>) is left as it is.</li>
+<li>an account the profile turned off (<code>ignored</code>) is left as it is;</li>
+<li>a sign-in that could not be read (<code>session_unread</code>) records nothing:
+the account stays as it was, <code>connected</code> included.</li>
 </ul>
 <p><code>--json</code> lists what was recorded in <code>accounts</code> (<code>profile</code>, <code>platform</code>,
 <code>outcome</code> - <code>created</code>, <code>reconnected</code>, <code>disconnected</code>, <code>unchanged</code> or
@@ -2076,7 +2085,8 @@ naming the directory when <code>session</code> is set; <code>GH_TOKEN</code>; <c
 with <code>BLUESKY_APP_PASSWORD</code>), never in a file on this computer; then write
 the mapping with <code>chrome map</code>'s own checks; then record each attached
 platform's username as the profile's account there; then record the
-attached LinkedIn, X and Reddit sign-ins, as <code>chrome discover</code> does. Both
+attached LinkedIn, X and Reddit sign-ins, as <code>chrome discover</code> does, and,
+as there, nothing for a sign-in whose cookie file could not be read. Both
 land in each result's <code>accounts</code>. A LinkedIn sign-in with no saved
 username still becomes the account, and <code>session</code> alone writes
 <code>LI_CHROME_SESSION</code> with no <code>LI_USERNAME</code>; any other username platform

@@ -100,7 +100,11 @@ The next time you open Confirm troops, those activities start unchecked.
 A row says "Signed in" only while the site's login cookie in that Chrome
 profile has not expired, and "Signed in as" only when the session itself
 names the account. "Saved login for" is a username saved in that profile,
-which may not be the account signed in now.
+which may not be the account signed in now. "Couldn't read the sign-in in
+Chrome." means Blowhorn could not open that profile's cookie file, so it does
+not know whether the profile is signed in; wait a moment and choose
+**Discover** again. Nothing about that sign-in is saved to your Blowhorn account
+until it can be read.
 
 Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
