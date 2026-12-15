@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.dd1331bb960283057a8fa57721704020.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c4e3655fd698f1b915dd4a62a82d2cbc.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1036,7 +1036,9 @@ which is how you confirm a profile after Chrome's name or account changed.</p>
 <p>A run uses the Chrome profile mapped <code>--for</code> its platform; else the only one;
 else the one mapped with no <code>--for</code> (or <code>--default</code>). Otherwise it stops and
 names the command that chooses one. Naming a platform with <code>--for</code> moves it
-off the profile's other mappings on that computer. A
+off the profile's other mappings on that computer, and <code>--for</code> replaces
+the list: a platform the directory had and the new list leaves out is no longer
+chosen for it, which <code>chrome map</code> and its <code>--dry-run</code> name. A
 directory still held by a profile you have since deleted is released the
 moment you map another profile to it; the command says so.</p>
 <h2 id="check-the-mappings">Check the mappings</h2><figure class="term term-prompt" data-lang="bash">
@@ -1210,7 +1212,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.dd1331bb960283057a8fa57721704020.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c4e3655fd698f1b915dd4a62a82d2cbc.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1120,12 +1120,15 @@ one in <code>%LOCALAPPDATA%\Blowhorn\home</code> stays, and the app's earlier co
 in <code>%APPDATA%\Blowhorn Dev\home</code> for you to compare. To remove Blowhorn, open <strong>Settings, Apps,
 Installed apps</strong>, choose <strong>Blowhorn</strong> and <strong>Uninstall</strong>. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone.</p>
+leaves your data folder alone. It first ends Blowhorn's programs, including
+the one Chrome starts for the extension. If one keeps coming back, the
+uninstaller says so, leaves the app installed and exits with code 2; close what
+restarts it and run it again.</p>
 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

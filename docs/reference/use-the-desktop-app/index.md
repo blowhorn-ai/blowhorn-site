@@ -130,7 +130,7 @@ Return to run it.
   page from Chrome on Activity, Add sample routines on Routines, and
   Re-authenticate all profiles on Profiles.
 - **Go anywhere.** Every place on the rail, This computer, Setup and Settings,
-  plus New activity (`⌘N`).
+  plus New activity (`⌘N`, or `Ctrl+N` on Windows).
 
 Lists that update on their own, such as History, have no Refresh button.
 Activity reads again when you come back to the window.
@@ -167,9 +167,9 @@ closes.
 ## New order
 
 The round **+** button in the lower right of every screen opens **New order**.
-You can also press ⌘N. Press and hold the button to fan out shortcuts for each
-kind of order and each connected platform. When Blowhorn can't read which
-accounts are connected, the fan offers every platform.
+You can also press ⌘N, or Ctrl+N on Windows. Press and hold the button to fan
+out shortcuts for each kind of order and each connected platform. When Blowhorn
+can't read which accounts are connected, the fan offers every platform.
 
 <figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-new-order.webp"><img src="/assets/docs/desktop-app/console-new-order.webp" alt="The New order window over the dimmed console, open on step 1 Dispatch to with platform tiles for LinkedIn, X, Reddit, Bluesky, Slack and GitHub, and the later steps From the desk of, The message, Landing zone and When to march waiting below." width="1400" height="1141" loading="lazy" decoding="async"></a>

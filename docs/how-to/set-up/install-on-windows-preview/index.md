@@ -305,5 +305,8 @@ one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
 in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
 removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone.
+leaves your data folder alone. It first ends Blowhorn's programs, including
+the one Chrome starts for the extension. If one keeps coming back, the
+uninstaller says so, leaves the app installed and exits with code 2; close what
+restarts it and run it again.
 
