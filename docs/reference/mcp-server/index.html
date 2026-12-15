@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.458486af468fd3cae5769d65a53f38a7.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.dd1331bb960283057a8fa57721704020.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -296,7 +296,7 @@
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
-    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
@@ -490,6 +490,8 @@
     <a href="/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicomment-li">
     <a href="/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicommunities-li">
+    <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
@@ -728,7 +730,7 @@
         <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
         <li><a href="#hidden-tools">Hidden tools</a></li>
         <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
-        <li><a href="#mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</a></li>
+        <li><a href="#mcp-calls-act-as-the-signed-in-account">MCP calls act as the signed-in account</a></li>
       </ul>
     </li>
     <li><a href="#structured-output">Structured output</a></li>
@@ -1033,10 +1035,10 @@ The server refuses to start on a bundle in which any operation has no
 <code>make schemas-bundle</code>.</p>
 <p>Note the limit of this transport: there is no desktop-app approval
 step here. On this server, <code>confirm</code> true is the approval. If you want
-a person to approve each write in the app, use the queue and the
-approval mode, not a confirmed MCP call. Approval mode is a Team plan
-feature and stays <code>off</code> until your plan includes it (see
-<a href="/docs/reference/configuration/#approval-mode">Configuration</a>).</p>
+a person to approve each write in the app, have the assistant queue
+drafts and approve them yourself, not a confirmed MCP call. Holding
+posts for approval is a Team plan feature that no plan includes yet (see
+<a href="/docs/reference/configuration/#approval-before-publishing">Configuration</a>).</p>
 <p>Tool results never carry stored credentials such as tokens or passwords
 (the one-file upload URL that the hosted <code>createMediaAsset</code> returns is a
 short-lived grant, described under the hosted tools). A string, number, object or array
@@ -1181,11 +1183,10 @@ it checks on stdin, and an MCP call never has one to give it.
 <code>auth_sign_up</code> creates a Blowhorn account and also reads the password
 on stdin, so it stays hidden the same way.</p>
 <p><code>approvals_approve</code> and <code>approvals_deny</code> decide a request to approve a
-held post, which is a person's act: <code>blowhorn approvals approve</code> and
-<code>deny</code> refuse an agent caller, and Cloud refuses an AI app's own
-sign-in on those routes, so opting them in gains nothing. A person
-decides in the desktop app or a terminal (see <a href="/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app
-wrote</a>). <code>approvals_list</code> is
+held post, which needs the Decide Content Item Approvals permission. They
+are kept off this server so that a held post is decided outside the
+conversation that wrote it: in the desktop app or a terminal (see
+<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>). <code>approvals_list</code> is
 served: an agent may read what waits.</p>
 <p>They are not in
 <code>tools/list</code>, and a call to one answers that the tool is labeled experimental and is not available for
@@ -1277,21 +1278,19 @@ token, or the verifier. The commands landed in the
 <a href="https://github.com/blowhorn-ai/blowhorn/pull/4028">sign-up CLI change</a>.
 The axi wrappers landed in the
 <a href="https://github.com/blowhorn-ai/blowhorn/pull/4042">blowhorn-axi sign-up change</a>.</p>
-<h3 id="mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</h3><p>Every command the server runs gets <code>BLOWHORN_ACTOR=agent</code>, whatever
-the server's own environment says. <code>BLOWHORN_ACTOR=human</code> (or any
-other value) in the client's <code>env</code> is ignored, and the server says so
-in one line on stderr when it starts. No tool takes an argument that
+<h3 id="mcp-calls-act-as-the-signed-in-account">MCP calls act as the signed-in account</h3><p>Every command the server runs acts with the Blowhorn account signed in
+on this computer, and has exactly that account's permissions. The server
+does not mark a call as an agent's, and no tool takes an argument that
 names the caller.</p>
-<p>Under approval mode <code>agent</code> or <code>all</code>, on a plan that includes approval
-before publishing, the queue rules in <a href="/docs/explanation/youre-in-control/">You are in
-control</a> therefore apply to MCP
-calls exactly as they apply to any other agent caller. No plan includes
-it yet, so for now every run's mode is <code>off</code>. <code>content_approve</code> is a
-tool like any other, but <code>content approve</code> refuses an agent caller in
-every approval mode, so an agent can never approve its own content
-through this server. Under <code>off</code> that refusal protects little: an
-agent's content writes keep the <code>Approved?</code> value it sets, and confirmed
-ad-hoc actions publish, so nothing waits for a person.</p>
+<p>On a plan that includes approval before publishing, the rule is the one
+every other caller meets: unless the account holds the Decide Content
+Item Approvals permission, what it queues waits, its confirmed ad-hoc
+actions are refused, and <code>content_approve</code> is refused (see
+<a href="/docs/reference/configuration/#approval-before-publishing">Configuration</a>). No plan
+includes it yet. Until then, and for an account that holds the
+permission, a confirmed content write keeps the <code>Approved?</code> value it
+sets, a confirmed <code>content_approve</code> approves, and a confirmed ad-hoc
+action publishes, so confirm only what you have read.</p>
 <h2 id="structured-output">Structured output</h2><p>A session that negotiated protocol version <code>2025-06-18</code> or <code>2025-11-25</code>
 gets structured results. A session on <code>2024-11-05</code> or <code>2025-03-26</code>, or
 one that has not sent <code>initialize</code>, gets the same output it always did:
@@ -1662,7 +1661,7 @@ where you stand.</p>
       <td>Write</td>
       <td><code>content:write</code></td>
       <td>Yes</td>
-      <td class="table-desc">Adds a planned post to your queue. It stays a draft unless marked ready, and posts on your own schedule only once marked ready and not held for approval. Counts toward the organization's daily cap on items created by AI apps</td>
+      <td class="table-desc">Adds a planned post to your queue. It stays a draft unless marked ready, and posts on your own schedule only once marked ready and not held for approval. Counts toward the organization's daily item limit, which the plan sets and which counts every item the organization creates that day, whoever creates it</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>updateContentItem</code></span></td>
@@ -1990,7 +1989,7 @@ and how your posts were received&quot; on the consent screen).</p>
       <td>Read</td>
       <td><code>account:read</code></td>
       <td>No</td>
-      <td class="table-desc">Shows what the organization's plan allows and how much of it is in use, including whether AI app writes wait for approval and the daily cap on them</td>
+      <td class="table-desc">Shows what the organization's plan allows and how much of it is in use, including whether writes by someone without the approval permission wait for approval, and the daily item limit with how much of it the organization used today</td>
     </tr>
   </tbody>
 </table>
@@ -2082,7 +2081,7 @@ a tool error. A content item has the shape in the
     <tr>
       <td><span class="table-key"><code>listRequests</code></span></td>
       <td class="table-desc">Optional: <code>status</code> (<code>pending</code>, <code>approved</code>, <code>denied</code> or <code>superseded</code>), <code>kind</code> (<code>content_item_approval</code>), <code>order</code>, <code>page</code>, <code>pageSize</code></td>
-      <td class="table-desc">A page of approval requests, newest first. Each names its subject (<code>subjectId</code>, the content item), its <code>status</code>, the AI app that wrote it (<code>createdByClient</code>) and, once decided, <code>decidedBy</code>, <code>decidedAt</code> and <code>note</code></td>
+      <td class="table-desc">A page of approval requests, newest first. Each names its subject (<code>subjectId</code>, the content item), its <code>status</code>, the AI app that wrote it when one did (<code>createdByClient</code>) and, once decided, <code>decidedBy</code>, <code>decidedAt</code> and <code>note</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code>getRequest</code></span></td>
@@ -2330,25 +2329,31 @@ ready.</li>
 <li><strong>Not held for approval</strong>: the item's <code>approved</code> is not false, so no
 approval request is open.</li>
 </ol>
-<p>Whether an AI app's write is held follows the organization's plan.
+<p>Whether a write is held follows the organization's plan and the
+writer's permissions, never whether a person or an AI app made it.
 Approval before publishing (publish approval) is a plan entitlement
 (<a href="https://blowhorn.ai/pricing">Pricing</a>) that no plan includes yet.
-Until the organization's plan includes it, an AI app's write is not
-held, so an item it marks ready is posted on your own schedule and one
-it leaves unmarked waits as a draft.</p>
-<p>Once the plan includes it, every
-<code>insertContentItem</code> and every content edit an AI app makes lands held,
-with a pending approval request, whatever <code>data.approved</code> says; the
-item reads as <code>held</code> in the app and in <code>content list</code>. A person
-approves or denies it in the desktop app's <strong>Held for approval</strong> list or
-with <code>blowhorn approvals</code>
-(<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve posts an AI app wrote</a>).</p>
+Until the organization's plan includes it, no write is held for lack of
+a permission, so an item an AI app marks ready is posted on your own
+schedule and one it leaves unmarked waits as a draft.</p>
+<p>Once the plan includes it, every insert and every content edit by a
+writer without the <strong>Decide Content Item Approvals</strong> permission lands
+held, with a pending approval request, whatever <code>data.approved</code> says;
+the item reads as <code>held</code> in the app and in <code>content list</code>. A writer who
+has the permission lands approved, unless the item's own <code>approvalPolicy</code>
+requires approval. An AI app's token is narrowed to its
+scopes, and no scope carries that permission, so every
+<code>insertContentItem</code> and every content edit an AI app makes lands held.
+Someone with the permission approves or denies it in the desktop app's
+<strong>Held for approval</strong> list or with <code>blowhorn approvals</code>
+(<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>).</p>
 <p>Approving lifts the hold and nothing else: a draft stays a draft until
 someone marks it ready. An AI app sees what waits through <code>listRequests</code>
 and <code>getRequest</code>, and an edit closes the open request (<code>superseded</code>)
 and opens a fresh one while the item stays held.</p>
-<p>On a plan with publish approval, an AI app also cannot create a live
-engagement schedule, or re-arm one. That is an action that acts on a platform by
+<p>On a plan with publish approval, a writer without that permission, an
+AI app included, also cannot create a live engagement schedule, or
+re-arm one. That is an action that acts on a platform by
 itself, such as a follow, an invitation, a connection request, an
 acceptance, a comment that carries its message, or a post set to
 amplify. It is refused with
@@ -2359,10 +2364,14 @@ takes an item back out of what the desktop app will post: on every
 plan, publish approval or not, it marks the item not ready and holds it
 with a pending approval request. It deletes nothing, and only a person
 puts it back, by marking it ready and approving it in the app.</p>
-<p>Each organization has a daily cap on items created by AI apps (a create
-past it answers the <code>cap_reached</code> tool error) and another on schedules
-they create (a create past it answers <code>rate_limited</code> with <code>errorCode</code>
-<code>meshery_cloud-3963</code> until the next UTC day).</p>
+<p>The organization's plan sets how many content items and how many
+schedules the organization may create per UTC day. Each count takes in
+every create that day, whoever made it (a person, the desktop app or an
+AI app), deleted ones included. A create past either limit answers the
+<code>cap_reached</code> tool error (<code>meshery_cloud-3826</code> for items,
+<code>meshery_cloud-3963</code> for schedules) with <code>retryAt</code> at the next UTC
+midnight. A plan without the limit refuses the create with
+<code>plan_required</code>.</p>
 <p>Send the <code>idempotencyKey</code> argument on
 <code>insertContentItem</code> and <code>createSchedule</code> so a retry creates nothing
 twice. Send <code>expectedFingerprint</code> from the latest read on
@@ -2471,13 +2480,13 @@ Never retry a tool error in a loop.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>cap_reached</code></span></td>
-      <td class="table-desc">A daily or pending limit is used up: the daily cap on items created by AI apps, or the pending upload cap (<code>meshery_cloud-3882</code>)</td>
+      <td class="table-desc">A daily or pending limit of the plan is used up: the daily item limit (<code>meshery_cloud-3826</code>) or the daily schedule limit (<code>meshery_cloud-3963</code>), each counting the whole organization's creates, or the pending uploads one member may hold (<code>meshery_cloud-3882</code>)</td>
       <td class="table-desc">Stop creating until <code>retryAt</code>. For uploads, complete or wait out the pending ones, and retry no sooner than 60 seconds later</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>rate_limited</code></span></td>
-      <td class="table-desc">Too many calls to one of Cloud's routes. The daily cap on schedules created by AI apps answers this code too, with <code>errorCode</code> <code>meshery_cloud-3963</code> and <code>retryAt</code> at the next UTC midnight</td>
-      <td class="table-desc">Wait <code>retryAfterSeconds</code>, then retry once. For the schedule cap, stop creating schedules until <code>retryAt</code></td>
+      <td class="table-desc">Too many calls to one of Cloud's routes</td>
+      <td class="table-desc">Wait <code>retryAfterSeconds</code>, then retry once</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>conflict</code></span></td>
@@ -2914,7 +2923,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -2961,7 +2970,7 @@ environment the server's subprocesses inherit.</p>
         <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
         <li><a href="#hidden-tools">Hidden tools</a></li>
         <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
-        <li><a href="#mcp-calls-always-run-as-an-agent">MCP calls always run as an agent</a></li>
+        <li><a href="#mcp-calls-act-as-the-signed-in-account">MCP calls act as the signed-in account</a></li>
       </ul>
     </li>
     <li><a href="#structured-output">Structured output</a></li>

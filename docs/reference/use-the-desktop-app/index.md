@@ -204,8 +204,9 @@ one-line summary, and you can press it to change it.
 The buttons at the bottom:
 
 - **Post now** or **Schedule** adds one post per platform and profile to the
-  queue. When [approval mode](/docs/reference/configuration/#approval-mode) is
-  `all` on a plan that includes it, the button reads **Send for approval**.
+  queue. Where your posts wait for
+  [approval before publishing](/docs/reference/configuration/#approval-before-publishing),
+  the button reads **Send for approval**.
   An action, such as **Watch keywords** or **Follow**, posts nothing, so its
   button reads **Run now** and the line beside it says when it runs.
 - **Dry fire** rehearses the order. For each platform and profile, it opens the

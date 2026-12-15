@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.458486af468fd3cae5769d65a53f38a7.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.dd1331bb960283057a8fa57721704020.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -296,7 +296,7 @@
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="true" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul">
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
-    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docshow-topublishmanage-the-content-worksheet-li">
@@ -490,6 +490,8 @@
     <a href="/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicomment-li">
     <a href="/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicommunities-li">
+    <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
@@ -793,8 +795,9 @@ rules that make an activity pending for a post run:</p>
 <li><code>scheduled</code>: <code>Promote On</code> is in the future.</li>
 <li><code>draft</code>: <code>Approved?</code> is not <code>yes</code>.</li>
 <li><code>held</code>: <code>Approved?</code> is <code>yes</code>, and your Blowhorn account holds the
-activity for approval (for example, an AI app wrote it under a plan
-that includes approval before publishing). No run picks it up until it
+activity for approval (for example, someone without permission to
+approve, such as an AI app, wrote it under a plan that includes approval
+before publishing). No run picks it up until it
 is approved there. In the app it reads <strong>held for approval</strong>, under
 Drafts, with no approve control: marking it ready again changes nothing.</li>
 <li><code>done</code>: <code>Date Promoted</code> is set.</li>
@@ -812,11 +815,12 @@ read and posted as usual.</li>
 <h2 id="threads">Threads</h2><p>Activities that answer one another show as one thread under Activity › Upcoming: the root first, then its replies in order, under a <code>thread · N</code> line you can expand and collapse. Opening any part of a thread shows the whole chain in its editor, root first, with the open post marked. A thread is created root first from the command line; see <a href="/docs/reference/content-item-contract/">Content item contract</a>.</p>
 <h2 id="approve-a-waiting-activity">Approve a waiting activity</h2><p>An activity whose <code>Approved?</code> is not <code>yes</code> waits, and no run picks it up.
 In the app it reads <strong>waiting for approval</strong>, with an <strong>approve</strong> control
-beside it in the list and in its editor. Approving is a person's act: the
-control runs the same <code>blowhorn content approve</code> as the command below,
-and records who approved it and when in <code>Approved by</code>. An agent caller
-is refused by that verb in every approval mode (see
-<a href="/docs/reference/configuration/">Configuration</a>).</p>
+beside it in the list and in its editor. The control runs the same
+<code>blowhorn content approve</code> as the command below, and records who approved
+it and when in <code>Approved by</code>. On a plan that includes approval before
+publishing, your account needs the Decide Content Item Approvals
+permission to approve (see
+<a href="/docs/reference/configuration/#approval-before-publishing">Configuration</a>).</p>
 <h2 id="from-the-command-line">From the command line</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -859,8 +863,6 @@ is refused by that verb in every approval mode (see
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --activity <span class="m">12</span> --payload <span class="s1">&#39;{&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Approve an activity, recording who approved it and when in `Approved by`.</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># Under approval mode (defaults.approval.mode) this is the door activities</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># an agent queued are waiting at; an agent caller is refused by it.</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content approve <span class="m">12</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1"># Delete (requires --yes; --dry-run previews first).</span>
@@ -902,7 +904,7 @@ means and what a run writes back.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 12, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/manage-the-content-worksheet.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

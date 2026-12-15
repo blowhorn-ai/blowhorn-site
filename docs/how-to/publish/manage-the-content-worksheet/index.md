@@ -38,8 +38,9 @@ rules that make an activity pending for a post run:
 - `scheduled`: `Promote On` is in the future.
 - `draft`: `Approved?` is not `yes`.
 - `held`: `Approved?` is `yes`, and your Blowhorn account holds the
-  activity for approval (for example, an AI app wrote it under a plan
-  that includes approval before publishing). No run picks it up until it
+  activity for approval (for example, someone without permission to
+  approve, such as an AI app, wrote it under a plan that includes approval
+  before publishing). No run picks it up until it
   is approved there. In the app it reads **held for approval**, under
   Drafts, with no approve control: marking it ready again changes nothing.
 - `done`: `Date Promoted` is set.
@@ -62,11 +63,12 @@ Activities that answer one another show as one thread under Activity › Upcomin
 
 An activity whose `Approved?` is not `yes` waits, and no run picks it up.
 In the app it reads **waiting for approval**, with an **approve** control
-beside it in the list and in its editor. Approving is a person's act: the
-control runs the same `blowhorn content approve` as the command below,
-and records who approved it and when in `Approved by`. An agent caller
-is refused by that verb in every approval mode (see
-[Configuration](/docs/reference/configuration/)).
+beside it in the list and in its editor. The control runs the same
+`blowhorn content approve` as the command below, and records who approved
+it and when in `Approved by`. On a plan that includes approval before
+publishing, your account needs the Decide Content Item Approvals
+permission to approve (see
+[Configuration](/docs/reference/configuration/#approval-before-publishing)).
 
 ## From the command line
 
@@ -103,8 +105,6 @@ blowhorn content save --payload '{"Platform":"linkedin","Profile":"company","Mes
 blowhorn content save --activity 12 --payload '{"Approved?":"yes"}'
 
 # Approve an activity, recording who approved it and when in `Approved by`.
-# Under approval mode (defaults.approval.mode) this is the door activities
-# an agent queued are waiting at; an agent caller is refused by it.
 blowhorn content approve 12
 
 # Delete (requires --yes; --dry-run previews first).

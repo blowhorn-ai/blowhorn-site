@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.458486af468fd3cae5769d65a53f38a7.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.dd1331bb960283057a8fa57721704020.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -296,7 +296,7 @@
     <div class="td-sidebar-row"><a href="/docs/how-to/publish/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docshow-topublish"><span class="">Publish</span></a><button type="button" class="td-sidebar-fold" aria-expanded="false" aria-controls="m-docshow-topublish-ul"><span class="visually-hidden">Publish</span></button></div>
     <ul class="ul-3 foldable" id="m-docshow-topublish-ul" hidden>
       <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishapprove-ai-app-posts-li">
-    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve posts an AI app wrote</span></a>
+    <a href="/docs/how-to/publish/approve-ai-app-posts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishapprove-ai-app-posts"><span class="">Approve held posts</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishpost-content-li">
     <a href="/docs/how-to/publish/post-content/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-topublishpost-content"><span class="">Post content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-topublishmanage-the-content-worksheet-li">
@@ -490,6 +490,8 @@
     <a href="/docs/reference/cli/classify-url/" title="blowhorn classify-url" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliclassify-url"><span class="">classify-url</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicomment-li">
     <a href="/docs/reference/cli/comment/" title="blowhorn comment" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicomment"><span class="">comment</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicommunities-li">
+    <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
@@ -740,7 +742,7 @@
         <li><a href="#humanisation-mode">Humanisation mode</a></li>
       </ul>
     </li>
-    <li><a href="#approval-mode">Approval mode</a></li>
+    <li><a href="#approval-before-publishing">Approval before publishing</a></li>
     <li><a href="#daily-caps">Daily caps</a></li>
     <li><a href="#output-logging">Output logging</a></li>
     <li><a href="#related">Related</a></li>
@@ -886,12 +888,6 @@ environment variables.</p>
       <td class="table-desc">none</td>
       <td>none</td>
       <td class="table-desc">A preset per profile: a name, or a map with <code>default</code> and platform keys</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code>defaults.approval.mode</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_APPROVAL_MODE</code></td>
-      <td><code>off</code></td>
-      <td class="table-desc"><code>off</code>, <code>agent</code> or <code>all</code>: who must approve before work publishes. <code>agent</code> and <code>all</code> need a plan that includes approval before publishing, and run as <code>off</code> until it does (see below)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.caps</code></span></td>
@@ -1280,63 +1276,47 @@ not read and is not brought into your account.</p>
 <li>a press on a point that no longer hits what was aimed at</li>
 </ul>
 <p>Nothing is typed or pressed, that item of work fails, and nothing is retried. <code>v2</code> applies to runs the Rust engine drives; leave it at <code>v1</code> unless you mean to try it.</p>
-<h2 id="approval-mode">Approval mode</h2><p>Approval before publishing is a Team plan feature. <code>agent</code> and <code>all</code> hold
-only while your organization's plan includes it; no plan includes it yet,
-so today every run resolves the mode to <code>off</code>, whatever
-<code>defaults.approval.mode</code> or <code>BLOWHORN_APPROVAL_MODE</code> says. The value you
-set is kept, and <code>blowhorn config show</code> reports the option with
-<code>effective: off</code> and <code>source: entitlement</code>, so you can see why it is not
-in force. A word that is no mode is still refused by name. Everything
-below describes <code>agent</code> and <code>all</code> as they behave on a plan that includes
-the feature. Activities that already wait for approval (stored
-unapproved earlier, or queued unapproved by your Blowhorn account) still
-wait, and <code>blowhorn content approve</code> still approves them.</p>
-<p><code>defaults.approval.mode</code> decides whose writing is enough to publish.
-<code>off</code> - the built-in - is the behaviour Blowhorn has always had: whoever
-writes a content activity sets its <code>Approved?</code>, and actions that publish
-without an activity (<code>post --amplify</code>, <code>post --message</code>, <code>follow</code>, an
-invitation, a connection request, an acceptance, an ad-hoc <code>comment</code>, a
-confirmed <code>slack send</code>) publish as run.</p>
-<p><code>agent</code> keeps that for a person, but holds an agent's work: a caller marked
-with <code>BLOWHORN_ACTOR=agent</code>, a scheduler run, or any run with no terminal
-attached has its activities stored unapproved whatever the payload asked,
-and its ad-hoc actions are refused with a sentence pointing at the queue.
-<code>all</code> holds every activity and every ad-hoc action, whoever wrote it. You
-at a terminal, or in the app, count as a person for writing activities;
-under <code>all</code> the app's own writes wait too, and approval is the separate act
-either way.</p>
-<p>A schedule job that would publish on its own - a <code>follow</code>, an invitation, a
-connection request, an acceptance, a <code>comment</code> with a target and a message,
-a <code>post</code> with <code>amplify</code> - is a standing instruction to publish unapproved.
-Creating one is therefore refused for the same callers: an agent under
-<code>agent</code>, anyone under <code>all</code>. So is changing what an existing one would
-publish, who it publishes as, where, or when: its command, its params, its
-profile, its platform, or its timing (Run At, Next Run At, Recurrence). A
-job that works the queue is never refused, and a job already scheduled is
-not re-judged when the mode changes: it runs as its creator's standing
-instruction.</p>
-<p>Approval mode is a guard, not a sandbox. Who counts as an agent is read
-from signals, and the signals are environment variables, set by whoever
-launches the process - so a caller that can set its own environment can
-claim to be a person, and no ordering of those claims prevents that.</p>
-<p>The one case precedence does settle is the scheduler: a tick is
-unattended, so a scheduler run counts as an agent whatever
-<code>BLOWHORN_ACTOR</code> says. The <a href="/docs/reference/mcp-server/">MCP server</a> is the same: it
-sets <code>BLOWHORN_ACTOR=agent</code> on every command it runs and ignores any
-other value in its environment. <code>BLOWHORN_ACTOR=human</code> still lets a
-non-interactive human script count as the person, and is forgeable by
-exactly the caller it lets through. A proof no environment claim gives -
-the app proving itself over a channel only it holds, or a tick proven
-by its parent process - is future work, not this mode.</p>
-<p>The door is <code>blowhorn content approve &lt;activity&gt;</code>: it sets <code>Approved?</code>
-and records who approved and when in the activity's <code>Approved by</code> column
-(see <a href="/docs/reference/content-queue/">Content queue</a>). The app's Content screen is the
-same door: a waiting activity carries an approve control, and the app's
-calls run as you, so the control runs this verb and the record is the
-same. Approving is a person's act, so
-an agent-signalled caller is refused by <code>content approve</code> itself, in
-every mode - an agent cannot approve its own work. An unknown mode is
-refused by name before anything runs.</p>
+<h2 id="approval-before-publishing">Approval before publishing</h2><p>Approval before publishing is a Team plan feature. No plan includes it
+yet, so today nothing is held: whoever writes a content activity sets its
+<code>Approved?</code>, and an action that publishes without an activity publishes
+as run.</p>
+<p>There is no setting for it. On a plan that includes it, one thing decides
+whether a post waits: whether the signed-in account holds the <strong>Decide
+Content Item Approvals</strong> permission in your organization. Who or what
+runs the command makes no difference. A person at a terminal, the app, a
+script, a scheduled run and an AI app are all held to the permission of
+the account they are signed in to.</p>
+<p>With the permission, everything works as it does without the feature.
+Without it:</p>
+<ul>
+<li>an activity the account writes is stored unapproved, whatever the
+payload asked</li>
+<li><code>blowhorn content approve</code> is refused</li>
+<li>an action that publishes without an activity (<code>post --amplify</code>,
+<code>post --message</code>, <code>follow</code>, an invitation, a connection request, an
+acceptance, an ad-hoc <code>comment</code>, a confirmed <code>slack send</code>) is refused,
+with a sentence pointing at the queue</li>
+<li>a schedule job that would publish on its own (a <code>follow</code>, an
+invitation, a connection request, an acceptance, a <code>comment</code> with a
+target and a message, a <code>post</code> with <code>amplify</code>) cannot be created, and an
+existing one cannot have its command, params, profile, platform or
+timing changed</li>
+</ul>
+<p>A job that works the queue is never refused. A job already scheduled is
+not judged again: it runs as it was set up. If Blowhorn cannot read your
+permissions, the command stops with exit code 3 and publishes nothing.</p>
+<p>Someone who holds the permission approves a waiting activity with
+<code>blowhorn content approve &lt;activity&gt;</code>, or with the approve control on the
+app's Content screen. Both set <code>Approved?</code> and record who approved and
+when in the activity's <code>Approved by</code> column (see
+<a href="/docs/reference/content-queue/">Content queue</a>).</p>
+<p>Earlier versions had a <code>defaults.approval.mode</code> setting (<code>off</code>, <code>agent</code>
+or <code>all</code>), a <code>BLOWHORN_APPROVAL_MODE</code> variable, and a <code>BLOWHORN_ACTOR</code>
+variable that marked a run as a person's or an agent's. Blowhorn reads
+none of them now. A file that still has the setting keeps working,
+<code>blowhorn config show --json</code> lists <code>defaults.approval</code> under
+<code>unknown_keys</code>, and <code>blowhorn config set defaults.approval.mode</code> is
+refused.</p>
 <h2 id="daily-caps">Daily caps</h2><p>Every platform and action already has a built-in daily ceiling, and a
 Risk Profile preset may take only a share of it. <code>defaults.caps</code> lets you
 set a lower daily cap of your own, per platform and per action:</p>
@@ -1456,7 +1436,7 @@ per-command flag.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 15, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/configuration.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1515,7 +1495,7 @@ per-command flag.</p>
         <li><a href="#humanisation-mode">Humanisation mode</a></li>
       </ul>
     </li>
-    <li><a href="#approval-mode">Approval mode</a></li>
+    <li><a href="#approval-before-publishing">Approval before publishing</a></li>
     <li><a href="#daily-caps">Daily caps</a></li>
     <li><a href="#output-logging">Output logging</a></li>
     <li><a href="#related">Related</a></li>

@@ -1425,7 +1425,7 @@ Output: text.
 
 ## blowhorn-axi content approve
 
-Approve one activity by number, so a post run may publish it, and record who approved it and when. Approving is a person's act, so a caller marked as an agent or without a terminal is refused in every mode. Needs `--confirm`; without it nothing is approved.
+Approve one activity by number, so a post run may publish it, and record who approved it and when. Where the organization approves posts before they publish, an account without the Decide Content Item Approvals permission is refused. Needs `--confirm`; without it nothing is approved.
 
 ```text
 blowhorn-axi content approve [-h] [--activity ACTIVITY] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--confirm] [--dry-run]
