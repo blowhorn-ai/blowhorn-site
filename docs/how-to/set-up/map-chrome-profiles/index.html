@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c4e3655fd698f1b915dd4a62a82d2cbc.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cb63b8134a324fbb0bb8acc2ee2939a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -913,6 +913,14 @@ Chrome does not have to be running.</li>
 Chrome silently creates a new, empty profile for any directory name it does
 not know, so <code>blowhorn chrome map</code> refuses a directory that is not in this
 list rather than recording it.</p>
+<p>A mapping whose directory Chrome no longer lists - after you switch Chrome
+data directories, or delete a Chrome profile - is named after the list as a
+stale mapping, with the profile and platforms it belongs to and the exact
+<code>blowhorn chrome unmap &lt;profile&gt; &quot;&lt;directory&gt;&quot;</code> command that removes it.
+Nothing is removed silently: a run that would use a stale mapping refuses by
+name, names the mappings that still hold, and gives that unmap command, so
+clearing one stale mapping never needs <code>--replace</code> and never drops the
+mappings that still hold.</p>
 <h2 id="let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1091,7 +1099,7 @@ identity no longer holds, why:</p>
     <tr>
       <td><span class="table-key"><code>Profile 5 (missing)</code></span></td>
       <td class="table-desc">Chrome no longer has that directory</td>
-      <td class="table-desc"><code>blowhorn chrome profiles</code>, then map the profile again</td>
+      <td class="table-desc"><code>blowhorn chrome profiles</code> names it as a stale mapping with its exact <code>blowhorn chrome unmap</code> command; remove it, or map the profile to a directory Chrome still lists</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>Profile 5 (unknown)</code></span></td>

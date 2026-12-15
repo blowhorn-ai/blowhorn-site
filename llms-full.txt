@@ -4407,6 +4407,15 @@ Chrome silently creates a new, empty profile for any directory name it does
 not know, so `blowhorn chrome map` refuses a directory that is not in this
 list rather than recording it.
 
+A mapping whose directory Chrome no longer lists - after you switch Chrome
+data directories, or delete a Chrome profile - is named after the list as a
+stale mapping, with the profile and platforms it belongs to and the exact
+`blowhorn chrome unmap <profile> "<directory>"` command that removes it.
+Nothing is removed silently: a run that would use a stale mapping refuses by
+name, names the mappings that still hold, and gives that unmap command, so
+clearing one stale mapping never needs `--replace` and never drops the
+mappings that still hold.
+
 ## Let Blowhorn propose a mapping
 
 ```bash
@@ -4527,7 +4536,7 @@ identity no longer holds, why:
 | --- | --- | --- |
 | `Profile 2` | mapped, and the name and account Chrome shows still match the ones recorded | nothing |
 | `Profile 5 (drift)` | Chrome now shows a different display name or signed-in account for that directory | check the profile in Chrome, then `blowhorn chrome map grace 'Profile 5'` to confirm the new identity |
-| `Profile 5 (missing)` | Chrome no longer has that directory | `blowhorn chrome profiles`, then map the profile again |
+| `Profile 5 (missing)` | Chrome no longer has that directory | `blowhorn chrome profiles` names it as a stale mapping with its exact `blowhorn chrome unmap` command; remove it, or map the profile to a directory Chrome still lists |
 | `Profile 5 (unknown)` | Chrome's profile list could not be read, so the identity cannot be checked | `blowhorn chrome status`, then fix what it names |
 | `-` | no mapping on this computer | `blowhorn chrome map <profile> <directory>` |
 
@@ -11355,7 +11364,7 @@ Output: json with `--json`, text otherwise.
 
 List every profile Chrome knows: its directory name (the identity a mapping uses), its display name, the signed-in Google account (blank when nobody is signed in), a marker on the profile Chrome used last, and the Blowhorn profile it is mapped to on this machine with whether that mapping's recorded name and account still match (`ok` or `drift`). The profile list is read from `Local State` in the Chrome data directory, beside `DevToolsActivePort`, and from no other file; the mapping is read from the store once; no browser opens.
 
-`--json` emits the same list as JSON with a stable shape: one object per profile with directory, display_name, account, gaia_name, last_used, mapped_to (a Blowhorn profile name or null) and identity (`ok`, `drift` or null when unmapped), plus host, for a script or the desktop app to read. When `Local State` is missing or cannot be read the command says so in one line and exits 1; a store that cannot be reached is the named cause and exit 3.
+After the profiles Chrome lists, a mapping on this machine whose directory Chrome no longer lists is named as a stale mapping, with the profile and platforms it belongs to and the exact `blowhorn chrome unmap <profile> "<directory>"` command that removes it; nothing is removed silently. `--json` emits the same list as JSON with a stable shape: one object per profile with directory, display_name, account, gaia_name, last_used, mapped_to (a Blowhorn profile name or null) and identity (`ok`, `drift` or null when unmapped), plus host and stale_mappings (each stale mapping with directory, display_name, account, mapped_to, mapped_platforms, identity `missing` and unmap_command), for a script or the desktop app to read. When `Local State` is missing or cannot be read the command says so in one line and exits 1; a store that cannot be reached is the named cause and exit 3.
 
 ```text
 blowhorn chrome profiles [OPTIONS]
@@ -22116,8 +22125,10 @@ reads its own profiles' rows from them until its first change, which
 starts its own copy from those rows alone.
 
 `blowhorn chrome profiles` lists every profile Chrome knows, with the
-directory name and the display identity. Chrome does not have to be
-running. `blowhorn chrome suggest` prints a proposed mapping for every
+directory name and the display identity, then any mapping on this computer
+whose directory Chrome no longer lists, marked missing with the exact
+`blowhorn chrome unmap` command that removes it; `--json` carries those
+under `stale_mappings`. Chrome does not have to be running. `blowhorn chrome suggest` prints a proposed mapping for every
 Blowhorn profile your account knows. `blowhorn chrome map <profile>
 <directory>` writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. `blowhorn chrome unmap
@@ -23127,7 +23138,7 @@ never treated as permission to post. The discovery card reads
 expiry is ahead reads "Signed in", with "as `<signed_in_as>`" when the
 session names the account and "Saved login for `<username>`" beside it
 otherwise. One that has no expiry, or has passed it since the survey,
-reads "Session found, may be expired." A sign-in whose cookie file
+reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
 in Chrome.", never "Not found yet". The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
