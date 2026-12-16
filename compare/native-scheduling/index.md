@@ -8,7 +8,7 @@
 - Free, official and zero setup matter most
 - You don't need anyone to amplify your posts
 
-[native scheduling](https://www.linkedin.com/help/linkedin/answer/a1524001)
+[native scheduling](https://www.linkedin.com/help/linkedin/answer/a1347212)
 
 ## Choose Blowhorn if
 
@@ -18,7 +18,7 @@
 
 ## Side by side
 
-native scheduling pricing as of Oct 2026: Free, built into LinkedIn and X ([source](https://www.linkedin.com/help/linkedin/answer/a1524001)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
+native scheduling pricing as of Oct 2026: Free, built into LinkedIn and X ([source](https://www.linkedin.com/help/linkedin/answer/a1347212)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
 
 | | native scheduling | Blowhorn |
 | --- | --- | --- |
