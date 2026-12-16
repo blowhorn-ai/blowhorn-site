@@ -43,6 +43,21 @@ The release also carries `Blowhorn-Preview.cer`, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.
 
+## Keep the icon in sight
+
+Blowhorn's icon sits in the notification area, near the clock on your
+taskbar. Windows decides whether a new icon shows there or waits under
+**Show hidden icons**, and Blowhorn cannot change that for you. If you don't
+see the icon:
+
+1. Choose **Show hidden icons** (the **^** arrow near the clock).
+2. Drag the Blowhorn icon onto the taskbar.
+
+If you would rather not drag it, on Windows 11 open **Settings** >
+**Personalization** > **Taskbar** > **Other system tray icons** and turn on
+Blowhorn. If the icon is in neither place, check that **Show in the
+notification area** is on in Blowhorn's own Settings.
+
 ## Run the `blowhorn` command
 
 The installer does not put `blowhorn` on your `PATH` yet, so a terminal does

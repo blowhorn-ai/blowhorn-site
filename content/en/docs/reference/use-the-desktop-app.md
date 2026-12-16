@@ -164,6 +164,12 @@ with:
 The menu works from the keyboard: the arrow keys move, Return chooses and Esc
 closes.
 
+When Blowhorn can't read who is signed in, the button says **Your account** with
+a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
+by itself, after a few seconds at first and then every minute, and everything
+comes back when the read answers. To try at once, choose **Try again** in the
+menu.
+
 ## New order
 
 The round **+** button in the lower right of every screen opens **New order**.

@@ -235,7 +235,7 @@ A spool in any other log directory is left in place and reported as kept, with i
 run is a refusal too, and an unreadable `engine.json` is listed as not checked. `--dry-run` lists every item and
 removes nothing; `--json` emits one object (`ok`, `error`, `dry_run`, `purge`, `platform`, `refusals`,
 `not_checked`, `items` with a `result` each, `kept`, `unsynced_runs_given_up`, `unsynced_runs_kept`,
-`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` and `--venv-dir` mirror `tools/install.sh`'s.
+`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` mirrors `tools/install.sh`'s, and `--venv-dir` names the virtualenv an older installer created.
 
 `./tools/uninstall.sh` at the checkout root (and `make cli-uninstall`) runs the same
 Rust command without Python or a venv, reading
