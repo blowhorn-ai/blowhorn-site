@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da2bf82a275c4730de35572923c6545d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1060,7 +1060,7 @@ with no terminal or under <code>--json</code>).</p>
 run is a refusal too, and an unreadable <code>engine.json</code> is listed as not checked. <code>--dry-run</code> lists every item and
 removes nothing; <code>--json</code> emits one object (<code>ok</code>, <code>error</code>, <code>dry_run</code>, <code>purge</code>, <code>platform</code>, <code>refusals</code>,
 <code>not_checked</code>, <code>items</code> with a <code>result</code> each, <code>kept</code>, <code>unsynced_runs_given_up</code>, <code>unsynced_runs_kept</code>,
-<code>discard_unsynced_runs</code>, <code>store_touched: false</code>); <code>--bin-dir</code> and <code>--venv-dir</code> mirror <code>tools/install.sh</code>'s.</p>
+<code>discard_unsynced_runs</code>, <code>store_touched: false</code>); <code>--bin-dir</code> mirrors <code>tools/install.sh</code>'s, and <code>--venv-dir</code> names the virtualenv an older installer created.</p>
 <p><code>./tools/uninstall.sh</code> at the checkout root (and <code>make cli-uninstall</code>) runs the same
 Rust command without Python or a venv, reading
 <code>defaults.chrome.data_dir</code> and <code>defaults.logs.directory</code> from <code>.blowhorn.yaml</code>

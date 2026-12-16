@@ -1847,7 +1847,7 @@ A spool in any other log directory is left in place and reported as kept, with i
 run is a refusal too, and an unreadable `engine.json` is listed as not checked. `--dry-run` lists every item and
 removes nothing; `--json` emits one object (`ok`, `error`, `dry_run`, `purge`, `platform`, `refusals`,
 `not_checked`, `items` with a `result` each, `kept`, `unsynced_runs_given_up`, `unsynced_runs_kept`,
-`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` and `--venv-dir` mirror `tools/install.sh`'s.
+`discard_unsynced_runs`, `store_touched: false`); `--bin-dir` mirrors `tools/install.sh`'s, and `--venv-dir` names the virtualenv an older installer created.
 
 `./tools/uninstall.sh` at the checkout root (and `make cli-uninstall`) runs the same
 Rust command without Python or a venv, reading
@@ -3022,6 +3022,21 @@ The release also carries `Blowhorn-Preview.cer`, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.
 
+## Keep the icon in sight
+
+Blowhorn's icon sits in the notification area, near the clock on your
+taskbar. Windows decides whether a new icon shows there or waits under
+**Show hidden icons**, and Blowhorn cannot change that for you. If you don't
+see the icon:
+
+1. Choose **Show hidden icons** (the **^** arrow near the clock).
+2. Drag the Blowhorn icon onto the taskbar.
+
+If you would rather not drag it, on Windows 11 open **Settings** >
+**Personalization** > **Taskbar** > **Other system tray icons** and turn on
+Blowhorn. If the icon is in neither place, check that **Show in the
+notification area** is on in Blowhorn's own Settings.
+
 ## Run the `blowhorn` command
 
 The installer does not put `blowhorn` on your `PATH` yet, so a terminal does
@@ -3450,6 +3465,10 @@ needs something your earlier setup did not do.
   so itself. A profile that already has the extension on needs nothing. One
   ready profile you chose is enough to go on.
 
+  On Windows, once a profile is ready, this screen also says where to look
+  if you don't see Blowhorn's icon by the clock. See
+  [Keep the icon in sight](/docs/how-to/set-up/install-on-windows-preview/#keep-the-icon-in-sight).
+
   If Google Chrome is on this computer but has never
   been opened, setup stops on its own screen before the welcome, and
   again here if that changed, and asks you to open Google Chrome once.
@@ -3799,6 +3818,11 @@ launch without it, so it never registers the real background service. The
 check reads `launchctl print gui/<uid>/ai.blowhorn.service` before the first
 walk and after the last, and fails if the registration changed. It only reads:
 a leftover registration from an earlier run is reported, never removed.
+
+Some steps change an account straight in the local Cloud. The app keeps its last
+answer about accounts for up to a minute, so the walk waits until the app reads
+the change before it goes on. A pause of about a minute at `connect-account-step`
+(twice) or `routine-next-run` in the happy path is expected.
 
 Each step prints its name. Each variant writes its run to
 `data/cache/e2e/onboarding/<run-id>/` in the checkout, the directory the script
@@ -10087,7 +10111,7 @@ blowhorn-axi uninstall [-h] [--purge] [--from-trash] [--discard-unsynced-runs] [
 | `--from-trash` | boolean | `false` | The run the app makes on itself after you drag Blowhorn.app to the Trash: purge scope is forced |
 | `--discard-unsynced-runs` | boolean | `false` | Give up the run records waiting in a write-back spool this run removes, instead of refusing |
 | `--bin-dir` | string |  | Where tools/install.sh wrote the launchers (its `--bin-dir`; default ~/.local/bin) |
-| `--venv-dir` | string |  | The virtualenv tools/install.sh created (its `--venv-dir`). Removed only when it holds pyvenv.cfg |
+| `--venv-dir` | string |  | A virtualenv left by an older Python-era install; tools/install.sh no longer creates one. Removed only when it holds pyvenv.cfg |
 | `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
 | `--exclude` | string |  | Profiles to exclude when using `--profile` all |
 | `--confirm` | boolean | `false` | Remove Blowhorn from this machine; without it the run is only previewed and nothing is removed. With `--purge`, `--from-trash` or `--discard-unsynced-runs` this also passes `--yes`, because blowhorn refuses those flags without a prompt or `--yes` |
@@ -16222,7 +16246,7 @@ blowhorn uninstall [OPTIONS]
 | `--discard-unsynced-runs` | boolean | `false` | Give up the run records waiting in a write-back spool this run removes (runs/pending-store.ndjson under the checkout's data/logs/, or the app's state under `--purge`) instead of refusing, when the shared store will never be reachable again; otherwise run `blowhorn store --replay-spool` first. Asks you to type discard after naming the count of records it deletes (or pass `--yes`, which `--json` needs) |
 | `--json` | boolean | `false` | Emit the report as one JSON object: ok, dry_run, purge, from_trash, refusals, every item with its result, and the kept paths |
 | `--bin-dir` | string |  | Where tools/install.sh wrote the launchers (its `--bin-dir`; default ~/.local/bin) |
-| `--venv-dir` | string |  | The virtualenv tools/install.sh created (its `--venv-dir`; default `BLOWHORN_VENV_DIR`, else &lt;checkout&gt;/venv). Removed only when it holds pyvenv.cfg; the filesystem root, your home directory, the checkout and a directory holding either are refused |
+| `--venv-dir` | string |  | A virtualenv left by an older Python-era install; tools/install.sh no longer creates one (default `BLOWHORN_VENV_DIR`, else &lt;checkout&gt;/venv). Removed only when it holds pyvenv.cfg; the filesystem root, your home directory, the checkout and a directory holding either are refused |
 | `--platform` | string |  | Accepted and ignored by `blowhorn uninstall`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
 | `--pace` | string |  | Accepted by `blowhorn uninstall` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Accepted by `blowhorn uninstall` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
@@ -20271,6 +20295,12 @@ with:
 
 The menu works from the keyboard: the arrow keys move, Return chooses and Esc
 closes.
+
+When Blowhorn can't read who is signed in, the button says **Your account** with
+a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
+by itself, after a few seconds at first and then every minute, and everything
+comes back when the read answers. To try at once, choose **Try again** in the
+menu.
 
 ## New order
 

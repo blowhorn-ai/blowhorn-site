@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da2bf82a275c4730de35572923c6545d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -717,6 +717,7 @@
   <div class="docs-toc-inline__list">
   <ul>
     <li><a href="#install">Install</a></li>
+    <li><a href="#keep-the-icon-in-sight">Keep the icon in sight</a></li>
     <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
     <li><a href="#what-does-not-work-yet">What does not work yet</a></li>
@@ -775,6 +776,18 @@ example <code>C:\Users\me\AppData\Local\Programs\blowhorn-desktop</code>).</p>
 <p>The release also carries <code>Blowhorn-Preview.cer</code>, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.</p>
+<h2 id="keep-the-icon-in-sight">Keep the icon in sight</h2><p>Blowhorn's icon sits in the notification area, near the clock on your
+taskbar. Windows decides whether a new icon shows there or waits under
+<strong>Show hidden icons</strong>, and Blowhorn cannot change that for you. If you don't
+see the icon:</p>
+<ol>
+<li>Choose <strong>Show hidden icons</strong> (the <strong>^</strong> arrow near the clock).</li>
+<li>Drag the Blowhorn icon onto the taskbar.</li>
+</ol>
+<p>If you would rather not drag it, on Windows 11 open <strong>Settings</strong> &gt;
+<strong>Personalization</strong> &gt; <strong>Taskbar</strong> &gt; <strong>Other system tray icons</strong> and turn on
+Blowhorn. If the icon is in neither place, check that <strong>Show in the
+notification area</strong> is on in Blowhorn's own Settings.</p>
 <h2 id="run-the-blowhorn-command">Run the <code>blowhorn</code> command</h2><p>The installer does not put <code>blowhorn</code> on your <code>PATH</code> yet, so a terminal does
 not know the command by its name. The program is in the app's own folder:</p>
 <figure class="term term-output" data-lang="text">
@@ -1173,6 +1186,7 @@ restarts it and run it again.</p>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
     <li><a href="#install">Install</a></li>
+    <li><a href="#keep-the-icon-in-sight">Keep the icon in sight</a></li>
     <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
     <li><a href="#what-does-not-work-yet">What does not work yet</a></li>

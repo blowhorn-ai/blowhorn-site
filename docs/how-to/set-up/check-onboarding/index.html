@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.da2bf82a275c4730de35572923c6545d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -845,6 +845,10 @@ launch without it, so it never registers the real background service. The
 check reads <code>launchctl print gui/&lt;uid&gt;/ai.blowhorn.service</code> before the first
 walk and after the last, and fails if the registration changed. It only reads:
 a leftover registration from an earlier run is reported, never removed.</p>
+<p>Some steps change an account straight in the local Cloud. The app keeps its last
+answer about accounts for up to a minute, so the walk waits until the app reads
+the change before it goes on. A pause of about a minute at <code>connect-account-step</code>
+(twice) or <code>routine-next-run</code> in the happy path is expected.</p>
 <p>Each step prints its name. Each variant writes its run to
 <code>data/cache/e2e/onboarding/&lt;run-id&gt;/</code> in the checkout, the directory the script
 prints at the start: <code>shots/</code> holds a screenshot per step, <code>logs/electron.log</code>
@@ -888,7 +892,7 @@ token in the throwaway home and does not write the login keychain.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 13, 2026
+  Last modified December 16, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/check-onboarding.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

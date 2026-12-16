@@ -150,6 +150,10 @@ needs something your earlier setup did not do.
   so itself. A profile that already has the extension on needs nothing. One
   ready profile you chose is enough to go on.
 
+  On Windows, once a profile is ready, this screen also says where to look
+  if you don't see Blowhorn's icon by the clock. See
+  [Keep the icon in sight](/docs/how-to/set-up/install-on-windows-preview/#keep-the-icon-in-sight).
+
   If Google Chrome is on this computer but has never
   been opened, setup stops on its own screen before the welcome, and
   again here if that changed, and asks you to open Google Chrome once.

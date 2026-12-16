@@ -128,6 +128,11 @@ check reads `launchctl print gui/<uid>/ai.blowhorn.service` before the first
 walk and after the last, and fails if the registration changed. It only reads:
 a leftover registration from an earlier run is reported, never removed.
 
+Some steps change an account straight in the local Cloud. The app keeps its last
+answer about accounts for up to a minute, so the walk waits until the app reads
+the change before it goes on. A pause of about a minute at `connect-account-step`
+(twice) or `routine-next-run` in the happy path is expected.
+
 Each step prints its name. Each variant writes its run to
 `data/cache/e2e/onboarding/<run-id>/` in the checkout, the directory the script
 prints at the start: `shots/` holds a screenshot per step, `logs/electron.log`
