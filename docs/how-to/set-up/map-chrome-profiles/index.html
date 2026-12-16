@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cb63b8134a324fbb0bb8acc2ee2939a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -825,7 +825,11 @@ which may not be the account signed in now. &quot;Couldn't read the sign-in in
 Chrome.&quot; means Blowhorn could not open that profile's cookie file, so it does
 not know whether the profile is signed in; wait a moment and choose
 <strong>Discover</strong> again. Nothing about that sign-in is saved to your Blowhorn account
-until it can be read.</p>
+until it can be read. &quot;Couldn't read the saved logins in Chrome.&quot; means
+Blowhorn could not open that profile's saved logins (Google Chrome holds them
+locked while the profile is open), so it does not know whether a username is
+saved there. Whether the profile is signed in is read from the cookie file, as
+above.</p>
 <p>Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
 (Bluesky) or a token (GitHub). Paste it and choose <strong>Check</strong>: Blowhorn
@@ -1220,7 +1224,7 @@ lets a profile post nowhere.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 15, 2026
+  Last modified December 16, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/map-chrome-profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

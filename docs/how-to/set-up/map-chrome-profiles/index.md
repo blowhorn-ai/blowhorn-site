@@ -104,7 +104,11 @@ which may not be the account signed in now. "Couldn't read the sign-in in
 Chrome." means Blowhorn could not open that profile's cookie file, so it does
 not know whether the profile is signed in; wait a moment and choose
 **Discover** again. Nothing about that sign-in is saved to your Blowhorn account
-until it can be read.
+until it can be read. "Couldn't read the saved logins in Chrome." means
+Blowhorn could not open that profile's saved logins (Google Chrome holds them
+locked while the profile is open), so it does not know whether a username is
+saved there. Whether the profile is signed in is read from the cookie file, as
+above.
 
 Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password

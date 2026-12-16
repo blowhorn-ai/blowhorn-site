@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cb63b8134a324fbb0bb8acc2ee2939a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -717,7 +717,11 @@
   <div class="docs-toc-inline__list">
   <ul>
     <li><a href="#before-you-start">Before you start</a></li>
-    <li><a href="#watch-from-the-app">Watch from the app</a></li>
+    <li><a href="#watch-from-the-app">Watch from the app</a>
+      <ul>
+        <li><a href="#pick-from-your-joined-subreddits">Pick from your joined subreddits</a></li>
+      </ul>
+    </li>
     <li><a href="#run-a-watch">Run a watch</a></li>
     <li><a href="#keep-watching-on-a-schedule">Keep watching on a schedule</a></li>
     <li><a href="#let-a-watch-read-reddit">Let a watch read Reddit</a></li>
@@ -757,13 +761,39 @@ also search one <strong>subreddit</strong>: type its name, such as <code>kuberne
 <code>r/kubernetes</code>, or paste a link to it or to any post in it, such as
 <code>https://www.reddit.com/r/kubernetes/</code>. The watch saves the subreddit's name.
 A link that names no subreddit, such as a person's page or a search, is
-refused, saying so. When <strong>sort by</strong> is <strong>top</strong>, choose how far back it
+refused, saying so. To pick from the subreddits the profile has joined, see
+<a href="/docs/how-to/grow/watch-keywords/#pick-from-your-joined-subreddits">Pick from your joined subreddits</a>. When <strong>sort by</strong> is <strong>top</strong>, choose how far back it
 reaches with <strong>time window</strong>.</li>
 <li>In <strong>When to march</strong>, choose <strong>Now</strong> to watch once, or <strong>Schedule</strong> and turn
 on <strong>Repeat</strong> to keep watching. A repeating watch searches one platform: with
 several picked, make one order per platform. Press <strong>Lock it in</strong>, then
 <strong>Run now</strong> or <strong>Schedule</strong> to send it.</li>
 </ol>
+<h3 id="pick-from-your-joined-subreddits">Pick from your joined subreddits</h3><p>The <strong>subreddit</strong> field also lists the subreddits your profile's Reddit account
+has joined. Type to narrow the list, then pick one; a name or link you type
+yourself works as before. The same field is in the routine editor.</p>
+<ul>
+<li><strong>Load your subreddits</strong> reads the list from Reddit in the profile's own
+Chrome and keeps it on this computer. It shows <strong>as of</strong> the day it was read,
+in a warning color once it is more than 30 days old. <strong>Refresh</strong> reads it
+again. The app never reads Reddit by itself: only these two buttons do, and
+opening the field only reads the list kept on this computer.</li>
+<li>With several profiles picked, the field lists every subreddit any of them
+joined, each tagged with the profiles that joined it. <strong>Load</strong> and
+<strong>Refresh</strong> read the profiles one after another.</li>
+<li>A list is shown only for the Reddit account the profile is recorded with. If
+that account changes, load the list again.</li>
+<li>If Reddit is signed out in the profile's Chrome, the field says so: sign in
+there, then refresh. If Reddit holds reading for the day, try again
+tomorrow. In both cases the list you had stays.</li>
+<li>With <strong>Reddit reading</strong> off, or without the <strong>Read Reddit</strong> permission, the
+field offers no button and says where to turn reading on or who gives the
+permission. See <a href="/docs/how-to/grow/watch-keywords/#let-a-watch-read-reddit">Let a watch read Reddit</a>.</li>
+</ul>
+<p>Loading counts toward Reddit's daily page limit like a search does: two pages
+to check who is signed in, then one per hundred subreddits, at most five. The
+command line does the same with
+<a href="/docs/reference/cli/communities/"><code>blowhorn communities</code></a>.</p>
 <p>To read what the watches found, open Activity and press <strong>Findings</strong> in its
 toolbar. It shows only once you have a watch routine. The tabs sort findings
 into <strong>New</strong>, <strong>Snoozed</strong>, <strong>Handled</strong>, <strong>Ignored</strong> and <strong>All</strong>. On each
@@ -892,7 +922,7 @@ The other platforms' results are still kept.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 16, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/grow/watch-keywords.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -926,7 +956,11 @@ The other platforms' results are still kept.</li>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
     <li><a href="#before-you-start">Before you start</a></li>
-    <li><a href="#watch-from-the-app">Watch from the app</a></li>
+    <li><a href="#watch-from-the-app">Watch from the app</a>
+      <ul>
+        <li><a href="#pick-from-your-joined-subreddits">Pick from your joined subreddits</a></li>
+      </ul>
+    </li>
     <li><a href="#run-a-watch">Run a watch</a></li>
     <li><a href="#keep-watching-on-a-schedule">Keep watching on a schedule</a></li>
     <li><a href="#let-a-watch-read-reddit">Let a watch read Reddit</a></li>

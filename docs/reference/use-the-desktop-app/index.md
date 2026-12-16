@@ -22,7 +22,7 @@ console's main areas.
 - **2. The rail.** The column on the left: the places you can go, this computer's
   duty switch and your account button.
 - **3. The screen toolbar.** The screen's tabs and filters, its one button,
-  and **Search** with its `⌘K` chip in the upper right corner.
+  and **Search** with its `⌘K` chip (`Ctrl+K` on Windows) in the upper right corner.
 - **4. The main area.** The screen's list, table, calendar or cards.
 - **5. Details window.** Clicking a row opens its details over the screen.
 - **6. The footer.** A status line at the bottom of some screens.
@@ -119,9 +119,9 @@ extension is ready, every place but Home is locked. See
 
 ### Search and commands
 
-Press `⌘K`, or choose **Search** in the upper right of a screen, to open the
-command box. Type to narrow what it lists, use the arrow keys to pick and press
-Return to run it.
+Press `⌘K` (`Ctrl+K` on Windows), or choose **Search** in the upper right of a
+screen, to open the command box. Type to narrow what it lists, use the arrow
+keys to pick and press Return to run it.
 
 - **Filter this screen.** On Activity, Routines, History and Profiles, the first
   line filters the screen's list for what you typed. The filter then shows as a
@@ -257,7 +257,9 @@ Click any item to open its details. Edits save as you make them.
   once sent. **Approve** or **Hold back** sits in the footer.
 - **A routine** shows **What**, **When**, **Rules** and **Log** rows. Use
   **Do it now** to run it, the state pill to put it **On hold**, or its duty
-  switch to hold just that routine.
+  switch to hold just that routine. **Log** shows the last run's log when that
+  run was on this computer, for about two weeks after it. A log stays on the
+  computer that did the run, so for a run on another one, open the app there.
 
 Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.

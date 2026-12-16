@@ -38,12 +38,41 @@ followed.
    `r/kubernetes`, or paste a link to it or to any post in it, such as
    `https://www.reddit.com/r/kubernetes/`. The watch saves the subreddit's name.
    A link that names no subreddit, such as a person's page or a search, is
-   refused, saying so. When **sort by** is **top**, choose how far back it
+   refused, saying so. To pick from the subreddits the profile has joined, see
+   [Pick from your joined subreddits](#pick-from-your-joined-subreddits). When **sort by** is **top**, choose how far back it
    reaches with **time window**.
 5. In **When to march**, choose **Now** to watch once, or **Schedule** and turn
    on **Repeat** to keep watching. A repeating watch searches one platform: with
    several picked, make one order per platform. Press **Lock it in**, then
    **Run now** or **Schedule** to send it.
+
+### Pick from your joined subreddits
+
+The **subreddit** field also lists the subreddits your profile's Reddit account
+has joined. Type to narrow the list, then pick one; a name or link you type
+yourself works as before. The same field is in the routine editor.
+
+- **Load your subreddits** reads the list from Reddit in the profile's own
+  Chrome and keeps it on this computer. It shows **as of** the day it was read,
+  in a warning color once it is more than 30 days old. **Refresh** reads it
+  again. The app never reads Reddit by itself: only these two buttons do, and
+  opening the field only reads the list kept on this computer.
+- With several profiles picked, the field lists every subreddit any of them
+  joined, each tagged with the profiles that joined it. **Load** and
+  **Refresh** read the profiles one after another.
+- A list is shown only for the Reddit account the profile is recorded with. If
+  that account changes, load the list again.
+- If Reddit is signed out in the profile's Chrome, the field says so: sign in
+  there, then refresh. If Reddit holds reading for the day, try again
+  tomorrow. In both cases the list you had stays.
+- With **Reddit reading** off, or without the **Read Reddit** permission, the
+  field offers no button and says where to turn reading on or who gives the
+  permission. See [Let a watch read Reddit](#let-a-watch-read-reddit).
+
+Loading counts toward Reddit's daily page limit like a search does: two pages
+to check who is signed in, then one per hundred subreddits, at most five. The
+command line does the same with
+[`blowhorn communities`](/docs/reference/cli/communities/).
 
 To read what the watches found, open Activity and press **Findings** in its
 toolbar. It shows only once you have a watch routine. The tabs sort findings

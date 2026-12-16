@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cb63b8134a324fbb0bb8acc2ee2939a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -881,6 +881,16 @@ refused with &quot;not available on Windows yet&quot;:</p>
 read your account are not yet tried against a real account on Windows.</p>
 </li>
 <li>
+<p>Signing a profile in to Bluesky and YouTube (<code>blowhorn profile auth</code>), which
+the Profiles screen runs: saving a Bluesky app password, which Bluesky
+checks before it is stored; making one from the bsky.app sign-in in the
+profile's Google Chrome profile (<code>--from-chrome</code>, and the same step when you
+confirm the accounts in setup); and giving or taking back YouTube's consent,
+which opens Google's page in your browser. A preview (<code>--dry-run</code>) answers
+for every platform. Tested against stand-ins for Bluesky and Google, not yet
+against a real account on Windows.</p>
+</li>
+<li>
 <p>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
 ask for help. It needs two folders: <code>--log-dir</code>, the logs to read, and
 <code>--output</code>, a new folder to create (it must not exist yet). In PowerShell,
@@ -924,8 +934,10 @@ elsewhere, not yet tried on a real Windows computer.</p>
 </ul>
 <h2 id="what-does-not-work-yet">What does not work yet</h2><ul>
 <li>
-<p>Capturing a Slack sign-in for a profile (<code>blowhorn profile auth --platform slack</code>): it opens Chrome, so it waits on the Chrome extension below. Capture
-it on macOS; the Windows app then uses it.</p>
+<p>Signing in by hand in Chrome (<code>blowhorn profile auth --platform x</code>,
+<code>linkedin</code> or <code>reddit</code>) and capturing a Slack sign-in (<code>--platform slack</code>):
+they open Chrome through the extension, so they wait on the Chrome extension
+below. Capture a Slack sign-in on macOS; the Windows app then uses it.</p>
 </li>
 <li>
 <p>Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
@@ -971,7 +983,6 @@ and your user folder's name.</p>
 <li>the front tab (<code>chrome active-tab</code>)</li>
 <li>stopping every computer (<code>blowhorn stop --all</code>)</li>
 <li>checking sign-ins (<code>blowhorn profile status --check-sessions</code>)</li>
-<li>signing in to a platform (<code>blowhorn profile auth</code>)</li>
 <li>collecting analytics</li>
 <li>a dry run of a post (<code>blowhorn post --dry-run</code>)</li>
 </ul>
@@ -1128,7 +1139,7 @@ restarts it and run it again.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 15, 2026
+  Last modified December 16, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

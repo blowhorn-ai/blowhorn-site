@@ -3103,6 +3103,14 @@ is the one the command and the service read, and the other way round.
 
   These were tried on one Windows 11 computer before sign-in; the ones that
   read your account are not yet tried against a real account on Windows.
+- Signing a profile in to Bluesky and YouTube (`blowhorn profile auth`), which
+  the Profiles screen runs: saving a Bluesky app password, which Bluesky
+  checks before it is stored; making one from the bsky.app sign-in in the
+  profile's Google Chrome profile (`--from-chrome`, and the same step when you
+  confirm the accounts in setup); and giving or taking back YouTube's consent,
+  which opens Google's page in your browser. A preview (`--dry-run`) answers
+  for every platform. Tested against stand-ins for Bluesky and Google, not yet
+  against a real account on Windows.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It needs two folders: `--log-dir`, the logs to read, and
   `--output`, a new folder to create (it must not exist yet). In PowerShell,
@@ -3135,9 +3143,10 @@ is the one the command and the service read, and the other way round.
 
 ## What does not work yet
 
-- Capturing a Slack sign-in for a profile (`blowhorn profile auth --platform
-  slack`): it opens Chrome, so it waits on the Chrome extension below. Capture
-  it on macOS; the Windows app then uses it.
+- Signing in by hand in Chrome (`blowhorn profile auth --platform x`,
+  `linkedin` or `reddit`) and capturing a Slack sign-in (`--platform slack`):
+  they open Chrome through the extension, so they wait on the Chrome extension
+  below. Capture a Slack sign-in on macOS; the Windows app then uses it.
 - Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
   Windows engine does not answer says so plainly, points you to
   `blowhorn --help` for the ones it does, and changes nothing.
@@ -3173,7 +3182,6 @@ is the one the command and the service read, and the other way round.
   - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
-  - signing in to a platform (`blowhorn profile auth`)
   - collecting analytics
   - a dry run of a post (`blowhorn post --dry-run`)
 - The tray icon, notifications and every screen after sign-in: nobody has yet
@@ -4322,7 +4330,11 @@ which may not be the account signed in now. "Couldn't read the sign-in in
 Chrome." means Blowhorn could not open that profile's cookie file, so it does
 not know whether the profile is signed in; wait a moment and choose
 **Discover** again. Nothing about that sign-in is saved to your Blowhorn account
-until it can be read.
+until it can be read. "Couldn't read the saved logins in Chrome." means
+Blowhorn could not open that profile's saved logins (Google Chrome holds them
+locked while the profile is open), so it does not know whether a username is
+saved there. Whether the profile is signed in is read from the cookie file, as
+above.
 
 Bluesky and GitHub start off, because Blowhorn can't post there with a
 saved login alone. Turn one on and its row asks for an app password
@@ -11092,7 +11104,7 @@ Output: json with `--json`, text otherwise.
 
 Report, for every Chrome profile, the platform accounts discovery can see there -- the read behind onboarding's confirm screen. For each profile: its directory, display name and signed-in Google account (from `Local State`, as `chrome profiles` reads them), the Blowhorn profile it is mapped to, the platform rows discovery found, a proposed Blowhorn profile slug, whether that slug is free, and how the Google email resolves against the organization's Blowhorn users.
 
-A platform row is a saved-login username, whether the account is signed in and, when the session itself says, who is signed in. The usernames come from the profile's `Login Data` and `Login Data For Account`, for an allowlist of hosts only (linkedin.com, x.com and twitter.com, reddit.com, news.ycombinator.com, github.com, bsky.app and bsky.social, slack.com): only the realm and the username are ever selected -- the password column is a blob Chrome encrypts, and it is never selected, decrypted or copied. A platform is signed in only while its login cookie in `Cookies` or `Network/Cookies` has not expired: LinkedIn's `li_at`, X's `auth_token`, Reddit's `reddit_session`, Hacker News's `user`, GitHub's `user_session` and Slack's `d`. Only each one's presence and expiry are read, never its value; one with no expiry lasts as long as Chrome keeps it. The one cookie value read is GitHub's `dotcom_user`, the login name itself, which names the signed-in account when Chrome holds it unencrypted and `user_session` has not expired. Bluesky's sign-in comes from the one entry bsky.app keeps in `Local Storage`. History is never opened -- a visit is not an identity. No browser opens, and a file Chrome holds locked reads as 'not found', never as an error. Nothing is written to Chrome. For each Chrome profile mapped here and in use, whose identity holds, a LinkedIn, X or Reddit sign-in it is picked for is recorded as that profile's account in your Blowhorn account, and a sign-in that ended marks the account disconnected; nothing is deleted, and `--local` and `--dry-run` record nothing. A not-in-use row for a directory Chrome no longer has is dropped from the record beside the config file.
+A platform row is a saved-login username, whether the account is signed in and, when the session itself says, who is signed in. The usernames come from the profile's `Login Data` and `Login Data For Account`, for an allowlist of hosts only (linkedin.com, x.com and twitter.com, reddit.com, news.ycombinator.com, github.com, bsky.app and bsky.social, slack.com): only the realm and the username are ever selected -- the password column is a blob Chrome encrypts, and it is never selected, decrypted or copied. A platform is signed in only while its login cookie in `Cookies` or `Network/Cookies` has not expired: LinkedIn's `li_at`, X's `auth_token`, Reddit's `reddit_session`, Hacker News's `user`, GitHub's `user_session` and Slack's `d`. Only each one's presence and expiry are read, never its value; one with no expiry lasts as long as Chrome keeps it. The one cookie value read is GitHub's `dotcom_user`, the login name itself, which names the signed-in account when Chrome holds it unencrypted and `user_session` has not expired. Bluesky's sign-in comes from the one entry bsky.app keeps in `Local Storage`. History is never opened -- a visit is not an identity. No browser opens. A `Login Data` or cookie file that is there but cannot be read (Google Chrome holds an open profile's locked) reads as 'saved login not read' or 'sign-in not read' (`saved_login_unread` or `session_unread` under `--json`), never as none saved or signed out. Nothing is written to Chrome. For each Chrome profile mapped here and in use, whose identity holds, a LinkedIn, X or Reddit sign-in it is picked for is recorded as that profile's account in your Blowhorn account, and a sign-in that ended marks the account disconnected; nothing is deleted, and `--local` and `--dry-run` record nothing. A not-in-use row for a directory Chrome no longer has is dropped from the record beside the config file.
 
 The resolution answers the create rule without creating: `one` (the email names exactly one Blowhorn user in the organization; that user's Cloud social links ride along, shown on the confirm screen but never treated as permission to post), `several` (the member candidates, for a picker), `none` (no member holds the email), or `no-email` (nobody is signed in to that Chrome profile). `--json` emits the whole survey with a stable shape, for the desktop app. A store that cannot be reached is the named cause and exit 3; an unreadable profile list is one sentence and exit 1.
 
@@ -15767,12 +15779,41 @@ followed.
    `r/kubernetes`, or paste a link to it or to any post in it, such as
    `https://www.reddit.com/r/kubernetes/`. The watch saves the subreddit's name.
    A link that names no subreddit, such as a person's page or a search, is
-   refused, saying so. When **sort by** is **top**, choose how far back it
+   refused, saying so. To pick from the subreddits the profile has joined, see
+   [Pick from your joined subreddits](#pick-from-your-joined-subreddits). When **sort by** is **top**, choose how far back it
    reaches with **time window**.
 5. In **When to march**, choose **Now** to watch once, or **Schedule** and turn
    on **Repeat** to keep watching. A repeating watch searches one platform: with
    several picked, make one order per platform. Press **Lock it in**, then
    **Run now** or **Schedule** to send it.
+
+### Pick from your joined subreddits
+
+The **subreddit** field also lists the subreddits your profile's Reddit account
+has joined. Type to narrow the list, then pick one; a name or link you type
+yourself works as before. The same field is in the routine editor.
+
+- **Load your subreddits** reads the list from Reddit in the profile's own
+  Chrome and keeps it on this computer. It shows **as of** the day it was read,
+  in a warning color once it is more than 30 days old. **Refresh** reads it
+  again. The app never reads Reddit by itself: only these two buttons do, and
+  opening the field only reads the list kept on this computer.
+- With several profiles picked, the field lists every subreddit any of them
+  joined, each tagged with the profiles that joined it. **Load** and
+  **Refresh** read the profiles one after another.
+- A list is shown only for the Reddit account the profile is recorded with. If
+  that account changes, load the list again.
+- If Reddit is signed out in the profile's Chrome, the field says so: sign in
+  there, then refresh. If Reddit holds reading for the day, try again
+  tomorrow. In both cases the list you had stays.
+- With **Reddit reading** off, or without the **Read Reddit** permission, the
+  field offers no button and says where to turn reading on or who gives the
+  permission. See [Let a watch read Reddit](#let-a-watch-read-reddit).
+
+Loading counts toward Reddit's daily page limit like a search does: two pages
+to check who is signed in, then one per hundred subreddits, at most five. The
+command line does the same with
+[`blowhorn communities`](/docs/reference/cli/communities/).
 
 To read what the watches found, open Activity and press **Findings** in its
 toolbar. It shows only once you have a watch routine. The tabs sort findings
@@ -16632,6 +16673,9 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+`schedule get <N>` names the last run's log as `Last Log Path` on the computer
+that ran it, for about two weeks after the run. It is blank anywhere else, and
+once that log has been deleted. An older log is still in that folder.
 Each pass also records its heartbeat so `blowhorn schedule status` can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.
@@ -19987,7 +20031,7 @@ What each public command needs, and which engine answers it:
 | `platforms capabilities` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `post` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | write | yes | yes |
 | `profile accounts` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
-| `profile auth` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | destructive | - | yes |
+| `profile auth` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | yes | destructive | - | yes |
 | `profile create` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
 | `profile current` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `profile delete` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
@@ -20086,7 +20130,7 @@ console's main areas.
 - **2. The rail.** The column on the left: the places you can go, this computer's
   duty switch and your account button.
 - **3. The screen toolbar.** The screen's tabs and filters, its one button,
-  and **Search** with its `⌘K` chip in the upper right corner.
+  and **Search** with its `⌘K` chip (`Ctrl+K` on Windows) in the upper right corner.
 - **4. The main area.** The screen's list, table, calendar or cards.
 - **5. Details window.** Clicking a row opens its details over the screen.
 - **6. The footer.** A status line at the bottom of some screens.
@@ -20183,9 +20227,9 @@ extension is ready, every place but Home is locked. See
 
 ### Search and commands
 
-Press `⌘K`, or choose **Search** in the upper right of a screen, to open the
-command box. Type to narrow what it lists, use the arrow keys to pick and press
-Return to run it.
+Press `⌘K` (`Ctrl+K` on Windows), or choose **Search** in the upper right of a
+screen, to open the command box. Type to narrow what it lists, use the arrow
+keys to pick and press Return to run it.
 
 - **Filter this screen.** On Activity, Routines, History and Profiles, the first
   line filters the screen's list for what you typed. The filter then shows as a
@@ -20321,7 +20365,9 @@ Click any item to open its details. Edits save as you make them.
   once sent. **Approve** or **Hold back** sits in the footer.
 - **A routine** shows **What**, **When**, **Rules** and **Log** rows. Use
   **Do it now** to run it, the state pill to put it **On hold**, or its duty
-  switch to hold just that routine.
+  switch to hold just that routine. **Log** shows the last run's log when that
+  run was on this computer, for about two weeks after it. A log stays on the
+  computer that did the run, so for a run on another one, open the app there.
 
 Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.
@@ -23085,7 +23131,13 @@ or it does not parse - is never read as signed out: each platform whose
 sign-in is a cookie carries `session_unread: true` beside
 `signed_in: false`, the text form says "sign-in not read", and
 discovery records nothing about those sign-ins in your Blowhorn account.
-`session_unread` is absent when the sign-in was read. A locked SQLite
+`session_unread` is absent when the sign-in was read. In the same way, a
+`Login Data` file that is there but cannot be read - Google Chrome holds
+an open profile's saved logins locked - is never read as no saved login:
+each platform with no `username` carries `saved_login_unread: true`
+beside `username: null`, and the text form says "saved login not read".
+`saved_login_unread` is absent when a username was found or every saved
+login file was read. A locked SQLite
 database is waited on for one second at most. The Local Storage files are never locked and never waited on:
 they are copied into memory, and if the storage changes while it is
 copied it is read once more, then reads as "not found". Profiles are read a
@@ -23093,7 +23145,8 @@ few at a time, so a computer with many Chrome profiles does not wait
 on each in turn.
 
 The text form prints one activity per profile: its identity, its mapping, and
-one line per platform (`username`, `signed in`, or `-`). With `--json`
+one line per platform (`username`, `signed in`, `sign-in not read`,
+`saved login not read`, or `-`). With `--json`
 each profile also carries `resolution` - how its Google email resolves
 against your account's users, under the same rule as profile creation:
 `one` (with the user, and their account's social links for display
@@ -23140,7 +23193,9 @@ session names the account and "Saved login for `<username>`" beside it
 otherwise. One that has no expiry, or has passed it since the survey,
 reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
-in Chrome.", never "Not found yet". The expiry is not yet stored
+in Chrome.", never "Not found yet", and one whose saved logins could not
+be read (`saved_login_unread`) and that shows no sign-in reads "Couldn't
+read the saved logins in Chrome.". The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.
 
@@ -23215,7 +23270,12 @@ assignment that turns either on with neither is refused before anything
 is written: its result carries `"code": "blowhorn-engine-1022"` and an
 `error` naming the platform, so a handle alone is never kept as a
 connected account. Check the secret first with `blowhorn profile verify`.
-A username omitted from the document is re-read from discovery.
+A username omitted from the document is re-read from discovery. When the
+Chrome profile's saved-logins file is there but could not be read
+(Google Chrome holds an open profile's locked), a platform skipped for
+want of a username says the saved logins could not be read, never that
+no username was found: close that Chrome profile, or give the username
+in the document, and confirm again.
 
 Instead of an app password, a Bluesky entry may ask Blowhorn to make one
 from bsky.app's sign-in in the Chrome profile being confirmed:

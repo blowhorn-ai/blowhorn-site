@@ -124,6 +124,14 @@ is the one the command and the service read, and the other way round.
 
   These were tried on one Windows 11 computer before sign-in; the ones that
   read your account are not yet tried against a real account on Windows.
+- Signing a profile in to Bluesky and YouTube (`blowhorn profile auth`), which
+  the Profiles screen runs: saving a Bluesky app password, which Bluesky
+  checks before it is stored; making one from the bsky.app sign-in in the
+  profile's Google Chrome profile (`--from-chrome`, and the same step when you
+  confirm the accounts in setup); and giving or taking back YouTube's consent,
+  which opens Google's page in your browser. A preview (`--dry-run`) answers
+  for every platform. Tested against stand-ins for Bluesky and Google, not yet
+  against a real account on Windows.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It needs two folders: `--log-dir`, the logs to read, and
   `--output`, a new folder to create (it must not exist yet). In PowerShell,
@@ -156,9 +164,10 @@ is the one the command and the service read, and the other way round.
 
 ## What does not work yet
 
-- Capturing a Slack sign-in for a profile (`blowhorn profile auth --platform
-  slack`): it opens Chrome, so it waits on the Chrome extension below. Capture
-  it on macOS; the Windows app then uses it.
+- Signing in by hand in Chrome (`blowhorn profile auth --platform x`,
+  `linkedin` or `reddit`) and capturing a Slack sign-in (`--platform slack`):
+  they open Chrome through the extension, so they wait on the Chrome extension
+  below. Capture a Slack sign-in on macOS; the Windows app then uses it.
 - Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
   Windows engine does not answer says so plainly, points you to
   `blowhorn --help` for the ones it does, and changes nothing.
@@ -194,7 +203,6 @@ is the one the command and the service read, and the other way round.
   - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
-  - signing in to a platform (`blowhorn profile auth`)
   - collecting analytics
   - a dry run of a post (`blowhorn post --dry-run`)
 - The tray icon, notifications and every screen after sign-in: nobody has yet

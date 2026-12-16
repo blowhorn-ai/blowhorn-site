@@ -240,7 +240,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cb63b8134a324fbb0bb8acc2ee2939a6.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.cbcdea31808ac5c365bca3f51cca195d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -893,6 +893,9 @@ every profile except the excluded ones; name a profile in the activity to includ
 excluded one for that job only.</p>
 <p>Each job runs the same command you would type for that activity (<code>blowhorn report --profile all --platform all ...</code>), and its log, under <code>&lt;log-dir&gt;/scheduler/</code> as
 <code>schedule-activity&lt;N&gt;-&lt;date&gt;-&lt;time&gt;.log</code>, reads like that command's own output.
+<code>schedule get &lt;N&gt;</code> names the last run's log as <code>Last Log Path</code> on the computer
+that ran it, for about two weeks after the run. It is blank anywhere else, and
+once that log has been deleted. An older log is still in that folder.
 Each pass also records its heartbeat so <code>blowhorn schedule status</code> can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.</p>
@@ -909,7 +912,7 @@ profile's choice: see <a href="/docs/how-to/settings/choose-your-rules-of-engage
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 15, 2026
+  Last modified December 16, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/schedule-a-job.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
