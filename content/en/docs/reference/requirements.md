@@ -212,7 +212,7 @@ What each public command needs, and which engine answers it:
 | `platforms capabilities` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `post` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | write | yes | yes |
 | `profile accounts` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
-| `profile auth` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | no | destructive | - | yes |
+| `profile auth` | >=142, branded | >=1.23.1 | yes | yes | yes | yes | rust | yes | destructive | - | yes |
 | `profile create` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
 | `profile current` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `profile delete` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |

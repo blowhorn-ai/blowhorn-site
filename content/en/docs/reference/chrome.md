@@ -1111,7 +1111,13 @@ or it does not parse - is never read as signed out: each platform whose
 sign-in is a cookie carries `session_unread: true` beside
 `signed_in: false`, the text form says "sign-in not read", and
 discovery records nothing about those sign-ins in your Blowhorn account.
-`session_unread` is absent when the sign-in was read. A locked SQLite
+`session_unread` is absent when the sign-in was read. In the same way, a
+`Login Data` file that is there but cannot be read - Google Chrome holds
+an open profile's saved logins locked - is never read as no saved login:
+each platform with no `username` carries `saved_login_unread: true`
+beside `username: null`, and the text form says "saved login not read".
+`saved_login_unread` is absent when a username was found or every saved
+login file was read. A locked SQLite
 database is waited on for one second at most. The Local Storage files are never locked and never waited on:
 they are copied into memory, and if the storage changes while it is
 copied it is read once more, then reads as "not found". Profiles are read a
@@ -1119,7 +1125,8 @@ few at a time, so a computer with many Chrome profiles does not wait
 on each in turn.
 
 The text form prints one activity per profile: its identity, its mapping, and
-one line per platform (`username`, `signed in`, or `-`). With `--json`
+one line per platform (`username`, `signed in`, `sign-in not read`,
+`saved login not read`, or `-`). With `--json`
 each profile also carries `resolution` - how its Google email resolves
 against your account's users, under the same rule as profile creation:
 `one` (with the user, and their account's social links for display
@@ -1166,7 +1173,9 @@ session names the account and "Saved login for `<username>`" beside it
 otherwise. One that has no expiry, or has passed it since the survey,
 reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
-in Chrome.", never "Not found yet". The expiry is not yet stored
+in Chrome.", never "Not found yet", and one whose saved logins could not
+be read (`saved_login_unread`) and that shows no sign-in reads "Couldn't
+read the saved logins in Chrome.". The expiry is not yet stored
 in your Blowhorn account: persisting it on the session account is a
 follow-up that needs its storage change approved first.
 
@@ -1241,7 +1250,12 @@ assignment that turns either on with neither is refused before anything
 is written: its result carries `"code": "blowhorn-engine-1022"` and an
 `error` naming the platform, so a handle alone is never kept as a
 connected account. Check the secret first with `blowhorn profile verify`.
-A username omitted from the document is re-read from discovery.
+A username omitted from the document is re-read from discovery. When the
+Chrome profile's saved-logins file is there but could not be read
+(Google Chrome holds an open profile's locked), a platform skipped for
+want of a username says the saved logins could not be read, never that
+no username was found: close that Chrome profile, or give the username
+in the document, and confirm again.
 
 Instead of an app password, a Bluesky entry may ask Blowhorn to make one
 from bsky.app's sign-in in the Chrome profile being confirmed:

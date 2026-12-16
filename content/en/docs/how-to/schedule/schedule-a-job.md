@@ -154,6 +154,9 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+`schedule get <N>` names the last run's log as `Last Log Path` on the computer
+that ran it, for about two weeks after the run. It is blank anywhere else, and
+once that log has been deleted. An older log is still in that folder.
 Each pass also records its heartbeat so `blowhorn schedule status` can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.
