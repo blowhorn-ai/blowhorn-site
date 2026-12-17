@@ -66,6 +66,14 @@
     {{- $windowsLogo := "assets/platforms/windows.svg" | relURL }}
     {{- $windowsGuide := "docs/how-to/set-up/install-on-windows-preview/" | relURL }}
     {{- $windowsMinimum := "64-bit Windows 10 or 11" }}
+    {{- $softwareOS := slice "macOS 13 or newer" }}
+    {{- $softwareDownloads := slice $dmg }}
+    {{- with $windows }}
+      {{- $softwareOS = $softwareOS | append $windowsMinimum }}
+      {{- $softwareDownloads = $softwareDownloads | append (printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $version $version) }}
+    {{- end }}
+    {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "downloadUrl" $softwareDownloads "softwareVersion" $version "url" .Permalink }}
+    <script type="application/ld+json">{{ $software | jsonify | safeJS }}</script>
     {{- $extension := "https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf" }}
     {{- $axiDocs := "docs/reference/cli/blowhorn-axi/" | relURL }}
     <main id="main" class="page download-page">
