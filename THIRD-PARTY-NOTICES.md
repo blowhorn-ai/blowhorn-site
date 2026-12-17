@@ -79,8 +79,9 @@ Copyright (c) 2014 - 2022 Knut Sveidqvist
 `assets/js/offline-search.js` is forked from Docsy v0.14.3
 `assets/js/offline-search.js`. The index, the query, and the result entries
 are unchanged; the attribution comment no longer names a blog URL (same
-reason as above) and results render in an inline box instead of a Bootstrap
-popover, because Bootstrap's JavaScript is not shipped.
+reason as above), results render in an inline box instead of a Bootstrap
+popover, because Bootstrap's JavaScript is not shipped, and the index loads
+on the first focus of the search field.
 
 `assets/json/offline-search-index.json` is Docsy v0.18.1's
 `theme/assets/json/offline-search-index.json`, unmodified. It shadows the

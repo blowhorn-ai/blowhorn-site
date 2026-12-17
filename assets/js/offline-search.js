@@ -1,13 +1,14 @@
 /* Offline search for the /docs/ section.
  *
  * From Docsy v0.14.3 assets/js/offline-search.js (Apache-2.0), itself
- * adapted from code by Matt Walters. Two changes from upstream:
+ * adapted from code by Matt Walters. Three changes from upstream:
  * - the attribution comment no longer names a blog URL, because a shipped
  *   script may not reference another host (see the privacy page);
  * - results render in an inline box under the search field instead of a
  *   Bootstrap popover, because Bootstrap's JavaScript is not shipped
- *   (same reason). The index, the query, and the result entries are
- *   unchanged.
+ *   (same reason);
+ * - the index loads on the first focus of the search field. The index, the
+ *   query, and the result entries are unchanged.
  */
 
 (function ($) {
@@ -76,33 +77,38 @@
     let idx = null; // Lunr index
     const resultDetails = new Map(); // Will hold the data for the search results (titles and summaries)
 
-    // Set up for an Ajax call to request the JSON data file that is created by Hugo's build process
-    $.ajax($searchInput.data('offline-search-index-json-src')).then((data) => {
-      idx = lunr(function () {
-        this.ref('ref');
+    const loadIndex = () => {
+      // Set up for an Ajax call to request the JSON data file that is created by Hugo's build process
+      $.ajax($searchInput.data('offline-search-index-json-src')).then((data) => {
+        idx = lunr(function () {
+          this.ref('ref');
 
-        // If you added more searchable fields to the search index, list them here.
-        // Here you can specify searchable fields to the search index - e.g. individual toxonomies for you project
-        // With "boost" you can add weighting for specific (default weighting without boost: 1)
-        this.field('title', { boost: 5 });
-        this.field('categories', { boost: 3 });
-        this.field('tags', { boost: 3 });
-        // this.field('projects', { boost: 3 }); // example for an individual toxonomy called projects
-        this.field('description', { boost: 2 });
-        this.field('body');
+          // If you added more searchable fields to the search index, list them here.
+          // Here you can specify searchable fields to the search index - e.g. individual toxonomies for you project
+          // With "boost" you can add weighting for specific (default weighting without boost: 1)
+          this.field('title', { boost: 5 });
+          this.field('categories', { boost: 3 });
+          this.field('tags', { boost: 3 });
+          // this.field('projects', { boost: 3 }); // example for an individual toxonomy called projects
+          this.field('description', { boost: 2 });
+          this.field('body');
 
-        data.forEach((doc) => {
-          this.add(doc);
+          data.forEach((doc) => {
+            this.add(doc);
 
-          resultDetails.set(doc.ref, {
-            title: doc.title,
-            excerpt: doc.excerpt,
+            resultDetails.set(doc.ref, {
+              title: doc.title,
+              excerpt: doc.excerpt,
+            });
           });
         });
-      });
 
-      $searchInput.trigger('change');
-    });
+        $searchInput.trigger('change');
+      }, () => {
+        $searchInput.one('focus', loadIndex);
+      });
+    };
+    $searchInput.one('focus', loadIndex);
 
     const render = ($targetSearchInput) => {
       //
