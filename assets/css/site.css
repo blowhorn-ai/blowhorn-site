@@ -359,6 +359,46 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 /* Docs steps keep their numbers; the global reset hides them everywhere else. */
 .prose.docs-page ol:not([class]) { list-style: decimal; padding-left: 1.5em; }
 
+/* ---------- Docs reading (DESIGN.md, "Docs reading") ----------
+   Long reading on docs pages: softer ink in dark, 17/28 prose, a 48ch
+   measure and inline code at the text's own brightness. */
+body.docs {
+  --ink-prose: #1E2117;
+  --ink-nav: #3C494F;
+  --prose-size: 17px;
+  --prose-leading: 28px;
+  --prose-gap: 20px;
+  --prose-item-gap: var(--space-3);
+}
+@media (prefers-color-scheme: dark) {
+  body.docs {
+    --ink-prose: #D8DCD4;
+    --ink-nav: #B8C0BE;
+    --ink-wordmark: #EDEDED;
+  }
+}
+.docs-page {
+  --text-measure: 48ch;
+  color: var(--ink-prose);
+}
+/* Running text only: tables, cards, the inline contents and the page footer
+   keep their own type. */
+.docs-page :is(p, li, dd, blockquote):not(:where(.docs-lead, table *, .docs-card *, .docs-toc-inline *, .docs-page-footer *, nav *)) {
+  font-size: var(--prose-size);
+  line-height: var(--prose-leading);
+}
+.docs-page.prose > * + :is(p, ul, ol, dl, blockquote),
+.docs-page.prose li > * + p { margin-top: var(--prose-gap); }
+.docs-page.prose li:not(:where(.docs-toc-inline *, nav *)) + li { margin-top: var(--prose-item-gap); }
+.docs-page :is(p, li, dd, blockquote, td, th) code { color: inherit; }
+.docs-page :is(p, li, dd, blockquote):not(:where(table *)) code { font-size: 0.875em; }
+/* A short token (--confirm) stays whole; a longer one still wraps at 320px.
+   docs-content.html marks the short ones. */
+.docs-page :is(p, li, dd, blockquote) code.code-short:not(:where(table *)) { white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  .docs-page :is(p, li, dd, blockquote, td) code { background: var(--glass-fill-solid); }
+}
+
 /* ---------- Layout ---------- */
 /* Docs pages (layouts/docs/baseof.html) frame the header, the docs shell
    and the footer in --measure-docs, so all three keep one edge. */

@@ -32,6 +32,23 @@ Rules:
 - Never hard-code a margin or padding in px on a page template. Add or reuse a token.
 - Check 1280, 390 and 320 widths, light and dark, before merging.
 
+## Docs reading
+
+Docs pages are read for minutes at a time, so they are calmer than the marketing pages. Source: "Docs reading" in `assets/css/site.css`, the docs background in `assets/css/calm.css`, the sidebar link color in `assets/scss/_styles_project.scss`.
+
+| Piece | Light | Dark (contrast on `--surface`) |
+|---|---|---|
+| Prose ink, `--ink-prose` | `#1E2117` | `#D8DCD4` (11.8:1) |
+| Headings, `--ink-wordmark` | unchanged | `#EDEDED` (14.0:1) |
+| Sidebar tree links, `--ink-nav` | `#3C494F` | `#B8C0BE` (8.8:1); the current page stays teal |
+| Inline code | text color | text color on `--glass-fill-solid` (10.5:1) |
+
+- **Type.** Paragraphs, list items, definitions and quotes are 17/28. Paragraphs sit 20px apart and list items 12px apart. The page lead, tables, cards, the inline contents and the page footer keep their own type. The body face stays Instrument Sans.
+- **Measure.** `--text-measure` is 48ch in a docs column, about 65 characters a line in Instrument Sans (`ch` is the width of "0", wider than the average letter).
+- **Inline code.** 0.875em in running text. A token of 24 characters or fewer never splits (`layouts/_partials/docs-content.html` marks it `code-short`); a longer one wraps.
+- **Ground.** No drifting glow behind docs in dark: a plain, still `--surface`.
+- **No pure white.** Docsy's dark text and code colors follow `--ink`.
+
 ## Tables and wide content
 
 The measure bounds running text, not the column. Source: "Data tables" and "Line length" in `assets/css/site.css`, `layouts/_markup/render-table.html`.
