@@ -15,4 +15,4 @@ Run your marketing from the AI agent you already code with. Blowhorn's CLI does 
 
 - **Everything is a command**: The CLI does everything the desktop app does, so any agent with a shell can drive Blowhorn.
 - **A fleet behind every post**: Every computer signed in to your account works one schedule, coordinated so the same post isn't sent from two computers.
-- **Your hand on the switch**: schedule pause --all stops every computer at once. --row N parks one job everywhere.
+- **Your hand on the switch**: schedule pause --all stops every computer at once. --activity N parks one job everywhere.

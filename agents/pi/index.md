@@ -16,7 +16,7 @@
 Use the blowhorn CLI for social posting. Always read before writing:
   blowhorn content list --pending --json
 Writes carry the fingerprint you read:
-  blowhorn content upsert --row N --expected-fingerprint <fp> --payload '<json>' --json
+  blowhorn content save --activity N --expected-fingerprint <fp> --payload '<json>' --json
 Never publish without a --dry-run first and my go-ahead.
 ```
 

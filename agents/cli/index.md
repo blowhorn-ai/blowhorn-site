@@ -23,7 +23,7 @@ blowhorn post --check-queue
 blowhorn post --profile all --dry-run
 blowhorn schedule list --due-only --profile all
 blowhorn schedule trigger-now 7
-blowhorn schedule pause --row 7
+blowhorn schedule pause --activity 7
 blowhorn analytics --platform x --profile all
 blowhorn report --dry-run
 ```
@@ -32,7 +32,7 @@ blowhorn report --dry-run
 
 - **Scripts and cron**: Plain commands with exit codes, so a shell script can run a launch the same way an agent does.
 - **A fleet of computers**: Every computer signed in to your account works the same schedule, coordinated so the same post isn't sent from two computers.
-- **Pause control**: schedule pause --all stops every computer; --row N parks one job everywhere; resume picks up where you left off.
+- **Pause control**: schedule pause --all stops every computer; --activity N parks one job everywhere; resume picks up where you left off.
 
 ## What the CLI can do on each platform
 

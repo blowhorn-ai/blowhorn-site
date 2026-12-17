@@ -24,7 +24,7 @@
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.9e5f5e4ffbcc0c9818818e6fecb609d3886f46d015a210ccafe06493ff107f85.css" integrity="sha384-XGEqRnrCzN1r/3KTcy3rajVDKbFf7P7g9Sy5zQktmpJ3HELlBZxjpa7NUOzOb8vK">
+<link rel="stylesheet" href="/css/site.min.19e03589b08d76d9b39a2473c6137d85fdf4fa79921524823931d5b45dfcdfa3.css" integrity="sha384-Pskh9K31wVr+zbtPiGbEanj7ZT8uRLhij1YnzVIoPBbUXtw4ykEQtzFAVqkQPnoL">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -255,7 +255,7 @@
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gu">## Marketing with Blowhorn
 </span></span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">-</span> Read state with --json: blowhorn schedule list, blowhorn content list --pending
-</span></span><span class="line"><span class="cl"><span class="k">-</span> Edit queue rows with blowhorn content upsert and pass --expected-fingerprint
+</span></span><span class="line"><span class="cl"><span class="k">-</span> Edit queue rows with blowhorn content save and pass --expected-fingerprint
 </span></span><span class="line"><span class="cl"><span class="k">-</span> Preview publishing with --dry-run; never trigger without asking
 </span></span><span class="line"><span class="cl">- Emergency stop: blowhorn schedule pause --all --reason &#34;&lt;why&gt;&#34;</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
@@ -324,8 +324,8 @@
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule list --due-only --profile all --json
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule why <span class="m">7</span> --json
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule pause --row <span class="m">12</span> --reason <span class="s2">&#34;copy under review&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule resume --row <span class="m">12</span></span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule pause --activity <span class="m">12</span> --reason <span class="s2">&#34;copy under review&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule resume --activity <span class="m">12</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
         </section>
@@ -336,7 +336,7 @@
           <div class="grid grid-3">
             <div class="card card-field"><h3 class="h3">Model of your choice</h3><p>OpenCode talks to many model providers. Blowhorn does not care which one is driving; the CLI and its JSON stay the same.</p></div>
             <div class="card card-plain"><h3 class="h3">Scripted checks</h3><p>opencode run takes a prompt from the command line, so a nightly &#34;what is owed tomorrow&#34; check fits in a cron line.</p></div>
-            <div class="card card-stamp"><h3 class="h3">One row at a time</h3><p>schedule pause --row N parks a single job on every computer while the rest of the launch keeps moving.</p></div>
+            <div class="card card-stamp"><h3 class="h3">One row at a time</h3><p>schedule pause --activity N parks a single job on every computer while the rest of the launch keeps moving.</p></div>
           </div>
         </section>
         <aside class="major-says card-paper" aria-label="The Major says">
@@ -522,7 +522,7 @@
           <h2 id="cta-title" class="h2"><span class="slogan-a">Not a bot.</span> <span class="slogan-b">It's you.</span>
 </h2>
           <p class="muted">Want the details before OpenCode does the talking? The docs cover setup, every command, and each platform.</p>
-          <p class="actions"><a class="button button-secondary" href="/docs/">Read the docs</a><a class="button button-secondary" href="/docs/reference/platforms/">See every platform</a>
+          <p class="actions"><a class="button button-secondary" href="/docs/">Read the docs</a><a class="button button-ghost" href="/docs/reference/platforms/">See every platform</a>
 </p>
 
         </section>

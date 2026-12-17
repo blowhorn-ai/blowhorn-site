@@ -15,7 +15,7 @@
 
 - Always add --json and parse it; never scrape human output
 - One content row per platform per message
-- Writes: blowhorn content upsert --row N --expected-fingerprint <fp>
+- Writes: blowhorn content save --activity N --expected-fingerprint <fp>
 - Stop everything: blowhorn schedule pause --all --reason "<why>"
 ```
 

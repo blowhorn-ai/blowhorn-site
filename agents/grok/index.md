@@ -30,14 +30,13 @@ Ask me before any command without --dry-run that publishes.
 
 ```bash
 blowhorn post --platform x --profile all --amplify "https://x.com/<handle>/status/<id>" --dry-run
-blowhorn find --platform x --query "blowhorn" --since 2026-10-12 --limit 25
 blowhorn content list --pending --json
 ```
 
 ## Where it pays off
 
 - **The sound wave**: One post goes out, then every profile you and your team run repeats it from their own computers. Grok fires the amplify; Blowhorn coordinates who does what.
-- **Listening**: blowhorn find searches posts with filters for author, mentions, language and dates, so Grok can bring you the conversations worth joining.
+- **Listening**: blowhorn content list --pending shows what is waiting to go out, so Grok can surface the rows that need your eye.
 - **In your voice**: Posts go out from your own accounts in your own browser, not from a bot account.
 
 ## What Grok can do on each platform

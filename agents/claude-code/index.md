@@ -22,7 +22,7 @@ Read before you write:
 - blowhorn schedule status --json
 
 Write with the fingerprint you just read:
-- blowhorn content upsert --payload '<json>' --row N --expected-fingerprint <fp> --json
+- blowhorn content save --payload '<json>' --activity N --expected-fingerprint <fp> --json
 
 Preview anything that publishes with --dry-run first.
 If anything looks wrong: blowhorn schedule pause --all --reason "<why>"
@@ -54,7 +54,7 @@ If anything looks wrong: blowhorn schedule pause --all --reason "<why>"
 
 ```bash
 blowhorn content list --pending --json
-blowhorn content upsert --payload '{"Platform":"linkedin","Profile":"personal","Message Text":"v2.4 is out","Approved?":"yes","Promote On":"2026-11-10 09:00:00"}' --json
+blowhorn content save --payload '{"Platform":"linkedin","Profile":"personal","Message Text":"v2.4 is out","Approved?":"yes","Promote On":"2026-11-10 09:00:00"}' --json
 blowhorn post --platform linkedin --profile all --amplify "<post-url>" --dry-run
 blowhorn schedule pause --all --reason "LinkedIn challenge"
 ```

@@ -14,7 +14,7 @@
 ## Marketing with Blowhorn
 
 - Read state with --json: blowhorn schedule list, blowhorn content list --pending
-- Edit queue rows with blowhorn content upsert and pass --expected-fingerprint
+- Edit queue rows with blowhorn content save and pass --expected-fingerprint
 - Preview publishing with --dry-run; never trigger without asking
 - Emergency stop: blowhorn schedule pause --all --reason "<why>"
 ```
@@ -47,15 +47,15 @@
 ```bash
 blowhorn schedule list --due-only --profile all --json
 blowhorn schedule why 7 --json
-blowhorn schedule pause --row 12 --reason "copy under review"
-blowhorn schedule resume --row 12
+blowhorn schedule pause --activity 12 --reason "copy under review"
+blowhorn schedule resume --activity 12
 ```
 
 ## Where it pays off
 
 - **Model of your choice**: OpenCode talks to many model providers. Blowhorn does not care which one is driving; the CLI and its JSON stay the same.
 - **Scripted checks**: opencode run takes a prompt from the command line, so a nightly "what is owed tomorrow" check fits in a cron line.
-- **One row at a time**: schedule pause --row N parks a single job on every computer while the rest of the launch keeps moving.
+- **One row at a time**: schedule pause --activity N parks a single job on every computer while the rest of the launch keeps moving.
 
 ## What OpenCode can do on each platform
 
