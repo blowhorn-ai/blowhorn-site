@@ -103,7 +103,17 @@ dispatches `cut-desktop-release.yml` with `--ref master`. The master run
 bumps and tags `desktop-vX.Y.Z` in the private product repository, calls
 `build-dmg.yml` for Linux gates and the signed DMG, and attaches the image
 to both the private `desktop-vX.Y.Z` release and this public `vX.Y.Z`
-release. `axi-v*` and `windows-v*` publishes are skipped; any other tag is rejected.
+release. In parallel with `build-dmg.yml` it calls `build-windows.yml` for
+the same tagged commit, on the GitHub-hosted path. The publish job attaches
+the Windows preview installer, its `.sha256` and `Blowhorn-Preview.cer` to
+the public draft only when that build and its smoke succeeded and the
+artifact verifies (same file, checksum and signer checks as
+`publish-dmg.yml`, plus the product tag check on the prepared commit). If
+the Windows build or smoke failed, or the artifact does not verify, the cut
+publishes the Mac build only and logs why Windows was left out. The draft is
+published once, so immutable releases stay enabled. A prerelease carries the
+installer too. `cut-desktop-release.yml` does not pin `data/download.json`;
+that stays with `publish-dmg.yml`'s `pin` job or a manual pin. `axi-v*` and `windows-v*` publishes are skipped; any other tag is rejected.
 
 The created-release run's `github.ref` is the tag, not `master`, so
 `release-desktop.yml` does not run the signed job and does not see
@@ -280,7 +290,7 @@ make build-dmg-log RUN=<run id> JOB=adhoc   # or JOB=signed; KEY=<identity file>
 
 ## Building the Windows preview installer
 
-`build-windows.yml` builds an early-tester Windows installer (per-user, x64, Rust engine only). It is manual only, and by default it builds on the free `windows-latest` runner:
+`build-windows.yml` builds an early-tester Windows installer (per-user, x64, Rust engine only). It is started by hand, or called by `cut-desktop-release.yml`, and by default it builds on the free `windows-latest` runner:
 
 ```sh
 gh workflow run build-windows.yml -f ref=<product commit sha> -f version=<X.Y.Z>
@@ -329,7 +339,7 @@ Measured on December 7 at product `1ab726a` (3.0.5), with the Rust target warm f
 
 On win11 the job runs as the ssh user with everything on `W:`: `TEMP` and `TMP` (`W:\cache\temp`), the tool cache (`W:\cache\_tool`, Node.js from `setup-node`), the npm cache and pnpm store (`W:\cache\npm`, `W:\cache\pnpm-store`), `CARGO_HOME` and `RUSTUP_HOME` in that profile, `CARGO_TARGET_DIR` (`W:\cache\cargo-target`, kept warm), the electron caches, and the runner's `_work` (checkouts, kept between runs) and `_diag` folders. It uses the machine's own Git for Windows, Visual Studio build tools and Python, and changes none of them. One write lands on `C:`: the runner's .NET runtime leaves an empty servicing marker (a "breadcrumb") in `C:\ProgramData\Microsoft\NetFramework\BreadcrumbStore` for each .NET assembly version it loads, as every .NET app does, and only when the marker is not there yet (the first win11 job added 17; the same runner version adds none after that). `run-once.ps1` stops the runner after 75 minutes (the job's own cap is 40).
 
-**Who can start it.** `build-windows.yml` has only a `workflow_dispatch` trigger, which needs write access to this repository. The win11 job's `runs-on` is the dispatch's own `win11_label` input, and its `if` requires `runner == 'win11'` and a `blowhorn-win11-` label. No other workflow names a win11 label, and every other job in every workflow runs on a GitHub-hosted label (`test_build_windows.py` pins both), so no `pull_request` or `push` run of this repository's workflows can ask for win11. A fork's pull request can bring its own workflow file, so the runner is guarded at the runner too:
+**Who can start it.** `build-windows.yml` has a `workflow_dispatch` trigger, which needs write access to this repository, and a `workflow_call` trigger used only by `cut-desktop-release.yml` on `master`. A called run does not pass `runner`, so it builds on the GitHub-hosted path and never asks for win11. The win11 job's `runs-on` is the dispatch's own `win11_label` input, and its `if` requires `runner == 'win11'` and a `blowhorn-win11-` label. No other workflow names a win11 label, and every other job in every workflow runs on a GitHub-hosted label (`test_build_windows.py` pins both), so no `pull_request` or `push` run of this repository's workflows can ask for win11. A fork's pull request can bring its own workflow file, so the runner is guarded at the runner too:
 
 - no runner exists between builds; the JIT runner is registered after the dispatch, under a label nobody could know in advance, and takes one job;
 - `make win11-build` refuses before registering it when any other waiting job could take it;
@@ -346,7 +356,9 @@ On win11 the job runs as the ssh user with everything on `W:`: `TEMP` and `TMP` 
 
 ### Publishing the Windows preview with the release
 
-`publish-dmg.yml` takes an optional `windows_run_id`. With it, the public `vX.Y.Z`
+A draft `vX.Y.Z` release cut by `cut-desktop-release.yml` builds and attaches the
+Windows preview installer itself ([Building the desktop DMG](#building-the-desktop-dmg)).
+The path below is the one `make release` uses. `publish-dmg.yml` takes an optional `windows_run_id`. With it, the public `vX.Y.Z`
 release carries the Windows preview installer from that `build-windows.yml` run.
 Without it, the release carries the Mac build only, exactly as before, and its notes
 say "Windows: no preview build in this release."
