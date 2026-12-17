@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -714,15 +718,18 @@
 </div>
 <p class="body-lg docs-lead">Run the onboarding happy path against the built app before a release.</p>
 <p><code>make onboarding-e2e</code> walks the desktop app's first-muster wizard from sign-in
-through a dry run of the first post, and Create account on its own. It uses the app you just built
-(<code>desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway Google Chrome
-profile. It does not sign in to a social platform, and it does not open your
+through a dry run of the first post, then the setup screens for other states of
+Google Chrome. No walk checks Create account: the list of walks below is followed
+by the tests that cover parts of it. The check uses the app you just built
+(<code>desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway
+Google Chrome profile. It does not sign in to a social platform, and it does not open your
 own Chrome profile.</p>
 <p>The throwaway Chrome has two profiles, as a person's now
 does: Chrome's main profile, started once and left empty, and a second profile
 set aside for Blowhorn, which gets the extension and any planted logins. The
 walk passes the Chrome profile intro and checks that the Chrome profiles screen
-lists the second profile and does not show the main profile.</p>
+lists the second profile and does not show the main profile. Each <code>chrome-</code> walk
+starts from its own Chrome instead, described in the list of walks.</p>
 <p>The throwaway home is seeded from the same <code>.blowhorn.yaml</code> a packaged app
 seeds, then given a <code>postgres</code> backend. That is the file an older install
 left behind. The walk reaches the console only when the engine opens Cloud
@@ -732,8 +739,8 @@ check. A new profile starts on the cautious preset, whose quiet hours are
 activity would be held for quiet hours and exits 1, and the walk accepts
 that; at any other time it must exit 0. A <code>blowhorn post --dry-run</code> then
 reports the fixture row without publishing it.</p>
-<p>It runs four walks. The happy path and <code>linkedin-session</code> are the same walk,
-but <code>linkedin-session</code> first plants a cookie named <code>li_at</code> in the throwaway
+<p>It runs eight walks, listed below. The happy path and <code>linkedin-session</code> are
+the same walk, but <code>linkedin-session</code> first plants a cookie named <code>li_at</code> in the throwaway
 Chrome profile. Only the cookie's name matters, as with the planted Slack
 login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
@@ -772,11 +779,6 @@ never shows a countdown. The walk reads the rail's duty kind: while this compute
 duty switch's tooltip names the next run, and any other kind is checked against that kind's own line.
 <code>run.json</code> records the kind and whether this Mac's service is registered.</li>
 </ul>
-<p><code>empty-profile</code> covers
-a new organization with no planted logins. <code>sign-up</code> presses Create account,
-which opens Blowhorn's sign-up page; the person confirms their email
-in the browser and the app signs in with no further click. To run one walk,
-pass <code>--variant &lt;name&gt;</code>.</p>
 <p>Build the app first, from <code>desktop/</code>, with the electron-vite build, and build
 it again after a pull, a rebase or any edit under <code>desktop/src</code>. The check
 launches whatever is in <code>desktop/out</code> and refuses to start when that build is
@@ -819,23 +821,44 @@ first post, through to the dry run.</li>
 LinkedIn is found signed in and recorded as a connected account.</li>
 <li><strong>empty-profile:</strong> a new organization with one Chrome profile and no
 saved logins.</li>
-<li><strong>sign-up:</strong> Create account. It checks that the browser opens Blowhorn's
-sign-up page (<code>/registration</code>), never the sign-in page, and that once the
-stand-in confirms the email the wizard moves past the sign-in without
-anything being pressed in the app.</li>
+<li><strong>chrome-never-opened:</strong> Google Chrome has never been started. Setup holds
+before the welcome until <strong>Open Google Chrome</strong> starts it, then shows the
+welcome. The walk ends there, without signing in.</li>
+<li><strong>chrome-main-only:</strong> Chrome has only its main profile. Setup does not list
+it, and offers to create Blowhorn's own.</li>
+<li><strong>chrome-main-plus-blowhorn:</strong> Chrome has its main profile and Blowhorn's.
+Setup lists Blowhorn's, offers <strong>Confirm</strong>, and does not offer to create
+another.</li>
+<li><strong>chrome-several-personal:</strong> Chrome has its main profile and two more, none of
+them Blowhorn's. Setup lists the two and offers to add one.</li>
+<li><strong>chrome-blowhorn-mapped:</strong> the walk confirms Blowhorn's profile and reloads
+the app. Setup reopens past the profile choice, not on it again.</li>
 </ul>
-<p>Every walk also checks three things that a real re-run once got wrong:</p>
+<p><strong>No walk checks Create account.</strong> The welcome has one button, <strong>Continue in your
+browser</strong>, which opens the sign-in page for a new account too, so the walk that
+pressed Create account was removed. Nothing now takes the built app from the sign-up
+page to a signed-in account. These tests cover parts of it:</p>
+<ul>
+<li><code>desktop/tests/onboarding.test.ts</code>: the app recognizes <code>blowhorn://signup</code>, and
+a sign-up runs <code>blowhorn auth login --sign-up</code> and opens only the page that
+command names. The command is a fake.</li>
+<li><code>engine/rust/contract/cases/auth-login-dry-run-sign-up-json.json</code>: that command
+names the sign-up page (<code>/registration</code>). It is a dry run, so it opens nothing.</li>
+<li><code>engine/rust/mock-cloud/tests/fixture_api_auth.rs</code>: the stand-in's own sign-up
+page waits for the email before it answers. It tests the stand-in, not the app.</li>
+</ul>
+<p>The walks also check three things that a real re-run once got wrong. The first two
+apply to every walk that signs in, which is all but <code>chrome-never-opened</code>:</p>
 <ul>
 <li><strong>Signing in and setting up your account move on by themselves.</strong> A
 sign-in that worked never stops on You're signed in, and with one
 organization the wizard reaches the Chrome profile intro with nothing
 pressed after Sign in.</li>
 <li><strong>One sign-in opens one browser tab.</strong> The recorder that stands in for the
-browser must see exactly one open of the local Cloud, <code>/login</code> for sign-in
-and <code>/registration</code> for Create account, counted after the callback has had
-time to open anything else. The stand-in gives an account made through
-<code>/registration</code> no plan, so the sign-up walk is the one that would catch a
-second tab on the Cloud dashboard.</li>
+browser must see exactly one open of the local Cloud, on <code>/login</code>, counted
+after the callback has had time to open anything else. The account in every
+walk has a plan. An account with none once got a second tab, on the Cloud
+dashboard: <code>desktop/tests/onboarding.test.ts</code> checks that case, and no walk does.</li>
 <li><strong>The app quits on <code>SIGTERM</code>.</strong> Each walk ends by sending the app
 <code>SIGTERM</code>. The app and every process it started must be gone within 10
 seconds with no <code>SIGKILL</code>, and no Chrome may be left on the throwaway
@@ -893,7 +916,7 @@ token in the throwaway home and does not write the login keychain.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 16, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/check-onboarding.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -762,7 +766,12 @@
     <li><a href="#catalog-listings">Catalog listings</a></li>
   </ul>
 </div>
-</details><p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>.
+</details><p>The MCP server lets an AI assistant, such as Claude, ChatGPT or Cursor, work
+with Blowhorn for you. MCP (Model Context Protocol) is the standard way an
+assistant finds and uses another program's tools. Once connected, you can ask
+your assistant what is queued, what went out and what needs you, and have it
+draft posts and plan schedules, all in its own window.</p>
+<p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>.
 The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>. That server reads your
 queue, profiles, connections, schedules, approval requests and
@@ -900,7 +909,7 @@ when the binary is not built, prints one line to stderr naming <code>make engine
 beside it unless the client already set <code>BLOWHORN_MCP_CLI</code>.</p>
 <p>On Windows (the preview) there is no <code>~/.local/bin</code>: the app ships
 <code>blowhorn-mcp.exe</code> beside <code>blowhorn.exe</code> in
-<code>%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin</code>, a copy of the
+<code>%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin</code>, a copy of the
 same program that starts the server because of its name, and puts that
 folder on your user <code>PATH</code> when you press Continue in setup. As on macOS,
 it is not a command to put in a client config.</p>
@@ -2923,7 +2932,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 15, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

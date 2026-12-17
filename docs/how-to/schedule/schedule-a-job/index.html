@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -894,6 +898,9 @@ every profile except the excluded ones; name a profile in the activity to includ
 excluded one for that job only.</p>
 <p>Each job runs the same command you would type for that activity (<code>blowhorn report --profile all --platform all ...</code>), and its log, under <code>&lt;log-dir&gt;/scheduler/</code> as
 <code>schedule-activity&lt;N&gt;-&lt;date&gt;-&lt;time&gt;.log</code>, reads like that command's own output.
+A <code>follow</code> job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
+<code>Last Error</code>) when none of its profiles has one.
 <code>schedule get &lt;N&gt;</code> names the last run's log as <code>Last Log Path</code> on the computer
 that ran it, for about two weeks after the run. It is blank anywhere else, and
 once that log has been deleted. An older log is still in that folder.
@@ -913,7 +920,7 @@ profile's choice: see <a href="/docs/how-to/settings/choose-your-rules-of-engage
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 16, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/schedule-a-job.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

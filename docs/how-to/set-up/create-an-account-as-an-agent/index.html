@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -718,7 +722,11 @@
   <div class="docs-toc-inline__list">
   <ul>
     <li><a href="#section-1-start">1. Start</a></li>
-    <li><a href="#section-2-verify-on-the-same-computer">2. Verify, on the same computer</a></li>
+    <li><a href="#section-2-verify-on-the-same-computer">2. Verify, on the same computer</a>
+      <ul>
+        <li><a href="#if-verify-says-the-address-was-already-verified">If verify says the address was already verified</a></li>
+      </ul>
+    </li>
     <li><a href="#section-3-resend">3. Resend</a></li>
     <li><a href="#after-verify">After verify</a></li>
     <li><a href="#tear-the-account-down">Tear the account down</a></li>
@@ -767,8 +775,8 @@ list.</p>
 </figure>
 <p>The start call returns a signup id. Keep it for verify and resend.</p>
 <h2 id="section-2-verify-on-the-same-computer">2. Verify, on the same computer</h2><p>The emailed code is a plain six-digit number from
-<code>Blowhorn Service &lt;no-reply@layer5.io&gt;</code>. Check spam: in production
-the message has landed in spam.</p>
+<code>Blowhorn &lt;no-reply@mail.blowhorn.ai&gt;</code>. If it is not in the inbox,
+check the spam folder.</p>
 <p>Verify on the same computer that started the sign-up. The owner-only
 local signup-state holds the PKCE verifier; it is not a flag, and you
 cannot finish the sign-up on a different computer.</p>
@@ -803,6 +811,46 @@ cannot finish the sign-up on a different computer.</p>
 does. The token never appears in the JSON. If the server answers that
 provisioning is still running, the CLI retries until the token is
 kept.</p>
+<h3 id="if-verify-says-the-address-was-already-verified">If verify says the address was already verified</h3><p>Opening the link in the verification email also verifies the address,
+and so can a mail scanner that opens links for safety checks before you
+read the message. When that happens first, verify fails with
+<code>signup_verified_elsewhere</code> and keeps no token. Your account is ready
+anyway: sign in with the email address and password you chose.</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn auth login</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>or, with blowhorn-axi:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi auth login --confirm</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Unlike sign-up, sign-in needs a browser on this computer: it finishes
+when the browser returns to an address on 127.0.0.1 here. With
+<code>blowhorn auth login --no-browser</code> it prints the sign-in address
+instead of opening it, for you or a person to open in a browser on this
+computer.</p>
+<p>Do not start the sign-up again: the address already has an account.
+To lower the chance, enter the code as soon as it arrives and do not
+open the link in the email.</p>
 <h2 id="section-3-resend">3. Resend</h2><p>If the code does not arrive, wait about 60 seconds (honor
 <code>verification.resendAvailableAt</code>), then resend, and use the newest
 code:</p>
@@ -873,7 +921,7 @@ wrappers</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/create-an-account-as-an-agent.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -907,7 +955,11 @@ wrappers</li>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
     <li><a href="#section-1-start">1. Start</a></li>
-    <li><a href="#section-2-verify-on-the-same-computer">2. Verify, on the same computer</a></li>
+    <li><a href="#section-2-verify-on-the-same-computer">2. Verify, on the same computer</a>
+      <ul>
+        <li><a href="#if-verify-says-the-address-was-already-verified">If verify says the address was already verified</a></li>
+      </ul>
+    </li>
     <li><a href="#section-3-resend">3. Resend</a></li>
     <li><a href="#after-verify">After verify</a></li>
     <li><a href="#tear-the-account-down">Tear the account down</a></li>

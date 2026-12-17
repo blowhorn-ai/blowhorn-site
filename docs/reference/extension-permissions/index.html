@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -793,7 +797,7 @@ permission to ignore them.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>tabs</code></span></td>
-      <td class="table-desc">Opens one background tab on a supported site, or reuses the one it opened earlier in the same run, so the action runs where you are signed in, and closes that tab when the run ends (once you leave it, if you are looking at it). With <a href="/docs/reference/chrome/#extension-mode-classic-or-background">where Blowhorn works</a> set to its own window, that tab lives in one window the extension opens mostly behind yours without focus, at the size of the window you used last with an edge showing to its right, and closes that window when a run ends, unless you put a tab of your own in it (Chrome's windows API needs no permission of its own). It looks only among tabs on the sites above, only to find its own, and never navigates, drives or closes any other tab, except the one below</td>
+      <td class="table-desc">Opens one background tab on a supported site, or reuses the one it opened earlier in the same run, so the action runs where you are signed in, and closes that tab when the run ends (once you leave it, if you are looking at it). With <a href="/docs/reference/chrome/#extension-mode-classic-or-background">where Blowhorn works</a> set to its own window, that tab lives in one window the extension opens mostly behind yours without focus, at the size of the window you used last with an edge showing to its right, and closes that window when a run ends, unless you put a tab of your own in it (Chrome's windows API needs no permission of its own). It looks only among tabs on the sites above, only to find its own, and never navigates, drives or closes any other tab, except the one below. It also reads each tab's address, on your computer, to set that tab's toolbar icon and tooltip (a teal dot and &quot;ready on LinkedIn&quot; on a site Blowhorn works on), and the side panel reads the address of the tab you are on to offer what fits the page. <strong>Save to Blowhorn</strong> opens one tab, the extension's own page that hands the draft to the Blowhorn app</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>tabGroups</code></span></td>
@@ -813,11 +817,19 @@ permission to ignore them.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>sidePanel</code></span></td>
-      <td class="table-desc">Shows the Blowhorn side panel when you click the toolbar button: this profile's setup status, the task a run is doing, its steps and the Blowhorn tab's address, with Stop, Pause / Resume and Take over / Give back. The panel is part of Chrome, not of any page: nothing is added to the sites Blowhorn acts on. Take over brings the Blowhorn tab and its window to the front only when you click it. Chrome shows no warning for this permission (<a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run</a>)</td>
+      <td class="table-desc">Shows the Blowhorn side panel when you click the toolbar button: this profile's setup status, the task a run is doing, its steps and the Blowhorn tab's address, with Stop, Pause / Resume and Take over / Give back. The panel is part of Chrome, not of any page: nothing is added to the sites Blowhorn acts on. Take over brings the Blowhorn tab and its window to the front only when you click it. On a site Blowhorn has no activity for, the panel offers <strong>Save to Blowhorn</strong>, a draft from the page's link, the text you selected and its images, which goes only to the Blowhorn app on your computer and only when you choose <strong>Save draft</strong>. Chrome shows no warning for this permission (<a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run</a>)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>scripting</code></span></td>
-      <td class="table-desc">Runs the extension's own script on a <a href="/docs/reference/extension-permissions/#sites-you-turn-on">site you turned on</a>, once you turn it on, and stops when you turn it off. It is the same script as on the sites above, and nothing else. Chrome shows no warning for this permission</td>
+      <td class="table-desc">Runs the extension's own script on a <a href="/docs/reference/extension-permissions/#sites-you-turn-on">site you turned on</a>, once you turn it on, and stops when you turn it off. It is the same script as on the sites above. Its one other use is <strong>Save to Blowhorn</strong>: on a tab you opened the side panel on with the toolbar button, it reads the text you selected, the page's preview image address and the addresses of its larger images, once, and changes nothing on the page. Chrome shows no warning for this permission</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>activeTab</code></span></td>
+      <td class="table-desc">Lets <strong>Save to Blowhorn</strong> read the tab you are on, and only that tab, after you click the toolbar button or the right-click menu. It grants nothing on any other tab and ends when you leave the page. Chrome shows no warning for this permission</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>contextMenus</code></span></td>
+      <td class="table-desc">Adds one item, <strong>Save to Blowhorn</strong>, to the right-click menu on web pages, links, images and selected text. Choosing it sends what you clicked to the Blowhorn app's New activity as a draft. Chrome shows no warning for this permission</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>downloads</code></span></td>
@@ -844,7 +856,7 @@ only the tab that asked.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/extension-permissions.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -29,15 +29,16 @@ reopens by itself, from the first step, only when a new version of Blowhorn
 needs something your earlier setup did not do.
 
 - **Sign in:** one screen does the welcoming and the signing in: Major
-  Blowhorn says hello and asks for your papers. Sign in to your Blowhorn
-  account, or choose **Create account**.
+  Blowhorn says hello and tells you to sign in first. Choose **Continue in
+  your browser**, whether or not you have a Blowhorn account yet.
   The first screen also has **Watch the intro**, a short video from the Blowhorn
   YouTube channel. It does not play by itself, and the app asks YouTube for nothing
   until you press it.
 
-  Both open your browser and bring you straight back to the app. Create
-  account opens the sign-up page, and once you confirm your email the
-  app moves on by itself. Once you are signed in, setup goes straight on
+  The button opens Blowhorn's sign-in page in your browser. If you are new,
+  choose **Sign up** there. Either way, the browser brings you straight back
+  to the app; if you sign up with an email address, that happens once you
+  confirm it. Once you are signed in, setup goes straight on
   to setting up your account, with no **Next** to press; if your account
   belongs to more than one organization, it stops there for you to pick
   one.
@@ -148,7 +149,9 @@ needs something your earlier setup did not do.
   left; **Continue** stays on screen while the install runs, reading
   **Installing…**, and if it takes longer than usual, **Start again** says
   so itself. A profile that already has the extension on needs nothing. One
-  ready profile you chose is enough to go on.
+  ready profile you chose is enough to go on. Once they are all ready, a
+  checked list names what you now have, and each line opens the page here
+  that introduces it.
 
   On Windows, once a profile is ready, this screen also says where to look
   if you don't see Blowhorn's icon by the clock. See
@@ -219,6 +222,11 @@ nothing here.
   an error; signed in with the extension not ready yet, it shows **Finish
   setting up** and the same one button. When you are signed in, the account
   button stays usable, so you can still sign out or open the docs.
+
+  After setup, if Blowhorn can't check your sign-in or the Chrome extension,
+  Home and the menu bar say so, for example **Couldn't check your sign-in**.
+  You haven't been signed out, and there is nothing to set up again. Blowhorn
+  keeps trying by itself; to try at once, choose **Try again** on Home.
 - **It checks for real:** the lock reads your actual sign-in and extension
   state each time you come back to the window, so signing out later locks it
   again until you sign back in. The extension counts as ready once it's

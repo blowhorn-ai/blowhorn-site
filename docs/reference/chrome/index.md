@@ -693,8 +693,10 @@ Settings, in the Blowhorn's desktop card: **Set up Blowhorn's desktop**. The
 card shows where the desktop stands, in plain words, once setup has run. The
 same setup from a terminal is `blowhorn chrome spaces-setup` (`--create ask`,
 `guided` or `never`, `--no-reuse` to make a new desktop, `--json` for the
-result the app stores). Off macOS the card says this is a Mac feature and
-offers no button. Setup runs only when you start it, never during a run, and
+result the app stores). Off macOS the app shows no Blowhorn's desktop card,
+and `blowhorn chrome spaces-setup` answers "Spaces setup needs macOS" and
+changes nothing: Blowhorn's Chrome window works beside your tabs there.
+Setup runs only when you start it, never during a run, and
 it works in this order:
 
 1. **Reuse.** If a second desktop or display already exists, setup

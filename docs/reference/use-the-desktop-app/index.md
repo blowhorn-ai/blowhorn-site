@@ -35,6 +35,11 @@ console's main areas.
 
 ## The menu bar and the popover
 
+The icon itself has its own page for each system:
+[The menu bar icon](/docs/reference/menu-bar/) on macOS and
+[The system tray icon](/docs/reference/system-tray/) on Windows. They say what a click and a
+right click do and what each icon state means.
+
 <figure class="docs-figure docs-figure--narrow">
   <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn menu bar popover showing the header with help, settings and quit icons, three stats, the New order button, NEXT UP with three items, RECENTLY DONE with three posts, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
   <figcaption>The popover, opened from the Blowhorn icon in the menu bar. Shown with demo data.</figcaption>
@@ -168,7 +173,9 @@ When Blowhorn can't read who is signed in, the button says **Your account** with
 a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
 by itself, after a few seconds at first and then every minute, and everything
 comes back when the read answers. To try at once, choose **Try again** in the
-menu.
+menu. Once you have finished setup, Home and the menu bar also say
+**Couldn't check your sign-in**, and Home has its own **Try again** in the lower
+right corner.
 
 ## New order
 
@@ -266,6 +273,10 @@ Click any item to open its details. Edits save as you make them.
   switch to hold just that routine. **Log** shows the last run's log when that
   run was on this computer, for about two weeks after it. A log stays on the
   computer that did the run, so for a run on another one, open the app there.
+- **A routine left for another computer** says so under its status in the
+  list and at the top of its details. A Windows computer cannot run every kind
+  of routine yet, so it leaves the ones it cannot run for another computer. The
+  routine stays scheduled, its next time goes by and nothing has failed.
 
 Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.
@@ -319,7 +330,8 @@ Home has two tabs:
 - **Today:** whether Blowhorn is working and whether it needs you, your results,
   recent activity and what went wrong. The **Fleet** card lists every computer
   with its own duty switch. **Needs you** offers **Reconnect** for any account
-  that has signed out.
+  that has signed out. While setup is unfinished, the button that takes you back
+  to it, such as **Finish setting up**, is in the lower right corner.
 - **Resources:** tips, videos and the latest articles from Blowhorn.
 
 ## Performance

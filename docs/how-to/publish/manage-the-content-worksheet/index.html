@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -875,8 +879,15 @@ your account does not know, a blank <code>Profile</code>, an unparseable <code>P
 and unknown fields are all refused with the reason named.</p>
 <h2 id="capture-a-page-from-the-browser">Capture a page from the browser</h2><p>The bookmarklet turns the page you are reading into a new content entry
 without retyping it. It holds no credential and reaches no account: it hands
-the page's address, title, and any selected text to the desktop app, which
-opens Activity › Upcoming on a new entry pre-filled from it.</p>
+the page's address, title, any selected text, and the page's preview image
+(when the page names one) to the desktop app, which opens Activity › Upcoming
+on a new entry pre-filled from it. The preview image fills the entry's media
+link.</p>
+<p>With the Blowhorn Chrome extension installed you do not need the bookmarklet:
+on a site Blowhorn does not post to, the side panel opens on <strong>Save to
+Blowhorn</strong>, and right-clicking a page, a link, an image or selected text
+offers <strong>Save to Blowhorn</strong> too. See
+<a href="/docs/reference/use-the-chrome-extension/">Use the Chrome extension</a>.</p>
 <p>To install it, open <strong>Settings › Setup</strong> (or <strong>Activity › Upcoming → from browser</strong>) and
 drag the <strong>Blowhorn: capture</strong> link onto your Google Chrome bookmarks bar. The empty Activities
 list offers the same chip and copy button, so the bookmarklet is one drag away before the first
@@ -889,7 +900,7 @@ capture. If you would rather paste, choose <strong>copy code</strong>, add a boo
     <span class="term-title">output</span>
     <span class="term-lang" aria-hidden="true">Text</span>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">javascript:(function(w,d){var s=String((w.getSelection&amp;&amp;w.getSelection())||&#34;&#34;).slice(0,4000);var u=&#34;blowhorn://content/new?url=&#34;+encodeURIComponent(String(w.location.href).slice(0,2048))+&#34;&amp;title=&#34;+encodeURIComponent(String(d.title||&#34;&#34;).slice(0,300))+&#34;&amp;text=&#34;+encodeURIComponent(s);var left=false;function gone(){left=true}w.addEventListener(&#34;blur&#34;,gone);d.addEventListener(&#34;visibilitychange&#34;,gone);w.setTimeout(function(){w.removeEventListener(&#34;blur&#34;,gone);d.removeEventListener(&#34;visibilitychange&#34;,gone);if(left||d.visibilityState===&#34;hidden&#34;||(d.hasFocus&amp;&amp;!d.hasFocus()))return;var n=d.createElement(&#34;div&#34;);n.setAttribute(&#34;role&#34;,&#34;alert&#34;);n.textContent=&#34;Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.&#34;;n.style.cssText=&#34;position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer&#34;;n.onclick=function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">javascript:(function(w,d){var s=String((w.getSelection&amp;&amp;w.getSelection())||&#34;&#34;).slice(0,4000);var u=&#34;blowhorn://content/new?url=&#34;+encodeURIComponent(String(w.location.href).slice(0,2048))+&#34;&amp;title=&#34;+encodeURIComponent(String(d.title||&#34;&#34;).slice(0,300))+&#34;&amp;text=&#34;+encodeURIComponent(s);var m=d.querySelector&amp;&amp;d.querySelector(&#39;meta[property=&#34;og:image&#34;]&#39;);if(m&amp;&amp;/^https?:/i.test(m.content||&#34;&#34;))u+=&#34;&amp;image=&#34;+encodeURIComponent(String(m.content).slice(0,2048));var left=false;function gone(){left=true}w.addEventListener(&#34;blur&#34;,gone);d.addEventListener(&#34;visibilitychange&#34;,gone);w.setTimeout(function(){w.removeEventListener(&#34;blur&#34;,gone);d.removeEventListener(&#34;visibilitychange&#34;,gone);if(left||d.visibilityState===&#34;hidden&#34;||(d.hasFocus&amp;&amp;!d.hasFocus()))return;var n=d.createElement(&#34;div&#34;);n.setAttribute(&#34;role&#34;,&#34;alert&#34;);n.textContent=&#34;Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.&#34;;n.style.cssText=&#34;position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer&#34;;n.onclick=function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&amp;&amp;n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)</span></span></code></pre></div></div>
 </figure>
 <p>You choose what the link is for (<strong>post the link</strong>, <strong>amplify it</strong>,
 <strong>reply to it</strong>: the URL lands in <code>Message Text</code>, <code>Amplify</code>, or <code>Comment on</code>), pick the platform and profile, and the editor's add button queues
@@ -905,7 +916,7 @@ means and what a run writes back.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 15, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/publish/manage-the-content-worksheet.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -1503,7 +1503,7 @@ url: https://blowhorn.ai/docs/reference/index.md
 description: Look it up: the app, the platforms, the commands, and every message.
 --------------------------------------------------------------------------------
 
-Reference pages describe the machinery as it is. They cover system requirements, the app screen by screen, the Blowhorn extension for Google Chrome at a glance, what Blowhorn does on each platform, the content queue, jobs, the command reference and the MCP server. They also cover profiles, settings, messages and exit codes, the error codes reference, extension permissions, plans and limits, release notes, and where to get help.
+Reference pages describe the machinery as it is. They cover system requirements, the app screen by screen, its menu bar and system tray icon, the Blowhorn extension for Google Chrome at a glance, what Blowhorn does on each platform, the content queue, jobs, the command reference and the MCP server. They also cover profiles, settings, messages and exit codes, the error codes reference, extension permissions, plans and limits, release notes, and where to get help.
 
 The [command reference](/docs/reference/cli/) is generated from the app itself, so it always matches the build you run.
 
@@ -1617,8 +1617,14 @@ description: Every command, the shared flags, and profile resolution.
 --------------------------------------------------------------------------------
 
 
-Every command, the flags they share, and how a profile is resolved. Each command's flags and
-examples are on [its own page](#command-pages).
+The `blowhorn` command does in a terminal what the app does in its window: queue
+and publish posts, run and schedule activities, pause them, and read what
+happened. Use it for scripts, for scheduled work, or to let an AI agent give the
+orders. Setup adds it to your computer, and it uses the same account, profiles
+and Chrome mappings as the app. Start with `blowhorn --help`.
+
+This page covers every command, the flags they share, and how a profile is
+resolved. Each command's flags and examples are on [its own page](#command-pages).
 
 {{< major >}}Your agent gives the order. I carry it out. Once.{{< /major >}}
 
@@ -3016,7 +3022,31 @@ Requires 64-bit Windows 10 or 11 and Google Chrome 142 or newer.
    from the Start menu.
 
 The app is installed in `%LOCALAPPDATA%\Programs\blowhorn-desktop` (for
-example `C:\Users\me\AppData\Local\Programs\blowhorn-desktop`).
+example `C:\Users\me\AppData\Local\Programs\blowhorn-desktop`). The per-user
+uninstall entry records the installed folder as `InstallLocation`.
+
+### Install without opening the app
+
+To install on a computer you set up from a script, run the installer with
+`/S`, a capital S. It installs for your user only, shows no window, and does
+not open Blowhorn when it finishes. In PowerShell, in the folder you saved it
+to:
+
+```powershell
+Start-Process -Wait -FilePath .\Blowhorn-<version>-x64-setup.exe -ArgumentList '/S'
+```
+
+If Blowhorn is open, `/S` closes it without asking and leaves it closed:
+open it from the Start menu when you want it again.
+
+In Git Bash, write `//S` instead of `/S`. Git Bash turns an argument that
+starts with a single `/` into a Windows path, so `/S` reaches the installer
+as `S:/`: the installer then runs as a normal install and opens Blowhorn when
+it is done.
+
+```bash
+./Blowhorn-<version>-x64-setup.exe //S
+```
 
 The release also carries `Blowhorn-Preview.cer`, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
@@ -3039,26 +3069,23 @@ notification area** is on in Blowhorn's own Settings.
 
 ## Run the `blowhorn` command
 
-The installer does not put `blowhorn` on your `PATH` yet, so a terminal does
-not know the command by its name. The program is in the app's own folder:
-
-```
-%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe
-```
-
-Every `blowhorn ...` command on this page means that program. To run it by
-its short name in PowerShell, give it an alias first:
+Setup makes `blowhorn` work by its name in any new terminal. When you press
+**Continue** on setup's Getting ready screen, Blowhorn adds the folder that holds
+the command to your user `PATH`. The installer itself does not. A terminal that was
+already open does not know the command yet: open a new one.
 
 ```powershell
-Set-Alias blowhorn "$env:LOCALAPPDATA\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe"
 blowhorn --version
 ```
 
-The alias lasts until you close that PowerShell window. To have it in every
-new window, add the `Set-Alias` line to your PowerShell profile (`notepad
-$PROFILE` opens it, and offers to create it if there is none).
+Before you have pressed **Continue** in setup, run the program by its full path. In
+PowerShell:
 
-In Command Prompt, or without the alias, run it by its full path:
+```powershell
+& "$env:LOCALAPPDATA\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
+```
+
+In Command Prompt:
 
 ```
 "%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe" --version
@@ -3128,8 +3155,8 @@ is the one the command and the service read, and the other way round.
   against a real account on Windows.
 - Making a support package with `blowhorn diagnostics bundle`, to keep when you
   ask for help. It needs two folders: `--log-dir`, the logs to read, and
-  `--output`, a new folder to create (it must not exist yet). In PowerShell,
-  with the alias above:
+  `--output`, a new folder to create (it must not exist yet). In
+  PowerShell:
 
   ```powershell
   blowhorn diagnostics bundle --log-dir "$env:LOCALAPPDATA\Blowhorn\home\data\logs\machine" --output "$env:USERPROFILE\Desktop\blowhorn-support"
@@ -3149,7 +3176,7 @@ is the one the command and the service read, and the other way round.
 
 - The `blowhorn`, `blowhorn-axi` and `blowhorn-mcp` commands in any new
   terminal. When you press **Continue** in setup, the app adds its own folder,
-  `%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin`, to your user
+  `%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin`, to your user
   `PATH` (never the computer-wide one), and keeps it there on every start.
   Terminals already open keep their old `PATH`: open a new one. Removing the
   app takes the folder off your `PATH` again. `npx blowhorn-axi` finds the
@@ -3189,20 +3216,28 @@ is the one the command and the service read, and the other way round.
   **Copy details for support** copies the command that failed, the Blowhorn
   version, the exit code and the reason; it leaves out tokens, email addresses
   and your user folder's name.
+- New order filling in the page you have open in Chrome. The app asks the
+  Blowhorn extension for Chrome's front tab (`blowhorn chrome active-tab`) over
+  the same connection `extension-status` says hello on. It is tested against a
+  stand-in for the extension, not yet a real Chrome. When nothing answers, the
+  command says the extension is not connected and why, and New order opens
+  empty for you to paste a link.
 - From the app on Windows, these are not available yet:
 
   - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
   - installing the extension in every Chrome profile
     (`chrome extension-install --all-profiles`)
-  - the front tab (`chrome active-tab`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
   - collecting analytics
   - a dry run of a post (`blowhorn post --dry-run`)
+- Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
+  Chrome window, is a Mac feature that no Windows preview adds. Settings on
+  Windows does not offer it, and `blowhorn chrome spaces-setup` answers
+  "Spaces setup needs macOS" and changes nothing. On Windows, Blowhorn's
+  Chrome window works beside your tabs.
 - The tray icon, notifications and every screen after sign-in: nobody has yet
   checked them on a real Windows computer. Tell us what you see.
-- `blowhorn` as a command on your `PATH`: the installer adds nothing to it
-  yet. See [Run the `blowhorn` command](#run-the-blowhorn-command).
 - Windows Store packaging and a publisher-signed installer.
 
 ## Send a support package
@@ -3215,7 +3250,7 @@ with one of those, make the package and write to
 [support@blowhorn.ai](mailto:support@blowhorn.ai) or use the form at
 [blowhorn.ai/support](https://blowhorn.ai/support/).
 
-In PowerShell, with the alias above:
+In PowerShell:
 
 1. Make the package and read it back. Neither command uploads anything.
 
@@ -3283,14 +3318,27 @@ back on. `blowhorn service uninstall` removes the task altogether.
 
 ## Update and remove
 
+Blowhorn checks for a newer Windows release when it starts and every few
+hours. When one exists, the Settings badge, a prompt at launch and **File,
+Check for Updates** name the version, and **Update** opens its release page.
+The app does not download or install it for you yet. A copy installed from the
+Microsoft Store is updated by the Store and offers nothing itself.
+
 To update, quit Blowhorn from its tray icon, download the newer installer
 from the [download page](https://blowhorn.ai/download/) and run it over the
 old one; your data stays in your Blowhorn account. If Blowhorn is still open,
-the installer waits at "Installing, please wait..." and opens a second,
-small dialog, "Blowhorn is running. Click OK to close it. If it doesn't close,
-try closing it manually.", that can sit
-behind the progress window. Choose **OK** and the install carries on. The
-installer reopens Blowhorn when it is done. The app keeps its own settings on
+the installer asks "Blowhorn is running. Click OK to close it. If it doesn't
+close, try closing it manually." in a small dialog in front of its progress
+window. Choose **OK** and the install carries on, or **Cancel** to keep the
+version you have. The installer closes every Blowhorn program, including the
+one Chrome starts for the extension, and reopens Blowhorn when it is done. If
+one keeps coming back after it is closed, the installer says so within about
+half a minute, stops before it changes any files and exits with code 2; close
+what restarts it and run the installer again. If the installer is closed or
+ended before it finishes, including with **End task** when it stops
+responding, the version you had comes back by itself within a minute and opens
+again, with its entry under **Installed apps**; run the installer again to
+update. If the computer restarts partway through, run the installer again. The app keeps its own settings on
 this computer in `%APPDATA%\Blowhorn` (for example
 `C:\Users\me\AppData\Roaming\Blowhorn`). Earlier previews kept them in
 `%APPDATA%\Blowhorn Dev`: the first time a newer preview opens, it copies them
@@ -3344,15 +3392,16 @@ reopens by itself, from the first step, only when a new version of Blowhorn
 needs something your earlier setup did not do.
 
 - **Sign in:** one screen does the welcoming and the signing in: Major
-  Blowhorn says hello and asks for your papers. Sign in to your Blowhorn
-  account, or choose **Create account**.
+  Blowhorn says hello and tells you to sign in first. Choose **Continue in
+  your browser**, whether or not you have a Blowhorn account yet.
   The first screen also has **Watch the intro**, a short video from the Blowhorn
   YouTube channel. It does not play by itself, and the app asks YouTube for nothing
   until you press it.
 
-  Both open your browser and bring you straight back to the app. Create
-  account opens the sign-up page, and once you confirm your email the
-  app moves on by itself. Once you are signed in, setup goes straight on
+  The button opens Blowhorn's sign-in page in your browser. If you are new,
+  choose **Sign up** there. Either way, the browser brings you straight back
+  to the app; if you sign up with an email address, that happens once you
+  confirm it. Once you are signed in, setup goes straight on
   to setting up your account, with no **Next** to press; if your account
   belongs to more than one organization, it stops there for you to pick
   one.
@@ -3463,7 +3512,9 @@ needs something your earlier setup did not do.
   left; **Continue** stays on screen while the install runs, reading
   **Installing…**, and if it takes longer than usual, **Start again** says
   so itself. A profile that already has the extension on needs nothing. One
-  ready profile you chose is enough to go on.
+  ready profile you chose is enough to go on. Once they are all ready, a
+  checked list names what you now have, and each line opens the page here
+  that introduces it.
 
   On Windows, once a profile is ready, this screen also says where to look
   if you don't see Blowhorn's icon by the clock. See
@@ -3534,6 +3585,11 @@ nothing here.
   an error; signed in with the extension not ready yet, it shows **Finish
   setting up** and the same one button. When you are signed in, the account
   button stays usable, so you can still sign out or open the docs.
+
+  After setup, if Blowhorn can't check your sign-in or the Chrome extension,
+  Home and the menu bar say so, for example **Couldn't check your sign-in**.
+  You haven't been signed out, and there is nothing to set up again. Blowhorn
+  keeps trying by itself; to try at once, choose **Try again** on Home.
 - **It checks for real:** the lock reads your actual sign-in and extension
   state each time you come back to the window, so signing out later locks it
   again until you sign back in. The extension counts as ready once it's
@@ -3569,22 +3625,25 @@ description: Create your Blowhorn account, or sign in, from the desktop app's se
 --------------------------------------------------------------------------------
 
 
-Your Blowhorn account lives in [Blowhorn](https://cloud.blowhorn.ai). The app's **Sign in** step has
-two buttons:
+Your Blowhorn account lives in [Blowhorn](https://cloud.blowhorn.ai). The app's welcome has one
+button for it, **Continue in your browser**, whether or not you have an
+account yet. It opens Blowhorn's sign-in page in your browser:
 
-- **Sign in:** opens your browser to sign in to an account you already have.
-- **Create account:** opens your browser so you can sign up.
+- **If you have an account:** sign in there.
+- **If you are new:** choose **Sign up** on that page, beside **Login**, and
+  create your account.
 
 Either way, the browser comes straight back to the app. There is no
 separate page asking you to allow the sign-in. The browser tab says
 Blowhorn received the answer: close it and return to the app, where the
 step has ticked off. The app never sees your password.
 
-## How Create account works today
+If you signed in on this computer before and your sign-in ended, the button
+says **Sign in** instead. It opens the same page.
 
-- **Your browser opens Blowhorn's sign-up page.** Sign in opens the
-  sign-in page instead. Either one sends you back to the app when it
-  finishes.
+## How creating an account works
+
+- **You sign up in your browser,** on Blowhorn's own page, never in the app.
 - **Google and GitHub work too:** they always run in your browser.
 - **Nothing to copy or paste:** when sign-up finishes, the page hands you
   back to the app and the step ticks off.
@@ -3592,11 +3651,12 @@ step has ticked off. The app never sees your password.
   verification email. After you follow its link, the browser goes straight
   back to the app and the step ticks off by itself. You do not need to
   switch back to the app or press anything there.
-  The wait for a sign-up is ten minutes, twice the sign-in wait. If the
-  wait runs out anyway, your account is kept: verify your email, then
-  sign in. You do not need to create the account again.
+  The app waits ten minutes for the browser, the same for a sign-up as for
+  a sign-in. If the wait runs out anyway, your account is kept: verify your
+  email, then sign in. You do not need to create the account again.
 
-From the command line, `blowhorn auth login --sign-up` does the same thing.
+From the command line, `blowhorn auth login --sign-up` does the same thing
+and opens the sign-up page directly.
 
 
 ## Create an account from the command line
@@ -3697,16 +3757,19 @@ description: Run the onboarding happy path against the built app before a releas
 
 
 `make onboarding-e2e` walks the desktop app's first-muster wizard from sign-in
-through a dry run of the first post, and Create account on its own. It uses the app you just built
-(`desktop/out`), a local stand-in for the Blowhorn service, and a throwaway Google Chrome
-profile. It does not sign in to a social platform, and it does not open your
+through a dry run of the first post, then the setup screens for other states of
+Google Chrome. No walk checks Create account: the list of walks below is followed
+by the tests that cover parts of it. The check uses the app you just built
+(`desktop/out`), a local stand-in for the Blowhorn service, and a throwaway
+Google Chrome profile. It does not sign in to a social platform, and it does not open your
 own Chrome profile.
 
 The throwaway Chrome has two profiles, as a person's now
 does: Chrome's main profile, started once and left empty, and a second profile
 set aside for Blowhorn, which gets the extension and any planted logins. The
 walk passes the Chrome profile intro and checks that the Chrome profiles screen
-lists the second profile and does not show the main profile.
+lists the second profile and does not show the main profile. Each `chrome-` walk
+starts from its own Chrome instead, described in the list of walks.
 
 The throwaway home is seeded from the same `.blowhorn.yaml` a packaged app
 seeds, then given a `postgres` backend. That is the file an older install
@@ -3718,8 +3781,8 @@ activity would be held for quiet hours and exits 1, and the walk accepts
 that; at any other time it must exit 0. A `blowhorn post --dry-run` then
 reports the fixture row without publishing it.
 
-It runs four walks. The happy path and `linkedin-session` are the same walk,
-but `linkedin-session` first plants a cookie named `li_at` in the throwaway
+It runs eight walks, listed below. The happy path and `linkedin-session` are
+the same walk, but `linkedin-session` first plants a cookie named `li_at` in the throwaway
 Chrome profile. Only the cookie's name matters, as with the planted Slack
 login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
@@ -3759,12 +3822,6 @@ After setup, both walks also check the console a new person sees:
   duty switch's tooltip names the next run, and any other kind is checked against that kind's own line.
   `run.json` records the kind and whether this Mac's service is registered.
 
-`empty-profile` covers
-a new organization with no planted logins. `sign-up` presses Create account,
-which opens Blowhorn's sign-up page; the person confirms their email
-in the browser and the app signs in with no further click. To run one walk,
-pass `--variant <name>`.
-
 Build the app first, from `desktop/`, with the electron-vite build, and build
 it again after a pull, a rebase or any edit under `desktop/src`. The check
 launches whatever is in `desktop/out` and refuses to start when that build is
@@ -3791,23 +3848,44 @@ The check walks the variants in turn; `--variant <name>` runs one:
   LinkedIn is found signed in and recorded as a connected account.
 - **empty-profile:** a new organization with one Chrome profile and no
   saved logins.
-- **sign-up:** Create account. It checks that the browser opens Blowhorn's
-  sign-up page (`/registration`), never the sign-in page, and that once the
-  stand-in confirms the email the wizard moves past the sign-in without
-  anything being pressed in the app.
+- **chrome-never-opened:** Google Chrome has never been started. Setup holds
+  before the welcome until **Open Google Chrome** starts it, then shows the
+  welcome. The walk ends there, without signing in.
+- **chrome-main-only:** Chrome has only its main profile. Setup does not list
+  it, and offers to create Blowhorn's own.
+- **chrome-main-plus-blowhorn:** Chrome has its main profile and Blowhorn's.
+  Setup lists Blowhorn's, offers **Confirm**, and does not offer to create
+  another.
+- **chrome-several-personal:** Chrome has its main profile and two more, none of
+  them Blowhorn's. Setup lists the two and offers to add one.
+- **chrome-blowhorn-mapped:** the walk confirms Blowhorn's profile and reloads
+  the app. Setup reopens past the profile choice, not on it again.
 
-Every walk also checks three things that a real re-run once got wrong:
+**No walk checks Create account.** The welcome has one button, **Continue in your
+browser**, which opens the sign-in page for a new account too, so the walk that
+pressed Create account was removed. Nothing now takes the built app from the sign-up
+page to a signed-in account. These tests cover parts of it:
+
+- `desktop/tests/onboarding.test.ts`: the app recognizes `blowhorn://signup`, and
+  a sign-up runs `blowhorn auth login --sign-up` and opens only the page that
+  command names. The command is a fake.
+- `engine/rust/contract/cases/auth-login-dry-run-sign-up-json.json`: that command
+  names the sign-up page (`/registration`). It is a dry run, so it opens nothing.
+- `engine/rust/mock-cloud/tests/fixture_api_auth.rs`: the stand-in's own sign-up
+  page waits for the email before it answers. It tests the stand-in, not the app.
+
+The walks also check three things that a real re-run once got wrong. The first two
+apply to every walk that signs in, which is all but `chrome-never-opened`:
 
 - **Signing in and setting up your account move on by themselves.** A
   sign-in that worked never stops on You're signed in, and with one
   organization the wizard reaches the Chrome profile intro with nothing
   pressed after Sign in.
 - **One sign-in opens one browser tab.** The recorder that stands in for the
-  browser must see exactly one open of the local Cloud, `/login` for sign-in
-  and `/registration` for Create account, counted after the callback has had
-  time to open anything else. The stand-in gives an account made through
-  `/registration` no plan, so the sign-up walk is the one that would catch a
-  second tab on the Cloud dashboard.
+  browser must see exactly one open of the local Cloud, on `/login`, counted
+  after the callback has had time to open anything else. The account in every
+  walk has a plan. An account with none once got a second tab, on the Cloud
+  dashboard: `desktop/tests/onboarding.test.ts` checks that case, and no walk does.
 - **The app quits on `SIGTERM`.** Each walk ends by sending the app
   `SIGTERM`. The app and every process it started must be gone within 10
   seconds with no `SIGKILL`, and no Chrome may be left on the throwaway
@@ -3914,8 +3992,8 @@ The start call returns a signup id. Keep it for verify and resend.
 ## 2. Verify, on the same computer {#section-2-verify-on-the-same-computer}
 
 The emailed code is a plain six-digit number from
-`Blowhorn Service <no-reply@layer5.io>`. Check spam: in production
-the message has landed in spam.
+`Blowhorn <no-reply@mail.blowhorn.ai>`. If it is not in the inbox,
+check the spam folder.
 
 Verify on the same computer that started the sign-up. The owner-only
 local signup-state holds the PKCE verifier; it is not a flag, and you
@@ -3935,6 +4013,34 @@ A successful verify keeps the token the same way `blowhorn auth login`
 does. The token never appears in the JSON. If the server answers that
 provisioning is still running, the CLI retries until the token is
 kept.
+
+### If verify says the address was already verified
+
+Opening the link in the verification email also verifies the address,
+and so can a mail scanner that opens links for safety checks before you
+read the message. When that happens first, verify fails with
+`signup_verified_elsewhere` and keeps no token. Your account is ready
+anyway: sign in with the email address and password you chose.
+
+```bash
+blowhorn auth login
+```
+
+or, with blowhorn-axi:
+
+```bash
+blowhorn-axi auth login --confirm
+```
+
+Unlike sign-up, sign-in needs a browser on this computer: it finishes
+when the browser returns to an address on 127.0.0.1 here. With
+`blowhorn auth login --no-browser` it prints the sign-in address
+instead of opening it, for you or a person to open in a browser on this
+computer.
+
+Do not start the sign-up again: the address already has an account.
+To lower the chance, enter the code as soon as it arrives and do not
+open the link in the email.
 
 ## 3. Resend {#section-3-resend}
 
@@ -6028,8 +6134,16 @@ and unknown fields are all refused with the reason named.
 
 The bookmarklet turns the page you are reading into a new content entry
 without retyping it. It holds no credential and reaches no account: it hands
-the page's address, title, and any selected text to the desktop app, which
-opens Activity › Upcoming on a new entry pre-filled from it.
+the page's address, title, any selected text, and the page's preview image
+(when the page names one) to the desktop app, which opens Activity › Upcoming
+on a new entry pre-filled from it. The preview image fills the entry's media
+link.
+
+With the Blowhorn Chrome extension installed you do not need the bookmarklet:
+on a site Blowhorn does not post to, the side panel opens on **Save to
+Blowhorn**, and right-clicking a page, a link, an image or selected text
+offers **Save to Blowhorn** too. See
+[Use the Chrome extension](/docs/reference/use-the-chrome-extension/).
 
 To install it, open **Settings › Setup** (or **Activity › Upcoming → from browser**) and
 drag the **Blowhorn: capture** link onto your Google Chrome bookmarks bar. The empty Activities
@@ -6040,7 +6154,7 @@ capture. If you would rather paste, choose **copy code**, add a bookmark in Goog
 or paste this:
 
 ```
-javascript:(function(w,d){var s=String((w.getSelection&&w.getSelection())||"").slice(0,4000);var u="blowhorn://content/new?url="+encodeURIComponent(String(w.location.href).slice(0,2048))+"&title="+encodeURIComponent(String(d.title||"").slice(0,300))+"&text="+encodeURIComponent(s);var left=false;function gone(){left=true}w.addEventListener("blur",gone);d.addEventListener("visibilitychange",gone);w.setTimeout(function(){w.removeEventListener("blur",gone);d.removeEventListener("visibilitychange",gone);if(left||d.visibilityState==="hidden"||(d.hasFocus&&!d.hasFocus()))return;var n=d.createElement("div");n.setAttribute("role","alert");n.textContent="Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.";n.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer";n.onclick=function(){n.parentNode&&n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&&n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)
+javascript:(function(w,d){var s=String((w.getSelection&&w.getSelection())||"").slice(0,4000);var u="blowhorn://content/new?url="+encodeURIComponent(String(w.location.href).slice(0,2048))+"&title="+encodeURIComponent(String(d.title||"").slice(0,300))+"&text="+encodeURIComponent(s);var m=d.querySelector&&d.querySelector('meta[property="og:image"]');if(m&&/^https?:/i.test(m.content||""))u+="&image="+encodeURIComponent(String(m.content).slice(0,2048));var left=false;function gone(){left=true}w.addEventListener("blur",gone);d.addEventListener("visibilitychange",gone);w.setTimeout(function(){w.removeEventListener("blur",gone);d.removeEventListener("visibilitychange",gone);if(left||d.visibilityState==="hidden"||(d.hasFocus&&!d.hasFocus()))return;var n=d.createElement("div");n.setAttribute("role","alert");n.textContent="Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.";n.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer";n.onclick=function(){n.parentNode&&n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&&n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)
 ```
 
 You choose what the link is for (**post the link**, **amplify it**,
@@ -16697,6 +16811,9 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+A `follow` job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
+`Last Error`) when none of its profiles has one.
 `schedule get <N>` names the last run's log as `Last Log Path` on the computer
 that ran it, for about two weeks after the run. It is blank anywhere else, and
 once that log has been deleted. An older log is still in that folder.
@@ -20005,7 +20122,7 @@ What each public command needs, and which engine answers it:
 | `auth sign-up` | - | - | - | - | yes | - | rust | no | hidden | - | yes |
 | `auth status` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
-| `chrome active-tab` | - | - | - | - | yes | - | rust | no | ro | - | yes |
+| `chrome active-tab` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `chrome attach-chrome` | - | - | - | - | - | - | rust | no | destructive | - | yes |
 | `chrome confirm` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
 | `chrome create-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
@@ -20019,7 +20136,7 @@ What each public command needs, and which engine answers it:
 | `chrome open-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome remember` | - | - | - | - | - | - | rust | yes | write | - | yes |
-| `chrome spaces-setup` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome spaces-setup` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome suggest` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome unmap` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
@@ -20037,9 +20154,9 @@ What each public command needs, and which engine answers it:
 | `content save` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
 | `desktop activity-kinds` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `desktop build` | - | - | - | - | - | - | rust | no | hidden | - | yes |
-| `desktop install` | - | - | - | - | - | - | rust | no | hidden | - | yes |
-| `desktop start` | - | - | - | - | - | - | rust | no | destructive | - | yes |
-| `desktop status` | - | - | - | - | - | - | rust | no | ro | - | yes |
+| `desktop install` | - | - | - | - | - | - | rust | yes | hidden | - | yes |
+| `desktop start` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `desktop status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `desktop update-channel` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `diagnostics bundle` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |
@@ -20166,6 +20283,11 @@ console's main areas.
   you, such as an outage.
 
 ## The menu bar and the popover
+
+The icon itself has its own page for each system:
+[The menu bar icon](/docs/reference/menu-bar/) on macOS and
+[The system tray icon](/docs/reference/system-tray/) on Windows. They say what a click and a
+right click do and what each icon state means.
 
 <figure class="docs-figure docs-figure--narrow">
   <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn menu bar popover showing the header with help, settings and quit icons, three stats, the New order button, NEXT UP with three items, RECENTLY DONE with three posts, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
@@ -20300,7 +20422,9 @@ When Blowhorn can't read who is signed in, the button says **Your account** with
 a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
 by itself, after a few seconds at first and then every minute, and everything
 comes back when the read answers. To try at once, choose **Try again** in the
-menu.
+menu. Once you have finished setup, Home and the menu bar also say
+**Couldn't check your sign-in**, and Home has its own **Try again** in the lower
+right corner.
 
 ## New order
 
@@ -20398,6 +20522,10 @@ Click any item to open its details. Edits save as you make them.
   switch to hold just that routine. **Log** shows the last run's log when that
   run was on this computer, for about two weeks after it. A log stays on the
   computer that did the run, so for a run on another one, open the app there.
+- **A routine left for another computer** says so under its status in the
+  list and at the top of its details. A Windows computer cannot run every kind
+  of routine yet, so it leaves the ones it cannot run for another computer. The
+  routine stays scheduled, its next time goes by and nothing has failed.
 
 Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.
@@ -20451,7 +20579,8 @@ Home has two tabs:
 - **Today:** whether Blowhorn is working and whether it needs you, your results,
   recent activity and what went wrong. The **Fleet** card lists every computer
   with its own duty switch. **Needs you** offers **Reconnect** for any account
-  that has signed out.
+  that has signed out. While setup is unfinished, the button that takes you back
+  to it, such as **Finish setting up**, is in the lower right corner.
 - **Resources:** tips, videos and the latest articles from Blowhorn.
 
 ## Performance
@@ -20571,6 +20700,152 @@ What the package holds, and the matching CLI flow: [Reviewed support packages](/
 - [How Blowhorn works](/docs/explanation/how-it-works/) - app, engine, extension and store.
 - [Install the app](/docs/how-to/set-up/install-the-app/) - get the app onto a Mac.
 - [The Chrome extension, at a glance](/docs/reference/use-the-chrome-extension/) - the side panel, its layout, and the toolbar button.
+
+
+--------------------------------------------------------------------------------
+title: "The menu bar icon"
+url: https://blowhorn.ai/docs/reference/menu-bar/index.md
+description: What the Blowhorn icon in the macOS menu bar is for, what a click and a right click do, what each icon state means, and how to turn it off.
+--------------------------------------------------------------------------------
+
+On a Mac, Blowhorn keeps an icon in the menu bar, at the top right of the
+screen. It shows at a glance whether Blowhorn is working, paused or needs you,
+and it opens Blowhorn's controls without opening the full window. It stays
+there when you close the console, so scheduled work carries on in sight.
+
+On Windows the same icon sits by the clock. See
+[The system tray icon](/docs/reference/system-tray/).
+
+<figure class="docs-figure docs-figure--narrow">
+  <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn popover open under its menu bar icon, with three stats, the New order button, NEXT UP, RECENTLY DONE, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
+  <figcaption>A click on the icon opens the popover. Shown with demo data.</figcaption>
+</figure>
+
+## Click and right click
+
+| You do | What happens |
+|---|---|
+| Click the icon | The popover opens under it: what is next, what was just done, a button for new work and the duty switches. A second click closes it. |
+| Drop a link, image or video on the open popover | Blowhorn starts new work from it. |
+| Right click the icon | A short menu opens. |
+
+[The popover, from top to bottom](/docs/reference/use-the-desktop-app/#the-menu-bar-and-the-popover)
+lists everything the popover shows and what you can drop on it.
+
+The right-click menu has:
+
+- **Open console** opens the full window.
+- **Fix…** shows only when Blowhorn can't reach your account. It opens the
+  screen that names the cause.
+- **On duty** has a check mark while this computer is on duty. Choose it to
+  pause this computer's scheduled work, and again to resume. It is greyed out
+  while the fleet or a stop holds this computer.
+- **Quit Blowhorn** quits the app. Whether scheduled work keeps running after
+  that is your choice in Settings. See
+  [Keep posting when the app is closed](/docs/how-to/schedule/background-service/).
+
+## What the icon tells you
+
+macOS draws the icon in black or white to suit your menu bar, so its shape
+carries the state, not its color. Rest the pointer on it to read the state in
+words.
+
+| Icon | What it means | The words you can read |
+|---|---|---|
+| The horn | On duty, and nothing needs you. | "Blowhorn · live" |
+| A lighter horn with pause bars beside it | This computer's scheduled work is paused. | "Blowhorn · paused 12 min" |
+| The horn with an exclamation mark beside it | An item needs you, or Blowhorn can't reach your account. | "Blowhorn · 2 need you", "Blowhorn · can't reach your account" or "Blowhorn · waiting on a Blowhorn update" |
+
+## Settings for the icon
+
+The settings are in **Settings** > **Background & updates**, under **Startup**:
+
+- **Show in the menu bar** keeps the icon there. It is on when you install
+  Blowhorn. With it off, closing the console leaves Blowhorn running with no
+  icon. Open Blowhorn again from your Applications folder to get the console
+  back.
+- **Start in the menu bar** starts Blowhorn with no window, only the icon. It
+  needs **Show in the menu bar** on.
+
+## Related
+
+- [The Blowhorn app, screen by screen](/docs/reference/use-the-desktop-app/) - the popover and the console in full.
+- [The system tray icon](/docs/reference/system-tray/) - the same icon on Windows.
+- [Pause and resume posting](/docs/how-to/schedule/pause/) - every way to hold scheduled work.
+- [Keep posting when the app is closed](/docs/how-to/schedule/background-service/) - what keeps running after you quit.
+
+
+--------------------------------------------------------------------------------
+title: "The system tray icon"
+url: https://blowhorn.ai/docs/reference/system-tray/index.md
+description: What the Blowhorn icon in the Windows system tray is for, where Windows puts it, what a click and a right click do, what each icon state means, and how to turn it off.
+--------------------------------------------------------------------------------
+
+On Windows, Blowhorn keeps an icon in the system tray, near the clock on your
+taskbar. Windows and Blowhorn's own Settings call this place the notification
+area. The icon shows at a glance whether Blowhorn is working, paused or needs
+you, and it opens Blowhorn's controls without opening the full window. It stays
+there when you close the console, so scheduled work carries on in sight.
+
+On a Mac the same icon sits at the top of the screen. See
+[The menu bar icon](/docs/reference/menu-bar/).
+
+## Where Windows puts the icon
+
+Windows decides whether a new icon shows on the taskbar or waits under **Show
+hidden icons**, the **^** arrow near the clock. Blowhorn's icon usually starts
+there. You can drag it onto the taskbar once and it stays:
+[Keep the icon in sight](/docs/how-to/set-up/install-on-windows-preview/#keep-the-icon-in-sight)
+has the steps.
+
+## Click and right click
+
+| You do | What happens |
+|---|---|
+| Click the icon | The popover opens beside it: what is next, what was just done, a button for new work and the duty switches. A second click closes it. |
+| Drop a link, image or video on the open popover | Blowhorn starts new work from it. |
+| Right click the icon | A short menu opens. |
+
+[The popover, from top to bottom](/docs/reference/use-the-desktop-app/#the-menu-bar-and-the-popover)
+lists everything the popover shows and what you can drop on it.
+
+The right-click menu has:
+
+- **Open console** opens the full window.
+- **Fix…** shows only when Blowhorn can't reach your account. It opens the
+  screen that names the cause.
+- **On duty** has a check mark while this computer is on duty. Choose it to
+  pause this computer's scheduled work, and again to resume. It is greyed out
+  while the fleet or a stop holds this computer.
+- **Quit Blowhorn** quits the app.
+
+## What the icon tells you
+
+Rest the pointer on the icon to read its state in words.
+
+| Icon | What it means | The words you can read |
+|---|---|---|
+| The horn in full color | On duty, and nothing needs you. | "Blowhorn · live" |
+| A dimmed horn with a yellow pause badge | This computer's scheduled work is paused. | "Blowhorn · paused 12 min" |
+| The horn with a coral exclamation mark | An item needs you, or Blowhorn can't reach your account. | "Blowhorn · 2 need you", "Blowhorn · can't reach your account" or "Blowhorn · waiting on a Blowhorn update" |
+
+## Settings for the icon
+
+The settings are in **Settings** > **Background & updates**, under **Startup**:
+
+- **Show in the notification area** keeps the icon there. It is on when you
+  install Blowhorn. With it off, closing the console leaves Blowhorn running
+  with no icon. Open **Blowhorn** again from the Start menu to get the console
+  back.
+- **Start in the notification area** starts Blowhorn with no window, only the
+  icon. It needs **Show in the notification area** on.
+
+## Related
+
+- [The Blowhorn app, screen by screen](/docs/reference/use-the-desktop-app/) - the popover and the console in full.
+- [The menu bar icon](/docs/reference/menu-bar/) - the same icon on a Mac.
+- [Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/) - install it and keep the icon in sight.
+- [Pause and resume posting](/docs/how-to/schedule/pause/) - every way to hold scheduled work.
 
 
 --------------------------------------------------------------------------------
@@ -21925,13 +22200,15 @@ permission to ignore them.
 |---|---|
 | `nativeMessaging` | Talks to the Blowhorn app on this computer. Every action is a request from that app |
 | `alarms` | A one-minute alarm re-opens the connection to the app after Chrome suspends the worker, so a scheduled run finds the extension ready |
-| `tabs` | Opens one background tab on a supported site, or reuses the one it opened earlier in the same run, so the action runs where you are signed in, and closes that tab when the run ends (once you leave it, if you are looking at it). With [where Blowhorn works](/docs/reference/chrome/#extension-mode-classic-or-background) set to its own window, that tab lives in one window the extension opens mostly behind yours without focus, at the size of the window you used last with an edge showing to its right, and closes that window when a run ends, unless you put a tab of your own in it (Chrome's windows API needs no permission of its own). It looks only among tabs on the sites above, only to find its own, and never navigates, drives or closes any other tab, except the one below |
+| `tabs` | Opens one background tab on a supported site, or reuses the one it opened earlier in the same run, so the action runs where you are signed in, and closes that tab when the run ends (once you leave it, if you are looking at it). With [where Blowhorn works](/docs/reference/chrome/#extension-mode-classic-or-background) set to its own window, that tab lives in one window the extension opens mostly behind yours without focus, at the size of the window you used last with an edge showing to its right, and closes that window when a run ends, unless you put a tab of your own in it (Chrome's windows API needs no permission of its own). It looks only among tabs on the sites above, only to find its own, and never navigates, drives or closes any other tab, except the one below. It also reads each tab's address, on your computer, to set that tab's toolbar icon and tooltip (a teal dot and "ready on LinkedIn" on a site Blowhorn works on), and the side panel reads the address of the tab you are on to offer what fits the page. **Save to Blowhorn** opens one tab, the extension's own page that hands the draft to the Blowhorn app |
 | `tabGroups` | In both [classic and background mode](/docs/reference/chrome/#extension-mode-classic-or-background), puts the tab it opened in a tab group named Blowhorn, right after the tab you were on (or in its own window), collapsed by default, so you can see which tab the app is driving and get back to yours. The group is a label: it never moves, selects or closes your other tabs, and a Chrome that cannot group still gets the tab. A screenshot is taken through the debugger and does not select the tab. Nothing brings the tab or the window forward unless you click **Take over** in the side panel; when Blowhorn needs you it renames the group "Blowhorn needs you", turns it yellow and opens it, shows **!** on the toolbar button, posts a notification when "Tell me when something needs me" is on in Posture, under Protection, then waits for you to click the tab |
 | `cookies` | Reads cookies on the supported sites only when the app asks, to reuse a sign-in you already have. A cookie goes to the local app; the one the app keeps beyond your computer is your Slack workspace session, kept in your account as that profile's Slack credential |
 | `debugger` | Delivers your queued clicks, key presses and typing as real input in [background mode](/docs/reference/chrome/#extension-mode-classic-or-background) (in classic mode most of them go through the extension's own script on the page), watches the page's own requests to tell when an action finished, and takes a screenshot when the app asks for one. Attached only to the tab the extension opened, and only while that tab is on one of the sites above: if the tab goes anywhere else (a redirect, a sign-in through another site, you browsing in it) the extension lets go of it at once, and attaches again only at the run's next action that needs it once the tab is back on one of those sites (never while you have paused, taken over or stopped it). It attaches only while a run is acting, never for a setup step, a health check or a session check, and never while a run only opens and reads a page: right before the run's first action that needs it, in either mode. It stays attached, once, until the run ends (even a run that stopped without ending cleanly; an X or Reddit post run lets go right after publishing its last post), you pause or take over the run, or 90 seconds pass with nothing to do. Chrome shows its debugging bar while it is attached; pressing Cancel on that bar during a run pauses it and asks in the side panel whether to keep Blowhorn working or stop, and opening developer tools on the tab or closing the tab stops the extension using the debugger until the next run |
 | `storage` | Keeps the pairing token `blowhorn chrome map` hands it in this Chrome profile, which tells the app which Chrome profile the extension is in so a run for another Blowhorn profile is refused before it does anything. It also keeps, in session storage that Chrome clears when it closes, the id of the tab and tab group the extension opened (and of its own window, when it works in one) whether the current run is a check or an activity, and whether the debugger was taken away from that tab, so if Chrome restarts the extension's worker it reuses that tab instead of opening another one, and it does not attach the debugger again after it was taken away until the run ends. Nothing leaves your computer. Chrome shows no warning for this permission |
-| `sidePanel` | Shows the Blowhorn side panel when you click the toolbar button: this profile's setup status, the task a run is doing, its steps and the Blowhorn tab's address, with Stop, Pause / Resume and Take over / Give back. The panel is part of Chrome, not of any page: nothing is added to the sites Blowhorn acts on. Take over brings the Blowhorn tab and its window to the front only when you click it. Chrome shows no warning for this permission ([Watch, pause or take over a run](/docs/how-to/manage/watch-and-take-over-a-run/)) |
-| `scripting` | Runs the extension's own script on a [site you turned on](#sites-you-turn-on), once you turn it on, and stops when you turn it off. It is the same script as on the sites above, and nothing else. Chrome shows no warning for this permission |
+| `sidePanel` | Shows the Blowhorn side panel when you click the toolbar button: this profile's setup status, the task a run is doing, its steps and the Blowhorn tab's address, with Stop, Pause / Resume and Take over / Give back. The panel is part of Chrome, not of any page: nothing is added to the sites Blowhorn acts on. Take over brings the Blowhorn tab and its window to the front only when you click it. On a site Blowhorn has no activity for, the panel offers **Save to Blowhorn**, a draft from the page's link, the text you selected and its images, which goes only to the Blowhorn app on your computer and only when you choose **Save draft**. Chrome shows no warning for this permission ([Watch, pause or take over a run](/docs/how-to/manage/watch-and-take-over-a-run/)) |
+| `scripting` | Runs the extension's own script on a [site you turned on](#sites-you-turn-on), once you turn it on, and stops when you turn it off. It is the same script as on the sites above. Its one other use is **Save to Blowhorn**: on a tab you opened the side panel on with the toolbar button, it reads the text you selected, the page's preview image address and the addresses of its larger images, once, and changes nothing on the page. Chrome shows no warning for this permission |
+| `activeTab` | Lets **Save to Blowhorn** read the tab you are on, and only that tab, after you click the toolbar button or the right-click menu. It grants nothing on any other tab and ends when you leave the page. Chrome shows no warning for this permission |
+| `contextMenus` | Adds one item, **Save to Blowhorn**, to the right-click menu on web pages, links, images and selected text. Choosing it sends what you clicked to the Blowhorn app's New activity as a draft. Chrome shows no warning for this permission |
 | `downloads` | Catches the one export you asked for (an analytics or connections export) for the app, then cancels and clears it. A finished file stays where it is; the extension never starts a download on its own |
 
 ## Closing the sign-in tab
@@ -22743,8 +23020,10 @@ Settings, in the Blowhorn's desktop card: **Set up Blowhorn's desktop**. The
 card shows where the desktop stands, in plain words, once setup has run. The
 same setup from a terminal is `blowhorn chrome spaces-setup` (`--create ask`,
 `guided` or `never`, `--no-reuse` to make a new desktop, `--json` for the
-result the app stores). Off macOS the card says this is a Mac feature and
-offers no button. Setup runs only when you start it, never during a run, and
+result the app stores). Off macOS the app shows no Blowhorn's desktop card,
+and `blowhorn chrome spaces-setup` answers "Spaces setup needs macOS" and
+changes nothing: Blowhorn's Chrome window works beside your tabs there.
+Setup runs only when you start it, never during a run, and
 it works in this order:
 
 1. **Reuse.** If a second desktop or display already exists, setup
@@ -23492,6 +23771,12 @@ url: https://blowhorn.ai/docs/reference/mcp-server/index.md
 description: The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.
 --------------------------------------------------------------------------------
 
+The MCP server lets an AI assistant, such as Claude, ChatGPT or Cursor, work
+with Blowhorn for you. MCP (Model Context Protocol) is the standard way an
+assistant finds and uses another program's tools. Once connected, you can ask
+your assistant what is queued, what went out and what needs you, and have it
+draft posts and plan schedules, all in its own window.
+
 Clients connect to the hosted server at `https://mcp.blowhorn.ai`.
 The steps are in [Connect an AI assistant over
 MCP](/docs/how-to/set-up/connect-mcp-client/). That server reads your
@@ -23647,7 +23932,7 @@ beside it unless the client already set `BLOWHORN_MCP_CLI`.
 
 On Windows (the preview) there is no `~/.local/bin`: the app ships
 `blowhorn-mcp.exe` beside `blowhorn.exe` in
-`%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin`, a copy of the
+`%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin`, a copy of the
 same program that starts the server because of its name, and puts that
 folder on your user `PATH` when you press Continue in setup. As on macOS,
 it is not a command to put in a client config.
@@ -24975,18 +25260,22 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
   <figcaption>The side panel, docked on the right of a Chrome window. Shown with the Blowhorn app not connected yet, so the toolbar button is grey and the profile section asks you to install the app. The picture predates the status line and the bar at the bottom; the list below is the panel as it is now.</figcaption>
 </figure>
 
-- **1. The toolbar button.** Opens and closes the side panel. When Blowhorn needs you, the button shows **!**.
+- **1. The toolbar button.** Opens and closes the side panel. When Blowhorn needs you, the button shows **!**. On a site Blowhorn works on (LinkedIn, X, Reddit, Bluesky, Slack or GitHub), once the profile is ready, the button gains a small teal dot and its tooltip reads "Blowhorn - ready on LinkedIn" (or the site you are on), so you can see at a glance that the extension recognizes the page.
 - **2. The status line.** With nothing running, the heading reads **Standing by** and one line reads "Blowhorn's work shows here." During a run, one line shows a dot and the status: the current step, or **Working**, **Paused**, **Needs you**, **You have control**, **Stopped by you**, or **Done**. The elapsed time shows while Blowhorn is working, paused, or waiting on you.
 - **3. The run area.** The task, then the status line. **Details** opens the address and each step. It never shows what was typed. A **?** beside the status line says: "The debugging bar means Blowhorn is typing. It can show in other windows."
 - **4. The control bar.** Fixed to the bottom in every state, same three buttons: **Stop**, **Pause** or **Resume**, and **Take over** or **Give back**. While nothing is running **Stop** and **Pause** stay in place and are disabled, and the right-hand button reads **New activity**: it opens a New activity view for the current page on the same bar, with **Back** to return.
 
-  When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as **Limit**, **Older than** and **Withdraw now** (unchecked, so a withdraw only previews). When the page has several, the title is **This post** for a post you can answer or rally, or **New activity** otherwise, and the view lists the choices.
+  While nothing is running, the panel also opens this view by itself when the tab you are on has something to offer, and follows you as you switch tabs. It never opens the app and shows no error when it does this. **Back** keeps the panel on **Standing by** for that page until you change tab or go to another address. Under the heading, one line says where you are: "Ready on LinkedIn · Maya Patel" (the Blowhorn profile this Chrome profile is mapped to), or the site's name and "no Blowhorn activity here".
 
-  **Answer the line** and **Compose** include a message, a **Snippets** hook (Snippets are not in this version), and a compact **Media** well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is **No orders here**, the current link is shown, and the run button reads **Share page**. A tip on that title lists the sites Blowhorn works on.
+  When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as **Limit**, **Older than** and **Withdraw now** (unchecked, so a withdraw only previews). A teal **Picked** box above the fields says so, for example "Picked for this page: Accept invitations", with why: "The only activity for invitations received." When the page has several, the title is **This post** for a post you can answer or rally, or **New activity** otherwise, the view lists the choices, and the box reads "3 fit this post. Answer the line is picked." Choosing another updates it.
+
+  **Answer the line** and **Compose** include a message, a **Snippets** hook (Snippets are not in this version), and a compact **Media** well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is **Save to Blowhorn** and the view drafts a new activity from the page. Under **From this page** you tick what goes with it: the page's link (always included), the text you selected, and up to four of the page's images, named by file, the page's preview image first. **Your thought** is a box for your own words. **Save draft** opens the Blowhorn app's New activity with the draft filled in: your thought, then the selected text in quotation marks, the link, and the first image you ticked as its media link. Nothing is posted until you finish it there. The panel can read the selection and images only on a tab you opened the panel on with the toolbar button; otherwise it offers the link and says "Select text on the page, then right-click Save to Blowhorn to bring it here." A tip on the title lists the sites Blowhorn works on.
+
+  Right-clicking a page, a link, an image or selected text on any web page also offers **Save to Blowhorn**, which sends what you clicked to New activity the same way, without the panel.
 
   The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads **March**, or **Accept** for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on.
 
-  **Compose**, **Share page** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). On a Mac, a start opens the Blowhorn app in the menu bar when it is not running, and the run starts without waiting for it; its window opens only if setup is unfinished or the menu bar icon is off. If Chrome cannot reach Blowhorn's helper at all, the panel opens a tab that opens the app (choose **Open Blowhorn** if Chrome asks) and its notice reads "Opening Blowhorn. Try again once it's open." Nothing starts until you try again. Any other failed start reads "Didn't start. Try again." A start that succeeds means Blowhorn launched the run; it does not confirm the run began, so watch the status line.
+  **Compose** and a Slack **Answer the line** cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the **Media** well (media does not go with a start yet). On a Mac, a start opens the Blowhorn app in the menu bar when it is not running, and the run starts without waiting for it; its window opens only if setup is unfinished or the menu bar icon is off. If Chrome cannot reach Blowhorn's helper at all, the panel opens a tab that opens the app (choose **Open Blowhorn** if Chrome asks) and its notice reads "Opening Blowhorn. Try again once it's open." Nothing starts until you try again. Any other failed start reads "Didn't start. Try again." A start that succeeds means Blowhorn launched the run; it does not confirm the run began, so watch the status line.
 
   Dragging the Blowhorn tab out of its tab group is the same as **Take over**. **Show me** sits under the status line only when Blowhorn offers to be taught a step. How to use them is in [Watch, pause or take over a run in Chrome](/docs/how-to/manage/watch-and-take-over-a-run/).
 - **5. This Chrome profile.** Whether this Chrome profile is linked and ready. Here it reads "Blowhorn needs its app on your Mac," with a setup guide link and **Download the Blowhorn app**. When the app is connected, this section tells you whether the profile is ready, or asks you to map it. It changes by itself while the panel is open ([what the side panel says about your sign-in](/docs/reference/chrome/#what-the-side-panel-says-about-your-sign-in)).

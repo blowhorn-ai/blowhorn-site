@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -768,7 +772,11 @@ order. It is not drawn in the sketch.</li>
 <li><strong>9. The notice line.</strong> Appears under the toolbar only when something needs
 you, such as an outage.</li>
 </ul>
-<h2 id="the-menu-bar-and-the-popover">The menu bar and the popover</h2><figure class="docs-figure docs-figure--narrow">
+<h2 id="the-menu-bar-and-the-popover">The menu bar and the popover</h2><p>The icon itself has its own page for each system:
+<a href="/docs/reference/menu-bar/">The menu bar icon</a> on macOS and
+<a href="/docs/reference/system-tray/">The system tray icon</a> on Windows. They say what a click and a
+right click do and what each icon state means.</p>
+<figure class="docs-figure docs-figure--narrow">
   <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn menu bar popover showing the header with help, settings and quit icons, three stats, the New order button, NEXT UP with three items, RECENTLY DONE with three posts, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
   <figcaption>The popover, opened from the Blowhorn icon in the menu bar. Shown with demo data.</figcaption>
 </figure>
@@ -878,7 +886,9 @@ closes.</p>
 a warning dot, and Search and the <strong>+</strong> button are hidden. Blowhorn tries again
 by itself, after a few seconds at first and then every minute, and everything
 comes back when the read answers. To try at once, choose <strong>Try again</strong> in the
-menu.</p>
+menu. Once you have finished setup, Home and the menu bar also say
+<strong>Couldn't check your sign-in</strong>, and Home has its own <strong>Try again</strong> in the lower
+right corner.</p>
 <h2 id="new-order">New order</h2><p>The round <strong>+</strong> button in the lower right of every screen opens <strong>New order</strong>.
 You can also press ⌘N, or Ctrl+N on Windows. Press and hold the button to fan
 out shortcuts for each kind of order and each connected platform. When Blowhorn
@@ -967,6 +977,10 @@ once sent. <strong>Approve</strong> or <strong>Hold back</strong> sits in the fo
 switch to hold just that routine. <strong>Log</strong> shows the last run's log when that
 run was on this computer, for about two weeks after it. A log stays on the
 computer that did the run, so for a run on another one, open the app there.</li>
+<li><strong>A routine left for another computer</strong> says so under its status in the
+list and at the top of its details. A Windows computer cannot run every kind
+of routine yet, so it leaves the ones it cannot run for another computer. The
+routine stays scheduled, its next time goes by and nothing has failed.</li>
 </ul>
 <p>Drag a routine on the calendar to move its next run. Times after the next one
 are dashed because they are estimates.</p>
@@ -1012,7 +1026,8 @@ right now, not that you have no profiles.</p>
 <li><strong>Today:</strong> whether Blowhorn is working and whether it needs you, your results,
 recent activity and what went wrong. The <strong>Fleet</strong> card lists every computer
 with its own duty switch. <strong>Needs you</strong> offers <strong>Reconnect</strong> for any account
-that has signed out.</li>
+that has signed out. While setup is unfinished, the button that takes you back
+to it, such as <strong>Finish setting up</strong>, is in the lower right corner.</li>
 <li><strong>Resources:</strong> tips, videos and the latest articles from Blowhorn.</li>
 </ul>
 <h2 id="performance">Performance</h2><figure class="docs-figure">
@@ -1116,7 +1131,7 @@ See <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first m
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 16, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-desktop-app.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

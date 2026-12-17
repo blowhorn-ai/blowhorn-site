@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c724f7adc0bb8bbe39b6ce2a66757781.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b2e8c40241bf9855427fe7894a234960.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -466,6 +466,10 @@
     <a href="/docs/reference/platforms/facebook/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplatformsfacebook"><span class="">Facebook</span></a>
   </li>
     </ul>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencemenu-bar-li">
+    <a href="/docs/reference/menu-bar/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencemenu-bar"><span class="">The menu bar icon</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesystem-tray-li">
+    <a href="/docs/reference/system-tray/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesystem-tray"><span class="">The system tray icon</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecontent-queue-li">
     <a href="/docs/reference/content-queue/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecontent-queue"><span class="">Content queue columns and activity states</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencejobs-li">
@@ -717,7 +721,11 @@
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
   <ul>
-    <li><a href="#install">Install</a></li>
+    <li><a href="#install">Install</a>
+      <ul>
+        <li><a href="#install-without-opening-the-app">Install without opening the app</a></li>
+      </ul>
+    </li>
     <li><a href="#keep-the-icon-in-sight">Keep the icon in sight</a></li>
     <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
@@ -772,7 +780,43 @@ from the Start menu.</p>
 </li>
 </ol>
 <p>The app is installed in <code>%LOCALAPPDATA%\Programs\blowhorn-desktop</code> (for
-example <code>C:\Users\me\AppData\Local\Programs\blowhorn-desktop</code>).</p>
+example <code>C:\Users\me\AppData\Local\Programs\blowhorn-desktop</code>). The per-user
+uninstall entry records the installed folder as <code>InstallLocation</code>.</p>
+<h3 id="install-without-opening-the-app">Install without opening the app</h3><p>To install on a computer you set up from a script, run the installer with
+<code>/S</code>, a capital S. It installs for your user only, shows no window, and does
+not open Blowhorn when it finishes. In PowerShell, in the folder you saved it
+to:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Start-Process</span> <span class="n">-Wait</span> <span class="n">-FilePath</span> <span class="p">.\</span><span class="n">Blowhorn</span><span class="p">-&lt;</span><span class="n">version</span><span class="p">&gt;</span><span class="n">-x64-setup</span><span class="p">.</span><span class="py">exe</span> <span class="n">-ArgumentList</span> <span class="s1">&#39;/S&#39;</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>If Blowhorn is open, <code>/S</code> closes it without asking and leaves it closed:
+open it from the Start menu when you want it again.</p>
+<p>In Git Bash, write <code>//S</code> instead of <code>/S</code>. Git Bash turns an argument that
+starts with a single <code>/</code> into a Windows path, so <code>/S</code> reaches the installer
+as <code>S:/</code>: the installer then runs as a normal install and opens Blowhorn when
+it is done.</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>./Blowhorn-&lt;version&gt;-x64-setup.exe //S</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
 <p>The release also carries <code>Blowhorn-Preview.cer</code>, the public half of the
 preview certificate, if you want to compare its fingerprint with the one in
 the release notes. You do not need to import it to install.</p>
@@ -788,18 +832,10 @@ see the icon:</p>
 <strong>Personalization</strong> &gt; <strong>Taskbar</strong> &gt; <strong>Other system tray icons</strong> and turn on
 Blowhorn. If the icon is in neither place, check that <strong>Show in the
 notification area</strong> is on in Blowhorn's own Settings.</p>
-<h2 id="run-the-blowhorn-command">Run the <code>blowhorn</code> command</h2><p>The installer does not put <code>blowhorn</code> on your <code>PATH</code> yet, so a terminal does
-not know the command by its name. The program is in the app's own folder:</p>
-<figure class="term term-output" data-lang="text">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">output</span>
-    <span class="term-lang" aria-hidden="true">Text</span>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe</span></span></code></pre></div></div>
-</figure>
-<p>Every <code>blowhorn ...</code> command on this page means that program. To run it by
-its short name in PowerShell, give it an alias first:</p>
+<h2 id="run-the-blowhorn-command">Run the <code>blowhorn</code> command</h2><p>Setup makes <code>blowhorn</code> work by its name in any new terminal. When you press
+<strong>Continue</strong> on setup's Getting ready screen, Blowhorn adds the folder that holds
+the command to your user <code>PATH</code>. The installer itself does not. A terminal that was
+already open does not know the command yet: open a new one.</p>
 <figure class="term" data-lang="powershell">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -809,13 +845,24 @@ its short name in PowerShell, give it an alias first:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="nb">Set-Alias</span> <span class="n">blowhorn</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="p">-</span><span class="n">-version</span></span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">blowhorn</span> <span class="p">-</span><span class="n">-version</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The alias lasts until you close that PowerShell window. To have it in every
-new window, add the <code>Set-Alias</code> line to your PowerShell profile (<code>notepad $PROFILE</code> opens it, and offers to create it if there is none).</p>
-<p>In Command Prompt, or without the alias, run it by its full path:</p>
+<p>Before you have pressed <strong>Continue</strong> in setup, run the program by its full path. In
+PowerShell:</p>
+<figure class="term" data-lang="powershell">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">powershell</span>
+    <button type="button" class="term-copy" aria-label="Copy powershell to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="p">&amp;</span> <span class="s2">&#34;</span><span class="nv">$env:LOCALAPPDATA</span><span class="s2">\Programs\blowhorn-desktop\resources\engine\bin\blowhorn.exe&#34;</span> <span class="p">-</span><span class="n">-version</span></span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>In Command Prompt:</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -905,8 +952,8 @@ against a real account on Windows.</p>
 <li>
 <p>Making a support package with <code>blowhorn diagnostics bundle</code>, to keep when you
 ask for help. It needs two folders: <code>--log-dir</code>, the logs to read, and
-<code>--output</code>, a new folder to create (it must not exist yet). In PowerShell,
-with the alias above:</p>
+<code>--output</code>, a new folder to create (it must not exist yet). In
+PowerShell:</p>
 <figure class="term" data-lang="powershell">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -935,7 +982,7 @@ computer.</p>
 <li>
 <p>The <code>blowhorn</code>, <code>blowhorn-axi</code> and <code>blowhorn-mcp</code> commands in any new
 terminal. When you press <strong>Continue</strong> in setup, the app adds its own folder,
-<code>%LOCALAPPDATA%\Programs\Blowhorn\resources\engine\bin</code>, to your user
+<code>%LOCALAPPDATA%\Programs\blowhorn-desktop\resources\engine\bin</code>, to your user
 <code>PATH</code> (never the computer-wide one), and keeps it there on every start.
 Terminals already open keep their old <code>PATH</code>: open a new one. Removing the
 app takes the folder off your <code>PATH</code> again. <code>npx blowhorn-axi</code> finds the
@@ -986,12 +1033,19 @@ version, the exit code and the reason; it leaves out tokens, email addresses
 and your user folder's name.</p>
 </li>
 <li>
+<p>New order filling in the page you have open in Chrome. The app asks the
+Blowhorn extension for Chrome's front tab (<code>blowhorn chrome active-tab</code>) over
+the same connection <code>extension-status</code> says hello on. It is tested against a
+stand-in for the extension, not yet a real Chrome. When nothing answers, the
+command says the extension is not connected and why, and New order opens
+empty for you to paste a link.</p>
+</li>
+<li>
 <p>From the app on Windows, these are not available yet:</p>
 <ul>
 <li>the first-run setup command (<code>blowhorn setup</code>), which assumes a Unix shell</li>
 <li>installing the extension in every Chrome profile
 (<code>chrome extension-install --all-profiles</code>)</li>
-<li>the front tab (<code>chrome active-tab</code>)</li>
 <li>stopping every computer (<code>blowhorn stop --all</code>)</li>
 <li>checking sign-ins (<code>blowhorn profile status --check-sessions</code>)</li>
 <li>collecting analytics</li>
@@ -999,12 +1053,15 @@ and your user folder's name.</p>
 </ul>
 </li>
 <li>
-<p>The tray icon, notifications and every screen after sign-in: nobody has yet
-checked them on a real Windows computer. Tell us what you see.</p>
+<p>Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
+Chrome window, is a Mac feature that no Windows preview adds. Settings on
+Windows does not offer it, and <code>blowhorn chrome spaces-setup</code> answers
+&quot;Spaces setup needs macOS&quot; and changes nothing. On Windows, Blowhorn's
+Chrome window works beside your tabs.</p>
 </li>
 <li>
-<p><code>blowhorn</code> as a command on your <code>PATH</code>: the installer adds nothing to it
-yet. See <a href="/docs/how-to/set-up/install-on-windows-preview/#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a>.</p>
+<p>The tray icon, notifications and every screen after sign-in: nobody has yet
+checked them on a real Windows computer. Tell us what you see.</p>
 </li>
 <li>
 <p>Windows Store packaging and a publisher-signed installer.</p>
@@ -1017,7 +1074,7 @@ run only the first command below and answer that the others are not available;
 with one of those, make the package and write to
 <a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the form at
 <a href="https://blowhorn.ai/support/">blowhorn.ai/support</a>.</p>
-<p>In PowerShell, with the alias above:</p>
+<p>In PowerShell:</p>
 <ol>
 <li>
 <p>Make the package and read it back. Neither command uploads anything.</p>
@@ -1115,14 +1172,26 @@ stopped when you sign in again.</strong> (On macOS a stop lasts until your next
 sign-in.) <code>blowhorn service status</code> then says it was stopped by you, which is
 not a failure. <code>blowhorn service start</code>, or opening Blowhorn again, turns it
 back on. <code>blowhorn service uninstall</code> removes the task altogether.</p>
-<h2 id="update-and-remove">Update and remove</h2><p>To update, quit Blowhorn from its tray icon, download the newer installer
+<h2 id="update-and-remove">Update and remove</h2><p>Blowhorn checks for a newer Windows release when it starts and every few
+hours. When one exists, the Settings badge, a prompt at launch and <strong>File,
+Check for Updates</strong> name the version, and <strong>Update</strong> opens its release page.
+The app does not download or install it for you yet. A copy installed from the
+Microsoft Store is updated by the Store and offers nothing itself.</p>
+<p>To update, quit Blowhorn from its tray icon, download the newer installer
 from the <a href="https://blowhorn.ai/download/">download page</a> and run it over the
 old one; your data stays in your Blowhorn account. If Blowhorn is still open,
-the installer waits at &quot;Installing, please wait...&quot; and opens a second,
-small dialog, &quot;Blowhorn is running. Click OK to close it. If it doesn't close,
-try closing it manually.&quot;, that can sit
-behind the progress window. Choose <strong>OK</strong> and the install carries on. The
-installer reopens Blowhorn when it is done. The app keeps its own settings on
+the installer asks &quot;Blowhorn is running. Click OK to close it. If it doesn't
+close, try closing it manually.&quot; in a small dialog in front of its progress
+window. Choose <strong>OK</strong> and the install carries on, or <strong>Cancel</strong> to keep the
+version you have. The installer closes every Blowhorn program, including the
+one Chrome starts for the extension, and reopens Blowhorn when it is done. If
+one keeps coming back after it is closed, the installer says so within about
+half a minute, stops before it changes any files and exits with code 2; close
+what restarts it and run the installer again. If the installer is closed or
+ended before it finishes, including with <strong>End task</strong> when it stops
+responding, the version you had comes back by itself within a minute and opens
+again, with its entry under <strong>Installed apps</strong>; run the installer again to
+update. If the computer restarts partway through, run the installer again. The app keeps its own settings on
 this computer in <code>%APPDATA%\Blowhorn</code> (for example
 <code>C:\Users\me\AppData\Roaming\Blowhorn</code>). Earlier previews kept them in
 <code>%APPDATA%\Blowhorn Dev</code>: the first time a newer preview opens, it copies them
@@ -1146,7 +1215,7 @@ restarts it and run it again.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 16, 2026
+  Last modified December 17, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1179,7 +1248,11 @@ restarts it and run it again.</p>
     </div>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
-    <li><a href="#install">Install</a></li>
+    <li><a href="#install">Install</a>
+      <ul>
+        <li><a href="#install-without-opening-the-app">Install without opening the app</a></li>
+      </ul>
+    </li>
     <li><a href="#keep-the-icon-in-sight">Keep the icon in sight</a></li>
     <li><a href="#run-the-blowhorn-command">Run the <code>blowhorn</code> command</a></li>
     <li><a href="#what-works-in-the-preview">What works in the preview</a></li>
