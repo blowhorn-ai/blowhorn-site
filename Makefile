@@ -69,7 +69,9 @@ include .github/build/Makefile.show-help.mk
 #                      tokens.json drifted from the product's marketing/brand/
 #                      tokens.json, or .ui, .caption or .label in assets/css/site.css
 #                      drifted from the token sizes. Passes (and checks nothing)
-#                      when no product checkout is present (issue #436).
+#                      when no product checkout is present (issue #436). Always
+#                      fails when DESIGN.md's Foundations tables drifted from the
+#                      site tokens; make design-foundations rewrites them.
 #   api-reference-export
 #                      Write the public API spec from a local OpenAPI file:
 #                      make api-reference-export API_SPEC_SRC=path/to/openapi.yaml
@@ -465,6 +467,13 @@ check-tips:
 ## the check reports by hand.
 check-tokens:
 	python3 .github/scripts/check_brand_tokens.py
+	python3 .github/scripts/check_design_foundations.py
+
+## Rewrite DESIGN.md's Foundations tables (color, type, spacing, radius, stroke,
+## shadow) from static/assets/brand/tokens.json. check-tokens fails until a
+## token change is followed by this.
+design-foundations:
+	python3 .github/scripts/check_design_foundations.py --write
 
 
 ## Production build, then fail if the default 1200x630 Open Graph image is
@@ -788,6 +797,7 @@ clean:
 	check-tips \
 	check-tells \
 	check-tokens \
+	design-foundations \
 	check-api-reference \
 	api-reference-export \
 	check-theme \

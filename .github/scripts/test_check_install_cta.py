@@ -40,8 +40,52 @@ class PrimaryPerViewTest(unittest.TestCase):
             "for/marketing/index.html: 2 primary buttons in main ('Download', 'Download'); a view has one"
         ])
 
+    def test_os_alternatives_in_one_switch_count_once(self):
+        step = ('<li data-os-switch><div data-os="mac">' + PRIMARY + '</div>'
+                '<div data-os="windows" hidden><p>' + PRIMARY + '</p></div></li>')
+        self.assertEqual(self.problems(page(step + SECONDARY)), [])
+
+    def test_a_primary_after_the_switch_still_counts(self):
+        step = '<li data-os-switch><div data-os="mac">' + PRIMARY + '</div></li>'
+        problems = self.problems(page('<ol>' + step + '</ol>' + PRIMARY))
+        self.assertIn("2 primary buttons in main", problems[0])
+
+    def test_two_switches_count_once_each(self):
+        step = '<div data-os-switch><div data-os="mac">' + PRIMARY + '</div><div data-os="windows">' + PRIMARY + '</div></div>'
+        self.assertIn("2 primary buttons in main", self.problems(page(step + step))[0])
+
     def test_no_primary_passes(self):
         self.assertEqual(self.problems(page(SECONDARY)), [])
+
+
+class ButtonKindTest(unittest.TestCase):
+    def problems(self, html):
+        return check.problems_in("pricing/index.html", html)
+
+    def test_each_kind_alone_passes(self):
+        for kind in ("button-primary", "button-secondary", "button-ghost"):
+            with self.subTest(kind=kind):
+                self.assertEqual(self.problems(page(f'<a class="button {kind}" href="/x/">Read the tips</a>')), [])
+
+    def test_kindless_or_double_kind_button_fails(self):
+        cases = {
+            '<a class="button" href="/compare/">See how we compare</a>': "with no kind",
+            '<a class="button button-secondary button-ghost" href="/x/">Read</a>': "with button-secondary and button-ghost",
+            '<button class="button" type="button">Open</button>': "with no kind",
+        }
+        for html, expected in cases.items():
+            with self.subTest(html=html):
+                problems = self.problems(page(html))
+                self.assertEqual(len(problems), 1)
+                self.assertIn(expected, problems[0])
+
+    def test_a_component_button_with_its_own_style_passes(self):
+        html = page('<a class="button tells-thanks-button" href="https://tells.blowhorn.ai/">Run the free check</a>')
+        self.assertEqual(self.problems(html), [])
+
+    def test_kind_check_applies_outside_main_too(self):
+        html = page(outside='<header><a class="button" href="/download/">Download</a></header>')
+        self.assertIn("with no kind", self.problems(html)[0])
 
 
 class OldLabelTest(unittest.TestCase):
@@ -49,7 +93,7 @@ class OldLabelTest(unittest.TestCase):
         return check.problems_in("pricing/index.html", html)
 
     def test_old_label_on_a_secondary_link_fails(self):
-        problems = self.problems(page('<a class="button" href="/download/">Download free</a>'))
+        problems = self.problems(page('<a class="button button-secondary" href="/download/">Download free</a>'))
         self.assertEqual(len(problems), 1)
         self.assertIn("'Download free'", problems[0])
 
@@ -91,7 +135,7 @@ class EnlistControlTest(unittest.TestCase):
         self.assertEqual(self.problems(page(ENLIST + fallback)), [])
 
     def test_a_link_to_download_fails(self):
-        problems = self.problems(page('<a class="button" href="/download/">Enlist a computer</a>'))
+        problems = self.problems(page('<a class="button button-secondary" href="/download/">Enlist a computer</a>'))
         self.assertEqual(len(problems), 1)
         self.assertIn("a reads 'Enlist a computer'", problems[0])
         self.assertIn("'/download/'", problems[0])
@@ -138,7 +182,7 @@ class CheckTreeTest(unittest.TestCase):
         self.assertIn("Download free", problems[0])
 
     def test_home_is_covered_by_the_enlist_rule(self):
-        problems = self.run_on({"index.html": page(PRIMARY + '<a class="button" href="/download/">Enlist a computer</a>')})
+        problems = self.run_on({"index.html": page(PRIMARY + '<a class="button button-secondary" href="/download/">Enlist a computer</a>')})
         self.assertEqual(len(problems), 1)
         self.assertTrue(problems[0].startswith("index.html:"))
         self.assertIn("never navigates", problems[0])

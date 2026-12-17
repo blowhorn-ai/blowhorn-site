@@ -15,7 +15,7 @@
             <p class="actions">
               {{- if $p.soon }}<a class="button button-primary" href="{{ "ai/blowhorn-axi/" | relURL }}">Use blowhorn-axi today</a>
               {{- else }}{{ partial "download-button.html" (dict) }}{{ end }}
-              <a class="button" href="{{ (site.GetPage "/agents").RelPermalink }}">Agentic AI marketing</a>
+              <a class="button button-ghost" href="{{ (site.GetPage "/agents").RelPermalink }}">Agentic AI marketing</a>
             </p>
             {{- if not $p.soon }}
             <p class="caption muted">See <a href="/docs/reference/requirements/">System requirements</a>.</p>
@@ -83,7 +83,7 @@
         {{- with $p.major }}{{ partial "major-says.html" (dict "line" .) }}{{ end }}
 
         {{- if .IsPage }}
-        <p class="compare-cta"><a class="button" href="{{ .Parent.RelPermalink }}">How Blowhorn is AI native</a></p>
+        <p class="compare-cta"><a class="button button-secondary" href="{{ .Parent.RelPermalink }}">How Blowhorn is AI native</a></p>
         {{- end }}
       </div>
     </main>

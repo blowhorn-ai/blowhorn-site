@@ -723,13 +723,15 @@ def check_built(build_dir: Path, root: Path) -> list[str]:
                *sorted(build_dir.glob("offline-search-index*.json"))]
     pages_html = sorted(build_dir.rglob("*.html"))
 
-    # The download page's extension card is the one install path the site offers.
+    # The download page's extension step is the one install path the site offers. There it is
+    # step 2, a secondary button (step 1's Download is that page's primary); a platform page
+    # has no app step, so the same link is its primary. Only the link must match.
     download = built_file(build_dir, "/download/")
     if download.is_file():
         dl = parse(download).main
-        offered = [e["attrs"].get("href", "") for e in walk(dl) if "button-primary" in classes(e)] if dl else []
+        offered = [e["attrs"].get("href", "") for e in walk(dl) if "button" in classes(e)] if dl else []
         if EXTENSION_HREF not in offered:
-            problems.append(f"/download/ no longer offers {EXTENSION_HREF} as a primary button; the platform pages' call to action must follow it")
+            problems.append(f"/download/ no longer offers {EXTENSION_HREF} as a button; the platform pages' call to action must follow it")
 
     for rec in data["pages"]:
         route = rec["route"]

@@ -8,7 +8,9 @@ fails when:
 
 - a page's <main> holds more than one .button-primary. A form's own submit
   button (the newsletter and signup forms) is not a page call to action and
-  is not counted, and the header, footer and cookie banner sit outside main;
+  is not counted, and the header, footer and cookie banner sit outside main.
+  Alternatives inside one `[data-os-switch]` element (the download page's
+  step 1, Mac or Windows, of which the page shows one) count as one;
 - a link or button carries an old install label ("Download free", "Download
   for Mac", "Get Blowhorn", "Download Blowhorn"), or "Install the CLI" as a
   primary;
@@ -16,7 +18,12 @@ fails when:
   `button[type=button][data-enlist]` with no href. It never navigates; before
   #650 it linked to /download/, and that must not return (issue #720). The
   no-JS "Download" link inside `data-machines-static` is a different control
-  and is allowed.
+  and is allowed;
+- a `.button` carries no kind, or more than one: every button is exactly one
+  of primary (`.button-primary`), secondary (`.button-secondary`) or tertiary
+  (`.button-ghost`). A kindless `.button` renders as boxless text, which reads
+  as a link (DESIGN.md "Buttons"). A component with its own styled button
+  (KIND_EXEMPT) is the one exception.
 
 Docs pages are synced from the product repository and are skipped. The home
 page (and its Reveille preview) is exempt from the single-primary limit
@@ -33,6 +40,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 PRIMARY_CLASS = "button-primary"
+BUTTON_CLASS = "button"
+KINDS = ("button-primary", "button-secondary", "button-ghost")
+KIND_EXEMPT = ("tells-thanks-button",)
 ENLIST_LABEL = "Enlist a computer"
 OLD_LABELS = (
     "Download free",
@@ -57,8 +67,17 @@ class Controls(HTMLParser):
         self._open: list[dict] = []
         self._main = 0
         self._form = 0
+        # Open [data-os-switch] elements: [tag, same-tag depth, group id].
+        self._switches: list[list] = []
+        self._next_switch = 0
 
     def handle_starttag(self, tag, attrs):
+        for switch in self._switches:
+            if switch[0] == tag:
+                switch[1] += 1
+        if "data-os-switch" in dict(attrs):
+            self._next_switch += 1
+            self._switches.append([tag, 1, self._next_switch])
         if tag == "main":
             self._main += 1
         elif tag == "form":
@@ -73,12 +92,20 @@ class Controls(HTMLParser):
                 "type": attributes.get("type"),
                 "enlist": "data-enlist" in attributes,
                 "primary": PRIMARY_CLASS in classes,
+                "button": BUTTON_CLASS in classes,
+                "kinds": [c for c in classes if c in KINDS],
+                "exempt": any(c in KIND_EXEMPT for c in classes),
                 "in_main": self._main > 0,
                 "in_form": self._form > 0,
+                "switch": self._switches[-1][2] if self._switches else None,
                 "text": [],
             })
 
     def handle_endtag(self, tag):
+        for switch in self._switches:
+            if switch[0] == tag:
+                switch[1] -= 1
+        self._switches = [s for s in self._switches if s[1] > 0]
         if tag == "main":
             self._main -= 1
         elif tag == "form":
@@ -130,12 +157,26 @@ def problems_in(rel: str, html: str) -> list[str]:
     parser.feed(html)
     problems = []
     if rel not in PRIMARY_EXEMPT:
-        primaries = [c for c in parser.controls if c["primary"] and c["in_main"] and not c["in_form"]]
+        primaries, groups = [], set()
+        for c in parser.controls:
+            if not (c["primary"] and c["in_main"] and not c["in_form"]):
+                continue
+            if c["switch"] is not None:
+                if c["switch"] in groups:
+                    continue
+                groups.add(c["switch"])
+            primaries.append(c)
         if len(primaries) > 1:
             labels = ", ".join(repr(c["label"]) for c in primaries)
             problems.append(f"{rel}: {len(primaries)} primary buttons in main ({labels}); a view has one")
     for control in parser.controls:
         label = control["label"]
+        if control["button"] and not control["exempt"] and len(control["kinds"]) != 1:
+            found = " and ".join(control["kinds"]) or "no kind"
+            problems.append(
+                f"{rel}: {control['tag']} {label!r} is a .button with {found}; "
+                "give it exactly one of button-primary, button-secondary or button-ghost"
+            )
         if label in OLD_LABELS or (control["primary"] and label in OLD_PRIMARY_LABELS):
             problems.append(f"{rel}: {control['tag']} reads {label!r}, an old install label; use the Download partial")
     return problems
@@ -163,7 +204,7 @@ def main(argv: list[str]) -> int:
         print(f"::error::{problem}")
     if problems:
         return 1
-    print("check_install_cta: one primary per view, no old install label, and Enlist stays in-page")
+    print("check_install_cta: one primary per view, every button has one kind, no old install label, and Enlist stays in-page")
     return 0
 
 

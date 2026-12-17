@@ -52,7 +52,7 @@
               {{- if eq .monthly "0" }}
               {{ partial "download-button.html" (dict "kind" "secondary" "class" "plan-cta") }}
               {{- else }}
-              <a class="button{{ if .featured }} button-primary{{ end }} plan-cta" href="{{ $download }}">{{ .cta }}</a>
+              <a class="button {{ if .featured }}button-primary{{ else }}button-secondary{{ end }} plan-cta" href="{{ $download }}">{{ .cta }}</a>
               {{- end }}
               <ul class="plan-features">
                 {{- with .voices }}
@@ -145,7 +145,7 @@
           </div>
           {{- end }}
           {{- end }}
-          <p class="compare-cta pricing-cta">{{ partial "download-button.html" (dict "kind" "secondary") }} <a class="button" href="{{ (site.GetPage "/compare").RelPermalink }}">See how we compare</a></p>
+          <p class="compare-cta pricing-cta">{{ partial "download-button.html" (dict "kind" "secondary") }} <a class="button button-ghost" href="{{ (site.GetPage "/compare").RelPermalink }}">See how we compare</a></p>
         </section>
 
         <section class="pricing-section" aria-labelledby="tips-title">
@@ -155,7 +155,7 @@
               <h2 id="tips-title" class="h2">Getting the most from your plan</h2>
               <p class="muted">Nineteen ways to lean on the way Blowhorn counts, from the General and the rest of the cast.</p>
             </div>
-            <p><a class="button" href="{{ (site.GetPage "/resources/articles/getting-the-most-from-your-subscription").RelPermalink }}">Read the tips</a></p>
+            <p><a class="button button-secondary" href="{{ (site.GetPage "/resources/articles/getting-the-most-from-your-subscription").RelPermalink }}">Read the tips</a></p>
           </div>
         </section>
       </div>
