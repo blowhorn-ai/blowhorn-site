@@ -180,6 +180,11 @@ or wrangler will fail on the placeholder.
 
 ## Tests
 
+`python3 signup-worker/test_signup_lookup.py` verifies the signup query uses
+its `(email, kind)` lookup index for both topic shapes in local SQLite, and
+that the two partial uniqueness indexes still reject duplicate rows. The
+lookup index changes query planning only; submitting the form behaves the same.
+
 `node --test signup-worker/worker.test.mjs` (also run by the
 deploy workflow). The tests inject an in-memory fake for the six
 db methods, so no D1 instance is needed. Cloud is a mocked `fetch` with an
