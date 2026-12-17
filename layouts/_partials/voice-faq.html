@@ -126,7 +126,7 @@
 {{- else if eq . "shared-brand" }}
 <fieldset class="voice-faq-visual voice-scenarios">
   <legend>How does your team publish?</legend>
-  {{- $team := slice (dict "name" "You" "initial" "Y") (dict "name" "Teammate A" "initial" "A") (dict "name" "Teammate B" "initial" "B") }}
+  {{- $team := slice (dict "name" "You" "initial" "Y") (dict "name" "Member A" "initial" "A") (dict "name" "Member B" "initial" "B") }}
   {{- range $i, $choice := slice "Everyone publishes as the brand" "Everyone also publishes as themselves" }}
   <div class="voice-scenario">
     <input type="radio" name="voice-team" id="voice-team-{{ $i }}" aria-controls="voice-team-result-{{ $i }}"{{ if eq $i 0 }} checked{{ end }}>
