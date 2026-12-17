@@ -1165,7 +1165,8 @@ test('the deployed entry point forwards a support message with the runtime fetch
 // every migration applied.
 
 const ALL_MIGRATIONS = ['0001_init.sql', '0002_rate_limits_window_idx.sql', '0003_support_messages.sql',
-  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql'];
+  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql',
+  '0007_signups_email_kind_idx.sql'];
 
 function sqliteD1() {
   const sqlite = new DatabaseSync(':memory:');
@@ -1893,4 +1894,16 @@ test('the unsubscribe URL in the email works for GET and for the RFC 8058 one-cl
   assert.equal(oneClick.status, 200);
   assert.match(await oneClick.text(), /You are unsubscribed/);
   assert.ok(row.unsubscribed_at, 'the row is marked unsubscribed');
+});
+
+test('signup lookup and update use the (email, kind) index, not a table scan', () => {
+  const { sqlite } = sqliteD1();
+  for (const sql of [
+    'SELECT * FROM signups WHERE email = ?1 AND kind = ?2 AND topic IS ?3',
+    'UPDATE signups SET remark = ?1, source_page = ?2, unsubscribed_at = NULL WHERE email = ?3 AND kind = ?4 AND topic IS ?5',
+  ]) {
+    const plan = sqlite.prepare(`EXPLAIN QUERY PLAN ${sql}`).all().map((r) => r.detail).join(' | ');
+    assert.match(plan, /USING INDEX idx_signups_email_kind/, plan);
+  }
+  sqlite.close();
 });
