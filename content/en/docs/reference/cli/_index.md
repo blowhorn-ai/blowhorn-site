@@ -5,8 +5,14 @@ weight: 215
 ---
 
 
-Every command, the flags they share, and how a profile is resolved. Each command's flags and
-examples are on [its own page](#command-pages).
+The `blowhorn` command does in a terminal what the app does in its window: queue
+and publish posts, run and schedule activities, pause them, and read what
+happened. Use it for scripts, for scheduled work, or to let an AI agent give the
+orders. Setup adds it to your computer, and it uses the same account, profiles
+and Chrome mappings as the app. Start with `blowhorn --help`.
+
+This page covers every command, the flags they share, and how a profile is
+resolved. Each command's flags and examples are on [its own page](#command-pages).
 
 {{< major >}}Your agent gives the order. I carry it out. Once.{{< /major >}}
 

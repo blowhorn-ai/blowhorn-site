@@ -162,7 +162,7 @@ What each public command needs, and which engine answers it:
 | `auth sign-up` | - | - | - | - | yes | - | rust | no | hidden | - | yes |
 | `auth status` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
-| `chrome active-tab` | - | - | - | - | yes | - | rust | no | ro | - | yes |
+| `chrome active-tab` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `chrome attach-chrome` | - | - | - | - | - | - | rust | no | destructive | - | yes |
 | `chrome confirm` | - | - | yes | yes | yes | - | rust | yes | destructive | - | yes |
 | `chrome create-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
@@ -176,7 +176,7 @@ What each public command needs, and which engine answers it:
 | `chrome open-profile` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome profiles` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome remember` | - | - | - | - | - | - | rust | yes | write | - | yes |
-| `chrome spaces-setup` | - | - | yes | - | - | - | rust | no | write | - | yes |
+| `chrome spaces-setup` | - | - | yes | - | - | - | rust | yes | write | - | yes |
 | `chrome status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome suggest` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `chrome unmap` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
@@ -194,9 +194,9 @@ What each public command needs, and which engine answers it:
 | `content save` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
 | `desktop activity-kinds` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `desktop build` | - | - | - | - | - | - | rust | no | hidden | - | yes |
-| `desktop install` | - | - | - | - | - | - | rust | no | hidden | - | yes |
-| `desktop start` | - | - | - | - | - | - | rust | no | destructive | - | yes |
-| `desktop status` | - | - | - | - | - | - | rust | no | ro | - | yes |
+| `desktop install` | - | - | - | - | - | - | rust | yes | hidden | - | yes |
+| `desktop start` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `desktop status` | - | - | - | - | - | - | rust | yes | ro | - | yes |
 | `desktop update-channel` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `diagnostics bundle` | - | - | - | - | - | - | rust | yes | write | - | yes |
 | `diagnostics bundle-preview` | - | - | - | - | - | - | rust | yes | ro | - | yes |

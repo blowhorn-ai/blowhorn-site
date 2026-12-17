@@ -154,6 +154,9 @@ excluded one for that job only.
 Each job runs the same command you would type for that activity (`blowhorn report
 --profile all --platform all ...`), and its log, under `<log-dir>/scheduler/` as
 `schedule-activity<N>-<date>-<time>.log`, reads like that command's own output.
+A `follow` job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
+`Last Error`) when none of its profiles has one.
 `schedule get <N>` names the last run's log as `Last Log Path` on the computer
 that ran it, for about two weeks after the run. It is blank anywhere else, and
 once that log has been deleted. An older log is still in that folder.

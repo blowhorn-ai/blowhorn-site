@@ -120,8 +120,16 @@ and unknown fields are all refused with the reason named.
 
 The bookmarklet turns the page you are reading into a new content entry
 without retyping it. It holds no credential and reaches no account: it hands
-the page's address, title, and any selected text to the desktop app, which
-opens Activity › Upcoming on a new entry pre-filled from it.
+the page's address, title, any selected text, and the page's preview image
+(when the page names one) to the desktop app, which opens Activity › Upcoming
+on a new entry pre-filled from it. The preview image fills the entry's media
+link.
+
+With the Blowhorn Chrome extension installed you do not need the bookmarklet:
+on a site Blowhorn does not post to, the side panel opens on **Save to
+Blowhorn**, and right-clicking a page, a link, an image or selected text
+offers **Save to Blowhorn** too. See
+[Use the Chrome extension](/docs/reference/use-the-chrome-extension/).
 
 To install it, open **Settings › Setup** (or **Activity › Upcoming → from browser**) and
 drag the **Blowhorn: capture** link onto your Google Chrome bookmarks bar. The empty Activities
@@ -132,7 +140,7 @@ capture. If you would rather paste, choose **copy code**, add a bookmark in Goog
 or paste this:
 
 ```
-javascript:(function(w,d){var s=String((w.getSelection&&w.getSelection())||"").slice(0,4000);var u="blowhorn://content/new?url="+encodeURIComponent(String(w.location.href).slice(0,2048))+"&title="+encodeURIComponent(String(d.title||"").slice(0,300))+"&text="+encodeURIComponent(s);var left=false;function gone(){left=true}w.addEventListener("blur",gone);d.addEventListener("visibilitychange",gone);w.setTimeout(function(){w.removeEventListener("blur",gone);d.removeEventListener("visibilitychange",gone);if(left||d.visibilityState==="hidden"||(d.hasFocus&&!d.hasFocus()))return;var n=d.createElement("div");n.setAttribute("role","alert");n.textContent="Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.";n.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer";n.onclick=function(){n.parentNode&&n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&&n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)
+javascript:(function(w,d){var s=String((w.getSelection&&w.getSelection())||"").slice(0,4000);var u="blowhorn://content/new?url="+encodeURIComponent(String(w.location.href).slice(0,2048))+"&title="+encodeURIComponent(String(d.title||"").slice(0,300))+"&text="+encodeURIComponent(s);var m=d.querySelector&&d.querySelector('meta[property="og:image"]');if(m&&/^https?:/i.test(m.content||""))u+="&image="+encodeURIComponent(String(m.content).slice(0,2048));var left=false;function gone(){left=true}w.addEventListener("blur",gone);d.addEventListener("visibilitychange",gone);w.setTimeout(function(){w.removeEventListener("blur",gone);d.removeEventListener("visibilitychange",gone);if(left||d.visibilityState==="hidden"||(d.hasFocus&&!d.hasFocus()))return;var n=d.createElement("div");n.setAttribute("role","alert");n.textContent="Blowhorn did not open. Install or start the Blowhorn desktop app, then try the bookmarklet again.";n.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:10px 14px;background:#111;color:#f5f5f5;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid #444;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer";n.onclick=function(){n.parentNode&&n.parentNode.removeChild(n)};d.body.appendChild(n);w.setTimeout(function(){n.parentNode&&n.parentNode.removeChild(n)},8000);},2000);w.location.href=u;})(window,document)
 ```
 
 You choose what the link is for (**post the link**, **amplify it**,
