@@ -7,7 +7,7 @@
  * - results render in an inline box under the search field instead of a
  *   Bootstrap popover, because Bootstrap's JavaScript is not shipped
  *   (same reason). The index, the query, and the result entries are
- *   unchanged.
+ *   unchanged; loading and building the index waits for search use.
  */
 
 (function ($) {
@@ -15,6 +15,7 @@
 
   $(document).ready(function () {
     const $searchInput = $('.td-search input');
+    if (!$searchInput.length) return;
 
     //
     // Register handler
@@ -36,7 +37,9 @@
 
     // Dismiss results on Escape or click outside, and focus on '/'.
     $(document).on('keydown', (event) => {
-      if (event.key === 'Escape' && $('.td-offline-search-results').length) {
+      if (event.key === 'Escape' && ($('.td-offline-search-results').length || latestSearch)) {
+        clearTimeout(searchTimer);
+        latestSearch = null;
         $('.td-offline-search-results').remove();
         $searchInput.blur();
         return;
@@ -57,9 +60,11 @@
 
     $(document).on('click', (event) => {
       if (
-        $('.td-offline-search-results').length &&
+        ($('.td-offline-search-results').length || latestSearch) &&
         !$(event.target).closest('.td-offline-search-results, .td-search').length
       ) {
+        clearTimeout(searchTimer);
+        latestSearch = null;
         $('.td-offline-search-results').remove();
       }
     });
@@ -76,33 +81,41 @@
     let idx = null; // Lunr index
     const resultDetails = new Map(); // Will hold the data for the search results (titles and summaries)
 
-    // Set up for an Ajax call to request the JSON data file that is created by Hugo's build process
-    $.ajax($searchInput.data('offline-search-index-json-src')).then((data) => {
-      idx = lunr(function () {
-        this.ref('ref');
+    let indexRequest = null;
+    let latestSearch = null;
 
-        // If you added more searchable fields to the search index, list them here.
-        // Here you can specify searchable fields to the search index - e.g. individual toxonomies for you project
-        // With "boost" you can add weighting for specific (default weighting without boost: 1)
-        this.field('title', { boost: 5 });
-        this.field('categories', { boost: 3 });
-        this.field('tags', { boost: 3 });
-        // this.field('projects', { boost: 3 }); // example for an individual toxonomy called projects
-        this.field('description', { boost: 2 });
-        this.field('body');
+    const ensureIndex = () => {
+      if (indexRequest) return;
+      indexRequest = Promise.resolve($.ajax($searchInput.data('offline-search-index-json-src')))
+        .then((data) => {
+          idx = lunr(function () {
+            this.ref('ref');
 
-        data.forEach((doc) => {
-          this.add(doc);
+            // If you added more searchable fields to the search index, list them here.
+            // Here you can specify searchable fields to the search index - e.g. individual toxonomies for you project
+            // With "boost" you can add weighting for specific (default weighting without boost: 1)
+            this.field('title', { boost: 5 });
+            this.field('categories', { boost: 3 });
+            this.field('tags', { boost: 3 });
+            // this.field('projects', { boost: 3 }); // example for an individual toxonomy called projects
+            this.field('description', { boost: 2 });
+            this.field('body');
 
-          resultDetails.set(doc.ref, {
-            title: doc.title,
-            excerpt: doc.excerpt,
+            data.forEach((doc) => {
+              this.add(doc);
+
+              resultDetails.set(doc.ref, {
+                title: doc.title,
+                excerpt: doc.excerpt,
+              });
+            });
           });
+          if (latestSearch) render(latestSearch);
+        })
+        .catch(() => {
+          indexRequest = null;
         });
-      });
-
-      $searchInput.trigger('change');
-    });
+    };
 
     const render = ($targetSearchInput) => {
       //
@@ -115,12 +128,11 @@
       // Search
       //
 
-      if (idx === null) {
-        return;
-      }
-
       const searchQuery = $targetSearchInput.val();
-      if (searchQuery === '') {
+      latestSearch = searchQuery ? $targetSearchInput : null;
+      if (!searchQuery) return;
+      if (idx === null) {
+        ensureIndex();
         return;
       }
 
@@ -223,5 +235,11 @@
 
       $targetSearchInput.after($box);
     };
+
+    $searchInput.on('focus', (event) => {
+      ensureIndex();
+      const $target = $(event.target);
+      if ($target.val()) render($target);
+    });
   });
 })(jQuery);
