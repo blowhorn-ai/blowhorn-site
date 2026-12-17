@@ -40,7 +40,7 @@
       {{- range $pass := slice 1 2 }}
       {{- range $logos }}
       <li class="proof-ticker-item"{{ if eq $pass 2 }} aria-hidden="true"{{ end }}>
-        <img class="proof-ticker-logo" src="{{ .logo | relURL }}" alt="{{ if eq $pass 1 }}{{ .name }}{{ end }}" loading="lazy">
+        <img class="proof-ticker-logo" src="{{ .logo | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ if eq $pass 1 }}{{ .name }}{{ end }}" loading="lazy">
       </li>
       {{- end }}
       {{- end }}
