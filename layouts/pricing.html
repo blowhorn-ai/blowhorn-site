@@ -137,6 +137,9 @@
             <details class="card {{ partial "card-variant.html" (dict "i" $i "grid" "stack" "n" (len $qs) "variants" (slice "card-field" "card-plain")) }}">
               <summary>{{ .q }}</summary>
               <p>{{ .a }}</p>
+              {{- with .visual }}
+              {{- partial "voice-faq.html" . }}
+              {{- end }}
             </details>
             {{- end }}
           </div>
