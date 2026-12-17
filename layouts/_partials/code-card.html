@@ -23,11 +23,16 @@
 {{- end -}}
 {{- $label := index (dict "markdown" "Markdown" "json" "JSON" "bash" "Shell" "text" "Text" "toml" "TOML" "yaml" "YAML") $lang | default (upper $lang) -}}
 {{- $copy := ne .copy false -}}
+{{- /* The chip repeats the title ("JSON", "terminal", "output") unless the title
+  is a file name, so only a file name gets one. */ -}}
+{{- $isFile := findRE `^\S+\.[A-Za-z0-9]+$` $title -}}
 <figure class="term{{ if .prompt }} term-prompt{{ end }}{{ if not $copy }} term-output{{ end }}" data-lang="{{ $lang }}">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="term-title">{{ $title }}</span>
+    {{- if $isFile }}
     <span class="term-lang" aria-hidden="true">{{ $label }}</span>
+    {{- end }}
     {{- if $copy }}
     <button type="button" class="term-copy" aria-label="Copy {{ $title }} to clipboard" hidden>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
