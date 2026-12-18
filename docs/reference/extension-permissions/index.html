@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -744,19 +744,19 @@ other change happens in the Blowhorn app.</p>
 <h2 id="sites">Sites</h2><p>The extension runs content only on the sites Blowhorn acts on, and
 reads a workspace session only from its sign-in pages:</p>
 <ul>
-<li><code>x.com</code>, <code>twitter.com</code></li>
-<li><code>linkedin.com</code>, <code>www.linkedin.com</code></li>
-<li><code>reddit.com</code>, <code>www.reddit.com</code></li>
-<li><code>facebook.com</code>, <code>www.facebook.com</code></li>
-<li><code>news.ycombinator.com</code></li>
-<li><code>mentorship.lfx.linuxfoundation.org</code>, <code>sso.linuxfoundation.org</code></li>
-<li><code>*.slack.com</code></li>
+<li><code class="code-short">x.com</code>, <code class="code-short">twitter.com</code></li>
+<li><code class="code-short">linkedin.com</code>, <code class="code-short">www.linkedin.com</code></li>
+<li><code class="code-short">reddit.com</code>, <code class="code-short">www.reddit.com</code></li>
+<li><code class="code-short">facebook.com</code>, <code class="code-short">www.facebook.com</code></li>
+<li><code class="code-short">news.ycombinator.com</code></li>
+<li><code>mentorship.lfx.linuxfoundation.org</code>, <code class="code-short">sso.linuxfoundation.org</code></li>
+<li><code class="code-short">*.slack.com</code></li>
 </ul>
 <h3 id="sites-you-turn-on">Sites you turn on</h3><p>Some sites are not on the extension's list until you turn them on, one
 Chrome profile at a time, so adding one never asks everyone who already
 uses the extension to approve it:</p>
 <ul>
-<li><code>www.youtube.com</code>, <code>youtube.com</code>, <code>studio.youtube.com</code> (YouTube and
+<li><code class="code-short">www.youtube.com</code>, <code class="code-short">youtube.com</code>, <code class="code-short">studio.youtube.com</code> (YouTube and
 YouTube Studio)</li>
 </ul>
 <p>Chrome asks you, and only when you click <strong>Allow YouTube</strong> on the
@@ -767,9 +767,9 @@ YouTube action stops before it opens anything and says how to turn
 YouTube on. Once allowed, the extension treats those sites like the
 ones above: the same content script, in the tab it opened. You can take
 it back in Chrome at any time, under <strong>Site access</strong> on the Blowhorn
-extension's <strong>Details</strong> page in <code>chrome://extensions</code>. The extension then
+extension's <strong>Details</strong> page in <code class="code-short">chrome://extensions</code>. The extension then
 lets go of its tab on that site at once.</p>
-<p><code>tells.blowhorn.ai</code>, Blowhorn's own bot-detection page, is the one other
+<p><code class="code-short">tells.blowhorn.ai</code>, Blowhorn's own bot-detection page, is the one other
 page the extension will open, and only for <code>blowhorn diagnostics tells-run</code>.
 It adds no permission and no content script, so updating never asks you to
 approve anything new: the extension opens the tab and reads it through the
@@ -788,51 +788,51 @@ permission to ignore them.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>nativeMessaging</code></span></td>
+      <td><span class="table-key"><code class="code-short">nativeMessaging</code></span></td>
       <td class="table-desc">Talks to the Blowhorn app on this computer. Every action is a request from that app</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>alarms</code></span></td>
+      <td><span class="table-key"><code class="code-short">alarms</code></span></td>
       <td class="table-desc">A one-minute alarm re-opens the connection to the app after Chrome suspends the worker, so a scheduled run finds the extension ready</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>tabs</code></span></td>
+      <td><span class="table-key"><code class="code-short">tabs</code></span></td>
       <td class="table-desc">Opens one background tab on a supported site, or reuses the one it opened earlier in the same run, so the action runs where you are signed in, and closes that tab when the run ends (once you leave it, if you are looking at it). With <a href="/docs/reference/chrome/#extension-mode-classic-or-background">where Blowhorn works</a> set to its own window, that tab lives in one window the extension opens mostly behind yours without focus, at the size of the window you used last with an edge showing to its right, and closes that window when a run ends, unless you put a tab of your own in it (Chrome's windows API needs no permission of its own). It looks only among tabs on the sites above, only to find its own, and never navigates, drives or closes any other tab, except the one below. It also reads each tab's address, on your computer, to set that tab's toolbar icon and tooltip (a teal dot and &quot;ready on LinkedIn&quot; on a site Blowhorn works on), and the side panel reads the address of the tab you are on to offer what fits the page. <strong>Save to Blowhorn</strong> opens one tab, the extension's own page that hands the draft to the Blowhorn app</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>tabGroups</code></span></td>
+      <td><span class="table-key"><code class="code-short">tabGroups</code></span></td>
       <td class="table-desc">In both <a href="/docs/reference/chrome/#extension-mode-classic-or-background">classic and background mode</a>, puts the tab it opened in a tab group named Blowhorn, right after the tab you were on (or in its own window), collapsed by default, so you can see which tab the app is driving and get back to yours. The group is a label: it never moves, selects or closes your other tabs, and a Chrome that cannot group still gets the tab. A screenshot is taken through the debugger and does not select the tab. Nothing brings the tab or the window forward unless you click <strong>Take over</strong> in the side panel; when Blowhorn needs you it renames the group &quot;Blowhorn needs you&quot;, turns it yellow and opens it, shows <strong>!</strong> on the toolbar button, posts a notification when &quot;Tell me when something needs me&quot; is on in Posture, under Protection, then waits for you to click the tab</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>cookies</code></span></td>
+      <td><span class="table-key"><code class="code-short">cookies</code></span></td>
       <td class="table-desc">Reads cookies on the supported sites only when the app asks, to reuse a sign-in you already have. A cookie goes to the local app; the one the app keeps beyond your computer is your Slack workspace session, kept in your account as that profile's Slack credential</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>debugger</code></span></td>
+      <td><span class="table-key"><code class="code-short">debugger</code></span></td>
       <td class="table-desc">Delivers your queued clicks, key presses and typing as real input in <a href="/docs/reference/chrome/#extension-mode-classic-or-background">background mode</a> (in classic mode most of them go through the extension's own script on the page), watches the page's own requests to tell when an action finished, and takes a screenshot when the app asks for one. Attached only to the tab the extension opened, and only while that tab is on one of the sites above: if the tab goes anywhere else (a redirect, a sign-in through another site, you browsing in it) the extension lets go of it at once, and attaches again only at the run's next action that needs it once the tab is back on one of those sites (never while you have paused, taken over or stopped it). It attaches only while a run is acting, never for a setup step, a health check or a session check, and never while a run only opens and reads a page: right before the run's first action that needs it, in either mode. It stays attached, once, until the run ends (even a run that stopped without ending cleanly; an X or Reddit post run lets go right after publishing its last post), you pause or take over the run, or 90 seconds pass with nothing to do. Chrome shows its debugging bar while it is attached; pressing Cancel on that bar during a run pauses it and asks in the side panel whether to keep Blowhorn working or stop, and opening developer tools on the tab or closing the tab stops the extension using the debugger until the next run</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>storage</code></span></td>
-      <td class="table-desc">Keeps the pairing token <code>blowhorn chrome map</code> hands it in this Chrome profile, which tells the app which Chrome profile the extension is in so a run for another Blowhorn profile is refused before it does anything. It also keeps, in session storage that Chrome clears when it closes, the id of the tab and tab group the extension opened (and of its own window, when it works in one) whether the current run is a check or an activity, and whether the debugger was taken away from that tab, so if Chrome restarts the extension's worker it reuses that tab instead of opening another one, and it does not attach the debugger again after it was taken away until the run ends. Nothing leaves your computer. Chrome shows no warning for this permission</td>
+      <td><span class="table-key"><code class="code-short">storage</code></span></td>
+      <td class="table-desc">Keeps the pairing token <code class="code-short">blowhorn chrome map</code> hands it in this Chrome profile, which tells the app which Chrome profile the extension is in so a run for another Blowhorn profile is refused before it does anything. It also keeps, in session storage that Chrome clears when it closes, the id of the tab and tab group the extension opened (and of its own window, when it works in one) whether the current run is a check or an activity, and whether the debugger was taken away from that tab, so if Chrome restarts the extension's worker it reuses that tab instead of opening another one, and it does not attach the debugger again after it was taken away until the run ends. Nothing leaves your computer. Chrome shows no warning for this permission</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>sidePanel</code></span></td>
+      <td><span class="table-key"><code class="code-short">sidePanel</code></span></td>
       <td class="table-desc">Shows the Blowhorn side panel when you click the toolbar button: this profile's setup status, the task a run is doing, its steps and the Blowhorn tab's address, with Stop, Pause / Resume and Take over / Give back. The panel is part of Chrome, not of any page: nothing is added to the sites Blowhorn acts on. Take over brings the Blowhorn tab and its window to the front only when you click it. On a site Blowhorn has no activity for, the panel offers <strong>Save to Blowhorn</strong>, a draft from the page's link, the text you selected and its images, which goes only to the Blowhorn app on your computer and only when you choose <strong>Save draft</strong>. Chrome shows no warning for this permission (<a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run</a>)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>scripting</code></span></td>
+      <td><span class="table-key"><code class="code-short">scripting</code></span></td>
       <td class="table-desc">Runs the extension's own script on a <a href="/docs/reference/extension-permissions/#sites-you-turn-on">site you turned on</a>, once you turn it on, and stops when you turn it off. It is the same script as on the sites above. Its one other use is <strong>Save to Blowhorn</strong>: on a tab you opened the side panel on with the toolbar button, it reads the text you selected, the page's preview image address and the addresses of its larger images, once, and changes nothing on the page. Chrome shows no warning for this permission</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>activeTab</code></span></td>
+      <td><span class="table-key"><code class="code-short">activeTab</code></span></td>
       <td class="table-desc">Lets <strong>Save to Blowhorn</strong> read the tab you are on, and only that tab, after you click the toolbar button or the right-click menu. It grants nothing on any other tab and ends when you leave the page. Chrome shows no warning for this permission</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>contextMenus</code></span></td>
+      <td><span class="table-key"><code class="code-short">contextMenus</code></span></td>
       <td class="table-desc">Adds one item, <strong>Save to Blowhorn</strong>, to the right-click menu on web pages, links, images and selected text. Choosing it sends what you clicked to the Blowhorn app's New activity as a draft. Chrome shows no warning for this permission</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>downloads</code></span></td>
+      <td><span class="table-key"><code class="code-short">downloads</code></span></td>
       <td class="table-desc">Catches the one export you asked for (an analytics or connections export) for the app, then cancels and clears it. A finished file stays where it is; the extension never starts a download on its own</td>
     </tr>
   </tbody>

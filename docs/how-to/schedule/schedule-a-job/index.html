@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -743,7 +743,7 @@ app</a>.)</p>
 those choices do not cover. A command that only runs in one place, such as accept on
 LinkedIn, can only be saved for that place. One you saved on &quot;all&quot; before keeps running
 there. When you edit it, the editor picks that place for you and says so, and saving
-stores it. <code>blowhorn schedule save</code> does the same when your change names no platform,
+stores it. <code class="code-short">blowhorn schedule save</code> does the same when your change names no platform,
 and prints one line saying it did.</p>
 <p>Before you save it, <strong>Dry fire</strong> in the editor rehearses the routine as you have it and
 stops before acting, so nothing is sent or changed.</p>
@@ -813,7 +813,7 @@ time. The pill beside its title puts it <strong>On hold</strong> or back <strong
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Seed an empty schedule with the starter set. It refuses a schedule that already
-holds activities unless you pass <code>--replace</code>, which deletes them all first:</p>
+holds activities unless you pass <code class="code-short">--replace</code>, which deletes them all first:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -844,8 +844,8 @@ holds activities unless you pass <code>--replace</code>, which deletes them all 
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule trigger-now <span class="m">4</span> --ignore-risk</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>trigger-now</code> names a Risk Profile hold, including while the profile is warming
-up, and does not run until you confirm or pass <code>--ignore-risk</code>. A limit the
+<p><code class="code-short">trigger-now</code> names a Risk Profile hold, including while the profile is warming
+up, and does not run until you confirm or pass <code class="code-short">--ignore-risk</code>. A limit the
 platform publishes still applies.</p>
 <p>Read or write a single activity. Activity numbers are stable: they are assigned when a
 activity is created and never reused, so a number you noted keeps meaning the same
@@ -865,14 +865,14 @@ activity:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule delete <span class="m">4</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>save</code> and <code>delete</code> accept the fingerprint <code>schedule get</code> returns, and refuse
+<p><code class="code-short">save</code> and <code class="code-short">delete</code> accept the fingerprint <code class="code-short">schedule get</code> returns, and refuse
 a stale edit rather than writing over someone else's change.</p>
-<p>To move a job, change its <code>Run At</code>. Its next run moves with it unless the same
-payload sets <code>Next Run At</code> itself.</p>
-<p>An activity that has completed or given up has no next run in <code>schedule list</code>.
-Giving it a new time - a <code>Run At</code> that changes, or a <code>Next Run At</code> - runs it
-again: the same write sets its <code>Status</code> back to <code>scheduled</code> and its <code>Retry Count</code> to 0, so it gets its full <code>Max Retries</code> again, and keeps its <code>Last Run At</code>, <code>Last Error</code> and <code>Last Log Path</code>. Raising <code>Max Retries</code> alone does not run
-it again, and a payload that sets <code>Status</code> itself decides the status instead.</p>
+<p>To move a job, change its <code class="code-short">Run At</code>. Its next run moves with it unless the same
+payload sets <code class="code-short">Next Run At</code> itself.</p>
+<p>An activity that has completed or given up has no next run in <code class="code-short">schedule list</code>.
+Giving it a new time - a <code class="code-short">Run At</code> that changes, or a <code class="code-short">Next Run At</code> - runs it
+again: the same write sets its <code class="code-short">Status</code> back to <code class="code-short">scheduled</code> and its <code class="code-short">Retry Count</code> to 0, so it gets its full <code class="code-short">Max Retries</code> again, and keeps its <code class="code-short">Last Run At</code>, <code class="code-short">Last Error</code> and <code class="code-short">Last Log Path</code>. Raising <code class="code-short">Max Retries</code> alone does not run
+it again, and a payload that sets <code class="code-short">Status</code> itself decides the status instead.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -887,24 +887,24 @@ it again, and a payload that sets <code>Status</code> itself decides the status 
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <h2 id="what-a-job-can-run">What a job can run</h2><p>A job runs one Blowhorn command with its own profiles, platforms and
-parameters. <code>post</code>, <code>comment</code>, <code>follow</code>, <code>accept</code>, <code>withdraw</code>, <code>analytics</code>,
-<code>report</code> and <code>watch</code> are schedulable. <code>find</code> is not:
-it prints search results and changes nothing. A scheduled <code>watch</code> keeps what
+parameters. <code class="code-short">post</code>, <code class="code-short">comment</code>, <code class="code-short">follow</code>, <code class="code-short">accept</code>, <code class="code-short">withdraw</code>, <code class="code-short">analytics</code>,
+<code class="code-short">report</code> and <code class="code-short">watch</code> are schedulable. <code class="code-short">find</code> is not:
+it prints search results and changes nothing. A scheduled <code class="code-short">watch</code> keeps what
 each run finds and lists only what is new: see
 <a href="/docs/how-to/grow/watch-keywords/">Watch keywords</a>.</p>
-<p><code>Recurrence</code> takes <code>once</code>, <code>hourly</code>, <code>daily</code>, <code>weekly</code>, <code>monthly</code>, or
-<code>every:&lt;minutes&gt;</code> for a minute count. A job whose profile is <code>all</code> runs for
+<p><code class="code-short">Recurrence</code> takes <code class="code-short">once</code>, <code class="code-short">hourly</code>, <code class="code-short">daily</code>, <code class="code-short">weekly</code>, <code class="code-short">monthly</code>, or
+<code class="code-short">every:&lt;minutes&gt;</code> for a minute count. A job whose profile is <code class="code-short">all</code> runs for
 every profile except the excluded ones; name a profile in the activity to include an
 excluded one for that job only.</p>
 <p>Each job runs the same command you would type for that activity (<code>blowhorn report --profile all --platform all ...</code>), and its log, under <code>&lt;log-dir&gt;/scheduler/</code> as
 <code>schedule-activity&lt;N&gt;-&lt;date&gt;-&lt;time&gt;.log</code>, reads like that command's own output.
-A <code>follow</code> job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
+A <code class="code-short">follow</code> job on every platform is the one exception: that line cannot be typed by hand, so the job runs Bluesky,
 GitHub and X in turn, each for the profiles that have an account there, and fails with the reason in its log (and as
-<code>Last Error</code>) when none of its profiles has one.
-<code>schedule get &lt;N&gt;</code> names the last run's log as <code>Last Log Path</code> on the computer
+<code class="code-short">Last Error</code>) when none of its profiles has one.
+<code class="code-short">schedule get &lt;N&gt;</code> names the last run's log as <code class="code-short">Last Log Path</code> on the computer
 that ran it, for about two weeks after the run. It is blank anywhere else, and
 once that log has been deleted. An older log is still in that folder.
-Each pass also records its heartbeat so <code>blowhorn schedule status</code> can report
+Each pass also records its heartbeat so <code class="code-short">blowhorn schedule status</code> can report
 it, and appends one line per pass to the run ledger. When the pass cannot reach your account it claims nothing,
 exits 3, and says so in one line.</p>
 <p>One activity can run under its own rules of engagement while the rest run under the

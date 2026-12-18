@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -762,16 +762,16 @@ command line. Both send under your captured session, with no app attached.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform slack --profile company --target <span class="s2">&#34;#announcements&#34;</span> --message <span class="s2">&#34;Maintenance is complete&#34;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--target</code> takes <code>#channel</code>, <code>@user</code>, a Slack channel link, or a Slack
+<p><code class="code-short">--target</code> takes <code class="code-short">#channel</code>, <code class="code-short">@user</code>, a Slack channel link, or a Slack
 message link (a thread reply). For a one-off message anything else is
 refused, never sent somewhere you did not name. Give a link when the profile's credentials
 are per workspace, so Blowhorn knows which workspace to send with.
-<code>--target</code> without <code>--message</code> is not a one-off message: it redirects the
+<code class="code-short">--target</code> without <code class="code-short">--message</code> is not a one-off message: it redirects the
 queued Slack activities for that run.</p>
 <p>Nothing is written back, so running the command twice sends the message
 twice.</p>
-<h2 id="send-as-an-agent-exactly-once">Send as an agent, exactly once</h2><p><code>blowhorn slack send</code> is the same one-off send built for an agent: a dry run
-unless <code>--confirm</code>, <code>--json</code> output, and each message sent at most once. Name
+<h2 id="send-as-an-agent-exactly-once">Send as an agent, exactly once</h2><p><code class="code-short">blowhorn slack send</code> is the same one-off send built for an agent: a dry run
+unless <code class="code-short">--confirm</code>, <code class="code-short">--json</code> output, and each message sent at most once. Name
 several profiles to send the same reply as each of them, one after another:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -790,12 +790,12 @@ several profiles to send the same reply as each of them, one after another:</p>
 refusal for one never stops the others. On the cloud store backend a
 confirmed send is refused before anything is posted: Blowhorn cannot yet
 record a sent Slack message on that backend. A confirmed send waits a random
-interval (scaled by <code>--pace</code>) after the one before it. If the store becomes
+interval (scaled by <code class="code-short">--pace</code>) after the one before it. If the store becomes
 unavailable partway through, the command stops there, still reports what was
-already sent, and lists the remaining profiles as <code>store_unavailable</code>. The
+already sent, and lists the remaining profiles as <code class="code-short">store_unavailable</code>. The
 command exits 0 only when every profile succeeded. See the <a href="/docs/reference/cli/">CLI reference</a>.</p>
-<h2 id="edit-delete-or-react">Edit, delete or react</h2><p>Fix or take back a message you sent with <code>blowhorn slack send</code>, or react to
-any message. Each is a dry run until <code>--confirm</code>:</p>
+<h2 id="edit-delete-or-react">Edit, delete or react</h2><p>Fix or take back a message you sent with <code class="code-short">blowhorn slack send</code>, or react to
+any message. Each is a dry run until <code class="code-short">--confirm</code>:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -812,26 +812,26 @@ any message. Each is a dry run until <code>--confirm</code>:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Edit and delete work only on a message that profile sent through
-<code>blowhorn slack send</code>; anything else is refused as <code>not_sent_by_profile</code>,
+<code class="code-short">blowhorn slack send</code>; anything else is refused as <code class="code-short">not_sent_by_profile</code>,
 even when your session could delete it in Slack. A successful delete marks
 the send ledger entry deleted: deleting again answers locally as already
-deleted, and editing a deleted message is refused as <code>already_deleted</code>,
+deleted, and editing a deleted message is refused as <code class="code-short">already_deleted</code>,
 both without calling Slack.</p>
 <p>Before a confirmed send, edit, delete or reaction, Blowhorn asks Slack who
 your credential signs in as. If that is not the Slack member your profile's
-account records, it stops with <code>wrong_account</code> and sends nothing. That
+account records, it stops with <code class="code-short">wrong_account</code> and sends nothing. That
 happens when the session you captured belongs to someone else, for example
 after you signed in to Slack as another person in the Chrome profile you
 captured it from. Capture the right session again with
 <code>blowhorn profile auth --platform slack</code>, then run the command again.</p>
 <p>It also checks that the credential signs in to the workspace your profile's
 account is in. If it signs in to another workspace, it stops with
-<code>wrong_workspace</code> and sends nothing: Blowhorn writes only to the workspace
+<code class="code-short">wrong_workspace</code> and sends nothing: Blowhorn writes only to the workspace
 the account records. If that workspace is the one you meant, capture its
 session again with <code>blowhorn profile auth --platform slack --workspace &lt;workspace&gt;</code>.</p>
-<h2 id="send-the-queued-activities">Send the queued activities</h2><p>Queue activities with <code>Platform</code> set to Slack. Put where each message goes in
-<code>Amplify</code> (<code>#channel</code>, <code>@user</code>, or a Slack channel or message link), or a
-Slack message link in <code>Comment on</code> for a thread reply. <code>Destination</code> only
+<h2 id="send-the-queued-activities">Send the queued activities</h2><p>Queue activities with <code class="code-short">Platform</code> set to Slack. Put where each message goes in
+<code class="code-short">Amplify</code> (<code class="code-short">#channel</code>, <code class="code-short">@user</code>, or a Slack channel or message link), or a
+Slack message link in <code class="code-short">Comment on</code> for a thread reply. <code class="code-short">Destination</code> only
 picks the workspace whose credentials send. Then run:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -846,19 +846,19 @@ picks the workspace whose credentials send. Then run:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform slack --profile company</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>An activity with no target in <code>Amplify</code> or <code>Comment on</code> goes to <code>#general</code>, and
-so does one whose target Blowhorn cannot read, such as <code>announcements</code>
-without the <code>#</code>. Preview with <code>--dry-run</code> first.</p>
-<p><code>--target</code> on that run sends the queued activities to that destination instead
+<p>An activity with no target in <code class="code-short">Amplify</code> or <code class="code-short">Comment on</code> goes to <code class="code-short">#general</code>, and
+so does one whose target Blowhorn cannot read, such as <code class="code-short">announcements</code>
+without the <code class="code-short">#</code>. Preview with <code class="code-short">--dry-run</code> first.</p>
+<p><code class="code-short">--target</code> on that run sends the queued activities to that destination instead
 of their own. Unlike a one-off message, it is not checked: a value it
-cannot read sends every queued activity to <code>#general</code>.</p>
-<h2 id="pick-which-credential-sends">Pick which credential sends</h2><p><code>--slack-auth</code> names which Slack credential may send for one run:
-<code>session</code> (your captured signed-in session), <code>user-token</code>, or
-<code>bot-token</code>, or a comma-delimited list of them.</p>
+cannot read sends every queued activity to <code class="code-short">#general</code>.</p>
+<h2 id="pick-which-credential-sends">Pick which credential sends</h2><p><code class="code-short">--slack-auth</code> names which Slack credential may send for one run:
+<code class="code-short">session</code> (your captured signed-in session), <code class="code-short">user-token</code>, or
+<code class="code-short">bot-token</code>, or a comma-delimited list of them.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/platform-accounts/">Sign a profile in to each platform</a> -
 capturing the session each message sends with.</li>
-<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code>blowhorn post</code> in general.</li>
+<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code class="code-short">blowhorn post</code> in general.</li>
 <li><a href="/docs/how-to/publish/manage-the-content-worksheet/">Manage the content queue</a> - queueing
 the activities a run reads.</li>
 </ul>

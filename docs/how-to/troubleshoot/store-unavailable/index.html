@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,9 +732,9 @@
 when it cannot use the account. Your profiles, content items, schedules and run
 history live in your account, not on this computer, so there is no local copy
 to fall back to. A tick in that state claims nothing and runs nothing, but still
-writes its heartbeat, so <code>blowhorn schedule status</code> keeps answering with your
+writes its heartbeat, so <code class="code-short">blowhorn schedule status</code> keeps answering with your
 account as the last tick saw it.</p>
-<h2 id="check-the-connection">Check the connection</h2><p>Ask now. <code>schedule status</code> never asks, because the app polls it every 15
+<h2 id="check-the-connection">Check the connection</h2><p>Ask now. <code class="code-short">schedule status</code> never asks, because the app polls it every 15
 seconds:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -749,37 +749,37 @@ seconds:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn store</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Its <code>cloud</code> line either says <code>Connected to Blowhorn.</code> and the command exits 0,
+<p>Its <code class="code-short">cloud</code> line either says <code class="code-short">Connected to Blowhorn.</code> and the command exits 0,
 or names the cause and the command exits 3. Find that sentence below.</p>
 <h2 id="fix-the-cause">Fix the cause</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
   <thead>
     <tr>
-      <th scope="col"><span class="table-key"><code>blowhorn store</code> says</span></th>
+      <th scope="col"><span class="table-key"><code class="code-short">blowhorn store</code> says</span></th>
       <th scope="col" class="table-desc">Do this</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><span class="table-key"><code>Not signed in to Blowhorn. Sign in to continue.</code></span></td>
-      <td class="table-desc">Run <code>blowhorn auth login</code>, or sign in from the app.</td>
+      <td class="table-desc">Run <code class="code-short">blowhorn auth login</code>, or sign in from the app.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>Blowhorn refused the sign-in. Sign in again to continue.</code></span></td>
-      <td class="table-desc">Your sign-in expired or was revoked. Run <code>blowhorn auth login</code> again.</td>
+      <td class="table-desc">Your sign-in expired or was revoked. Run <code class="code-short">blowhorn auth login</code> again.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>Your Blowhorn account is not a member of the selected organization.</code></span></td>
       <td class="table-desc">Sign in with the account that belongs to the organization, or run <code>blowhorn auth switch-organization</code> to pick one of yours.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>Update Blowhorn ...</code> or <code>Blowhorn's server speaks contract ...</code></span></td>
+      <td><span class="table-key"><code class="code-short">Update Blowhorn ...</code> or <code>Blowhorn's server speaks contract ...</code></span></td>
       <td class="table-desc">This build is too old for the server. <a href="/docs/how-to/manage/update-blowhorn/">Update Blowhorn</a>.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>Blowhorn is unreachable.</code> or <code>Blowhorn answered HTTP ...</code></span></td>
-      <td class="table-desc">Check this computer's network, then run <code>blowhorn store</code> again until it answers.</td>
+      <td><span class="table-key"><code class="code-short">Blowhorn is unreachable.</code> or <code>Blowhorn answered HTTP ...</code></span></td>
+      <td class="table-desc">Check this computer's network, then run <code class="code-short">blowhorn store</code> again until it answers.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>This Blowhorn server does not serve the store routes yet.</code></span></td>
@@ -788,11 +788,11 @@ or names the cause and the command exits 3. Find that sentence below.</p>
   </tbody>
 </table>
 </div>
-<p>Once <code>blowhorn store</code> answers, ticks resume claiming on their next pass. Due
+<p>Once <code class="code-short">blowhorn store</code> answers, ticks resume claiming on their next pass. Due
 times carried forward while your account was out of reach, so a recurring
 activity runs once, not once per missed interval.</p>
 <p>Blowhorn no longer offers a local or self-hosted store. Settings for one left
-in <code>.blowhorn.yaml</code> or <code>~/.config/blowhorn/store.yaml</code> by an older version are
+in <code class="code-short">.blowhorn.yaml</code> or <code>~/.config/blowhorn/store.yaml</code> by an older version are
 not read, and nothing stored there is brought into your account.</p>
 <h2 id="when-blowhorn-asks-you-to-slow-down">When Blowhorn asks you to slow down</h2><p>Blowhorn limits how many requests each account makes per minute. Over
 that rate it asks for a pause instead of answering. Your account is not down.

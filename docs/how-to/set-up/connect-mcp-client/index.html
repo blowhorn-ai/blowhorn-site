@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -757,7 +757,7 @@
   </ul>
 </div>
 </details><p>Connect an MCP client to Blowhorn's hosted MCP server at
-<code>https://mcp.blowhorn.ai</code>. <code>https://mcp.blowhorn.ai/mcp</code> still works for
+<code class="code-short">https://mcp.blowhorn.ai</code>. <code>https://mcp.blowhorn.ai/mcp</code> still works for
 setups saved before December 2026, with its own metadata at
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp</code>. The
 server is Streamable HTTP. Cloud 1.0.416 and later serve 37 tools: 27
@@ -768,16 +768,16 @@ activity and plan. The writes save, change or retract content items,
 upload an image or video through your Google Drive, create or change
 schedules, and pause or stop an organization's scheduled work. The
 <a href="/docs/reference/mcp-server/#the-hosted-gateway">MCP server reference</a>
-lists every tool with the scope it needs; <code>tools/list</code> shows the
+lists every tool with the scope it needs; <code class="code-short">tools/list</code> shows the
 current set. The server also serves the resource
-<code>cloud://account/context</code> and two prompts, <code>draft-posts</code> and
-<code>weekly-results</code>, and no sampling. Where a tool needs an organization,
-pass it as the <code>organizationId</code> argument.</p>
+<code class="code-short">cloud://account/context</code> and two prompts, <code class="code-short">draft-posts</code> and
+<code class="code-short">weekly-results</code>, and no sampling. Where a tool needs an organization,
+pass it as the <code class="code-short">organizationId</code> argument.</p>
 <p>Each tool needs its own scope, and the client asks for the scopes when
-you sign in: the content and media writes need <code>content:write</code>, the
-schedule writes <code>schedule:write</code>, and the organization pause and stop
-<code>controls:write</code>. An item the assistant writes stays a draft unless it
-is marked ready (<code>data.approved</code> true), and the assistant cannot
+you sign in: the content and media writes need <code class="code-short">content:write</code>, the
+schedule writes <code class="code-short">schedule:write</code>, and the organization pause and stop
+<code class="code-short">controls:write</code>. An item the assistant writes stays a draft unless it
+is marked ready (<code class="code-short">data.approved</code> true), and the assistant cannot
 approve. Approval before publishing is a plan entitlement no plan
 includes yet (<a href="https://blowhorn.ai/pricing">Pricing</a>), so a ready item
 is not held and your desktop app posts it on your own schedule.</p>
@@ -785,11 +785,11 @@ is not held and your desktop app posts it on your own schedule.</p>
 (<a href="/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>).
 No hosted tool publishes, approves, runs anything on demand or reads a
 secret. Have the assistant show you a draft before it writes. Send the
-<code>idempotencyKey</code> argument on <code>insertContentItem</code>, and
-<code>expectedFingerprint</code> from the latest read on an update.</p>
+<code class="code-short">idempotencyKey</code> argument on <code class="code-short">insertContentItem</code>, and
+<code class="code-short">expectedFingerprint</code> from the latest read on an update.</p>
 <p>Sign in with OAuth when the client can. A client that supports MCP
 OAuth 2.1 needs only the URL. Dynamic client registration and PKCE are
-on. The resource is <code>https://mcp.blowhorn.ai</code>. The authorization
+on. The resource is <code class="code-short">https://mcp.blowhorn.ai</code>. The authorization
 server is the one advertised in
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource</code>. A
 client that cannot finish that sign-in sends a Blowhorn API token as
@@ -843,7 +843,7 @@ queue</a> first.</p>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Replace <code>&lt;token&gt;</code> with the token from
+<p>Replace <code class="code-short">&lt;token&gt;</code> with the token from
 <a href="/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Restart the
 client after you save the config. Most clients only pick up a new
 server on restart.</p>
@@ -879,9 +879,9 @@ the header.</p>
 </span></span></span><span class="line"><span class="cl">  --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Check it with <code>claude mcp list</code>.</p>
+<p>Check it with <code class="code-short">claude mcp list</code>.</p>
 <h3 id="chatgpt">ChatGPT</h3><p>ChatGPT on the web connects only to remote servers. Add a custom
-connector with the URL <code>https://mcp.blowhorn.ai</code>. Sign in with
+connector with the URL <code class="code-short">https://mcp.blowhorn.ai</code>. Sign in with
 OAuth if ChatGPT offers it. Otherwise send the Bearer token where it
 asks for an authorization header.</p>
 <h3 id="openai-codex-cli">OpenAI Codex CLI</h3><figure class="term term-prompt" data-lang="bash">
@@ -899,7 +899,7 @@ asks for an authorization header.</p>
 </figure>
 <p>If the CLI asks for a bearer token, give it the Blowhorn API token.</p>
 <h3 id="cursor">Cursor</h3><p>In <strong>Settings</strong>, then <strong>MCP</strong>, add a server with the URL
-<code>https://mcp.blowhorn.ai</code>. Or write <code>.cursor/mcp.json</code>:</p>
+<code class="code-short">https://mcp.blowhorn.ai</code>. Or write <code class="code-short">.cursor/mcp.json</code>:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -918,9 +918,9 @@ asks for an authorization header.</p>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Add the <code>headers</code> object from above when Cursor does not complete
+<p>Add the <code class="code-short">headers</code> object from above when Cursor does not complete
 OAuth sign-in.</p>
-<h3 id="vs-code-with-github-copilot">VS Code with GitHub Copilot</h3><p>In <code>.vscode/mcp.json</code>:</p>
+<h3 id="vs-code-with-github-copilot">VS Code with GitHub Copilot</h3><p>In <code class="code-short">.vscode/mcp.json</code>:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -956,7 +956,7 @@ does not complete. For GitHub Copilot in the terminal, see
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>copilot mcp add --transport http blowhorn https://mcp.blowhorn.ai</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Check it with <code>copilot mcp list</code>, and see its details with
+<p>Check it with <code class="code-short">copilot mcp list</code>, and see its details with
 <code>copilot mcp get blowhorn --json</code>. Remove it with
 <code>copilot mcp remove blowhorn</code>.</p>
 <p>If sign-in does not complete, add the header:</p>
@@ -974,7 +974,7 @@ does not complete. For GitHub Copilot in the terminal, see
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The add command writes the user config at <code>~/.copilot/mcp-config.json</code>.
-For one workspace instead, write <code>.mcp.json</code> or <code>.github/mcp.json</code> in
+For one workspace instead, write <code class="code-short">.mcp.json</code> or <code class="code-short">.github/mcp.json</code> in
 the workspace:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
@@ -995,7 +995,7 @@ the workspace:</p>
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h3 id="windsurf-devin-desktop">Windsurf (Devin Desktop)</h3><p>Add an MCP server with the URL <code>https://mcp.blowhorn.ai</code>. Use the
+<h3 id="windsurf-devin-desktop">Windsurf (Devin Desktop)</h3><p>Add an MCP server with the URL <code class="code-short">https://mcp.blowhorn.ai</code>. Use the
 same JSON entry as <a href="/docs/how-to/set-up/connect-mcp-client/#the-server-url">The server URL</a>, including the
 Bearer header when Windsurf does not finish OAuth.</p>
 <h3 id="gemini-cli">Gemini CLI</h3><figure class="term term-prompt" data-lang="bash">
@@ -1014,20 +1014,20 @@ Bearer header when Windsurf does not finish OAuth.</p>
 <p>If it cannot finish OAuth, pass the Bearer header the same way Claude
 Code does.</p>
 <h3 id="zed">Zed</h3><p>In Zed's settings, add an MCP server whose URL is
-<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Zed does not
+<code class="code-short">https://mcp.blowhorn.ai</code>. Add the Bearer header when Zed does not
 finish OAuth.</p>
 <h3 id="cline">Cline</h3><p>In Cline's MCP settings, set the server URL to
-<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Cline does
+<code class="code-short">https://mcp.blowhorn.ai</code>. Add the Bearer header when Cline does
 not finish OAuth.</p>
 <h3 id="goose">Goose</h3><p>Add an extension of type <strong>streamable HTTP</strong> with the URI
-<code>https://mcp.blowhorn.ai</code>. Add the Bearer header when Goose does
+<code class="code-short">https://mcp.blowhorn.ai</code>. Add the Bearer header when Goose does
 not finish OAuth.</p>
 <h3 id="muse">Muse</h3><p>A listing in Muse's connector directory is planned, and Blowhorn is not
 listed there yet. Until then, add it as a custom connector. These steps
 were checked in the Muse app 15.1 on macOS:</p>
 <ol>
 <li>In a Muse chat, ask Muse to add a custom MCP connector with the URL
-<code>https://mcp.blowhorn.ai</code>. Settings, Connectors has no add button for
+<code class="code-short">https://mcp.blowhorn.ai</code>. Settings, Connectors has no add button for
 a custom connector, so the chat is where you add it.</li>
 <li>Choose <strong>Connect</strong> on the connector card Muse shows.</li>
 <li>Your browser opens the Blowhorn sign-in. Sign in with your Blowhorn
@@ -1073,7 +1073,7 @@ the URL alone, add the server with no header:</p>
 </span></span></span><span class="line"><span class="cl">  --header <span class="s2">&#34;Authorization: Bearer &lt;token&gt;&#34;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Check it with <code>grok mcp list</code>.
+<p>Check it with <code class="code-short">grok mcp list</code>.
 <a href="https://docs.x.ai/build/features/mcp-servers">Vendor docs</a>.</p>
 <p>Grok on the web can use the same URL as a custom connector and
 complete the Blowhorn OAuth sign-in. If it cannot finish OAuth, send a
@@ -1082,7 +1082,7 @@ Blowhorn API token as a Bearer token instead.
 <h3 id="grok-bot">Grok Bot</h3><p>Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
 Blowhorn's local server on your Mac. It connects to the hosted server
-at <code>https://mcp.blowhorn.ai</code>. No token or header is needed for the
+at <code class="code-short">https://mcp.blowhorn.ai</code>. No token or header is needed for the
 add step: you sign in with OAuth.</p>
 <p>The hosted server has the 37 tools described at the top of this page,
 so your bot can read your queue, a post, your profiles, your activity,
@@ -1092,8 +1092,8 @@ add or change a post in your queue, can create or change schedules and
 pause or stop your organization's scheduled work, and can upload an
 image or video through your Google Drive.</p>
 <p>Each tool needs its own
-scope, the writes <code>content:write</code>, <code>schedule:write</code> or
-<code>controls:write</code>, as the
+scope, the writes <code class="code-short">content:write</code>, <code class="code-short">schedule:write</code> or
+<code class="code-short">controls:write</code>, as the
 <a href="/docs/reference/mcp-server/#the-hosted-gateway">MCP server reference</a>
 lists for each tool. They do not publish, approve or run anything: your
 desktop app posts what they write on your own schedule, and an item
@@ -1115,7 +1115,7 @@ server reference</a>.</p>
 </li>
 <li>
 <p>The bot shows the name and the URL and asks you to confirm. Check
-that the URL is exactly <code>https://mcp.blowhorn.ai</code>, then confirm.</p>
+that the URL is exactly <code class="code-short">https://mcp.blowhorn.ai</code>, then confirm.</p>
 </li>
 <li>
 <p>The bot shows a connect card. Open it. You land on the Blowhorn
@@ -1129,22 +1129,22 @@ in, or create a new Blowhorn account there. Approve access.</p>
 connections.</p>
 </blockquote>
 <p>The bot should list the 37 tools above and answer from
-<code>getConnections</code>. Where a tool needs an organization, it is passed
-as the <code>organizationId</code> argument.</p>
+<code class="code-short">getConnections</code>. Where a tool needs an organization, it is passed
+as the <code class="code-short">organizationId</code> argument.</p>
 </li>
 </ol>
 <p>To connect a second Blowhorn account, such as a demo account, without
 replacing an existing connector, add another custom MCP server under a
-different name (for example <code>blowhorn-demo</code>) at the same URL. If the
+different name (for example <code class="code-short">blowhorn-demo</code>) at the same URL. If the
 connector dialog offers a header, send <code>Authorization: Bearer &lt;token&gt;</code>
 with an API token made while signed in to that account.</p>
 <p>If a client cannot finish OAuth, send a Blowhorn API token as
 <code>Authorization: Bearer &lt;token&gt;</code> instead. The steps are in
 <a href="/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>.</p>
-<p>If the bot reports <code>401 Unauthorized</code> when it connects, the OAuth
+<p>If the bot reports <code class="code-short">401 Unauthorized</code> when it connects, the OAuth
 sign-in did not finish, or a Bearer header is missing or malformed.
 Sign in again, or use the header <code>Authorization: Bearer &lt;token&gt;</code> with
-a current token. If it connects but a tool call fails with a <code>401</code>,
+a current token. If it connects but a tool call fails with a <code class="code-short">401</code>,
 the sign-in expired or the token was revoked: sign in again, or get a
 new token and update the header. If you connected before 20 November
 2026, sign in once more: the sign-in address changed, so the client
@@ -1157,7 +1157,7 @@ MCP.</p>
 <ol>
 <li>Open the <a href="https://app.arcade.dev/servers">Arcade servers dashboard</a>.</li>
 <li>Choose <strong>Add Server</strong>, then <strong>Remote MCP</strong>.</li>
-<li>Set the ID to <code>blowhorn</code> and the URI to <code>https://mcp.blowhorn.ai</code>.</li>
+<li>Set the ID to <code class="code-short">blowhorn</code> and the URI to <code class="code-short">https://mcp.blowhorn.ai</code>.</li>
 <li>Under <strong>Advanced settings</strong>, choose <strong>OAuth2 authorization</strong>. Leave
 Client ID, Client Secret, Authorization URL, and Token URL empty so
 Arcade can use dynamic client registration. That is the same pattern
@@ -1172,41 +1172,41 @@ Arcade's public catalog.</p>
 <h2 id="upload-images-and-video">Upload images and video</h2><p>Before the first upload, connect Google Drive once, from the desktop
 app's Settings or in a browser, as in
 <a href="/docs/how-to/set-up/connect-google-drive/">Connect Google Drive</a>. The agent cannot do
-this step and never signs in to Google. Only the <code>gdrive</code> backend is
+this step and never signs in to Google. Only the <code class="code-short">gdrive</code> backend is
 served.</p>
 <ol>
-<li><code>getMediaAssetQuota</code> lists the limits and your live
-<code>driveConnections</code> (an empty array, never null, when there is none).</li>
-<li><code>createMediaAsset</code> with <code>contentType</code>, <code>bytes</code>, <code>sha256</code>,
-<code>locationStripped</code> and <code>backend</code> <code>gdrive</code>. It answers a <code>pending</code>
+<li><code class="code-short">getMediaAssetQuota</code> lists the limits and your live
+<code class="code-short">driveConnections</code> (an empty array, never null, when there is none).</li>
+<li><code class="code-short">createMediaAsset</code> with <code class="code-short">contentType</code>, <code class="code-short">bytes</code>, <code class="code-short">sha256</code>,
+<code class="code-short">locationStripped</code> and <code class="code-short">backend</code> <code class="code-short">gdrive</code>. It answers a <code class="code-short">pending</code>
 asset and a Google resumable session URL.</li>
-<li><code>PUT</code> the bytes to that session URL with the <code>Content-Type</code> and no
-<code>Authorization</code> header. Cloud is not in this path. Never store or
+<li><code class="code-short">PUT</code> the bytes to that session URL with the <code class="code-short">Content-Type</code> and no
+<code class="code-short">Authorization</code> header. Cloud is not in this path. Never store or
 log the session URL.</li>
-<li><code>completeMediaAsset</code> makes the asset <code>ready</code>. Completing a <code>ready</code>
-asset again is <code>200</code>. If the file is not in Drive yet, you get <code>409</code>
-<code>meshery_cloud-3881</code>; retry after the upload finishes.</li>
-<li><code>insertContentItem</code> or <code>updateContentItem</code> with <code>mediaAssetIds</code> (at
+<li><code class="code-short">completeMediaAsset</code> makes the asset <code class="code-short">ready</code>. Completing a <code class="code-short">ready</code>
+asset again is <code class="code-short">200</code>. If the file is not in Drive yet, you get <code class="code-short">409</code>
+<code class="code-short">meshery_cloud-3881</code>; retry after the upload finishes.</li>
+<li><code class="code-short">insertContentItem</code> or <code class="code-short">updateContentItem</code> with <code class="code-short">mediaAssetIds</code> (at
 most 20 distinct ready assets).</li>
 <li>Your desktop app posts the item on your own schedule once it is
 marked ready and not held for approval. There is no hosted approve
 or post tool. Until your plan includes approval before publishing,
 a ready item does not wait for a person.</li>
 </ol>
-<p>The posted item carries the asset, not any link in <code>image_url</code>,
-<code>video_url</code> or <code>gdrive_link</code>. Name one asset per item: a post takes one
+<p>The posted item carries the asset, not any link in <code class="code-short">image_url</code>,
+<code class="code-short">video_url</code> or <code class="code-short">gdrive_link</code>. Name one asset per item: a post takes one
 file. An item whose asset is not ready, has expired or does not suit
 the platform fails alone with a reason and stays queued; it is never
 posted as text alone
 (<a href="/docs/reference/content-queue/#media-assets-on-a-post">codes</a>).</p>
-<p>Limits, error codes (<code>meshery_cloud-3870</code> to <code>meshery_cloud-3882</code>) and
-the optional <code>connectionId</code> rules are in the
+<p>Limits, error codes (<code class="code-short">meshery_cloud-3870</code> to <code class="code-short">meshery_cloud-3882</code>) and
+the optional <code class="code-short">connectionId</code> rules are in the
 <a href="/docs/reference/mcp-server/#upload-images-and-video">MCP server reference</a>.
-A token without <code>content:write</code> is refused with <code>403 insufficient_scope</code>.</p>
+A token without <code class="code-short">content:write</code> is refused with <code class="code-short">403 insufficient_scope</code>.</p>
 <h2 id="authentication">Authentication</h2><h3 id="create-an-account-as-an-agent">Create an account as an agent</h3><p>If you do not have a Blowhorn account yet, do not look for an MCP tool
-that creates one. The <code>auth_sign_up</code> tool is intentionally not
+that creates one. The <code class="code-short">auth_sign_up</code> tool is intentionally not
 exposed, because account creation is consequential. Create the
-account with <code>blowhorn auth sign-up</code> or <code>blowhorn-axi auth sign-up</code>,
+account with <code class="code-short">blowhorn auth sign-up</code> or <code>blowhorn-axi auth sign-up</code>,
 then come back here for a token. The steps are in
 <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a>.</p>
 <h3 id="get-a-blowhorn-api-token">Get a Blowhorn API token</h3><p>Use this when the client cannot finish OAuth. The Blowhorn desktop app
@@ -1223,17 +1223,17 @@ under <strong>Security</strong>.</p>
 </li>
 <li>
 <p>Enter a <strong>Token Name</strong> that says where the token is used, such as
-<code>grok-bot-mcp</code>, and a <strong>Token Purpose</strong>, then click <strong>Create</strong>. The
+<code class="code-short">grok-bot-mcp</code>, and a <strong>Token Purpose</strong>, then click <strong>Create</strong>. The
 new token appears in the list.</p>
 </li>
 <li>
 <p>In that token's row, click the <strong>Download</strong> icon. The download saves
-a file named <code>token_&lt;id&gt;.json</code>.</p>
+a file named <code class="code-short">token_&lt;id&gt;.json</code>.</p>
 </li>
 <li>
-<p>Open the file. Its <code>&quot;token&quot;</code> field holds a base64-encoded JSON
+<p>Open the file. Its <code class="code-short">&quot;token&quot;</code> field holds a base64-encoded JSON
 object, not the API token itself. Decode it and use the
-<code>access_token</code> inside, for example:</p>
+<code class="code-short">access_token</code> inside, for example:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1247,11 +1247,11 @@ object, not the API token itself. Decode it and use the
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>jq -r .token token_&lt;id&gt;.json <span class="p">|</span> base64 -d <span class="p">|</span> jq -r .access_token</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The base64 may be unpadded; add <code>=</code> padding if your <code>base64</code> tool
-complains. Give a client that <code>access_token</code> value, and nothing
+<p>The base64 may be unpadded; add <code class="code-short">=</code> padding if your <code class="code-short">base64</code> tool
+complains. Give a client that <code class="code-short">access_token</code> value, and nothing
 else, where it asks for the Bearer token; the client sends it as
-<code>Authorization: Bearer &lt;token&gt;</code>. The undecoded <code>&quot;token&quot;</code> value is
-refused with <code>401 invalid_token</code>.</p>
+<code>Authorization: Bearer &lt;token&gt;</code>. The undecoded <code class="code-short">&quot;token&quot;</code> value is
+refused with <code class="code-short">401 invalid_token</code>.</p>
 </li>
 </ol>
 <p>Make one token per client, so you can revoke one without breaking the
@@ -1259,10 +1259,10 @@ others, and delete the downloaded file once the token is in the
 client. To stop using a token, delete it from the same page with the
 <strong>Delete</strong> icon in its row, or see
 <a href="/docs/how-to/set-up/connect-mcp-client/#revoke-a-leaked-token">Revoke a leaked token</a>.</p>
-<h3 id="opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</h3><p><code>https://mcp.blowhorn.ai</code> is an endpoint for MCP clients. A client
-sends each request as a JSON-RPC <code>POST</code>. A browser that opens the URL
+<h3 id="opening-the-gateway-url-in-a-browser">Opening the gateway URL in a browser</h3><p><code class="code-short">https://mcp.blowhorn.ai</code> is an endpoint for MCP clients. A client
+sends each request as a JSON-RPC <code class="code-short">POST</code>. A browser that opens the URL
 gets a short page that says what the address is and shows the server
-URL to copy. Any other <code>GET</code> without a token gets the <code>401</code> sign-in
+URL to copy. Any other <code class="code-short">GET</code> without a token gets the <code class="code-short">401</code> sign-in
 challenge as a short JSON error:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
@@ -1324,14 +1324,14 @@ with <code>Authorization: Bearer &lt;token&gt;</code>.</p>
 </blockquote>
 <p>A request to publish right away, approve or run a post has no tool on
 this server. The assistant should say so. It can save a content item
-or upload media when its connection has <code>content:write</code>, create or
-change a schedule with <code>schedule:write</code>, and pause or stop scheduled
-work with <code>controls:write</code>;
+or upload media when its connection has <code class="code-short">content:write</code>, create or
+change a schedule with <code class="code-short">schedule:write</code>, and pause or stop scheduled
+work with <code class="code-short">controls:write</code>;
 read <a href="/docs/reference/mcp-server/#what-the-writes-do">what the writes do</a>
 before you ask for one.</p>
 <h2 id="troubleshooting">Troubleshooting</h2><ul>
 <li><strong>The client shows no Blowhorn server.</strong> The URL must be exactly
-<code>https://mcp.blowhorn.ai</code>. Restart the client after saving the
+<code class="code-short">https://mcp.blowhorn.ai</code>. Restart the client after saving the
 config. Claude Desktop only reads its config at startup.</li>
 <li><strong>The client reports 401.</strong> The OAuth sign-in did not finish, or the
 Bearer header is missing or malformed. Use the header
@@ -1342,19 +1342,19 @@ completes sign-in once.</li>
 <li><strong>A tool call returns 401 after the client connected.</strong> The sign-in
 expired, or the token was revoked. Sign in again, or create a new
 token and update the header.</li>
-<li><strong>A tool call answers <code>403 insufficient_scope</code>.</strong> The client was not
+<li><strong>A tool call answers <code class="code-short">403 insufficient_scope</code>.</strong> The client was not
 granted the scope that tool needs. Every tool needs its own scope,
 reads included, and a connection made before Cloud 1.0.415 may hold
 none. Sign in again from the client so it asks for the scopes; if the
-sign-in then fails with <code>invalid_scope</code>, remove the server from the
+sign-in then fails with <code class="code-short">invalid_scope</code>, remove the server from the
 client and add it again.</li>
-<li><strong>A tool call answers <code>plan_required</code>.</strong> The organization's plan does
+<li><strong>A tool call answers <code class="code-short">plan_required</code>.</strong> The organization's plan does
 not include what the tool needs, and nothing was done. An
 Organization Admin or Organization Owner can change the plan; see
 <a href="/docs/reference/mcp-server/#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>.</li>
 <li><strong>The tool list is not the 37 tools.</strong> A different set of tools
 means the client is pointed at a different server: set the URL to
-<code>https://mcp.blowhorn.ai</code> and remove any command that starts a local
+<code class="code-short">https://mcp.blowhorn.ai</code> and remove any command that starts a local
 process. The same tools with one more or one fewer means the hosted
 server changed after this page did: the
 <a href="/docs/reference/mcp-server/#the-hosted-gateway">MCP server reference</a>

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -737,7 +737,7 @@
 dated series in the app or the command line.</p>
 <p>Blowhorn collects LinkedIn pages, X profiles and YouTube channels. A Bluesky
 scope is accepted by the command but collects nothing today, so scope your
-runs to <code>linkedin</code>, <code>x</code> and <code>youtube</code>. YouTube analytics are read-only
+runs to <code class="code-short">linkedin</code>, <code class="code-short">x</code> and <code class="code-short">youtube</code>. YouTube analytics are read-only
 metrics: Blowhorn never writes or changes figures on YouTube. They are
 read through each profile's own OAuth consent. Figures are kept for 30
 days, and a daily organization-wide purge deletes YouTube readings older
@@ -799,7 +799,7 @@ YouTube's policies require; other profiles' figures stay:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform youtube --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>LinkedIn exports honor <code>--lookback</code>; X appends a follower and following trend
+<p>LinkedIn exports honor <code class="code-short">--lookback</code>; X appends a follower and following trend
 row per profile; YouTube reads the 30 days ending yesterday, and a run that
 covers every platform leaves out a profile with no YouTube credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
@@ -829,9 +829,9 @@ line:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages remove AcmeBlog</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Each page is a name, a kind (<code>company</code> or <code>showcase</code>) and the page's numeric
+<p>Each page is a name, a kind (<code class="code-short">company</code> or <code class="code-short">showcase</code>) and the page's numeric
 LinkedIn id; an add also accepts the page's LinkedIn URL and reads the kind
-and id from it. Add <code>--disabled</code> to list a page without collecting from it,
+and id from it. Add <code class="code-short">--disabled</code> to list a page without collecting from it,
 and add it again without the flag to collect from it again. Collection walks
 the enabled pages and only those, so two organizations sharing one install
 each collect their own pages. When your organization has no pages yet, the
@@ -857,9 +857,9 @@ disabled, a collection says so in one line and collects nothing.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">history</span> --subject ada --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>history</code> renders every LinkedIn page and every X profile as one dated series
-from your account, whichever computer collected it. <code>--since</code> takes days, weeks,
-months, years or <code>all</code>, and filters which points print, never what the 30-day
+<p><code class="code-short">history</code> renders every LinkedIn page and every X profile as one dated series
+from your account, whichever computer collected it. <code class="code-short">--since</code> takes days, weeks,
+months, years or <code class="code-short">all</code>, and filters which points print, never what the 30-day
 figures compute from. When the history cannot be read (no organization is
 selected, say), the table says why instead of showing an empty history.</p>
 <p>Treat the 30-day net, growth rate and unfollowed figures as derived, not
@@ -883,7 +883,7 @@ the follower figures).</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics activity <span class="m">42</span> --profile ada --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>activity</code> takes a content activity number and answers, for each profile and
+<p><code class="code-short">activity</code> takes a content activity number and answers, for each profile and
 platform the activity is addressed to:</p>
 <ul>
 <li><strong>Delivery</strong> (measured): whether it went out and when, the link to the live
@@ -895,7 +895,7 @@ landed or that it did not.</li>
 <li><strong>Reception</strong> (measured): the activity's own impressions, clicks, likes,
 comments, reposts and rates with the date they were read, compared with the
 median of the page's other activities, and every daily reading of them
-stored so far (<code>readings</code> in <code>--json</code>, oldest first), so you can see how the
+stored so far (<code class="code-short">readings</code> in <code class="code-short">--json</code>, oldest first), so you can see how the
 figures grew. LinkedIn page activities only today; anywhere else it says
 reception isn't collected, never zero. A delivered LinkedIn activity that no
 export reading matches yet says the same, with the reason that no figures
@@ -906,7 +906,7 @@ and the first reading a week after it. It is a correlation, not a cause.</li>
 <p>In the app, the same result is on the activity itself. Under <strong>Activity</strong>,
 the <strong>Sent</strong> filter shows each LinkedIn page post's latest impressions on its
 row (a repost's row stays blank: those figures belong to the post it
-reposted, and its Preview reads &quot;Repost of <code>&lt;name&gt;</code>'s post&quot;, or just &quot;Repost&quot;
+reposted, and its Preview reads &quot;Repost of <code class="code-short">&lt;name&gt;</code>'s post&quot;, or just &quot;Repost&quot;
 when the post's author is unknown). Open a sent post and its <strong>Result</strong> row leads with that figure;
 click it to open the result in place, and <strong>Back</strong> to return to the post:</p>
 <ul>
@@ -947,7 +947,7 @@ exits 3.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics activities <span class="m">164</span> <span class="m">165</span> <span class="m">166</span> --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>activities</code> prints the same result <code>activity</code> does for each number, in the
+<p><code class="code-short">activities</code> prints the same result <code class="code-short">activity</code> does for each number, in the
 order given, from one set of reads of your account rather than one per
 activity. A number your queue no longer has is listed as not found instead of
 failing the rest. This is what the app's New order <strong>Debrief</strong> shows in
@@ -963,17 +963,17 @@ engagement chart, activity per profile and the follower health table.</p>
 its axes and legend, in your light or dark theme, at twice the screen's pixel
 density. <strong>Export</strong>, <strong>Figures</strong> and the help <strong>?</strong> are left out.</p>
 <p>The CSV is the data behind the chart, one row per reading, oldest first, in
-UTF-8 with commas. Its first column is the period: <code>date</code> (yyyy-mm-dd) for a
-daily chart, <code>month</code> (yyyy-mm) for the monthly bars, then <code>platform</code> or
-<code>profile</code> for the activity charts. Then one column per figure with its raw
-total. A trend with two or three figures adds one <code>{figure}_share_pct</code> column
+UTF-8 with commas. Its first column is the period: <code class="code-short">date</code> (yyyy-mm-dd) for a
+daily chart, <code class="code-short">month</code> (yyyy-mm) for the monthly bars, then <code class="code-short">platform</code> or
+<code class="code-short">profile</code> for the activity charts. Then one column per figure with its raw
+total. A trend with two or three figures adds one <code class="code-short">{figure}_share_pct</code> column
 each, the share of that figure's own total, as the chart draws it (a day above
 the latest reading is over 100). A day with
 no reading is an empty cell, never 0. The health table exports every row's
 monthly followers in one file, one row per profile or page and month. The
-Performance trend exports one row per bucket: <code>date</code>, the metric
-(<code>impressions</code>, <code>engagement</code> or <code>followers</code>) and <code>previous</code>. A rate is the
-raw fraction. The engagement dialog exports <code>date</code> and one column per series
+Performance trend exports one row per bucket: <code class="code-short">date</code>, the metric
+(<code class="code-short">impressions</code>, <code class="code-short">engagement</code> or <code class="code-short">followers</code>) and <code class="code-short">previous</code>. A rate is the
+raw fraction. The engagement dialog exports <code class="code-short">date</code> and one column per series
 on screen.</p>
 <p>Files are named <code>blowhorn-{activity}-{figures or chart}-{date}</code>, where the
 date is the day you export, and the activity part keeps its first 5 words, at most 40 characters:</p>
@@ -1001,12 +1001,12 @@ date is the day you export, and the activity part keeps its first 5 words, at mo
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Each LinkedIn collection saves a page content export and imports its &quot;All
-posts&quot; sheet into the store by itself. <code>import-exports</code> does the same for
-exports already on disk: every <code>*_content_*.xls</code> under <code>data/analytics/</code> when
+posts&quot; sheet into the store by itself. <code class="code-short">import-exports</code> does the same for
+exports already on disk: every <code class="code-short">*_content_*.xls</code> under <code class="code-short">data/analytics/</code> when
 you name no paths. Each post is matched to the content activity whose promotion link
 names it; a post with no matching activity is kept and marked unmatched. The output
 verifies every file: activities read, matched, unmatched, skipped with the reason,
-and stored. Importing the same export twice stores it once; <code>--dry-run</code> reads
+and stored. Importing the same export twice stores it once; <code class="code-short">--dry-run</code> reads
 and matches without storing.</p>
 <p>A collection also stores the exports' daily series: the followers exports'
 daily new followers and their location, job function, seniority, industry
@@ -1047,9 +1047,9 @@ row winning outright.</li>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn report --no-open</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>report</code> builds <code>analytics_report.html</code> in your account's analytics folder
-(<code>data/accounts/&lt;user id&gt;/analytics/</code>, or <code>data/machine/analytics/</code> when you
-are signed out) and opens it; <code>--no-open</code> writes the file and leaves it
+<p><code class="code-short">report</code> builds <code class="code-short">analytics_report.html</code> in your account's analytics folder
+(<code>data/accounts/&lt;user id&gt;/analytics/</code>, or <code class="code-short">data/machine/analytics/</code> when you
+are signed out) and opens it; <code class="code-short">--no-open</code> writes the file and leaves it
 closed. Its LinkedIn page figures
 come from the store. When the store has none, the report says so in one line
 and still writes the rest, including X history. Collect first when you want

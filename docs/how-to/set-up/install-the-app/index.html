@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -738,8 +738,8 @@ repository, no git and no Python on your computer.</p>
 current release's files from the
 <a href="https://github.com/blowhorn-ai/blowhorn-site/releases">blowhorn-site releases</a>.</p>
 <ul>
-<li><code>Blowhorn-mac.dmg</code> - the latest build, for Apple silicon and Intel Macs.</li>
-<li><code>SHA256SUMS.txt</code> - the checksums for that release.</li>
+<li><code class="code-short">Blowhorn-mac.dmg</code> - the latest build, for Apple silicon and Intel Macs.</li>
+<li><code class="code-short">SHA256SUMS.txt</code> - the checksums for that release.</li>
 </ul>
 <p>Verify the download before you open it. With both files in the same folder:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -755,9 +755,9 @@ current release's files from the
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>shasum -a <span class="m">256</span> -c SHA256SUMS.txt --ignore-missing</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The line for <code>Blowhorn-mac.dmg</code> must read <code>OK</code>.</p>
+<p>The line for <code class="code-short">Blowhorn-mac.dmg</code> must read <code class="code-short">OK</code>.</p>
 <h2 id="install">Install</h2><ol>
-<li>Open the downloaded <code>.dmg</code>.</li>
+<li>Open the downloaded <code class="code-short">.dmg</code>.</li>
 <li>Drag the app onto <strong>Applications</strong> in the same window. Major Blowhorn
 points at it.</li>
 <li>Open it from Applications. A notarized build opens without a warning.
@@ -782,7 +782,7 @@ the background service. Each activity says what it found, or what to do next.
 Every activity is described under Setup in
 <a href="/docs/reference/use-the-desktop-app/#setup">The Blowhorn app, screen by screen</a>.</p>
 <p><strong>The installed app runs only the engine it carries.</strong> It does not look for
-a checkout of the Blowhorn repository, at <code>~/code/blowhorn</code> or anywhere else,
+a checkout of the Blowhorn repository, at <code class="code-short">~/code/blowhorn</code> or anywhere else,
 so a checkout you already have keeps its own profiles and settings and the
 app does not read them. If the engine in the app cannot start, Setup says so
 in one line; <a href="/docs/how-to/troubleshoot/engine-wont-start/">Fix an engine that won't start</a>
@@ -801,14 +801,14 @@ you through signing in, Getting ready and the rest, one step at a time.</li>
 </ul>
 <p>See <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first muster</a>.</p>
 <p>Then check sessions and run a dry-run post. Nothing is published until you
-post without <code>--dry-run</code>.</p>
+post without <code class="code-short">--dry-run</code>.</p>
 <p>Your settings and data stay in <code>~/Library/Application Support/Blowhorn/home</code>,
 outside the app, so replacing or updating the app keeps them.</p>
-<h2 id="the-blowhorn-command">The <code>blowhorn</code> command</h2><p>The app also puts the command line on this computer. Each time it
-opens, it writes three small launcher files, <code>blowhorn</code>, <code>blowhorn-axi</code> and
-<code>blowhorn-mcp</code> (the MCP server an AI client starts), into <code>~/.local/bin</code>. It does not ask to edit your shell startup files.
+<h2 id="the-blowhorn-command">The <code class="code-short">blowhorn</code> command</h2><p>The app also puts the command line on this computer. Each time it
+opens, it writes three small launcher files, <code class="code-short">blowhorn</code>, <code class="code-short">blowhorn-axi</code> and
+<code class="code-short">blowhorn-mcp</code> (the MCP server an AI client starts), into <code class="code-short">~/.local/bin</code>. It does not ask to edit your shell startup files.
 If a PATH block was added before, the app keeps that block up to date.
-Open a new terminal afterwards and <code>blowhorn --help</code> runs the
+Open a new terminal afterwards and <code class="code-short">blowhorn --help</code> runs the
 engine the app carries: the same engine, the same profiles and settings as
 the app, with nothing else to install.</p>
 <ul>
@@ -817,9 +817,9 @@ they keep working when you move the app or update it. Deleting a launcher
 is not a way to remove the command: the app writes it again the next time
 it opens. To remove everything, see
 <a href="/docs/how-to/manage/uninstall/">Uninstall Blowhorn</a>.</li>
-<li>Until <code>~/.local/bin</code> is on your <code>PATH</code>, the command works by its full
-path, <code>~/.local/bin/blowhorn</code>. The app does not add that folder for you.</li>
-<li>A file named <code>blowhorn</code> in <code>~/.local/bin</code> that Blowhorn did not write is
+<li>Until <code class="code-short">~/.local/bin</code> is on your <code class="code-short">PATH</code>, the command works by its full
+path, <code class="code-short">~/.local/bin/blowhorn</code>. The app does not add that folder for you.</li>
+<li>A file named <code class="code-short">blowhorn</code> in <code class="code-short">~/.local/bin</code> that Blowhorn did not write is
 never overwritten; the app says so and leaves it alone.</li>
 </ul>
 <h2 id="update">Update</h2><p>Updates come from the same releases page, and you need no GitHub account
@@ -834,12 +834,12 @@ version, so the next release asks again; <strong>Update</strong> in the app stil
 it meanwhile. The <strong>?</strong> icon next to the title explains how the update
 installs.</p>
 <p><strong>Update</strong> in the app and <strong>Update now</strong> on that prompt take the same path.
-They download the newer <code>.dmg</code> and check the app inside it before touching
+They download the newer <code class="code-short">.dmg</code> and check the app inside it before touching
 your installed app: it must be Blowhorn (its bundle id and name), it must
 be the version the release names, and it must be newer than yours. Only
 then does Blowhorn install it and relaunch. When the app cannot install
 the update itself, it says why and offers the
-release page, where you download the newer <code>.dmg</code>,
+release page, where you download the newer <code class="code-short">.dmg</code>,
 verify it as in <a href="/docs/how-to/set-up/install-the-app/#download">Download</a>, and drag the app over the old copy.
 The background service and your settings are kept. The engine is part of
 the app, so updating the app updates the engine too.</p>

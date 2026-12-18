@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,16 +728,16 @@
   </ul>
 </div>
 </details><p>Repost, retweet, quote, upvote, or react to something already published,
-from a content activity. Put the URL in the activity's <code>Amplify</code> column and set
-<code>Message Text</code> only when you add your own words:</p>
+from a content activity. Put the URL in the activity's <code class="code-short">Amplify</code> column and set
+<code class="code-short">Message Text</code> only when you add your own words:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
   <thead>
     <tr>
       <th scope="col"><span class="table-key">Platform</span></th>
-      <th scope="col"><code>Amplify</code></th>
-      <th scope="col" class="table-desc"><code>Message Text</code></th>
+      <th scope="col"><code class="code-short">Amplify</code></th>
+      <th scope="col" class="table-desc"><code class="code-short">Message Text</code></th>
       <th scope="col">Result</th>
     </tr>
   </thead>
@@ -769,7 +769,7 @@ from a content activity. Put the URL in the activity's <code>Amplify</code> colu
     <tr>
       <td><span class="table-key">Reddit</span></td>
       <td>thread URL</td>
-      <td class="table-desc">empty, and <code>Comment on</code> empty</td>
+      <td class="table-desc">empty, and <code class="code-short">Comment on</code> empty</td>
       <td>upvote</td>
     </tr>
     <tr>
@@ -809,12 +809,12 @@ from a content activity. Put the URL in the activity's <code>Amplify</code> colu
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform linkedin --profile personal</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>On X and Reddit, <code>--amplify</code> with a URL overrides the activity's <code>Amplify</code>
+<p>On X and Reddit, <code class="code-short">--amplify</code> with a URL overrides the activity's <code class="code-short">Amplify</code>
 column for the whole run. You still need the activities: the flag retargets
 them, it does not replace them. On GitHub the flag needs no activity at all
 (<a href="/docs/how-to/publish/amplify-on-github/">Amplify an issue or pull request on GitHub</a>).</p>
 <h2 id="what-blowhorn-refuses-to-amplify-twice">What Blowhorn refuses to amplify twice</h2><p>On LinkedIn and X, a profile never amplifies its own post: when the
-<code>Amplify</code> URL names the acting profile's own author, that profile is left
+<code class="code-short">Amplify</code> URL names the acting profile's own author, that profile is left
 out of the run. The guard reads the author against the profile's handle,
 so a LinkedIn or X amplify activity whose profile has no handle stays pending
 with a warning naming the missing handle, instead of running blind.</p>
@@ -829,24 +829,24 @@ instead of reposting a second time.</p>
 takes the upvote back. An upvoted thread is recorded as done. When the
 button does not say whether it is already pressed, nothing is clicked: the
 activity stays pending and the run says it could not read the upvote.</p>
-<h2 id="when-your-account-cannot-be-updated">When your account cannot be updated</h2><p>The <code>Date Promoted</code> write happens after the amplify went out, so losing
+<h2 id="when-your-account-cannot-be-updated">When your account cannot be updated</h2><p>The <code class="code-short">Date Promoted</code> write happens after the amplify went out, so losing
 it does not undo anything: it hides it. The activity stays pending and the
 next run acts again, which the guards above make a no-op rather
 than a duplicate. The write is retried on transient failures; when it
-still fails, one loud <code>!!!</code> line names the activity, the profile, and exactly
+still fails, one loud <code class="code-short">!!!</code> line names the activity, the profile, and exactly
 what went out publicly, the activity counts as failed, and the rest of that
 profile's queue is not attempted. Re-run once your account is reachable.</p>
-<h2 id="comments-are-a-different-column">Comments are a different column</h2><p>Replying uses <code>Comment on</code>, never <code>Amplify</code>
-(<a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a>). A Reddit activity whose <code>Comment on</code>
-is a Reddit post or comment URL and whose <code>Message Text</code> is set comments,
-even when it also carries a thread URL in <code>Destination</code> or <code>Amplify</code>.
-With a malformed <code>Comment on</code> or no <code>Message Text</code>, the activity upvotes or
+<h2 id="comments-are-a-different-column">Comments are a different column</h2><p>Replying uses <code class="code-short">Comment on</code>, never <code class="code-short">Amplify</code>
+(<a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a>). A Reddit activity whose <code class="code-short">Comment on</code>
+is a Reddit post or comment URL and whose <code class="code-short">Message Text</code> is set comments,
+even when it also carries a thread URL in <code class="code-short">Destination</code> or <code class="code-short">Amplify</code>.
+With a malformed <code class="code-short">Comment on</code> or no <code class="code-short">Message Text</code>, the activity upvotes or
 posts instead.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/publish/amplify-on-github/">Amplify an issue or pull request on GitHub</a> - the
 GitHub reaction set, scopes, and previews.</li>
-<li><a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a> - the <code>Comment on</code> column.</li>
-<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code>blowhorn post</code> in general.</li>
+<li><a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a> - the <code class="code-short">Comment on</code> column.</li>
+<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code class="code-short">blowhorn post</code> in general.</li>
 <li><a href="/docs/explanation/reliability-and-anti-bot-design/">Why a public action is never repeated</a> -
 the rule behind the guards.</li>
 <li><a href="/docs/explanation/youre-in-control/">You're in control</a> - the limits on every amplify</li>

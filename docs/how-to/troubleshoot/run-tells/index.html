@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -731,7 +731,7 @@ see about the browser you open it in: the bot-detection and fingerprinting
 signals a page can read, explained in plain words. No sign-up, and it keeps no
 copy of the report.</p>
 <p>Open that page in the Google Chrome profile you want to check.</p>
-<p>You can also run the same check from a terminal with the <code>tells</code> command.</p>
+<p>You can also run the same check from a terminal with the <code class="code-short">tells</code> command.</p>
 <h2 id="install">Install</h2><p>With npm:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -761,8 +761,8 @@ copy of the report.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The npm package is
-<a href="https://www.npmjs.com/package/blowhorn-tells"><code>blowhorn-tells</code></a>. The command
-it puts on your PATH is <code>tells</code>.</p>
+<a href="https://www.npmjs.com/package/blowhorn-tells"><code class="code-short">blowhorn-tells</code></a>. The command
+it puts on your PATH is <code class="code-short">tells</code>.</p>
 <h2 id="run">Run</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -777,8 +777,8 @@ it puts on your PATH is <code>tells</code>.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>tells --server-only</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>tells</code> opens the check in a headless browser, then prints the JSON report and
-a one-line verdict. It does not save the report. <code>--server-only</code> checks the
+<p><code class="code-short">tells</code> opens the check in a headless browser, then prints the JSON report and
+a one-line verdict. It does not save the report. <code class="code-short">--server-only</code> checks the
 server-side signals and needs no browser.</p>
 <p>To run it once without a global install:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -796,7 +796,7 @@ server-side signals and needs no browser.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The default run needs Playwright and its Chromium, which neither install adds.
-Without them, <code>tells</code> exits with code 2 and prints the install step. After the
+Without them, <code class="code-short">tells</code> exits with code 2 and prints the install step. After the
 npm install, add them:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -812,7 +812,7 @@ npm install, add them:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>npx playwright install chromium</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A Homebrew install keeps <code>tells</code> in its own prefix, where Node cannot find
+<p>A Homebrew install keeps <code class="code-short">tells</code> in its own prefix, where Node cannot find
 Playwright, so use the npm install for browser runs.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="https://tells.blowhorn.ai/">Blowhorn Tells</a> - the check in Google Chrome.</li>

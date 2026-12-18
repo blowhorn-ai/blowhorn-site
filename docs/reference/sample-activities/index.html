@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -730,11 +730,11 @@ dialog offers the same list, and setup's final step picks from it. The one
 list they all read is the schema-owned catalog
 <code>schemas/data/sample-activities.json</code>; this page renders it.</p>
 <p>A sample that publishes or sends starts <strong>off</strong>: add it, look at it, and turn
-it on when you are happy with it. A parameter shown in <code>&lt;angle brackets&gt;</code> is a
+it on when you are happy with it. A parameter shown in <code class="code-short">&lt;angle brackets&gt;</code> is a
 placeholder you fill in with your own value before the sample can really run.
 A sample that acts as one profile names the first profile connected on its
 platform, considering profiles in name order and never naming a deleted
-profile; until one is connected, its profile is the <code>&lt;profile&gt;</code> placeholder
+profile; until one is connected, its profile is the <code class="code-short">&lt;profile&gt;</code> placeholder
 to fill in the same way.</p>
 <p>The list holds 19 samples. Reddit numbers, GitHub numbers and a YouTube
 comment sample are not on it, because none of the three can be scheduled
@@ -753,105 +753,105 @@ today; the YouTube numbers sample is.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key">Morning numbers (<code>morning-numbers</code>)</span></td>
+      <td><span class="table-key">Morning numbers (<code class="code-short">morning-numbers</code>)</span></td>
       <td class="table-desc">Counts your real likes, replies and follows across every connected account.</td>
       <td>every day at 08:00</td>
       <td>a connected account on any platform</td>
       <td>on</td>
     </tr>
     <tr>
-      <td><span class="table-key">Weekly report (<code>weekly-report</code>)</span></td>
+      <td><span class="table-key">Weekly report (<code class="code-short">weekly-report</code>)</span></td>
       <td class="table-desc">Writes a weekly record of what went out and where it landed.</td>
       <td>every Monday at 08:30</td>
       <td>a connected account on any platform</td>
       <td>on</td>
     </tr>
     <tr>
-      <td><span class="table-key">Post your LinkedIn queue (<code>post-linkedin-queue</code>)</span></td>
+      <td><span class="table-key">Post your LinkedIn queue (<code class="code-short">post-linkedin-queue</code>)</span></td>
       <td class="table-desc">Posts whatever is waiting in your LinkedIn queue, once.</td>
       <td>once at 09:30</td>
       <td>LinkedIn connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Accept invitations (<code>accept-invitations</code>)</span></td>
+      <td><span class="table-key">Accept invitations (<code class="code-short">accept-invitations</code>)</span></td>
       <td class="table-desc">Accepts the LinkedIn invitations you have received, up to ten a day.</td>
       <td>every day at 11:00</td>
       <td>LinkedIn connected</td>
       <td>on</td>
     </tr>
     <tr>
-      <td><span class="table-key">Clear stale invitations (<code>clear-stale-invitations</code>)</span></td>
+      <td><span class="table-key">Clear stale invitations (<code class="code-short">clear-stale-invitations</code>)</span></td>
       <td class="table-desc">Withdraws LinkedIn invitations you sent that are older than 21 days, up to ten a week.</td>
       <td>every Sunday at 09:00</td>
       <td>LinkedIn connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Invite connections to your page (<code>invite-connections</code>)</span></td>
+      <td><span class="table-key">Invite connections to your page (<code class="code-short">invite-connections</code>)</span></td>
       <td class="table-desc">Invites your LinkedIn connections to follow your company page, up to twenty a day.</td>
       <td>every day at 10:00</td>
       <td>LinkedIn connected; a LinkedIn company page you manage</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Follow accounts on X (<code>follow-accounts-x</code>)</span></td>
+      <td><span class="table-key">Follow accounts on X (<code class="code-short">follow-accounts-x</code>)</span></td>
       <td class="table-desc">Follows the X accounts on your list, a few a day.</td>
       <td>every day at 18:00</td>
       <td>X connected; a list of accounts to follow</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Post your X queue each morning (<code>post-x-queue</code>)</span></td>
+      <td><span class="table-key">Post your X queue each morning (<code class="code-short">post-x-queue</code>)</span></td>
       <td class="table-desc">Posts whatever is waiting in your X queue, every morning.</td>
       <td>every day at 09:00</td>
       <td>X connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">X numbers, weekly (<code>x-numbers</code>)</span></td>
+      <td><span class="table-key">X numbers, weekly (<code class="code-short">x-numbers</code>)</span></td>
       <td class="table-desc">Counts your X likes, replies and follows once a week.</td>
       <td>every Monday at 09:00</td>
       <td>X connected</td>
       <td>on</td>
     </tr>
     <tr>
-      <td><span class="table-key">Post your Bluesky queue (<code>post-bluesky-queue</code>)</span></td>
+      <td><span class="table-key">Post your Bluesky queue (<code class="code-short">post-bluesky-queue</code>)</span></td>
       <td class="table-desc">Posts whatever is waiting in your Bluesky queue, every morning.</td>
       <td>every day at 09:15</td>
       <td>Bluesky connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Follow accounts on Bluesky (<code>follow-accounts-bluesky</code>)</span></td>
+      <td><span class="table-key">Follow accounts on Bluesky (<code class="code-short">follow-accounts-bluesky</code>)</span></td>
       <td class="table-desc">Follows the Bluesky accounts on your list, a few a day.</td>
       <td>every day at 17:30</td>
       <td>Bluesky connected; a list of accounts to follow</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Bluesky numbers, weekly (<code>bluesky-numbers</code>)</span></td>
+      <td><span class="table-key">Bluesky numbers, weekly (<code class="code-short">bluesky-numbers</code>)</span></td>
       <td class="table-desc">Counts your Bluesky likes, replies and follows once a week.</td>
       <td>every Monday at 09:15</td>
       <td>Bluesky connected</td>
       <td>on</td>
     </tr>
     <tr>
-      <td><span class="table-key">Post your Reddit queue (<code>post-reddit-queue</code>)</span></td>
+      <td><span class="table-key">Post your Reddit queue (<code class="code-short">post-reddit-queue</code>)</span></td>
       <td class="table-desc">Posts whatever is waiting in your Reddit queue, once.</td>
       <td>once at 09:30</td>
       <td>Reddit connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Announce in Slack (<code>announce-in-slack</code>)</span></td>
+      <td><span class="table-key">Announce in Slack (<code class="code-short">announce-in-slack</code>)</span></td>
       <td class="table-desc">Posts your announcement to the Slack channel you name, each morning.</td>
       <td>daily at 10:00</td>
       <td>Slack connected; the channel Blowhorn announces in</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Amplify your GitHub releases (<code>amplify-github-releases</code>)</span></td>
+      <td><span class="table-key">Amplify your GitHub releases (<code class="code-short">amplify-github-releases</code>)</span></td>
       <td class="table-desc">Adds uplifting reactions to the GitHub release you name, once a day.</td>
       <td>every day at 12:00</td>
       <td>GitHub connected; a release to amplify</td>
@@ -865,14 +865,14 @@ today; the YouTube numbers sample is.</p>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">Submit to Hacker News, held for approval (<code>submit-to-hacker-news</code>)</span></td>
+      <td><span class="table-key">Submit to Hacker News, held for approval (<code class="code-short">submit-to-hacker-news</code>)</span></td>
       <td class="table-desc">Submits whatever is waiting in your Hacker News queue, once. A submission cannot be taken back.</td>
       <td>once at 09:30</td>
       <td>Hacker News connected</td>
       <td>off</td>
     </tr>
     <tr>
-      <td><span class="table-key">YouTube numbers, weekly (<code>youtube-numbers</code>)</span></td>
+      <td><span class="table-key">YouTube numbers, weekly (<code class="code-short">youtube-numbers</code>)</span></td>
       <td class="table-desc">Counts your YouTube views, likes and comments once a week.</td>
       <td>every Monday at 09:30</td>
       <td>YouTube connected</td>

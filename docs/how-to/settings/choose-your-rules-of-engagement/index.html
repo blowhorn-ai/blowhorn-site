@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -752,17 +752,17 @@ Blowhorn pushes on a platform. There are three:</p>
     <tr>
       <td><span class="table-key"><strong>Safety on</strong></span></td>
       <td class="table-desc">slow and careful</td>
-      <td><code>cautious</code></td>
+      <td><code class="code-short">cautious</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><strong>Weapons tight</strong> (the default)</span></td>
       <td class="table-desc">normal pace, within the platform's own limits</td>
-      <td><code>standard</code></td>
+      <td><code class="code-short">standard</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><strong>Weapons free</strong></span></td>
       <td class="table-desc">fast, and more noticeable to the platform</td>
-      <td><code>brisk</code></td>
+      <td><code class="code-short">brisk</code></td>
     </tr>
   </tbody>
 </table>
@@ -775,7 +775,7 @@ sign-in challenge, retries and how much runs at once, together. The
 headline is ownership-first - &quot;Your pace. Your risk. Your call.&quot; The
 app shows the new names; the CLI and the config file keep the stored
 values (<code>blowhorn risk set cautious</code>, <code>defaults.risk_profile: cautious</code>,
-<code>--risk-profile cautious</code>), and the reference still calls the setting
+<code class="code-short">--risk-profile cautious</code>), and the reference still calls the setting
 the Risk Profile, so old scripts keep working.</p>
 <p>Choose it in the app on the <strong>Posture</strong> screen: the slider at the top is
 the choice for everyone, a track from Safety on (slow end, in the
@@ -783,8 +783,8 @@ brand's teal blue) through Weapons tight (teal) to Weapons free (fast
 end, in coral). The same choice shows as a mini-slider in
 the menu-bar popover, which opens Posture, and changing it anywhere
 changes it everywhere.</p>
-<p>Or use <code>blowhorn risk set cautious</code>. <code>blowhorn risk show</code> says which preset
-is in effect and where it came from, and <code>blowhorn risk grid</code> lists every
+<p>Or use <code>blowhorn risk set cautious</code>. <code class="code-short">blowhorn risk show</code> says which preset
+is in effect and where it came from, and <code class="code-short">blowhorn risk grid</code> lists every
 profile on every platform. Any single dial you set yourself wins over the
 preset for that dial, and the rest of the preset still applies around it; a
 profile with a dial set outside the preset is a custom profile, not a fourth
@@ -812,7 +812,7 @@ LinkedIn on Safety on while the rest stay on Weapons tight:</p>
 </figure>
 <p>The choice is kept with your organization, so every computer you run
 Blowhorn on uses it. If your organization cannot keep it yet, it is saved on
-this computer only: the command says <code>scope: this_computer</code> with the reason,
+this computer only: the command says <code class="code-short">scope: this_computer</code> with the reason,
 the app says so in one line under the grid, and the chip's slider reads
 <strong>Set here, on this computer only</strong>.</p>
 <p>Each grid cell shows only its rules of engagement (Safety on, Weapons tight
@@ -903,7 +903,7 @@ cadence and the random pauses between actions.</li>
 LinkedIn that is 5 posts and 20 comments a day; on X it is 25 posts a
 day, before any cap you set yourself or a warmup ramp.</li>
 <li><strong>Nights:</strong> no preset quiet hours. A quiet window you name yourself
-with <code>defaults.quiet_hours</code> still holds scheduled claims.</li>
+with <code class="code-short">defaults.quiet_hours</code> still holds scheduled claims.</li>
 <li><strong>After a challenge:</strong> the profile on that platform is held for 24
 hours.</li>
 <li><strong>Outreach:</strong> on for established platforms, off on platforms still
@@ -993,7 +993,7 @@ the same profile and platform runs under Weapons tight: open the
 activity, open its <strong>Rules</strong> row and set <strong>rules of engagement</strong> (inherit
 means the activity's own choice is blank, exactly as before); it saves as
 you choose.</p>
-<p>From the terminal the same value is <code>risk_profile=cautious</code> in the
+<p>From the terminal the same value is <code class="code-short">risk_profile=cautious</code> in the
 activity's params. The Rules row then says the activity's own preset, and its
 troubleshooting facts (under the Log row) say the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>), and while the profile is warming
 it also says what the tick enforces (<code>warming: runs Safety on for now</code>). An activity without one profile and one platform names no
@@ -1007,11 +1007,11 @@ order works the other way and can only tighten.) Two things still stand
 above it: the 14-day warm-up, and a limit the platform publishes.</p>
 <h2 id="a-limit-the-platform-publishes-is-the-one-hard-stop">A limit the platform publishes is the one hard stop</h2><p>Where a platform publishes its own limit for an account, nothing in
 Blowhorn goes past it: not an activity's own choice, not Weapons free, not
-your own dials, not a setting in <code>.blowhorn.yaml</code> or the environment, not
-<code>--ignore-risk</code> and not <strong>do it now</strong>. Blowhorn cuts any cap that would go
+your own dials, not a setting in <code class="code-short">.blowhorn.yaml</code> or the environment, not
+<code class="code-short">--ignore-risk</code> and not <strong>do it now</strong>. Blowhorn cuts any cap that would go
 past one down to it, and says so. The run prints which setting asked for
 more and the platform's page it read the limit from, and the routine editor
-says <code>this routine stops at …</code> under <strong>rules of engagement</strong> when the preset
+says <code class="code-short">this routine stops at …</code> under <strong>rules of engagement</strong> when the preset
 you pick would go past it. When the limit is already reached for the day,
 the activity waits until it clears.</p>
 <p>Only limits the platform itself publishes count, each with its page and the

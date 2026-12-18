@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,7 +728,7 @@
 </details><p>Search GitHub issues and pull requests by query, with repository, type,
 state, date, author, and label filters. Read-only: results are printed,
 never posted, and no browser opens. The search runs through GitHub's REST
-API (<code>GET /search/issues</code>) with the profile's stored <code>GH_TOKEN</code>, never
+API (<code class="code-short">GET /search/issues</code>) with the profile's stored <code class="code-short">GH_TOKEN</code>, never
 through a browser, so it is not scraping.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -761,75 +761,75 @@ qualifiers. The translation is:</p>
 <table>
   <thead>
     <tr>
-      <th scope="col"><span class="table-key"><code>blowhorn find</code> input</span></th>
+      <th scope="col"><span class="table-key"><code class="code-short">blowhorn find</code> input</span></th>
       <th scope="col" class="table-desc">GitHub search</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>--query</code></span></td>
+      <td><span class="table-key"><code class="code-short">--query</code></span></td>
       <td class="table-desc">search terms, plus the qualifiers below</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--sort top</code></span></td>
+      <td><span class="table-key"><code class="code-short">--sort top</code></span></td>
       <td class="table-desc">best match, GitHub's default, so no sort is sent</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--sort latest</code></span></td>
-      <td class="table-desc"><code>sort=created</code>, newest first</td>
+      <td><span class="table-key"><code class="code-short">--sort latest</code></span></td>
+      <td class="table-desc"><code class="code-short">sort=created</code>, newest first</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--since</code> / <code>--until</code></span></td>
-      <td class="table-desc"><code>created:&gt;=YYYY-MM-DD</code> / <code>created:&lt;=YYYY-MM-DD</code></td>
+      <td><span class="table-key"><code class="code-short">--since</code> / <code class="code-short">--until</code></span></td>
+      <td class="table-desc"><code class="code-short">created:&gt;=YYYY-MM-DD</code> / <code class="code-short">created:&lt;=YYYY-MM-DD</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--author</code></span></td>
-      <td class="table-desc"><code>author:&lt;login&gt;</code></td>
+      <td><span class="table-key"><code class="code-short">--author</code></span></td>
+      <td class="table-desc"><code class="code-short">author:&lt;login&gt;</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--mentions</code></span></td>
-      <td class="table-desc"><code>mentions:&lt;login&gt;</code></td>
+      <td><span class="table-key"><code class="code-short">--mentions</code></span></td>
+      <td class="table-desc"><code class="code-short">mentions:&lt;login&gt;</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--tag</code></span></td>
-      <td class="table-desc">one <code>label:&lt;name&gt;</code> qualifier per tag</td>
+      <td><span class="table-key"><code class="code-short">--tag</code></span></td>
+      <td class="table-desc">one <code class="code-short">label:&lt;name&gt;</code> qualifier per tag</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--lang</code></span></td>
-      <td class="table-desc"><code>language:&lt;name&gt;</code></td>
+      <td><span class="table-key"><code class="code-short">--lang</code></span></td>
+      <td class="table-desc"><code class="code-short">language:&lt;name&gt;</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--repo owner/name</code></span></td>
-      <td class="table-desc">one <code>repo:owner/name</code> qualifier per repository</td>
+      <td><span class="table-key"><code class="code-short">--repo owner/name</code></span></td>
+      <td class="table-desc">one <code class="code-short">repo:owner/name</code> qualifier per repository</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--type issue</code> / <code>pr</code> / <code>all</code></span></td>
-      <td class="table-desc"><code>is:issue</code> / <code>is:pr</code>, or neither for <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">--type issue</code> / <code class="code-short">pr</code> / <code class="code-short">all</code></span></td>
+      <td class="table-desc"><code class="code-short">is:issue</code> / <code class="code-short">is:pr</code>, or neither for <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--state open</code> / <code>closed</code> / <code>all</code></span></td>
-      <td class="table-desc"><code>state:open</code> / <code>state:closed</code>, or neither for <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">--state open</code> / <code class="code-short">closed</code> / <code class="code-short">all</code></span></td>
+      <td class="table-desc"><code class="code-short">state:open</code> / <code class="code-short">state:closed</code>, or neither for <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--limit</code></span></td>
-      <td class="table-desc"><code>per_page</code>, 1 to 100, default 25</td>
+      <td><span class="table-key"><code class="code-short">--limit</code></span></td>
+      <td class="table-desc"><code class="code-short">per_page</code>, 1 to 100, default 25</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p><code>--domain</code> and <code>--url</code> have no GitHub equivalent. They are refused with
+<p><code class="code-short">--domain</code> and <code class="code-short">--url</code> have no GitHub equivalent. They are refused with
 a clear message when you search GitHub, never silently reinterpreted;
-use them with <code>--platform bluesky</code> instead. Repository search and code
-search are not part of this: <code>find</code> on GitHub covers issues and pull
+use them with <code class="code-short">--platform bluesky</code> instead. Repository search and code
+search are not part of this: <code class="code-short">find</code> on GitHub covers issues and pull
 requests only.</p>
-<p><code>--dry-run</code> prints the translated GitHub query and makes no API call.
-<code>--platform bluesky</code> keeps the Bluesky search unchanged, and
-<code>--platform all</code> runs both, Bluesky first, then GitHub. When
-<code>--platform</code> is omitted, <code>find</code> still searches Bluesky only.</p>
+<p><code class="code-short">--dry-run</code> prints the translated GitHub query and makes no API call.
+<code class="code-short">--platform bluesky</code> keeps the Bluesky search unchanged, and
+<code class="code-short">--platform all</code> runs both, Bluesky first, then GitHub. When
+<code class="code-short">--platform</code> is omitted, <code class="code-short">find</code> still searches Bluesky only.</p>
 <p>GitHub limits authenticated search requests to 30 a minute. A find run
 makes exactly one search call, and the client backs off on GitHub's
-rate-limit answers (<code>Retry-After</code>, <code>x-ratelimit-remaining</code> and
-<code>x-ratelimit-reset</code>) the same bounded way every other GitHub read does.</p>
+rate-limit answers (<code class="code-short">Retry-After</code>, <code class="code-short">x-ratelimit-remaining</code> and
+<code class="code-short">x-ratelimit-reset</code>) the same bounded way every other GitHub read does.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/grow/find-on-bluesky/">Find conversations on Bluesky</a> - the Bluesky
 search, and the filters the two platforms share.</li>

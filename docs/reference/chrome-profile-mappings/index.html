@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -740,11 +740,11 @@ your other computers can see where each profile is mapped.</p>
 naming the mapping that holds it: see
 <a href="/docs/reference/platform-sessions/">Platform sessions in your account</a>.</p>
 <h2 id="what-is-sent">What is sent</h2><p>Only the mappings you made: a Chrome profile you mapped with
-<code>blowhorn chrome map</code> (or a real <code>blowhorn chrome confirm</code>) to a Blowhorn
+<code class="code-short">blowhorn chrome map</code> (or a real <code class="code-short">blowhorn chrome confirm</code>) to a Blowhorn
 profile of the organization you are using. A Chrome profile that
-<code>blowhorn chrome discover</code> or <code>blowhorn chrome suggest</code> found but you never
+<code class="code-short">blowhorn chrome discover</code> or <code class="code-short">blowhorn chrome suggest</code> found but you never
 mapped is never sent. A mapping has no &quot;turned off&quot; state on this computer:
-<code>blowhorn chrome unmap</code> removes it, and the next list leaves it out. So every
+<code class="code-short">blowhorn chrome unmap</code> removes it, and the next list leaves it out. So every
 mapping this computer holds for a profile of the organization is sent, and
 nothing else.</p>
 <p>One entry per mapping:</p>
@@ -764,11 +764,11 @@ nothing else.</p>
     </tr>
     <tr>
       <td><span class="table-key">Chrome profile</span></td>
-      <td class="table-desc">Chrome's folder name for it on this computer (<code>Default</code>, <code>Profile 3</code>), never a path, and the name Chrome showed for it when you mapped it</td>
+      <td class="table-desc">Chrome's folder name for it on this computer (<code class="code-short">Default</code>, <code class="code-short">Profile 3</code>), never a path, and the name Chrome showed for it when you mapped it</td>
     </tr>
     <tr>
       <td><span class="table-key">for</span></td>
-      <td class="table-desc">the platforms you mapped it <code>--for</code>; a mapping made without <code>--for</code> is the profile's default, for every platform no other mapping of the profile names</td>
+      <td class="table-desc">the platforms you mapped it <code class="code-short">--for</code>; a mapping made without <code class="code-short">--for</code> is the profile's default, for every platform no other mapping of the profile names</td>
     </tr>
     <tr>
       <td><span class="table-key">mapped, changed</span></td>
@@ -787,25 +787,25 @@ then, never because the mappings this computer holds could not be sent.</p>
 not Chrome's data folder, not a profile folder, not Blowhorn's. No process id
 or lock. Not the Google account email a Chrome profile is signed in to, though
 the mapping file on this computer keeps it to check the mapping's identity.</p>
-<p>A Chrome profile name or a Blowhorn profile name that contains <code>@</code> is left out
+<p>A Chrome profile name or a Blowhorn profile name that contains <code class="code-short">@</code> is left out
 of its entry, so an email address is never sent in its place.</p>
-<p>Some mappings cannot be sent at all: a Chrome folder name that contains <code>/</code>,
-<code>\</code>, <code>:</code>, <code>@</code> or a control character (DEL included), is <code>.</code> or <code>..</code>, or is only
+<p>Some mappings cannot be sent at all: a Chrome folder name that contains <code class="code-short">/</code>,
+<code class="code-short">\</code>, <code class="code-short">:</code>, <code class="code-short">@</code> or a control character (DEL included), is <code class="code-short">.</code> or <code class="code-short">..</code>, or is only
 spaces; a profile with no id that can be sent; the same mapping twice; more
 than 64 mappings.</p>
 <p>The list replaces your account's whole list, so sending the
 rest would remove those from your account, and a later sign-in would then
 remove them from this computer too. So while this computer holds one, nothing
-is sent: not the list, and not the sign-ins either. One <code>Blowhorn:</code> line on
-standard error names each one and why; remove it with <code>blowhorn chrome unmap</code>
+is sent: not the list, and not the sign-ins either. One <code class="code-short">Blowhorn:</code> line on
+standard error names each one and why; remove it with <code class="code-short">blowhorn chrome unmap</code>
 (and map it again if you need it), and the next change or sign-in sends the
 whole list.</p>
 <h2 id="when-a-computer-sends-it">When a computer sends it</h2><ul>
-<li>after <code>blowhorn chrome map</code>, <code>blowhorn chrome unmap</code> and a real
-<code>blowhorn chrome confirm</code>;</li>
+<li>after <code class="code-short">blowhorn chrome map</code>, <code class="code-short">blowhorn chrome unmap</code> and a real
+<code class="code-short">blowhorn chrome confirm</code>;</li>
 <li>after a session check (<code>blowhorn profile status --check-sessions</code> or
-<code>--check-platform</code>);</li>
-<li>when you sign in (<code>blowhorn auth login</code>, <code>blowhorn auth sign-up</code>), after
+<code class="code-short">--check-platform</code>);</li>
+<li>when you sign in (<code class="code-short">blowhorn auth login</code>, <code class="code-short">blowhorn auth sign-up</code>), after
 the read-back below.</li>
 </ul>
 <p>Each time, the sign-ins report follows it.</p>
@@ -815,7 +815,7 @@ mapping file on this computer at all: a sign-in rebuilds that file from your
 account first.</p>
 <p>Sending never fails the command it follows. When your account cannot be
 reached, the command still does what you asked and prints one line starting
-<code>Blowhorn:</code> on standard error; the next change or sign-in sends the list again.</p>
+<code class="code-short">Blowhorn:</code> on standard error; the next change or sign-in sends the list again.</p>
 <p>At most 64 mappings are sent.</p>
 <h2 id="cleared-and-never-sent">Cleared and never sent</h2><p>Your account tells the two apart:</p>
 
@@ -895,38 +895,38 @@ trusting a list to be yours because it was asked for.</p>
 <p>&quot;Newer&quot; compares the time your account stored the last list with the time
 this computer's mappings last changed: the later of when the mapping file last
 changed and when its newest mapping was made or changed. Removing a mapping
-with <code>blowhorn chrome unmap</code> is a change, so it wins over an older list.</p>
+with <code class="code-short">blowhorn chrome unmap</code> is a change, so it wins over an older list.</p>
 <p>A rebuilt mapping takes the Chrome profile's name and account from this
 computer's Chrome. It is not rebuilt when Chrome here no longer has that
 profile, when Chrome now names it differently than the list did, when the list
 does not name the Chrome profile at all, or when another Blowhorn profile
 already has that Chrome profile here. A mapping whose Blowhorn profile is gone
-is no longer registered, so it is named in a <code>Blowhorn:</code> line and dropped, and
-it never holds the rest. Every other one not rebuilt is named in a <code>Blowhorn:</code>
+is no longer registered, so it is named in a <code class="code-short">Blowhorn:</code> line and dropped, and
+it never holds the rest. Every other one not rebuilt is named in a <code class="code-short">Blowhorn:</code>
 line.</p>
 <p>When any of those cannot be rebuilt, the whole read-back is held: the mapping
 file here is left exactly as it was (or absent), and no list and no sign-ins
 are sent, at that sign-in or the next, so your account keeps its copy. Open
-Chrome so the profile exists, or map or unmap here with <code>blowhorn chrome map</code>
-and <code>blowhorn chrome unmap</code>. A rebuilt mapping is for the platforms the list
+Chrome so the profile exists, or map or unmap here with <code class="code-short">blowhorn chrome map</code>
+and <code class="code-short">blowhorn chrome unmap</code>. A rebuilt mapping is for the platforms the list
 named, or the profile's default when it named none.</p>
 <p>Mappings are compared by Blowhorn profile, Chrome profile and platforms. A
 Blowhorn profile renamed, or a Chrome profile Chrome now names differently, is
 not a difference: the list sent after the read-back carries the names as they
 are now.</p>
 <p>If this computer's mapping file changes while you sign in, the file on disk is
-kept, one <code>Blowhorn:</code> line says so, and signing in again compares them afresh.
+kept, one <code class="code-short">Blowhorn:</code> line says so, and signing in again compares them afresh.
 If the time the file last changed cannot be read, nothing is compared or
 changed, and this computer's mappings, which are what it holds, are sent as
-they are; one <code>Blowhorn:</code> line says so. When a mapping has to be rebuilt and
+they are; one <code class="code-short">Blowhorn:</code> line says so. When a mapping has to be rebuilt and
 Chrome's profile list cannot be read, nothing is changed or sent, so a mapping
 is never rebuilt without checking Chrome. When your account answers with a
 computer it does not name whole, nothing is compared or changed, and one
-<code>Blowhorn:</code> line says the mappings were not read back.</p>
+<code class="code-short">Blowhorn:</code> line says the mappings were not read back.</p>
 <p>The read-back compares the clock of your account's server with this computer's
 clock. A computer whose clock is far off can keep a file it should have
 replaced, or the other way round.</p>
-<h2 id="your-other-computers">Your other computers</h2><p><code>blowhorn chrome suggest</code> lists the mappings your other computers sent, after
+<h2 id="your-other-computers">Your other computers</h2><p><code class="code-short">blowhorn chrome suggest</code> lists the mappings your other computers sent, after
 its own proposal, read-only, with what each one is signed in to:</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -941,11 +941,11 @@ its own proposal, read-only, with what each one is signed in to:</p>
 </span></span><span class="line"><span class="cl">  blowhorn chrome map &#39;ada&#39; &#39;Profile 2&#39; --for x</span></span></code></pre></div></div>
 </figure>
 <p>Nothing is mapped from another computer: Chrome's folder names differ from one
-computer to the next. A <code>chrome map</code> line is printed for a profile not mapped
+computer to the next. A <code class="code-short">chrome map</code> line is printed for a profile not mapped
 here when exactly one Chrome profile on this computer has the name the other
 computer's Chrome showed; run it only once you have checked it is the same
-person's Chrome profile. With <code>--json</code> the same list is the <code>elsewhere</code> array
-of the answer (<a href="/docs/reference/cli/chrome/"><code>blowhorn chrome suggest</code></a>). It is left out
+person's Chrome profile. With <code class="code-short">--json</code> the same list is the <code class="code-short">elsewhere</code> array
+of the answer (<a href="/docs/reference/cli/chrome/"><code class="code-short">blowhorn chrome suggest</code></a>). It is left out
 when this computer is not registered with your account in the organization,
 or when the read failed; when only the sign-ins could not be read, the
 mappings are listed without them.</p>
@@ -962,7 +962,7 @@ the new organization, which happens at the next sign-in.</p>
 and remove a mapping.</li>
 <li><a href="/docs/reference/platform-sessions/">Platform sessions in your account</a> - the sign-ins
 each mapped Chrome profile holds.</li>
-<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code>chrome</code> command.</li>
+<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code class="code-short">chrome</code> command.</li>
 <li><a href="/docs/reference/profiles/">Profile reference</a> - what a profile is.</li>
 </ul>
 

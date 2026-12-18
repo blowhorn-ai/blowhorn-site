@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -743,9 +743,9 @@ profile's <strong>Browser</strong> tab in the desktop app, or with
 <code>blowhorn chrome open-profile &lt;profile&gt; --sign-in youtube</code>. Three post through their APIs
 above the browser: Slack, Bluesky, and GitHub. A platform is usable the
 moment its credential exists; see <a href="/docs/explanation/eligibility/">Who can post as whom</a>.</p>
-<p><code>blowhorn post --platform</code> accepts one of: <code>linkedin</code>, <code>x</code>, <code>reddit</code>,
-<code>hn</code>, <code>slack</code>, <code>bluesky</code>, <code>github</code>, <code>youtube</code>, or <code>all</code>. <code>twitter</code> reads as <code>x</code>
-and <code>bsky</code> as <code>bluesky</code>. GitHub is amplify-only under <code>post</code>: it needs
+<p><code class="code-short">blowhorn post --platform</code> accepts one of: <code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">reddit</code>,
+<code class="code-short">hn</code>, <code class="code-short">slack</code>, <code class="code-short">bluesky</code>, <code class="code-short">github</code>, <code class="code-short">youtube</code>, or <code class="code-short">all</code>. <code class="code-short">twitter</code> reads as <code class="code-short">x</code>
+and <code class="code-short">bsky</code> as <code class="code-short">bluesky</code>. GitHub is amplify-only under <code class="code-short">post</code>: it needs
 an issue or pull-request URL and refuses without one.</p>
 <p>Each platform has its own page, listing its supported actions and how each one behaves there:</p>
 <div class="grid grid-2 platform-cards">
@@ -799,7 +799,7 @@ profile from the run ledger in your account, so a cap holds on every
 computer that shares the account; each platform's page carries its
 numbers. A Risk Profile preset may take only a share of a ceiling, and
 you can set a lower daily cap of your own per platform and action --
-<code>defaults.caps</code> for every profile, or one profile's <code>Daily Caps</code>
+<code class="code-short">defaults.caps</code> for every profile, or one profile's <code class="code-short">Daily Caps</code>
 attribute -- but never a higher one. See
 <a href="/docs/reference/configuration/#daily-caps">Daily caps</a>.</p>
 <h2 id="related">Related</h2><ul>

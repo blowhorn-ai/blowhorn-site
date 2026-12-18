@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -731,7 +731,7 @@
 </details><p>You download Blowhorn from blowhorn.ai or GitHub, install it, and open it.
 macOS shows a dialog saying Blowhorn is damaged and can't be opened, and
 tells you to move it to the Trash. Don't move it to the Trash yet.</p>
-<p>A download from the site can save as <code>Blowhorn-mac.dmg</code>. That file is the
+<p>A download from the site can save as <code class="code-short">Blowhorn-mac.dmg</code>. That file is the
 same release as the one on GitHub: a notarized, universal app signed with
 an Apple Developer ID. macOS accepts a good copy of it, so this dialog
 usually does not mean the release is bad. It usually means one of these:</p>
@@ -834,7 +834,7 @@ Close leaves it where it is.</li>
 an application, so nothing opens it by mistake. Older versions of Blowhorn
 kept it in Applications, as a hidden copy named <code>.Blowhorn-backup-&lt;id&gt;.app</code>.
 Every such copy carries Blowhorn's identity, so anything that opens Blowhorn
-without naming a path, a <code>blowhorn</code> command included, can open an old or
+without naming a path, a <code class="code-short">blowhorn</code> command included, can open an old or
 broken copy instead and get this dialog.</p>
 <p>Blowhorn moves any hidden copy out of Applications and removes it, and clears
 old backups from the cache, each time it starts. If a copy can't be removed
@@ -859,8 +859,8 @@ another account owns the copy only when that is true. To remove one by hand:</p>
 </figure>
 </li>
 <li>
-<p>For each hidden <code>.app</code> copy in Applications, whether it is
-<code>.Blowhorn-backup-</code> or <code>.Blowhorn-update-</code>, tell macOS to forget it.
+<p>For each hidden <code class="code-short">.app</code> copy in Applications, whether it is
+<code class="code-short">.Blowhorn-backup-</code> or <code class="code-short">.Blowhorn-update-</code>, tell macOS to forget it.
 Replace the path with the one you found:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -878,7 +878,7 @@ Replace the path with the one you found:</p>
 </li>
 <li>
 <p>Delete each copy. Replace the path with the one you found.
-<code>sudo</code> asks for an administrator password:</p>
+<code class="code-short">sudo</code> asks for an administrator password:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>

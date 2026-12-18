@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -731,7 +731,7 @@
   </ul>
 </div>
 </details><p>Set the defaults every run starts from: pace, excluded profiles, dry-run,
-notifications and logs. Change them in the app, or with <code>blowhorn config set</code>
+notifications and logs. Change them in the app, or with <code class="code-short">blowhorn config set</code>
 for the whole checkout. In the app, pace, daily caps, quiet hours, how much
 runs at once, approval before publishing (a Team plan feature) and dry fire are
 on the Posture screen; the rest
@@ -765,7 +765,7 @@ are on Settings' <strong>Advanced</strong> page.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn config <span class="nb">set</span> defaults.dry_run true</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A flag beats an environment variable, which beats <code>.blowhorn.yaml</code> in the
+<p>A flag beats an environment variable, which beats <code class="code-short">.blowhorn.yaml</code> in the
 directory you run from, which beats the built-in. Every option and its
 environment variable is listed in the configuration reference.</p>
 <h2 id="slow-one-platform-down">Slow one platform down</h2><p>Pace is per platform when you want it to be: X and LinkedIn can run slow
@@ -785,7 +785,7 @@ while Slack and GitHub run at the normal pace.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn config <span class="nb">set</span> defaults.pace normal</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>or, in <code>.blowhorn.yaml</code>:</p>
+<p>or, in <code class="code-short">.blowhorn.yaml</code>:</p>
 <figure class="term" data-lang="yaml">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -803,17 +803,17 @@ while Slack and GitHub run at the normal pace.</p>
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">hn</span><span class="p">:</span><span class="w"> </span><span class="m">1.5</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A platform with no entry runs at <code>defaults.pace</code>. A <code>--pace</code> flag (or
-<code>BLOWHORN_PACE</code>) covers every platform for that run, so a one-off run can
+<p>A platform with no entry runs at <code class="code-short">defaults.pace</code>. A <code class="code-short">--pace</code> flag (or
+<code class="code-short">BLOWHORN_PACE</code>) covers every platform for that run, so a one-off run can
 override the standing per-platform paces. <code>blowhorn config show --json</code>
 reports the effective pace for every platform and which setting supplied
 it.</p>
 <p>In the app, <strong>by platform</strong> on the Posture screen shows the same per-platform
 paces: pick a platform by its logo, then choose <strong>fast</strong>, <strong>normal</strong> or <strong>slow</strong>
 for it, or <strong>default</strong> to run at the pace for every platform again. A pace set
-as a number in the file shows as its own read-only segment (such as <code>1.5x</code>);
+as a number in the file shows as its own read-only segment (such as <code class="code-short">1.5x</code>);
 choosing any other pace replaces it. Each choice saves as you make it. While
-<code>BLOWHORN_PACE</code> is set, the window says that pace is in effect on every platform.</p>
+<code class="code-short">BLOWHORN_PACE</code> is set, the window says that pace is in effect on every platform.</p>
 <h2 id="cap-a-days-actions">Cap a day's actions</h2><p>Every platform and action has a built-in daily ceiling, the safe limit. In
 <strong>by platform</strong> on the Posture screen each action is a standing slider with its
 safe limit marked and the track past it hatched as out of bounds. Slide a cap
@@ -823,7 +823,7 @@ choose <strong>Reset to safe limits</strong>, to put it back. A cap saves when y
 the thumb. A cap of your own can only lower the ceiling, never raise it.</p>
 <p>YouTube is on that row of logos. Daily Caps offers only its new-activity
 slider. The list under the slider is Blowhorn's own per-activity ceilings,
-read from <code>platforms capabilities</code>, and the slider does not change that list.
+read from <code class="code-short">platforms capabilities</code>, and the slider does not change that list.
 Comment, reaction and outreach sliders stay off that screen until each action
 is enforced on its own. There is no subscribe command yet. The counts and the
 pages checked are on the
@@ -863,7 +863,7 @@ in the picture, as it does in the engine; see
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn config get defaults.profile</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Blowhorn reaches your account through <code>blowhorn auth login</code>, not through an
+<p>Blowhorn reaches your account through <code class="code-short">blowhorn auth login</code>, not through an
 option. The one store option is <code>defaults.store.organization</code>, which picks the
 organization Blowhorn uses when the sign-in did not choose one.</p>
 <h2 id="choose-where-output-is-written">Choose where output is written</h2><figure class="term term-prompt" data-lang="bash">

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -745,7 +745,7 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --check-queue --profile personal --platform linkedin</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--check-queue</code> is read-only: it opens no browser and reaches no platform.</p>
+<p><code class="code-short">--check-queue</code> is read-only: it opens no browser and reaches no platform.</p>
 <h2 id="publish-the-queue">Publish the queue</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -761,9 +761,9 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --profile all --exclude personal,kanvas  <span class="c1"># fan out, holding profiles back</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--profile all</code> leaves out the excluded profiles (<code>--exclude</code>, else
-<code>BLOWHORN_EXCLUDE</code>, else <code>defaults.exclude</code>) and prints <code>Excluding profiles: …</code> when it does. To post as one of them, name it:
-<code>--profile personal</code>.</p>
+<p><code class="code-short">--profile all</code> leaves out the excluded profiles (<code class="code-short">--exclude</code>, else
+<code class="code-short">BLOWHORN_EXCLUDE</code>, else <code class="code-short">defaults.exclude</code>) and prints <code class="code-short">Excluding profiles: …</code> when it does. To post as one of them, name it:
+<code class="code-short">--profile personal</code>.</p>
 <p>Rehearse first whenever the result matters. A dry run goes end to end
 without publishing and without marking the activity done:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -782,9 +782,9 @@ without publishing and without marking the activity done:</p>
 <p>A dry run still signs in where a real run would: on Hacker News it opens
 the browser and signs in exactly as a real run does, then stops short of
 the submit.</p>
-<h2 id="amplify-or-reply-from-the-command-line">Amplify or reply from the command line</h2><p>On X and Reddit, <code>--amplify</code> with the post URL amplifies it for this run
-(retweet, quote, or upvote), overriding the activity's <code>Amplify</code> column.
-Replies ride on the activity's <code>Comment on</code> column with <code>Message Text</code>. The full
+<h2 id="amplify-or-reply-from-the-command-line">Amplify or reply from the command line</h2><p>On X and Reddit, <code class="code-short">--amplify</code> with the post URL amplifies it for this run
+(retweet, quote, or upvote), overriding the activity's <code class="code-short">Amplify</code> column.
+Replies ride on the activity's <code class="code-short">Comment on</code> column with <code class="code-short">Message Text</code>. The full
 forms are <a href="/docs/how-to/publish/amplify-a-post/">Amplify an existing post</a> and
 <a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a>. GitHub amplify and the one-off
 Slack message need no activity at all; each has its own page.</p>
@@ -801,9 +801,9 @@ Slack message need no activity at all; each has its own page.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --profile all --pace slow</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--pace</code> takes <code>fast</code>, <code>normal</code>, <code>slow</code>, or a numeric multiplier such as
-<code>2.0</code>.</p>
-<h2 id="attaching-an-image-or-video-to-a-post">Attaching an image or video to a post</h2><p>An activity that fills <code>Image URL</code>, <code>GDrive Link</code>, or <code>Video URL</code> attaches that
+<p><code class="code-short">--pace</code> takes <code class="code-short">fast</code>, <code class="code-short">normal</code>, <code class="code-short">slow</code>, or a numeric multiplier such as
+<code class="code-short">2.0</code>.</p>
+<h2 id="attaching-an-image-or-video-to-a-post">Attaching an image or video to a post</h2><p>An activity that fills <code class="code-short">Image URL</code>, <code class="code-short">GDrive Link</code>, or <code class="code-short">Video URL</code> attaches that
 file to the post. Three things are worth knowing when such a post fails:</p>
 <ul>
 <li>An activity whose text holds a URL and an attached image keeps the image.
@@ -816,7 +816,7 @@ A picture built from the YouTube link is only for the desktop preview.</li>
 <li>A post never goes out without the image it asked for, on any platform. If
 the file cannot be downloaded or attached, the activity fails and stays
 pending for a later run, and the run goes on to the next activity. Re-run
-once the cause is understood rather than filling in <code>Date Promoted</code> to
+once the cause is understood rather than filling in <code class="code-short">Date Promoted</code> to
 silence it.</li>
 <li>Blowhorn fetches the file itself before it opens the post. It accepts PNG,
 JPEG, GIF, WebP, and HEIC images and MP4, MOV, and WebM videos, judged by
@@ -838,7 +838,7 @@ upvotes, GitHub reactions.</li>
 <li><a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a> - comments and replies.</li>
 <li><a href="/docs/how-to/publish/send-a-slack-message/">Send a Slack message</a> - the one-off message
 that needs no activity.</li>
-<li><a href="/docs/reference/post/"><code>blowhorn post</code> reference</a> - what
+<li><a href="/docs/reference/post/"><code class="code-short">blowhorn post</code> reference</a> - what
 &quot;pending&quot; means, and what a run writes back.</li>
 <li><a href="/docs/explanation/youre-in-control/">You're in control</a> - what stops a run going wrong</li>
 </ul>

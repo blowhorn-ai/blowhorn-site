@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -717,30 +717,30 @@
   </div>
 </div>
 <p class="body-lg docs-lead">Run the onboarding happy path against the built app before a release.</p>
-<p><code>make onboarding-e2e</code> walks the desktop app's first-muster wizard from sign-in
+<p><code class="code-short">make onboarding-e2e</code> walks the desktop app's first-muster wizard from sign-in
 through a dry run of the first post, then the setup screens for other states of
 Google Chrome. No walk checks Create account: the list of walks below is followed
 by the tests that cover parts of it. The check uses the app you just built
-(<code>desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway
+(<code class="code-short">desktop/out</code>), a local stand-in for the Blowhorn service, and a throwaway
 Google Chrome profile. It does not sign in to a social platform, and it does not open your
 own Chrome profile.</p>
 <p>The throwaway Chrome has two profiles, as a person's now
 does: Chrome's main profile, started once and left empty, and a second profile
 set aside for Blowhorn, which gets the extension and any planted logins. The
 walk passes the Chrome profile intro and checks that the Chrome profiles screen
-lists the second profile and does not show the main profile. Each <code>chrome-</code> walk
+lists the second profile and does not show the main profile. Each <code class="code-short">chrome-</code> walk
 starts from its own Chrome instead, described in the list of walks.</p>
-<p>The throwaway home is seeded from the same <code>.blowhorn.yaml</code> a packaged app
-seeds, then given a <code>postgres</code> backend. That is the file an older install
+<p>The throwaway home is seeded from the same <code class="code-short">.blowhorn.yaml</code> a packaged app
+seeds, then given a <code class="code-short">postgres</code> backend. That is the file an older install
 left behind. The walk reaches the console only when the engine opens Cloud
 anyway. In the app, Activity shows the draft and Routines runs a dry fire
 check. A new profile starts on the cautious preset, whose quiet hours are
 22:00 to 07:00 on the computer's clock. Inside them the dry fire says the
 activity would be held for quiet hours and exits 1, and the walk accepts
-that; at any other time it must exit 0. A <code>blowhorn post --dry-run</code> then
+that; at any other time it must exit 0. A <code class="code-short">blowhorn post --dry-run</code> then
 reports the fixture row without publishing it.</p>
-<p>It runs eight walks, listed below. The happy path and <code>linkedin-session</code> are
-the same walk, but <code>linkedin-session</code> first plants a cookie named <code>li_at</code> in the throwaway
+<p>It runs eight walks, listed below. The happy path and <code class="code-short">linkedin-session</code> are
+the same walk, but <code class="code-short">linkedin-session</code> first plants a cookie named <code class="code-short">li_at</code> in the throwaway
 Chrome profile. Only the cookie's name matters, as with the planted Slack
 login. With the cookie, Confirm and then Discover have to record exactly
 one LinkedIn account in the local Cloud: connected, with no credential,
@@ -761,8 +761,8 @@ reconnect that same account and say so, and a second press must say
 <strong>Nothing new found</strong> and leave one LinkedIn account.</li>
 <li><strong>Browser tab:</strong> the mapped profile's LinkedIn row shows that same guidance (or, with
 the planted cookie, that LinkedIn is found), with <strong>Set up</strong> and <strong>Open in Chrome</strong>.
-<strong>Discover</strong> sits at the top of the list. It shows no setting name like <code>LI_PASSWORD</code>, no
-password field, no <strong>advanced</strong> section (by its label or its slot) and no raw <code>LI_</code>, <code>X_</code> or <code>RDDT_</code>
+<strong>Discover</strong> sits at the top of the list. It shows no setting name like <code class="code-short">LI_PASSWORD</code>, no
+password field, no <strong>advanced</strong> section (by its label or its slot) and no raw <code class="code-short">LI_</code>, <code class="code-short">X_</code> or <code class="code-short">RDDT_</code>
 field: LinkedIn's sign-in is the person's own Chrome session.
 <code>blowhorn chrome open-profile &lt;profile&gt; --sign-in linkedin --dry-run</code> must pick the
 Chrome profile confirm mapped.</li>
@@ -777,11 +777,11 @@ stores one enabled routine in the local Cloud, and <strong>Activity &gt; Routine
 lists it with its next run at the time the step typed. Home names no next run. The rail's status line
 never shows a countdown. The walk reads the rail's duty kind: while this computer is on watch, the
 duty switch's tooltip names the next run, and any other kind is checked against that kind's own line.
-<code>run.json</code> records the kind and whether this Mac's service is registered.</li>
+<code class="code-short">run.json</code> records the kind and whether this Mac's service is registered.</li>
 </ul>
-<p>Build the app first, from <code>desktop/</code>, with the electron-vite build, and build
-it again after a pull, a rebase or any edit under <code>desktop/src</code>. The check
-launches whatever is in <code>desktop/out</code> and refuses to start when that build is
+<p>Build the app first, from <code class="code-short">desktop/</code>, with the electron-vite build, and build
+it again after a pull, a rebase or any edit under <code class="code-short">desktop/src</code>. The check
+launches whatever is in <code class="code-short">desktop/out</code> and refuses to start when that build is
 older than its source, naming the newer file. Then, from the checkout:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -798,8 +798,8 @@ older than its source, naming the newer file. Then, from the checkout:</p>
 </figure>
 <p>The check needs Node.js 22.12 or newer, Google Chrome, and a display. On Linux with no
 display it starts Xvfb itself. It finds the Electron binary the way the
-<code>electron</code> package does, so the Linux binary and the macOS app inside
-<code>Electron.app</code> both start. A packaged Mac app is the same walk:</p>
+<code class="code-short">electron</code> package does, so the Linux binary and the macOS app inside
+<code class="code-short">Electron.app</code> both start. A packaged Mac app is the same walk:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -813,11 +813,11 @@ display it starts Xvfb itself. It finds the Electron binary the way the
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>node desktop/scripts/onboarding-e2e.mjs --app /path/to/Blowhorn.app</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The check walks the variants in turn; <code>--variant &lt;name&gt;</code> runs one:</p>
+<p>The check walks the variants in turn; <code class="code-short">--variant &lt;name&gt;</code> runs one:</p>
 <ul>
 <li><strong>happy:</strong> sign in, assign the Chrome profile, get ready, and queue the
 first post, through to the dry run.</li>
-<li><strong>linkedin-session:</strong> the same walk with a planted <code>li_at</code> cookie, so
+<li><strong>linkedin-session:</strong> the same walk with a planted <code class="code-short">li_at</code> cookie, so
 LinkedIn is found signed in and recorded as a connected account.</li>
 <li><strong>empty-profile:</strong> a new organization with one Chrome profile and no
 saved logins.</li>
@@ -839,78 +839,78 @@ browser</strong>, which opens the sign-in page for a new account too, so the wal
 pressed Create account was removed. Nothing now takes the built app from the sign-up
 page to a signed-in account. These tests cover parts of it:</p>
 <ul>
-<li><code>desktop/tests/onboarding.test.ts</code>: the app recognizes <code>blowhorn://signup</code>, and
+<li><code>desktop/tests/onboarding.test.ts</code>: the app recognizes <code class="code-short">blowhorn://signup</code>, and
 a sign-up runs <code>blowhorn auth login --sign-up</code> and opens only the page that
 command names. The command is a fake.</li>
 <li><code>engine/rust/contract/cases/auth-login-dry-run-sign-up-json.json</code>: that command
-names the sign-up page (<code>/registration</code>). It is a dry run, so it opens nothing.</li>
+names the sign-up page (<code class="code-short">/registration</code>). It is a dry run, so it opens nothing.</li>
 <li><code>engine/rust/mock-cloud/tests/fixture_api_auth.rs</code>: the stand-in's own sign-up
 page waits for the email before it answers. It tests the stand-in, not the app.</li>
 </ul>
 <p>The walks also check three things that a real re-run once got wrong. The first two
-apply to every walk that signs in, which is all but <code>chrome-never-opened</code>:</p>
+apply to every walk that signs in, which is all but <code class="code-short">chrome-never-opened</code>:</p>
 <ul>
 <li><strong>Signing in and setting up your account move on by themselves.</strong> A
 sign-in that worked never stops on You're signed in, and with one
 organization the wizard reaches the Chrome profile intro with nothing
 pressed after Sign in.</li>
 <li><strong>One sign-in opens one browser tab.</strong> The recorder that stands in for the
-browser must see exactly one open of the local Cloud, on <code>/login</code>, counted
+browser must see exactly one open of the local Cloud, on <code class="code-short">/login</code>, counted
 after the callback has had time to open anything else. The account in every
 walk has a plan. An account with none once got a second tab, on the Cloud
 dashboard: <code>desktop/tests/onboarding.test.ts</code> checks that case, and no walk does.</li>
-<li><strong>The app quits on <code>SIGTERM</code>.</strong> Each walk ends by sending the app
-<code>SIGTERM</code>. The app and every process it started must be gone within 10
-seconds with no <code>SIGKILL</code>, and no Chrome may be left on the throwaway
+<li><strong>The app quits on <code class="code-short">SIGTERM</code>.</strong> Each walk ends by sending the app
+<code class="code-short">SIGTERM</code>. The app and every process it started must be gone within 10
+seconds with no <code class="code-short">SIGKILL</code>, and no Chrome may be left on the throwaway
 folder.</li>
 </ul>
-<p>The app always runs with <code>BLOWHORN_USER_DATA_DIR</code> set, and the check refuses to
+<p>The app always runs with <code class="code-short">BLOWHORN_USER_DATA_DIR</code> set, and the check refuses to
 launch without it, so it never registers the real background service. The
 check reads <code>launchctl print gui/&lt;uid&gt;/ai.blowhorn.service</code> before the first
 walk and after the last, and fails if the registration changed. It only reads:
 a leftover registration from an earlier run is reported, never removed.</p>
 <p>Some steps change an account straight in the local Cloud. The app keeps its last
 answer about accounts for up to a minute, so the walk waits until the app reads
-the change before it goes on. A pause of about a minute at <code>connect-account-step</code>
-(twice) or <code>routine-next-run</code> in the happy path is expected.</p>
+the change before it goes on. A pause of about a minute at <code class="code-short">connect-account-step</code>
+(twice) or <code class="code-short">routine-next-run</code> in the happy path is expected.</p>
 <p>Each step prints its name. Each variant writes its run to
 <code>data/cache/e2e/onboarding/&lt;run-id&gt;/</code> in the checkout, the directory the script
-prints at the start: <code>shots/</code> holds a screenshot per step, <code>logs/electron.log</code>
-the app's output, and <code>run.json</code> each step's outcome. When the next-run step ran, <code>run.json</code> also
+prints at the start: <code class="code-short">shots/</code> holds a screenshot per step, <code class="code-short">logs/electron.log</code>
+the app's output, and <code class="code-short">run.json</code> each step's outcome. When the next-run step ran, <code class="code-short">run.json</code> also
 records the rail's duty kind and whether this Mac's service is registered, so a failure says which
 branch it took.</p>
 <p>A failure names the step, leaves a screenshot of that screen, and records the failure
-in <code>run.json</code>. If the local Cloud stand-in raises, the check stops and prints that
+in <code class="code-short">run.json</code>. If the local Cloud stand-in raises, the check stops and prints that
 error. The folder is git-ignored and nothing prunes it, so delete old runs when you no
-longer need them. Pass <code>ONBOARDING_E2E_ARTIFACTS</code> to put the screenshots and the log
-in a directory you choose; <code>run.json</code> is then written only if that directory is inside
-<code>data/cache/e2e/</code> or <code>BLOWHORN_LIVE_EVIDENCE_DIR</code>.</p>
+longer need them. Pass <code class="code-short">ONBOARDING_E2E_ARTIFACTS</code> to put the screenshots and the log
+in a directory you choose; <code class="code-short">run.json</code> is then written only if that directory is inside
+<code class="code-short">data/cache/e2e/</code> or <code>BLOWHORN_LIVE_EVIDENCE_DIR</code>.</p>
 <p>A desktop release runs this check once, after it makes the DMG, with
-<code>--app</code> pointed at the app inside the mounted DMG. A broken onboarding
+<code class="code-short">--app</code> pointed at the app inside the mounted DMG. A broken onboarding
 stops the release there, before anything is published.
-The same script is what <code>make onboarding-e2e</code> runs.</p>
+The same script is what <code class="code-short">make onboarding-e2e</code> runs.</p>
 <p>A program the check starts opens the sign-in URL. Your default browser
 stays closed, including on macOS.</p>
 <p>On macOS the Chrome for this check is launched with a throwaway
-<code>--user-data-dir</code> under the system temp directory, <code>--use-mock-keychain</code>,
-and <code>--password-store=basic</code>. A user-data directory outside that temp
+<code class="code-short">--user-data-dir</code> under the system temp directory, <code class="code-short">--use-mock-keychain</code>,
+and <code class="code-short">--password-store=basic</code>. A user-data directory outside that temp
 directory is refused. Every Chrome Blowhorn itself starts on that folder
 during the check, such as the extension's store page during setup, carries
 the same two switches, so macOS never shows &quot;Keychain Not Found&quot;.</p>
-<p>The check also sets <code>BLOWHORN_MUTE_AUDIO=1</code>, so the app and every Chrome it starts
-stay silent. On macOS it is quiet too (<code>BLOWHORN_QUIET_WINDOWS=1</code>): the app's window
+<p>The check also sets <code class="code-short">BLOWHORN_MUTE_AUDIO=1</code>, so the app and every Chrome it starts
+stay silent. On macOS it is quiet too (<code class="code-short">BLOWHORN_QUIET_WINDOWS=1</code>): the app's window
 stays invisible and never takes the focus, and the throwaway Google Chrome starts with
 no window, so you can keep working while it runs. Run it with
-<code>BLOWHORN_QUIET_WINDOWS=0</code> to watch the windows.</p>
+<code class="code-short">BLOWHORN_QUIET_WINDOWS=0</code> to watch the windows.</p>
 <p>The throwaway Chrome profile has no Google account, like many people's: the email in
 the wizard is what finds the person in the local Cloud. The happy path ends by
-checking that <code>blowhorn chrome profiles --json</code> still reports identity <code>ok</code> for the
-Chrome profile it mapped. A <code>drift</code> there means the mapping no longer matches what
+checking that <code>blowhorn chrome profiles --json</code> still reports identity <code class="code-short">ok</code> for the
+Chrome profile it mapped. A <code class="code-short">drift</code> there means the mapping no longer matches what
 Chrome shows, and every later run of that profile would be refused.</p>
 <p>The check runs only in the installed Google Chrome and loads the unpacked extension
 into it over the debugging pipe. If Google Chrome is missing, or will not load the
 extension, the check stops and says so. It never downloads or falls back to another
-browser. The check also sets <code>BLOWHORN_KEYCHAIN=0</code>, so the engine keeps the fixture
+browser. The check also sets <code class="code-short">BLOWHORN_KEYCHAIN=0</code>, so the engine keeps the fixture
 token in the throwaway home and does not write the login keychain.</p>
 
   <footer class="docs-page-footer">

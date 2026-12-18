@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -745,14 +745,14 @@ after, adds the extension only to the ones you marked.</p>
 <p>Before anything is written, Getting ready tells you what Blowhorn installs
 and waits for your <strong>Continue</strong>:</p>
 <ul>
-<li><strong>On this computer:</strong> a small helper in Chrome's <code>NativeMessagingHosts</code>
+<li><strong>On this computer:</strong> a small helper in Chrome's <code class="code-short">NativeMessagingHosts</code>
 folder so Chrome can talk to Blowhorn, and three commands in
-<code>~/.local/bin</code>: <code>blowhorn</code> (the CLI), <code>blowhorn-axi</code> and <code>blowhorn-mcp</code>.
-<code>blowhorn-mcp</code> starts the MCP server that comes inside the app when an AI
+<code class="code-short">~/.local/bin</code>: <code class="code-short">blowhorn</code> (the CLI), <code class="code-short">blowhorn-axi</code> and <code class="code-short">blowhorn-mcp</code>.
+<code class="code-short">blowhorn-mcp</code> starts the MCP server that comes inside the app when an AI
 assistant asks for it; nothing runs in the background. These belong to the
 whole computer, not to a Chrome profile. When Chrome is set to use a
 custom data directory, the same helper is also written under that
-directory's <code>NativeMessagingHosts</code>, because a Chrome run with a custom
+directory's <code class="code-short">NativeMessagingHosts</code>, because a Chrome run with a custom
 data directory reads only its own folder. The app writes none of them
 before you choose Continue; once they exist it keeps them current on each
 launch.</li>
@@ -786,7 +786,7 @@ turn it on, and its result shows right there. <strong>New order</strong> does th
 for the profile its desk is mapped to when it says the extension is
 missing. Chrome cannot be forced to update an extension from here: if a
 profile is on an older version, update it in that profile from
-<code>chrome://extensions</code>.</p>
+<code class="code-short">chrome://extensions</code>.</p>
 <p>If Getting ready takes longer than usual, <strong>Start again</strong> says so itself -
 press it: Blowhorn stops the attempt still running and begins a new
 one.</p>
@@ -817,7 +817,7 @@ talks to, then confirm the extension answers:</p>
 talking. The report also lists each Chrome profile with a Web Store
 install and its version.</p>
 <p>If it says the extension is too old for this Blowhorn, update it: open
-<code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, and choose <strong>Update</strong>
+<code class="code-short">chrome://extensions</code>, turn on <strong>Developer mode</strong>, and choose <strong>Update</strong>
 (or restart Chrome). Do not load it unpacked over a store install.</p>
 <h2 id="check-it-from-the-toolbar">Check it from the toolbar</h2><p>On first install the extension opens the Blowhorn welcome page. Its
 toolbar button shows the Blowhorn paw in grey until this Chrome profile
@@ -832,7 +832,7 @@ The panel says so only when the app itself reports an older version.</li>
 the app's setup status could not be read. Downloading the app again does
 not fix this. <strong>Repair</strong> opens the app and sets the connection up again;
 the app also repairs it by itself the next time it opens. If that does
-not help, quit and reopen Blowhorn, or run <code>blowhorn setup --yes</code> in
+not help, quit and reopen Blowhorn, or run <code class="code-short">blowhorn setup --yes</code> in
 Terminal, then reopen Chrome. The panel's <strong>Details</strong> line says what
 went wrong: include it when you contact support.</li>
 <li><strong>Finish setup in Blowhorn</strong> - Blowhorn changed in a way that needs the
@@ -873,7 +873,7 @@ follow the printed steps. Through the Blowhorn mapping:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome extension-install --profile company</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>By the Chrome profile directory, as <code>blowhorn chrome profiles</code> prints it:</p>
+<p>By the Chrome profile directory, as <code class="code-short">blowhorn chrome profiles</code> prints it:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -887,13 +887,13 @@ follow the printed steps. Through the Blowhorn mapping:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome extension-install --chrome-profile <span class="s1">&#39;Profile 12&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--chrome-profile</code> can be given more than once. Either flag with
-<code>--all-profiles</code> is refused. A <code>--profile</code> inherited from
-<code>BLOWHORN_PROFILE</code> or <code>defaults.profile</code> does not count: type it on this
+<p><code class="code-short">--chrome-profile</code> can be given more than once. Either flag with
+<code class="code-short">--all-profiles</code> is refused. A <code class="code-short">--profile</code> inherited from
+<code class="code-short">BLOWHORN_PROFILE</code> or <code class="code-short">defaults.profile</code> does not count: type it on this
 command.</p>
 <p>The printed steps are: switch to that Chrome profile, open
-<code>chrome://extensions</code>, turn on Developer mode, choose <strong>Load unpacked</strong>,
-select the <code>extension/</code> directory the command names, then check with
+<code class="code-short">chrome://extensions</code>, turn on Developer mode, choose <strong>Load unpacked</strong>,
+select the <code class="code-short">extension/</code> directory the command names, then check with
 <code>blowhorn chrome extension-status</code>. There is no file the command can write
 that installs an extension in one profile only, so this route always ends
 with those clicks.</p>
@@ -956,8 +956,8 @@ no managed banner.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>On Linux both files live where only root can write. Blowhorn never asks for
-root and refuses to run under <code>sudo</code>: a write it cannot make is refused
-with the file, its exact content, and the one <code>sudo</code> command that writes
+root and refuses to run under <code class="code-short">sudo</code>: a write it cannot make is refused
+with the file, its exact content, and the one <code class="code-short">sudo</code> command that writes
 that file. Write that file, then run the plain install as yourself for the
 host.</p>
 <h2 id="see-which-route-is-on-disk">See which route is on disk</h2><figure class="term term-prompt" data-lang="bash">
@@ -973,8 +973,8 @@ host.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome extension-status</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The report includes <code>Install route: policy</code>, <code>external</code>, or <code>none</code>. A
-policy line ends <code>not confirmed in chrome</code>; an external line ends <code>waiting for your click</code>. Those lines say what Chrome was asked to do, never that a
+<p>The report includes <code class="code-short">Install route: policy</code>, <code class="code-short">external</code>, or <code class="code-short">none</code>. A
+policy line ends <code class="code-short">not confirmed in chrome</code>; an external line ends <code class="code-short">waiting for your click</code>. Those lines say what Chrome was asked to do, never that a
 profile's copy was confirmed.</p>
 <h2 id="from-the-desktop-app">From the desktop app</h2><p>Settings has one <strong>chrome extension</strong> card, on its <strong>Setup</strong> page. The segmented control is the
 route: <strong>every profile</strong> or <strong>ask in each profile</strong>. The button stays
@@ -988,13 +988,13 @@ is out of date. Move it to the store install so Chrome keeps it current:</p>
 <ol>
 <li>Run the install again with the flags you used the first time.</li>
 <li>In each Chrome profile that loaded the extension unpacked, open
-<code>chrome://extensions</code>, remove the old copy, and choose <strong>Load unpacked</strong>
-again with the <code>extension/</code> directory.</li>
-<li>If you used <code>--all-profiles</code>, remove the old id's entry by hand: the
+<code class="code-short">chrome://extensions</code>, remove the old copy, and choose <strong>Load unpacked</strong>
+again with the <code class="code-short">extension/</code> directory.</li>
+<li>If you used <code class="code-short">--all-profiles</code>, remove the old id's entry by hand: the
 command adds and removes only the current id.</li>
 <li>Check with <code>blowhorn chrome extension-status</code>.</li>
 </ol>
-<p>Your profile mappings (<code>blowhorn chrome map</code>) do not name the extension id
+<p>Your profile mappings (<code class="code-short">blowhorn chrome map</code>) do not name the extension id
 and do not change.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/reference/use-the-chrome-extension/">The Chrome extension, at a glance</a> - the side panel and its layout.</li>

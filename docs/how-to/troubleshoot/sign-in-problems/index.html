@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -730,11 +730,11 @@
   </ul>
 </div>
 </details><p>Sessions expire. When one does, sign in again by hand in the mapped Google Chrome
-profile, or run <code>blowhorn profile auth</code> for that platform. Scheduled passes
+profile, or run <code class="code-short">blowhorn profile auth</code> for that platform. Scheduled passes
 never wait for a person: an unattended job whose session is gone fails by
 name instead of hanging.</p>
 <h2 id="blowhorn-account">Blowhorn account</h2><p>This is separate from signing in to LinkedIn, X or Reddit. When the app or
-<code>blowhorn auth login</code> opens the sign-in page, finish in the browser and choose
+<code class="code-short">blowhorn auth login</code> opens the sign-in page, finish in the browser and choose
 <strong>Allow</strong>. If the page asks you to update Blowhorn, update it and start sign-in
 again. If you see <strong>Authorization complete</strong>, return to the app or terminal;
 the browser tab can stay open.</p>
@@ -751,7 +751,7 @@ challenge LinkedIn shows, then run again. If the challenge keeps returning,
 pause the schedule until it clears so no pass spends itself against it.</p>
 <p>If a sign-in does not take, a command that works on LinkedIn stops there:
 nothing is read or clicked, the run says it could not confirm a LinkedIn
-session, and it exits non-zero. <code>analytics</code> reads no page and records nothing.</p>
+session, and it exits non-zero. <code class="code-short">analytics</code> reads no page and records nothing.</p>
 <h2 id="x">X</h2><p>Check the session first without posting anything:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -766,16 +766,16 @@ session, and it exits non-zero. <code>analytics</code> reads no page and records
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform x --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Under the default extension launch mode, <code>profile auth</code> types nothing. It
+<p>Under the default extension launch mode, <code class="code-short">profile auth</code> types nothing. It
 confirms a session that is already signed in; otherwise it opens X's sign-in
-page and waits for you to sign in by hand. With <code>--chrome-launch cdp</code> it tries
+page and waits for you to sign in by hand. With <code class="code-short">--chrome-launch cdp</code> it tries
 the stored credentials.</p>
 <p>A run that finds X signed out signs in with the stored credentials itself.
 Under the extension's
 <a href="/docs/reference/chrome/#extension-mode-classic-or-background">classic mode</a>,
 or with an older extension, it stops before typing, because typing does not
 reach X's sign-in form: sign in by hand in the tab, or run with
-<code>--chrome-launch cdp</code>.</p>
+<code class="code-short">--chrome-launch cdp</code>.</p>
 <p>Blowhorn types only into the sign-in dialog's own field, and only into a field
 a person could actually click. It never navigates the page away, never submits
 the username twice, and leaves the form where it is when the walk stops so you
@@ -792,7 +792,7 @@ names the step and the reason. Field values are never in that copy.</p>
 <h2 id="captcha-and-second-factors">CAPTCHA and second factors</h2><p>Any CAPTCHA or second factor hands the browser back to you: the run stops,
 completes nothing on your behalf, and leaves the page where it is. Complete
 the challenge once by hand, then run again. For a login that always needs you
-present, run with <code>--headed</code> so the window stays visible.</p>
+present, run with <code class="code-short">--headed</code> so the window stays visible.</p>
 <p>If challenges keep coming back in one Chrome profile, open the free check at
 <a href="https://tells.blowhorn.ai/">Blowhorn Tells</a> in that profile. It shows what
 sites can see about the browser, such as a VPN or proxy, an automation flag, or

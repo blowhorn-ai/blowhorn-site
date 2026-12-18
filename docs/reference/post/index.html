@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -734,26 +734,26 @@
 This page covers what the command reference cannot say: what counts
 as pending, the one-click rule, and how posting behaves on each
 platform. Every flag and example for the command is in
-<a href="/docs/reference/cli/post/"><code>blowhorn post</code> in the CLI reference</a>; the steps live
+<a href="/docs/reference/cli/post/"><code class="code-short">blowhorn post</code> in the CLI reference</a>; the steps live
 in the how-to guides under Related.</p>
-<h2 id="what-pending-means">What &quot;pending&quot; means</h2><p>An activity is pending when &quot;Approved?&quot; says <code>yes</code> or <code>true</code>, &quot;Date Promoted&quot;
+<h2 id="what-pending-means">What &quot;pending&quot; means</h2><p>An activity is pending when &quot;Approved?&quot; says <code class="code-short">yes</code> or <code class="code-short">true</code>, &quot;Date Promoted&quot;
 is empty, &quot;Promote On&quot; is due or blank, and the profile and platform
-resolve. <code>--check-queue</code> lists the pending activities without publishing
-anything, opening no browser and hitting no API. <code>--dry-run</code> walks the
+resolve. <code class="code-short">--check-queue</code> lists the pending activities without publishing
+anything, opening no browser and hitting no API. <code class="code-short">--dry-run</code> walks the
 whole run, printing what would go out, and marks nothing done. Its summary
 is a simulation, not a publishing result: simulated rows are counted under
-<code>Simulated</code>, never <code>Succeeded</code>, the status reads <code>simulation completed - publishing not validated</code>, and the stages under the summary say which were
+<code class="code-short">Simulated</code>, never <code class="code-short">Succeeded</code>, the status reads <code>simulation completed - publishing not validated</code>, and the stages under the summary say which were
 validated (queue validation, and authentication where a sign-in or
 credential check ran) and which were skipped (compose editor interaction,
 text input and post submission; the editor stages are not applicable on an
 API platform). A dry run that simulates cleanly therefore does not prove
-the editor or typing would work on the real run. A dry run whose profile the account check refuses (signed in as another account, or no account confirmed) ends with exit 1 and says the reason whole above the summary table, so a script can tell it from a passing rehearsal. A live run the account check stops exits 1 too, under <code>--profile all</code> as well: nothing is sent for the refused profile or activity, and with <code>-v</code> the summary reads <code>failed: the account check refused the post</code>. The <code>comment</code> queue does the same, reading <code>failed: the account check refused the comment</code>. Neither exits 1 for this when the same run sent or clicked something your account could not record, so that a retried job does not send it twice.</p>
+the editor or typing would work on the real run. A dry run whose profile the account check refuses (signed in as another account, or no account confirmed) ends with exit 1 and says the reason whole above the summary table, so a script can tell it from a passing rehearsal. A live run the account check stops exits 1 too, under <code class="code-short">--profile all</code> as well: nothing is sent for the refused profile or activity, and with <code class="code-short">-v</code> the summary reads <code>failed: the account check refused the post</code>. The <code class="code-short">comment</code> queue does the same, reading <code>failed: the account check refused the comment</code>. Neither exits 1 for this when the same run sent or clicked something your account could not record, so that a retried job does not send it twice.</p>
 <p><code>--dry-run --payload-stdin</code> is a dry fire of one post that is not saved:
-the post's values (the fields <code>content save</code> takes, naming one Profile and
+the post's values (the fields <code class="code-short">content save</code> takes, naming one Profile and
 one Platform) arrive as JSON on stdin and take the same dry run, printing
 each stage as it is reached (<code>Dry fire · signin · signed in to LinkedIn</code>).
 It writes nothing to your Blowhorn account - no post, routine, ledger entry
-or run record - and <code>--json</code> ends with the result. Hacker News is refused,
+or run record - and <code class="code-short">--json</code> ends with the result. Hacker News is refused,
 because its dry run signs in. The app's New order uses it for <strong>Dry fire</strong>.</p>
 <p>A YouTube upload from a profile without a Data API consent is walked
 through Studio's upload dialog as far as the Visibility page and stops
@@ -781,16 +781,16 @@ nothing, and never retried by the run. See
 <a href="/docs/explanation/never-twice/">How Blowhorn avoids repeat posts</a>.</p>
 <h2 id="platform-behavior">Platform behavior</h2><p>LinkedIn, X, Reddit, Hacker News, and YouTube drive your Google Chrome
 through the extension. Slack, Bluesky, and GitHub post through their APIs.
-A plan-only YouTube <code>--dry-run</code> opens no browser: it only plans each
+A plan-only YouTube <code class="code-short">--dry-run</code> opens no browser: it only plans each
 upload, comment, reply, like and Posts tab post, so it needs no Chrome
-profile, extension or window. A dry fire (<code>--payload-stdin</code>) still walks
+profile, extension or window. A dry fire (<code class="code-short">--payload-stdin</code>) still walks
 Studio's dialog in Chrome. Reddit
-activities need their subreddit as <code>r/&lt;name&gt;</code> in &quot;Destination&quot; or &quot;Amplify&quot;;
+activities need their subreddit as <code class="code-short">r/&lt;name&gt;</code> in &quot;Destination&quot; or &quot;Amplify&quot;;
 without one the activity is skipped. A &quot;Comment on&quot; activity addressed to a
-LinkedIn or Reddit location becomes a comment under <code>post</code> as well as
-under <code>comment</code>; X has no comment flow.</p>
-<p>GitHub is amplify-only under <code>post</code>: <code>--platform github</code> needs an
-<code>--amplify</code> issue or pull-request URL, or a GitHub activity's &quot;Amplify&quot;
+LinkedIn or Reddit location becomes a comment under <code class="code-short">post</code> as well as
+under <code class="code-short">comment</code>; X has no comment flow.</p>
+<p>GitHub is amplify-only under <code class="code-short">post</code>: <code class="code-short">--platform github</code> needs an
+<code class="code-short">--amplify</code> issue or pull-request URL, or a GitHub activity's &quot;Amplify&quot;
 column, and refuses without one.</p>
 <h3 id="tags">Tags</h3><p>A tag is written in each platform's own form in that platform's &quot;Message
 Text&quot;, and is never placed on a guess:</p>
@@ -808,34 +808,34 @@ Text&quot;, and is never placed on a guess:</p>
     <tr>
       <td><span class="table-key">LinkedIn</span></td>
       <td>picked from LinkedIn's own list</td>
-      <td class="table-desc">Refuses any post, Page post, group post, repost with thoughts or comment whose text holds <code>@name</code>, naming the activity and the tag, before Chrome opens - a dry run too. Write the name without <code>@</code> to send it as plain text.</td>
+      <td class="table-desc">Refuses any post, Page post, group post, repost with thoughts or comment whose text holds <code class="code-short">@name</code>, naming the activity and the tag, before Chrome opens - a dry run too. Write the name without <code class="code-short">@</code> to send it as plain text.</td>
     </tr>
     <tr>
       <td><span class="table-key">X</span></td>
-      <td><code>@handle</code></td>
+      <td><code class="code-short">@handle</code></td>
       <td class="table-desc">Types it as written. A tag that ends a line (only spaces or punctuation before the line break) is refused, because the line break could pick from X's suggestion list instead. A thread is never split inside a tag.</td>
     </tr>
     <tr>
       <td><span class="table-key">Bluesky</span></td>
-      <td><code>@name.domain</code></td>
+      <td><code class="code-short">@name.domain</code></td>
       <td class="table-desc">Looks each handle up before the first post goes out and sends the tag linked to that account. A handle that names no account refuses the activity, with nothing sent.</td>
     </tr>
     <tr>
       <td><span class="table-key">Reddit</span></td>
-      <td><code>u/name</code> or <code>r/name</code></td>
+      <td><code class="code-short">u/name</code> or <code class="code-short">r/name</code></td>
       <td class="table-desc">Types it as written.</td>
     </tr>
     <tr>
       <td><span class="table-key">Slack</span></td>
-      <td><code>&lt;@U…&gt;</code>, a member's id</td>
-      <td class="table-desc">Sends it as written. A plain <code>@name</code> is plain text.</td>
+      <td><code class="code-short">&lt;@U…&gt;</code>, a member's id</td>
+      <td class="table-desc">Sends it as written. A plain <code class="code-short">@name</code> is plain text.</td>
     </tr>
   </tbody>
 </table>
 </div>
 <p>What each platform shows for a tag that went out has not been recorded yet.</p>
 <h2 id="related">Related</h2><ul>
-<li><a href="/docs/reference/cli/post/"><code>blowhorn post</code> in the CLI reference</a> - every flag and example for this command.</li>
+<li><a href="/docs/reference/cli/post/"><code class="code-short">blowhorn post</code> in the CLI reference</a> - every flag and example for this command.</li>
 <li><a href="/docs/how-to/publish/post-content/">Preview and publish queued posts</a> - the run in practice.</li>
 <li><a href="/docs/reference/content-queue/">Content queue columns and activity states</a> - what the activities hold.</li>
 <li><a href="/docs/reference/platforms/">Platforms</a> - per-platform actions and limits.</li>

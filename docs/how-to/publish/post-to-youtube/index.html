@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -783,7 +783,7 @@ for a YouTube sign-in. The full procedure is in
 </li>
 <li>
 <p><strong>Store the channel's address by ID</strong>, shown at
-youtube.com/account_advanced. A handle address (<code>/@name</code>) is refused,
+youtube.com/account_advanced. A handle address (<code class="code-short">/@name</code>) is refused,
 because Blowhorn never guesses which channel a handle means.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -830,11 +830,11 @@ one path never falls back to the other.</p>
 <p>If the profile has no YouTube credential, <code>blowhorn post --profile your-profile --platform youtube</code> exits non-zero and says the profile has
 no credential for youtube, so nothing can be selected for posting, and
 to add one with <code>blowhorn profile set your-profile &lt;KEY&gt;=&lt;value&gt;</code>. That
-message does not name <code>YT_CHANNEL_URL</code>. Set the key as shown above. A
+message does not name <code class="code-short">YT_CHANNEL_URL</code>. Set the key as shown above. A
 handle address is refused by name, with the ID form to use. Nothing
 opens Google Chrome in either case.</p>
-<h2 id="upload-a-video">Upload a video</h2><p>Set <code>Video URL</code>, <code>Title</code> and <code>Message Text</code> (the description). Leave
-<code>Comment on</code>, <code>Amplify</code> and <code>Community</code> blank. A blank <code>Visibility</code> is
+<h2 id="upload-a-video">Upload a video</h2><p>Set <code class="code-short">Video URL</code>, <code class="code-short">Title</code> and <code class="code-short">Message Text</code> (the description). Leave
+<code class="code-short">Comment on</code>, <code class="code-short">Amplify</code> and <code class="code-short">Community</code> blank. A blank <code class="code-short">Visibility</code> is
 private.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -865,17 +865,17 @@ private.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Through Google Chrome, Blowhorn opens Studio's upload page at the
-channel ID in <code>YT_CHANNEL_URL</code>, attaches the file, and walks Details,
+channel ID in <code class="code-short">YT_CHANNEL_URL</code>, attaches the file, and walks Details,
 Video elements, Checks and Visibility. It answers &quot;made for kids&quot; with
 No, and stops if Studio Checks reports a problem, with nothing
 published. The channel is checked when the upload page shows, once
 Details opens, and again just before the final click, because Studio can
 switch channels after the upload page first showed. If the address is
-not the channel <code>YT_CHANNEL_URL</code> names, the activity stops with nothing
+not the channel <code class="code-short">YT_CHANNEL_URL</code> names, the activity stops with nothing
 published.</p>
 <p>Visibility is chosen explicitly and verified before that click. Studio's
 Visibility page starts on Public, with the final button reading Publish.
-Blowhorn selects the row's setting (<code>private</code> when <code>Visibility</code> is
+Blowhorn selects the row's setting (<code class="code-short">private</code> when <code class="code-short">Visibility</code> is
 blank), reads the choice back, and clicks only when the button reads
 Save (private or unlisted) or Publish (public). If the button does not
 read what that setting requires, the click is refused and nothing is
@@ -884,7 +884,7 @@ published. Unlisted and Public have not been live-clicked.</p>
 <em>clicked, outcome not read</em>: check the upload in YouTube Studio.</p>
 <p>The title may be at most 100 characters and the description at most
 5,000. A longer value is refused before the file is fetched and before
-Studio opens, not shortened. <code>&lt;</code> and <code>&gt;</code> are refused in both.</p>
+Studio opens, not shortened. <code class="code-short">&lt;</code> and <code class="code-short">&gt;</code> are refused in both.</p>
 <p>Once the file is attached, Studio has already saved the upload as
 private, including during a dry fire through Google Chrome or a walk
 that later stops. Delete that draft in YouTube Studio if you do not want
@@ -915,7 +915,7 @@ would run. It does not open Chrome, attach a file, or mark the activity
 done. The next post of the row attaches again. A post that clicks
 Studio's final button clears the record too. The Data API path keeps
 its own resumable upload and leaves this record where it is. A preview
-that does not download the file (<code>blowhorn post --dry-run</code> without a
+that does not download the file (<code class="code-short">blowhorn post --dry-run</code> without a
 dry fire) cannot see the record, because the record is keyed by the
 file. Changing the title, the file, the channel or the visibility is a
 different row.</p>
@@ -929,14 +929,14 @@ confirmed, never from a byte it did not.</p>
 capped at 64 seconds), the row is held and the session is kept for the
 next run. If the last chunk went out and nothing could be read after it,
 the activity is recorded as sent, outcome not read, and is not blindly
-retried. A quota, <code>uploadLimitExceeded</code>, rate-limit or 429 answer holds
+retried. A quota, <code class="code-short">uploadLimitExceeded</code>, rate-limit or 429 answer holds
 the row instead of failing it, and stops further Data API work for the
 rest of the run. This path has not been live-checked.</p>
 <p>On the Data API path no Visibility page is walked. The visibility is
 sent with the upload and read back from YouTube's answer; a different
 visibility, or none, is reported but does not undo the upload, which
 has already happened. YouTube may lock uploads from an API project that
-has not passed Google's audit to private, so a <code>public</code> or <code>unlisted</code>
+has not passed Google's audit to private, so a <code class="code-short">public</code> or <code class="code-short">unlisted</code>
 upload says so before it starts. Set
 <code>BLOWHORN_YOUTUBE_API_PROJECT_UNVERIFIED=false</code> once your project has
 passed the audit to stop that warning.</p>
@@ -948,10 +948,10 @@ An activity past that ceiling waits for the next day. A dry run
 counts its planned rows against that ceiling for the rest of the same
 run, so it holds what the real run would; it does not stamp the
 activity, so the count does not carry into tomorrow.</p>
-<h2 id="set-a-custom-thumbnail">Set a custom thumbnail</h2><p>On a video upload, set <code>Image URL</code> to a picture as well as <code>Video URL</code>
+<h2 id="set-a-custom-thumbnail">Set a custom thumbnail</h2><p>On a video upload, set <code class="code-short">Image URL</code> to a picture as well as <code class="code-short">Video URL</code>
 to the video. Through the Data API, Blowhorn uploads that picture as the
 video's custom thumbnail after the upload answers with a video id. The
-video itself still comes from <code>Video URL</code>.</p>
+video itself still comes from <code class="code-short">Video URL</code>.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -969,10 +969,10 @@ video itself still comes from <code>Video URL</code>.</p>
 (<a href="https://support.google.com/youtube/answer/72431">Add a custom thumbnail</a>).
 Blowhorn sends the picture only when the file is one of those and under
 2,000,000 bytes. The Data API call is
-<a href="https://developers.google.com/youtube/v3/docs/thumbnails/set"><code>thumbnails.set</code></a>.
+<a href="https://developers.google.com/youtube/v3/docs/thumbnails/set"><code class="code-short">thumbnails.set</code></a>.
 That page also allows a larger JPEG or PNG, up to 50 MB, and says the
 call costs about 50 quota units. Blowhorn keeps the Help page's stricter
-limit. The 50 units are counted only when you set <code>thumbnails.set=50</code> in
+limit. The 50 units are counted only when you set <code class="code-short">thumbnails.set=50</code> in
 <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code>.</p>
 <p>If the thumbnail cannot be set, the video upload still stands. The report
 says the thumbnail was not set and that the video stays. Set the
@@ -981,14 +981,14 @@ not upload it again.</p>
 <p>Through Google Chrome, Studio's upload walk does not set a custom
 thumbnail yet. The report says so. Set it in YouTube Studio after the
 upload.</p>
-<p><code>Image URL</code> on a Posts-tab post is the post's image, not a video
+<p><code class="code-short">Image URL</code> on a Posts-tab post is the post's image, not a video
 thumbnail. A comment, a reply, or a like does not get one either. A
 picture Blowhorn builds from a YouTube link in the text, for the desktop
 preview, is never uploaded.</p>
-<h2 id="choose-visibility">Choose visibility</h2><p>Set <code>Visibility</code> to <code>private</code> (the default), <code>unlisted</code> or <code>public</code>. Any
+<h2 id="choose-visibility">Choose visibility</h2><p>Set <code class="code-short">Visibility</code> to <code class="code-short">private</code> (the default), <code class="code-short">unlisted</code> or <code class="code-short">public</code>. Any
 other value is refused. These settings belong only to YouTube: a
-LinkedIn, X or other activity that sets <code>Visibility</code>, <code>Short</code> or
-<code>Community</code> is refused by name (leave the setting blank).</p>
+LinkedIn, X or other activity that sets <code class="code-short">Visibility</code>, <code class="code-short">Short</code> or
+<code class="code-short">Community</code> is refused by name (leave the setting blank).</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1005,14 +1005,14 @@ LinkedIn, X or other activity that sets <code>Visibility</code>, <code>Short</co
 <p>Through Google Chrome, the choice is verified on Studio's Visibility
 page before the final click, as described above. Unlisted and Public
 have not been live-clicked. Through the Data API, the visibility is only
-read back from YouTube's answer after the upload, and a <code>public</code> or
-<code>unlisted</code> upload may land private on an unaudited API project, as
+read back from YouTube's answer after the upload, and a <code class="code-short">public</code> or
+<code class="code-short">unlisted</code> upload may land private on an unaudited API project, as
 described above.</p>
-<h2 id="upload-a-short">Upload a Short</h2><p>Set <code>Short</code> to <code>yes</code>. The video must be 3 minutes or less, and vertical
+<h2 id="upload-a-short">Upload a Short</h2><p>Set <code class="code-short">Short</code> to <code class="code-short">yes</code>. The video must be 3 minutes or less, and vertical
 or square (not wider than it is tall). A row that fails either check is
 refused once the file has been downloaded, before Studio's dialog
 proceeds (or, on the Data API path, before any byte is sent). A
-plan-only <code>--dry-run</code> does not download the file, so it does not measure
+plan-only <code class="code-short">--dry-run</code> does not download the file, so it does not measure
 length or shape and will not catch a Short that is too long or too wide.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1027,13 +1027,13 @@ length or shape and will not catch a Short that is too long or too wide.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;YouTube&#34;,&#34;Profile&#34;:&#34;your-profile&#34;,&#34;Title&#34;:&#34;Launch in 30 seconds&#34;,&#34;Message Text&#34;:&#34;A quick look at what shipped.&#34;,&#34;Video URL&#34;:&#34;https://example.com/short.mp4&#34;,&#34;Short&#34;:&#34;yes&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A blank <code>Short</code> means the video is not a Short. Use <code>yes</code> or <code>no</code>; a JSON
-<code>true</code> or <code>false</code> is stored as <code>yes</code> or <code>no</code>. The string <code>&quot;true&quot;</code> is
+<p>A blank <code class="code-short">Short</code> means the video is not a Short. Use <code class="code-short">yes</code> or <code class="code-short">no</code>; a JSON
+<code class="code-short">true</code> or <code class="code-short">false</code> is stored as <code class="code-short">yes</code> or <code class="code-short">no</code>. The string <code class="code-short">&quot;true&quot;</code> is
 refused.</p>
-<h2 id="post-on-the-posts-tab">Post on the Posts tab</h2><p>Set <code>Community</code> to <code>yes</code> and put the text in <code>Message Text</code>. Optionally
-set <code>Image URL</code> to one image. That image is the post's picture. It is not
-a custom thumbnail for a video. Leave <code>Title</code>, <code>Video URL</code>, <code>Comment on</code>
-and <code>Amplify</code> blank: any of those, or an <code>@</code> tag in the text, is refused
+<h2 id="post-on-the-posts-tab">Post on the Posts tab</h2><p>Set <code class="code-short">Community</code> to <code class="code-short">yes</code> and put the text in <code class="code-short">Message Text</code>. Optionally
+set <code class="code-short">Image URL</code> to one image. That image is the post's picture. It is not
+a custom thumbnail for a video. Leave <code class="code-short">Title</code>, <code class="code-short">Video URL</code>, <code class="code-short">Comment on</code>
+and <code class="code-short">Amplify</code> blank: any of those, or an <code class="code-short">@</code> tag in the text, is refused
 by name. YouTube states no text length, so Blowhorn does not check one.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1051,10 +1051,10 @@ by name. YouTube states no text length, so Blowhorn does not check one.</p>
 <p>A Posts-tab post runs only in signed-in Chrome. There is no Data API call
 for it. A scheduled run holds the activity for a run you start yourself.
 Each profile may publish 2 Posts-tab posts a day.</p>
-<h2 id="comment-reply-or-like">Comment, reply or like</h2><p>A comment puts the video's address in <code>Comment on</code> and the text in
-<code>Message Text</code>. A reply uses the comment's own address, the watch URL
-with <code>&amp;lc=</code>. A like puts the video's address in <code>Amplify</code> and leaves
-<code>Message Text</code> blank.</p>
+<h2 id="comment-reply-or-like">Comment, reply or like</h2><p>A comment puts the video's address in <code class="code-short">Comment on</code> and the text in
+<code class="code-short">Message Text</code>. A reply uses the comment's own address, the watch URL
+with <code class="code-short">&amp;lc=</code>. A like puts the video's address in <code class="code-short">Amplify</code> and leaves
+<code class="code-short">Message Text</code> blank.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1094,11 +1094,11 @@ with <code>&amp;lc=</code>. A like puts the video's address in <code>Amplify</co
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;YouTube&#34;,&#34;Profile&#34;:&#34;your-profile&#34;,&#34;Amplify&#34;:&#34;https://www.youtube.com/watch?v=VIDEO_ID&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>An <code>@name</code> in a comment or reply is refused before anything is typed. A
+<p>An <code class="code-short">@name</code> in a comment or reply is refused before anything is typed. A
 reply to a reply is refused. A like that carries text is refused. A
 scheduled run holds every comment, reply and like for a run you start
 yourself: YouTube treats automated engagement as spam.</p>
-<p>If the Like button already reads as pressed (<code>aria-pressed=true</code>),
+<p>If the Like button already reads as pressed (<code class="code-short">aria-pressed=true</code>),
 Blowhorn leaves it alone and records the like as done. That differs from
 Facebook, where an already-reacted post is left unclicked and is not
 recorded as done.</p>
@@ -1119,7 +1119,7 @@ the run.</p>
 because the quota belongs to your API project, not to one profile.
 Posture does not set that budget. Set <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code>
 and <code>BLOWHORN_YOUTUBE_API_DAILY_UNITS</code> if you want a count before the
-API answers. Google gives <code>videos.insert</code> its own bucket of 100 calls a
+API answers. Google gives <code class="code-short">videos.insert</code> its own bucket of 100 calls a
 day, separate from the 10,000 units for other methods (quota calculator,
 read 2026-11-24). Blowhorn's configured unit pool does not split that
 bucket out, and it does not hard-code either number.</p>

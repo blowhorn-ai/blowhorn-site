@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -776,7 +776,7 @@ on the same tab. When the one they pick has been renamed or signed in to
 another account since it was linked, that Chrome profile reads &quot;This Chrome
 profile changed since it was linked.&quot; and offers <strong>Confirm</strong> instead of the
 button. The desktop app never asks you to run a command.</p>
-<p>A profile can post to YouTube once it has <code>YT_CHANNEL_URL</code> in its credential,
+<p>A profile can post to YouTube once it has <code class="code-short">YT_CHANNEL_URL</code> in its credential,
 set to the channel's address by ID (<code>https://www.youtube.com/channel/UC...</code>,
 shown at youtube.com/account_advanced). In the desktop app it is the
 <strong>Channel address</strong> field on the same <strong>YouTube</strong> row of the profile's
@@ -785,13 +785,13 @@ by its channel ID, with <strong>Channel set</strong> (nothing checks a YouTube s
 from there), and choosing that row opens the field to change it. From
 Terminal it is <code>blowhorn profile set &lt;profile&gt; YT_CHANNEL_URL=https://www.youtube.com/channel/UC...</code> (<a href="/docs/how-to/set-up/platform-accounts/">Connect platform
 accounts</a>).</p>
-<p>A handle address (<code>/@name</code>) is refused by both, with the reason and nothing
+<p>A handle address (<code class="code-short">/@name</code>) is refused by both, with the reason and nothing
 saved, because Blowhorn never guesses which channel a handle means. A handle
 address saved before that refusal reads <strong>Needs channel ID</strong> on <strong>Accounts</strong>,
 and the field shows why until you replace it.
 <code>blowhorn profile status --json</code> reports the channel as YouTube's account
-(its <code>username</code>); YouTube is not a column of the status table and
-<code>--check-sessions</code> does not check it.</p>
+(its <code class="code-short">username</code>); YouTube is not a column of the status table and
+<code class="code-short">--check-sessions</code> does not check it.</p>
 <h2 id="live-checks">Live checks</h2><p>Uploads through YouTube Studio, in signed-in Google Chrome, are the
 supported path and the default. One hand-supervised private Studio upload
 has already been run (2026-11-19): the upload page, the hidden
@@ -810,7 +810,7 @@ and likes through the Data API have not had a live check either.</p>
 <h2 id="what-blowhorn-does-on-youtube">What Blowhorn does on YouTube</h2><ul>
 <li>
 <p><strong>Uploads a video</strong> with <code>blowhorn post --platform youtube</code>. Set the
-activity's <code>Video URL</code>, <code>Title</code> and <code>Message Text</code> (the description).
+activity's <code class="code-short">Video URL</code>, <code class="code-short">Title</code> and <code class="code-short">Message Text</code> (the description).
 Blowhorn walks YouTube Studio's upload dialog: Details, Video elements,
 Checks and Visibility. It answers &quot;made for kids&quot; with No, and stops if
 Studio Checks reports a problem, with nothing published.</p>
@@ -824,18 +824,18 @@ only when the final button reads Save (private or unlisted) or Publish
 is read after a successful click, so the activity is recorded as
 <em>clicked, outcome not read</em>: check the upload in YouTube Studio.
 Studio's walk does not set a custom thumbnail. When the activity also
-has an <code>Image URL</code>, the report says a custom thumbnail is not yet in
+has an <code class="code-short">Image URL</code>, the report says a custom thumbnail is not yet in
 the Studio walk. Set it in YouTube Studio.</p>
 </li>
 <li>
-<p><strong>Visibility</strong> is the activity's <code>Visibility</code> setting: <code>private</code> (the
-default), <code>unlisted</code> or <code>public</code>. Any other value is refused. Through
+<p><strong>Visibility</strong> is the activity's <code class="code-short">Visibility</code> setting: <code class="code-short">private</code> (the
+default), <code class="code-short">unlisted</code> or <code class="code-short">public</code>. Any other value is refused. Through
 the Data API, the visibility is read back from YouTube's answer after
 the upload and a different one is reported, not undone; see the Data
 API upload below.</p>
-<p><strong>Short</strong> set to <code>yes</code> marks a Short; the video must be 3 minutes or less
+<p><strong>Short</strong> set to <code class="code-short">yes</code> marks a Short; the video must be 3 minutes or less
 and vertical or square (not wider than it is tall). That length and shape
-are measured only once the file is on disk, so a plan-only <code>--dry-run</code>
+are measured only once the file is on disk, so a plan-only <code class="code-short">--dry-run</code>
 (which opens no browser) does not catch a Short that is too long or too
 wide. A live run, or a Google Chrome dry fire that downloads the file,
 refuses it before Studio's dialog proceeds (or, on the Data API path,
@@ -843,34 +843,34 @@ before any byte is sent). See <a href="/docs/reference/content-queue/#youtube-se
 settings</a>.</p>
 </li>
 <li>
-<p><strong>Comments, replies and likes.</strong> <code>Comment on</code> set to a video address is a
-comment, and set to a comment's address (its <code>&amp;lc=</code> link) is a reply.
-<code>Amplify</code> set to a video address with no <code>Message Text</code> is a like.
-A comment or reply with an <code>@name</code> in it is refused before anything is
+<p><strong>Comments, replies and likes.</strong> <code class="code-short">Comment on</code> set to a video address is a
+comment, and set to a comment's address (its <code class="code-short">&amp;lc=</code> link) is a reply.
+<code class="code-short">Amplify</code> set to a video address with no <code class="code-short">Message Text</code> is a like.
+A comment or reply with an <code class="code-short">@name</code> in it is refused before anything is
 typed. A reply to a reply is refused. If the Like button already reads
 as pressed, Blowhorn leaves it alone and records the like as done.
 That differs from Facebook, where an already-reacted post is left
 unclicked and is not recorded as done.</p>
 </li>
 <li>
-<p><strong>Posts on the Posts tab.</strong> <code>Community</code> set to <code>yes</code> makes the activity a
+<p><strong>Posts on the Posts tab.</strong> <code class="code-short">Community</code> set to <code class="code-short">yes</code> makes the activity a
 post on your channel's Posts tab instead of an upload. Posts run only in
 signed-in Chrome; there is no Data API call for them. A title, a video,
-<code>Comment on</code>, <code>Amplify</code> or an <code>@</code> tag on a post row is refused by name.
+<code class="code-short">Comment on</code>, <code class="code-short">Amplify</code> or an <code class="code-short">@</code> tag on a post row is refused by name.
 YouTube states no text length, so none is checked. At most one image
-(<code>Image URL</code>) may be attached. That image is the post's picture. It is
+(<code class="code-short">Image URL</code>) may be attached. That image is the post's picture. It is
 not a custom thumbnail for a video, and Blowhorn does not call
-<code>thumbnails.set</code> for a Posts-tab post.</p>
+<code class="code-short">thumbnails.set</code> for a Posts-tab post.</p>
 </li>
 <li>
 <p><strong>Analytics.</strong> <code>blowhorn analytics --platform youtube</code> reads your
 channel's and videos' figures through the YouTube Analytics and Data APIs, using the
-profile's own OAuth consent (its <code>YT_OAUTH_*</code> keys; see
+profile's own OAuth consent (its <code class="code-short">YT_OAUTH_*</code> keys; see
 <a href="/docs/reference/platforms/youtube/#the-data-api-consent">The Data API consent</a>). These are read-only
 metrics: Blowhorn never writes or changes figures on YouTube.</p>
-<p>A profile without a consent is skipped. <code>--platform all</code> reads YouTube for
+<p>A profile without a consent is skipped. <code class="code-short">--platform all</code> reads YouTube for
 every profile with a YouTube credential and leaves the others out; naming
-<code>--platform youtube</code> for a profile with no credential says what is missing.
+<code class="code-short">--platform youtube</code> for a profile with no credential says what is missing.
 How long figures are kept, and what happens when you take the consent back,
 is in <a href="/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are
 kept</a>.</p>
@@ -896,15 +896,15 @@ Studio is the supported default when this consent is not given:</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>YT_OAUTH_CLIENT_ID</code>, <code>YT_OAUTH_CLIENT_SECRET</code></span></td>
+      <td><span class="table-key"><code class="code-short">YT_OAUTH_CLIENT_ID</code>, <code class="code-short">YT_OAUTH_CLIENT_SECRET</code></span></td>
       <td class="table-desc">Your own Google Cloud OAuth client, type Desktop app. Blowhorn ships none. When the credential holds none, the consent reads <code>BLOWHORN_YOUTUBE_OAUTH_CLIENT_ID</code> and <code>BLOWHORN_YOUTUBE_OAUTH_CLIENT_SECRET</code> and stores them here.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>YT_OAUTH_REFRESH_TOKEN</code></span></td>
+      <td><span class="table-key"><code class="code-short">YT_OAUTH_REFRESH_TOKEN</code></span></td>
       <td class="table-desc">Written by the consent. The access token it refreshes is kept in memory for the run and never stored.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>YT_OAUTH_SCOPES</code></span></td>
+      <td><span class="table-key"><code class="code-short">YT_OAUTH_SCOPES</code></span></td>
       <td class="table-desc">The access Google granted, written by the consent.</td>
     </tr>
   </tbody>
@@ -913,9 +913,9 @@ Studio is the supported default when this consent is not given:</p>
 <p><code>blowhorn profile auth --platform youtube --profile &lt;profile&gt;</code> gives the
 consent, for exactly one named profile. It opens Google's consent page in
 your default browser and waits up to five minutes for the answer on
-127.0.0.1. It asks for upload (<code>youtube.upload</code>), editing and playlists
-(<code>youtube</code>), comments, replies and likes (<code>youtube.force-ssl</code>), Data API
-reads (<code>youtube.readonly</code>) and analytics (<code>yt-analytics.readonly</code>). A
+127.0.0.1. It asks for upload (<code class="code-short">youtube.upload</code>), editing and playlists
+(<code class="code-short">youtube</code>), comments, replies and likes (<code class="code-short">youtube.force-ssl</code>), Data API
+reads (<code class="code-short">youtube.readonly</code>) and analytics (<code class="code-short">yt-analytics.readonly</code>). A
 refused or abandoned consent stores nothing, and a scheduled run never
 opens one. The steps, including creating the OAuth client, are in
 <a href="/docs/how-to/set-up/platform-accounts/#give-the-youtube-data-api-consent">Give the YouTube Data API consent</a>.</p>
@@ -927,7 +927,7 @@ figures, read under consents that still hold, stay. Details are in
 <h2 id="taking-the-data-api-consent-back">Taking the Data API consent back</h2><p><code>blowhorn profile auth --platform youtube --profile &lt;profile&gt; --revoke</code> takes
 the consent back at once: it revokes the refresh token at Google, deletes the
 YouTube figures Blowhorn kept for that profile and clears
-<code>YT_OAUTH_REFRESH_TOKEN</code> and <code>YT_OAUTH_SCOPES</code>, keeping the OAuth client. A
+<code class="code-short">YT_OAUTH_REFRESH_TOKEN</code> and <code class="code-short">YT_OAUTH_SCOPES</code>, keeping the OAuth client. A
 revocation Google does not answer, or refuses, deletes and clears nothing.
 With no consent held it sends nothing to Google and still deletes the
 figures, so a second run is harmless. The steps are in
@@ -946,7 +946,7 @@ set the deadlines (last updated 2026-11-06, read 2026-11-20):</p>
 <li><strong>III.D, revocation in the client.</strong> When Blowhorn revokes the consent
 itself, it must delete Authorized Data accessed or stored pursuant to
 that consent as soon as possible and within 7 calendar days, and it
-must revoke the token immediately. <code>--revoke</code> does both at once.</li>
+must revoke the token immediately. <code class="code-short">--revoke</code> does both at once.</li>
 <li><strong>III.E.4, revocation through Google's security settings page</strong>
 (III.A.2.i). When you remove access at Google's page, Blowhorn must
 delete API data related to that user accessed or stored pursuant to
@@ -954,7 +954,7 @@ that consent within 30 calendar days. It does this on the next run that
 sees the revocation.</li>
 </ul>
 <p>If the store is down or refuses the delete, the consent is kept, so
-<code>--revoke</code> or the next run can try the deletion again. Blowhorn never
+<code class="code-short">--revoke</code> or the next run can try the deletion again. Blowhorn never
 forgets the consent first and leaves readings behind. None of the consent,
 refresh or revocation path has been live-checked against Google.</p>
 <h2 id="how-long-youtube-figures-are-kept">How long YouTube figures are kept</h2><p>No YouTube reading is kept past 30 days, under
@@ -975,7 +975,7 @@ wait for a run you start yourself.</li>
 verification step, a captcha, or YouTube sending the tab off its own site
 (where Blowhorn cannot read the address) stops YouTube for that profile.</li>
 <li><strong>No cards or end screens</strong> on an upload, and no likes on comments.</li>
-<li><strong>One channel per profile</strong>: the one <code>YT_CHANNEL_URL</code> names. If Studio
+<li><strong>One channel per profile</strong>: the one <code class="code-short">YT_CHANNEL_URL</code> names. If Studio
 shows another channel, the activity stops with nothing published.</li>
 </ul>
 <p>Every profile has daily ceilings of its own on YouTube: 3 uploads, 2
@@ -1005,12 +1005,12 @@ seconds, the row is held and the session is kept. Set
 <p>If the last chunk went out and nothing could be read after it, or YouTube
 answers the upload as done with no video id, the activity is recorded as
 sent, outcome not read. Before any byte is sent, the path reads the channel
-the consent was given for and refuses a mismatch with <code>YT_CHANNEL_URL</code>. This
+the consent was given for and refuses a mismatch with <code class="code-short">YT_CHANNEL_URL</code>. This
 protocol is implemented and has not been live-checked.</p>
 <p>YouTube may lock uploads from an API project that has not passed
 Google's audit to private. Until <code>BLOWHORN_YOUTUBE_API_PROJECT_UNVERIFIED</code>
-is set to <code>false</code>, the project is treated as unaudited and a <code>public</code> or
-<code>unlisted</code> upload says before it starts that it may land private. Every
+is set to <code class="code-short">false</code>, the project is treated as unaudited and a <code class="code-short">public</code> or
+<code class="code-short">unlisted</code> upload says before it starts that it may land private. Every
 upload reads the visibility back from YouTube's answer and reports one
 other than the row asked for; the upload has already happened, so it is
 not undone.</p>
@@ -1021,40 +1021,40 @@ Google changes the quota model, so no unit cost and no daily figure is
 hard-coded. Read on 2026-11-24, the
 <a href="https://developers.google.com/youtube/v3/determine_quota_cost">quota calculator</a>
 and the <a href="https://developers.google.com/youtube/v3/getting-started">getting started</a>
-quota section say a project gets a default of 100 <code>search.list</code> calls,
-100 <code>videos.insert</code> calls, and 10,000 units a day for every other
+quota section say a project gets a default of 100 <code class="code-short">search.list</code> calls,
+100 <code class="code-short">videos.insert</code> calls, and 10,000 units a day for every other
 endpoint. The two methods have their own buckets, at 1 unit per call.
-The other costs named there include <code>comments.insert</code> 50,
-<code>commentThreads.insert</code> 50, <code>videos.rate</code> 50, <code>subscriptions.insert</code> 50
-and <code>thumbnails.set</code> 50. Daily quotas reset at midnight Pacific Time.</p>
-<p>Optionally set <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code> (<code>method=units</code> pairs,
+The other costs named there include <code class="code-short">comments.insert</code> 50,
+<code class="code-short">commentThreads.insert</code> 50, <code class="code-short">videos.rate</code> 50, <code class="code-short">subscriptions.insert</code> 50
+and <code class="code-short">thumbnails.set</code> 50. Daily quotas reset at midnight Pacific Time.</p>
+<p>Optionally set <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code> (<code class="code-short">method=units</code> pairs,
 comma separated) and <code>BLOWHORN_YOUTUBE_API_DAILY_UNITS</code>. A call whose
 configured cost would take the run past the configured daily units is
 not made, and the row is held.</p>
-<p>That is one pool. A cost you set for <code>videos.insert</code> is counted in it, which
+<p>That is one pool. A cost you set for <code class="code-short">videos.insert</code> is counted in it, which
 mixes Google's separate upload bucket into the shared units. Blowhorn does
-not split the buckets and does not hard-code 100 or 10,000. <code>search.list</code> is
+not split the buckets and does not hard-code 100 or 10,000. <code class="code-short">search.list</code> is
 not called. <code>BLOWHORN_YOUTUBE_API_DAILY_UPLOADS</code> is an optional per-run
-upload count you set, not Google's 100-call <code>videos.insert</code> bucket. With
+upload count you set, not Google's 100-call <code class="code-short">videos.insert</code> bucket. With
 nothing configured, nothing is pre-counted and the API's own answer decides.
-<code>quotaExceeded</code>, <code>uploadLimitExceeded</code>, <code>rateLimitExceeded</code> and any 429 hold
+<code class="code-short">quotaExceeded</code>, <code class="code-short">uploadLimitExceeded</code>, <code class="code-short">rateLimitExceeded</code> and any 429 hold
 the row and halt the API path for the rest of the run, never fail it and
 never retry it.</p>
 <p>After a video upload answers with a video id, Blowhorn can set a custom
-thumbnail from the activity's <code>Image URL</code>. This runs only for a video
-upload: <code>Video URL</code> holds the video, and <code>Image URL</code> holds a different
+thumbnail from the activity's <code class="code-short">Image URL</code>. This runs only for a video
+upload: <code class="code-short">Video URL</code> holds the video, and <code class="code-short">Image URL</code> holds a different
 attached picture. A Posts-tab post, a comment, a reply, a like, and every
 other platform are left alone. A picture built from a YouTube link in the
-text (the desktop preview's <code>i.ytimg.com</code> thumbnail) is never uploaded.</p>
+text (the desktop preview's <code class="code-short">i.ytimg.com</code> thumbnail) is never uploaded.</p>
 <p>YouTube Help asks for a JPG, GIF, or PNG that stays under 2 MB for a video
 (<a href="https://support.google.com/youtube/answer/72431">Add a custom thumbnail</a>).
 Blowhorn sends the file only when its contents are one of those and it is
 under 2,000,000 bytes. The call is
-<a href="https://developers.google.com/youtube/v3/docs/thumbnails/set"><code>thumbnails.set</code></a>.
+<a href="https://developers.google.com/youtube/v3/docs/thumbnails/set"><code class="code-short">thumbnails.set</code></a>.
 That page, read 2026-11-24, also allows JPEG and PNG up to 50 MB and says
 the quota impact is approximately 50 units. Blowhorn keeps the Help page's
 stricter size. The 50 units are not a built-in number: set
-<code>thumbnails.set=50</code> in <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code> when the run
+<code class="code-short">thumbnails.set=50</code> in <code>BLOWHORN_YOUTUBE_API_QUOTA_COSTS</code> when the run
 should count them. A GIF is sent as a GIF. If YouTube refuses it, the
 video stays and the report says the thumbnail was not set.</p>
 <p>If the thumbnail cannot be set (the file, the type, the size, the quota
@@ -1070,7 +1070,7 @@ a video, and add a video to a playlist through the Data API. Blowhorn does
 not yet expose a command or a queue action for those calls.</p>
 <p>Subscribe outreach can open a channel address and click Subscribe once,
 never on a button that already reads Subscribed, and never on the
-profile's own channel. It has no command yet (it belongs beside <code>follow</code>).
+profile's own channel. It has no command yet (it belongs beside <code class="code-short">follow</code>).
 A scheduled run would hold it.</p>
 <h2 id="when-a-studio-walk-stops-after-the-file-is-attached">When a Studio walk stops after the file is attached</h2><p>As soon as the file input takes the video, Studio saves the upload as
 private, including during a dry fire through Chrome. If the Google Chrome session is lost
@@ -1091,7 +1091,7 @@ pending YouTube uploads the post would run. It does not open Chrome, attach a
 file, or mark the activity done. The next post attaches again.</p>
 <p>A Studio post that clicks the final button clears the
 record too. A Data API upload of the row leaves the record where it is
-and still resumes its own session. A plan-only <code>--dry-run</code> does not
+and still resumes its own session. A plan-only <code class="code-short">--dry-run</code> does not
 download the file, so it cannot see the record.</p>
 <h2 id="per-profile-daily-ceilings">Per-profile daily ceilings</h2><p>These are the ceilings the YouTube activities hold at, per profile, per
 day. Each one is Blowhorn's own, and unverified. YouTube publishes no
@@ -1156,7 +1156,7 @@ the Risk Profile gate (3 a day, 1 an hour).</p>
 (comments and replies together) and <code>defaults.caps.youtube.reaction_per_day</code> (likes). A
 run that reaches the cap you set holds the next comment, reply or like for a later
 run, and says &quot;daily cap (N comment a day, your cap)&quot;. A cap can only lower the
-ceilings above. <code>outreach_per_day</code> governs nothing yet, because there is no subscribe
+ceilings above. <code class="code-short">outreach_per_day</code> governs nothing yet, because there is no subscribe
 command.</p>
 <p>YouTube does publish a few numbers that are not these ceilings. Custom
 thumbnails have a daily limit with no integer
@@ -1464,7 +1464,7 @@ streams as these activities.</p>
 <li><a href="/docs/reference/platforms/">All platforms</a> - every platform, side by side.</li>
 <li><a href="/docs/how-to/publish/post-content/">Preview and publish queued posts</a> - the posting run.</li>
 <li><a href="/docs/reference/content-queue/">Content queue columns and activity states</a> - every column and setting each platform reads.</li>
-<li><a href="/docs/reference/chrome/">Chrome</a> - <code>chrome open-profile</code> and the extension.</li>
+<li><a href="/docs/reference/chrome/">Chrome</a> - <code class="code-short">chrome open-profile</code> and the extension.</li>
 <li><a href="/docs/how-to/set-up/platform-accounts/#youtube">Set up your platform accounts</a> - the sign-in and the Data API consent, step by step.</li>
 <li><a href="/docs/explanation/your-own-chrome/">Why Blowhorn uses your own browser</a> - browser versus API.</li>
 <li><a href="/docs/explanation/youre-in-control/">You're in control</a> - every safety control in one place.</li>

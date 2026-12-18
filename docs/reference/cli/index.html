@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -729,11 +729,11 @@
     </li>
   </ul>
 </div>
-</details><p>The <code>blowhorn</code> command does in a terminal what the app does in its window: queue
+</details><p>The <code class="code-short">blowhorn</code> command does in a terminal what the app does in its window: queue
 and publish posts, run and schedule activities, pause them, and read what
 happened. Use it for scripts, for scheduled work, or to let an AI agent give the
 orders. Setup adds it to your computer, and it uses the same account, profiles
-and Chrome mappings as the app. Start with <code>blowhorn --help</code>.</p>
+and Chrome mappings as the app. Start with <code class="code-short">blowhorn --help</code>.</p>
 <p>This page covers every command, the flags they share, and how a profile is
 resolved. Each command's flags and examples are on <a href="/docs/reference/cli/#command-pages">its own page</a>.</p>
 <aside class="major-says card-paper" aria-label="The Major says">
@@ -753,11 +753,11 @@ resolved. Each command's flags and examples are on <a href="/docs/reference/cli/
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn &lt;command&gt; [flags]</span></span></code></pre></div></div>
 </figure>
-<p>Legacy <code>--action ...</code> mode is removed.
-Use <code>blowhorn -h</code> (or <code>blowhorn --help</code>) to view help and command examples.</p>
-<p><strong>Every command's <code>--help</code> carries a description specific to that command and at least one worked example</strong>, and commands with genuinely distinct modes carry one example per mode - a source, a platform, a sentinel value, or the preview-then-<code>--apply</code> pair. Where a command has a <code>--dry-run</code> or a preview posture, at least one example leads with it, so nothing in the help text sends, posts, or connects for real without saying so. Sentinel values are spelled out rather than left to be discovered: <code>--limit 0</code> means target-only mode on <code>follow</code> and &quot;no limit&quot; on <code>schedule tick</code>.</p>
+<p>Legacy <code class="code-short">--action ...</code> mode is removed.
+Use <code class="code-short">blowhorn -h</code> (or <code class="code-short">blowhorn --help</code>) to view help and command examples.</p>
+<p><strong>Every command's <code class="code-short">--help</code> carries a description specific to that command and at least one worked example</strong>, and commands with genuinely distinct modes carry one example per mode - a source, a platform, a sentinel value, or the preview-then-<code class="code-short">--apply</code> pair. Where a command has a <code class="code-short">--dry-run</code> or a preview posture, at least one example leads with it, so nothing in the help text sends, posts, or connects for real without saying so. Sentinel values are spelled out rather than left to be discovered: <code class="code-short">--limit 0</code> means target-only mode on <code class="code-short">follow</code> and &quot;no limit&quot; on <code class="code-short">schedule tick</code>.</p>
 <p>This is a standing rule, not a one-off pass. Every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command, and no two commands may share a description or an examples block; no test checks that part now. Every example in every epilog must name a real command and real flags, and <code>every_help_example_names_a_real_command_and_real_flags</code> (<code>engine/rust/cli/src/native/help.rs</code>) fails when one does not. A new command must not ship without contextual help and examples.</p>
-<p>The <code>blowhorn</code> command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which <code>tools/install.sh</code> creates (<code>pip install -r engine/requirements.txt</code> fills a fresh one). That hand-off, and the Python engine with it, is being retired.</p>
+<p>The <code class="code-short">blowhorn</code> command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which <code class="code-short">tools/install.sh</code> creates (<code>pip install -r engine/requirements.txt</code> fills a fresh one). That hand-off, and the Python engine with it, is being retired.</p>
 <p>Global flags (available on all commands):</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -778,48 +778,48 @@ Use <code>blowhorn -h</code> (or <code>blowhorn --help</code>) to view help and 
 </span></span><span class="line"><span class="cl">-v, --verbose
 </span></span><span class="line"><span class="cl">--config &lt;path&gt;</span></span></code></pre></div></div>
 </figure>
-<p><code>all</code> is a reserved alias, not a real profile name. When you use <code>--profile all</code>, Blowhorn expands to all configured profiles and then removes any names passed via <code>--exclude</code> / <code>--e</code>.
-Use <code>--exclude none</code> when you want to clear configured default exclusions for a single run.
+<p><code class="code-short">all</code> is a reserved alias, not a real profile name. When you use <code class="code-short">--profile all</code>, Blowhorn expands to all configured profiles and then removes any names passed via <code class="code-short">--exclude</code> / <code class="code-short">--e</code>.
+Use <code class="code-short">--exclude none</code> when you want to clear configured default exclusions for a single run.
 When you pass explicit profile names with <code>--profile your-profile,second-profile</code>, those named profiles are processed even if they appear in the configured exclusion list.</p>
-<p>Google Chrome is never run headless. With <code>--headless</code>, Chrome puts <code>HeadlessChrome/&lt;version&gt;</code> in the <code>User-Agent</code> header of every request while its client hints still say Google Chrome, which tells every site the run is automated. So <code>--headless</code> now means <em>unattended</em>: the browser opens as a background window (minimized, kept out of the foreground, the same window a flagless run opens), and no one is waited for at a sign-in or challenge. Use <code>--headed</code> when you want the window visible and in front so you can finish a sign-in yourself.</p>
-<p><code>blowhorn schedule tick</code> runs its jobs unattended but never forces visibility onto them - each job resolves its own from its params, then the environment, then Settings - so scheduled jobs never wait for someone who is not there whatever the window does. <code>trigger-now</code> runs its one activity attended, so it may wait for you.</p>
-<p><code>--headed</code> and <code>--headless</code> are one choice with two spellings, so exactly one of them survives resolution. <code>--headed</code> wins a tie, but only from an equal or higher-precedence layer: <code>defaults.headed: true</code> in <code>.blowhorn.yaml</code> does <strong>not</strong> cancel a <code>--headless</code> typed on the command line or set through <code>BLOWHORN_HEADLESS</code>. A run that passes <code>--headless</code> opens the background window whatever the file says.</p>
-<p>Blowhorn drives only the installed Google Chrome (<a href="/docs/reference/chrome/#requirements">requirements</a>). When it is missing, every browser-backed command refuses with one sentence instead of starting Playwright's bundled Chromium, whose user agent and client-hint brands both read <code>HeadlessChrome</code>. The refusal comes before the browser driver is started and ends the command with exit 1: a <code>--profile all</code> run stops there rather than repeating the sentence for every profile and platform and finishing as if it had run.</p>
+<p>Google Chrome is never run headless. With <code class="code-short">--headless</code>, Chrome puts <code>HeadlessChrome/&lt;version&gt;</code> in the <code class="code-short">User-Agent</code> header of every request while its client hints still say Google Chrome, which tells every site the run is automated. So <code class="code-short">--headless</code> now means <em>unattended</em>: the browser opens as a background window (minimized, kept out of the foreground, the same window a flagless run opens), and no one is waited for at a sign-in or challenge. Use <code class="code-short">--headed</code> when you want the window visible and in front so you can finish a sign-in yourself.</p>
+<p><code class="code-short">blowhorn schedule tick</code> runs its jobs unattended but never forces visibility onto them - each job resolves its own from its params, then the environment, then Settings - so scheduled jobs never wait for someone who is not there whatever the window does. <code class="code-short">trigger-now</code> runs its one activity attended, so it may wait for you.</p>
+<p><code class="code-short">--headed</code> and <code class="code-short">--headless</code> are one choice with two spellings, so exactly one of them survives resolution. <code class="code-short">--headed</code> wins a tie, but only from an equal or higher-precedence layer: <code class="code-short">defaults.headed: true</code> in <code class="code-short">.blowhorn.yaml</code> does <strong>not</strong> cancel a <code class="code-short">--headless</code> typed on the command line or set through <code class="code-short">BLOWHORN_HEADLESS</code>. A run that passes <code class="code-short">--headless</code> opens the background window whatever the file says.</p>
+<p>Blowhorn drives only the installed Google Chrome (<a href="/docs/reference/chrome/#requirements">requirements</a>). When it is missing, every browser-backed command refuses with one sentence instead of starting Playwright's bundled Chromium, whose user agent and client-hint brands both read <code class="code-short">HeadlessChrome</code>. The refusal comes before the browser driver is started and ends the command with exit 1: a <code class="code-short">--profile all</code> run stops there rather than repeating the sentence for every profile and platform and finishing as if it had run.</p>
 <p><code>--chrome-launch &lt;auto|cdp|persistent|extension&gt;</code> says how this run reaches that Chrome, for one run:</p>
 <ul>
-<li><code>extension</code> (the default) drives Chrome through the <a href="/docs/reference/chrome/#the-extension-default">Blowhorn Chrome extension</a> and starts no Playwright Chrome</li>
-<li><code>persistent</code> launches Blowhorn's own Chrome from <code>chrome.automation_data_dir</code> with the mapped Chrome profile directory inside it</li>
-<li><code>cdp</code> attaches to a Chrome that is already open (it must be <code>ready</code> per <code>blowhorn chrome status</code>; your daily Chrome asks you to Allow the first connection of the run, a <a href="/docs/reference/chrome/#a-dedicated-attach-chrome-no-allow-dialog">dedicated attach Chrome</a> does not, and the run works in its own visible window)</li>
-<li><code>auto</code> attaches when Chrome is ready and launches otherwise, saying <code>using blowhorn chrome (persistent): &lt;next step&gt;</code> once on stderr when it falls back.</li>
+<li><code class="code-short">extension</code> (the default) drives Chrome through the <a href="/docs/reference/chrome/#the-extension-default">Blowhorn Chrome extension</a> and starts no Playwright Chrome</li>
+<li><code class="code-short">persistent</code> launches Blowhorn's own Chrome from <code>chrome.automation_data_dir</code> with the mapped Chrome profile directory inside it</li>
+<li><code class="code-short">cdp</code> attaches to a Chrome that is already open (it must be <code class="code-short">ready</code> per <code class="code-short">blowhorn chrome status</code>; your daily Chrome asks you to Allow the first connection of the run, a <a href="/docs/reference/chrome/#a-dedicated-attach-chrome-no-allow-dialog">dedicated attach Chrome</a> does not, and the run works in its own visible window)</li>
+<li><code class="code-short">auto</code> attaches when Chrome is ready and launches otherwise, saying <code>using blowhorn chrome (persistent): &lt;next step&gt;</code> once on stderr when it falls back.</li>
 </ul>
-<p>Resolved as the flag, then <code>BLOWHORN_CHROME_LAUNCH</code>, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code>, then the built-in <code>extension</code>. Any other value is refused before anything runs, naming the four. Every browser run needs the profile mapped with <code>blowhorn chrome map</code> first, in either mode: an unmapped profile you named is <code>ERROR</code> and exit 1, one reached through <code>--profile all</code> is one <code>WARNING</code> line and the walk continues.</p>
-<p>A job <code>blowhorn schedule tick</code> or <code>trigger-now</code> runs resolves its own driver: the job's driver mode, then <code>BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code>, then the built-in <code>extension</code>. <code>blowhorn schedule tick</code> and <code>trigger-now</code> hand their <code>--chrome-launch</code> to every job they run, and a <code>tick</code> with none of its own leaves the launch mode unset so each job resolves its own. An explicit <code>--chrome-launch</code> on the tick still wins. <code>trigger-now</code> keeps a launch mode only when <code>--chrome-launch</code> or <code>BLOWHORN_CHROME_LAUNCH</code> chose it; otherwise its job resolves its own mode the same way.</p>
-<p>A forced <code>cdp</code> against a Chrome that is not ready is refused with <code>chrome status</code>'s next-step sentence; the run tells you to click Allow before it connects and waits up to 120 seconds for it; a connection still unanswered then is refused by name. A job <code>schedule tick</code> runs is unattended: it is told nothing and waits 20 seconds, so it fails by name rather than hangs. <code>trigger-now</code> is attended and gets the 120-second window and the notice. <code>blowhorn chrome status</code> shows the mode a run would use right now; see <a href="/docs/reference/chrome/#launch-modes">Launch modes</a> and <a href="/docs/how-to/settings/launch-mode/">Choose how Blowhorn reaches Chrome</a>.</p>
-<p><code>--pace</code> controls the speed of randomised delays between actions. Use a preset name (<code>fast</code> = 0.5×, <code>normal</code> = 1.0×, <code>slow</code> = 2.0×) or any positive number as a multiplier (e.g. <code>--pace 0.25</code> for quarter-speed delays, <code>--pace 3</code> for triple). The default is <code>normal</code>. Can also be set via the <code>BLOWHORN_PACE</code> env var or the <code>pace</code> key in <code>.blowhorn.yaml</code> defaults; the precedence is always the flag, then the env var, then the config key.</p>
-<p><code>--pace</code> is a global flag: every command and subcommand accepts it, and so does the root, so <code>blowhorn --pace slow post --profile your-profile</code>, <code>blowhorn schedule --pace slow tick</code> and <code>blowhorn post --profile your-profile --pace slow</code> all mean the same thing (the flag nearest the subcommand wins when more than one is given). Commands that never sleep - <code>auth</code>, <code>config</code>, <code>desktop</code>, <code>service</code>, <code>store</code>, <code>uninstall</code>, <code>setup</code>, the read-only <code>schedule</code> and <code>profile</code> subcommands, <code>report</code>, <code>analytics history</code> / <code>operations</code> - still accept it, still resolve it through the same chain and still reject an unrecognised value. But it changes nothing about how they run beyond the <code>Pace</code> column of the <code>-v</code> summary. Each of them says exactly that in its own <code>--help</code> rather than implying a delay it never takes.</p>
-<p>For commands that support multi-profile execution (<code>post</code>, <code>accept</code>, <code>follow</code>, <code>unfollow</code>, <code>comment</code>, <code>analytics</code>, <code>report</code>), you can pass <code>--profile all</code> or a comma-delimited subset such as <code>--profile profile-a,profile-b</code> to run only that set of profiles.</p>
-<p>All commands accept <code>--dry-run</code>, but they do not all preview the same amount. <code>post</code>, <code>report</code>, <code>find</code>, <code>withdraw</code>, and <code>accept</code> run their real pipeline with every write suppressed, so they print what <em>would</em> happen. (<code>withdraw</code> goes further: preview is its default and it acts only when you pass <code>--apply</code> - for it <code>--dry-run</code> simply forces the preview it would have produced anyway. <code>accept</code> does the same on the received-invitations page. It opens the page, resolves the same Accept controls a real run would click, names everyone it found, and clicks nobody - see <a href="/docs/how-to/grow/accept-invitations/">Accepting incoming invitations</a>.)</p>
-<p>The remaining action commands - <code>follow</code>, <code>unfollow</code>, and <code>analytics</code> - stop immediately and report <code>dry-run: no changes made</code> without doing any work. <code>comment --target --message --dry-run</code> checks the profile, that it can act for the platform, and that the address is a post the platform can be commented on; it prints what it would send, or exits non-zero with the reason when a check fails.</p>
+<p>Resolved as the flag, then <code class="code-short">BLOWHORN_CHROME_LAUNCH</code>, then <code class="code-short">BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code> in <code class="code-short">.blowhorn.yaml</code>, then the built-in <code class="code-short">extension</code>. Any other value is refused before anything runs, naming the four. Every browser run needs the profile mapped with <code class="code-short">blowhorn chrome map</code> first, in either mode: an unmapped profile you named is <code class="code-short">ERROR</code> and exit 1, one reached through <code class="code-short">--profile all</code> is one <code class="code-short">WARNING</code> line and the walk continues.</p>
+<p>A job <code class="code-short">blowhorn schedule tick</code> or <code class="code-short">trigger-now</code> runs resolves its own driver: the job's driver mode, then <code class="code-short">BLOWHORN_BROWSER_DRIVER</code>, then <code>defaults.chrome.launch_mode</code>, then the built-in <code class="code-short">extension</code>. <code class="code-short">blowhorn schedule tick</code> and <code class="code-short">trigger-now</code> hand their <code class="code-short">--chrome-launch</code> to every job they run, and a <code class="code-short">tick</code> with none of its own leaves the launch mode unset so each job resolves its own. An explicit <code class="code-short">--chrome-launch</code> on the tick still wins. <code class="code-short">trigger-now</code> keeps a launch mode only when <code class="code-short">--chrome-launch</code> or <code class="code-short">BLOWHORN_CHROME_LAUNCH</code> chose it; otherwise its job resolves its own mode the same way.</p>
+<p>A forced <code class="code-short">cdp</code> against a Chrome that is not ready is refused with <code class="code-short">chrome status</code>'s next-step sentence; the run tells you to click Allow before it connects and waits up to 120 seconds for it; a connection still unanswered then is refused by name. A job <code class="code-short">schedule tick</code> runs is unattended: it is told nothing and waits 20 seconds, so it fails by name rather than hangs. <code class="code-short">trigger-now</code> is attended and gets the 120-second window and the notice. <code class="code-short">blowhorn chrome status</code> shows the mode a run would use right now; see <a href="/docs/reference/chrome/#launch-modes">Launch modes</a> and <a href="/docs/how-to/settings/launch-mode/">Choose how Blowhorn reaches Chrome</a>.</p>
+<p><code class="code-short">--pace</code> controls the speed of randomised delays between actions. Use a preset name (<code class="code-short">fast</code> = 0.5×, <code class="code-short">normal</code> = 1.0×, <code class="code-short">slow</code> = 2.0×) or any positive number as a multiplier (e.g. <code class="code-short">--pace 0.25</code> for quarter-speed delays, <code class="code-short">--pace 3</code> for triple). The default is <code class="code-short">normal</code>. Can also be set via the <code class="code-short">BLOWHORN_PACE</code> env var or the <code class="code-short">pace</code> key in <code class="code-short">.blowhorn.yaml</code> defaults; the precedence is always the flag, then the env var, then the config key.</p>
+<p><code class="code-short">--pace</code> is a global flag: every command and subcommand accepts it, and so does the root, so <code>blowhorn --pace slow post --profile your-profile</code>, <code>blowhorn schedule --pace slow tick</code> and <code>blowhorn post --profile your-profile --pace slow</code> all mean the same thing (the flag nearest the subcommand wins when more than one is given). Commands that never sleep - <code class="code-short">auth</code>, <code class="code-short">config</code>, <code class="code-short">desktop</code>, <code class="code-short">service</code>, <code class="code-short">store</code>, <code class="code-short">uninstall</code>, <code class="code-short">setup</code>, the read-only <code class="code-short">schedule</code> and <code class="code-short">profile</code> subcommands, <code class="code-short">report</code>, <code class="code-short">analytics history</code> / <code class="code-short">operations</code> - still accept it, still resolve it through the same chain and still reject an unrecognised value. But it changes nothing about how they run beyond the <code class="code-short">Pace</code> column of the <code class="code-short">-v</code> summary. Each of them says exactly that in its own <code class="code-short">--help</code> rather than implying a delay it never takes.</p>
+<p>For commands that support multi-profile execution (<code class="code-short">post</code>, <code class="code-short">accept</code>, <code class="code-short">follow</code>, <code class="code-short">unfollow</code>, <code class="code-short">comment</code>, <code class="code-short">analytics</code>, <code class="code-short">report</code>), you can pass <code class="code-short">--profile all</code> or a comma-delimited subset such as <code>--profile profile-a,profile-b</code> to run only that set of profiles.</p>
+<p>All commands accept <code class="code-short">--dry-run</code>, but they do not all preview the same amount. <code class="code-short">post</code>, <code class="code-short">report</code>, <code class="code-short">find</code>, <code class="code-short">withdraw</code>, and <code class="code-short">accept</code> run their real pipeline with every write suppressed, so they print what <em>would</em> happen. (<code class="code-short">withdraw</code> goes further: preview is its default and it acts only when you pass <code class="code-short">--apply</code> - for it <code class="code-short">--dry-run</code> simply forces the preview it would have produced anyway. <code class="code-short">accept</code> does the same on the received-invitations page. It opens the page, resolves the same Accept controls a real run would click, names everyone it found, and clicks nobody - see <a href="/docs/how-to/grow/accept-invitations/">Accepting incoming invitations</a>.)</p>
+<p>The remaining action commands - <code class="code-short">follow</code>, <code class="code-short">unfollow</code>, and <code class="code-short">analytics</code> - stop immediately and report <code class="code-short">dry-run: no changes made</code> without doing any work. <code>comment --target --message --dry-run</code> checks the profile, that it can act for the platform, and that the address is a post the platform can be commented on; it prints what it would send, or exits non-zero with the reason when a check fails.</p>
 <ul>
-<li><code>source --platform github</code> lists the audience and, on <code>--dry-run</code>, writes nothing; a real run stores one row per login and prints no email address.</li>
-<li><code>follow --platform github</code> and <code>star</code> are the exceptions inside that list: neither has a browser to stop before. So follow's preview performs the real follower walk and names exactly who would be followed - see <a href="/docs/how-to/grow/follow-on-github/#previewing-a-github-follow-run">Previewing a GitHub follow run</a>. And star's preview reads each repository's star state and names exactly which would be starred, issuing no PUT - see <a href="/docs/how-to/grow/star-on-github/">Star repositories on GitHub</a>.</li>
-<li><code>unfollow</code> runs on Bluesky only, with <code>--platform bluesky --target &lt;handle&gt;</code>, and its <code>--limit</code> is accepted and not read. On X, or with no platform, the platform is refused by name before a browser opens and the run exits 1, dry run included: X unfollow does not run until a follow-back badge and a confirmed landing are both read. <code>unfollow</code> cannot be scheduled.</li>
+<li><code class="code-short">source --platform github</code> lists the audience and, on <code class="code-short">--dry-run</code>, writes nothing; a real run stores one row per login and prints no email address.</li>
+<li><code class="code-short">follow --platform github</code> and <code class="code-short">star</code> are the exceptions inside that list: neither has a browser to stop before. So follow's preview performs the real follower walk and names exactly who would be followed - see <a href="/docs/how-to/grow/follow-on-github/#previewing-a-github-follow-run">Previewing a GitHub follow run</a>. And star's preview reads each repository's star state and names exactly which would be starred, issuing no PUT - see <a href="/docs/how-to/grow/star-on-github/">Star repositories on GitHub</a>.</li>
+<li><code class="code-short">unfollow</code> runs on Bluesky only, with <code>--platform bluesky --target &lt;handle&gt;</code>, and its <code class="code-short">--limit</code> is accepted and not read. On X, or with no platform, the platform is refused by name before a browser opens and the run exits 1, dry run included: X unfollow does not run until a follow-back badge and a confirmed landing are both read. <code class="code-short">unfollow</code> cannot be scheduled.</li>
 </ul>
-<p><code>schedule</code>, <code>desktop</code>, <code>service</code>, <code>store</code>, <code>auth</code>, <code>uninstall</code> and <code>setup</code> are not covered by that sentence: they implement their own dry-run output. For example:</p>
+<p><code class="code-short">schedule</code>, <code class="code-short">desktop</code>, <code class="code-short">service</code>, <code class="code-short">store</code>, <code class="code-short">auth</code>, <code class="code-short">uninstall</code> and <code class="code-short">setup</code> are not covered by that sentence: they implement their own dry-run output. For example:</p>
 <ul>
-<li><code>schedule tick --dry-run</code> reports the activities it would run</li>
-<li><code>service start --dry-run</code> prints the command it would run</li>
+<li><code class="code-short">schedule tick --dry-run</code> reports the activities it would run</li>
+<li><code class="code-short">service start --dry-run</code> prints the command it would run</li>
 <li><code>store --replay-spool --dry-run</code> counts what a replay would push without writing any of it</li>
-<li><code>auth login --dry-run</code> names where it would sign you in and opens, waits for and saves nothing</li>
-<li><code>auth logout --dry-run</code> lists what it would remove</li>
-<li><code>uninstall --dry-run</code> lists every item it would remove or keep</li>
-<li><code>setup --dry-run</code> reports each step it would write as <code>planned</code></li>
+<li><code class="code-short">auth login --dry-run</code> names where it would sign you in and opens, waits for and saves nothing</li>
+<li><code class="code-short">auth logout --dry-run</code> lists what it would remove</li>
+<li><code class="code-short">uninstall --dry-run</code> lists every item it would remove or keep</li>
+<li><code class="code-short">setup --dry-run</code> reports each step it would write as <code class="code-short">planned</code></li>
 </ul>
 <p>Either way nothing is published.</p>
-<p>Because the <code>COMMAND SUMMARY</code> footer is shown only when <code>-v</code> / <code>--verbose</code> is used, a dry run of one of the stop-early commands (not <code>comment --target</code>, which prints its result) prints nothing at all without <code>-v</code> - except <code>source --platform github</code>, which lists the audience it would store. That silence is expected, not a failure.</p>
+<p>Because the <code class="code-short">COMMAND SUMMARY</code> footer is shown only when <code class="code-short">-v</code> / <code class="code-short">--verbose</code> is used, a dry run of one of the stop-early commands (not <code class="code-short">comment --target</code>, which prints its result) prints nothing at all without <code class="code-short">-v</code> - except <code class="code-short">source --platform github</code>, which lists the audience it would store. That silence is expected, not a failure.</p>
 <h2 id="command-pages">Command pages</h2><p>Every command has a page of its own, with its flags, their types and defaults, and worked
 examples. The pages are generated from the CLI's schema, which is itself generated from the CLI
-and checked against it, so a page says what <code>--help</code> says.</p>
+and checked against it, so a page says what <code class="code-short">--help</code> says.</p>
 <!-- BEGIN generated command table: cargo xtask docs cli-reference; do not edit -->
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -832,396 +832,396 @@ and checked against it, so a page says what <code>--help</code> says.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/accept/"><code>blowhorn accept</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/accept/"><code class="code-short">blowhorn accept</code></a></span></td>
       <td class="table-desc">Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/analytics/"><code>blowhorn analytics</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/analytics/"><code class="code-short">blowhorn analytics</code></a></span></td>
       <td class="table-desc">blowhorn analytics: activities, activity, history, import-exports, operations, pages.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/approvals/"><code>blowhorn approvals</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/approvals/"><code class="code-short">blowhorn approvals</code></a></span></td>
       <td class="table-desc">blowhorn approvals: approve, deny, list.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/auth/"><code>blowhorn auth</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/auth/"><code class="code-short">blowhorn auth</code></a></span></td>
       <td class="table-desc">blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/chrome/"><code>blowhorn chrome</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/chrome/"><code class="code-short">blowhorn chrome</code></a></span></td>
       <td class="table-desc">blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/classify-url/"><code>blowhorn classify-url</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/classify-url/"><code class="code-short">blowhorn classify-url</code></a></span></td>
       <td class="table-desc">Say what a link is, by the platform rules the engine keeps.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/comment/"><code>blowhorn comment</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/comment/"><code class="code-short">blowhorn comment</code></a></span></td>
       <td class="table-desc">Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/communities/"><code>blowhorn communities</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/communities/"><code class="code-short">blowhorn communities</code></a></span></td>
       <td class="table-desc">List the subreddits a profile's Reddit account has joined, as kept on this computer.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/config/"><code>blowhorn config</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/config/"><code class="code-short">blowhorn config</code></a></span></td>
       <td class="table-desc">blowhorn config: get, path, set, show.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/content/"><code>blowhorn content</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/content/"><code class="code-short">blowhorn content</code></a></span></td>
       <td class="table-desc">blowhorn content: approve, delete, get, list, posts, save.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/desktop/"><code>blowhorn desktop</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/desktop/"><code class="code-short">blowhorn desktop</code></a></span></td>
       <td class="table-desc">blowhorn desktop: activity-kinds, build, install, start, status, update-channel.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/diagnostics/"><code>blowhorn diagnostics</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/diagnostics/"><code class="code-short">blowhorn diagnostics</code></a></span></td>
       <td class="table-desc">blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/find/"><code>blowhorn find</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/find/"><code class="code-short">blowhorn find</code></a></span></td>
       <td class="table-desc">Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/findings/"><code>blowhorn findings</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/findings/"><code class="code-short">blowhorn findings</code></a></span></td>
       <td class="table-desc">blowhorn findings: list, mark.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/follow/"><code>blowhorn follow</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/follow/"><code class="code-short">blowhorn follow</code></a></span></td>
       <td class="table-desc">Follow accounts on X, Bluesky, or GitHub.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/github/"><code>blowhorn github</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/github/"><code class="code-short">blowhorn github</code></a></span></td>
       <td class="table-desc">blowhorn github: squatters.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/invite/"><code>blowhorn invite</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/invite/"><code class="code-short">blowhorn invite</code></a></span></td>
       <td class="table-desc">Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco...</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/org/"><code>blowhorn org</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/org/"><code class="code-short">blowhorn org</code></a></span></td>
       <td class="table-desc">blowhorn org: members.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/platforms/"><code>blowhorn platforms</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/platforms/"><code class="code-short">blowhorn platforms</code></a></span></td>
       <td class="table-desc">blowhorn platforms: capabilities.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/post/"><code>blowhorn post</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/post/"><code class="code-short">blowhorn post</code></a></span></td>
       <td class="table-desc">Publish pending posts or amplify existing content across supported platforms.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/profile/"><code>blowhorn profile</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/profile/"><code class="code-short">blowhorn profile</code></a></span></td>
       <td class="table-desc">blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/report/"><code>blowhorn report</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/report/"><code class="code-short">blowhorn report</code></a></span></td>
       <td class="table-desc">Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out).</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/risk/"><code>blowhorn risk</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/risk/"><code class="code-short">blowhorn risk</code></a></span></td>
       <td class="table-desc">blowhorn risk: grid, set, show.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/schedule/"><code>blowhorn schedule</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/schedule/"><code class="code-short">blowhorn schedule</code></a></span></td>
       <td class="table-desc">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/service/"><code>blowhorn service</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/service/"><code class="code-short">blowhorn service</code></a></span></td>
       <td class="table-desc">blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/setup/"><code>blowhorn setup</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/setup/"><code class="code-short">blowhorn setup</code></a></span></td>
       <td class="table-desc">Set up Blowhorn on this computer, safely and repeatably.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/slack/"><code>blowhorn slack</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/slack/"><code class="code-short">blowhorn slack</code></a></span></td>
       <td class="table-desc">blowhorn slack: delete, edit, profiles, react, send, whoami.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/source/"><code>blowhorn source</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/source/"><code class="code-short">blowhorn source</code></a></span></td>
       <td class="table-desc">GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/star/"><code>blowhorn star</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/star/"><code class="code-short">blowhorn star</code></a></span></td>
       <td class="table-desc">Star GitHub repositories.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/stop/"><code>blowhorn stop</code></a></span></td>
-      <td class="table-desc">Stop everything, right now: on this machine, or on every machine sharing the store with <code>--all</code>.</td>
+      <td><span class="table-key"><a href="/docs/reference/cli/stop/"><code class="code-short">blowhorn stop</code></a></span></td>
+      <td class="table-desc">Stop everything, right now: on this machine, or on every machine sharing the store with <code class="code-short">--all</code>.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/storage/"><code>blowhorn storage</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/storage/"><code class="code-short">blowhorn storage</code></a></span></td>
       <td class="table-desc">blowhorn storage: connect, disconnect, list, rename.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/store/"><code>blowhorn store</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/store/"><code class="code-short">blowhorn store</code></a></span></td>
       <td class="table-desc">Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/unfollow/"><code>blowhorn unfollow</code></a></span></td>
-      <td class="table-desc">Unfollow one Bluesky account (<code>--platform</code> bluesky <code>--target</code> &lt;handle&gt;) through the Bluesky API.</td>
+      <td><span class="table-key"><a href="/docs/reference/cli/unfollow/"><code class="code-short">blowhorn unfollow</code></a></span></td>
+      <td class="table-desc">Unfollow one Bluesky account (<code class="code-short">--platform</code> bluesky <code class="code-short">--target</code> &lt;handle&gt;) through the Bluesky API.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/uninstall/"><code>blowhorn uninstall</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/uninstall/"><code class="code-short">blowhorn uninstall</code></a></span></td>
       <td class="table-desc">Remove Blowhorn from this machine.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/upgrade/"><code>blowhorn upgrade</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/upgrade/"><code class="code-short">blowhorn upgrade</code></a></span></td>
       <td class="table-desc">Carry this Mac's local data from an earlier home into this one.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/watch/"><code>blowhorn watch</code></a></span></td>
+      <td><span class="table-key"><a href="/docs/reference/cli/watch/"><code class="code-short">blowhorn watch</code></a></span></td>
       <td class="table-desc">Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/withdraw/"><code>blowhorn withdraw</code></a></span></td>
-      <td class="table-desc">Withdraw LinkedIn invitations that have been pending longer than <code>--older-than</code> days, freeing headroom under LinkedIn's cap on unaccepted invitations.</td>
+      <td><span class="table-key"><a href="/docs/reference/cli/withdraw/"><code class="code-short">blowhorn withdraw</code></a></span></td>
+      <td class="table-desc">Withdraw LinkedIn invitations that have been pending longer than <code class="code-short">--older-than</code> days, freeing headroom under LinkedIn's cap on unaccepted invitations.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/shared-flags/">Shared flags and exit codes</a></span></td>
       <td class="table-desc">The flags most blowhorn commands take, and its exit codes.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/"><code>blowhorn-axi</code></a></span></td>
-      <td class="table-desc">Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs <code>--confirm</code>. Chrome reads change nothing; every Chrome write or window needs <code>--confirm</code>. Social writes need <code>--confirm</code>; withdraw and github squatters apply only with <code>--confirm</code>. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs <code>--confirm</code>. service run is not on this surface.</td>
+      <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/"><code class="code-short">blowhorn-axi</code></a></span></td>
+      <td class="table-desc">Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs <code class="code-short">--confirm</code>. Chrome reads change nothing; every Chrome write or window needs <code class="code-short">--confirm</code>. Social writes need <code class="code-short">--confirm</code>; withdraw and github squatters apply only with <code class="code-short">--confirm</code>. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs <code class="code-short">--confirm</code>. service run is not on this surface.</td>
     </tr>
   </tbody>
 </table>
 </div>
 <!-- END generated command table -->
-<p><code>blowhorn auth</code> is a group of four:</p>
+<p><code class="code-short">blowhorn auth</code> is a group of four:</p>
 <ul>
-<li><code>auth status</code> reports whether an account token and organization id are configured (never the token value), the api base,
+<li><code class="code-short">auth status</code> reports whether an account token and organization id are configured (never the token value), the api base,
 enforcement mode, a summary of the last entitlement attestation, and why the
 last read of the plan failed when it did</li>
-<li><code>auth login</code> signs you in to <a href="https://cloud.blowhorn.ai">Blowhorn</a> in your browser (Blowhorn's native client
+<li><code class="code-short">auth login</code> signs you in to <a href="https://cloud.blowhorn.ai">Blowhorn</a> in your browser (Blowhorn's native client
 sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
-verifier, with no consent page). Pass <code>--sign-up</code> to open the sign-up page instead if you are new - see <a href="/docs/how-to/set-up/create-an-account/">Create
-a Blowhorn account</a>. It keeps a <code>purpose=blowhorn</code> Blowhorn API token in
+verifier, with no consent page). Pass <code class="code-short">--sign-up</code> to open the sign-up page instead if you are new - see <a href="/docs/how-to/set-up/create-an-account/">Create
+a Blowhorn account</a>. It keeps a <code class="code-short">purpose=blowhorn</code> Blowhorn API token in
 the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
-without Blowhorn straight to Blowhorn to start the beta. <code>--no-browser</code> prints the address instead of opening
-it, and <code>--json</code> opens nothing either, its first line naming the address, which is how the desktop app runs it.
-<code>BLOWHORN_CLOUD_TOKEN</code> still wins when set.</li>
-<li><code>auth logout</code> revokes the saved API token on Blowhorn, then forgets it,
-the account in <code>cloud.yaml</code> and the local attestation cache
-(a <code>cloud.yaml</code> written for another macOS user on this Mac is ignored, so you read as signed out until you sign in)</li>
-<li><code>auth switch-organization</code> switches the signed-in account to another of its organizations in place
+without Blowhorn straight to Blowhorn to start the beta. <code class="code-short">--no-browser</code> prints the address instead of opening
+it, and <code class="code-short">--json</code> opens nothing either, its first line naming the address, which is how the desktop app runs it.
+<code class="code-short">BLOWHORN_CLOUD_TOKEN</code> still wins when set.</li>
+<li><code class="code-short">auth logout</code> revokes the saved API token on Blowhorn, then forgets it,
+the account in <code class="code-short">cloud.yaml</code> and the local attestation cache
+(a <code class="code-short">cloud.yaml</code> written for another macOS user on this Mac is ignored, so you read as signed out until you sign in)</li>
+<li><code class="code-short">auth switch-organization</code> switches the signed-in account to another of its organizations in place
 (<a href="/docs/reference/cli/auth/#blowhorn-auth-switch-organization">auth switch-organization</a>).</li>
 </ul>
-<p><code>blowhorn store</code> is a single command, not a group: it reports whether this
+<p><code class="code-short">blowhorn store</code> is a single command, not a group: it reports whether this
 machine can use your account and why not (signed in, a build the server still
-accepts, a member of the organization), and <code>--replay-spool</code> sends the run
+accepts, a member of the organization), and <code class="code-short">--replay-spool</code> sends the run
 records waiting in the local spool. It exits 3, a code nothing else uses, when
 your account cannot be used; <a href="/docs/how-to/troubleshoot/store-unavailable/">Fix cannot reach your account</a>
 maps each cause to its fix. There is no local or self-hosted store to connect
 to. <code>blowhorn config get &lt;key&gt;</code> reads one option and says which document holds it.</p>
-<p><code>blowhorn setup</code> is a single command. It checks that <code>blowhorn</code> is on <code>PATH</code>, reads your Chrome profiles from
-Chrome's <code>Local State</code> file, writes the Chrome native host when it is missing or stale - after saying which
+<p><code class="code-short">blowhorn setup</code> is a single command. It checks that <code class="code-short">blowhorn</code> is on <code class="code-short">PATH</code>, reads your Chrome profiles from
+Chrome's <code class="code-short">Local State</code> file, writes the Chrome native host when it is missing or stale - after saying which
 Chrome profiles it reaches and asking - and checks the Blowhorn sign-in, then lists the steps left for you. Each
-step reports <code>ok</code>, <code>changed</code>, <code>planned</code>, <code>declined</code>, <code>todo</code> or <code>failed</code>, so a re-run is safe and says what it
-changed. <code>--dry-run</code> writes nothing, <code>--yes</code> agrees without asking, and <code>--json</code> prints one object; without
-<code>--yes</code>, a <code>--json</code> run or one with no terminal asks nobody and writes nothing. It exits 1 when a step failed.
+step reports <code class="code-short">ok</code>, <code class="code-short">changed</code>, <code class="code-short">planned</code>, <code class="code-short">declined</code>, <code class="code-short">todo</code> or <code class="code-short">failed</code>, so a re-run is safe and says what it
+changed. <code class="code-short">--dry-run</code> writes nothing, <code class="code-short">--yes</code> agrees without asking, and <code class="code-short">--json</code> prints one object; without
+<code class="code-short">--yes</code>, a <code class="code-short">--json</code> run or one with no terminal asks nobody and writes nothing. It exits 1 when a step failed.
 See <a href="/docs/how-to/set-up/finish-setup/">Finish setup on this computer</a>.</p>
-<p><code>blowhorn uninstall</code> is a single command. It removes Blowhorn from this
+<p><code class="code-short">blowhorn uninstall</code> is a single command. It removes Blowhorn from this
 machine, in order:</p>
 <ul>
-<li>the background service (<code>ai.blowhorn.service</code>, or <code>ai.blowhorn.service.dev</code> for a checkout, booted out
+<li>the background service (<code class="code-short">ai.blowhorn.service</code>, or <code class="code-short">ai.blowhorn.service.dev</code> for a checkout, booted out
 and its LaunchAgent file removed)</li>
 <li>the Chrome native host (the <code>com.blowhorn.chrome_extension</code> manifest, its launcher under <code>~/Library/Application Support/Blowhorn</code>, and the every-profile install entries <code>chrome extension-install --all-profiles</code> wrote)</li>
-<li>the <code>~/.local/bin/blowhorn</code>, <code>~/.local/bin/blowhorn-axi</code> and <code>~/.local/bin/blowhorn-mcp</code> launchers (only when
+<li>the <code class="code-short">~/.local/bin/blowhorn</code>, <code>~/.local/bin/blowhorn-axi</code> and <code>~/.local/bin/blowhorn-mcp</code> launchers (only when
 they carry the installer's marker)</li>
 <li><code>/Applications/Blowhorn.app</code> (the service label it registered is booted out
 with the service, and the bundle first unregisters its own Login Items entries - open at login and the
-background service - by running <code>--unregister-login-items</code>. A bundle whose
-<code>Info.plist</code> does not advertise that flag, or a call that fails, is reported
-<code>not unregistered</code> with System Settings &gt; General &gt; Login Items named as the
+background service - by running <code class="code-short">--unregister-login-items</code>. A bundle whose
+<code class="code-short">Info.plist</code> does not advertise that flag, or a call that fails, is reported
+<code class="code-short">not unregistered</code> with System Settings &gt; General &gt; Login Items named as the
 step left to you)</li>
-<li>the checkout's virtualenv (<code>--venv-dir</code>, else <code>BLOWHORN_VENV_DIR</code>, else <code>venv/</code>, removed only when it holds
-<code>pyvenv.cfg</code>; the filesystem root, the home directory, the checkout and a directory holding either are
-refused), <code>node_modules/</code>, <code>desktop/node_modules/</code> and <code>data/logs/</code></li>
+<li>the checkout's virtualenv (<code class="code-short">--venv-dir</code>, else <code class="code-short">BLOWHORN_VENV_DIR</code>, else <code class="code-short">venv/</code>, removed only when it holds
+<code class="code-short">pyvenv.cfg</code>; the filesystem root, the home directory, the checkout and a directory holding either are
+refused), <code class="code-short">node_modules/</code>, <code class="code-short">desktop/node_modules/</code> and <code class="code-short">data/logs/</code></li>
 </ul>
-<p>It reports each item as <code>removed</code>, <code>not present</code>, <code>not checked</code>, <code>kept</code>,
-<code>not unregistered</code> or <code>failed</code>. A failed item does not stop the run; the
+<p>It reports each item as <code class="code-short">removed</code>, <code class="code-short">not present</code>, <code class="code-short">not checked</code>, <code class="code-short">kept</code>,
+<code class="code-short">not unregistered</code> or <code class="code-short">failed</code>. A failed item does not stop the run; the
 command exits 1 at the end, as it does when a real run leaves a login item
 not unregistered, and when a real run cannot read an account Keychain item.</p>
-<p>The sign-in on this machine (the Keychain item <code>ai.blowhorn.cloud-token</code>, the
-entitlement cache <code>ai.blowhorn.entitlement.v2</code>, <code>cloud.yaml</code> and the <code>cloud-token</code>
+<p>The sign-in on this machine (the Keychain item <code class="code-short">ai.blowhorn.cloud-token</code>, the
+entitlement cache <code>ai.blowhorn.entitlement.v2</code>, <code class="code-short">cloud.yaml</code> and the <code class="code-short">cloud-token</code>
 file) is removed on every uninstall. Local data is kept and named (the store
 connection file an older version wrote, which Blowhorn no longer reads, the
-desktop app's state, Blowhorn's own Chrome trees and service sockets under <code>~/.blowhorn</code>, the app's
-per-user Library state and the checkout's <code>data/cache/</code>, <code>data/accounts/</code> and
-<code>data/machine/</code>, which hold each account's runtime state). <code>--purge</code> removes it after you type <code>purge</code> at the prompt, or with
-<code>--yes</code> when there is no terminal (<code>--json --purge</code> needs <code>--yes</code> outside a dry
-run, and <code>--yes</code> without <code>--purge</code> or <code>--discard-unsynced-runs</code> is refused). Your Blowhorn account is never touched.</p>
+desktop app's state, Blowhorn's own Chrome trees and service sockets under <code class="code-short">~/.blowhorn</code>, the app's
+per-user Library state and the checkout's <code class="code-short">data/cache/</code>, <code class="code-short">data/accounts/</code> and
+<code class="code-short">data/machine/</code>, which hold each account's runtime state). <code class="code-short">--purge</code> removes it after you type <code class="code-short">purge</code> at the prompt, or with
+<code class="code-short">--yes</code> when there is no terminal (<code class="code-short">--json --purge</code> needs <code class="code-short">--yes</code> outside a dry
+run, and <code class="code-short">--yes</code> without <code class="code-short">--purge</code> or <code class="code-short">--discard-unsynced-runs</code> is refused). Your Blowhorn account is never touched.</p>
 <p>Dragging the app to the Trash does not run this command. After this version has recorded the bundle once, the
 next launch of a different copy signs out, unless that copy is a genuine Blowhorn signed by Blowhorn's own
 developer team (another macOS user on this Mac reinstalling Blowhorn does not sign you out). An in-app update
 keeps the sign-in. The first launch of this version keeps it. Nothing under a Chrome profile is read or written.</p>
 <p>It is refused by name, in a dry run too, while a scheduler tick, a service pass, an extension run,
-<code>Blowhorn.app</code>, a desktop app started from this checkout or, with <code>--purge</code>, a Chrome on <code>~/.blowhorn</code> is
+<code class="code-short">Blowhorn.app</code>, a desktop app started from this checkout or, with <code class="code-short">--purge</code>, a Chrome on <code class="code-short">~/.blowhorn</code> is
 running. It is refused the same way, in every mode, while a write-back spool (<code>runs/pending-store.ndjson</code>) this
-run removes - under the checkout's <code>data/logs/</code>, or the app's state under <code>--purge</code> - holds run records that have
-not reached your account. Run <code>blowhorn store --replay-spool</code> first, or pass <code>--discard-unsynced-runs</code> when your
-account will never be reachable again, which names the count it deletes and asks you to type <code>discard</code> (<code>--yes</code>
-with no terminal or under <code>--json</code>).</p>
+run removes - under the checkout's <code class="code-short">data/logs/</code>, or the app's state under <code class="code-short">--purge</code> - holds run records that have
+not reached your account. Run <code>blowhorn store --replay-spool</code> first, or pass <code class="code-short">--discard-unsynced-runs</code> when your
+account will never be reachable again, which names the count it deletes and asks you to type <code class="code-short">discard</code> (<code class="code-short">--yes</code>
+with no terminal or under <code class="code-short">--json</code>).</p>
 <p>A spool in any other log directory is left in place and reported as kept, with its count. A probe that could not
-run is a refusal too, and an unreadable <code>engine.json</code> is listed as not checked. <code>--dry-run</code> lists every item and
-removes nothing; <code>--json</code> emits one object (<code>ok</code>, <code>error</code>, <code>dry_run</code>, <code>purge</code>, <code>platform</code>, <code>refusals</code>,
-<code>not_checked</code>, <code>items</code> with a <code>result</code> each, <code>kept</code>, <code>unsynced_runs_given_up</code>, <code>unsynced_runs_kept</code>,
-<code>discard_unsynced_runs</code>, <code>store_touched: false</code>); <code>--bin-dir</code> mirrors <code>tools/install.sh</code>'s, and <code>--venv-dir</code> names the virtualenv an older installer created.</p>
-<p><code>./tools/uninstall.sh</code> at the checkout root (and <code>make cli-uninstall</code>) runs the same
+run is a refusal too, and an unreadable <code class="code-short">engine.json</code> is listed as not checked. <code class="code-short">--dry-run</code> lists every item and
+removes nothing; <code class="code-short">--json</code> emits one object (<code class="code-short">ok</code>, <code class="code-short">error</code>, <code class="code-short">dry_run</code>, <code class="code-short">purge</code>, <code class="code-short">platform</code>, <code class="code-short">refusals</code>,
+<code class="code-short">not_checked</code>, <code class="code-short">items</code> with a <code class="code-short">result</code> each, <code class="code-short">kept</code>, <code class="code-short">unsynced_runs_given_up</code>, <code class="code-short">unsynced_runs_kept</code>,
+<code class="code-short">discard_unsynced_runs</code>, <code class="code-short">store_touched: false</code>); <code class="code-short">--bin-dir</code> mirrors <code class="code-short">tools/install.sh</code>'s, and <code class="code-short">--venv-dir</code> names the virtualenv an older installer created.</p>
+<p><code class="code-short">./tools/uninstall.sh</code> at the checkout root (and <code class="code-short">make cli-uninstall</code>) runs the same
 Rust command without Python or a venv, reading
-<code>defaults.chrome.data_dir</code> and <code>defaults.logs.directory</code> from <code>.blowhorn.yaml</code>
+<code class="code-short">defaults.chrome.data_dir</code> and <code class="code-short">defaults.logs.directory</code> from <code class="code-short">.blowhorn.yaml</code>
 itself. macOS only; Linux and any other platform are refused by name.</p>
-<p><code>blowhorn chrome</code> is a group of eight:</p>
+<p><code class="code-short">blowhorn chrome</code> is a group of eight:</p>
 <ul>
-<li><code>chrome profiles</code> lists the profiles the installed Google Chrome knows (directory, display name, signed-in
+<li><code class="code-short">chrome profiles</code> lists the profiles the installed Google Chrome knows (directory, display name, signed-in
 account, the last-used one marked, and the Blowhorn profile each is mapped to on this machine)</li>
-<li><code>chrome status</code> reports whether Chrome is installed, running and open
+<li><code class="code-short">chrome status</code> reports whether Chrome is installed, running and open
 to remote debugging with one next-step line when something is off</li>
-<li><code>chrome suggest</code> prints a name-matched mapping proposal and applies nothing</li>
+<li><code class="code-short">chrome suggest</code> prints a name-matched mapping proposal and applies nothing</li>
 <li><code>chrome map &lt;profile&gt; &lt;directory&gt;</code> / <code>chrome unmap &lt;profile&gt;</code> are the mapping's
 only writers</li>
 <li><code>chrome attach-chrome [status|start|signin|stop|install-agent|uninstall-agent]</code> reports, starts, signs in,
 stops or keeps up at login a dedicated second Chrome that is open to remote debugging with no Allow dialog
 (<code>~/.blowhorn/attach-chrome</code>, on a port Chrome picks, bound to 127.0.0.1), writing no configuration of its own.
 Any program running as you on this Mac can drive it.</li>
-<li><code>chrome extension-install</code> writes the native-messaging host manifest Chrome
+<li><code class="code-short">chrome extension-install</code> writes the native-messaging host manifest Chrome
 launches (<code>com.blowhorn.chrome_extension.json</code>) and the executable launcher it names, and prints
-the unpacked <code>extension/</code> directory to load</li>
+the unpacked <code class="code-short">extension/</code> directory to load</li>
 </ul>
-<p>If you already installed the host, run the command again and reload the extension once. <code>--profile &lt;name&gt;</code>
+<p>If you already installed the host, run the command again and reload the extension once. <code class="code-short">--profile &lt;name&gt;</code>
 (through this machine's mapping) or <code>--chrome-profile '&lt;directory&gt;'</code> names one Chrome profile and prints the
-steps to load the extension in that profile alone. <code>--all-profiles</code> also asks Chrome to install the extension in
-every Chrome profile on this machine (the policy by default, or <code>--external</code> for the offer in each profile).</p>
-<p><code>--dry-run</code> prints the paths, the host manifest, and the policy: on macOS only the <code>ExtensionInstallForcelist</code>
+steps to load the extension in that profile alone. <code class="code-short">--all-profiles</code> also asks Chrome to install the extension in
+every Chrome profile on this machine (the policy by default, or <code class="code-short">--external</code> for the offer in each profile).</p>
+<p><code class="code-short">--dry-run</code> prints the paths, the host manifest, and the policy: on macOS only the <code>ExtensionInstallForcelist</code>
 fragment of the shared plist (other keys in that file are preserved and not printed), on Linux the exact JSON
-Blowhorn's own <code>blowhorn.json</code> must contain, preserved keys included. It writes nothing. It does not launch
+Blowhorn's own <code class="code-short">blowhorn.json</code> must contain, preserved keys included. It writes nothing. It does not launch
 Chrome.</p>
-<p><code>chrome extension-status</code> reports whether the extension is installed, which install route is on disk, which
+<p><code class="code-short">chrome extension-status</code> reports whether the extension is installed, which install route is on disk, which
 Chrome profiles hold a Chrome Web Store install, and whether the Chrome extension answers hello. It reads the
-manifest, the launcher, the policy, each Chrome profile's <code>Secure Preferences</code> and <code>Preferences</code> (only for the
+manifest, the launcher, the policy, each Chrome profile's <code class="code-short">Secure Preferences</code> and <code class="code-short">Preferences</code> (only for the
 extension's entry) and the socket, stats the external-extensions file and does not read it, and writes only the
 bridge lock, exiting 0 whatever it reports.</p>
 <p><code>chrome extension-enable --chrome-profile '&lt;directory&gt;'</code> asks Chrome to open the extension's Chrome Web Store
 page in each Chrome profile named (repeat the flag for more than one), so one click there turns the extension on.
-It reads only <code>Local State</code> to check each directory, writes nothing, and with <code>--json</code> reports <code>ok: false</code> and
+It reads only <code class="code-short">Local State</code> to check each directory, writes nothing, and with <code class="code-short">--json</code> reports <code class="code-short">ok: false</code> and
 exits 1 when Chrome was asked in no profile. <code>chrome extension-status --json</code> reports each profile's state as
-<code>profile_states</code> (<code>enabled</code>, <code>disabled</code>, <code>removed</code> or <code>absent</code>).</p>
-<p>All but <code>chrome unmap</code>, <code>chrome extension-install</code>, <code>chrome extension-status</code>, <code>chrome active-tab</code>, <code>chrome extension-enable</code> and <code>chrome extension-mode</code> read two files under a Chrome data directory (<code>Local State</code>,
-<code>DevToolsActivePort</code>) and nothing else - <code>attach-chrome</code> reads the dedicated tree's pair rather than the daily
-one's, plus its <code>SingletonLock</code>. <code>chrome unmap</code> reads only your account, so a mapping can be removed when those
-files are gone. <code>chrome extension-install --all-profiles</code> also reads <code>Local State</code> in the configured Chrome data
+<code class="code-short">profile_states</code> (<code class="code-short">enabled</code>, <code class="code-short">disabled</code>, <code class="code-short">removed</code> or <code class="code-short">absent</code>).</p>
+<p>All but <code class="code-short">chrome unmap</code>, <code class="code-short">chrome extension-install</code>, <code class="code-short">chrome extension-status</code>, <code class="code-short">chrome active-tab</code>, <code class="code-short">chrome extension-enable</code> and <code class="code-short">chrome extension-mode</code> read two files under a Chrome data directory (<code class="code-short">Local State</code>,
+<code class="code-short">DevToolsActivePort</code>) and nothing else - <code class="code-short">attach-chrome</code> reads the dedicated tree's pair rather than the daily
+one's, plus its <code class="code-short">SingletonLock</code>. <code class="code-short">chrome unmap</code> reads only your account, so a mapping can be removed when those
+files are gone. <code>chrome extension-install --all-profiles</code> also reads <code class="code-short">Local State</code> in the configured Chrome data
 directory, only to name each Chrome profile there, and does not list profiles outside that directory. The policy
-route applies the extension to every Chrome profile on this machine. It does not read <code>DevToolsActivePort</code>.</p>
-<p><code>chrome extension-status</code> reads the manifest, the launcher, the unpacked extension, the policy file, each Chrome
-profile's <code>Secure Preferences</code> and <code>Preferences</code>, and the Chrome extension socket it says hello to, stats the
+route applies the extension to every Chrome profile on this machine. It does not read <code class="code-short">DevToolsActivePort</code>.</p>
+<p><code class="code-short">chrome extension-status</code> reads the manifest, the launcher, the unpacked extension, the policy file, each Chrome
+profile's <code class="code-short">Secure Preferences</code> and <code class="code-short">Preferences</code>, and the Chrome extension socket it says hello to, stats the
 external-extensions file and does not read it, and writes nothing but the bridge lock beside that socket. While a
-run holds the bridge it says so and writes no hello. <code>chrome extension-mode</code> reads no Chrome file: it reads or
+run holds the bridge it says so and writes no hello. <code class="code-short">chrome extension-mode</code> reads no Chrome file: it reads or
 writes the extension mode in your Blowhorn account.</p>
-<p><code>attach-chrome start</code> and <code>attach-chrome signin</code> start a browser, and neither drives the one it
-starts; <code>chrome map</code> and <code>chrome extension-enable</code> ask the installed Chrome to open a window on one
-page, which starts Chrome and leaves it running when none is running, and drive nothing; <code>attach-chrome stop</code> quits only the Chrome holding that tree. All carry a stable <code>--json</code> shape; every detail is in the <a href="/docs/reference/chrome/">Chrome reference</a>,
+<p><code class="code-short">attach-chrome start</code> and <code class="code-short">attach-chrome signin</code> start a browser, and neither drives the one it
+starts; <code class="code-short">chrome map</code> and <code class="code-short">chrome extension-enable</code> ask the installed Chrome to open a window on one
+page, which starts Chrome and leaves it running when none is running, and drive nothing; <code class="code-short">attach-chrome stop</code> quits only the Chrome holding that tree. All carry a stable <code class="code-short">--json</code> shape; every detail is in the <a href="/docs/reference/chrome/">Chrome reference</a>,
 the procedure in <a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a>.
 The mapping is identity, never permission, and nothing that runs a browser
-reads it yet. The directory is <code>defaults.chrome.data_dir</code> /
-<code>BLOWHORN_CHROME_DATA_DIR</code>. <code>blowhorn profile status --chrome</code> shows the mapping
+reads it yet. The directory is <code class="code-short">defaults.chrome.data_dir</code> /
+<code class="code-short">BLOWHORN_CHROME_DATA_DIR</code>. <code>blowhorn profile status --chrome</code> shows the mapping
 from the profile's side.</p>
-<p><code>blowhorn slack</code> is a group for an agent that answers in Slack as a
+<p><code class="code-short">blowhorn slack</code> is a group for an agent that answers in Slack as a
 person:</p>
 <ul>
-<li><code>slack send</code> sends one message (a thread reply from a message link, using the link's <code>?thread_ts=</code> parent, or a
+<li><code class="code-short">slack send</code> sends one message (a thread reply from a message link, using the link's <code class="code-short">?thread_ts=</code> parent, or a
 top-level post from a channel link)</li>
-<li><code>slack whoami</code> asks Slack's <code>auth.test</code> who that profile's
+<li><code class="code-short">slack whoami</code> asks Slack's <code class="code-short">auth.test</code> who that profile's
 credential is</li>
-<li><code>slack profiles</code> lists every profile's captured workspaces
+<li><code class="code-short">slack profiles</code> lists every profile's captured workspaces
 from your account without calling Slack.</li>
 </ul>
-<p><code>send</code> sends as one <code>--profile</code>, or as each of several (<code>--profile work,personal</code>, or <code>--profile work --profile personal</code>) one after another, waiting a random <code>--pace</code>-scaled interval before each confirmed send after the
+<p><code class="code-short">send</code> sends as one <code class="code-short">--profile</code>, or as each of several (<code class="code-short">--profile work,personal</code>, or <code>--profile work --profile personal</code>) one after another, waiting a random <code class="code-short">--pace</code>-scaled interval before each confirmed send after the
 first. Each profile gets its own idempotency key, ledger entry and result, and one profile's failure never stops
 the next, except an unavailable store, which ends the walk and reports every profile from there on as
-<code>store_unavailable</code>.</p>
-<p>A target or text no profile could send (<code>#general</code> with no <code>--workspace</code>, an empty message) is one usage error,
-before anyone is tried. The <code>--json</code> answer is <code>outcome: multi</code> with <code>results</code> and a <code>summary</code>; it exits 0 only
+<code class="code-short">store_unavailable</code>.</p>
+<p>A target or text no profile could send (<code class="code-short">#general</code> with no <code class="code-short">--workspace</code>, an empty message) is one usage error,
+before anyone is tried. The <code class="code-short">--json</code> answer is <code class="code-short">outcome: multi</code> with <code class="code-short">results</code> and a <code class="code-short">summary</code>; it exits 0 only
 when every profile succeeded, with the shared code when all failed the same way, and 1 otherwise.</p>
-<p><code>send</code> is a dry run unless <code>--confirm</code>, and stays one under <code>--dry-run</code>, <code>BLOWHORN_DRY_RUN</code> or <code>defaults.dry_run</code>
-even with <code>--confirm</code> (its message then names that setting). It takes its text from <code>--message</code>, <code>--file</code> or
-stdin (<code>-</code>) and sends it untouched. A message link whose <code>p</code> digits are not exactly sixteen is refused as
+<p><code class="code-short">send</code> is a dry run unless <code class="code-short">--confirm</code>, and stays one under <code class="code-short">--dry-run</code>, <code class="code-short">BLOWHORN_DRY_RUN</code> or <code class="code-short">defaults.dry_run</code>
+even with <code class="code-short">--confirm</code> (its message then names that setting). It takes its text from <code class="code-short">--message</code>, <code class="code-short">--file</code> or
+stdin (<code class="code-short">-</code>) and sends it untouched. A message link whose <code class="code-short">p</code> digits are not exactly sixteen is refused as
 usage; a channel link stays a top-level post. It sends a given idempotency key at most once: a key already
-sent replays its <code>ts</code> and permalink (the record is your account's send ledger, and a send since deleted
+sent replays its <code class="code-short">ts</code> and permalink (the record is your account's send ledger, and a send since deleted
 replays as deleted), and a send whose answer was never recorded (interrupted, still in flight, or answered
-<code>ok</code> with no <code>ts</code>) is reported as <code>outcome_unknown</code> (exit 4) and never resent automatically.</p>
-<p>Every <code>slack</code> command takes <code>--json</code>, prints no secret, opens no browser, and chooses the credential with
-<code>--slack-auth</code>. Exit codes: 0 sent, replayed or previewed; 1 refused; 2 usage or key conflict; 3 store
-unavailable or a contended key; 4 outcome unknown; 5 rate-limited (with <code>retry_after</code>).</p>
-<p>Before a confirmed <code>send</code>, <code>edit</code>, <code>delete</code> or <code>react</code> writes anything, it asks Slack who the chosen
-credential signs in as (<code>auth.test</code>) and holds that to the Slack workspace and member the profile's account
-records. A credential that signs in to another workspace is <code>wrong_workspace</code>, whatever member it names, since a
+<code class="code-short">ok</code> with no <code class="code-short">ts</code>) is reported as <code class="code-short">outcome_unknown</code> (exit 4) and never resent automatically.</p>
+<p>Every <code class="code-short">slack</code> command takes <code class="code-short">--json</code>, prints no secret, opens no browser, and chooses the credential with
+<code class="code-short">--slack-auth</code>. Exit codes: 0 sent, replayed or previewed; 1 refused; 2 usage or key conflict; 3 store
+unavailable or a contended key; 4 outcome unknown; 5 rate-limited (with <code class="code-short">retry_after</code>).</p>
+<p>Before a confirmed <code class="code-short">send</code>, <code class="code-short">edit</code>, <code class="code-short">delete</code> or <code class="code-short">react</code> writes anything, it asks Slack who the chosen
+credential signs in as (<code class="code-short">auth.test</code>) and holds that to the Slack workspace and member the profile's account
+records. A credential that signs in to another workspace is <code class="code-short">wrong_workspace</code>, whatever member it names, since a
 Slack member id names someone only inside one workspace; Blowhorn writes to no workspace but the account's. Another
-member is <code>wrong_account</code>; an answer that names nobody, or that cannot be read, is <code>account_not_confirmed</code>; a
-profile with no single Slack account to hold it to is <code>no_recorded_account</code>. Each exits 1 with nothing sent and nothing
-written to the send ledger, and its <code>message</code> names the recorded member and, when Slack named one, the
+member is <code class="code-short">wrong_account</code>; an answer that names nobody, or that cannot be read, is <code class="code-short">account_not_confirmed</code>; a
+profile with no single Slack account to hold it to is <code class="code-short">no_recorded_account</code>. Each exits 1 with nothing sent and nothing
+written to the send ledger, and its <code class="code-short">message</code> names the recorded member and, when Slack named one, the
 signed-in one. An account that records only its
 workspace takes the first member Slack names in that workspace and keeps it. A credential Slack refuses there is
-<code>auth_expired</code>, and a rate-limited check is <code>ratelimited</code> (exit 5). A dry run makes no such call.</p>
-<p><code>slack edit</code> (<code>chat.update</code>) and <code>slack delete</code> (<code>chat.delete</code>) change only a message the same profile sent with
-<code>slack send</code>: your account's send ledger must hold that <code>ts</code> for that profile, or the result is
-<code>not_sent_by_profile</code> before any Slack call; <code>edit</code> takes its new text as <code>send</code> does. A successful delete
-marks the ledger entry <code>deleted</code>: a repeat delete answers locally as already deleted (<code>changed: false</code>)
-and an edit of a deleted entry is refused locally as <code>already_deleted</code>, both without a Slack call; if the
+<code class="code-short">auth_expired</code>, and a rate-limited check is <code class="code-short">ratelimited</code> (exit 5). A dry run makes no such call.</p>
+<p><code class="code-short">slack edit</code> (<code class="code-short">chat.update</code>) and <code class="code-short">slack delete</code> (<code class="code-short">chat.delete</code>) change only a message the same profile sent with
+<code class="code-short">slack send</code>: your account's send ledger must hold that <code class="code-short">ts</code> for that profile, or the result is
+<code class="code-short">not_sent_by_profile</code> before any Slack call; <code class="code-short">edit</code> takes its new text as <code class="code-short">send</code> does. A successful delete
+marks the ledger entry <code class="code-short">deleted</code>: a repeat delete answers locally as already deleted (<code class="code-short">changed: false</code>)
+and an edit of a deleted entry is refused locally as <code class="code-short">already_deleted</code>, both without a Slack call; if the
 ledger write fails after Slack confirmed the delete, the delete still reports done with a warning that the
-ledger still reads <code>sent</code>. <code>slack react</code> adds an
-emoji reaction to any message (<code>reactions.add</code>, or <code>reactions.remove</code> with <code>--remove</code>), and a reaction already
-there is success with <code>changed: false</code>. All three take a message link, or a bare <code>ts</code> with <code>--channel</code> and
-<code>--workspace</code>, are dry runs unless <code>--confirm</code>, take several profiles (<code>--profile a,b</code> or a repeated <code>--profile</code>,
-waiting between confirmed profiles as <code>send</code> does), and share <code>send</code>'s exit codes. See
+ledger still reads <code class="code-short">sent</code>. <code class="code-short">slack react</code> adds an
+emoji reaction to any message (<code class="code-short">reactions.add</code>, or <code class="code-short">reactions.remove</code> with <code class="code-short">--remove</code>), and a reaction already
+there is success with <code class="code-short">changed: false</code>. All three take a message link, or a bare <code class="code-short">ts</code> with <code class="code-short">--channel</code> and
+<code class="code-short">--workspace</code>, are dry runs unless <code class="code-short">--confirm</code>, take several profiles (<code class="code-short">--profile a,b</code> or a repeated <code class="code-short">--profile</code>,
+waiting between confirmed profiles as <code class="code-short">send</code> does), and share <code class="code-short">send</code>'s exit codes. See
 <a href="/docs/reference/platforms/slack/">Slack</a>.</p>
-<p><code>blowhorn-axi</code> is the agent interface to those writes, installed next to <code>blowhorn</code> by <code>tools/install.sh</code> (<a href="/docs/reference/cli/blowhorn-axi/">its
-reference</a>). The installed launcher runs the engine binary (<code>blowhorn axi</code>);
-<code>BLOWHORN_FRONT_DOOR=python</code>, or no binary, runs the Python module. It runs <code>blowhorn slack … --json</code> and prints
-TOON with a <code>help[]</code> of next commands:</p>
+<p><code class="code-short">blowhorn-axi</code> is the agent interface to those writes, installed next to <code class="code-short">blowhorn</code> by <code class="code-short">tools/install.sh</code> (<a href="/docs/reference/cli/blowhorn-axi/">its
+reference</a>). The installed launcher runs the engine binary (<code class="code-short">blowhorn axi</code>);
+<code>BLOWHORN_FRONT_DOOR=python</code>, or no binary, runs the Python module. It runs <code class="code-short">blowhorn slack … --json</code> and prints
+TOON with a <code class="code-short">help[]</code> of next commands:</p>
 <ul>
-<li><code>blowhorn-axi</code> (home: <code>count</code>, <code>session_ready</code> and each profile's <code>slack_auth</code>)</li>
-<li><code>profile list</code> and <code>profile status</code> (with <code>auth.test</code> session state unless <code>--offline</code>)</li>
-<li><code>slack send</code> with <code>--profile a,b</code></li>
-<li><code>slack edit</code> and <code>slack delete</code> by <code>--permalink</code> (only a message that profile sent with Blowhorn, else
-<code>not_sent_by_profile</code>)</li>
-<li><code>slack react --emoji</code> (<code>--remove</code> takes it back; a reaction already there is <code>changed: no</code>)</li>
+<li><code class="code-short">blowhorn-axi</code> (home: <code class="code-short">count</code>, <code class="code-short">session_ready</code> and each profile's <code class="code-short">slack_auth</code>)</li>
+<li><code class="code-short">profile list</code> and <code class="code-short">profile status</code> (with <code class="code-short">auth.test</code> session state unless <code class="code-short">--offline</code>)</li>
+<li><code class="code-short">slack send</code> with <code class="code-short">--profile a,b</code></li>
+<li><code class="code-short">slack edit</code> and <code class="code-short">slack delete</code> by <code class="code-short">--permalink</code> (only a message that profile sent with Blowhorn, else
+<code class="code-short">not_sent_by_profile</code>)</li>
+<li><code class="code-short">slack react --emoji</code> (<code class="code-short">--remove</code> takes it back; a reaction already there is <code class="code-short">changed: no</code>)</li>
 </ul>
-<p>An unknown flag is a usage error that lists the command's flags; <code>-v</code>, <code>-V</code> and <code>--version</code> print the version.
-The <code>blowhorn-axi</code> npm launcher adds <code>setup hooks</code>, which gives Claude Code, Codex and OpenCode the home view at
+<p>An unknown flag is a usage error that lists the command's flags; <code class="code-short">-v</code>, <code class="code-short">-V</code> and <code class="code-short">--version</code> print the version.
+The <code class="code-short">blowhorn-axi</code> npm launcher adds <code class="code-short">setup hooks</code>, which gives Claude Code, Codex and OpenCode the home view at
 the start of every session, and ships an agent skill.</p>
-<p>Every write is a dry run unless <code>--confirm</code>, always runs under <code>--slack-auth session</code> (a profile with only an app
-token is <code>token_only</code> and nothing runs), and takes its text from <code>--text -</code> (stdin), <code>--text-file &lt;path&gt;</code> or
-<code>--message</code>, with mrkdwn passed through and only one trailing newline dropped. Exit codes: 0 every profile
+<p>Every write is a dry run unless <code class="code-short">--confirm</code>, always runs under <code class="code-short">--slack-auth session</code> (a profile with only an app
+token is <code class="code-short">token_only</code> and nothing runs), and takes its text from <code class="code-short">--text -</code> (stdin), <code class="code-short">--text-file &lt;path&gt;</code> or
+<code class="code-short">--message</code>, with mrkdwn passed through and only one trailing newline dropped. Exit codes: 0 every profile
 succeeded, 1 a refusal, rejection, attribution finding or partial failure, 2 usage (an unknown flag fails before
-<code>blowhorn</code> runs), 3 store unavailable.</p>
+<code class="code-short">blowhorn</code> runs), 3 store unavailable.</p>
 <p>Confirmed writes for several profiles pause a random 10-30 seconds (scaled by
-<code>BLOWHORN_PACE</code>) between profiles, as <code>blowhorn slack</code> does; each <code>blowhorn</code>
+<code class="code-short">BLOWHORN_PACE</code>) between profiles, as <code class="code-short">blowhorn slack</code> does; each <code class="code-short">blowhorn</code>
 call is stopped after 300 seconds, and a confirmed write stopped that way is
-<code>outcome_unknown</code>. It makes no Slack reads; those stay on the Cursor Slack
+<code class="code-short">outcome_unknown</code>. It makes no Slack reads; those stay on the Cursor Slack
 connection.</p>
 <p>The rest of the account family is wrapped the same way, by one shared helper that runs
 <code>blowhorn &lt;command&gt; … --json</code> and prints the answer as TOON with every secret key dropped (a map of yes/no presence markers, such as which credentials are set, is kept):</p>
 <ul>
-<li><code>auth</code> (<code>login</code>, <code>logout</code>, <code>status</code>, <code>switch-organization</code>, <code>anonymous-usage-stats</code>,
-<code>share-activity-publicly</code>)</li>
-<li><code>profile</code> (<code>accounts</code>, <code>auth</code>, <code>create</code>, <code>current</code>, <code>delete</code>, <code>get</code>, <code>set</code>,
-<code>switch</code>, <code>update</code>, <code>verify</code>)</li>
-<li><code>config</code> (<code>get</code>, <code>path</code>, <code>set</code>, <code>show</code>)</li>
-<li><code>org members</code></li>
-<li><code>risk</code> (<code>grid</code>, <code>set</code>, <code>show</code>)</li>
-<li><code>store</code></li>
+<li><code class="code-short">auth</code> (<code class="code-short">login</code>, <code class="code-short">logout</code>, <code class="code-short">status</code>, <code class="code-short">switch-organization</code>, <code class="code-short">anonymous-usage-stats</code>,
+<code class="code-short">share-activity-publicly</code>)</li>
+<li><code class="code-short">profile</code> (<code class="code-short">accounts</code>, <code class="code-short">auth</code>, <code class="code-short">create</code>, <code class="code-short">current</code>, <code class="code-short">delete</code>, <code class="code-short">get</code>, <code class="code-short">set</code>,
+<code class="code-short">switch</code>, <code class="code-short">update</code>, <code class="code-short">verify</code>)</li>
+<li><code class="code-short">config</code> (<code class="code-short">get</code>, <code class="code-short">path</code>, <code class="code-short">set</code>, <code class="code-short">show</code>)</li>
+<li><code class="code-short">org members</code></li>
+<li><code class="code-short">risk</code> (<code class="code-short">grid</code>, <code class="code-short">set</code>, <code class="code-short">show</code>)</li>
+<li><code class="code-short">store</code></li>
 </ul>
-<p>A command that changes something is a dry run (blowhorn gets <code>--dry-run</code>)
-until <code>--confirm</code>, which is also what blowhorn calls <code>--yes</code> on <code>profile delete</code>. A command that only
-reads takes no <code>--confirm</code>, and one that writes only with some flags (<code>--on</code>/<code>--off</code>, <code>--map</code>/<code>--unmap</code>/<code>--page</code>,
-<code>store --replay-spool</code>) asks for it only then. <code>auth login</code> opens no browser unless <code>--confirm</code>. A
-Bluesky app password or a GitHub token goes on stdin (<code>profile auth --app-password-stdin</code>, <code>profile verify --app-password-stdin</code> or <code>--token-stdin</code>), never in an argument. Each command states its own exit
+<p>A command that changes something is a dry run (blowhorn gets <code class="code-short">--dry-run</code>)
+until <code class="code-short">--confirm</code>, which is also what blowhorn calls <code class="code-short">--yes</code> on <code class="code-short">profile delete</code>. A command that only
+reads takes no <code class="code-short">--confirm</code>, and one that writes only with some flags (<code class="code-short">--on</code>/<code class="code-short">--off</code>, <code class="code-short">--map</code>/<code class="code-short">--unmap</code>/<code class="code-short">--page</code>,
+<code class="code-short">store --replay-spool</code>) asks for it only then. <code class="code-short">auth login</code> opens no browser unless <code class="code-short">--confirm</code>. A
+Bluesky app password or a GitHub token goes on stdin (<code>profile auth --app-password-stdin</code>, <code>profile verify --app-password-stdin</code> or <code class="code-short">--token-stdin</code>), never in an argument. Each command states its own exit
 codes in <a href="/docs/reference/cli/blowhorn-axi/">its reference</a>: 0 done (a preview included), 1 refused or failed (a
-confirmed write stopped after 300 seconds is <code>outcome_unknown</code>), 2 usage, 3 store unavailable.</p>
+confirmed write stopped after 300 seconds is <code class="code-short">outcome_unknown</code>), 2 usage, 3 store unavailable.</p>
 <p>Desktop app:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1241,13 +1241,13 @@ confirmed write stopped after 300 seconds is <code>outcome_unknown</code>), 2 us
 </figure>
 <p>The human-readable desktop command output groups its status details and labels
 successful, missing, and failed states. On an interactive terminal those states
-are colorized; <code>--json</code> always returns the unchanged machine-readable result,
-and setting <code>NO_COLOR</code> disables terminal color.</p>
-<p><code>blowhorn desktop start</code> records the spawned pid (and its log path) under
+are colorized; <code class="code-short">--json</code> always returns the unchanged machine-readable result,
+and setting <code class="code-short">NO_COLOR</code> disables terminal color.</p>
+<p><code class="code-short">blowhorn desktop start</code> records the spawned pid (and its log path) under
 <code>data/logs/desktop/.desktop-start</code> in the checkout and refuses a second start while
 that pid is still alive, reporting the existing pid and log path and exiting
-non-zero. <code>--log-dir</code> moves the log file and never that record, so a second
-start with a different <code>--log-dir</code> is refused the same way. <code>--wait</code> records
+non-zero. <code class="code-short">--log-dir</code> moves the log file and never that record, so a second
+start with a different <code class="code-short">--log-dir</code> is refused the same way. <code class="code-short">--wait</code> records
 this process instead and clears the record when the app exits. A claim whose
 pid is dead is ignored and rewritten. If the pid is alive but no longer the
 desktop app (a reused pid after an unclean kill), the refusal names the file to
@@ -1264,121 +1264,121 @@ delete: remove <code>data/logs/desktop/.desktop-start</code> and start again.</p
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>post</code></span></td>
-      <td class="table-desc"><code>linkedin</code>, <code>x</code>, <code>reddit</code>, <code>slack</code>, <code>bluesky</code>, <code>github</code>, <code>all</code> - <code>github</code> is amplify-only</td>
+      <td><span class="table-key"><code class="code-short">post</code></span></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">reddit</code>, <code class="code-short">slack</code>, <code class="code-short">bluesky</code>, <code class="code-short">github</code>, <code class="code-short">all</code> - <code class="code-short">github</code> is amplify-only</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>accept</code></span></td>
-      <td class="table-desc"><code>linkedin</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">accept</code></span></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>withdraw</code></span></td>
-      <td class="table-desc"><code>linkedin</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">withdraw</code></span></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>follow</code></span></td>
-      <td class="table-desc"><code>x</code>, <code>bluesky</code>, <code>github</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">follow</code></span></td>
+      <td class="table-desc"><code class="code-short">x</code>, <code class="code-short">bluesky</code>, <code class="code-short">github</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>source</code></span></td>
-      <td class="table-desc"><code>github</code></td>
+      <td><span class="table-key"><code class="code-short">source</code></span></td>
+      <td class="table-desc"><code class="code-short">github</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>unfollow</code></span></td>
-      <td class="table-desc"><code>bluesky</code></td>
+      <td><span class="table-key"><code class="code-short">unfollow</code></span></td>
+      <td class="table-desc"><code class="code-short">bluesky</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>comment</code></span></td>
-      <td class="table-desc"><code>reddit</code>, <code>linkedin</code>, <code>bluesky</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">comment</code></span></td>
+      <td class="table-desc"><code class="code-short">reddit</code>, <code class="code-short">linkedin</code>, <code class="code-short">bluesky</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>analytics</code></span></td>
-      <td class="table-desc"><code>linkedin</code>, <code>x</code>, <code>bluesky</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">analytics</code></span></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">bluesky</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>report</code></span></td>
-      <td class="table-desc"><code>all</code></td>
+      <td><span class="table-key"><code class="code-short">report</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>find</code></span></td>
-      <td class="table-desc"><code>bluesky</code>, <code>github</code>, <code>reddit</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">find</code></span></td>
+      <td class="table-desc"><code class="code-short">bluesky</code>, <code class="code-short">github</code>, <code class="code-short">reddit</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>profile</code></span></td>
-      <td class="table-desc"><code>linkedin</code>, <code>x</code>, <code>reddit</code>, <code>slack</code>, <code>bluesky</code>, <code>all</code></td>
+      <td><span class="table-key"><code class="code-short">profile</code></span></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">reddit</code>, <code class="code-short">slack</code>, <code class="code-short">bluesky</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>config</code></span></td>
-      <td class="table-desc"><code>all</code></td>
+      <td><span class="table-key"><code class="code-short">config</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>schedule</code></span></td>
+      <td><span class="table-key"><code class="code-short">schedule</code></span></td>
       <td class="table-desc">every platform above (see below)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>desktop</code></span></td>
-      <td class="table-desc"><code>all</code></td>
+      <td><span class="table-key"><code class="code-short">desktop</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>auth</code></span></td>
-      <td class="table-desc"><code>all</code> (accepted and ignored)</td>
+      <td><span class="table-key"><code class="code-short">auth</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code> (accepted and ignored)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>service</code></span></td>
-      <td class="table-desc"><code>all</code></td>
+      <td><span class="table-key"><code class="code-short">service</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>store</code></span></td>
-      <td class="table-desc"><code>all</code> (accepted and ignored: the command reads no platform)</td>
+      <td><span class="table-key"><code class="code-short">store</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code> (accepted and ignored: the command reads no platform)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>chrome</code></span></td>
-      <td class="table-desc"><code>all</code> (accepted and ignored: the command reads no platform)</td>
+      <td><span class="table-key"><code class="code-short">chrome</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code> (accepted and ignored: the command reads no platform)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>uninstall</code></span></td>
-      <td class="table-desc"><code>all</code> (accepted and ignored: the command reads no platform)</td>
+      <td><span class="table-key"><code class="code-short">uninstall</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code> (accepted and ignored: the command reads no platform)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>slack</code></span></td>
-      <td class="table-desc"><code>all</code> (accepted and ignored: the command is Slack's own)</td>
+      <td><span class="table-key"><code class="code-short">slack</code></span></td>
+      <td class="table-desc"><code class="code-short">all</code> (accepted and ignored: the command is Slack's own)</td>
     </tr>
   </tbody>
 </table>
 </div>
 <p>Every action command rejects a platform outside its own activity, naming the
-platform and listing what it does support. Each command's <code>--help</code> states its
+platform and listing what it does support. Each command's <code class="code-short">--help</code> states its
 own accepted values - its activity of this table, or that the option is ignored
-there - so <code>--platform</code> never sends you looking elsewhere for them.</p>
+there - so <code class="code-short">--platform</code> never sends you looking elsewhere for them.</p>
 <p><strong>An unsupported platform is rejected where it is used, and is inert
 everywhere else.</strong> <code>blowhorn profile auth --platform github</code> used to report &quot;no
 profiles have accounts for the requested platform(s)&quot; - a false statement about
-your credentials, since GitHub has no browser login session for <code>profile auth</code> to
+your credentials, since GitHub has no browser login session for <code class="code-short">profile auth</code> to
 refresh. It now gives the honest error
-naming <code>github</code> and listing what <code>profile</code> supports, whether you typed the
-platform or inherited it from <code>BLOWHORN_PLATFORM</code> or <code>defaults.platform</code>.</p>
-<p>Under <code>--json</code> the refusal - a platform no command knows included - also prints one document, the same shape other <code>--json</code>
+naming <code class="code-short">github</code> and listing what <code class="code-short">profile</code> supports, whether you typed the
+platform or inherited it from <code class="code-short">BLOWHORN_PLATFORM</code> or <code class="code-short">defaults.platform</code>.</p>
+<p>Under <code class="code-short">--json</code> the refusal - a platform no command knows included - also prints one document, the same shape other <code class="code-short">--json</code>
 refusals use, and exits 1 as before: <code>{&quot;ok&quot;: false, &quot;error&quot;: &quot;platform 'github' unsupported&quot;}</code>.</p>
-<p>The commands that never look at <code>--platform</code> do not reject anything:</p>
+<p>The commands that never look at <code class="code-short">--platform</code> do not reject anything:</p>
 <ul>
-<li><code>config path/show/get/set</code>, <code>desktop</code>, <code>service</code>, <code>store</code>, <code>chrome</code> and <code>slack</code> ignore the option entirely -
-their <code>--help</code> says so. A bad platform default can never lock you out of
-<code>blowhorn config show</code>, the very command you would run to find it.</li>
-<li><code>schedule</code> reads it as a filter over scheduled activities, and accepts every
+<li><code class="code-short">config path/show/get/set</code>, <code class="code-short">desktop</code>, <code class="code-short">service</code>, <code class="code-short">store</code>, <code class="code-short">chrome</code> and <code class="code-short">slack</code> ignore the option entirely -
+their <code class="code-short">--help</code> says so. A bad platform default can never lock you out of
+<code class="code-short">blowhorn config show</code>, the very command you would run to find it.</li>
+<li><code class="code-short">schedule</code> reads it as a filter over scheduled activities, and accepts every
 platform an activity may carry.</li>
 <li><code>profile current/list/switch</code> never read it.</li>
-<li><code>profile auth --all</code> refreshes a fixed list (LinkedIn, X, Reddit and
+<li><code class="code-short">profile auth --all</code> refreshes a fixed list (LinkedIn, X, Reddit and
 Slack; never the YouTube consent, which is asked for by name) and ignores
-<code>--platform</code> entirely, so an unsupported platform is inert there too.</li>
+<code class="code-short">--platform</code> entirely, so an unsupported platform is inert there too.</li>
 </ul>
-<p><code>schedule</code> is the one activity that is not &quot;what this command acts on&quot;. It dispatches
-whatever a schedule activity names, and its <code>--platform</code> filters those activities, so every
+<p><code class="code-short">schedule</code> is the one activity that is not &quot;what this command acts on&quot;. It dispatches
+whatever a schedule activity names, and its <code class="code-short">--platform</code> filters those activities, so every
 platform an activity may carry is accepted here. An activity is still validated against its
-own command's activity of the table, so a <code>github</code> schedule activity is a <code>follow</code> or a
-<code>post</code> (amplify).</p>
-<p><code>--profile all</code> is supported for <code>post</code>, <code>accept</code>, <code>follow</code>, <code>unfollow</code>, <code>comment</code>, <code>analytics</code>, <code>report</code>, and <code>find</code>, and is always treated as an alias expansion (never a concrete profile).</p>
-<p><code>blowhorn source</code> collects people into your account. <code>--platform github</code> requires at least one repeatable <code>--repo</code> (<code>owner/name</code>) and takes <code>--audience</code> (default <code>stargazers</code>: <code>owner</code>, <code>contributors</code>, <code>forks</code>, <code>stargazers</code>, <code>watchers</code>, <code>subscribers</code>, <code>issues</code>, or <code>all</code> only when you type it), and <code>--platform all</code> is rejected. <code>--limit</code> caps how many people a run examines; omitted, there is no cap. Once that many have been examined the run stops without pulling another login. A <code>--repo</code> that is blank, or that is not a single <code>owner/name</code> (a URL included), is rejected by name.</p>
-<p>A GitHub run lists that audience with the profile's stored <code>GH_TOKEN</code> and upserts one <code>github_contacts</code> activity per login. <code>--dry-run</code> lists the audience, fetches no commit patches, and writes nothing. Email addresses are not printed. <code>source</code> is not a scheduled command, and it does not accept <code>--profile all</code>.</p>
+own command's activity of the table, so a <code class="code-short">github</code> schedule activity is a <code class="code-short">follow</code> or a
+<code class="code-short">post</code> (amplify).</p>
+<p><code class="code-short">--profile all</code> is supported for <code class="code-short">post</code>, <code class="code-short">accept</code>, <code class="code-short">follow</code>, <code class="code-short">unfollow</code>, <code class="code-short">comment</code>, <code class="code-short">analytics</code>, <code class="code-short">report</code>, and <code class="code-short">find</code>, and is always treated as an alias expansion (never a concrete profile).</p>
+<p><code class="code-short">blowhorn source</code> collects people into your account. <code class="code-short">--platform github</code> requires at least one repeatable <code class="code-short">--repo</code> (<code class="code-short">owner/name</code>) and takes <code class="code-short">--audience</code> (default <code class="code-short">stargazers</code>: <code class="code-short">owner</code>, <code class="code-short">contributors</code>, <code class="code-short">forks</code>, <code class="code-short">stargazers</code>, <code class="code-short">watchers</code>, <code class="code-short">subscribers</code>, <code class="code-short">issues</code>, or <code class="code-short">all</code> only when you type it), and <code class="code-short">--platform all</code> is rejected. <code class="code-short">--limit</code> caps how many people a run examines; omitted, there is no cap. Once that many have been examined the run stops without pulling another login. A <code class="code-short">--repo</code> that is blank, or that is not a single <code class="code-short">owner/name</code> (a URL included), is rejected by name.</p>
+<p>A GitHub run lists that audience with the profile's stored <code class="code-short">GH_TOKEN</code> and upserts one <code class="code-short">github_contacts</code> activity per login. <code class="code-short">--dry-run</code> lists the audience, fetches no commit patches, and writes nothing. Email addresses are not printed. <code class="code-short">source</code> is not a scheduled command, and it does not accept <code class="code-short">--profile all</code>.</p>
 <p>Examples:</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -1441,19 +1441,19 @@ own command's activity of the table, so a <code>github</code> schedule activity 
 </span></span><span class="line"><span class="cl">blowhorn chrome attach-chrome stop
 </span></span><span class="line"><span class="cl">blowhorn profile status --chrome</span></span></code></pre></div></div>
 </figure>
-<p><code>service install</code>, <code>service update</code> and <code>service stop</code> wait for the label to leave launchd after a bootout - <code>launchctl bootout</code> returns before the resident service has exited, and a bootstrap inside that window fails. The wait is bounded (a fixed poll interval times a maximum number of attempts covering a full drain). <code>stop</code> prints what it is waiting on and carries <code>stopped</code>, <code>waited_s</code> and the pass's pid in <code>--json</code>, and every one of the three exits 1 rather than bootstrapping over a label that has not gone. <code>service install</code> that cannot write its definition file prints one sentence naming the file and exits 1, loading nothing. Each <code>launchctl</code> call is itself bounded at 60 s.</p>
-<p>For <code>follow --profile all</code>, if any <code>--target</code> handle matches one of your configured profile handles <strong>on the platform being run</strong>, that profile is auto-excluded to prevent self-targeting. The match is per platform: owning the X handle <code>yourhandle</code> says nothing about a GitHub run, which compares against the roster's <code>GitHub</code> handle instead. In <code>--limit 0</code> target-only mode, <code>--target</code> also accepts a comma-delimited list such as <code>example-handle,another-handle</code>.</p>
-<h3 id="section-profile-and---exclude"><code>--profile</code> and <code>--exclude</code></h3><p>A profile name resolves against your organization's profile list, read once
-per run: <code>--profile all</code> is every profile on it minus the excluded list, and
+<p><code class="code-short">service install</code>, <code class="code-short">service update</code> and <code class="code-short">service stop</code> wait for the label to leave launchd after a bootout - <code class="code-short">launchctl bootout</code> returns before the resident service has exited, and a bootstrap inside that window fails. The wait is bounded (a fixed poll interval times a maximum number of attempts covering a full drain). <code class="code-short">stop</code> prints what it is waiting on and carries <code class="code-short">stopped</code>, <code class="code-short">waited_s</code> and the pass's pid in <code class="code-short">--json</code>, and every one of the three exits 1 rather than bootstrapping over a label that has not gone. <code class="code-short">service install</code> that cannot write its definition file prints one sentence naming the file and exits 1, loading nothing. Each <code class="code-short">launchctl</code> call is itself bounded at 60 s.</p>
+<p>For <code class="code-short">follow --profile all</code>, if any <code class="code-short">--target</code> handle matches one of your configured profile handles <strong>on the platform being run</strong>, that profile is auto-excluded to prevent self-targeting. The match is per platform: owning the X handle <code class="code-short">yourhandle</code> says nothing about a GitHub run, which compares against the roster's <code class="code-short">GitHub</code> handle instead. In <code class="code-short">--limit 0</code> target-only mode, <code class="code-short">--target</code> also accepts a comma-delimited list such as <code>example-handle,another-handle</code>.</p>
+<h3 id="section-profile-and---exclude"><code class="code-short">--profile</code> and <code class="code-short">--exclude</code></h3><p>A profile name resolves against your organization's profile list, read once
+per run: <code class="code-short">--profile all</code> is every profile on it minus the excluded list, and
 a typed name must match exactly one profile, ignoring case. No folder on
 this computer adds a profile (<a href="/docs/reference/profiles/#which-profiles-exist">Profile reference</a>).</p>
-<p>Naming profiles explicitly makes <code>--exclude</code> inert: <code>--profile your-profile</code> runs <code>your-profile</code> even when the
-config excludes it, and only <code>--profile all</code> defers to the exclusion list. Commands say which
-way it went - <code>Excluding profiles: …</code> when the list is applied, <code>Ignoring configured exclusions (…): --profile named the profiles to run explicitly.</code> when it is not. They used to print the
+<p>Naming profiles explicitly makes <code class="code-short">--exclude</code> inert: <code class="code-short">--profile your-profile</code> runs <code class="code-short">your-profile</code> even when the
+config excludes it, and only <code class="code-short">--profile all</code> defers to the exclusion list. Commands say which
+way it went - <code class="code-short">Excluding profiles: …</code> when the list is applied, <code>Ignoring configured exclusions (…): --profile named the profiles to run explicitly.</code> when it is not. They used to print the
 first line either way, so a run could announce excluding a profile it was about to process.</p>
-<p><code>blowhorn follow</code> folds its target-owned auto-exclusion into the same list, so an explicit
-<code>--profile</code> overrides that too. Multi-platform commands that filter per profile inside
-<code>browser.iterate_profiles</code> are the exception: those exclusions always apply, and that command
+<p><code class="code-short">blowhorn follow</code> folds its target-owned auto-exclusion into the same list, so an explicit
+<code class="code-short">--profile</code> overrides that too. Multi-platform commands that filter per profile inside
+<code class="code-short">browser.iterate_profiles</code> are the exception: those exclusions always apply, and that command
 says so plainly.</p>
 <p>Profile workflows:</p>
 <figure class="term term-output" data-lang="text">
@@ -1486,8 +1486,8 @@ says so plainly.</p>
 </figure>
 <p><code>profile auth --platform bluesky --from-chrome</code> (one named profile) makes the Bluesky app password
 from the bsky.app sign-in in the profile's mapped Chrome profile, checks it signs in and reaches
-direct messages, and stores it; it needs no switch, and <code>--dry-run</code> sends nothing. How to:
-<a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>. Its checks, outcomes and <code>--json</code> fields are in
+direct messages, and stores it; it needs no switch, and <code class="code-short">--dry-run</code> sends nothing. How to:
+<a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>. Its checks, outcomes and <code class="code-short">--json</code> fields are in
 <a href="/docs/reference/profiles/#bluesky-from-your-chrome-sign-in---from-chrome">Profiles</a>.</p>
 
 <div class="section-index"><hr class="panel-line"><div class="entry">

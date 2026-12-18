@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -727,7 +727,7 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Reclaim invitation headroom with <code>blowhorn withdraw</code>. Sent invitations
+</details><p>Reclaim invitation headroom with <code class="code-short">blowhorn withdraw</code>. Sent invitations
 never expire on their own: they pile up against LinkedIn's ceiling on
 unaccepted invitations, and once that ceiling is near, new connection
 requests start failing. An invitation unaccepted for three weeks is not
@@ -759,17 +759,17 @@ going to be accepted, so withdrawing it costs nothing and returns headroom.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>--older-than</code></span></td>
-      <td><code>21</code></td>
+      <td><span class="table-key"><code class="code-short">--older-than</code></span></td>
+      <td><code class="code-short">21</code></td>
       <td class="table-desc">Minimum pending age, in days, for an invitation to be eligible</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--limit</code></span></td>
-      <td><code>20</code></td>
+      <td><span class="table-key"><code class="code-short">--limit</code></span></td>
+      <td><code class="code-short">20</code></td>
       <td class="table-desc">Maximum withdrawals <strong>confirmed</strong> in one run</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--apply</code></span></td>
+      <td><span class="table-key"><code class="code-short">--apply</code></span></td>
       <td>off</td>
       <td class="table-desc">Actually withdraw. Without it the run is a preview</td>
     </tr>
@@ -779,9 +779,9 @@ going to be accepted, so withdrawing it costs nothing and returns headroom.</p>
 <p><strong>Preview is the default.</strong> Withdrawing is hard to undo: LinkedIn blocks
 re-inviting a withdrawn person for up to three weeks. A preview withdraws
 nothing. It lists each eligible invitation as name, profile URL, and
-parsed age, and prints that three-week consequence. <code>--dry-run</code> forces
-preview, so <code>--apply</code> with <code>--dry-run</code> still withdraws nothing.
-<code>--limit 0</code> means zero withdrawals.</p>
+parsed age, and prints that three-week consequence. <code class="code-short">--dry-run</code> forces
+preview, so <code class="code-short">--apply</code> with <code class="code-short">--dry-run</code> still withdraws nothing.
+<code class="code-short">--limit 0</code> means zero withdrawals.</p>
 <h2 id="people-only">People only</h2><p>The sent list has People and Pages tabs, and the run works the People
 tab. It proves that tab is selected before it acts, and does nothing at
 all when it cannot prove it.</p>
@@ -792,7 +792,7 @@ treated as older than it provably is. An age worded in a way Blowhorn
 does not recognize is <strong>kept</strong>, counted, and reported as Unreadable: a
 wording change on LinkedIn's side shows up as a number, never as silent
 over-withdrawal.</p>
-<h2 id="what-counts">What counts</h2><p><code>--limit</code> counts confirmed withdrawals. A click that leaves the card
+<h2 id="what-counts">What counts</h2><p><code class="code-short">--limit</code> counts confirmed withdrawals. A click that leaves the card
 still listed is not a withdrawal: it is reported as Unconfirmed, is not
 counted, and is left for a later run.</p>
 
@@ -802,32 +802,32 @@ counted, and is left for a later run.</p>
     <tr>
       <th scope="col"><span class="table-key">Outcome</span></th>
       <th scope="col" class="table-desc">Meaning</th>
-      <th scope="col">Counts against <code>--limit</code>?</th>
+      <th scope="col">Counts against <code class="code-short">--limit</code>?</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>WITHDRAWN</code></span></td>
+      <td><span class="table-key"><code class="code-short">WITHDRAWN</code></span></td>
       <td class="table-desc">read as gone from the list</td>
       <td><strong>yes</strong></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>TOO_NEW</code></span></td>
+      <td><span class="table-key"><code class="code-short">TOO_NEW</code></span></td>
       <td class="table-desc">parsed age below the threshold</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>UNREADABLE_AGE</code></span></td>
+      <td><span class="table-key"><code class="code-short">UNREADABLE_AGE</code></span></td>
       <td class="table-desc">age text not recognized</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>UNCONFIRMED</code></span></td>
+      <td><span class="table-key"><code class="code-short">UNCONFIRMED</code></span></td>
       <td class="table-desc">acted on, still listed afterwards</td>
       <td>no</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>FAILED</code></span></td>
+      <td><span class="table-key"><code class="code-short">FAILED</code></span></td>
       <td class="table-desc">control missing or undeliverable</td>
       <td>no</td>
     </tr>

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -733,11 +733,11 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Agents create a Blowhorn account with <code>blowhorn auth sign-up</code> or
+</details><p>Agents create a Blowhorn account with <code class="code-short">blowhorn auth sign-up</code> or
 <code>blowhorn-axi auth sign-up</code>, not with an MCP tool. The MCP tool
-<code>auth_sign_up</code> is intentionally not exposed (<code>expose: false</code>), because
+<code class="code-short">auth_sign_up</code> is intentionally not exposed (<code class="code-short">expose: false</code>), because
 account creation is consequential.</p>
-<p>The flag-by-flag reference is <a href="/docs/reference/cli/auth/#blowhorn-auth-sign-up"><code>blowhorn auth sign-up</code></a>. The
+<p>The flag-by-flag reference is <a href="/docs/reference/cli/auth/#blowhorn-auth-sign-up"><code class="code-short">blowhorn auth sign-up</code></a>. The
 HTTP endpoints the CLI calls are listed in the <a href="/docs/reference/mcp-server/#agent-account-sign-up">MCP server
 reference</a>. The
 browser path is <code>blowhorn auth login --sign-up</code>. For signing up from
@@ -807,7 +807,7 @@ cannot finish the sign-up on a different computer.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi auth verify --signup-id &lt;uuid&gt; --code &lt;emailed-code&gt;</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A successful verify keeps the token the same way <code>blowhorn auth login</code>
+<p>A successful verify keeps the token the same way <code class="code-short">blowhorn auth login</code>
 does. The token never appears in the JSON. If the server answers that
 provisioning is still running, the CLI retries until the token is
 kept.</p>
@@ -881,7 +881,7 @@ code:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi auth resend --signup-id &lt;uuid&gt;</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h2 id="after-verify">After verify</h2><p>Authenticated calls use the stored token, as <code>Authorization: Bearer</code>.
+<h2 id="after-verify">After verify</h2><p>Authenticated calls use the stored token, as <code class="code-short">Authorization: Bearer</code>.
 Check the sign-in with:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -896,7 +896,7 @@ Check the sign-in with:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn auth status --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>auth status</code> reports that a token is configured, never the token
+<p><code class="code-short">auth status</code> reports that a token is configured, never the token
 itself.</p>
 <h2 id="tear-the-account-down">Tear the account down</h2><p>There is no CLI delete command yet. To remove the account, send
 <code>DELETE /api/identity/users/self</code> with the stored token. A 204 means
@@ -908,10 +908,10 @@ The axi wrappers landed in the
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/create-an-account/">Create a Blowhorn account</a> - sign up from the
 desktop app</li>
-<li><a href="/docs/reference/cli/auth/#blowhorn-auth-sign-up"><code>blowhorn auth sign-up</code></a> -
+<li><a href="/docs/reference/cli/auth/#blowhorn-auth-sign-up"><code class="code-short">blowhorn auth sign-up</code></a> -
 flags and examples</li>
 <li><a href="/docs/reference/mcp-server/#agent-account-sign-up">MCP server</a> -
-the endpoints, and why <code>auth_sign_up</code> stays hidden</li>
+the endpoints, and why <code class="code-short">auth_sign_up</code> stays hidden</li>
 <li><a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a> - point a
 client at the hosted server once you have an account</li>
 <li><a href="/docs/reference/cli/blowhorn-axi/">blowhorn-axi</a> - the agent CLI

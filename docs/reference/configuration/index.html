@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -754,51 +754,51 @@
   </ul>
 </div>
 </details><p>How Blowhorn resolves what a run uses, and where its output goes.
-<code>engine/blowhorn/config_schema.py</code> is the one list of options; <code>blowhorn config show</code> prints each with its stored, environment, effective, and
-source values. <code>blowhorn config set</code> edits the file without rewriting
-it: comments, order, and quoting survive, and a <code>null</code> stays <code>null</code>.</p>
+<code>engine/blowhorn/config_schema.py</code> is the one list of options; <code class="code-short">blowhorn config show</code> prints each with its stored, environment, effective, and
+source values. <code class="code-short">blowhorn config set</code> edits the file without rewriting
+it: comments, order, and quoting survive, and a <code class="code-short">null</code> stays <code class="code-short">null</code>.</p>
 <p>A file that cannot be read as YAML is reported once on stderr and read as
-empty, so <code>--json</code> output stays one JSON document; <code>config set</code> on such
+empty, so <code class="code-short">--json</code> output stays one JSON document; <code class="code-short">config set</code> on such
 a file changes nothing and says so. A stored number written in words is
-refused by name (<code>config show --json</code> included). A key written twice keeps
-its last value, as it always has; <code>config set</code> refuses such a file (it says
+refused by name (<code class="code-short">config show --json</code> included). A key written twice keeps
+its last value, as it always has; <code class="code-short">config set</code> refuses such a file (it says
 it is not valid YAML) so the edit never guesses which of the two you meant.</p>
-<p>The file reads as YAML 1.1 does, in both engines. <code>yes</code>, <code>no</code>, <code>on</code> and
-<code>off</code> (in any case) are yes and no, so a text option written <code>off</code> or <code>yes</code>
-is read as that yes or no rather than as the word (quote it, <code>'off'</code>, to
-keep the word). <code>010</code> is eight, and <code>1e3</code> is text.</p>
+<p>The file reads as YAML 1.1 does, in both engines. <code class="code-short">yes</code>, <code class="code-short">no</code>, <code class="code-short">on</code> and
+<code class="code-short">off</code> (in any case) are yes and no, so a text option written <code class="code-short">off</code> or <code class="code-short">yes</code>
+is read as that yes or no rather than as the word (quote it, <code class="code-short">'off'</code>, to
+keep the word). <code class="code-short">010</code> is eight, and <code class="code-short">1e3</code> is text.</p>
 <p>One list of words reads as on, in every yes/no option and every yes/no
-environment variable, whichever engine reads it: <code>1</code>, <code>true</code>, <code>yes</code>, <code>y</code> and
-<code>on</code>, in any case. Everything else - <code>0</code>, <code>false</code>, <code>no</code>, <code>off</code>, an
-empty value, a number such as <code>2</code>, a word it does not know - reads as off.</p>
-<p>A stored <code>null</code> is no value: <code>config show</code> reports the option's built-in,
+environment variable, whichever engine reads it: <code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> and
+<code class="code-short">on</code>, in any case. Everything else - <code class="code-short">0</code>, <code class="code-short">false</code>, <code class="code-short">no</code>, <code class="code-short">off</code>, an
+empty value, a number such as <code class="code-short">2</code>, a word it does not know - reads as off.</p>
+<p>A stored <code class="code-short">null</code> is no value: <code class="code-short">config show</code> reports the option's built-in,
 while the failure-report opt-out reads it as off. A variable that is on
-until you set it (<code>BLOWHORN_KEYCHAIN</code>, <code>BLOWHORN_ACCOUNT_PREFERENCES</code>) is
+until you set it (<code class="code-short">BLOWHORN_KEYCHAIN</code>, <code>BLOWHORN_ACCOUNT_PREFERENCES</code>) is
 turned off by any value that is not one of those words; leave it unset or
 empty to keep it on. A few places refuse a word they cannot read rather than
 read it as off (a humanisation dial, a schedule param, the YouTube upload
 flag), and they accept the same on words.</p>
-<p>A merge key (<code>&lt;&lt;: *base</code>) brings its keys in as YAML defines it, the
+<p>A merge key (<code class="code-short">&lt;&lt;: *base</code>) brings its keys in as YAML defines it, the
 mapping's own keys winning. A number with a leading zero is read in base
-eight (<code>retention_days: 010</code> is 8 days) and <code>0o7</code> is a word, not a
-number, as they always have been; quote a number (<code>'010'</code>) to have it
+eight (<code class="code-short">retention_days: 010</code> is 8 days) and <code class="code-short">0o7</code> is a word, not a
+number, as they always have been; quote a number (<code class="code-short">'010'</code>) to have it
 read as written. Every command reads the file the same way.</p>
-<p><code>config set</code> changes only the key you name. A key under an alias
-(<code>defaults: *base</code>), or under a mapping an anchor or a merge shares with
+<p><code class="code-short">config set</code> changes only the key you name. A key under an alias
+(<code class="code-short">defaults: *base</code>), or under a mapping an anchor or a merge shares with
 another key, is refused by name and the file is left as it was, because the
 change would reach the other key too. Write that mapping out in full and
 set the key again. A text it writes is quoted whenever any YAML reader
-could take it for something else (<code>profile: '1:30'</code>, not a number), and a
+could take it for something else (<code class="code-short">profile: '1:30'</code>, not a number), and a
 file written with CRLF line endings keeps them. A quiet-hours time zone
-must be spelt as the time zone database spells it (<code>America/New_York</code>, not
-<code>america/new_york</code>).</p>
+must be spelt as the time zone database spells it (<code class="code-short">America/New_York</code>, not
+<code class="code-short">america/new_york</code>).</p>
 <p>Precedence, highest first: the CLI flag, the environment variable, the
-<code>.blowhorn.yaml</code> default, then the built-in. The file lives beside the
-current directory by default (<code>./.blowhorn.yaml</code>); <code>--config</code> points
+<code class="code-short">.blowhorn.yaml</code> default, then the built-in. The file lives beside the
+current directory by default (<code class="code-short">./.blowhorn.yaml</code>); <code class="code-short">--config</code> points
 at another one.</p>
-<p>Only the Blowhorn names are read: <code>./.blowhorn.yaml</code> and the <code>BLOWHORN_*</code>
+<p>Only the Blowhorn names are read: <code class="code-short">./.blowhorn.yaml</code> and the <code class="code-short">BLOWHORN_*</code>
 environment variables.</p>
-<h2 id="every-option-blowhornyaml-supports">Every option <code>.blowhorn.yaml</code> supports</h2>
+<h2 id="every-option-blowhornyaml-supports">Every option <code class="code-short">.blowhorn.yaml</code> supports</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
   <thead>
@@ -811,64 +811,64 @@ environment variables.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>defaults.profile</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_PROFILE</code></td>
-      <td><code>all</code></td>
-      <td class="table-desc">The profile a run uses when <code>--profile</code> is not given</td>
+      <td><span class="table-key"><code class="code-short">defaults.profile</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_PROFILE</code></td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">The profile a run uses when <code class="code-short">--profile</code> is not given</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.platform</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_PLATFORM</code></td>
-      <td><code>all</code></td>
-      <td class="table-desc">The platform a run targets when <code>--platform</code> is not given</td>
+      <td><span class="table-key"><code class="code-short">defaults.platform</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_PLATFORM</code></td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">The platform a run targets when <code class="code-short">--platform</code> is not given</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.exclude</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_EXCLUDE</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.exclude</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_EXCLUDE</code></td>
       <td>none</td>
-      <td class="table-desc">Profiles left out of <code>--profile all</code></td>
+      <td class="table-desc">Profiles left out of <code class="code-short">--profile all</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.headless</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_HEADLESS</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.headless</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_HEADLESS</code></td>
       <td>off</td>
       <td class="table-desc">Unattended background window</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.headed</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_HEADED</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.headed</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_HEADED</code></td>
       <td>off</td>
       <td class="table-desc">Visible window in front</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.dry_run</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_DRY_RUN</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.dry_run</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_DRY_RUN</code></td>
       <td>off</td>
       <td class="table-desc">Simulate every run</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.pace</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_PACE</code></td>
-      <td><code>normal</code></td>
-      <td class="table-desc"><code>fast</code>, <code>normal</code>, <code>slow</code>, or a number; commands that never pause accept and ignore it</td>
+      <td><span class="table-key"><code class="code-short">defaults.pace</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_PACE</code></td>
+      <td><code class="code-short">normal</code></td>
+      <td class="table-desc"><code class="code-short">fast</code>, <code class="code-short">normal</code>, <code class="code-short">slow</code>, or a number; commands that never pause accept and ignore it</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.pace_by_platform</code></span></td>
       <td class="table-desc"><code>BLOWHORN_PACE_BY_PLATFORM</code></td>
       <td>none</td>
-      <td class="table-desc">A pace per platform, in <code>defaults.pace</code>'s values: <code>x: slow, linkedin: 1.5</code>. A platform with no entry runs at <code>defaults.pace</code>; a <code>--pace</code> flag or <code>BLOWHORN_PACE</code> covers every platform. <code>config show --json</code> reports each platform's effective pace and which setting supplied it</td>
+      <td class="table-desc">A pace per platform, in <code class="code-short">defaults.pace</code>'s values: <code class="code-short">x: slow, linkedin: 1.5</code>. A platform with no entry runs at <code class="code-short">defaults.pace</code>; a <code class="code-short">--pace</code> flag or <code class="code-short">BLOWHORN_PACE</code> covers every platform. <code class="code-short">config show --json</code> reports each platform's effective pace and which setting supplied it</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.no_mouse_move</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_NO_MOUSE_MOVE</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.no_mouse_move</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_NO_MOUSE_MOVE</code></td>
       <td>off</td>
       <td class="table-desc">Skip the pointer simulation before clicks</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.concurrency.per_platform</code></span></td>
       <td class="table-desc"><code>BLOWHORN_CONCURRENCY_PER_PLATFORM</code></td>
-      <td><code>platform</code></td>
-      <td class="table-desc"><code>platform</code>: one automation per platform at a time across all profiles on this computer. <code>profile</code>: one automation per profile and platform at a time. When unset, your Risk Profile's value applies (cautious and standard: <code>platform</code>; brisk: <code>profile</code>)</td>
+      <td><code class="code-short">platform</code></td>
+      <td class="table-desc"><code class="code-short">platform</code>: one automation per platform at a time across all profiles on this computer. <code class="code-short">profile</code>: one automation per profile and platform at a time. When unset, your Risk Profile's value applies (cautious and standard: <code class="code-short">platform</code>; brisk: <code class="code-short">profile</code>)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.concurrency.max_runs</code></span></td>
@@ -877,40 +877,40 @@ environment variables.</p>
       <td class="table-desc">At most this many automations running at once on this computer, however they were started; a run over the limit is refused and its activities stay queued. When unset, your Risk Profile's value applies (cautious: at most 1; standard and brisk: no limit)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.risk_profile</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_RISK_PROFILE</code></td>
-      <td><code>standard</code></td>
-      <td class="table-desc"><code>cautious</code>, <code>standard</code> or <code>brisk</code>: pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once in one choice (see below)</td>
+      <td><span class="table-key"><code class="code-short">defaults.risk_profile</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_RISK_PROFILE</code></td>
+      <td><code class="code-short">standard</code></td>
+      <td class="table-desc"><code class="code-short">cautious</code>, <code class="code-short">standard</code> or <code class="code-short">brisk</code>: pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once in one choice (see below)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.risk_profile_by_platform</code></span></td>
       <td class="table-desc">none</td>
       <td>none</td>
-      <td class="table-desc">A preset per platform, for example <code>x: cautious</code></td>
+      <td class="table-desc">A preset per platform, for example <code class="code-short">x: cautious</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.risk_profiles</code></span></td>
+      <td><span class="table-key"><code class="code-short">defaults.risk_profiles</code></span></td>
       <td class="table-desc">none</td>
       <td>none</td>
-      <td class="table-desc">A preset per profile: a name, or a map with <code>default</code> and platform keys</td>
+      <td class="table-desc">A preset per profile: a name, or a map with <code class="code-short">default</code> and platform keys</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.caps</code></span></td>
+      <td><span class="table-key"><code class="code-short">defaults.caps</code></span></td>
       <td class="table-desc">none</td>
       <td>none</td>
       <td class="table-desc">Your own daily caps per platform and action, under the built-in ceilings (see below)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.quiet_hours</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_QUIET_HOURS</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.quiet_hours</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_QUIET_HOURS</code></td>
       <td>none</td>
-      <td class="table-desc">Hours when the scheduler claims nothing, written <code>HH:MM-HH:MM</code> like <code>22:00-07:00</code> (the window may wrap midnight). A due activity inside it is held, not failed, and runs when the window ends. A profile's own Quiet Hours setting wins for its activities</td>
+      <td class="table-desc">Hours when the scheduler claims nothing, written <code class="code-short">HH:MM-HH:MM</code> like <code class="code-short">22:00-07:00</code> (the window may wrap midnight). A due activity inside it is held, not failed, and runs when the window ends. A profile's own Quiet Hours setting wins for its activities</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.quiet_hours_tz</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_QUIET_HOURS_TZ</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.quiet_hours_tz</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_QUIET_HOURS_TZ</code></td>
       <td>this computer's zone</td>
-      <td class="table-desc">The IANA time zone <code>defaults.quiet_hours</code> is read in, like <code>America/New_York</code>, spelled exactly as the time-zone database spells it: <code>america/new_york</code> is refused on every computer. A profile's own Quiet Hours Time Zone setting wins for its activities. Unset, the window is read in this computer's zone: <code>TZ</code> (surrounding whitespace and a leading <code>:</code> removed), then the zone <code>/etc/localtime</code> links to. A candidate is kept when the database lists that exact name, or exactly one name that matches it in any case, and the label is the database's spelling (<code>TZ=america/new_york</code> is <code>America/New_York</code>). When neither names a zone, the label is the current offset, <code>local time (ABBR)</code></td>
+      <td class="table-desc">The IANA time zone <code class="code-short">defaults.quiet_hours</code> is read in, like <code class="code-short">America/New_York</code>, spelled exactly as the time-zone database spells it: <code class="code-short">america/new_york</code> is refused on every computer. A profile's own Quiet Hours Time Zone setting wins for its activities. Unset, the window is read in this computer's zone: <code class="code-short">TZ</code> (surrounding whitespace and a leading <code class="code-short">:</code> removed), then the zone <code class="code-short">/etc/localtime</code> links to. A candidate is kept when the database lists that exact name, or exactly one name that matches it in any case, and the label is the database's spelling (<code class="code-short">TZ=america/new_york</code> is <code class="code-short">America/New_York</code>). When neither names a zone, the label is the current offset, <code class="code-short">local time (ABBR)</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.typing_delay_min_ms</code>, <code>defaults.typing_delay_max_ms</code>, <code>defaults.typing_jitter_ms</code>, <code>defaults.typing_target_duration_s</code></span></td>
@@ -939,19 +939,19 @@ environment variables.</p>
     <tr>
       <td><span class="table-key"><code>defaults.humanisation_mode</code></span></td>
       <td class="table-desc"><code>BLOWHORN_HUMANISATION_MODE</code></td>
-      <td><code>v1</code></td>
-      <td class="table-desc">How typing, the pointer and scrolling are paced from the dials above: <code>v1</code> as Blowhorn has always paced them, or <code>v2</code>, shaped more like a person's, with anything a person could not do refused (see below)</td>
+      <td><code class="code-short">v1</code></td>
+      <td class="table-desc">How typing, the pointer and scrolling are paced from the dials above: <code class="code-short">v1</code> as Blowhorn has always paced them, or <code class="code-short">v2</code>, shaped more like a person's, with anything a person could not do refused (see below)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.reddit_reading</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_REDDIT_READING</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.reddit_reading</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_REDDIT_READING</code></td>
       <td>off</td>
-      <td class="table-desc">Whether Blowhorn reads Reddit: <code>find --platform reddit</code> and <code>watch --platform reddit</code>, and Reddit inside <code>--platform all</code>. Off, a Reddit search or watch is refused, <code>find --platform all</code> leaves Reddit out, and <code>watch --platform all</code> searches the rest and says Reddit was not searched. In the app, it is <strong>Reddit reading</strong> in Settings, Advanced. See <a href="/docs/how-to/grow/find-on-reddit/">Find posts on Reddit</a></td>
+      <td class="table-desc">Whether Blowhorn reads Reddit: <code class="code-short">find --platform reddit</code> and <code class="code-short">watch --platform reddit</code>, and Reddit inside <code class="code-short">--platform all</code>. Off, a Reddit search or watch is refused, <code class="code-short">find --platform all</code> leaves Reddit out, and <code class="code-short">watch --platform all</code> searches the rest and says Reddit was not searched. In the app, it is <strong>Reddit reading</strong> in Settings, Advanced. See <a href="/docs/how-to/grow/find-on-reddit/">Find posts on Reddit</a></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.logs.directory</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_LOG_DIR</code></td>
-      <td><code>data/logs/</code> in the checkout</td>
+      <td><span class="table-key"><code class="code-short">defaults.logs.directory</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_LOG_DIR</code></td>
+      <td><code class="code-short">data/logs/</code> in the checkout</td>
       <td class="table-desc">Where daily logs go</td>
     </tr>
     <tr>
@@ -964,12 +964,12 @@ environment variables.</p>
       <td><span class="table-key"><code>defaults.diagnostics.enabled</code></span></td>
       <td class="table-desc"><code>BLOWHORN_DIAGNOSTICS_ENABLED</code></td>
       <td>on</td>
-      <td class="table-desc">Queue and send anonymous failure reports (see <a href="/docs/explanation/your-data/#failure-reports">Failure reports</a>); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (<code>1</code>, <code>true</code>, <code>yes</code>, <code>y</code> or <code>on</code>, in any case) turns them on; anything else written there (<code>false</code>, <code>0</code>, an empty value) turns them off</td>
+      <td class="table-desc">Queue and send anonymous failure reports (see <a href="/docs/explanation/your-data/#failure-reports">Failure reports</a>); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (<code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> or <code class="code-short">on</code>, in any case) turns them on; anything else written there (<code class="code-short">false</code>, <code class="code-short">0</code>, an empty value) turns them off</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.chrome.launch_mode</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_CHROME_LAUNCH</code></td>
-      <td><code>extension</code></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_CHROME_LAUNCH</code></td>
+      <td><code class="code-short">extension</code></td>
       <td class="table-desc">How a run reaches Google Chrome</td>
     </tr>
     <tr>
@@ -979,20 +979,20 @@ environment variables.</p>
       <td class="table-desc">Where a launched Chrome keeps its session</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.chrome.data_dir</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_CHROME_DATA_DIR</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.chrome.data_dir</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_CHROME_DATA_DIR</code></td>
       <td>Your real Chrome directory</td>
       <td class="table-desc">Where the installed Chrome is read from</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>defaults.slack.auth_mode</code></span></td>
-      <td class="table-desc"><code>BLOWHORN_SLACK_AUTH</code></td>
+      <td><span class="table-key"><code class="code-short">defaults.slack.auth_mode</code></span></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_SLACK_AUTH</code></td>
       <td>your captured session first</td>
       <td class="table-desc">Which Slack credential may send: session, user-token, bot-token, or a list tried in order</td>
     </tr>
     <tr>
       <td><span class="table-key">(flag only)</span></td>
-      <td class="table-desc"><code>BLOWHORN_TEE_STDOUT</code></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_TEE_STDOUT</code></td>
       <td>off</td>
       <td class="table-desc">Flush the stdout copy per write for a supervising wrapper</td>
     </tr>
@@ -1005,22 +1005,22 @@ environment variables.</p>
   </tbody>
 </table>
 </div>
-<p><code>headed</code> and <code>headless</code> are one choice with two spellings: the higher
-layer wins, so a <code>--headless</code> flag beats a <code>headed</code> default from the
-file, and <code>--headed</code> wins a tie. The settings screen reports each on
+<p><code class="code-short">headed</code> and <code class="code-short">headless</code> are one choice with two spellings: the higher
+layer wins, so a <code class="code-short">--headless</code> flag beats a <code class="code-short">headed</code> default from the
+file, and <code class="code-short">--headed</code> wins a tie. The settings screen reports each on
 its own; a flagless run resolves them together so exactly one
 survives.</p>
-<p>A version-1 file that still says <code>persistent</code> reads as <code>extension</code> on
-every run; only a validated <code>config set</code> of another key moves the file
+<p>A version-1 file that still says <code class="code-short">persistent</code> reads as <code class="code-short">extension</code> on
+every run; only a validated <code class="code-short">config set</code> of another key moves the file
 to version 2.</p>
 <p>Blowhorn reads and writes everything in your Blowhorn account. A
-<code>defaults.store.backend</code> or <code>defaults.store.config</code> key left in an older
-file, and <code>BLOWHORN_STORE_BACKEND</code> in the environment, are ignored
-(<code>config show --json</code> lists the two keys as unknown), and <code>config set</code>
-refuses a <code>store.&lt;name&gt;</code> key and any <code>defaults.store.&lt;name&gt;</code> but
+<code class="code-short">defaults.store.backend</code> or <code class="code-short">defaults.store.config</code> key left in an older
+file, and <code class="code-short">BLOWHORN_STORE_BACKEND</code> in the environment, are ignored
+(<code class="code-short">config show --json</code> lists the two keys as unknown), and <code class="code-short">config set</code>
+refuses a <code class="code-short">store.&lt;name&gt;</code> key and any <code>defaults.store.&lt;name&gt;</code> but
 <code>defaults.store.organization</code>. Data an older version kept in a local store is
 not read and is not brought into your account.</p>
-<h2 id="risk-profile-presets">Risk Profile presets</h2><p>The app calls these the rules of engagement and shows each preset by its display name: <strong>Safety on</strong> is <code>cautious</code>, <strong>Weapons tight</strong> is <code>standard</code> and <strong>Weapons free</strong> is <code>brisk</code>. The stored value, the config file, <code>--risk-profile</code> and every <code>--json</code> payload keep <code>cautious</code>, <code>standard</code> and <code>brisk</code>.</p>
+<h2 id="risk-profile-presets">Risk Profile presets</h2><p>The app calls these the rules of engagement and shows each preset by its display name: <strong>Safety on</strong> is <code class="code-short">cautious</code>, <strong>Weapons tight</strong> is <code class="code-short">standard</code> and <strong>Weapons free</strong> is <code class="code-short">brisk</code>. The stored value, the config file, <code class="code-short">--risk-profile</code> and every <code class="code-short">--json</code> payload keep <code class="code-short">cautious</code>, <code class="code-short">standard</code> and <code class="code-short">brisk</code>.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -1034,13 +1034,13 @@ not read and is not brought into your account.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key">Pace (when <code>defaults.pace</code> is unset)</span></td>
+      <td><span class="table-key">Pace (when <code class="code-short">defaults.pace</code> is unset)</span></td>
       <td class="table-desc">slow</td>
       <td>normal</td>
       <td>fast</td>
     </tr>
     <tr>
-      <td><span class="table-key">Pointer movement (when <code>defaults.no_mouse_move</code> is unset)</span></td>
+      <td><span class="table-key">Pointer movement (when <code class="code-short">defaults.no_mouse_move</code> is unset)</span></td>
       <td class="table-desc">on</td>
       <td>on</td>
       <td>on</td>
@@ -1082,7 +1082,7 @@ not read and is not brought into your account.</p>
       <td>1</td>
     </tr>
     <tr>
-      <td><span class="table-key">Warmup (the value <code>risk show</code> reports for the preset; see <a href="/docs/reference/configuration/#warmup">Warmup</a>)</span></td>
+      <td><span class="table-key">Warmup (the value <code class="code-short">risk show</code> reports for the preset; see <a href="/docs/reference/configuration/#warmup">Warmup</a>)</span></td>
       <td class="table-desc">14 days</td>
       <td>7 days</td>
       <td>3 days</td>
@@ -1102,14 +1102,14 @@ not read and is not brought into your account.</p>
   </tbody>
 </table>
 </div>
-<p>No preset can raise a built-in ceiling: the caps are a share of one, never more, and the concurrency values only ever hold runs back at or below the shipped posture (one profile per platform, which <code>standard</code> keeps).</p>
-<p>Any dial you set yourself beats the preset for that dial: your own <code>defaults.pace</code>, <code>defaults.no_mouse_move</code> or <code>defaults.concurrency</code> value is the one that applies, and the rest of the preset still applies around it. A profile with a dial set outside the preset is a <strong>custom</strong> profile. <code>custom</code> is a description, not a fourth preset you can pick: <code>blowhorn risk show</code> names the dials set outside the profile, and <code>blowhorn config show</code> names the preset as a dial's source when the preset is the layer that supplied it.</p>
-<p>The concurrency rows are the values the presets carry, and they are enforced, not just reported: <code>blowhorn risk show</code> reports them, each with the layer that supplied it, and the run gates fall back to the chosen preset when no explicit value sets a key. An explicit environment or file value still beats the preset per key, and a refusal under a preset cap names the preset (for example, &quot;your Cautious profile&quot;). <code>blowhorn config show</code> names <code>risk_profile</code> as the source when the preset is the layer that supplied a key.</p>
-<p>Scheduled jobs on a new profile or a new computer run cautious until the warmup is done, whatever you chose -- the cautious concurrency values included. A run you start yourself is not held by the warmup, only noted; it still follows the caps, quiet hours and outreach setting of the preset you chose. When a run covers several profiles or platforms, a held one is skipped by name and the rest run. To run once anyway, add <code>--ignore-risk</code>, or choose <strong>Do it anyway</strong> next to a held item under Activity › History or in Posture's held back list. Logins are never retried under any preset.</p>
-<p>Choose a preset in the app on the <strong>Posture</strong> screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the menu-bar popover, which opens Posture) - or with <code>blowhorn risk set</code>; see <a href="/docs/reference/configuration/#which-choice-wins">Which choice wins</a>. <code>blowhorn risk show</code> says which preset is in effect and where it comes from, and <code>blowhorn risk grid</code> lists every profile on every platform at once. For choosing between the presets in lived terms, see <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>.</p>
-<p>One activity can run under its own preset: set <strong>rules of engagement</strong> in the activity editor, or <code>risk_profile=cautious</code> in the activity's params, and that activity runs cautious (pace, caps share, quiet hours, challenge pause) while the same profile × platform runs standard elsewhere. The activity's detail shows the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>); a run report names <code>schedule</code> as the source when the activity's own value held it.</p>
-<p>A run you start by hand can override everything for that one run with <code>--risk-profile cautious</code> (before the command word, between a group word and its subcommand, or after it); an unknown value is refused before anything runs.</p>
-<p>Activities without the field behave exactly as before, and the field is refused on commands the gate does not act on (analytics, report, withdraw, reconcile) rather than accepted and ignored. The value travels on the schedule as its top-level <code>posture</code> field (meshery/schemas v1.3.114, which renamed the proposed <code>riskProfile</code> construct). For now the same value is also kept in the activity's params, so an activity keeps its preset while your Blowhorn account does not yet store the <code>posture</code> field.</p>
+<p>No preset can raise a built-in ceiling: the caps are a share of one, never more, and the concurrency values only ever hold runs back at or below the shipped posture (one profile per platform, which <code class="code-short">standard</code> keeps).</p>
+<p>Any dial you set yourself beats the preset for that dial: your own <code class="code-short">defaults.pace</code>, <code class="code-short">defaults.no_mouse_move</code> or <code class="code-short">defaults.concurrency</code> value is the one that applies, and the rest of the preset still applies around it. A profile with a dial set outside the preset is a <strong>custom</strong> profile. <code class="code-short">custom</code> is a description, not a fourth preset you can pick: <code class="code-short">blowhorn risk show</code> names the dials set outside the profile, and <code class="code-short">blowhorn config show</code> names the preset as a dial's source when the preset is the layer that supplied it.</p>
+<p>The concurrency rows are the values the presets carry, and they are enforced, not just reported: <code class="code-short">blowhorn risk show</code> reports them, each with the layer that supplied it, and the run gates fall back to the chosen preset when no explicit value sets a key. An explicit environment or file value still beats the preset per key, and a refusal under a preset cap names the preset (for example, &quot;your Cautious profile&quot;). <code class="code-short">blowhorn config show</code> names <code class="code-short">risk_profile</code> as the source when the preset is the layer that supplied a key.</p>
+<p>Scheduled jobs on a new profile or a new computer run cautious until the warmup is done, whatever you chose -- the cautious concurrency values included. A run you start yourself is not held by the warmup, only noted; it still follows the caps, quiet hours and outreach setting of the preset you chose. When a run covers several profiles or platforms, a held one is skipped by name and the rest run. To run once anyway, add <code class="code-short">--ignore-risk</code>, or choose <strong>Do it anyway</strong> next to a held item under Activity › History or in Posture's held back list. Logins are never retried under any preset.</p>
+<p>Choose a preset in the app on the <strong>Posture</strong> screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the menu-bar popover, which opens Posture) - or with <code class="code-short">blowhorn risk set</code>; see <a href="/docs/reference/configuration/#which-choice-wins">Which choice wins</a>. <code class="code-short">blowhorn risk show</code> says which preset is in effect and where it comes from, and <code class="code-short">blowhorn risk grid</code> lists every profile on every platform at once. For choosing between the presets in lived terms, see <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>.</p>
+<p>One activity can run under its own preset: set <strong>rules of engagement</strong> in the activity editor, or <code class="code-short">risk_profile=cautious</code> in the activity's params, and that activity runs cautious (pace, caps share, quiet hours, challenge pause) while the same profile × platform runs standard elsewhere. The activity's detail shows the preset and where it came from (<code>Safety on · this activity</code>, or <code>Safety on · inherits: LinkedIn × work profile</code>); a run report names <code class="code-short">schedule</code> as the source when the activity's own value held it.</p>
+<p>A run you start by hand can override everything for that one run with <code class="code-short">--risk-profile cautious</code> (before the command word, between a group word and its subcommand, or after it); an unknown value is refused before anything runs.</p>
+<p>Activities without the field behave exactly as before, and the field is refused on commands the gate does not act on (analytics, report, withdraw, reconcile) rather than accepted and ignored. The value travels on the schedule as its top-level <code class="code-short">posture</code> field (meshery/schemas v1.3.114, which renamed the proposed <code class="code-short">riskProfile</code> construct). For now the same value is also kept in the activity's params, so an activity keeps its preset while your Blowhorn account does not yet store the <code class="code-short">posture</code> field.</p>
 <h3 id="which-choice-wins">Which choice wins</h3><p>A Risk Profile can be chosen at several levels. For one profile on one platform, Blowhorn uses the most specific level that has a choice:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -1124,18 +1124,18 @@ not read and is not brought into your account.</p>
   <tbody>
     <tr>
       <td><span class="table-key">One run</span></td>
-      <td class="table-desc"><code>--risk-profile cautious</code> on a command you start</td>
+      <td class="table-desc"><code class="code-short">--risk-profile cautious</code> on a command you start</td>
       <td class="table-desc">that run only</td>
     </tr>
     <tr>
       <td><span class="table-key">One activity</span></td>
-      <td class="table-desc"><strong>rules of engagement</strong> in the activity editor, or <code>risk_profile=</code> in its params</td>
+      <td class="table-desc"><strong>rules of engagement</strong> in the activity editor, or <code class="code-short">risk_profile=</code> in its params</td>
       <td class="table-desc">the activity</td>
     </tr>
     <tr>
       <td><span class="table-key">One profile on one platform</span></td>
       <td class="table-desc">a cell in the Posture grid, or <code>blowhorn risk set &lt;preset&gt; --profile company --platform linkedin</code></td>
-      <td class="table-desc">the profile's <code>Risk Profile By Platform</code> attribute, then <code>defaults.risk_profiles.&lt;profile&gt;.&lt;platform&gt;</code> on this computer</td>
+      <td class="table-desc">the profile's <code class="code-short">Risk Profile By Platform</code> attribute, then <code>defaults.risk_profiles.&lt;profile&gt;.&lt;platform&gt;</code> on this computer</td>
     </tr>
     <tr>
       <td><span class="table-key">Each platform</span></td>
@@ -1145,12 +1145,12 @@ not read and is not brought into your account.</p>
     <tr>
       <td><span class="table-key">Each profile</span></td>
       <td class="table-desc">the <strong>Every platform</strong> column in Posture, or <code>blowhorn risk set &lt;preset&gt; --profile company</code></td>
-      <td class="table-desc">the profile's <code>Risk Profile</code> attribute, then <code>defaults.risk_profiles.&lt;profile&gt;</code> on this computer</td>
+      <td class="table-desc">the profile's <code class="code-short">Risk Profile</code> attribute, then <code>defaults.risk_profiles.&lt;profile&gt;</code> on this computer</td>
     </tr>
     <tr>
       <td><span class="table-key">Everyone</span></td>
       <td class="table-desc">the slider in Posture, or <code>blowhorn risk set &lt;preset&gt;</code></td>
-      <td class="table-desc"><code>BLOWHORN_RISK_PROFILE</code>, then your account, then <code>defaults.risk_profile</code></td>
+      <td class="table-desc"><code class="code-short">BLOWHORN_RISK_PROFILE</code>, then your account, then <code class="code-short">defaults.risk_profile</code></td>
     </tr>
     <tr>
       <td><span class="table-key">Built in</span></td>
@@ -1162,10 +1162,10 @@ not read and is not brought into your account.</p>
 </div>
 <p><strong>When a platform and a profile both have a choice, the more careful one wins</strong> - cautious before standard before brisk. &quot;LinkedIn cautious for everyone&quot; therefore reaches a profile set to brisk everywhere, and &quot;X brisk for everyone&quot; never loosens a profile set to cautious. A tie is reported as the profile's. To go faster for one profile on one platform, choose that cell.</p>
 <p>On top of every level, scheduled activity on a new profile or a new computer runs cautious for its first 14 days (<a href="/docs/reference/configuration/#warmup">Warmup</a>).</p>
-<p>A platform's choice is shared: it is written to your organization, so every computer you run Blowhorn on reads the same one, and <code>blowhorn risk show</code> and <code>risk grid</code> say &quot;every computer&quot;. When your organization cannot keep it yet, <code>risk set --platform</code> writes it to <code>defaults.risk_profile_by_platform</code> in this computer's <code>.blowhorn.yaml</code> instead, says so (<code>scope: this_computer</code>, with the reason), and the Posture screen labels it &quot;this computer only&quot;. The organization's choice is read before this computer's file, so when the organization already has a choice for that platform, the command also says that choice still applies on every computer.</p>
-<p>The organization's choices are written back as a whole map, so a write that cannot be guarded against another admin's change (no <code>ETag</code> on the read) or that would drop a platform this version does not know is kept on this computer the same way. A platform this version does not know is left out when the choices are read. Choosing <code>default</code> for a platform clears both. When the shared choices cannot be read, the platform level reads cautious until they can, so a run holds toward caution rather than falling through to a looser choice.</p>
+<p>A platform's choice is shared: it is written to your organization, so every computer you run Blowhorn on reads the same one, and <code class="code-short">blowhorn risk show</code> and <code class="code-short">risk grid</code> say &quot;every computer&quot;. When your organization cannot keep it yet, <code class="code-short">risk set --platform</code> writes it to <code>defaults.risk_profile_by_platform</code> in this computer's <code class="code-short">.blowhorn.yaml</code> instead, says so (<code class="code-short">scope: this_computer</code>, with the reason), and the Posture screen labels it &quot;this computer only&quot;. The organization's choice is read before this computer's file, so when the organization already has a choice for that platform, the command also says that choice still applies on every computer.</p>
+<p>The organization's choices are written back as a whole map, so a write that cannot be guarded against another admin's change (no <code class="code-short">ETag</code> on the read) or that would drop a platform this version does not know is kept on this computer the same way. A platform this version does not know is left out when the choices are read. Choosing <code class="code-short">default</code> for a platform clears both. When the shared choices cannot be read, the platform level reads cautious until they can, so a run holds toward caution rather than falling through to a looser choice.</p>
 <p>The platforms a Risk Profile covers are LinkedIn, X, Bluesky, Reddit, Hacker News, Slack and GitHub.</p>
-<h3 id="risk-profile-dials">Risk Profile dials</h3><p>Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop link map in <code>desktop/src/shared/docs-links.ts</code> (<code>RISK_PROFILE_DIAL_DOCS</code>) mirrors this table, so the slider and these docs agree on targets.</p>
+<h3 id="risk-profile-dials">Risk Profile dials</h3><p>Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop link map in <code>desktop/src/shared/docs-links.ts</code> (<code class="code-short">RISK_PROFILE_DIAL_DOCS</code>) mirrors this table, so the slider and these docs agree on targets.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -1219,18 +1219,18 @@ not read and is not brought into your account.</p>
   </tbody>
 </table>
 </div>
-<h3 id="pace">Pace</h3><p>The speed label a run uses when <code>defaults.pace</code> is unset: cautious <code>slow</code>, standard <code>normal</code>, brisk <code>fast</code>. Pace shapes typing cadence and the random pauses between actions (see <a href="/docs/explanation/reliability-and-anti-bot-design/">How Blowhorn paces itself</a>); it does not by itself set the minimum spacing between public actions, which is the <a href="/docs/reference/configuration/#spacing-between-public-actions">Spacing</a> dial. A <code>--pace</code> flag, <code>BLOWHORN_PACE</code>, or <code>defaults.pace</code> beats the preset for this dial.</p>
-<h3 id="pointer-movement">Pointer movement</h3><p>Whether Blowhorn simulates pointer movement before clicks, when <code>defaults.no_mouse_move</code> is unset. All three presets leave it on (<code>no_mouse_move</code> off); setting <code>defaults.no_mouse_move</code> (or <code>BLOWHORN_NO_MOUSE_MOVE</code>) turns it off whatever the preset says. The preset never turns pointer movement off by itself.</p>
-<h3 id="caps">Caps</h3><p>The share of each platform's built-in ceiling the preset allows per day (and per hour, scaled the same way): cautious 25%, standard 50%, brisk 100%. No preset can raise a ceiling. A profile's own daily cap (<code>defaults.caps</code>, or its <code>Daily Caps</code> store attribute) can only lower the effective cap further, per action. For example, on LinkedIn the built-in ceiling is 10 posts a day, so cautious allows 2, standard 5 and brisk 10, before any user cap or warmup ramp. A cap that cannot be read holds every action for that platform or profile until it is fixed.</p>
+<h3 id="pace">Pace</h3><p>The speed label a run uses when <code class="code-short">defaults.pace</code> is unset: cautious <code class="code-short">slow</code>, standard <code class="code-short">normal</code>, brisk <code class="code-short">fast</code>. Pace shapes typing cadence and the random pauses between actions (see <a href="/docs/explanation/reliability-and-anti-bot-design/">How Blowhorn paces itself</a>); it does not by itself set the minimum spacing between public actions, which is the <a href="/docs/reference/configuration/#spacing-between-public-actions">Spacing</a> dial. A <code class="code-short">--pace</code> flag, <code class="code-short">BLOWHORN_PACE</code>, or <code class="code-short">defaults.pace</code> beats the preset for this dial.</p>
+<h3 id="pointer-movement">Pointer movement</h3><p>Whether Blowhorn simulates pointer movement before clicks, when <code class="code-short">defaults.no_mouse_move</code> is unset. All three presets leave it on (<code class="code-short">no_mouse_move</code> off); setting <code class="code-short">defaults.no_mouse_move</code> (or <code class="code-short">BLOWHORN_NO_MOUSE_MOVE</code>) turns it off whatever the preset says. The preset never turns pointer movement off by itself.</p>
+<h3 id="caps">Caps</h3><p>The share of each platform's built-in ceiling the preset allows per day (and per hour, scaled the same way): cautious 25%, standard 50%, brisk 100%. No preset can raise a ceiling. A profile's own daily cap (<code class="code-short">defaults.caps</code>, or its <code class="code-short">Daily Caps</code> store attribute) can only lower the effective cap further, per action. For example, on LinkedIn the built-in ceiling is 10 posts a day, so cautious allows 2, standard 5 and brisk 10, before any user cap or warmup ramp. A cap that cannot be read holds every action for that platform or profile until it is fixed.</p>
 <h3 id="spacing-between-public-actions">Spacing between public actions</h3><p>The least time between two public actions on one platform for one profile, plus a random wait up to the jitter: cautious 15 minutes plus up to 15 minutes, standard and brisk none. The ready time is seeded by profile, platform and the last action's time, so every computer and a dry run agree on it. This dial is enforced by the gate: an action inside the spacing is held with its ready time.</p>
-<h3 id="quiet-hours">Quiet hours</h3><p>Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk none. This is the preset's quiet hours, separate from <code>defaults.quiet_hours</code>, which is a window you name yourself for scheduled claims. A due scheduled activity inside quiet hours is held, not failed, and runs when the window ends.</p>
+<h3 id="quiet-hours">Quiet hours</h3><p>Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk none. This is the preset's quiet hours, separate from <code class="code-short">defaults.quiet_hours</code>, which is a window you name yourself for scheduled claims. A due scheduled activity inside quiet hours is held, not failed, and runs when the window ends.</p>
 <h3 id="outreach">Outreach</h3><p>Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the <a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">YouTube</a> page.</p>
 <h3 id="pause-after-a-challenge">Pause after a challenge</h3><p>How long a profile on a platform is held after a CAPTCHA, checkpoint or restriction page: cautious 72 hours, standard 24 hours, brisk 12 hours, counted from the last such record in the ledger. The hold names the reason and the time it can run again. Blowhorn never solves a CAPTCHA or 2FA prompt; a challenge is left for you.</p>
 <h3 id="retries-of-a-failed-scheduled-job">Retries of a failed scheduled job</h3><p>How many times a failed scheduled job may be tried again: cautious 0, standard 0, brisk 1. A login is never retried under any preset, and a retry is never granted for an unknown outcome (a post may have gone out), a warming profile, or a trigger-now run. This dial is about scheduled jobs; within a run, a failed post is not retried, it moves on.</p>
-<h3 id="warmup">Warmup</h3><p>A new profile or a new Mac runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values <code>risk show</code> reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.</p>
+<h3 id="warmup">Warmup</h3><p>A new profile or a new Mac runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values <code class="code-short">risk show</code> reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.</p>
 <p>A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.</p>
-<h3 id="concurrency">Concurrency</h3><p>How much may run at once, in two parts. Runs sharing a platform: cautious and standard <code>platform</code> (one profile at a time on a platform), brisk <code>profile</code> (different profiles may share a platform; one profile is still held to one run on it). Runs at once overall: cautious at most 1, standard and brisk no limit. Both parts are enforced at the run gates, with the layering environment, explicit file value, preset, built-in, per key; a refusal under a preset cap names the preset. The session lock and the scheduler pass slot follow the same values, so <code>risk show</code> and observed enforcement agree with no explicit concurrency value set.</p>
-<h2 id="typing-and-pointer-timing">Typing and pointer timing</h2><p>These dials are not preset values: no preset sets a typing delay or a click hold. They are the shipped behaviour a run types and clicks with, and setting one away from its built-in is a dial set outside the preset, so <code>risk show</code> counts it toward &quot;Custom, based on&quot; just like a pace or concurrency dial. The desktop editor's info buttons link here, one anchor per group.</p>
+<h3 id="concurrency">Concurrency</h3><p>How much may run at once, in two parts. Runs sharing a platform: cautious and standard <code class="code-short">platform</code> (one profile at a time on a platform), brisk <code class="code-short">profile</code> (different profiles may share a platform; one profile is still held to one run on it). Runs at once overall: cautious at most 1, standard and brisk no limit. Both parts are enforced at the run gates, with the layering environment, explicit file value, preset, built-in, per key; a refusal under a preset cap names the preset. The session lock and the scheduler pass slot follow the same values, so <code class="code-short">risk show</code> and observed enforcement agree with no explicit concurrency value set.</p>
+<h2 id="typing-and-pointer-timing">Typing and pointer timing</h2><p>These dials are not preset values: no preset sets a typing delay or a click hold. They are the shipped behaviour a run types and clicks with, and setting one away from its built-in is a dial set outside the preset, so <code class="code-short">risk show</code> counts it toward &quot;Custom, based on&quot; just like a pace or concurrency dial. The desktop editor's info buttons link here, one anchor per group.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -1268,22 +1268,22 @@ not read and is not brought into your account.</p>
 <h3 id="typing-pauses">Typing pauses</h3><p>Short hesitations between keys (<code>defaults.typing_micro_pause_chance_pct</code>, 7 percent, for <code>defaults.typing_micro_pause_min_ms</code> to <code>defaults.typing_micro_pause_max_ms</code>, 50 to 220 milliseconds) and longer pauses every so many keys (<code>defaults.typing_long_pause_min_chars</code> to <code>defaults.typing_long_pause_max_chars</code>, 45 to 85 keys, for <code>defaults.typing_long_pause_min_ms</code> to <code>defaults.typing_long_pause_max_ms</code>, 350 to 1250 milliseconds). Playwright only: the extension driver sends one key per message and runs no pause plan, so on that driver these dials change nothing, and the editor says so rather than letting them look live.</p>
 <h3 id="typing-mistakes">Typing mistakes</h3><p>Whether a typed entry may include a wrong key that is then corrected (<code>defaults.typing_allow_mistakes</code>, on), how often (<code>defaults.typing_mistake_rate_pct</code>, 3 percent), at most how many per entry (<code>defaults.typing_max_mistakes_per_entry</code>, 4), only in entries at least this long (<code>defaults.typing_mistake_min_text_length</code>, 20 keys), and the pauses around the correction. Those pauses are <code>defaults.typing_mistake_pause_min_ms</code> to <code>defaults.typing_mistake_pause_max_ms</code>, 80 to 350 milliseconds after the wrong key, then <code>defaults.typing_mistake_delay_min_ms</code> to <code>defaults.typing_mistake_delay_max_ms</code>, 55 to 170 milliseconds after the correction. Playwright only, for the same reason as pauses, and never on sign-in: a credential entry is typed exactly, whatever these dials say. Set the rate to 0, or mistakes off, to type with no corrections at all.</p>
 <h3 id="pointer-timing">Pointer timing</h3><p>How long a click stays held (<code>defaults.pointer_click_hold_min_ms</code> to <code>defaults.pointer_click_hold_max_ms</code>, 40 to 140 milliseconds), how long a key stays pressed when a driver sends press and release as two events (<code>defaults.pointer_key_dwell_min_ms</code> to <code>defaults.pointer_key_dwell_max_ms</code>, 25 to 90 milliseconds), and the pause after the pointer arrives before a click. That pause is <code>defaults.pointer_hover_pause_min_ms</code> to <code>defaults.pointer_hover_pause_max_ms</code>, 50 to 250 milliseconds. The hover pause is shared by both drivers; the hold and dwell apply where a driver sends the two events, and Playwright's own click and keyboard type keep their own gaps.</p>
-<h3 id="humanisation-mode">Humanisation mode</h3><p><code>defaults.humanisation_mode</code> (<code>BLOWHORN_HUMANISATION_MODE</code>) chooses how the dials above become keystrokes, pointer moves and scrolls. <code>v1</code>, the built-in, paces them as Blowhorn always has. <code>v2</code> reads the same dials and shapes them more like a person's:</p>
+<h3 id="humanisation-mode">Humanisation mode</h3><p><code>defaults.humanisation_mode</code> (<code>BLOWHORN_HUMANISATION_MODE</code>) chooses how the dials above become keystrokes, pointer moves and scrolls. <code class="code-short">v1</code>, the built-in, paces them as Blowhorn always has. <code class="code-short">v2</code> reads the same dials and shapes them more like a person's:</p>
 <ul>
 <li><strong>Typing</strong> keeps the speed the delay band and the target duration set, but the gap between two keys varies the way a person's does: common letter pairs come faster, a shifted key or two keys under one finger slower, a word now and then in a quick burst. Thinking pauses (the long-pause band) come between words, mostly after a sentence ends. Mistakes keep the mistake dials' rate and cap, and are of several kinds (a neighbouring key, two keys swapped, an extra key, a key left out), sometimes noticed a key or two later and corrected with Backspace.</li>
 <li><strong>The pointer</strong> reaches a target in the time a hand takes for that distance, sometimes passes it and comes back, and rests on it for the hover band (sometimes a little longer, as if reading) before the click, drifting a pixel or two.</li>
 <li><strong>Scrolling</strong> to bring something into view turns the wheel in slowing steps with a pause to read between them, instead of one jump, and sometimes scrolls a little past and back. When the wheel cannot bring it (it sits in a panel of its own, or off to one side), the page's own scroll finishes the job. A click on something off screen still brings it into view in one step.</li>
 </ul>
-<p><code>v2</code> also refuses, by name, an act no person could make:</p>
+<p><code class="code-short">v2</code> also refuses, by name, an act no person could make:</p>
 <ul>
 <li>keys typed faster or more evenly than any hand types (a delay band of about 22 milliseconds a key or less is refused for any entry of nine keys or more, rather than typed)</li>
 <li>a pointer that jumps</li>
 <li>a press on a point that no longer hits what was aimed at</li>
 </ul>
-<p>Nothing is typed or pressed, that item of work fails, and nothing is retried. <code>v2</code> applies to runs the Rust engine drives; leave it at <code>v1</code> unless you mean to try it.</p>
+<p>Nothing is typed or pressed, that item of work fails, and nothing is retried. <code class="code-short">v2</code> applies to runs the Rust engine drives; leave it at <code class="code-short">v1</code> unless you mean to try it.</p>
 <h2 id="approval-before-publishing">Approval before publishing</h2><p>Approval before publishing is a Team plan feature. No plan includes it
 yet, so today nothing is held: whoever writes a content activity sets its
-<code>Approved?</code>, and an action that publishes without an activity publishes
+<code class="code-short">Approved?</code>, and an action that publishes without an activity publishes
 as run.</p>
 <p>There is no setting for it. On a plan that includes it, one thing decides
 whether a post waits: whether the signed-in account holds the <strong>Decide
@@ -1296,14 +1296,14 @@ Without it:</p>
 <ul>
 <li>an activity the account writes is stored unapproved, whatever the
 payload asked</li>
-<li><code>blowhorn content approve</code> is refused</li>
-<li>an action that publishes without an activity (<code>post --amplify</code>,
-<code>post --message</code>, <code>follow</code>, an invitation, a connection request, an
-acceptance, an ad-hoc <code>comment</code>, a confirmed <code>slack send</code>) is refused,
+<li><code class="code-short">blowhorn content approve</code> is refused</li>
+<li>an action that publishes without an activity (<code class="code-short">post --amplify</code>,
+<code class="code-short">post --message</code>, <code class="code-short">follow</code>, an invitation, a connection request, an
+acceptance, an ad-hoc <code class="code-short">comment</code>, a confirmed <code class="code-short">slack send</code>) is refused,
 with a sentence pointing at the queue</li>
-<li>a schedule job that would publish on its own (a <code>follow</code>, an
-invitation, a connection request, an acceptance, a <code>comment</code> with a
-target and a message, a <code>post</code> with <code>amplify</code>) cannot be created, and an
+<li>a schedule job that would publish on its own (a <code class="code-short">follow</code>, an
+invitation, a connection request, an acceptance, a <code class="code-short">comment</code> with a
+target and a message, a <code class="code-short">post</code> with <code class="code-short">amplify</code>) cannot be created, and an
 existing one cannot have its command, params, profile, platform or
 timing changed</li>
 </ul>
@@ -1312,18 +1312,18 @@ not judged again: it runs as it was set up. If Blowhorn cannot read your
 permissions, the command stops with exit code 3 and publishes nothing.</p>
 <p>Someone who holds the permission approves a waiting activity with
 <code>blowhorn content approve &lt;activity&gt;</code>, or with the approve control on the
-app's Content screen. Both set <code>Approved?</code> and record who approved and
-when in the activity's <code>Approved by</code> column (see
+app's Content screen. Both set <code class="code-short">Approved?</code> and record who approved and
+when in the activity's <code class="code-short">Approved by</code> column (see
 <a href="/docs/reference/content-queue/">Content queue</a>).</p>
-<p>Earlier versions had a <code>defaults.approval.mode</code> setting (<code>off</code>, <code>agent</code>
-or <code>all</code>), a <code>BLOWHORN_APPROVAL_MODE</code> variable, and a <code>BLOWHORN_ACTOR</code>
+<p>Earlier versions had a <code class="code-short">defaults.approval.mode</code> setting (<code class="code-short">off</code>, <code class="code-short">agent</code>
+or <code class="code-short">all</code>), a <code class="code-short">BLOWHORN_APPROVAL_MODE</code> variable, and a <code class="code-short">BLOWHORN_ACTOR</code>
 variable that marked a run as a person's or an agent's. Blowhorn reads
 none of them now. A file that still has the setting keeps working,
-<code>blowhorn config show --json</code> lists <code>defaults.approval</code> under
-<code>unknown_keys</code>, and <code>blowhorn config set defaults.approval.mode</code> is
+<code>blowhorn config show --json</code> lists <code class="code-short">defaults.approval</code> under
+<code class="code-short">unknown_keys</code>, and <code>blowhorn config set defaults.approval.mode</code> is
 refused.</p>
 <h2 id="daily-caps">Daily caps</h2><p>Every platform and action already has a built-in daily ceiling, and a
-Risk Profile preset may take only a share of it. <code>defaults.caps</code> lets you
+Risk Profile preset may take only a share of it. <code class="code-short">defaults.caps</code> lets you
 set a lower daily cap of your own, per platform and per action:</p>
 <figure class="term" data-lang="yaml">
   <figcaption class="term-bar">
@@ -1353,69 +1353,69 @@ set a lower daily cap of your own, per platform and per action:</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>post_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">post_per_day</code></span></td>
       <td class="table-desc">posts</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>comment_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">comment_per_day</code></span></td>
       <td class="table-desc">comments</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>follow_per_day</code>, <code>connect_per_day</code>, <code>invite_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">follow_per_day</code>, <code class="code-short">connect_per_day</code>, <code class="code-short">invite_per_day</code></span></td>
       <td class="table-desc">outreach: follows, connects and invites together</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>repost_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">repost_per_day</code></span></td>
       <td class="table-desc">shares (reposts)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>amplify_per_day</code>, <code>react_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">amplify_per_day</code>, <code class="code-short">react_per_day</code></span></td>
       <td class="table-desc">reactions</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>accept_per_day</code></span></td>
+      <td><span class="table-key"><code class="code-short">accept_per_day</code></span></td>
       <td class="table-desc">accepts, on the platforms that have them</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p>The gate's own names (<code>outreach_per_day</code>, <code>share_per_day</code>,
-<code>reaction_per_day</code>) work too. A platform with no such action refuses the
+<p>The gate's own names (<code class="code-short">outreach_per_day</code>, <code class="code-short">share_per_day</code>,
+<code class="code-short">reaction_per_day</code>) work too. A platform with no such action refuses the
 key by name, as do a zero, a negative or a fractional count.</p>
 <p>A user cap can only lower: a value above the built-in ceiling is accepted
 and simply never binds, and a preset's share or a warmup can still take
 the effective cap lower. The count is the run ledger in your account,
 over the trailing 24 hours, so the cap holds on every computer sharing
-the account; a row it holds stays queued, reads <code>held</code> with the reason
+the account; a row it holds stays queued, reads <code class="code-short">held</code> with the reason
 <code>daily cap (N &lt;action&gt; a day, your cap)</code>, and runs when the oldest counted
 action ages past a day. Caps are per day only; the built-in hourly
 ceilings are unchanged.</p>
 <p>Set one with <code>blowhorn config set defaults.caps.x.post_per_day 3</code> (an
 empty value clears it), or write the map in the file. For one profile
-only, the profile's <code>Daily Caps</code> store attribute takes the same caps in
-one line -- <code>x.post:3, x.follow:20</code> -- and beats the file per action.
-<code>blowhorn config show</code> reports every platform and action with its
+only, the profile's <code class="code-short">Daily Caps</code> store attribute takes the same caps in
+one line -- <code class="code-short">x.post:3, x.follow:20</code> -- and beats the file per action.
+<code class="code-short">blowhorn config show</code> reports every platform and action with its
 built-in ceiling, your value when set, and the effective (lower) number.</p>
 <p>A cap that cannot be read (a zero, a negative or fractional count, an unknown
 platform or action) never uncaps the account. Scheduled jobs and hand runs
-for that platform, or for that profile when it is the <code>Daily Caps</code> attribute,
-are held with the entry named until it is fixed, and <code>config show</code> lists the
-caps as <code>invalid</code> with the reason.</p>
+for that platform, or for that profile when it is the <code class="code-short">Daily Caps</code> attribute,
+are held with the entry named until it is fixed, and <code class="code-short">config show</code> lists the
+caps as <code class="code-short">invalid</code> with the reason.</p>
 <h2 id="output-logging">Output logging</h2><p>The daily log is a copy; the terminal streams are never dropped, piped
 or not. A line holding text that cannot be written as UTF-8 (a byte that
 was not UTF-8 in an argument, say) is written with that part escaped
-(<code>\udcff</code>), never left out.</p>
-<p>The directory resolves as <code>--log-dir</code>, then <code>BLOWHORN_LOG_DIR</code>,
-then <code>defaults.logs.directory</code>, then the checkout's <code>data/logs/</code>. That
+(<code class="code-short">\udcff</code>), never left out.</p>
+<p>The directory resolves as <code class="code-short">--log-dir</code>, then <code class="code-short">BLOWHORN_LOG_DIR</code>,
+then <code class="code-short">defaults.logs.directory</code>, then the checkout's <code class="code-short">data/logs/</code>. That
 directory is the parent. Each signed-in account keeps its own logs under
-<code>accounts/&lt;user id&gt;</code> inside it (the account id, never a name or an email).
-Before you are signed in, Blowhorn writes under <code>machine/</code>. History and
+<code class="code-short">accounts/&lt;user id&gt;</code> inside it (the account id, never a name or an email).
+Before you are signed in, Blowhorn writes under <code class="code-short">machine/</code>. History and
 failure reports show only the account that is signed in; failure reports and
 support requests are queued in that same account or computer folder. A
-<code>blowhorn diagnostics</code> command given <code>--log-dir &lt;dir&gt;</code> queues and reads them
+<code class="code-short">blowhorn diagnostics</code> command given <code class="code-short">--log-dir &lt;dir&gt;</code> queues and reads them
 in <code>&lt;dir&gt;/failure-diagnostics</code> and <code>&lt;dir&gt;/support-requests</code> instead.</p>
 <p>The first run after an upgrade moves logs it can attribute into that
-account and keeps the rest under <code>_unattributed/</code>. It does not delete them.
+account and keeps the rest under <code class="code-short">_unattributed/</code>. It does not delete them.
 A default that cannot be used fails silently; a directory you named reports
 why.</p>
 <p>Only files the retention pass recognizes by name are ever deleted:
@@ -1423,7 +1423,7 @@ daily logs past their days (30 by default), and the three dateless
 capture files rolling past their size bound. Per-job logs, the ledger,
 and the scheduler heartbeat live beneath the same directory and are
 never pruned by it.</p>
-<p><code>--tee-stdout</code> is about liveness, not logging: it flushes the stdout
+<p><code class="code-short">--tee-stdout</code> is about liveness, not logging: it flushes the stdout
 copy per write, and with no usable log directory it line-buffers the
 real stdout instead. It is read before command parsing, so it is not a
 per-command flag.</p>

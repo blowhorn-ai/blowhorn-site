@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -745,14 +745,14 @@ the action the page gives you. If you just created an account, verify your
 email before signing in again; do not create another account. See
 <a href="/docs/how-to/troubleshoot/sign-in-problems/#blowhorn-account">Fix Blowhorn account sign-in</a>.</li>
 <li><strong>LinkedIn, X or Reddit says the session expired.</strong> Sign in again in your
-mapped Google Chrome profile, or run <code>blowhorn profile auth</code> for that platform. See
+mapped Google Chrome profile, or run <code class="code-short">blowhorn profile auth</code> for that platform. See
 <a href="/docs/how-to/troubleshoot/sign-in-problems/">Fix a sign-in that stopped working</a>.</li>
 <li><strong>A CAPTCHA or second factor appears mid-run.</strong> The run stops and hands the
 browser back to you. Complete the challenge by hand, then run again. See
 <a href="/docs/how-to/troubleshoot/sign-in-problems/">Fix a sign-in that stopped working</a>.</li>
 <li><strong>X sign-in under the extension driver stops at once.</strong> In classic mode, or
 with an older extension, typing does not reach X's form either. Sign in by
-hand in the tab, or run with <code>--chrome-launch cdp</code>. See <a href="/docs/how-to/troubleshoot/sign-in-problems/">Fix a sign-in that stopped working</a>.</li>
+hand in the tab, or run with <code class="code-short">--chrome-launch cdp</code>. See <a href="/docs/how-to/troubleshoot/sign-in-problems/">Fix a sign-in that stopped working</a>.</li>
 <li><strong>Challenges keep coming back in one Chrome profile.</strong> Curious what sites
 can see about that browser? Open the free check at <a href="https://tells.blowhorn.ai/">Blowhorn
 Tells</a> in that profile. See <a href="/docs/how-to/troubleshoot/sign-in-problems/#captcha-and-second-factors">Fix a sign-in that
@@ -771,7 +771,7 @@ Blowhorn</a>.</li>
 </ul>
 <h2 id="chrome-and-the-extension">Chrome and the extension</h2><ul>
 <li><strong>Windows says a command is not available, Chrome does not open over SSH,
-or discovery cannot find <code>Local State</code>.</strong> See
+or discovery cannot find <code class="code-short">Local State</code>.</strong> See
 <a href="/docs/how-to/troubleshoot/troubleshooting/#windows-preview">Windows preview troubleshooting</a>.</li>
 <li><strong>The Blowhorn extension is not installed in your Chrome profile.</strong> Choose
 <strong>Add to Chrome</strong> in that profile. Reloading Chrome cannot add an extension.
@@ -788,8 +788,8 @@ see.</strong> Check the mapping, or switch mode for that run. See <a href="/docs
 Blowhorn reaches Chrome</a>.</li>
 </ul>
 <h2 id="windows-preview">Windows preview</h2><ul>
-<li><strong>&quot;This command is not available on Windows yet.&quot;</strong> Run <code>blowhorn --version</code>
-to check your build and <code>blowhorn --help</code> to see its available commands. If
+<li><strong>&quot;This command is not available on Windows yet.&quot;</strong> Run <code class="code-short">blowhorn --version</code>
+to check your build and <code class="code-short">blowhorn --help</code> to see its available commands. If
 you are on an older preview, <a href="/docs/how-to/set-up/install-on-windows-preview/#update-and-remove">update the Windows app</a>
 and check again. If the current preview still does not list the command, use
 a <a href="/docs/reference/requirements/">supported system</a> for that command.</li>
@@ -797,7 +797,7 @@ a <a href="/docs/reference/requirements/">supported system</a> for that command.
 session.</strong> A Chrome window started there would not appear on your desktop.
 Sign in to the Windows desktop, open a terminal there, and rerun the command
 as the Windows user whose Chrome profile you want to use.</li>
-<li><strong>Discovery returns zero profiles or says it cannot find <code>Local State</code>.</strong>
+<li><strong>Discovery returns zero profiles or says it cannot find <code class="code-short">Local State</code>.</strong>
 If you just installed Google Chrome, open it once from the Start menu as the
 same Windows user. Then return to Blowhorn and choose <strong>Discover</strong> again. If
 you configured a separate Chrome data folder, check that Blowhorn points to
@@ -805,7 +805,7 @@ the folder Chrome uses. Do not delete or recreate an existing Chrome profile.</l
 </ul>
 <h2 id="schedule-and-store">Schedule and store</h2><ul>
 <li><strong>A Windows service preview registered a start-at-sign-in task even with
-<code>--dry-run</code>.</strong> Check with <code>blowhorn service status</code> before issuing more
+<code class="code-short">--dry-run</code>.</strong> Check with <code class="code-short">blowhorn service status</code> before issuing more
 commands. Update to the current Windows preview before trying another dry
 run. If you only want the task to stop running at sign-in, see
 <a href="/docs/how-to/set-up/install-on-windows-preview/#stop-the-background-service">Stop the background service</a>.</li>
@@ -818,9 +818,9 @@ Retry to re-read it and Report to send it to support. The last errors are
 also saved on this computer. See <a href="/docs/how-to/troubleshoot/diagnostics/#the-fleets-last-read-errors">Run a diagnostics check with
 Tells</a>.</li>
 <li><strong>Every account-backed command exits 3 saying your account is unavailable.</strong>
-Nothing was claimed and nothing is lost. Run <code>blowhorn store</code>, find the
+Nothing was claimed and nothing is lost. Run <code class="code-short">blowhorn store</code>, find the
 sentence it prints in <a href="/docs/how-to/troubleshoot/store-unavailable/">Fix cannot reach your account</a>,
-and do what it says; usually that is <code>blowhorn auth login</code>.</li>
+and do what it says; usually that is <code class="code-short">blowhorn auth login</code>.</li>
 </ul>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/schedule/why-not-run/">Find out why a job did not run</a> - one activity's state in one command</li>

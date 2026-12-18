@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -736,11 +736,11 @@
   </ul>
 </div>
 </details><p>When a run says the extension is not connected, check its status. On Windows,
-run <code>blowhorn chrome --help</code> first. If your installed build does not list
-<code>extension-status</code>, <a href="/docs/how-to/set-up/install-on-windows-preview/#update-and-remove">update the Windows preview</a>.
-Until then, use <code>chrome://extensions</code> to check whether Blowhorn is installed
+run <code class="code-short">blowhorn chrome --help</code> first. If your installed build does not list
+<code class="code-short">extension-status</code>, <a href="/docs/how-to/set-up/install-on-windows-preview/#update-and-remove">update the Windows preview</a>.
+Until then, use <code class="code-short">chrome://extensions</code> to check whether Blowhorn is installed
 and turned on in the Google Chrome profile you use.</p>
-<p>If <code>extension-status</code> is listed, it opens no tab and contacts no platform:</p>
+<p>If <code class="code-short">extension-status</code> is listed, it opens no tab and contacts no platform:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -758,18 +758,18 @@ and turned on in the Google Chrome profile you use.</p>
 An answered hello confirms the extension is loaded in Google Chrome and
 talking to Blowhorn. A registration or manifest alone does not confirm that.</p>
 <h2 id="extension-not-installed">Extension not installed</h2><p>The native host and the Chrome extension are separate. If Blowhorn is missing
-from <code>chrome://extensions</code> in the Google Chrome profile you use, add it from
+from <code class="code-short">chrome://extensions</code> in the Google Chrome profile you use, add it from
 <a href="/docs/how-to/set-up/install-the-chrome-extension/#from-the-chrome-web-store">the Chrome Web Store</a>
 in that profile. If it is already listed but turned off, turn it on instead.</p>
-<h2 id="not-connected">Not connected</h2><h3 id="windows-preview">Windows preview</h3><p>If your build lists <code>extension-status</code>, run <code>blowhorn chrome extension-status --json</code>. Check both <code>registered_manifest_path</code> and <code>manifest_state</code>. An empty
-registration (<code>registered_manifest_path</code> is <code>null</code>) means Chrome has no
+<h2 id="not-connected">Not connected</h2><h3 id="windows-preview">Windows preview</h3><p>If your build lists <code class="code-short">extension-status</code>, run <code>blowhorn chrome extension-status --json</code>. Check both <code class="code-short">registered_manifest_path</code> and <code class="code-short">manifest_state</code>. An empty
+registration (<code class="code-short">registered_manifest_path</code> is <code class="code-short">null</code>) means Chrome has no
 per-user registration to find the host, even when the manifest file on disk
 is current.</p>
 <p>If registration is absent or the manifest is missing or stale, run
 <code>blowhorn chrome extension-install</code> from the same Windows account you use to
 open Chrome, then check status again. The command registers the native host;
 it does not add the extension to a profile. Do not switch to an administrator
-account or use <code>--profile</code> or <code>--ensure</code> for Windows registration. If Chrome
+account or use <code class="code-short">--profile</code> or <code class="code-short">--ensure</code> for Windows registration. If Chrome
 reports the extension is on and status still shows no connection, close and
 reopen Chrome from your Windows desktop, then check again.</p>
 <h3 id="macos">macOS</h3><p>A run repairs a missing or stale native host on demand. If the Chrome profile
@@ -790,7 +790,7 @@ restarts itself once Chrome has downloaded it; the side panel closes when it
 does. If a run is at work, the update waits until that run finishes.</li>
 <li>If the panel says Chrome checked a moment ago, wait a few minutes and
 click <strong>Check for update</strong> again.</li>
-<li>If your build lists <code>extension-status</code>, run it again to check the connection.</li>
+<li>If your build lists <code class="code-short">extension-status</code>, run it again to check the connection.</li>
 </ol>
 <p>If the panel says Chrome has no newer version, the Chrome Web Store has
 not published one yet, or the extension was loaded unpacked. For a store

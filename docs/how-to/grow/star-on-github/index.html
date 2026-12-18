@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -730,11 +730,11 @@
   </ul>
 </div>
 </details><p>Star one or more GitHub repositories from every selected profile.
-<code>blowhorn star</code> is a public endorsement by the acting account, so every
+<code class="code-short">blowhorn star</code> is a public endorsement by the acting account, so every
 repository in a run is named by the operator on the command line, never
 derived from a list the tool already holds. No browser opens. GitHub
 runs over the REST API end to end.</p>
-<h2 id="before-the-first-run">Before the first run</h2><p>Store a token as the profile's <code>GH_TOKEN</code>:</p>
+<h2 id="before-the-first-run">Before the first run</h2><p>Store a token as the profile's <code class="code-short">GH_TOKEN</code>:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -749,7 +749,7 @@ runs over the REST API end to end.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The token lands in the profile's GitHub credential in your account. A
-classic token needs the <code>repo</code> scope, which covers both public and
+classic token needs the <code class="code-short">repo</code> scope, which covers both public and
 private repositories; a fine-grained token needs read and write on
 <strong>Starring</strong>. An installation token from a GitHub App is not a
 substitute: it acts as the app installation rather than as you, so it
@@ -798,24 +798,24 @@ anything:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn star --platform github --profile all --repo acme/widgets --exclude personal</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--platform github</code> is required: star acts on GitHub only, and any
-other platform, including <code>all</code>, is refused. Star cannot be scheduled:
+<p><code class="code-short">--platform github</code> is required: star acts on GitHub only, and any
+other platform, including <code class="code-short">all</code>, is refused. Star cannot be scheduled:
 it stars only the repositories named on the command line.</p>
-<h2 id="who-runs">Who runs</h2><p><code>--profile all</code> expands to the roster profiles that hold a <code>GH_TOKEN</code>;
+<h2 id="who-runs">Who runs</h2><p><code class="code-short">--profile all</code> expands to the roster profiles that hold a <code class="code-short">GH_TOKEN</code>;
 a profile you name that holds none is reported and skipped, and the
-rest run. Naming profiles explicitly makes <code>--exclude</code> inert, as
+rest run. Naming profiles explicitly makes <code class="code-short">--exclude</code> inert, as
 everywhere else. Starring your own repository is ordinary on GitHub, so
-there is no self-exclusion: leave that profile out with <code>--exclude</code>
+there is no self-exclusion: leave that profile out with <code class="code-short">--exclude</code>
 when you do not want it.</p>
 <h2 id="already-starred-is-not-an-error">Already starred is not an error</h2><p>A repository the profile already starred is counted apart, never
-re-credited: the summary's <code>Starred</code> column counts only repositories
-this run newly starred, and <code>Already</code> counts the ones already there.
+re-credited: the summary's <code class="code-short">Starred</code> column counts only repositories
+this run newly starred, and <code class="code-short">Already</code> counts the ones already there.
 A second run therefore stars nothing twice. A live run exits 0 only
 when at least one repository was confirmed and every attempted
-repository was confirmed by at least one profile; a <code>--dry-run</code> never
+repository was confirmed by at least one profile; a <code class="code-short">--dry-run</code> never
 fails for confirming nothing, only when it could not produce a preview
 for any profile at all.</p>
-<h2 id="a-404-that-means-the-token-not-the-repository">A 404 that means the token, not the repository</h2><p>GitHub answers <code>404</code> rather than <code>403</code> for a token lacking the scope,
+<h2 id="a-404-that-means-the-token-not-the-repository">A 404 that means the token, not the repository</h2><p>GitHub answers <code class="code-short">404</code> rather than <code class="code-short">403</code> for a token lacking the scope,
 so &quot;that repository is gone&quot; and &quot;your token cannot star&quot; look
 identical by status. Blowhorn reads the cause off the response's own
 scope headers and says which scope is missing and which command stores

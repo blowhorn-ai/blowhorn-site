@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -741,7 +741,7 @@ content activity.</p>
 </aside>
 
 <p>Hacker News submissions <strong>cannot be deleted</strong>. Preview every new activity with
-<code>--dry-run</code> before the first real run. An activity that fails costs you one run;
+<code class="code-short">--dry-run</code> before the first real run. An activity that fails costs you one run;
 an activity that posts the wrong thing is permanent.</p>
 <p>Blowhorn never votes on Hacker News. There is nothing to configure for
 that and no way to turn it on.</p>
@@ -786,7 +786,7 @@ See <a href="/docs/how-to/set-up/map-chrome-profiles/">Map Chrome profiles</a>.<
 <p>If a named profile has no Hacker News login stored,
 <code>blowhorn post --profile your-profile --platform hn</code> says so by name and exits
 non-zero before any browser opens.</p>
-<h2 id="submit-a-link">Submit a link</h2><p>Set <code>Title</code> and put the URL in <code>Destination</code>. Leave <code>Comment on</code> blank.</p>
+<h2 id="submit-a-link">Submit a link</h2><p>Set <code class="code-short">Title</code> and put the URL in <code class="code-short">Destination</code>. Leave <code class="code-short">Comment on</code> blank.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -803,8 +803,8 @@ non-zero before any browser opens.</p>
 <p>Keep the title to <strong>80 characters or fewer</strong>. A longer one fails the activity
 rather than being cut short, because a Hacker News title cannot be edited
 afterwards.</p>
-<h2 id="submit-a-text-post">Submit a text post</h2><p>Set <code>Title</code> and put the body in <code>Message Text</code>. Leave <code>Destination</code> and
-<code>Comment on</code> blank.</p>
+<h2 id="submit-a-text-post">Submit a text post</h2><p>Set <code class="code-short">Title</code> and put the body in <code class="code-short">Message Text</code>. Leave <code class="code-short">Destination</code> and
+<code class="code-short">Comment on</code> blank.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -818,9 +818,9 @@ afterwards.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content save --payload <span class="s1">&#39;{&#34;Platform&#34;:&#34;HN&#34;,&#34;Profile&#34;:&#34;your-profile&#34;,&#34;Title&#34;:&#34;Ask HN: How do you visualize your clusters?&#34;,&#34;Message Text&#34;:&#34;We have been trying a few approaches...&#34;,&#34;Approved?&#34;:&#34;yes&#34;}&#39;</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>An activity with both a <code>Destination</code> URL and body text submits the link and
+<p>An activity with both a <code class="code-short">Destination</code> URL and body text submits the link and
 tells you how much of the body it dropped. Pick one.</p>
-<h2 id="comment-or-reply">Comment or reply</h2><p>Put the item's URL in <code>Comment on</code> and the comment in <code>Message Text</code>. To
+<h2 id="comment-or-reply">Comment or reply</h2><p>Put the item's URL in <code class="code-short">Comment on</code> and the comment in <code class="code-short">Message Text</code>. To
 reply to a comment, use that comment's own permalink: the link on its
 timestamp.</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -840,10 +840,10 @@ timestamp.</p>
 have: if Hacker News shows no comment box there, the activity fails with &quot;No
 comment form&quot; and nothing is posted. Try a reply on one activity before queueing
 many.</p>
-<p>Once <code>Comment on</code> holds anything, the activity is a comment and nothing else. If
+<p>Once <code class="code-short">Comment on</code> holds anything, the activity is a comment and nothing else. If
 the URL is mistyped or the body is blank, the activity fails. It is never
-submitted as a story instead, even when it also carries a <code>Title</code> and
-<code>Destination</code>.</p>
+submitted as a story instead, even when it also carries a <code class="code-short">Title</code> and
+<code class="code-short">Destination</code>.</p>
 <h2 id="preview-then-run">Preview, then run</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -880,7 +880,7 @@ or remove it. Comment on the existing story instead, using the link the
 message prints.</li>
 <li><strong>&quot;… is already on Hacker News: submitted by …&quot;.</strong> That same URL, on a
 later run or for another profile. Nothing was opened in the browser. To
-submit it after all, have an operator remove the URL's activity from your account's <code>hn:submissions</code> ledger, then run again; there is no command for
+submit it after all, have an operator remove the URL's activity from your account's <code class="code-short">hn:submissions</code> ledger, then run again; there is no command for
 that yet.</li>
 <li><strong>&quot;the new comment could not be found on the page HN landed on&quot;.</strong> The
 activity is marked done with the thread's link rather than the comment's own.
@@ -896,7 +896,7 @@ nor Hacker News's public checks showed the submission as yours. Check the
 account's submissions page before running again.</li>
 </ul>
 <h2 id="related">Related</h2><ul>
-<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code>blowhorn post</code> in general.</li>
+<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code class="code-short">blowhorn post</code> in general.</li>
 <li><a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a> - comments on the other platforms.</li>
 <li><a href="/docs/reference/platforms/hacker-news/">Hacker News platform reference</a> - every column,
 outcome, and limit.</li>

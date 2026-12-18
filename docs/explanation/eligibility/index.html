@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -735,14 +735,14 @@ reads it, is <a href="/docs/reference/profiles/">Profile reference</a>.</p>
 <p>A browser session is not authorization either. Being signed in to a site
 in a Chrome profile lets the run act there, but the run still checks
 the profile's credential first. A named profile with no credential for
-anything in scope stops the run with the reason; <code>--profile all</code>
+anything in scope stops the run with the reason; <code class="code-short">--profile all</code>
 skips such profiles quietly.</p>
 <p>One deliberate exception, and it is still a credential: on setup's
 confirm step a person can attest that the session in one of their
 Google Chrome profiles is theirs and signed in, for LinkedIn, X, Reddit
 or Hacker News. Blowhorn stores that attestation as a credential naming
-the Chrome profile (<code>LI_CHROME_SESSION</code>, <code>X_CHROME_SESSION</code>,
-<code>RDDT_CHROME_SESSION</code>, <code>HN_CHROME_SESSION</code>), and eligibility reads the
+the Chrome profile (<code class="code-short">LI_CHROME_SESSION</code>, <code class="code-short">X_CHROME_SESSION</code>,
+<code class="code-short">RDDT_CHROME_SESSION</code>, <code class="code-short">HN_CHROME_SESSION</code>), and eligibility reads the
 credential exactly as it reads a password's existence. For these
 platforms the attestation is the whole credential: setup does not ask
 for a username, and the session check reads the account name off the
@@ -752,16 +752,16 @@ session that has since signed out stops that platform's run with the
 reason rather than posting.</p>
 <p>One local switch sits beside the credential: an account marked not in
 use on this computer (<code>.blowhorn.chrome-not-in-use.json</code>, written by the
-confirm screen and <code>blowhorn chrome remember</code>) is skipped by runs here
+confirm screen and <code class="code-short">blowhorn chrome remember</code>) is skipped by runs here
 even when its credential is present and valid. That is a local choice,
-not a missing credential, and the refusal says so: <code>post --check-queue</code>
+not a missing credential, and the refusal says so: <code class="code-short">post --check-queue</code>
 and the posting gate name the not-in-use mark and the way back (turn the
 account on again on the confirm screen, or record the choice with
-<code>chrome remember</code>), while a profile that genuinely holds no credential
+<code class="code-short">chrome remember</code>), while a profile that genuinely holds no credential
 is told to add one. When both apply, both are named. A Risk Profile hold
-for a run is neither: it is named as a hold, with no <code>chrome remember</code>
+for a run is neither: it is named as a hold, with no <code class="code-short">chrome remember</code>
 remedy, because that command clears a local mark and cannot clear a hold.
-A locally disabled GitHub profile is also left out of an <code>--amplify</code>
+A locally disabled GitHub profile is also left out of an <code class="code-short">--amplify</code>
 run's selection, so it submits no reactions.</p>
 <p>A browser mapping is identity, not permission. It says which real
 Google Chrome profile the run acts in on this computer, and its refusal checks

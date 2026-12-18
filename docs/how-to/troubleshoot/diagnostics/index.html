@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -736,7 +736,7 @@ anyone who can reach the console: run tells checks, read saved packages,
 read this computer's logs, and see the doctor's checks. The same runs are
 available from the command line. <code>blowhorn auth status --json</code> still
 lists the permission keys your session holds in the Blowhorn parent
-organization as <code>permission_keys</code>, but they no longer decide who sees
+organization as <code class="code-short">permission_keys</code>, but they no longer decide who sees
 the area.</p>
 <h2 id="run-one-mode">Run one mode</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -753,19 +753,19 @@ the area.</p>
 </figure>
 <p>This drives the profile to the live <a href="https://tells.blowhorn.ai/">tells.blowhorn.ai</a>,
 waits for its inspection to finish, and saves the report it renders as one
-package on this computer. <code>--mode</code> chooses how Blowhorn reaches Google Chrome:</p>
+package on this computer. <code class="code-short">--mode</code> chooses how Blowhorn reaches Google Chrome:</p>
 <ul>
-<li><code>extension-background</code> -- the default: the extension driver in
+<li><code class="code-short">extension-background</code> -- the default: the extension driver in
 background mode, the way Blowhorn normally runs.</li>
-<li><code>extension-classic</code> -- the extension driver in classic mode.</li>
-<li><code>cdp</code> -- attach to the Chrome you already have open.</li>
-<li><code>persistent</code> -- Blowhorn launches its own Chrome.</li>
+<li><code class="code-short">extension-classic</code> -- the extension driver in classic mode.</li>
+<li><code class="code-short">cdp</code> -- attach to the Chrome you already have open.</li>
+<li><code class="code-short">persistent</code> -- Blowhorn launches its own Chrome.</li>
 </ul>
-<p><code>--anonymous</code> uses a fresh throwaway profile labelled <code>anonymous</code> instead
-of a named profile. Only <code>persistent</code> runs: Blowhorn launches its own
+<p><code class="code-short">--anonymous</code> uses a fresh throwaway profile labelled <code class="code-short">anonymous</code> instead
+of a named profile. Only <code class="code-short">persistent</code> runs: Blowhorn launches its own
 Chrome on a new temporary folder, removed when the run ends, and reads no
 Chrome mapping. The extension modes are refused for it by name: a fresh
-profile has no Blowhorn extension installed. <code>cdp</code> is refused too: it
+profile has no Blowhorn extension installed. <code class="code-short">cdp</code> is refused too: it
 attaches to the Chrome you already have open, which is not a fresh
 profile. A run that pretended otherwise would measure nothing.</p>
 <h2 id="run-every-mode">Run every mode</h2><figure class="term term-prompt" data-lang="bash">
@@ -801,9 +801,9 @@ computer, export the page's raw report JSON, and import it:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The report is stored verbatim, wrapped in the same tells-run envelope
-a run Blowhorn drove itself writes, so <code>diagnostics reports</code> lists it
-and <code>diagnostics report</code> reads it back beside Blowhorn's own runs. The
-package says what it is: its mode is <code>external</code>, its profile column
+a run Blowhorn drove itself writes, so <code class="code-short">diagnostics reports</code> lists it
+and <code class="code-short">diagnostics report</code> reads it back beside Blowhorn's own runs. The
+package says what it is: its mode is <code class="code-short">external</code>, its profile column
 names the tool (there is no Blowhorn profile behind it), and it is
 never a member of a sweep. Nothing is uploaded, and no audit event is
 recorded for an import. A file that is not a Tells report is refused
@@ -827,7 +827,7 @@ command is only the import half, for a report someone already captured.</p>
 <p>Packages live on this computer only, in your account's folder:
 <code>data/accounts/&lt;user id&gt;/cache/diagnostics/tells</code>, or
 <code>data/machine/cache/diagnostics/tells</code> when signed out (or
-<code>BLOWHORN_DIAGNOSTICS_DIR</code> when set).
+<code class="code-short">BLOWHORN_DIAGNOSTICS_DIR</code> when set).
 Nothing is uploaded. Each package names the Blowhorn and Chrome
 versions, the mode and its driver, the profile and whether it was
 anonymous, and the report exactly as the page produced it -- or why the
@@ -836,14 +836,14 @@ run failed.</p>
 support package instead: the desktop app's Debug area has a Support card
 that walks you through it (see <a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop
 app</a>), and
-<code>blowhorn diagnostics bundle</code> and <code>case-send</code> do the same from a terminal.
+<code>blowhorn diagnostics bundle</code> and <code class="code-short">case-send</code> do the same from a terminal.
 You review the exact archive before anything is sent. See <a href="/docs/reference/support-packages/">Reviewed support
 packages</a>.</p>
 <h2 id="read-the-logs">Read the logs</h2><p>In the desktop app, the Debug area's logs section lists the run logs and
 the service logs on this computer, newest first. Pick one to read its
 tail, and refresh to re-read it. Nothing here is uploaded.</p>
 <h2 id="the-fleets-last-read-errors">The fleet's last read errors</h2><p>When the Dashboard's Fleet card says it can't tell whether the fleet is
-off duty, the duty read behind it (<code>blowhorn schedule duty</code>) failed. That
+off duty, the duty read behind it (<code class="code-short">blowhorn schedule duty</code>) failed. That
 read asks only whether this computer, your organization or a stop holds the
 fleet, never your run history, so a long history never causes it. The card
 shows the error itself, with Retry and Report: Retry reads again, and Report
@@ -851,14 +851,14 @@ opens support with the error pre-filled.</p>
 <p>The app also keeps the last errors on this computer, so a failing read is
 diagnosable without the app running:</p>
 <p><code>&lt;log-dir&gt;/desktop/scheduler-read-errors.json</code></p>
-<p><code>&lt;log-dir&gt;</code> is the folder the Service tab's Logs row names - your account's
-folder under the log directory, or <code>machine/</code> before anyone is signed in.
+<p><code class="code-short">&lt;log-dir&gt;</code> is the folder the Service tab's Logs row names - your account's
+folder under the log directory, or <code class="code-short">machine/</code> before anyone is signed in.
 The file holds the last list, status and duty errors, each with
 when it was first read, or null once a read has answered since. The Debug
 area's logs section lists it beside the service logs.</p>
 <h2 id="the-audit-trail">The audit trail</h2><p>Each run, sweep and opening of the Debug area is recorded to
-Blowhorn as an event (category <code>blowhorn</code>, actions
-<code>diagnostics_run</code> and <code>diagnostics_open</code>) when you are signed in, so who
+Blowhorn as an event (category <code class="code-short">blowhorn</code>, actions
+<code class="code-short">diagnostics_run</code> and <code class="code-short">diagnostics_open</code>) when you are signed in, so who
 ran what, when, is on record. Posting is best-effort: signed out or
 offline never fails a run.</p>
 <figure class="term term-prompt" data-lang="bash">

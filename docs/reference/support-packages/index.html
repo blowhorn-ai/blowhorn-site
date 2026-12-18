@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,7 +728,7 @@
   </ul>
 </div>
 </details><p>Support diagnostics are opt-in. Collect and preview locally before sending anything.
-The commands ship with the 3.0 desktop app and its bundled <code>blowhorn</code> command. The same collector
+The commands ship with the 3.0 desktop app and its bundled <code class="code-short">blowhorn</code> command. The same collector
 backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
 <a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop app</a>. The app's <strong>Contact support</strong>
 buttons (on a failed store read, a stopped service or a fleet read error) open that same card, so
@@ -736,9 +736,9 @@ every way of writing to support goes through the review and shows its thanks onl
 has gone out.</p>
 <h2 id="collect-and-inspect">Collect and inspect</h2><p>Name the log root for the account or computer involved. Do not use another
 person's account directory. The output directory must not exist.</p>
-<p><code>--log-dir</code> takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
-<code>launchd.stdout.log</code>, <code>launchd.stderr.log</code> and <code>service/state.json</code> in the folder you name, and the
-error log and the day's stdout and stderr copies in the account's folder (or <code>machine/</code> when nobody is
+<p><code class="code-short">--log-dir</code> takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
+<code class="code-short">launchd.stdout.log</code>, <code class="code-short">launchd.stderr.log</code> and <code class="code-short">service/state.json</code> in the folder you name, and the
+error log and the day's stdout and stderr copies in the account's folder (or <code class="code-short">machine/</code> when nobody is
 signed in) that the log layout resolves for it. A path already inside a scoped folder is that folder.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -761,12 +761,12 @@ registered error codes and known exception types from recent log tails, and redu
 failure records. App version is read from the desktop's engine record when available. Extension
 version is unavailable unless the shared collector's caller supplies it; the collector never mistakes
 the source extension manifest for an installed extension version.</p>
-<p>The environment file also lists each Google Chrome profile directory (<code>Default</code>, <code>Profile N</code>) with
+<p>The environment file also lists each Google Chrome profile directory (<code class="code-short">Default</code>, <code class="code-short">Profile N</code>) with
 whether the Blowhorn extension is installed and enabled there and at what version, read from that
 profile's installed-extension preferences. It reads profile directory names and those extension
 entries only: never display names, account emails, cookies, history, bookmarks, saved logins or
 extension storage. A profile whose extension entry is missing carries a reason.</p>
-<p>When the Chrome extension has run, the package also holds <code>activity.json</code>, an optional sixth file
+<p>When the Chrome extension has run, the package also holds <code class="code-short">activity.json</code>, an optional sixth file
 under the same <code>blowhorn.support-bundle/v1</code> schema. The extension keeps a content-free activity log
 (one record per step it performs: step name, ok/failed/timeout, a short error code, duration, the
 platform host, and versions). The engine copies new records into its own store beside the
@@ -786,9 +786,9 @@ Local output directories are owner-only (0700), files 0600. Collection never ove
 On Windows the folder and its files take the permissions of the folder you make them in, so keep
 the package and the case's state file under your own user folder.</p>
 <p>The folder you name (the log directory, or the folder holding a file you pass) may itself be a link,
-as <code>/tmp</code> and every temporary folder are on macOS. Below it, nothing is read through a link: a log
+as <code class="code-short">/tmp</code> and every temporary folder are on macOS. Below it, nothing is read through a link: a log
 file or folder inside the log directory that links somewhere else is listed as missing, not read.</p>
-<h2 id="prepare-one-feedback-point">Prepare one feedback point</h2><p>Create <code>feedback.json</code> with the exact message you want to share:</p>
+<h2 id="prepare-one-feedback-point">Prepare one feedback point</h2><p>Create <code class="code-short">feedback.json</code> with the exact message you want to share:</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -806,7 +806,7 @@ file or folder inside the log directory that links somewhere else is listed as m
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Reasons: feedback, issue, product, pricing, and connect. For a reply, set
-<code>contactPreference</code> to <code>reply</code> and add <code>email</code>; <code>name</code> is optional. Anonymous discards any
+<code class="code-short">contactPreference</code> to <code class="code-short">reply</code> and add <code class="code-short">email</code>; <code class="code-short">name</code> is optional. Anonymous discards any
 accidentally supplied contact fields before the request is saved. Anonymous means no contact
 identity in the request, not invisible transport: Cloud and the hosting provider receive network
 metadata. If you request a reply, your supplied email is included in the private support issue.</p>
@@ -827,21 +827,21 @@ There is no automatic AI decomposition that silently changes your report.</p>
 </span></span></span><span class="line"><span class="cl">  --approve-sha256 ARCHIVE_SHA256 --api-base https://cloud.blowhorn.ai --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Replace <code>ARCHIVE_SHA256</code> with the exact value from the preview. This is still local-only. Inspect
-the returned feedback and record its <code>requestSha256</code>. The private state file holds the case id,
+<p>Replace <code class="code-short">ARCHIVE_SHA256</code> with the exact value from the preview. This is still local-only. Inspect
+the returned feedback and record its <code class="code-short">requestSha256</code>. The private state file holds the case id,
 creation proof and later upload token. Never paste, attach or commit that file.</p>
 <h2 id="send-only-after-approval">Send only after approval</h2><p>The Cloud support-case API and archive adapter must be deployed and configured before this step
-can succeed. <code>case-send</code> needs the diagnostics client key, and finds it itself: first
-<code>BLOWHORN_DIAGNOSTICS_KEY</code> when you set it, then the <code>diagnostics-key.json</code> file the release
-build puts beside the app's <code>engine</code> folder (inside the app, next to the bundled <code>blowhorn</code>
-command). So the <code>blowhorn</code> command that ships inside the macOS app sends with nothing to
-configure. A source checkout and a build with neither cannot create a case: <code>case-send</code> stops with
-<code>no-client-key</code> before it sends anything, which no retry fixes, and the local package stays where
+can succeed. <code class="code-short">case-send</code> needs the diagnostics client key, and finds it itself: first
+<code class="code-short">BLOWHORN_DIAGNOSTICS_KEY</code> when you set it, then the <code class="code-short">diagnostics-key.json</code> file the release
+build puts beside the app's <code class="code-short">engine</code> folder (inside the app, next to the bundled <code class="code-short">blowhorn</code>
+command). So the <code class="code-short">blowhorn</code> command that ships inside the macOS app sends with nothing to
+configure. A source checkout and a build with neither cannot create a case: <code class="code-short">case-send</code> stops with
+<code class="code-short">no-client-key</code> before it sends anything, which no retry fixes, and the local package stays where
 it is. No customer GitHub credential is required.</p>
 <p>The Windows preview runs all four commands and reads the key from the same two places (the file
 is <code>resources\diagnostics-key.json</code> in the app's folder). Windows previews up to 3.0.5 make the
-package with <code>bundle</code> and answer that the other three commands are not available. A later Windows
-preview whose installer was built without the key file stops at <code>case-send</code> with <code>no-client-key</code>.
+package with <code class="code-short">bundle</code> and answer that the other three commands are not available. A later Windows
+preview whose installer was built without the key file stops at <code class="code-short">case-send</code> with <code class="code-short">no-client-key</code>.
 In either case write to <a href="mailto:support@blowhorn.ai">support@blowhorn.ai</a> or use the web form at
 <a href="https://blowhorn.ai/support/">blowhorn.ai/support</a>, and attach nothing you have not read. The
 steps in PowerShell are in
@@ -862,18 +862,18 @@ steps in PowerShell are in
 </figure>
 <p>This is the explicit upload/submission action. It creates a Cloud support case and sends the exact
 approved archive over HTTPS. The upload succeeds once Cloud answers with the case id, the approved
-checksum and a <code>packageReference</code>, which means the package is stored. Its <code>state</code> is then <code>pending</code>
+checksum and a <code class="code-short">packageReference</code>, which means the package is stored. Its <code class="code-short">state</code> is then <code class="code-short">pending</code>
 while the team's private issue for the case is still being filed, which is usual right after a
-send, or <code>submitted</code> once that issue exists. Both are a delivered case, and the CLI prints the one
+send, or <code class="code-short">submitted</code> once that issue exists. Both are a delivered case, and the CLI prints the one
 Cloud gave. The destination is server-owned and configured by the operator, never selected by an
 untrusted report or arbitrary URL. The CLI does not promise that a local file id is a successful
 upload receipt.</p>
 <p>A failure leaves the package and private retry state intact. Retry the same command and state file;
 do not run case-prepare again to create a duplicate. A changed feedback request or archive needs a
 new review. Creation and upload have separate idempotency handling. A case is never reported as
-<code>submitted</code> before Cloud says so. A checksum mismatch, a receipt without a package reference, a
+<code class="code-short">submitted</code> before Cloud says so. A checksum mismatch, a receipt without a package reference, a
 redirect or a rejected request never counts as success.</p>
-<p>After a verified upload, <code>packageReference</code>, case id and SHA256 can be shared with support.
+<p>After a verified upload, <code class="code-short">packageReference</code>, case id and SHA256 can be shared with support.
 The management token cannot read message bodies or reply identity and is never placed in a URL.
 Future customer case visibility requires its own authenticated Cloud UI; a receipt does not grant
 access to the private repository or the support-team case detail route.</p>
@@ -886,7 +886,7 @@ actual behavior and reproduction steps rather than inventing them.</p>
 </blockquote>
 <blockquote>
 <p>Prepare one feedback point with <code>blowhorn diagnostics case-prepare</code>, show me the exact message and request checksum, and
-wait for my approval of the archive, feedback and optional email before <code>case-send</code>. Never expose
+wait for my approval of the archive, feedback and optional email before <code class="code-short">case-send</code>. Never expose
 the private retry state, creation proof, upload token or client key. If sending fails, retain the
 package and retry the same case; do not claim success or create a duplicate case.</p>
 </blockquote>

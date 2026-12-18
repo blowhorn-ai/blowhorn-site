@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -753,24 +753,24 @@ any day you want nothing to go out.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn stop --resume --all</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Reach for <code>stop</code> when something is going wrong right now. A pause stops new
-claims; a stop also ends the work already running. <code>blowhorn stop --all</code>
+<p>Reach for <code class="code-short">stop</code> when something is going wrong right now. A pause stops new
+claims; a stop also ends the work already running. <code class="code-short">blowhorn stop --all</code>
 raises the all-computers pause below and records the stop in your account,
 with who stopped it, when, and the reason you gave. Every acting process (a
 scheduled pass, the queue working through posts, a run you started by hand)
 checks that record at the same safe points a cancel is honoured at and ends
 there, never mid-post. The activity in progress returns to the queue, and
 its run record reads cancelled with the stop's reason.</p>
-<p>Without <code>--all</code>, <code>blowhorn stop</code> stops this computer only: it sets this
+<p>Without <code class="code-short">--all</code>, <code class="code-short">blowhorn stop</code> stops this computer only: it sets this
 computer's pause and asks the pass running here to stop, the two things you
 would otherwise combine by hand. Nothing on any other computer changes.</p>
-<p><code>blowhorn stop --resume</code> lifts the stop, and only what the stop set. If
+<p><code class="code-short">blowhorn stop --resume</code> lifts the stop, and only what the stop set. If
 this computer, or every computer, was already paused before the stop, that
 pause stays: a stop never lifts a pause it did not raise. While a stop
-stands, <code>blowhorn schedule list</code> shows it live and <code>blowhorn schedule status</code> shows it as of the last pass: who stopped everything, when, and why.</p>
+stands, <code class="code-short">blowhorn schedule list</code> shows it live and <code class="code-short">blowhorn schedule status</code> shows it as of the last pass: who stopped everything, when, and why.</p>
 <p>In Blowhorn the stop record rides the same preferences as the
-pause, so <code>stop --all</code> works the same way there. On an older Blowhorn
-that does not carry the stop yet, <code>stop --all</code> still raises the
+pause, so <code class="code-short">stop --all</code> works the same way there. On an older Blowhorn
+that does not carry the stop yet, <code class="code-short">stop --all</code> still raises the
 all-computers pause, so nothing new is claimed anywhere, but a pass
 already running on another computer finishes the activity it is on
 instead of stopping mid-pass. The command says so when it happens.</p>
@@ -834,7 +834,7 @@ of NEXT UP: what holds this computer, and the items waiting until you reenlist.<
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>An activity is claimed only when none of the three scopes says paused: this computer,
-all computers, or that activity. <code>--all</code> and <code>--activity</code> live in your account, so every
+all computers, or that activity. <code class="code-short">--all</code> and <code class="code-short">--activity</code> live in your account, so every
 computer sharing it honours them on its next claim; the flagless pause never
 touches your account. In the app every scope is one duty switch, reading
 <strong>On duty</strong> or <strong>Off duty</strong>:</p>
@@ -844,7 +844,7 @@ touches your account. In the app every scope is one duty switch, reading
 switch, and this computer's row on Home's Fleet card, the flagless pause above.</p>
 </li>
 <li>
-<p><strong>The fleet</strong> (every computer running your activities, <code>--all</code>) - the
+<p><strong>The fleet</strong> (every computer running your activities, <code class="code-short">--all</code>) - the
 switch in the header of Home's Fleet card, <strong>Take leave for the fleet</strong> in
 Posture, or the popover's <strong>Fleet</strong> switch, which takes no reason. On Home,
 the switch opens an optional reason under the header with two buttons: <strong>Save</strong>
@@ -859,7 +859,7 @@ hover. When the account that took leave cannot be named, it says &quot;someone o
 your team&quot;. Each computer's switch is held until the fleet is back on duty.</p>
 </li>
 <li>
-<p><strong>This order</strong> (<code>--activity N</code>) - the duty switch on the item's row in the
+<p><strong>This order</strong> (<code class="code-short">--activity N</code>) - the duty switch on the item's row in the
 Routines list or on its calendar chip, reading <strong>On duty</strong> or <strong>Off duty</strong>,
 and the same hold in the item's details as <strong>On watch</strong> or <strong>Off watch</strong>.
 Off watch opens an optional reason under the switch: <strong>Save</strong> sends the
@@ -875,13 +875,13 @@ computer's switch is the same as the rail's. Another computer's switch shows
 the duty it last reported and is held: take leave on that computer from its
 own Blowhorn app, or take leave for the whole fleet.</p>
 <p>Lifting one scope leaves the other two as they were. A held activity still reads
-<code>due: yes</code> beside <code>paused: yes</code> in <code>blowhorn schedule list</code>: due keeps meaning
-its time has passed. A pause is not <code>Enabled: no</code>: turning an activity off is
+<code class="code-short">due: yes</code> beside <code class="code-short">paused: yes</code> in <code class="code-short">blowhorn schedule list</code>: due keeps meaning
+its time has passed. A pause is not <code class="code-short">Enabled: no</code>: turning an activity off is
 editorial, with no reason. In the app that is the details' state pill:
-<strong>On hold</strong> is <code>Enabled: no</code>, and <strong>Resume</strong> turns it back on.</p>
-<p><code>trigger-now</code> on a held activity exits 1 and names the scope. <code>--ignore-pause</code> on
-<code>tick</code> or <code>trigger-now</code> overrides every scope, and a dry run previews through
-the pause: held activities read <code>held</code> rather than <code>would-run</code>.</p>
+<strong>On hold</strong> is <code class="code-short">Enabled: no</code>, and <strong>Resume</strong> turns it back on.</p>
+<p><code class="code-short">trigger-now</code> on a held activity exits 1 and names the scope. <code class="code-short">--ignore-pause</code> on
+<code class="code-short">tick</code> or <code class="code-short">trigger-now</code> overrides every scope, and a dry run previews through
+the pause: held activities read <code class="code-short">held</code> rather than <code class="code-short">would-run</code>.</p>
 <h2 id="quiet-hours-the-pause-that-keeps-your-hours">Quiet hours: the pause that keeps your hours</h2><p>A pause is a decision you make in the moment. Quiet hours are the standing
 version: name the hours when nothing should go out, and due activities wait
 them out on their own.</p>
@@ -899,28 +899,28 @@ them out on their own.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn config <span class="nb">set</span> defaults.quiet_hours_tz America/New_York</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The window may wrap midnight, as <code>22:00-07:00</code> does, and is read in
-<code>defaults.quiet_hours_tz</code> - unset, this computer's own zone. That zone is
-<code>TZ</code> when the time-zone database knows it (a miscased name is read under
-the database's spelling, so <code>TZ=america/new_york</code> is <code>America/New_York</code>),
-otherwise the zone <code>/etc/localtime</code> links to, and otherwise the current
-offset labeled <code>local time (ABBR)</code>. A zone you set yourself still has to
+<p>The window may wrap midnight, as <code class="code-short">22:00-07:00</code> does, and is read in
+<code class="code-short">defaults.quiet_hours_tz</code> - unset, this computer's own zone. That zone is
+<code class="code-short">TZ</code> when the time-zone database knows it (a miscased name is read under
+the database's spelling, so <code class="code-short">TZ=america/new_york</code> is <code class="code-short">America/New_York</code>),
+otherwise the zone <code class="code-short">/etc/localtime</code> links to, and otherwise the current
+offset labeled <code class="code-short">local time (ABBR)</code>. A zone you set yourself still has to
 be the database's exact spelling.</p>
 <p>In the app, the same two fields sit under Settings, in the defaults card's quiet
 hours group; clearing the window there turns quiet hours off. While a window is
 in force and this computer is off duty, the menu-bar popover's Off duty board
-says so - <code>quiet until 07:00</code>, the window's end.</p>
+says so - <code class="code-short">quiet until 07:00</code>, the window's end.</p>
 <p>An activity due inside the window is not claimed and not failed: it stays due
 and runs on the first pass after the window ends, the way a paused activity
-carries forward. <code>blowhorn schedule list</code> marks it <code>held (quiet hours)</code> with the
-window and the hour it lifts, and <code>blowhorn schedule why N</code> names quiet hours as
+carries forward. <code class="code-short">blowhorn schedule list</code> marks it <code class="code-short">held (quiet hours)</code> with the
+window and the hour it lifts, and <code class="code-short">blowhorn schedule why N</code> names quiet hours as
 the reason. Nothing is stored; the hold is computed from the clock on every
 pass.</p>
 <p>A profile whose audience keeps different hours carries its own: set its
 <strong>Quiet Hours</strong> and <strong>Quiet Hours Time Zone</strong> settings and they win over the
 defaults for that profile's activities, each key on its own.</p>
-<p><code>--ignore-quiet-hours</code> on <code>tick</code> or <code>trigger-now</code> runs through the window
-once, the way <code>--ignore-pause</code> runs through a pause; <code>trigger-now</code> inside
+<p><code class="code-short">--ignore-quiet-hours</code> on <code class="code-short">tick</code> or <code class="code-short">trigger-now</code> runs through the window
+once, the way <code class="code-short">--ignore-pause</code> runs through a pause; <code class="code-short">trigger-now</code> inside
 the window otherwise exits 1 and says so. Quiet hours hold scheduled work
 only - a command you run by hand is yours, exactly as a pause never stops one.</p>
 <h2 id="related">Related</h2><ul>

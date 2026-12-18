@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,8 +732,8 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on Reddit in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to Reddit there once, by hand. The credential Blowhorn checks is <code>RDDT_USERNAME</code>, kept in your account.</p>
-<p>Posts to the subreddit the activity's &quot;Destination&quot; names as <code>r/&lt;name&gt;</code>; with
+</details><p>Blowhorn works on Reddit in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to Reddit there once, by hand. The credential Blowhorn checks is <code class="code-short">RDDT_USERNAME</code>, kept in your account.</p>
+<p>Posts to the subreddit the activity's &quot;Destination&quot; names as <code class="code-short">r/&lt;name&gt;</code>; with
 no subreddit the activity is skipped, never guessed. Comments when &quot;Comment
 on&quot; holds a Reddit post or comment address. Amplifies with an upvote.</p>
 <!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
@@ -938,15 +938,15 @@ on&quot; holds a Reddit post or comment address. Amplifies with an upvote.</p>
 
 <h2 id="reddit-posts-and-comments">Reddit posts and comments</h2><p>Posting needs the subreddit in &quot;Destination&quot; or, for an upvote, in
 &quot;Amplify&quot;. Commenting needs a Reddit address in &quot;Comment on&quot; plus a
-&quot;Message Text&quot;. Both <code>post</code> and <code>comment</code> act on comment activities; an activity
+&quot;Message Text&quot;. Both <code class="code-short">post</code> and <code class="code-short">comment</code> act on comment activities; an activity
 already marked done is never acted on twice.</p>
 <h2 id="reading-reddit">Reading Reddit</h2><p><code>blowhorn find --platform reddit</code> searches Reddit's own search page in the
 Chrome profile mapped to your Blowhorn profile, signed in as you. Blowhorn does
 not read Reddit through an API, a feed or a server of its own. A search is
-read-only and never signs in for you. <code>blowhorn watch</code> reads Reddit the same
+read-only and never signs in for you. <code class="code-short">blowhorn watch</code> reads Reddit the same
 way to keep watching your keywords, and a scheduled watch reads it only when
 that watch allows it.</p>
-<p>Reading is off unless <code>defaults.reddit_reading</code> is on
+<p>Reading is off unless <code class="code-short">defaults.reddit_reading</code> is on
 (<a href="/docs/reference/configuration/">configuration</a>). One run loads at most 10 search pages and
 one profile at most 50 Reddit pages a day on a computer, the two that check who
 is signed in included, 4 to 12 seconds apart before the run's pace. Reading stops for the day when Reddit sends a read to its sign-in
@@ -954,9 +954,9 @@ page, asks for a human check, or answers 403 or 429. Removed and deleted posts
 are never returned.</p>
 <h3 id="subreddits-you-have-joined">Subreddits you have joined</h3><p><code>blowhorn communities --platform reddit --profile &lt;name&gt;</code> lists the subreddits
 your Reddit account has joined, from a list kept on your computer, and opens no
-browser. <code>--refresh</code> reads the list again from Reddit's own joined-subreddits
+browser. <code class="code-short">--refresh</code> reads the list again from Reddit's own joined-subreddits
 page in the same Chrome profile and keeps it. That read loads up to 5 pages of
-100, counts against the same 50 pages a day, and needs <code>defaults.reddit_reading</code>
+100, counts against the same 50 pages a day, and needs <code class="code-short">defaults.reddit_reading</code>
 on. It is never run on a timer, so the list changes only when you ask. A list
 read as a different Reddit account than the profile's is never shown, and a
 failed or held refresh leaves the kept list as it was. The list says when it was

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -738,7 +738,7 @@ This page shows how to find those posts and decide them.</p>
 <h2 id="what-approving-does">What approving does</h2><p>A post is posted only when two things are true (the
 <a href="/docs/reference/content-queue/#two-gates">two gates</a>):</p>
 <ol>
-<li>It is <strong>marked ready</strong>: its <code>Approved?</code> is <code>yes</code>.</li>
+<li>It is <strong>marked ready</strong>: its <code class="code-short">Approved?</code> is <code class="code-short">yes</code>.</li>
 <li>Nothing <strong>holds</strong> it for approval.</li>
 </ol>
 <p>Approving a request lifts the hold, and nothing else. If the post is not
@@ -749,7 +749,7 @@ fresh one.</p>
 <p>AI apps can't approve posts, their own or anyone's. A decision needs a
 person's own sign-in and the <strong>Decide Content Item Approvals</strong> permission in
 your organization. An AI app connected over MCP can see what waits, with the
-<code>listRequests</code> and <code>getRequest</code> tools and the <code>approvals:read</code> scope, so it can
+<code class="code-short">listRequests</code> and <code class="code-short">getRequest</code> tools and the <code class="code-short">approvals:read</code> scope, so it can
 tell you a post is held; it has no tool that decides one.</p>
 <h2 id="in-the-desktop-app">In the desktop app</h2><ol>
 <li>When posts are held, Home shows <strong>Review N held posts</strong> under <strong>Needs
@@ -812,9 +812,9 @@ window, and after each decision.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn content approve <span class="m">21</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--dry-run</code> shows the request as it is and decides nothing. An account
+<p><code class="code-short">--dry-run</code> shows the request as it is and decides nothing. An account
 without the permission is refused. See
-<a href="/docs/reference/cli/approvals/"><code>blowhorn approvals</code></a> for every option.</p>
+<a href="/docs/reference/cli/approvals/"><code class="code-short">blowhorn approvals</code></a> for every option.</p>
 <h2 id="see-which-ai-apps-can-connect">See which AI apps can connect</h2><p>Settings &gt; Connections &gt; <strong>Connected AI apps</strong> shows the MCP address AI apps
 connect to, with a Copy button. Your Blowhorn account doesn't list the AI
 apps connected to it, or let you disconnect one from Blowhorn, yet. To end an

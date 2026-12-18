@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -761,7 +761,7 @@ console's main areas.</p>
 <li><strong>2. The rail.</strong> The column on the left: the places you can go, this computer's
 duty switch and your account button.</li>
 <li><strong>3. The screen toolbar.</strong> The screen's tabs and filters, its one button,
-and <strong>Search</strong> with its <code>⌘K</code> chip (<code>Ctrl+K</code> on Windows) in the upper right corner.</li>
+and <strong>Search</strong> with its <code class="code-short">⌘K</code> chip (<code class="code-short">Ctrl+K</code> on Windows) in the upper right corner.</li>
 <li><strong>4. The main area.</strong> The screen's list, table, calendar or cards.</li>
 <li><strong>5. Details window.</strong> Clicking a row opens its details over the screen.</li>
 <li><strong>6. The footer.</strong> A status line at the bottom of some screens.</li>
@@ -782,7 +782,7 @@ right click do and what each icon state means.</p>
 </figure>
 <p>From top to bottom, the popover shows:</p>
 <ul>
-<li><strong>The header:</strong> a <code>?</code> that says what the popover is for, <strong>Settings</strong> and
+<li><strong>The header:</strong> a <code class="code-short">?</code> that says what the popover is for, <strong>Settings</strong> and
 <strong>Quit</strong>.</li>
 <li><strong>The scheduler line:</strong> <strong>Working now</strong> while a check runs, or <strong>Last check</strong>
 and when it finished.</li>
@@ -800,7 +800,7 @@ screen.</li>
 </ul>
 <p>A notice line appears under the header when something needs you, such as an
 outage. To stop everything, use the <a href="/docs/reference/use-the-desktop-app/#posture">Posture</a> screen or
-<code>blowhorn stop --all</code>.</p>
+<code class="code-short">blowhorn stop --all</code>.</p>
 <figure class="docs-figure docs-figure--narrow">
   <a href="/assets/docs/desktop-app/popover-off-duty-design.webp"><img src="/assets/docs/desktop-app/popover-off-duty-design.webp" alt="Design of the popover while this computer is off duty: an OFF DUTY board says what holds this computer and lists four waiting items, above RECENTLY DONE and the duty switches." width="760" height="1098" loading="lazy" decoding="async"></a>
   <figcaption>Off duty, the <strong>OFF DUTY</strong> board replaces <strong>NEXT UP</strong>. From the design file.</figcaption>
@@ -845,7 +845,7 @@ places:</p>
 <p>Each screen reads live state when it opens. Until you are signed in and the
 extension is ready, every place but Home is locked. See
 <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first muster</a>.</p>
-<h3 id="search-and-commands">Search and commands</h3><p>Press <code>⌘K</code> (<code>Ctrl+K</code> on Windows), or choose <strong>Search</strong> in the upper right of a
+<h3 id="search-and-commands">Search and commands</h3><p>Press <code class="code-short">⌘K</code> (<code class="code-short">Ctrl+K</code> on Windows), or choose <strong>Search</strong> in the upper right of a
 screen, to open the command box. Type to narrow what it lists, use the arrow
 keys to pick and press Return to run it.</p>
 <ul>
@@ -856,7 +856,7 @@ chip beside <strong>Search</strong>. Click its <strong>x</strong> to clear it.</
 page from Chrome on Activity, Add sample routines on Routines, and
 Re-authenticate all profiles on Profiles.</li>
 <li><strong>Go anywhere.</strong> Every place on the rail, This computer, Setup and Settings,
-plus New activity (<code>⌘N</code>, or <code>Ctrl+N</code> on Windows).</li>
+plus New activity (<code class="code-short">⌘N</code>, or <code class="code-short">Ctrl+N</code> on Windows).</li>
 </ul>
 <p>Lists that update on their own, such as History, have no Refresh button.
 Activity reads again when you come back to the window.</p>
@@ -911,7 +911,7 @@ your organization's permission. See
 <a href="/docs/how-to/grow/watch-keywords/">Watch keywords</a>.</li>
 <li><strong>From the desk of.</strong> Pick one or more profiles. Each profile sends its own
 copy to each platform, so two platforms from two profiles makes four posts.</li>
-<li><strong>The message.</strong> Type the post, with a character count. Type <code>@</code> to tag
+<li><strong>The message.</strong> Type the post, with a character count. Type <code class="code-short">@</code> to tag
 someone. <strong>Who's who</strong> then asks you to confirm each tag's handle on each
 platform. LinkedIn can't carry tags yet, and YouTube takes none, so tags go
 to both as plain text. A
@@ -1004,7 +1004,7 @@ On the Browser tab, a Bluesky switch says what turning it on allows: Blowhorn
 can post, reply, follow and send direct messages as that account. If you are
 signed in to bsky.app in that Chrome profile with the account's own
 password, you paste nothing: saving the card makes the app password, named
-<code>Blowhorn &lt;profile&gt;</code>. If Blowhorn can't make it, Bluesky is left as it was
+<code class="code-short">Blowhorn &lt;profile&gt;</code>. If Blowhorn can't make it, Bluesky is left as it was
 and the row says why in one line, with <strong>Add app password</strong> to paste one
 instead. Setup's Confirm troops step works the same way. Any other case opens
 the app password panel, which
@@ -1092,7 +1092,7 @@ update channel and uninstall.</li>
 <a href="/docs/reference/chrome/#extension-mode-classic-or-background">extension mode</a>.</li>
 <li><strong>Advanced:</strong> app paths and engine defaults.</li>
 </ul>
-<p>Settings edits the same <code>.blowhorn.yaml</code> file the command line reads. See
+<p>Settings edits the same <code class="code-short">.blowhorn.yaml</code> file the command line reads. See
 <a href="/docs/reference/configuration/">Settings and configuration</a>.</p>
 <h2 id="setup">Setup</h2><p>Setup is a checklist the app opens on when its engine is not ready. It checks
 the engine, your organization connection, your Chrome profiles, and whether

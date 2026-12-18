@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -748,8 +748,8 @@ a minute, and starts with a pass as soon as it starts.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn service start</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>service status</code> names the owner, whether the service is running, the last
-pass and the pass in flight. <code>service start</code> loads the service if it is stopped
+<p><code class="code-short">service status</code> names the owner, whether the service is running, the last
+pass and the pass in flight. <code class="code-short">service start</code> loads the service if it is stopped
 and asks a running one to look at the schedule now. In the app, the &quot;this
 computer&quot; screen shows the same state.</p>
 <p>The same screen shows whether the versions agree: an <strong>Extension</strong> row names
@@ -762,7 +762,7 @@ Blowhorn needs cannot run anything until it is updated.</p>
 computer is still here, about once a minute, so the computer shows online there
 between passes. It sends nothing while you are signed out.</p>
 <p>When this install is signed in to a Blowhorn account, one pass runs at a time. A
-second <code>blowhorn schedule tick</code> or <code>blowhorn schedule trigger-now</code> while that
+second <code class="code-short">blowhorn schedule tick</code> or <code>blowhorn schedule trigger-now</code> while that
 pass is running stops, and Blowhorn says it is already running on this
 install.</p>
 <p>The owner tells you who manages it: the desktop app registered it itself, or
@@ -779,7 +779,7 @@ nothing is marked failed.</li>
 <li><strong>stay open</strong> (or closing the prompt) changes nothing.</li>
 </ul>
 <p>However the app is quit - the menu, Cmd-Q, the menu-bar icon's Quit, a quit
-from another app, or a <code>SIGTERM</code>, <code>SIGINT</code> or <code>SIGHUP</code> - it stops the commands
+from another app, or a <code class="code-short">SIGTERM</code>, <code class="code-short">SIGINT</code> or <code class="code-short">SIGHUP</code> - it stops the commands
 it started, removes its menu-bar icon and exits within a few seconds. A quit by
 signal (logging out, for example) has nobody to answer the prompt, so with the
 setting off and a pass in flight it takes <strong>finish, then stop</strong>. With the
@@ -798,13 +798,13 @@ says whether it now runs or still exits. That answer stays only while the servic
 is in the state it describes; when the service changes again, the card shows the
 new state instead.</li>
 <li><strong>The last line the service logged</strong>, and an <strong>error code</strong> such as
-<code>blowhorn-engine-1007</code> to quote to support.</li>
+<code class="code-short">blowhorn-engine-1007</code> to quote to support.</li>
 </ul>
 <p>Below that card, the Troubleshooting tab has the rest: how the service last exited,
 who registered it, and the service log's last lines, with <strong>Open log</strong> and <strong>Show in Finder</strong>.
 If the log can't be opened, the screen says why.
 From the command line, <code>blowhorn service status --json</code> carries the same facts
-under <code>last_exit</code>, <code>logs</code> and <code>diagnosis</code>.</p>
+under <code class="code-short">last_exit</code>, <code class="code-short">logs</code> and <code class="code-short">diagnosis</code>.</p>
 <p>Blowhorn 1.100.0 through 2.0.1 had one such cause on every signed-in computer: the
 service's control connection lived inside the account's log folder, whose path is
 longer than macOS allows for one. Update Blowhorn, and the service starts on its
@@ -823,29 +823,29 @@ own.</p>
 pass; the service itself is fine. Each failed attempt writes one line to that pass's log
 (and to the daily error log) saying why the connection failed:</p>
 <ul>
-<li><code>dns</code>: this Mac could not look up the address - check the network or VPN.</li>
-<li><code>timeout</code>: the request got no answer in time.</li>
-<li><code>tls</code>: the secure connection was refused or intercepted - a proxy or VPN is the usual cause.</li>
-<li><code>refused</code> or <code>reset</code>: something closed the connection.</li>
-<li><code>other</code>: none of the above; the line also names the error's type.</li>
+<li><code class="code-short">dns</code>: this Mac could not look up the address - check the network or VPN.</li>
+<li><code class="code-short">timeout</code>: the request got no answer in time.</li>
+<li><code class="code-short">tls</code>: the secure connection was refused or intercepted - a proxy or VPN is the usual cause.</li>
+<li><code class="code-short">refused</code> or <code class="code-short">reset</code>: something closed the connection.</li>
+<li><code class="code-short">other</code>: none of the above; the line also names the error's type.</li>
 </ul>
 <p>The Service log on the Troubleshooting tab shows what the service has written since it last
 started. Its first line says when that was, which process it is and which version:
 <code>service run: started at 2026-11-20 09:49:50 (pid 25304, Blowhorn 2.11.1)</code>. Every line below it
 is from that run. <strong>Open log</strong> opens the whole file, which is never cleared, so it also holds
 earlier runs and versions, each beginning with its own start line.</p>
-<h2 id="a-separate-data-folder">A separate data folder</h2><p>A run that sets <code>BLOWHORN_USER_DATA_DIR</code> (a test, a packaged check, or a second
+<h2 id="a-separate-data-folder">A separate data folder</h2><p>A run that sets <code class="code-short">BLOWHORN_USER_DATA_DIR</code> (a test, a packaged check, or a second
 copy of the app's data) does not register, re-register, or remove the shared
 background service. Scheduling on this computer runs from the normal install.</p>
-<p>That run also leaves <code>~/.zshrc</code>, <code>~/.local/bin</code>, the app's open-at-login item,
-the <code>blowhorn://</code> link handler and the installed app in <code>/Applications</code> alone.
+<p>That run also leaves <code class="code-short">~/.zshrc</code>, <code class="code-short">~/.local/bin</code>, the app's open-at-login item,
+the <code class="code-short">blowhorn://</code> link handler and the installed app in <code class="code-short">/Applications</code> alone.
 It never reads the account you signed in with in your login Keychain, and it
 keeps its own sign-in and Google Chrome folders inside its data folder. Its menu bar
-icon reads <code>test</code>, and its tooltip says <code>Blowhorn (test)</code>.
+icon reads <code class="code-short">test</code>, and its tooltip says <code class="code-short">Blowhorn (test)</code>.
 It still reads the service's state, so Setup shows it, and when it quits it
 stops any Chrome it started on a throwaway folder under the system temp
 directory.</p>
-<p>The normal install registers the service only after it has written <code>engine.json</code>.
+<p>The normal install registers the service only after it has written <code class="code-short">engine.json</code>.
 Until that file exists, it waits and tries again quietly, so the service does
 not start, fail, and start again.</p>
 <h2 id="install-it-without-the-app">Install it without the app</h2><p>On a computer without the desktop app:</p>
@@ -862,19 +862,19 @@ not start, fail, and start again.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn service install</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A checkout installs its own service under the label <code>ai.blowhorn.service.dev</code>, so
-it never replaces the installed app's <code>ai.blowhorn.service</code>. The engine inside
-Blowhorn.app cannot install one: <code>service install</code> and <code>service update</code> stop with
+<p>A checkout installs its own service under the label <code class="code-short">ai.blowhorn.service.dev</code>, so
+it never replaces the installed app's <code class="code-short">ai.blowhorn.service</code>. The engine inside
+Blowhorn.app cannot install one: <code class="code-short">service install</code> and <code class="code-short">service update</code> stop with
 one line that names the fix, Open Blowhorn, then This computer, then Register the
-service. A file-installed <code>ai.blowhorn.service</code> that a checkout wrote before this
-label existed shows as legacy in <code>service status</code>; <code>service update</code> moves it to
-<code>ai.blowhorn.service.dev</code>.</p>
-<p><code>service test</code> validates the schedule and previews a pass the way the service
-would run it. <code>service stop</code> drains the pass in flight before it stops; the
-definition stays, and <code>service start</code> loads it again. <code>service update</code> brings
+service. A file-installed <code class="code-short">ai.blowhorn.service</code> that a checkout wrote before this
+label existed shows as legacy in <code class="code-short">service status</code>; <code class="code-short">service update</code> moves it to
+<code class="code-short">ai.blowhorn.service.dev</code>.</p>
+<p><code class="code-short">service test</code> validates the schedule and previews a pass the way the service
+would run it. <code class="code-short">service stop</code> drains the pass in flight before it stops; the
+definition stays, and <code class="code-short">service start</code> loads it again. <code class="code-short">service update</code> brings
 a file-installed definition up to date with the checkout, and only reloads
 when it differs.</p>
-<p>Every verb takes <code>--dry-run</code> to print what it would do, and <code>--json</code> for the
+<p>Every verb takes <code class="code-short">--dry-run</code> to print what it would do, and <code class="code-short">--json</code> for the
 shape the app reads.</p>
 <h2 id="cancel-a-pass-in-flight">Cancel a pass in flight</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">

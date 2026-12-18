@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -742,7 +742,7 @@ profile belongs to on this computer. Every run that drives a browser reads
 the mapping first and refuses a profile without one, so mapping is the
 one-time setup every browser run depends on.</p>
 <p>Map a Chrome profile set aside for Blowhorn, not the one you browse in.
-The desktop app does not offer Chrome's main profile (<code>Default</code>) for a new
+The desktop app does not offer Chrome's main profile (<code class="code-short">Default</code>) for a new
 mapping; a mapping an earlier setup made to it keeps working. Why is in
 <a href="/docs/explanation/your-own-chrome/#a-chrome-profile-of-its-own">Why Blowhorn uses your own browser</a>.</p>
 <p>A mapping is identity, never permission: it does not make a profile
@@ -805,12 +805,12 @@ can't list your organization's members, the card says so and offers only
 <strong>Nobody, a brand</strong> until you choose <strong>Discover</strong>; if it can't list your
 profiles, the step says so above the cards, so check again before you
 create one rather than make a second profile for the same person. An
-existing profile is named by its id. A <code>chrome confirm</code> document that still
-carries the old <code>email</code> or <code>subject</code> keys is refused by name: name the
-person with <code>userId</code>. Confirm then stores the credentials in your
+existing profile is named by its id. A <code class="code-short">chrome confirm</code> document that still
+carries the old <code class="code-short">email</code> or <code class="code-short">subject</code> keys is refused by name: name the
+person with <code class="code-short">userId</code>. Confirm then stores the credentials in your
 account, records a confirmed Chrome session for LinkedIn and Hacker News
 when you're signed in there, writes the mapping with the same checks as
-<code>blowhorn chrome map</code>, and links each account it found to the profile in
+<code class="code-short">blowhorn chrome map</code>, and links each account it found to the profile in
 your account, named for its username. A LinkedIn sign-in with no saved
 username is not linked here; the session check can link it later. The profile's
 handles come from those accounts. A Chrome profile you mark not in use is recorded
@@ -863,23 +863,23 @@ as well as post.</p>
 <p>Where Blowhorn can make the Bluesky app password itself, from your bsky.app
 sign-in in that Chrome profile, the row says what turning it on allows
 instead of asking for one, and Confirm makes it, named
-<code>Blowhorn &lt;profile&gt;</code>. If it can't (bsky.app is signed in as another
+<code class="code-short">Blowhorn &lt;profile&gt;</code>. If it can't (bsky.app is signed in as another
 account, or with an app password, or its sign-in needs a fresh visit), the
 row says why and Bluesky is left as it was; paste an app password there,
 or turn Bluesky off, and Confirm again. This works the same in setup and in
 Profiles.</p>
-<p>The survey behind the step is <code>blowhorn chrome discover</code>, and the apply is
-<code>blowhorn chrome confirm</code>, which reads the confirmed assignments as JSON
+<p>The survey behind the step is <code class="code-short">blowhorn chrome discover</code>, and the apply is
+<code class="code-short">blowhorn chrome confirm</code>, which reads the confirmed assignments as JSON
 on stdin - so a GitHub token or Bluesky app password typed on the step
 reaches neither the command line nor the log. Discovery reads only the
 allowlisted identity fields named in the
 <a href="/docs/reference/chrome/#what-it-reads-and-what-it-never-reads">Chrome reference</a>:
 never a saved password, never a cookie's value except GitHub's
-<code>dotcom_user</code>, and never your history. The social links on a person's
+<code class="code-short">dotcom_user</code>, and never your history. The social links on a person's
 Blowhorn account may be shown on the step for recognition; they are never
 treated as permission to post.</p>
 <h2 id="before-you-start">Before you start</h2><ul>
-<li>Your account is reachable from this computer: <code>blowhorn store</code> says so. The
+<li>Your account is reachable from this computer: <code class="code-short">blowhorn store</code> says so. The
 mapping is kept on this computer for the Blowhorn account you are signed in
 to and the organization you have selected, keyed by this computer's
 hostname, so it is the same on every terminal and in the desktop app on this
@@ -887,9 +887,9 @@ computer, does not follow you to another computer, and is never seen or
 changed by another Blowhorn account signed in here or in your other
 organizations. After <code>blowhorn auth switch-organization</code>, map the profiles
 of the organization you switched to.</li>
-<li>The Blowhorn profile is in your account's profiles. <code>blowhorn chrome suggest</code> lists every profile your account knows; a name missing there cannot
+<li>The Blowhorn profile is in your account's profiles. <code class="code-short">blowhorn chrome suggest</code> lists every profile your account knows; a name missing there cannot
 be mapped.</li>
-<li>Chrome's profile list is readable: <code>blowhorn chrome profiles</code> lists it.
+<li>Chrome's profile list is readable: <code class="code-short">blowhorn chrome profiles</code> lists it.
 Chrome does not have to be running.</li>
 </ul>
 <h2 id="see-what-chrome-has">See what Chrome has</h2><figure class="term term-prompt" data-lang="bash">
@@ -920,7 +920,7 @@ Chrome does not have to be running.</li>
 </figure>
 <p>The <strong>directory</strong> column is the name a mapping records, exactly as printed.
 Chrome silently creates a new, empty profile for any directory name it does
-not know, so <code>blowhorn chrome map</code> refuses a directory that is not in this
+not know, so <code class="code-short">blowhorn chrome map</code> refuses a directory that is not in this
 list rather than recording it.</p>
 <p>A mapping whose directory Chrome no longer lists - after you switch Chrome
 data directories, or delete a Chrome profile - is named after the list as a
@@ -928,7 +928,7 @@ stale mapping, with the profile and platforms it belongs to and the exact
 <code>blowhorn chrome unmap &lt;profile&gt; &quot;&lt;directory&gt;&quot;</code> command that removes it.
 Nothing is removed silently: a run that would use a stale mapping refuses by
 name, names the mappings that still hold, and gives that unmap command, so
-clearing one stale mapping never needs <code>--replace</code> and never drops the
+clearing one stale mapping never needs <code class="code-short">--replace</code> and never drops the
 mappings that still hold.</p>
 <h2 id="let-blowhorn-propose-a-mapping">Let Blowhorn propose a mapping</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -960,9 +960,9 @@ mappings that still hold.</p>
 </figure>
 <p>A row is proposed when exactly one Chrome profile's display name matches
 the Blowhorn profile's name (case and punctuation ignored). Two matches are
-named as ambiguous and nothing is proposed; no match is <code>none</code>; a profile
+named as ambiguous and nothing is proposed; no match is <code class="code-short">none</code>; a profile
 that already has a mapping keeps it and says so. The command applies
-nothing. Copy the <code>blowhorn chrome map</code> line for each row you agree with.</p>
+nothing. Copy the <code class="code-short">blowhorn chrome map</code> line for each row you agree with.</p>
 <p>When you have mapped profiles on another computer, the proposal is followed
 by what that computer reported, read-only:</p>
 <figure class="term term-output" data-lang="text">
@@ -976,7 +976,7 @@ by what that computer reported, read-only:</p>
 </span></span><span class="line"><span class="cl">to map one on this computer once you have checked it is the same person:
 </span></span><span class="line"><span class="cl">  blowhorn chrome map &#39;ada&#39; &#39;Profile 2&#39;</span></span></code></pre></div></div>
 </figure>
-<p>The <code>chrome map</code> line names a Chrome profile on this computer that has the same
+<p>The <code class="code-short">chrome map</code> line names a Chrome profile on this computer that has the same
 name as the one on the other computer. Check it is the same person's Chrome
 profile before you run it: nothing is mapped until you do.</p>
 <h2 id="map-a-profile">Map a profile</h2><figure class="term term-prompt" data-lang="bash">
@@ -1001,7 +1001,7 @@ profile before you run it: nothing is mapped until you do.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">mapped profile ada to chrome profile &#39;Profile 2&#39; &#39;Ada&#39; (ada@example.com) on studio</span></span></code></pre></div></div>
 </figure>
 <p>The command checks three things and refuses with one sentence and exit 1
-when any fails: the Blowhorn profile is in your account's profiles (<code>all</code> is
+when any fails: the Blowhorn profile is in your account's profiles (<code class="code-short">all</code> is
 every profile, not one, so map each profile by name), Chrome has that
 directory, and the directory is not already mapped to another Blowhorn
 profile on this computer. Then it records the display name and signed-in
@@ -1016,23 +1016,23 @@ pairing page in that Chrome profile and prints:</p>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">opened the pairing page in chrome profile &#39;Profile 2&#39;; once paired it offers the Blowhorn side panel, and then runs for profile ada are checked against that chrome profile</span></span></code></pre></div></div>
 </figure>
-<p>Once the profile is paired the page offers to open the Blowhorn side panel in that window. From then on a run for <code>ada</code>
+<p>Once the profile is paired the page offers to open the Blowhorn side panel in that window. From then on a run for <code class="code-short">ada</code>
 refuses before it does anything if Chrome is on another profile. When the page
 could not be opened, the command says why and what to run once Chrome is open
 on that profile. See <a href="/docs/reference/chrome/#pairing">Pairing</a>.</p>
-<p>Quote a directory name that contains a space. Add <code>--dry-run</code> to run the
-checks and record nothing (and open no pairing page); add <code>--json</code> for the
+<p>Quote a directory name that contains a space. Add <code class="code-short">--dry-run</code> to run the
+checks and record nothing (and open no pairing page); add <code class="code-short">--json</code> for the
 recorded activity and the pairing result as JSON.</p>
 <p>The mapping is also sent to your Blowhorn account, so a sign-in on this
 computer gets it back if the mapping file is lost, and your other computers
 can see it. Only the Chrome profiles you map are sent, with or without a
 sign-in in them. When your account cannot be reached, the mapping is still
-made, one <code>Blowhorn:</code> line says it was not sent, and the next change or
+made, one <code class="code-short">Blowhorn:</code> line says it was not sent, and the next change or
 sign-in sends it. See
 <a href="/docs/reference/chrome-profile-mappings/">Chrome profile mappings in your account</a>.</p>
 <p>A profile can have more than one Chrome profile on a computer, for example
 Work and Personal signed in to different accounts. Mapping another directory
-adds it; <code>--replace</code> makes the new one the profile's only mapping. Mapping a
+adds it; <code class="code-short">--replace</code> makes the new one the profile's only mapping. Mapping a
 directory the profile already has refreshes the recorded name and account,
 which is how you confirm a profile after Chrome's name or account changed.</p>
 <p>With more than one, say which Chrome profile each platform uses:</p>
@@ -1050,12 +1050,12 @@ which is how you confirm a profile after Chrome's name or account changed.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome map ada <span class="s1">&#39;Profile 7&#39;</span> --for linkedin,slack  <span class="c1"># Work: LinkedIn and Slack</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>A run uses the Chrome profile mapped <code>--for</code> its platform; else the only one;
-else the one mapped with no <code>--for</code> (or <code>--default</code>). Otherwise it stops and
-names the command that chooses one. Naming a platform with <code>--for</code> moves it
-off the profile's other mappings on that computer, and <code>--for</code> replaces
+<p>A run uses the Chrome profile mapped <code class="code-short">--for</code> its platform; else the only one;
+else the one mapped with no <code class="code-short">--for</code> (or <code class="code-short">--default</code>). Otherwise it stops and
+names the command that chooses one. Naming a platform with <code class="code-short">--for</code> moves it
+off the profile's other mappings on that computer, and <code class="code-short">--for</code> replaces
 the list: a platform the directory had and the new list leaves out is no longer
-chosen for it, which <code>chrome map</code> and its <code>--dry-run</code> name. A
+chosen for it, which <code class="code-short">chrome map</code> and its <code class="code-short">--dry-run</code> name. A
 directory still held by a profile you have since deleted is released the
 moment you map another profile to it; the command says so.</p>
 <h2 id="check-the-mappings">Check the mappings</h2><figure class="term term-prompt" data-lang="bash">
@@ -1096,37 +1096,37 @@ identity no longer holds, why:</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>Profile 2</code></span></td>
+      <td><span class="table-key"><code class="code-short">Profile 2</code></span></td>
       <td class="table-desc">mapped, and the name and account Chrome shows still match the ones recorded</td>
       <td class="table-desc">nothing</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>Profile 5 (drift)</code></span></td>
+      <td><span class="table-key"><code class="code-short">Profile 5 (drift)</code></span></td>
       <td class="table-desc">Chrome now shows a different display name or signed-in account for that directory</td>
       <td class="table-desc">check the profile in Chrome, then <code>blowhorn chrome map grace 'Profile 5'</code> to confirm the new identity</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>Profile 5 (missing)</code></span></td>
+      <td><span class="table-key"><code class="code-short">Profile 5 (missing)</code></span></td>
       <td class="table-desc">Chrome no longer has that directory</td>
-      <td class="table-desc"><code>blowhorn chrome profiles</code> names it as a stale mapping with its exact <code>blowhorn chrome unmap</code> command; remove it, or map the profile to a directory Chrome still lists</td>
+      <td class="table-desc"><code class="code-short">blowhorn chrome profiles</code> names it as a stale mapping with its exact <code class="code-short">blowhorn chrome unmap</code> command; remove it, or map the profile to a directory Chrome still lists</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>Profile 5 (unknown)</code></span></td>
+      <td><span class="table-key"><code class="code-short">Profile 5 (unknown)</code></span></td>
       <td class="table-desc">Chrome's profile list could not be read, so the identity cannot be checked</td>
-      <td class="table-desc"><code>blowhorn chrome status</code>, then fix what it names</td>
+      <td class="table-desc"><code class="code-short">blowhorn chrome status</code>, then fix what it names</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>-</code></span></td>
+      <td><span class="table-key"><code class="code-short">-</code></span></td>
       <td class="table-desc">no mapping on this computer</td>
       <td class="table-desc"><code>blowhorn chrome map &lt;profile&gt; &lt;directory&gt;</code></td>
     </tr>
   </tbody>
 </table>
 </div>
-<p><code>blowhorn chrome profiles</code> shows the same thing from Chrome's side, in its
-<code>mapped to</code> column. A profile whose mapping does not hold is refused by
-name: <code>ERROR</code> and a non-zero exit when you named the profile, one
-<code>WARNING</code> line and the walk continues when <code>--profile all</code> reached it.
+<p><code class="code-short">blowhorn chrome profiles</code> shows the same thing from Chrome's side, in its
+<code class="code-short">mapped to</code> column. A profile whose mapping does not hold is refused by
+name: <code class="code-short">ERROR</code> and a non-zero exit when you named the profile, one
+<code class="code-short">WARNING</code> line and the walk continues when <code class="code-short">--profile all</code> reached it.
 Nothing falls back to another profile or to a Blowhorn-owned folder.</p>
 <h2 id="when-an-account-moves-to-another-chrome-profile">When an account moves to another Chrome profile</h2><p>It is easy to sign out of a platform in one Chrome profile and sign in again in
 another without noticing that Blowhorn is mapped to the first. Before an
@@ -1151,7 +1151,7 @@ message says what your other Chrome profiles show:</p>
     <tr>
       <td><span class="table-key">the account appears to have moved to a profile</span></td>
       <td class="table-desc">that Chrome profile is signed in to the platform, and the only sign-in it has saved for it is this account's</td>
-      <td class="table-desc">sign in again on the mapped profile, or run the <code>blowhorn chrome map</code> command the message gives</td>
+      <td class="table-desc">sign in again on the mapped profile, or run the <code class="code-short">blowhorn chrome map</code> command the message gives</td>
     </tr>
     <tr>
       <td><span class="table-key">a sign-in for this account is saved in a profile</span></td>
@@ -1182,8 +1182,8 @@ message says what your other Chrome profiles show:</p>
 </table>
 </div>
 <p>Blowhorn never changes a mapping on its own. This check applies when Blowhorn
-drives your Chrome through the extension or attaches to it (the <code>cdp</code> launch
-mode, or <code>auto</code> when Chrome is ready). A <code>persistent</code> run uses Blowhorn's own
+drives your Chrome through the extension or attaches to it (the <code class="code-short">cdp</code> launch
+mode, or <code class="code-short">auto</code> when Chrome is ready). A <code class="code-short">persistent</code> run uses Blowhorn's own
 Chrome folders, so it does not look through your profiles.</p>
 <h2 id="remove-a-mapping">Remove a mapping</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1202,9 +1202,9 @@ Chrome folders, so it does not look through your profiles.</p>
 <p>Only your account's row goes. Nothing under Chrome's directory is touched, and
 the Chrome profile keeps its sessions. Your Blowhorn account learns of the
 removal too, so a later sign-in does not bring the mapping back.</p>
-<h2 id="get-your-mappings-back-on-this-computer">Get your mappings back on this computer</h2><p>Sign in again (<code>blowhorn auth login</code>). When the mapping file on this computer
+<h2 id="get-your-mappings-back-on-this-computer">Get your mappings back on this computer</h2><p>Sign in again (<code class="code-short">blowhorn auth login</code>). When the mapping file on this computer
 is gone, the sign-in rebuilds this computer's own mappings from your Blowhorn
-account and prints one <code>Blowhorn:</code> line saying how many. A mapping whose Chrome
+account and prints one <code class="code-short">Blowhorn:</code> line saying how many. A mapping whose Chrome
 profile is gone or renamed on this computer is named and not rebuilt; map it
 again. Mappings from your other computers are never copied here.</p>
 <h2 id="the-chrome-extension-in-that-profile">The Chrome extension in that profile</h2><p>A mapping does not install the Chrome extension. Chrome keeps an extension
@@ -1212,15 +1212,15 @@ per Chrome profile, and the Blowhorn extension drives only the profile it
 is installed in, so install it in every Chrome profile you post from.
 Install it before you map, or map again afterward, so the pairing page has an
 extension to land in.</p>
-<h2 id="when-your-account-cannot-be-reached">When your account cannot be reached</h2><p><code>chrome profiles</code>, <code>chrome map</code>, <code>chrome unmap</code>, <code>chrome suggest</code>,
-<code>chrome discover</code>, <code>chrome confirm</code>, <code>chrome open-profile</code> and
-<code>profile status --chrome</code> each read your account, so each ends with your account's one named sentence and exit 3 when it is unreachable, even when
+<h2 id="when-your-account-cannot-be-reached">When your account cannot be reached</h2><p><code class="code-short">chrome profiles</code>, <code class="code-short">chrome map</code>, <code class="code-short">chrome unmap</code>, <code class="code-short">chrome suggest</code>,
+<code class="code-short">chrome discover</code>, <code class="code-short">chrome confirm</code>, <code class="code-short">chrome open-profile</code> and
+<code class="code-short">profile status --chrome</code> each read your account, so each ends with your account's one named sentence and exit 3 when it is unreachable, even when
 Chrome's profile list cannot be read either, because your account is asked
-first. <code>chrome status</code> never opens your account.</p>
+first. <code class="code-short">chrome status</code> never opens your account.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/platform-accounts/">Sign a profile in to each platform</a> - after the
 mapping, the sessions and credentials each platform needs.</li>
-<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code>chrome</code> command
+<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code class="code-short">chrome</code> command
 and JSON shape.</li>
 <li><a href="/docs/explanation/eligibility/">Eligibility</a> - why a mapping alone
 lets a profile post nowhere.</li>

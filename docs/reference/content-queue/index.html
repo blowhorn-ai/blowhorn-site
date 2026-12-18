@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -734,7 +734,7 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>The queue is the set of content activities <code>blowhorn post</code> publishes. Each
+</details><p>The queue is the set of content activities <code class="code-short">blowhorn post</code> publishes. Each
 activity is one message; each run publishes the activities that are still owed to
 the profiles in scope. Columns may arrive in any order, and extra
 columns beside them are preserved on write.</p>
@@ -751,7 +751,7 @@ columns beside them are preserved on write.</p>
   <tbody>
     <tr>
       <td><span class="table-key">Platform</span></td>
-      <td class="table-desc">Where the activity goes: <code>linkedin</code>, <code>x</code>, <code>reddit</code>, <code>hn</code>, <code>slack</code>, <code>bluesky</code>, <code>github</code>, or <code>youtube</code> (<code>twitter</code> reads as <code>x</code>, <code>bsky</code> as <code>bluesky</code>; <code>Venue</code> is the old spelling)</td>
+      <td class="table-desc">Where the activity goes: <code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">reddit</code>, <code class="code-short">hn</code>, <code class="code-short">slack</code>, <code class="code-short">bluesky</code>, <code class="code-short">github</code>, or <code class="code-short">youtube</code> (<code class="code-short">twitter</code> reads as <code class="code-short">x</code>, <code class="code-short">bsky</code> as <code class="code-short">bluesky</code>; <code class="code-short">Venue</code> is the old spelling)</td>
       <td>Every run, as the platform gate</td>
     </tr>
     <tr>
@@ -761,7 +761,7 @@ columns beside them are preserved on write.</p>
     </tr>
     <tr>
       <td><span class="table-key">Destination</span></td>
-      <td class="table-desc">Where on the platform: a subreddit as <code>r/&lt;name&gt;</code> for Reddit; the channel, person, or thread for Slack's &quot;Amplify&quot; use</td>
+      <td class="table-desc">Where on the platform: a subreddit as <code class="code-short">r/&lt;name&gt;</code> for Reddit; the channel, person, or thread for Slack's &quot;Amplify&quot; use</td>
       <td>Reddit, Slack</td>
     </tr>
     <tr>
@@ -781,12 +781,12 @@ columns beside them are preserved on write.</p>
     </tr>
     <tr>
       <td><span class="table-key">Approved?</span></td>
-      <td class="table-desc"><code>yes</code> or <code>true</code> selects the activity; anything else leaves it out</td>
-      <td><code>get_posts_to_process</code></td>
+      <td class="table-desc"><code class="code-short">yes</code> or <code class="code-short">true</code> selects the activity; anything else leaves it out</td>
+      <td><code class="code-short">get_posts_to_process</code></td>
     </tr>
     <tr>
       <td><span class="table-key">Approved by</span></td>
-      <td class="table-desc">Who approved the activity and when, as <code>&lt;who&gt; at &lt;when&gt;</code>; empty until then. Written by <code>blowhorn content approve</code> alone - a payload naming it is refused</td>
+      <td class="table-desc">Who approved the activity and when, as <code>&lt;who&gt; at &lt;when&gt;</code>; empty until then. Written by <code class="code-short">blowhorn content approve</code> alone - a payload naming it is refused</td>
       <td>The approval record</td>
     </tr>
     <tr>
@@ -827,21 +827,21 @@ columns beside them are preserved on write.</p>
     <tr>
       <td><span class="table-key">Comment on</span></td>
       <td class="table-desc">Address to comment on instead of publishing: a LinkedIn, Reddit, or Bluesky post or comment address with a Message Text</td>
-      <td><code>post</code> and <code>comment</code></td>
+      <td><code class="code-short">post</code> and <code class="code-short">comment</code></td>
     </tr>
   </tbody>
 </table>
 </div>
-<p>An activity can also carry media assets (<code>mediaAssetIds</code>): files uploaded
+<p>An activity can also carry media assets (<code class="code-short">mediaAssetIds</code>): files uploaded
 to your account, by an AI app or another client, instead of a link. When it
 does, the assets win: see <a href="/docs/reference/content-queue/#media-assets-on-a-post">Media assets on a post</a>.</p>
 <p>An activity with &quot;Comment on&quot; set can only ever be a comment. An activity with an
 &quot;Amplify&quot; GitHub target can only ever be reactions. Timestamps in
-content values read <code>%Y-%m-%d %H:%M:%S</code>.</p>
+content values read <code class="code-short">%Y-%m-%d %H:%M:%S</code>.</p>
 <h2 id="media-assets-on-a-post">Media assets on a post</h2><p>An activity that names media assets posts those files, not its links.</p>
 <ul>
-<li><strong>Precedence.</strong> When <code>mediaAssetIds</code> names any asset, <code>Image URL</code>,
-<code>Video URL</code> and <code>GDrive Link</code> are not used for that post, and the run
+<li><strong>Precedence.</strong> When <code class="code-short">mediaAssetIds</code> names any asset, <code class="code-short">Image URL</code>,
+<code class="code-short">Video URL</code> and <code class="code-short">GDrive Link</code> are not used for that post, and the run
 says so. The stored activity is not changed.</li>
 <li><strong>When.</strong> Each asset is read and downloaded just before the activity is
 posted, a dry run included, through a download address that lasts
@@ -869,27 +869,27 @@ alone. The run prints <code>Activity &lt;n&gt; cannot post its media: &lt;reason
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>media_asset_count</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_count</code></span></td>
       <td class="table-desc">More files than one post on the platform takes (or any file where it takes none)</td>
       <td>Name one asset, or post to a platform that takes media</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_missing</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_missing</code></span></td>
       <td class="table-desc">No asset of the organization has the id (deleted)</td>
       <td>Upload the file again and update the activity</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_not_ready</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_not_ready</code></span></td>
       <td class="table-desc">The upload was never completed</td>
       <td>Complete the upload, then run again</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_rejected</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_rejected</code></span></td>
       <td class="table-desc">The upload did not match its declared size, type or checksum</td>
       <td>Upload the file again</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_expired</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_expired</code></span></td>
       <td class="table-desc">The asset's retention ended</td>
       <td>Upload the file again</td>
     </tr>
@@ -899,17 +899,17 @@ alone. The run prints <code>Activity &lt;n&gt; cannot post its media: &lt;reason
       <td>Upload a type the platform takes</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_too_large</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_too_large</code></span></td>
       <td class="table-desc">Larger than the platform's recorded limit or Blowhorn's own cap (25 MiB for an image, 1 GiB for a video)</td>
       <td>Upload a smaller file</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_mismatch</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_mismatch</code></span></td>
       <td class="table-desc">The downloaded file is not the one uploaded</td>
       <td>Upload the file again</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>media_asset_unavailable</code></span></td>
+      <td><span class="table-key"><code class="code-short">media_asset_unavailable</code></span></td>
       <td class="table-desc">Your account or the file's storage did not answer, the download was refused because the asset stopped being ready, or the download grant was malformed</td>
       <td>Run again later; if it repeats, check the asset's status</td>
     </tr>
@@ -932,17 +932,17 @@ the <a href="/docs/reference/platforms/youtube/">YouTube page</a>.</p>
   <tbody>
     <tr>
       <td><span class="table-key">Visibility</span></td>
-      <td class="table-desc"><code>private</code>, <code>unlisted</code>, or <code>public</code></td>
-      <td><code>private</code></td>
+      <td class="table-desc"><code class="code-short">private</code>, <code class="code-short">unlisted</code>, or <code class="code-short">public</code></td>
+      <td><code class="code-short">private</code></td>
     </tr>
     <tr>
       <td><span class="table-key">Short</span></td>
-      <td class="table-desc"><code>yes</code> or <code>no</code> (JSON <code>true</code> and <code>false</code> are written as <code>yes</code> and <code>no</code>; the string <code>&quot;true&quot;</code> is refused)</td>
+      <td class="table-desc"><code class="code-short">yes</code> or <code class="code-short">no</code> (JSON <code class="code-short">true</code> and <code class="code-short">false</code> are written as <code class="code-short">yes</code> and <code class="code-short">no</code>; the string <code class="code-short">&quot;true&quot;</code> is refused)</td>
       <td>Not a Short</td>
     </tr>
     <tr>
       <td><span class="table-key">Community</span></td>
-      <td class="table-desc"><code>yes</code> or <code>no</code>: <code>yes</code> makes the activity a post on the channel's Posts tab instead of an upload</td>
+      <td class="table-desc"><code class="code-short">yes</code> or <code class="code-short">no</code>: <code class="code-short">yes</code> makes the activity a post on the channel's Posts tab instead of an upload</td>
       <td>An upload</td>
     </tr>
   </tbody>
@@ -950,8 +950,8 @@ the <a href="/docs/reference/platforms/youtube/">YouTube page</a>.</p>
 </div>
 <p>A payload may spell a setting's name in any case. A setting shows in an
 activity's values only once it's set; clearing it to blank removes it. A
-value that is not in the table is refused, for example <code>Visibility</code> set
-to <code>members</code>.</p>
+value that is not in the table is refused, for example <code class="code-short">Visibility</code> set
+to <code class="code-short">members</code>.</p>
 <p>These settings are rejected on a non-YouTube activity. This payload is
 refused:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -968,20 +968,20 @@ refused:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The refusal names the setting: <code>Visibility is a YouTube setting; a LinkedIn activity does not take it (leave it blank)</code>. The same sentence
-is used for <code>Short</code> and <code>Community</code>, and for any other non-YouTube
+is used for <code class="code-short">Short</code> and <code class="code-short">Community</code>, and for any other non-YouTube
 platform.</p>
-<h2 id="approval">Approval</h2><p><code>Approved?</code> is the gate, and <code>draft</code> is what an unapproved activity reads
-as. Whoever writes an activity sets its <code>Approved?</code>, except on a plan that
+<h2 id="approval">Approval</h2><p><code class="code-short">Approved?</code> is the gate, and <code class="code-short">draft</code> is what an unapproved activity reads
+as. Whoever writes an activity sets its <code class="code-short">Approved?</code>, except on a plan that
 includes approval before publishing (a Team plan feature no plan includes
 yet). There, an account that does not hold the Decide Content Item
-Approvals permission has its activities stored with <code>Approved?</code> unset,
+Approvals permission has its activities stored with <code class="code-short">Approved?</code> unset,
 whatever the payload asked (see <a href="/docs/reference/configuration/#approval-before-publishing">Approval before
 publishing</a>). A held activity
 waits like any other draft. A run never picks it up:
-<code>get_posts_to_process</code> reads <code>yes</code> and <code>true</code> as approved and everything
-else - <code>no</code>, blank, anything - as not approved.</p>
-<p><code>blowhorn content approve &lt;activity&gt;</code> sets <code>Approved?</code> and writes the
-<code>Approved by</code> record. The desktop app's Content screen runs the same
+<code class="code-short">get_posts_to_process</code> reads <code class="code-short">yes</code> and <code class="code-short">true</code> as approved and everything
+else - <code class="code-short">no</code>, blank, anything - as not approved.</p>
+<p><code>blowhorn content approve &lt;activity&gt;</code> sets <code class="code-short">Approved?</code> and writes the
+<code class="code-short">Approved by</code> record. The desktop app's Content screen runs the same
 verb from the approve control beside a waiting activity, so the record is
 the same either way. The record names the approver's signed-in
 identity from the cloud session cache when there is one, else the local
@@ -995,15 +995,15 @@ is refused. On a plan that includes approval before publishing, so is an
 account that does not hold the permission.</p>
 <h3 id="two-gates">Two gates</h3><p>An activity is posted only when both of these say yes:</p>
 <ol>
-<li><strong>Marked ready.</strong> Its <code>Approved?</code> is <code>yes</code> (what <code>content approve</code> and
-the approve control set). An activity that is not is a <code>draft</code>.</li>
+<li><strong>Marked ready.</strong> Its <code class="code-short">Approved?</code> is <code class="code-short">yes</code> (what <code class="code-short">content approve</code> and
+the approve control set). An activity that is not is a <code class="code-short">draft</code>.</li>
 <li><strong>Not held for approval.</strong> Your Blowhorn account holds an activity for
 approval when it was written under a policy that requires approval -
 for example, a write by anyone without the Decide Content Item
 Approvals permission, an AI app included, when your plan includes
 approval before publishing. Until someone with the right to decide approves it (in the
 desktop app's <strong>Held for approval</strong> list, or with <code>blowhorn approvals approve</code>; see <a href="/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a>),
-a marked-ready activity reads as <code>held</code> and no run picks it up.
+a marked-ready activity reads as <code class="code-short">held</code> and no run picks it up.
 Approving lifts the hold only: a draft stays a draft. An
 activity your account never held, and any activity read from an
 account that does not report holds, is held by nothing.</li>
@@ -1011,8 +1011,8 @@ account that does not report holds, is held by nothing.</li>
 <p>Activities you write yourself, on this computer or in the desktop app, are
 never held by this second gate unless your account holds them: a draft
 stays a draft and a marked-ready activity posts on its schedule, as before.
-The <code>Approved?</code> column always shows the first gate; it never reads the
-account's hold. A run's own write-back (<code>Date Promoted</code>, <code>Promotion Link</code>)
+The <code class="code-short">Approved?</code> column always shows the first gate; it never reads the
+account's hold. A run's own write-back (<code class="code-short">Date Promoted</code>, <code class="code-short">Promotion Link</code>)
 sends the activity back exactly as stored with only those values changed.</p>
 <h2 id="activity-states">Activity states</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -1046,7 +1046,7 @@ sends the activity back exactly as stored with only those values changed.</p>
     </tr>
     <tr>
       <td><span class="table-key">draft</span></td>
-      <td class="table-desc">Not marked ready: <code>Approved?</code> is not <code>yes</code></td>
+      <td class="table-desc">Not marked ready: <code class="code-short">Approved?</code> is not <code class="code-short">yes</code></td>
     </tr>
     <tr>
       <td><span class="table-key">held</span></td>
@@ -1054,7 +1054,7 @@ sends the activity back exactly as stored with only those values changed.</p>
     </tr>
     <tr>
       <td><span class="table-key">invalid</span></td>
-      <td class="table-desc">Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code>content list --json</code> gives the reason in its <code>problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content save --activity N</code> and a good time, or delete it; <code>content approve</code> refuses it until then</td>
+      <td class="table-desc">Refused: an unresolvable profile, a blank profile, an unparseable date, an overlong HN title. A stored &quot;Promote On&quot; that cannot be read as a time makes only that activity invalid - <code class="code-short">content list --json</code> gives the reason in its <code class="code-short">problem</code> and the rest of the queue is read and posted as usual. Fix it with <code>content save --activity N</code> and a good time, or delete it; <code class="code-short">content approve</code> refuses it until then</td>
     </tr>
     <tr>
       <td><span class="table-key">unsupported</span></td>
@@ -1065,8 +1065,8 @@ sends the activity back exactly as stored with only those values changed.</p>
 </div>
 <p>Clearing an unread activity's &quot;Date Promoted&quot; tries the activity again. Neither a
 retry nor a drop is a run's to decide: the run records, you decide.</p>
-<h2 id="threads">Threads</h2><p>Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a <code>thread · N</code> line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See <a href="/docs/reference/content-item-contract/">Content item contract</a>.</p>
-<p>A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held (&quot;held (waiting for its parent)&quot; in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (<code>--dry-run</code>) records no link, so it shows such a reply held even when its parent would post in the same run.</p>
+<h2 id="threads">Threads</h2><p>Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a <code class="code-short">thread · N</code> line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See <a href="/docs/reference/content-item-contract/">Content item contract</a>.</p>
+<p>A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held (&quot;held (waiting for its parent)&quot; in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (<code class="code-short">--dry-run</code>) records no link, so it shows such a reply held even when its parent would post in the same run.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/publish/manage-the-content-worksheet/">Manage the content queue</a> - add, edit, and approve activities.</li>
 <li><a href="/docs/how-to/publish/post-content/">Preview and publish queued posts</a> - the run that reads the activities.</li>

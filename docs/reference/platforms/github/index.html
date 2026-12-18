@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -726,19 +726,19 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on GitHub through GitHub's API, never the browser, with the <code>GH_TOKEN</code> in your account.</p>
-<p>Follows accounts with <code>blowhorn follow</code> and lists an audience with
+</details><p>Blowhorn works on GitHub through GitHub's API, never the browser, with the <code class="code-short">GH_TOKEN</code> in your account.</p>
+<p>Follows accounts with <code class="code-short">blowhorn follow</code> and lists an audience with
 <code>blowhorn source --platform github --repo</code>. Searches issues and pull
 requests with <code>blowhorn find --platform github</code>, read-only through
-GitHub's search API: <code>--repo</code>, <code>--type</code>, and <code>--state</code> narrow it, and
+GitHub's search API: <code class="code-short">--repo</code>, <code class="code-short">--type</code>, and <code class="code-short">--state</code> narrow it, and
 the other find filters translate to search qualifiers. See
 <a href="/docs/how-to/grow/find-on-github/">Find issues and pull requests on GitHub</a>.
-Under <code>post</code>, GitHub
+Under <code class="code-short">post</code>, GitHub
 amplifies only: it adds all five uplifting reactions (+1, laugh,
-hooray, heart, rocket) to the issue or pull request the <code>--amplify</code>
+hooray, heart, rocket) to the issue or pull request the <code class="code-short">--amplify</code>
 flag or the activity's &quot;Amplify&quot; column names, from every selected profile
 under its own token. Re-running adds none of them twice.</p>
-<p>One command group works differently: <code>blowhorn github</code> runs through
+<p>One command group works differently: <code class="code-short">blowhorn github</code> runs through
 GitHub's GraphQL API instead of the REST API, with no CLI to install
 and nothing vendored. Its squatter sweep
 (<code>blowhorn github squatters --repo owner/name</code>) finds assigned-but-stalled
@@ -747,7 +747,7 @@ final warning, then releases the assignment -- never reassigning to
 another person, never closing the issue. It runs with the store's
 GitHub token, never a second credential, and a token that is missing
 or unauthenticated is a hard error, never a silent fallback.
-A dry run is the default: without <code>--apply</code> nothing is
+A dry run is the default: without <code class="code-short">--apply</code> nothing is
 written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub assignments</a>.</p>
 <!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 <h2 id="limits">Limits</h2><p>No limits are recorded for GitHub.</p>

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,12 +732,12 @@
 </div>
 </details><p>React to an issue or pull request from every eligible profile.
 <code>blowhorn post --platform github</code> does exactly one thing: it adds the
-uplifting reaction set to the target, 👍 <code>+1</code>, 😄 <code>laugh</code>, 🎉 <code>hooray</code>,
-❤️ <code>heart</code>, 🚀 <code>rocket</code>, each under that profile's own <code>GH_TOKEN</code>. All
+uplifting reaction set to the target, 👍 <code class="code-short">+1</code>, 😄 <code class="code-short">laugh</code>, 🎉 <code class="code-short">hooray</code>,
+❤️ <code class="code-short">heart</code>, 🚀 <code class="code-short">rocket</code>, each under that profile's own <code class="code-short">GH_TOKEN</code>. All
 five, every time. It cannot publish a new post to GitHub, and it refuses
 rather than run with no target.</p>
 <p>No browser opens. GitHub runs over the REST API end to end.</p>
-<h2 id="before-the-first-run">Before the first run</h2><p>Store a token as the profile's <code>GH_TOKEN</code>:</p>
+<h2 id="before-the-first-run">Before the first run</h2><p>Store a token as the profile's <code class="code-short">GH_TOKEN</code>:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -751,7 +751,7 @@ rather than run with no target.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile <span class="nb">set</span> personal <span class="nv">GH_TOKEN</span><span class="o">=</span>&lt;token&gt;</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The token lands in the profile's GitHub credential in your account. A classic token needs the <code>repo</code> scope; a fine-grained
+<p>The token lands in the profile's GitHub credential in your account. A classic token needs the <code class="code-short">repo</code> scope; a fine-grained
 token needs read and write on <strong>Issues</strong>, and on <strong>Pull requests</strong> when
 the target is a PR. Then check the token without reacting to anything:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -793,8 +793,8 @@ the target is a PR. Then check the token without reacting to anything:</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform github --profile all --amplify <span class="s2">&#34;https://github.com/layer5io/layer5/issues/42&#34;</span> --dry-run</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h2 id="react-from-the-queue">React from the queue</h2><p>Set <code>Platform</code> to GitHub and <code>Amplify</code> to the issue or PR URL on an activity,
-then run with no <code>--amplify</code> at all:</p>
+<h2 id="react-from-the-queue">React from the queue</h2><p>Set <code class="code-short">Platform</code> to GitHub and <code class="code-short">Amplify</code> to the issue or PR URL on an activity,
+then run with no <code class="code-short">--amplify</code> at all:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -808,20 +808,20 @@ then run with no <code>--amplify</code> at all:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --platform github --profile personal</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>With the flag, the flag wins over the activity. An activity whose <code>Amplify</code> value is
+<p>With the flag, the flag wins over the activity. An activity whose <code class="code-short">Amplify</code> value is
 empty or is not an issue or PR URL is skipped with a per-activity error, and
 the run continues.</p>
-<h2 id="who-runs">Who runs</h2><p><code>--profile all</code> expands to every profile that holds a <code>GH_TOKEN</code>; a
+<h2 id="who-runs">Who runs</h2><p><code class="code-short">--profile all</code> expands to every profile that holds a <code class="code-short">GH_TOKEN</code>; a
 profile you name that holds none is reported and skipped, and the rest
-run. Naming profiles explicitly makes <code>--exclude</code> inert, as everywhere
+run. Naming profiles explicitly makes <code class="code-short">--exclude</code> inert, as everywhere
 else. Reacting to your own issue or pull request is allowed: it is
-ordinary on GitHub, so leave that profile out with <code>--exclude</code> when you do
+ordinary on GitHub, so leave that profile out with <code class="code-short">--exclude</code> when you do
 not want it.</p>
-<h2 id="already-reacted-is-not-an-error">Already reacted is not an error</h2><p>GitHub answers <code>201</code> when it creates a reaction and <code>200</code> when the
+<h2 id="already-reacted-is-not-an-error">Already reacted is not an error</h2><p>GitHub answers <code class="code-short">201</code> when it creates a reaction and <code class="code-short">200</code> when the
 reaction was already there. A second run reports &quot;already amplified&quot; per
 reaction: not an error, and not a duplicate. A run that confirmed nothing
-exits non-zero; a <code>--dry-run</code> never fails for confirming nothing.</p>
-<h2 id="a-404-that-means-the-token-not-the-issue">A 404 that means the token, not the issue</h2><p>GitHub answers <code>404</code> rather than <code>403</code> for a token lacking the scope, so
+exits non-zero; a <code class="code-short">--dry-run</code> never fails for confirming nothing.</p>
+<h2 id="a-404-that-means-the-token-not-the-issue">A 404 that means the token, not the issue</h2><p>GitHub answers <code class="code-short">404</code> rather than <code class="code-short">403</code> for a token lacking the scope, so
 &quot;that issue is gone&quot; and &quot;your token cannot react&quot; look identical by
 status. Blowhorn reads the cause off the response's own scope headers and
 says which scope is missing and which command stores a reissued token,

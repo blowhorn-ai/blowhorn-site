@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -761,9 +761,9 @@ each is present, and removes nothing:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn uninstall --dry-run</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Each line carries one result, <code>would remove</code>, <code>not present</code>, <code>not checked</code>,
-<code>kept</code>, <code>not unregistered</code>, or <code>never touched</code> for the shared store, with the
-path. <code>not checked</code> means the item's state could not be read, with the reason;
+<p>Each line carries one result, <code class="code-short">would remove</code>, <code class="code-short">not present</code>, <code class="code-short">not checked</code>,
+<code class="code-short">kept</code>, <code class="code-short">not unregistered</code>, or <code class="code-short">never touched</code> for the shared store, with the
+path. <code class="code-short">not checked</code> means the item's state could not be read, with the reason;
 nothing is done to it, and it is never reported as absent.</p>
 <p>The dry run always shows the full list, even when the real run would refuse.
 Anything that would stop the real run (the app still open, unsynced run
@@ -782,53 +782,53 @@ so a script can tell. Resolve those, then run the real command.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn uninstall</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>The command removes, in order, reporting each item as <code>removed</code>, <code>not present</code>, <code>not unregistered</code> or <code>failed</code>:</p>
+<p>The command removes, in order, reporting each item as <code class="code-short">removed</code>, <code class="code-short">not present</code>, <code class="code-short">not unregistered</code> or <code class="code-short">failed</code>:</p>
 <ol>
-<li><strong>The background service.</strong> A loaded <code>ai.blowhorn.service</code> (the installed app's label; a checkout's is <code>ai.blowhorn.service.dev</code>) is booted out
-and waited for, then its file under <code>~/Library/LaunchAgents</code> is removed. A
+<li><strong>The background service.</strong> A loaded <code class="code-short">ai.blowhorn.service</code> (the installed app's label; a checkout's is <code class="code-short">ai.blowhorn.service.dev</code>) is booted out
+and waited for, then its file under <code class="code-short">~/Library/LaunchAgents</code> is removed. A
 label the app registered as its login item is booted out the same way; its
 Login Items entry is unregistered by the app itself in step 5. The attach
 Chrome's login agent, <code>ai.blowhorn.attach-chrome</code> (written by
 <code>blowhorn chrome attach-chrome install-agent</code>), is booted out and its file
-removed the same way, as <code>uninstall-agent</code> does; a Chrome it started keeps
+removed the same way, as <code class="code-short">uninstall-agent</code> does; a Chrome it started keeps
 running.</li>
 <li><strong>The Chrome native host.</strong> The manifest under Chrome's
-<code>NativeMessagingHosts</code>, the launcher and the bridge socket beside it.
+<code class="code-short">NativeMessagingHosts</code>, the launcher and the bridge socket beside it.
 When the install wrote a second copy of the manifest for a custom Chrome
 data directory, that copy is removed too.</li>
 <li><strong>The every-profile install entries.</strong> The external-extensions file and
 Blowhorn's own entry in the managed policy, removed with the same
 administrator prompt that wrote them; other keys in that file stay.</li>
-<li><strong>The launchers.</strong> <code>~/.local/bin/blowhorn</code>, <code>~/.local/bin/blowhorn-axi</code>
-and <code>~/.local/bin/blowhorn-mcp</code>, when they carry the installer's marker. A file there that <code>tools/install.sh</code> did
+<li><strong>The launchers.</strong> <code class="code-short">~/.local/bin/blowhorn</code>, <code>~/.local/bin/blowhorn-axi</code>
+and <code>~/.local/bin/blowhorn-mcp</code>, when they carry the installer's marker. A file there that <code class="code-short">tools/install.sh</code> did
 not write is kept and says so.
-Pass <code>--bin-dir</code> if you installed elsewhere. The marked block the
-installer or the app added to your shell startup file (<code>.zshrc</code>,
-<code>.bashrc</code>, or the fish config) is removed with them, exactly the marked
+Pass <code class="code-short">--bin-dir</code> if you installed elsewhere. The marked block the
+installer or the app added to your shell startup file (<code class="code-short">.zshrc</code>,
+<code class="code-short">.bashrc</code>, or the fish config) is removed with them, exactly the marked
 lines and nothing else in the file. When that file is a link (into a
 dotfiles folder, say), the file it points to is edited and the link stays.</li>
-<li><strong>The desktop app.</strong> <code>Blowhorn.app</code> first unregisters its own Login Items
+<li><strong>The desktop app.</strong> <code class="code-short">Blowhorn.app</code> first unregisters its own Login Items
 entries, then is removed. A bundle too old to unregister itself is reported
-<code>not unregistered</code>, naming the step left to you under System Settings &gt;
+<code class="code-short">not unregistered</code>, naming the step left to you under System Settings &gt;
 General &gt; Login Items.</li>
 <li><strong>The checkout's build products.</strong> The virtualenv (removed only when it
-holds <code>pyvenv.cfg</code>), <code>node_modules/</code>, <code>desktop/node_modules/</code> and <code>data/logs/</code>.
-For the engine the app carries, the report calls its folder <code>home/</code> the
-checkout: its <code>data/logs/</code> goes here, and its <code>venv/</code> is kept because it holds
+holds <code class="code-short">pyvenv.cfg</code>), <code class="code-short">node_modules/</code>, <code class="code-short">desktop/node_modules/</code> and <code class="code-short">data/logs/</code>.
+For the engine the app carries, the report calls its folder <code class="code-short">home/</code> the
+checkout: its <code class="code-short">data/logs/</code> goes here, and its <code class="code-short">venv/</code> is kept because it holds
 only the app's interpreter link.</li>
 </ol>
 <p>A failed item does not stop the run: everything else is still removed, and
 the command exits 1. A real run that cannot read the sign-in in the Keychain
 exits 1 as well, and leaves that item in place.</p>
-<p>When the Keychain is turned off for Blowhorn (<code>BLOWHORN_KEYCHAIN=0</code>), the two
+<p>When the Keychain is turned off for Blowhorn (<code class="code-short">BLOWHORN_KEYCHAIN=0</code>), the two
 Keychain items are <em>skipped</em>, not failed. The run exits 0 if everything else
 succeeded, and each skipped item says that the Keychain was not checked because
 it is turned off, that an item saved before it was turned off may remain, and the
 command that removes it (<code>security delete-generic-password -s ai.blowhorn.cloud-token -a default</code> for the sign-in). A real Keychain error is
 still a failure.</p>
-<p>The sign-in on this computer is removed on every run, with or without <code>--purge</code>:
-the Keychain item, <code>cloud.yaml</code>, the <code>cloud-token</code> file beside it, and the
-guided setup progress (<code>onboarding-progress.json</code>). The next time you open
+<p>The sign-in on this computer is removed on every run, with or without <code class="code-short">--purge</code>:
+the Keychain item, <code class="code-short">cloud.yaml</code>, the <code class="code-short">cloud-token</code> file beside it, and the
+guided setup progress (<code class="code-short">onboarding-progress.json</code>). The next time you open
 Blowhorn it starts as a first run. A signed-in session that actually survived
 is the only case that can pick up a setup you left partway.</p>
 <p>Kept at the end, and named:</p>
@@ -837,19 +837,19 @@ is the only case that can pick up a setup you left partway.</p>
 wrote (<code>~/.config/blowhorn/store.yaml</code>; Blowhorn no longer reads it)</li>
 <li>the rest of the app's state under <code>~/Library/Application Support/Blowhorn</code> (its
 preferences, its engine record and, for the engine the app carries, that
-engine's folder <code>home/</code>)</li>
-<li>Blowhorn's own Chrome trees and service sockets (<code>~/.blowhorn</code>)</li>
+engine's folder <code class="code-short">home/</code>)</li>
+<li>Blowhorn's own Chrome trees and service sockets (<code class="code-short">~/.blowhorn</code>)</li>
 <li>the per-user Library state</li>
-<li>the checkout's <code>data/cache/</code>, <code>data/accounts/</code> and <code>data/machine/</code> (which hold
+<li>the checkout's <code class="code-short">data/cache/</code>, <code class="code-short">data/accounts/</code> and <code class="code-short">data/machine/</code> (which hold
 each account's runtime state on this computer)</li>
 <li>the scheduler pause file</li>
 </ul>
-<p>A <code>data/profiles/</code> folder left by an older version is
+<p>A <code class="code-short">data/profiles/</code> folder left by an older version is
 never named and never touched: your profiles live in your Blowhorn account.</p>
-<p>The checkout itself (for example <code>~/code/blowhorn</code>, with <code>tools/uninstall.sh</code> in it)
+<p>The checkout itself (for example <code class="code-short">~/code/blowhorn</code>, with <code class="code-short">tools/uninstall.sh</code> in it)
 is never removed, under any flag, and the summary names it. Delete that folder
-yourself if you no longer need it. The engine's <code>home/</code> is not a checkout:
-<code>--purge</code> removes it with the rest of the app's state.</p>
+yourself if you no longer need it. The engine's <code class="code-short">home/</code> is not a checkout:
+<code class="code-short">--purge</code> removes it with the rest of the app's state.</p>
 <p>The summary ends by saying your Blowhorn account was not touched: your
 profiles, content items, schedules and run history live in your account, not on
 this computer, and no flag removes them.</p>
@@ -857,10 +857,10 @@ this computer, and no flag removes them.</p>
 a confirm dialog and quits the app. A helper the app leaves behind then runs the
 same command above, once the app is gone (the command refuses while the app is
 running, so the helper waits for it to quit first). It runs the engine the app
-carries, not the <code>blowhorn</code> command on your <code>PATH</code>, so it works for an install
+carries, not the <code class="code-short">blowhorn</code> command on your <code class="code-short">PATH</code>, so it works for an install
 from the disk image even when that command was never set up.</p>
 <p>By default your local data stays, exactly as with the plain command.
-Turn on <strong>also remove the local data</strong> in the dialog for the <code>--purge</code>
+Turn on <strong>also remove the local data</strong> in the dialog for the <code class="code-short">--purge</code>
 scope instead. The shared store is never touched, under either choice.</p>
 <p>If the run refuses - a scheduled pass still running, or run records
 still waiting for the shared store - it removes nothing, and the reason
@@ -880,33 +880,33 @@ send the records first as in <a href="/docs/how-to/manage/uninstall/#when-it-ref
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn uninstall --purge</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>--purge</code> removes the kept list above as well. It shows what it is about to
-remove and asks you to type <code>purge</code>; anything else cancels and removes
-nothing. From a script with no terminal, pass <code>--yes</code>. <code>--json</code> needs <code>--yes</code>
+<p><code class="code-short">--purge</code> removes the kept list above as well. It shows what it is about to
+remove and asks you to type <code class="code-short">purge</code>; anything else cancels and removes
+nothing. From a script with no terminal, pass <code class="code-short">--yes</code>. <code class="code-short">--json</code> needs <code class="code-short">--yes</code>
 too, because the prompt would otherwise land in the JSON output.</p>
 <p>The account on the shared store, the content queue, the schedule, the profiles
 and the ledgers, is not local data and is never touched, under any flag. Other
 computers keep using it. Revoking the sign-in token removes that token from
 the account's token list. It does not delete the account.</p>
-<h2 id="dragging-the-app-to-the-trash">Dragging the app to the Trash</h2><p>Prefer <strong>uninstall Blowhorn…</strong> in Settings, or <code>blowhorn uninstall</code>: both run
+<h2 id="dragging-the-app-to-the-trash">Dragging the app to the Trash</h2><p>Prefer <strong>uninstall Blowhorn…</strong> in Settings, or <code class="code-short">blowhorn uninstall</code>: both run
 while the app still exists, which is the only time it can take its own entries
 out of System Settings &gt; General &gt; Login Items &amp; Extensions.</p>
 <p>To remove Blowhorn by dragging it instead, run the command once more before you
 empty the Trash:</p>
 <ol>
 <li>Drag the app to the Trash, as you would any Mac app.</li>
-<li>In a terminal, run <code>blowhorn</code> once (any arguments, or none).</li>
+<li>In a terminal, run <code class="code-short">blowhorn</code> once (any arguments, or none).</li>
 </ol>
 <p>The launcher finds the app in the Trash and runs the full removal from the
 engine the app carries: everything <code>blowhorn uninstall --purge</code> removes,
 including your local data and the sign-in on this computer. That is the
-difference from running <code>blowhorn uninstall</code> yourself with the app still
+difference from running <code class="code-short">blowhorn uninstall</code> yourself with the app still
 installed, which keeps your data: only use the Trash when you mean to
 remove everything. Opening the trashed app instead offers the same finish.</p>
 <h3 id="if-you-already-emptied-the-trash">If you already emptied the Trash</h3><p>The engine is gone with the app, so the full removal cannot run. Two steps
 still clean up:</p>
 <ol>
-<li>In a terminal, run <code>blowhorn</code> once. The launcher removes the files it can
+<li>In a terminal, run <code class="code-short">blowhorn</code> once. The launcher removes the files it can
 still reach: itself, the shell startup block, the background service and
 attach-Chrome agent files, the Chrome native host entry, and the app's own
 folder, <code>~/Library/Application Support/Blowhorn</code> (its preferences, so a
@@ -918,10 +918,10 @@ entries left by the deleted copy before it registers its own - then
 uninstall it from Settings, or remove <strong>Blowhorn</strong> under System Settings &gt;
 General &gt; Login Items &amp; Extensions yourself.</li>
 </ol>
-<p>Installing again and running <code>blowhorn uninstall</code> also removes the Keychain
+<p>Installing again and running <code class="code-short">blowhorn uninstall</code> also removes the Keychain
 sign-in and revokes the account token.</p>
-<h2 id="without-a-checkout">Without a checkout</h2><p>An install from the DMG puts the <code>blowhorn</code> command on your <code>PATH</code> (see
-<a href="/docs/how-to/set-up/install-the-app/#the-blowhorn-command">The <code>blowhorn</code> command</a>),
+<h2 id="without-a-checkout">Without a checkout</h2><p>An install from the DMG puts the <code class="code-short">blowhorn</code> command on your <code class="code-short">PATH</code> (see
+<a href="/docs/how-to/set-up/install-the-app/#the-blowhorn-command">The <code class="code-short">blowhorn</code> command</a>),
 so the commands above work as written. With an app installed before the
 command was added, or if the app has not opened since, run the same command
 through the engine the app carries, and the same flags:</p>
@@ -939,16 +939,16 @@ through the engine the app carries, and the same flags:</p>
 </span></span></span><span class="line"><span class="cl">  /Applications/Blowhorn.app/Contents/Resources/engine/bin/blowhorn uninstall --dry-run</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>If the app is somewhere other than <code>/Applications</code>, use that copy's path.</p>
+<p>If the app is somewhere other than <code class="code-short">/Applications</code>, use that copy's path.</p>
 <p>Quit the app before the real run (see <a href="/docs/how-to/manage/uninstall/#when-it-refuses">When it refuses</a>);
 the engine in that folder still runs with the app closed.</p>
-<h2 id="when-the-venv-is-already-gone">When the venv is already gone</h2><p><code>tools/uninstall.sh</code> at the checkout root runs the same command from the built
+<h2 id="when-the-venv-is-already-gone">When the venv is already gone</h2><p><code class="code-short">tools/uninstall.sh</code> at the checkout root runs the same command from the built
 Rust binary, with no Python or venv required. A Rust-only bundle uses its
-<code>bin/blowhorn</code>; a checkout uses <code>engine/rust/target/release/blowhorn</code>.
+<code class="code-short">bin/blowhorn</code>; a checkout uses <code>engine/rust/target/release/blowhorn</code>.
 If that binary is missing, the script stops and asks you to build it or reinstall
 the app. It never falls back to Python. <code>BLOWHORN_FRONT_DOOR=python</code> is refused.
-The script's <code>--chrome-data-dir DIR</code> spelling sets <code>BLOWHORN_CHROME_DATA_DIR</code>;
-the other flags, including <code>--log-dir</code>, go to the native command unchanged.</p>
+The script's <code class="code-short">--chrome-data-dir DIR</code> spelling sets <code class="code-short">BLOWHORN_CHROME_DATA_DIR</code>;
+the other flags, including <code class="code-short">--log-dir</code>, go to the native command unchanged.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -992,15 +992,15 @@ user's on this Mac: <code>/Applications/Blowhorn.app</code> is one app for every
 </figure>
 <p>When your account will never be reachable again from this computer, give the
 records up instead with <code>blowhorn uninstall --discard-unsynced-runs</code>, which
-asks you to type <code>discard</code> (pass <code>--yes</code> from a script or with piped input).</p>
+asks you to type <code class="code-short">discard</code> (pass <code class="code-short">--yes</code> from a script or with piped input).</p>
 <p>The replay sends the records to the account this computer is signed in to.
 If it is signed out, <code>blowhorn store --replay-spool</code> fails with &quot;Not signed in
-to Blowhorn&quot;: run <code>blowhorn auth login</code>, then replay. If you can no longer sign
+to Blowhorn&quot;: run <code class="code-short">blowhorn auth login</code>, then replay. If you can no longer sign
 in to that account, the records cannot be sent from here; give them up with
-<code>--discard-unsynced-runs</code>.</p>
+<code class="code-short">--discard-unsynced-runs</code>.</p>
 <p>To quit the desktop app, click the Blowhorn icon in the menu bar and choose
 <strong>Quit Blowhorn</strong>. Closing the window is not enough: the app keeps running in
-the menu bar. Otherwise wait for the run to finish, then run the command again. <code>blowhorn service status</code> and <code>blowhorn chrome extension-status</code> show what is running.</p>
+the menu bar. Otherwise wait for the run to finish, then run the command again. <code class="code-short">blowhorn service status</code> and <code>blowhorn chrome extension-status</code> show what is running.</p>
 <h2 id="delete-the-checkout">Delete the checkout</h2><p>When you no longer need Blowhorn, remove the checkout folder yourself, for
 example:</p>
 <figure class="term term-prompt" data-lang="bash">
@@ -1016,11 +1016,11 @@ example:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>rm -rf ~/code/blowhorn</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h2 id="reinstalling-afterwards">Reinstalling afterwards</h2><p>Installing the app again from its DMG, or a fresh <code>./tools/install.sh</code> from the
+<h2 id="reinstalling-afterwards">Reinstalling afterwards</h2><p>Installing the app again from its DMG, or a fresh <code class="code-short">./tools/install.sh</code> from the
 same checkout, produces a working install. Your Blowhorn account and
-everything in it are untouched; sign in again with <code>blowhorn auth login</code> or
+everything in it are untouched; sign in again with <code class="code-short">blowhorn auth login</code> or
 from the app.</p>
-<h2 id="replacing-the-app-by-hand">Replacing the app by hand</h2><p>Dragging a different copy of <code>Blowhorn.app</code> into place does not remove the
+<h2 id="replacing-the-app-by-hand">Replacing the app by hand</h2><p>Dragging a different copy of <code class="code-short">Blowhorn.app</code> into place does not remove the
 sign-in, and neither does emptying the Trash without running the removal
 above. The sign-in stays in the Keychain until a copy of the app starts.</p>
 <p>After this version has launched once, it remembers that bundle. Opening a

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,7 +728,7 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on Slack through Slack's API, never the browser, and sends as you. It uses a Slack token in your account (<code>SLACK_USER_TOKEN</code> or <code>SLACK_BOT_TOKEN</code>) or your Slack session, linked through the Blowhorn extension in Google Chrome.</p>
+</details><p>Blowhorn works on Slack through Slack's API, never the browser, and sends as you. It uses a Slack token in your account (<code class="code-short">SLACK_USER_TOKEN</code> or <code class="code-short">SLACK_BOT_TOKEN</code>) or your Slack session, linked through the Blowhorn extension in Google Chrome.</p>
 <p>Sends a message as you to a channel, a person, or a thread. One
 profile sends. <code>blowhorn post --platform slack --message</code> sends one
 ad-hoc message with no queue activity.</p>
@@ -936,22 +936,22 @@ ad-hoc message with no queue activity.</p>
 </div>
 </section>
 
-<h2 id="slack-messages">Slack messages</h2><p>Send from a queue activity or ad hoc. An activity sends to its own target; <code>--message</code>
-with <code>--target</code> sends one message you type, with no activity read or marked
-done, and <code>--target</code> redirects the run's queued Slack activities. The target
-is a <code>#channel</code>, <code>@user</code>, channel id, channel link, or message link for
+<h2 id="slack-messages">Slack messages</h2><p>Send from a queue activity or ad hoc. An activity sends to its own target; <code class="code-short">--message</code>
+with <code class="code-short">--target</code> sends one message you type, with no activity read or marked
+done, and <code class="code-short">--target</code> redirects the run's queued Slack activities. The target
+is a <code class="code-short">#channel</code>, <code class="code-short">@user</code>, channel id, channel link, or message link for
 a thread reply; anything else is refused, never sent somewhere else.</p>
-<p>A link counts only when it opens on your workspace's own <code>slack.com</code>
+<p>A link counts only when it opens on your workspace's own <code class="code-short">slack.com</code>
 address, exactly as Slack's <strong>Copy link</strong> gives it
 (<code>https://acme.slack.com/archives/C0123/p1776000000000100</code>). A link to
-another site that only mentions <code>slack.com</code> is not a Slack link.
-One profile sends a <code>post</code> run, named with <code>--profile</code>; the profile from
-the defaults file does not count as named. <code>blowhorn slack send</code> can send
-as several profiles (<code>--profile work,personal</code>); see the <a href="/docs/reference/cli/">CLI reference</a>.</p>
-<h2 id="from-the-command-line">From the command line</h2><p><a href="/docs/reference/cli/slack/"><code>blowhorn slack</code></a> has six verbs: <code>send</code>, <code>edit</code>, <code>delete</code>,
-<code>react</code>, <code>whoami</code> and <code>profiles</code>. Each write is a dry run until <code>--confirm</code>, and
-<code>edit</code> and <code>delete</code> change only a message that profile sent with Blowhorn. For
-an AI agent, <a href="/docs/reference/cli/blowhorn-axi/"><code>blowhorn-axi</code></a> wraps the same writes:
+another site that only mentions <code class="code-short">slack.com</code> is not a Slack link.
+One profile sends a <code class="code-short">post</code> run, named with <code class="code-short">--profile</code>; the profile from
+the defaults file does not count as named. <code class="code-short">blowhorn slack send</code> can send
+as several profiles (<code class="code-short">--profile work,personal</code>); see the <a href="/docs/reference/cli/">CLI reference</a>.</p>
+<h2 id="from-the-command-line">From the command line</h2><p><a href="/docs/reference/cli/slack/"><code class="code-short">blowhorn slack</code></a> has six verbs: <code class="code-short">send</code>, <code class="code-short">edit</code>, <code class="code-short">delete</code>,
+<code class="code-short">react</code>, <code class="code-short">whoami</code> and <code class="code-short">profiles</code>. Each write is a dry run until <code class="code-short">--confirm</code>, and
+<code class="code-short">edit</code> and <code class="code-short">delete</code> change only a message that profile sent with Blowhorn. For
+an AI agent, <a href="/docs/reference/cli/blowhorn-axi/"><code class="code-short">blowhorn-axi</code></a> wraps the same writes:
 your own session only, compact output with the next commands to run, and no
 Slack reads.</p>
 <h2 id="related">Related</h2><ul>

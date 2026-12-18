@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -751,7 +751,7 @@ and an activity whose lease lapsed is reclaimable by the next pass.</p>
   <tbody>
     <tr>
       <td><span class="table-key">Command</span></td>
-      <td class="table-desc">What the pass runs: <code>post</code> and the other schedulable commands (<code>source</code> is not schedulable)</td>
+      <td class="table-desc">What the pass runs: <code class="code-short">post</code> and the other schedulable commands (<code class="code-short">source</code> is not schedulable)</td>
     </tr>
     <tr>
       <td><span class="table-key">Platforms</span></td>
@@ -767,40 +767,40 @@ and an activity whose lease lapsed is reclaimable by the next pass.</p>
     </tr>
     <tr>
       <td><span class="table-key">Driver mode</span></td>
-      <td class="table-desc">How the run reaches Google Chrome: <code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, or <code>persistent</code></td>
+      <td class="table-desc">How the run reaches Google Chrome: <code class="code-short">default</code>, <code class="code-short">extension</code>, <code class="code-short">extension-classic</code>, <code class="code-short">extension-background</code>, <code class="code-short">cdp</code>, or <code class="code-short">persistent</code></td>
     </tr>
     <tr>
       <td><span class="table-key">Status</span></td>
-      <td class="table-desc">Where the activity stands; <code>running</code> is a lease, never a lock</td>
+      <td class="table-desc">Where the activity stands; <code class="code-short">running</code> is a lease, never a lock</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p><code>blowhorn schedule list</code> shows each activity and whether it is due.
-<code>blowhorn schedule get</code> returns one activity with all fields.
-<code>blowhorn schedule save</code> creates or updates an activity from a JSON
-payload (<code>--activity</code> names the activity; a new activity's number is
-assigned by your Blowhorn account and printed when the create lands; <code>--expected-fingerprint</code> rejects the
+<p><code class="code-short">blowhorn schedule list</code> shows each activity and whether it is due.
+<code class="code-short">blowhorn schedule get</code> returns one activity with all fields.
+<code class="code-short">blowhorn schedule save</code> creates or updates an activity from a JSON
+payload (<code class="code-short">--activity</code> names the activity; a new activity's number is
+assigned by your Blowhorn account and printed when the create lands; <code class="code-short">--expected-fingerprint</code> rejects the
 write when the activity changed underneath you).</p>
 <p>An update that gives a
-completed or failed activity a new <code>Next Run At</code>, or changes its <code>Run At</code>,
-schedules it again on the same activity: <code>Status</code> becomes <code>scheduled</code> and
-<code>Retry Count</code> 0, so it gets its full <code>Max Retries</code> again, and its last run
-and last error are kept. Raising <code>Max Retries</code> alone does not (see
+completed or failed activity a new <code class="code-short">Next Run At</code>, or changes its <code class="code-short">Run At</code>,
+schedules it again on the same activity: <code class="code-short">Status</code> becomes <code class="code-short">scheduled</code> and
+<code class="code-short">Retry Count</code> 0, so it gets its full <code class="code-short">Max Retries</code> again, and its last run
+and last error are kept. Raising <code class="code-short">Max Retries</code> alone does not (see
 <a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a>).</p>
-<p><code>blowhorn schedule delete</code>
+<p><code class="code-short">blowhorn schedule delete</code>
 removes an activity by number. <code>blowhorn schedule validate</code> checks every activity
 against the schema and names every reason one fails; an activity whose command
 cannot be scheduled is named once, for its command. <code>blowhorn schedule bootstrap</code> previews or writes a
 starter set. <code>blowhorn schedule trigger-now</code> forces one activity to run
 immediately instead of waiting for the pass. A Risk Profile hold, including
 while a profile is warming up, keeps that run from starting until you confirm
-or pass <code>--ignore-risk</code>. A limit the platform publishes still applies.</p>
-<h2 id="param-values">Param values</h2><p>A param whose type the activity catalog fixes is refused when it does not parse, with the same wording on every surface. An integer param (<code>limit</code>, <code>lookback</code>, <code>older_than</code>, <code>sample</code>) must be a whole number, and a boolean param (<code>headless</code>, <code>headed</code>, <code>verbose</code>, <code>apply</code>, and the reconcile flag) must be true or false (<code>1</code>, <code>true</code>, <code>yes</code>, <code>on</code>, <code>y</code>, and their false counterparts).</p>
-<p><code>blowhorn schedule save</code>, the MCP <code>schedule_save</code> tool, and the desktop editor all refuse the write, so a typo like <code>limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass never runs it, and <code>schedule list</code> and <code>schedule why</code> name the bad param, until a corrected save replaces it.</p>
+or pass <code class="code-short">--ignore-risk</code>. A limit the platform publishes still applies.</p>
+<h2 id="param-values">Param values</h2><p>A param whose type the activity catalog fixes is refused when it does not parse, with the same wording on every surface. An integer param (<code class="code-short">limit</code>, <code class="code-short">lookback</code>, <code class="code-short">older_than</code>, <code class="code-short">sample</code>) must be a whole number, and a boolean param (<code class="code-short">headless</code>, <code class="code-short">headed</code>, <code class="code-short">verbose</code>, <code class="code-short">apply</code>, and the reconcile flag) must be true or false (<code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">on</code>, <code class="code-short">y</code>, and their false counterparts).</p>
+<p><code class="code-short">blowhorn schedule save</code>, the MCP <code class="code-short">schedule_save</code> tool, and the desktop editor all refuse the write, so a typo like <code class="code-short">limit=2o</code> never stores a silent 0. An activity already stored with such a value loads as invalid: the pass never runs it, and <code class="code-short">schedule list</code> and <code class="code-short">schedule why</code> name the bad param, until a corrected save replaces it.</p>
 <p>When such an activity falls due, the pass claims it only to record why in your Blowhorn account: its last outcome reads failed, with <code>Blowhorn cannot run this schedule:</code> and the reasons as its last error, so whoever made the schedule sees the cause there too. An empty param value is absent, and the run takes the flag's default.</p>
-<p>A new write must also carry every param the activity catalog marks required for its command (<code>follow</code> needs <code>target</code>, for example). <code>blowhorn schedule save</code>, the MCP <code>schedule_save</code> tool, and the desktop editor refuse a write without one in the same words, for example <code>Missing param “target” for command “follow”: an unattended run cannot do without it</code>, because a scheduled run has no one to ask and would fail every time. The rule applies to new writes only: an activity stored before it still loads and runs.</p>
-<h2 id="schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</h2><p>Your Blowhorn account numbers every schedule (<code>params.rowNumber</code>). A schedule
+<p>A new write must also carry every param the activity catalog marks required for its command (<code class="code-short">follow</code> needs <code class="code-short">target</code>, for example). <code class="code-short">blowhorn schedule save</code>, the MCP <code class="code-short">schedule_save</code> tool, and the desktop editor refuse a write without one in the same words, for example <code>Missing param “target” for command “follow”: an unattended run cannot do without it</code>, because a scheduled run has no one to ask and would fail every time. The rule applies to new writes only: an activity stored before it still loads and runs.</p>
+<h2 id="schedules-blowhorn-cannot-address">Schedules Blowhorn cannot address</h2><p>Your Blowhorn account numbers every schedule (<code class="code-short">params.rowNumber</code>). A schedule
 that reaches the pass with no number, or two live schedules that share one,
 never fail the whole list: the other activities still run. Such a schedule
 is never run. When it falls due, the pass claims it to record why in your
@@ -816,22 +816,22 @@ Blowhorn account, as above, naming it by its name and id.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>dryRun</code> true</span></td>
-      <td class="table-desc">Runs the activity with <code>--dry-run</code>: it rehearses, writes its run record, and never posts or acts on a platform. An activity that reaches Hacker News, whose dry run still signs in, is held and never claimed</td>
+      <td><span class="table-key"><code class="code-short">dryRun</code> true</span></td>
+      <td class="table-desc">Runs the activity with <code class="code-short">--dry-run</code>: it rehearses, writes its run record, and never posts or acts on a platform. An activity that reaches Hacker News, whose dry run still signs in, is held and never claimed</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>status</code> <code>cancelled</code></span></td>
-      <td class="table-desc">Never due and never claimed, <code>trigger-now</code> included, until it is set to <code>scheduled</code> or <code>pending</code> again</td>
+      <td><span class="table-key"><code class="code-short">status</code> <code class="code-short">cancelled</code></span></td>
+      <td class="table-desc">Never due and never claimed, <code class="code-short">trigger-now</code> included, until it is set to <code class="code-short">scheduled</code> or <code class="code-short">pending</code> again</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>targetType</code> <code>content_item</code> with a <code>targetId</code></span></td>
-      <td class="table-desc">A <code>post</code> activity posts that one content item and no other item of its queue; any other activity ignores the target</td>
+      <td><span class="table-key"><code class="code-short">targetType</code> <code class="code-short">content_item</code> with a <code class="code-short">targetId</code></span></td>
+      <td class="table-desc">A <code class="code-short">post</code> activity posts that one content item and no other item of its queue; any other activity ignores the target</td>
     </tr>
   </tbody>
 </table>
 </div>
 <p>A run that wrote its run record releases its claim with the record's event
-(<code>outcomeEventId</code>), so your Blowhorn account links the schedule's last outcome to the
+(<code class="code-short">outcomeEventId</code>), so your Blowhorn account links the schedule's last outcome to the
 run's detail.</p>
 <h2 id="recurrence">Recurrence</h2>
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
@@ -844,81 +844,81 @@ run's detail.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>once</code>, <code>none</code>, or blank</span></td>
+      <td><span class="table-key"><code class="code-short">once</code>, <code class="code-short">none</code>, or blank</span></td>
       <td class="table-desc">Runs one time, then never again</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>hourly</code></span></td>
+      <td><span class="table-key"><code class="code-short">hourly</code></span></td>
       <td class="table-desc">Every hour</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>daily</code></span></td>
+      <td><span class="table-key"><code class="code-short">daily</code></span></td>
       <td class="table-desc">Every day</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>weekly</code></span></td>
+      <td><span class="table-key"><code class="code-short">weekly</code></span></td>
       <td class="table-desc">Every week</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>monthly</code></span></td>
+      <td><span class="table-key"><code class="code-short">monthly</code></span></td>
       <td class="table-desc">Every 30 days</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>every:N</code></span></td>
+      <td><span class="table-key"><code class="code-short">every:N</code></span></td>
       <td class="table-desc">Every N minutes</td>
     </tr>
   </tbody>
 </table>
 </div>
 <p>Anything else is refused as an unsupported recurrence.</p>
-<h2 id="driver-mode">Driver mode</h2><p><code>default</code> follows the same precedence every run follows: the
-<code>--chrome-launch</code> flag, then the job's own mode, then the configured
-default, which is the extension. Naming <code>extension</code>, <code>cdp</code>, or
-<code>persistent</code> pins the job to that driver. <code>extension-classic</code> and
-<code>extension-background</code> pin the job to the extension and set its
+<h2 id="driver-mode">Driver mode</h2><p><code class="code-short">default</code> follows the same precedence every run follows: the
+<code class="code-short">--chrome-launch</code> flag, then the job's own mode, then the configured
+default, which is the extension. Naming <code class="code-short">extension</code>, <code class="code-short">cdp</code>, or
+<code class="code-short">persistent</code> pins the job to that driver. <code class="code-short">extension-classic</code> and
+<code class="code-short">extension-background</code> pin the job to the extension and set its
 <a href="/docs/reference/chrome/#extension-mode-classic-or-background">extension mode</a> for that
-job, outranking your account setting; a tick forced to <code>extension</code> with
-<code>--chrome-launch</code> keeps that mode. A job pinned to a driver that
+job, outranking your account setting; a tick forced to <code class="code-short">extension</code> with
+<code class="code-short">--chrome-launch</code> keeps that mode. A job pinned to a driver that
 cannot do the work is refused by name before anything opens.</p>
-<h2 id="risk-profile">Risk Profile</h2><p>An activity may carry its own Risk Profile. Set the <code>Risk Profile</code>
-column to <code>cautious</code>, <code>standard</code> or <code>brisk</code> (or write
-<code>risk_profile=cautious</code> in its Params; your Blowhorn account stores it as the
-schedule's <code>posture</code>), and that activity runs that
+<h2 id="risk-profile">Risk Profile</h2><p>An activity may carry its own Risk Profile. Set the <code class="code-short">Risk Profile</code>
+column to <code class="code-short">cautious</code>, <code class="code-short">standard</code> or <code class="code-short">brisk</code> (or write
+<code class="code-short">risk_profile=cautious</code> in its Params; your Blowhorn account stores it as the
+schedule's <code class="code-short">posture</code>), and that activity runs that
 preset end to end (pace, caps, quiet hours and the pause after a
 sign-in challenge). The same profile on the same platform runs
 its usual preset everywhere else. Leave it blank and the activity
 inherits the profile's preset, exactly as before. A hold or a run
-report names the source as <code>schedule</code> when the activity's own setting
-decided it. <code>blowhorn schedule list</code> shows each activity's own setting,
+report names the source as <code class="code-short">schedule</code> when the activity's own setting
+decided it. <code class="code-short">blowhorn schedule list</code> shows each activity's own setting,
 the preset it effectively runs and where that preset came from.</p>
 <p>The app's activity editor and the <strong>Rules</strong> row of the item's details dialog
-show the same column as <strong>rules of engagement</strong>, with <code>cautious</code> as Safety on,
-<code>standard</code> as Weapons tight and <code>brisk</code> as Weapons free; the stored value does
+show the same column as <strong>rules of engagement</strong>, with <code class="code-short">cautious</code> as Safety on,
+<code class="code-short">standard</code> as Weapons tight and <code class="code-short">brisk</code> as Weapons free; the stored value does
 not change.</p>
 <p>The activity's own setting is kept as set, looser than the profile's or
 the platform's choice or not; it is never pulled back to the Posture
 page. Only the warm-up and a limit the platform itself publishes stand
 above it.</p>
 <p><code>blowhorn schedule get &lt;activity&gt; --json</code> carries
-<code>published_limits</code>: each limit the platform publishes on the activity's
+<code class="code-short">published_limits</code>: each limit the platform publishes on the activity's
 action (count, window, the platform's page and the day it was read), and
-<code>above</code>, the presets whose cap for that profile would go past it.</p>
+<code class="code-short">above</code>, the presets whose cap for that profile would go past it.</p>
 <p>A cap that would go past one is cut to it, and the tick prints <code>Activity N: the brisk setting would allow … so this stops at …</code>. An activity whose
 published window is already full is held as <code>held by X's published limit (…)</code>,
-a <code>trigger-now</code> included. <code>--ignore-risk</code> passes the other Posture checks for
+a <code class="code-short">trigger-now</code> included. <code class="code-short">--ignore-risk</code> passes the other Posture checks for
 that one run and still stops at the platform's own limit. The limits
 themselves are listed under <a href="/docs/how-to/settings/choose-your-rules-of-engagement/#a-limit-the-platform-publishes-is-the-one-hard-stop">A limit the platform publishes is the one hard
 stop</a>.</p>
-<h2 id="visibility">Visibility</h2><p>An activity may carry its own visibility: write <code>visibility=private</code>
+<h2 id="visibility">Visibility</h2><p>An activity may carry its own visibility: write <code class="code-short">visibility=private</code>
 in its Params and that activity's completed runs stay inside your org,
 never appearing in the public activity feed on blowhorn.ai. Your Blowhorn account
-stores it as the schedule's <code>visibility</code> (<code>public</code>, <code>org</code> or <code>private</code>);
-<code>org</code> keeps runs off the public feed as <code>private</code> does.</p>
+stores it as the schedule's <code class="code-short">visibility</code> (<code class="code-short">public</code>, <code class="code-short">org</code> or <code class="code-short">private</code>);
+<code class="code-short">org</code> keeps runs off the public feed as <code class="code-short">private</code> does.</p>
 <p>Leave the
-entry out, or set it to <code>public</code>, and the activity follows your
+entry out, or set it to <code class="code-short">public</code>, and the activity follows your
 account's <a href="/docs/how-to/settings/share-activity/">Share my activity publicly</a>
 setting. The account setting still wins: with it off, nothing from any
-activity appears in the feed. A word that is not <code>public</code> or <code>private</code>
+activity appears in the feed. A word that is not <code class="code-short">public</code> or <code class="code-short">private</code>
 is refused when you save the activity. There is no separate control for
 it on the activity yet; the account switch in Settings is the only
 switch.</p>
@@ -935,25 +935,25 @@ switch.</p>
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>machine</code></span></td>
-      <td class="table-desc">This computer only, in <code>.blowhorn.pause.json</code></td>
-      <td><code>blowhorn schedule resume</code> on this computer</td>
+      <td><span class="table-key"><code class="code-short">machine</code></span></td>
+      <td class="table-desc">This computer only, in <code class="code-short">.blowhorn.pause.json</code></td>
+      <td><code class="code-short">blowhorn schedule resume</code> on this computer</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>all</code></span></td>
+      <td><span class="table-key"><code class="code-short">all</code></span></td>
       <td class="table-desc">Every computer sharing your account</td>
       <td>Resuming the organization-wide pause</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>activity</code></span></td>
+      <td><span class="table-key"><code class="code-short">activity</code></span></td>
       <td class="table-desc">One scheduled activity, everywhere</td>
       <td>Resuming that activity</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p><code>blowhorn schedule pause</code> pauses; <code>blowhorn schedule resume</code> resumes.
-<code>blowhorn schedule status</code> shows whether processing is paused and the
+<p><code class="code-short">blowhorn schedule pause</code> pauses; <code class="code-short">blowhorn schedule resume</code> resumes.
+<code class="code-short">blowhorn schedule status</code> shows whether processing is paused and the
 last tick's heartbeat. <code>blowhorn schedule why &lt;activity&gt;</code> explains why one
 activity has or has not run on this computer. Quitting the app pauses
 nothing: the file, the organization-wide pause, and the activity pauses keep

@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,7 +732,7 @@
 </details><p>Each computer you sign in to Blowhorn on tells your Blowhorn account which
 social accounts its mapped Google Chrome profiles are signed in to. Your
 account keeps one report per computer, and your other computers show those
-sign-ins beside the mappings in <code>blowhorn chrome suggest</code>.</p>
+sign-ins beside the mappings in <code class="code-short">blowhorn chrome suggest</code>.</p>
 <p>The mappings themselves (which Chrome profile serves which Blowhorn profile),
 the read-back at sign-in and what your other computers see are in
 <a href="/docs/reference/chrome-profile-mappings/">Chrome profile mappings in your account</a>.</p>
@@ -749,15 +749,15 @@ the read-back at sign-in and what your other computers see are in
   <tbody>
     <tr>
       <td><span class="table-key">platform</span></td>
-      <td class="table-desc">the platform, for example <code>x</code>, <code>linkedin</code>, <code>reddit</code>, <code>hn</code></td>
+      <td class="table-desc">the platform, for example <code class="code-short">x</code>, <code class="code-short">linkedin</code>, <code class="code-short">reddit</code>, <code class="code-short">hn</code></td>
     </tr>
     <tr>
       <td><span class="table-key">handle</span></td>
-      <td class="table-desc">the account's handle on that platform, without a leading <code>@</code>, when Blowhorn knows it from the profile's accounts; left out otherwise</td>
+      <td class="table-desc">the account's handle on that platform, without a leading <code class="code-short">@</code>, when Blowhorn knows it from the profile's accounts; left out otherwise</td>
     </tr>
     <tr>
       <td><span class="table-key">state</span></td>
-      <td class="table-desc"><code>signed_in</code>, <code>signed_out</code> or <code>unknown</code>, from the last session check (<code>blowhorn profile status --check-sessions</code>); <code>unknown</code> when none was recorded</td>
+      <td class="table-desc"><code class="code-short">signed_in</code>, <code class="code-short">signed_out</code> or <code class="code-short">unknown</code>, from the last session check (<code>blowhorn profile status --check-sessions</code>); <code class="code-short">unknown</code> when none was recorded</td>
     </tr>
     <tr>
       <td><span class="table-key">last verified</span></td>
@@ -773,11 +773,11 @@ the read-back at sign-in and what your other computers see are in
     </tr>
     <tr>
       <td><span class="table-key">Chrome profile</span></td>
-      <td class="table-desc">Chrome's directory name (<code>Profile 2</code>) and the name Chrome shows for it (kept for readers that predate the mapping)</td>
+      <td class="table-desc">Chrome's directory name (<code class="code-short">Profile 2</code>) and the name Chrome shows for it (kept for readers that predate the mapping)</td>
     </tr>
     <tr>
       <td><span class="table-key">identity</span></td>
-      <td class="table-desc"><code>ok</code>, <code>drift</code>, <code>missing</code> or <code>unknown</code>: whether that Chrome profile still shows the name and account it showed when you mapped it</td>
+      <td class="table-desc"><code class="code-short">ok</code>, <code class="code-short">drift</code>, <code class="code-short">missing</code> or <code class="code-short">unknown</code>: whether that Chrome profile still shows the name and account it showed when you mapped it</td>
     </tr>
     <tr>
       <td><span class="table-key">account connection</span></td>
@@ -788,11 +788,11 @@ the read-back at sign-in and what your other computers see are in
 </div>
 <p>Which platforms an entry is for:</p>
 <ul>
-<li>A mapping made with <code>--for</code> reports the platforms it names.</li>
-<li>A mapping made without <code>--for</code> reports each of LinkedIn, X, Reddit and
+<li>A mapping made with <code class="code-short">--for</code> reports the platforms it names.</li>
+<li>A mapping made without <code class="code-short">--for</code> reports each of LinkedIn, X, Reddit and
 Hacker News the profile has an account or a recorded session check on,
-except a platform another of the profile's mappings is <code>--for</code>.</li>
-<li>A mapping made without <code>--for</code> for a profile with no account and no session
+except a platform another of the profile's mappings is <code class="code-short">--for</code>.</li>
+<li>A mapping made without <code class="code-short">--for</code> for a profile with no account and no session
 check on those platforms has no sign-in to report yet. The mapping itself is
 still in <a href="/docs/reference/chrome-profile-mappings/">your account's list of mappings</a>, so
 it is never lost for having no sign-in.</li>
@@ -803,16 +803,16 @@ you, and to the admins of the organization.</p>
 not Chrome's data folder, not a profile folder, not Blowhorn's. No process id
 or lock. Not the Google account email a Chrome profile is signed in to, though
 the mapping file on this computer keeps it to check the mapping's identity.</p>
-<p>A handle, a Chrome profile name or a Blowhorn profile name that contains <code>@</code>
+<p>A handle, a Chrome profile name or a Blowhorn profile name that contains <code class="code-short">@</code>
 is left out of its entry, so an email address is never sent in its place.</p>
 <h2 id="when-a-computer-reports">When a computer reports</h2><p>The report is the computer's whole list and replaces the last one:</p>
 <ul>
-<li>after <code>blowhorn chrome map</code>, <code>blowhorn chrome unmap</code> and a real
-<code>blowhorn chrome confirm</code>, right after the mappings list;</li>
+<li>after <code class="code-short">blowhorn chrome map</code>, <code class="code-short">blowhorn chrome unmap</code> and a real
+<code class="code-short">blowhorn chrome confirm</code>, right after the mappings list;</li>
 <li>after a session check (<code>blowhorn profile status --check-sessions</code> or
-<code>--check-platform</code>), right after the mappings list too, so each sign-in
+<code class="code-short">--check-platform</code>), right after the mappings list too, so each sign-in
 names a mapping your account holds;</li>
-<li>when you sign in (<code>blowhorn auth login</code>, <code>blowhorn auth sign-up</code>), after
+<li>when you sign in (<code class="code-short">blowhorn auth login</code>, <code class="code-short">blowhorn auth sign-up</code>), after
 the <a href="/docs/reference/chrome-profile-mappings/#read-back-at-sign-in">read-back of the mappings</a>.</li>
 </ul>
 <p>A report with no entries is sent when no mapping holds a sign-in: it clears
@@ -824,18 +824,18 @@ mapping file on this computer at all: a sign-in rebuilds that file from your
 account first.</p>
 <p>Reporting never fails the command it follows. When your account cannot be
 reached, the command still does what you asked and prints one line starting
-<code>Blowhorn:</code> on standard error; the next change or sign-in sends the report
+<code class="code-short">Blowhorn:</code> on standard error; the next change or sign-in sends the report
 again.</p>
 <p>At most 64 entries are sent, and one per platform and handle. An entry left
-out for either reason is named in that <code>Blowhorn:</code> line. While this computer
+out for either reason is named in that <code class="code-short">Blowhorn:</code> line. While this computer
 holds a mapping that <a href="/docs/reference/chrome-profile-mappings/#what-is-never-sent">cannot be sent</a>,
 neither the mappings list nor this report is sent.</p>
 <p>When your account's server predates the mapping field and refuses a report
-because of it (its answer names a session's <code>mapping</code>), the same report is
+because of it (its answer names a session's <code class="code-short">mapping</code>), the same report is
 sent again at once without it. Any other refusal is not retried.</p>
 <h2 id="read-back-and-your-other-computers">Read back and your other computers</h2><p>A sign-in does not rebuild anything from this report: mappings come back from
 <a href="/docs/reference/chrome-profile-mappings/#read-back-at-sign-in">your account's list of mappings</a>.
-<code>blowhorn chrome suggest</code> lists, under each mapping your other computers sent,
+<code class="code-short">blowhorn chrome suggest</code> lists, under each mapping your other computers sent,
 the sign-ins they reported for it
 (<a href="/docs/reference/chrome-profile-mappings/#your-other-computers">Your other computers</a>).</p>
 <h2 id="organizations">Organizations</h2><p>A computer registers with your account in the organization you sign in to, and
@@ -847,7 +847,7 @@ it is registered in the new organization, which happens at the next sign-in.</p>
 mappings list, the read-back at sign-in and your other computers.</li>
 <li><a href="/docs/how-to/set-up/map-chrome-profiles/">Map Chrome profiles</a> - make, check
 and remove a mapping.</li>
-<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code>chrome</code> command.</li>
+<li><a href="/docs/reference/chrome/">Chrome reference</a> - every <code class="code-short">chrome</code> command.</li>
 <li><a href="/docs/reference/profiles/">Profile reference</a> - what a profile is.</li>
 </ul>
 

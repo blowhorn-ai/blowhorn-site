@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -777,7 +777,7 @@ limit.</li>
 no retry click.</li>
 </ul>
 <p>That cross-profile rule is the default you get, not an extra: out of
-the box <code>defaults.concurrency.per_platform</code> is <code>platform</code>, so only one
+the box <code>defaults.concurrency.per_platform</code> is <code class="code-short">platform</code>, so only one
 automation runs on a platform at a time on this computer, whichever
 profile it belongs to. A run refused by that rule is told which profile
 is holding the platform, and anything it was carrying for that platform
@@ -787,11 +787,11 @@ browser ones.</p>
 <p>A queued Slack post whose session has expired is refreshed before the run
 takes the platform's lock, so the refresh -- which opens that same session
 -- is never refused by the run's own lock. If you would rather let different
-profiles act on the same platform at once, set the option to <code>profile</code> in
-Posture or in <code>.blowhorn.yaml</code>, and the one-profile-one-platform rule above
+profiles act on the same platform at once, set the option to <code class="code-short">profile</code> in
+Posture or in <code class="code-short">.blowhorn.yaml</code>, and the one-profile-one-platform rule above
 still holds either way. This behaviour lives in your rules of engagement
 (see &quot;Your rules of engagement&quot; below): Safety on and Weapons tight keep
-<code>platform</code>, Weapons free sets <code>profile</code>, and an explicit option you set
+<code class="code-short">platform</code>, Weapons free sets <code class="code-short">profile</code>, and an explicit option you set
 yourself still beats the preset for that dial.</p>
 <!-- Video placeholder: "Blowhorn limits itself to what a human could do". Two runs for the same profile and platform; the second waits. -->
 <h2 id="will-i-get-banned">Will I get banned?</h2><p>Nobody can promise that for any tool, and we won't. Platforms change
@@ -805,7 +805,7 @@ and clicks land at slightly varied points with natural hover and press
 timing. You set the pace.</li>
 <li><strong>It caps itself.</strong> At most 2 Hacker News link submissions per profile
 per day, and at most 400 X follows per profile a day and 15 in any 15
-minutes. <code>--limit</code> caps how many people a follow or accept run
+minutes. <code class="code-short">--limit</code> caps how many people a follow or accept run
 takes on, and how many jobs a scheduler pass runs.</li>
 <li><strong>It doesn't retry blindly.</strong> Within a run, Blowhorn doesn't retry a failed post; it moves on to the next item. If a post goes out but Blowhorn can't record it, it stops that profile's queue rather than risk posting twice. Scheduled jobs only re-run a failure if you turn on retries, and they're off by default.</li>
 <li><strong>It never solves a CAPTCHA or a 2FA prompt.</strong> When a platform asks for
@@ -818,17 +818,17 @@ care when connecting&quot; is skipped, never confirmed.</li>
 and <a href="/docs/explanation/invitation-safety/">Why flagged invitations are skipped</a>.</p>
 <p>Curious what sites can see about your browser? Run the free check at
 <a href="https://tells.blowhorn.ai/">Blowhorn Tells</a>, or from a terminal with the
-<code>tells</code> command (<a href="/docs/how-to/troubleshoot/run-tells/">Run Blowhorn Tells</a>).
+<code class="code-short">tells</code> command (<a href="/docs/how-to/troubleshoot/run-tells/">Run Blowhorn Tells</a>).
 It shows what a page can read, not what a platform will decide.</p>
 <!-- Video placeholder: "Will I get banned?" Typing at slow and normal pace side by side, a rate cap stopping a run, and a CAPTCHA left for the user. -->
 <h2 id="will-it-post-something-i-didnt-mean-to">Will it post something I didn't mean to?</h2><ul>
 <li><strong>Nothing goes out unapproved.</strong> A content activity is published only when
-its <code>Approved?</code> column reads <code>yes</code> or <code>true</code>. Anything else is a draft.</li>
-<li><strong>An activity never widens.</strong> A blank or unknown <code>Profile</code> is refused, never
-read as &quot;everybody&quot;. An activity with <code>Comment on</code> set can only ever be a
+its <code class="code-short">Approved?</code> column reads <code class="code-short">yes</code> or <code class="code-short">true</code>. Anything else is a draft.</li>
+<li><strong>An activity never widens.</strong> A blank or unknown <code class="code-short">Profile</code> is refused, never
+read as &quot;everybody&quot;. An activity with <code class="code-short">Comment on</code> set can only ever be a
 comment.</li>
-<li><strong>Rehearse first.</strong> <code>--check-queue</code> lists what a run would do, and
-<code>--dry-run</code> walks it end to end without publishing, following or
+<li><strong>Rehearse first.</strong> <code class="code-short">--check-queue</code> lists what a run would do, and
+<code class="code-short">--dry-run</code> walks it end to end without publishing, following or
 writing anything. Make dry run your default until you trust a setup.</li>
 <li><strong>Stop it any time.</strong> Take leave for this computer, the whole fleet of computers
 in your organization, or one scheduled order, and reenlist it when
@@ -844,7 +844,7 @@ held for you. It is neither sent again nor marked done.</li>
 <li><strong>One computer per job.</strong> Every computer sharing your organization's queue claims
 a scheduled job before it runs it, under a lease, so two computers can't
 run the same job at once.</li>
-<li><strong>Done is recorded per profile.</strong> <code>Date Promoted</code> records when each
+<li><strong>Done is recorded per profile.</strong> <code class="code-short">Date Promoted</code> records when each
 profile published an activity, so the next run skips it.</li>
 </ul>
 <p>Read more in <a href="/docs/explanation/never-twice/">How Blowhorn avoids repeat posts</a>.</p>
@@ -873,15 +873,15 @@ dry run and on jobs that work the queue, and use pause.</p>
 Content Item Approvals permission can draft and queue all day, but it
 cannot make anything publish on its own. Activities it writes are stored
 unapproved whatever it asked for, and actions that publish without an
-activity - a one-off <code>follow</code>, an invitation, a connection request, an
-acceptance, a <code>post --message</code>, a confirmed Slack send - are refused with
+activity - a one-off <code class="code-short">follow</code>, an invitation, a connection request, an
+acceptance, a <code class="code-short">post --message</code>, a confirmed Slack send - are refused with
 a sentence pointing at the queue. The same holds for a person, a script
 or an agent using that account. An account that holds the permission is
 not held, so give an agent an account without it.</p>
 <p>Someone who holds the permission approves from the queue with
 <code>blowhorn content approve &lt;activity&gt;</code>, or with the approve control beside
 a waiting activity in the app, which runs the same verb. Either way it
-records their name and the time in the activity's <code>Approved by</code> column.</p>
+records their name and the time in the activity's <code class="code-short">Approved by</code> column.</p>
 <p>Jobs you schedule are your standing instructions and run as you set them
 up - which is why creating one is held to the same rule. An account
 without the permission cannot create a job that publishes on its own (a
@@ -890,12 +890,12 @@ carrying its target and message, a post set to amplify), or change such a
 job's profile, platform or timing.</p>
 <p>An agent that connects over MCP gets the same dry-run-first rule from
 the server itself: the <a href="/docs/reference/mcp-server/">MCP server</a> runs
-every changing tool with <code>--dry-run</code> unless the call confirms it. Each
+every changing tool with <code class="code-short">--dry-run</code> unless the call confirms it. Each
 call acts with the account signed in on the computer, so the rule above
 applies to it like any other command. A confirmed call can do whatever
 that account can, approving a draft included, so confirm only what you
 have read.</p>
-<p>The hosted server at <code>https://mcp.blowhorn.ai</code> is different. It serves 37
+<p>The hosted server at <code class="code-short">https://mcp.blowhorn.ai</code> is different. It serves 37
 tools at Cloud 1.0.416 and later, 27 reads and ten writes. Its writes
 (four save, change or retract content, two upload media, and four
 create or change schedules or pause or stop an organization's scheduled
@@ -931,91 +931,91 @@ control</a>).</p>
     <tr>
       <td><span class="table-key">Dry run</span></td>
       <td class="table-desc">Walks a run without publishing, following or writing</td>
-      <td class="table-desc"><code>--dry-run</code> on every action command; <code>defaults.dry_run</code>; dry fire in the app, its default in Posture</td>
-      <td><a href="/docs/reference/configuration/">Configuration</a>, <a href="/docs/reference/post/"><code>blowhorn post</code></a></td>
+      <td class="table-desc"><code class="code-short">--dry-run</code> on every action command; <code class="code-short">defaults.dry_run</code>; dry fire in the app, its default in Posture</td>
+      <td><a href="/docs/reference/configuration/">Configuration</a>, <a href="/docs/reference/post/"><code class="code-short">blowhorn post</code></a></td>
     </tr>
     <tr>
       <td><span class="table-key">Check the queue</span></td>
       <td class="table-desc">Lists what a run would do, opening nothing</td>
       <td class="table-desc"><code>blowhorn post --check-queue</code></td>
-      <td><a href="/docs/reference/post/"><code>blowhorn post</code></a></td>
+      <td><a href="/docs/reference/post/"><code class="code-short">blowhorn post</code></a></td>
     </tr>
     <tr>
       <td><span class="table-key">Approval gate</span></td>
       <td class="table-desc">Only approved activities are published</td>
-      <td class="table-desc">The <code>Approved?</code> column of each content activity</td>
+      <td class="table-desc">The <code class="code-short">Approved?</code> column of each content activity</td>
       <td><a href="/docs/reference/content-queue/">Content queue</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Approval before publishing</span></td>
       <td class="table-desc">On the Team plan: what an account writes, and its ad-hoc actions, wait for approval unless the account holds the Decide Content Item Approvals permission; the approval records who and when. Off until your plan includes it</td>
-      <td class="table-desc">Your account's permissions; <strong>Require approval before publishing</strong> in Posture; <code>blowhorn content approve</code></td>
+      <td class="table-desc">Your account's permissions; <strong>Require approval before publishing</strong> in Posture; <code class="code-short">blowhorn content approve</code></td>
       <td><a href="/docs/reference/configuration/#approval-before-publishing">Configuration</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Held for approval</span></td>
       <td class="table-desc">On a plan that includes approval before publishing: what anyone without the Decide Content Item Approvals permission writes, an AI app included, waits until someone who has it approves or denies it. Approving lifts the hold only; a draft stays a draft. AI apps can't decide</td>
-      <td class="table-desc">Home's <strong>Needs you</strong>, <strong>Review N held posts</strong>; <code>blowhorn approvals list</code>, <code>approve</code> and <code>deny</code></td>
+      <td class="table-desc">Home's <strong>Needs you</strong>, <strong>Review N held posts</strong>; <code class="code-short">blowhorn approvals list</code>, <code class="code-short">approve</code> and <code class="code-short">deny</code></td>
       <td><a href="/docs/how-to/publish/approve-ai-app-posts/">Approve held posts</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Pause (Off duty in the app)</span></td>
       <td class="table-desc">Stops new claims on this computer, the whole fleet, or one scheduled order</td>
-      <td class="table-desc"><code>blowhorn schedule pause</code>, with <code>--all</code> or <code>--activity</code>; the rail's duty toggle, Home's Fleet card, an order's duty switch on its row, and the popover</td>
+      <td class="table-desc"><code class="code-short">blowhorn schedule pause</code>, with <code class="code-short">--all</code> or <code class="code-short">--activity</code>; the rail's duty toggle, Home's Fleet card, an order's duty switch on its row, and the popover</td>
       <td><a href="/docs/how-to/schedule/pause/">Pause and resume posting</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Stop everything</span></td>
-      <td class="table-desc">Raises the all-computers pause and ends runs already in progress at their next safe point, on every computer; without <code>--all</code> it stops this computer only</td>
-      <td class="table-desc"><code>blowhorn stop --all</code>; <code>blowhorn stop --resume</code> lifts it</td>
+      <td class="table-desc">Raises the all-computers pause and ends runs already in progress at their next safe point, on every computer; without <code class="code-short">--all</code> it stops this computer only</td>
+      <td class="table-desc"><code class="code-short">blowhorn stop --all</code>; <code class="code-short">blowhorn stop --resume</code> lifts it</td>
       <td><a href="/docs/how-to/schedule/pause/">Pause and resume posting</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Quiet hours</span></td>
       <td class="table-desc">The automatic pause: holds due scheduled activities inside a named window, in your time zone or a profile's own; they run when the window ends</td>
-      <td class="table-desc"><code>defaults.quiet_hours</code> and <code>defaults.quiet_hours_tz</code>; Posture in the app; a profile's Quiet Hours setting for its own activities</td>
+      <td class="table-desc"><code class="code-short">defaults.quiet_hours</code> and <code class="code-short">defaults.quiet_hours_tz</code>; Posture in the app; a profile's Quiet Hours setting for its own activities</td>
       <td><a href="/docs/how-to/schedule/pause/">Pause and resume posting</a>, <a href="/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Stop the current pass</span></td>
       <td class="table-desc">Ends the background service's pass at its next safe point; the activity in progress returns to the queue</td>
-      <td class="table-desc"><code>blowhorn service cancel</code></td>
+      <td class="table-desc"><code class="code-short">blowhorn service cancel</code></td>
       <td><a href="/docs/reference/cli/">CLI reference</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Pace</span></td>
       <td class="table-desc">How fast Blowhorn types and how long it pauses between actions</td>
-      <td class="table-desc"><code>--pace fast</code>, <code>normal</code>, <code>slow</code> or a number; <code>defaults.pace</code>; per platform with <code>defaults.pace_by_platform</code> (for example <code>x: slow</code>), which a <code>--pace</code> flag overrides for the run; Posture in the app</td>
+      <td class="table-desc"><code class="code-short">--pace fast</code>, <code class="code-short">normal</code>, <code class="code-short">slow</code> or a number; <code class="code-short">defaults.pace</code>; per platform with <code>defaults.pace_by_platform</code> (for example <code class="code-short">x: slow</code>), which a <code class="code-short">--pace</code> flag overrides for the run; Posture in the app</td>
       <td><a href="/docs/how-to/settings/defaults/">Change your defaults</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Pointer movement</span></td>
       <td class="table-desc">Turns the pointer movement before clicks on or off</td>
-      <td class="table-desc"><code>defaults.no_mouse_move</code>; your rules of engagement when the dial is unset; Posture in the app</td>
+      <td class="table-desc"><code class="code-short">defaults.no_mouse_move</code>; your rules of engagement when the dial is unset; Posture in the app</td>
       <td><a href="/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Rules of engagement (stored as the Risk Profile)</span></td>
       <td class="table-desc">Pace, pointer movement, caps, spacing, quiet hours, outreach and how much runs at once, in one choice: Safety on, Weapons tight or Weapons free</td>
-      <td class="table-desc">Posture in the app, for everyone, each platform, each profile or one profile on one platform; <code>blowhorn risk set</code>; <code>defaults.risk_profile</code></td>
+      <td class="table-desc">Posture in the app, for everyone, each platform, each profile or one profile on one platform; <code class="code-short">blowhorn risk set</code>; <code class="code-short">defaults.risk_profile</code></td>
       <td><a href="/docs/reference/configuration/#risk-profile-presets">Configuration</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Run size</span></td>
       <td class="table-desc">Caps how many people a follow or accept run takes on, and how many jobs a pass runs</td>
-      <td class="table-desc"><code>--limit</code> on <code>follow</code>, <code>accept</code> and <code>schedule tick</code></td>
+      <td class="table-desc"><code class="code-short">--limit</code> on <code class="code-short">follow</code>, <code class="code-short">accept</code> and <code class="code-short">schedule tick</code></td>
       <td><a href="/docs/reference/cli/">CLI reference</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Excluded profiles</span></td>
-      <td class="table-desc">Leaves profiles out of <code>--profile all</code></td>
-      <td class="table-desc"><code>--exclude</code>; <code>defaults.exclude</code>; Settings in the app</td>
+      <td class="table-desc">Leaves profiles out of <code class="code-short">--profile all</code></td>
+      <td class="table-desc"><code class="code-short">--exclude</code>; <code class="code-short">defaults.exclude</code>; Settings in the app</td>
       <td><a href="/docs/how-to/settings/defaults/">Change your defaults</a></td>
     </tr>
     <tr>
       <td><span class="table-key">Rate caps</span></td>
       <td class="table-desc">Built-in daily caps per action on every platform (2 Hacker News link submissions, 50 X posts, 400 X follows per profile a day), counted from your account's run ledger so they hold across computers; you can set lower caps of your own per platform and action, and for one profile only. X follows also pause at 15 in 15 minutes on the computer that runs them</td>
-      <td class="table-desc">Built in; your own in <code>defaults.caps</code> and a profile's <code>Daily Caps</code> attribute</td>
+      <td class="table-desc">Built in; your own in <code class="code-short">defaults.caps</code> and a profile's <code class="code-short">Daily Caps</code> attribute</td>
       <td><a href="/docs/reference/platforms/">Platforms</a>, <a href="/docs/reference/configuration/#daily-caps">Configuration</a></td>
     </tr>
     <tr>
@@ -1033,7 +1033,7 @@ control</a>).</p>
     <tr>
       <td><span class="table-key">One automation per platform across profiles</span></td>
       <td class="table-desc">Only one run at a time uses a platform on this computer, whichever profile it is for</td>
-      <td class="table-desc">Built in (the default; your rules of engagement keep it under Safety on and Weapons tight, Weapons free loosens it, and <code>defaults.concurrency.per_platform</code> set to <code>profile</code> loosens it whatever the preset); Posture in the app</td>
+      <td class="table-desc">Built in (the default; your rules of engagement keep it under Safety on and Weapons tight, Weapons free loosens it, and <code>defaults.concurrency.per_platform</code> set to <code class="code-short">profile</code> loosens it whatever the preset); Posture in the app</td>
       <td><a href="/docs/reference/configuration/">Configuration</a></td>
     </tr>
     <tr>
@@ -1065,16 +1065,16 @@ control</a>).</p>
 </div>
 <h2 id="your-rules-of-engagement">Your rules of engagement</h2><p>Think of your rules of engagement as the dials for how much risk you'll
 take and how fast you want things produced. One choice sets them
-together: <strong>Safety on</strong> (slow and careful; stored as <code>cautious</code>),
-<strong>Weapons tight</strong> (the default, normal pace; <code>standard</code>) or <strong>Weapons
-free</strong> (fast, and more noticeable; <code>brisk</code>). The CLI, the config file and
+together: <strong>Safety on</strong> (slow and careful; stored as <code class="code-short">cautious</code>),
+<strong>Weapons tight</strong> (the default, normal pace; <code class="code-short">standard</code>) or <strong>Weapons
+free</strong> (fast, and more noticeable; <code class="code-short">brisk</code>). The CLI, the config file and
 the reference keep the stored values and call the setting the Risk
 Profile.</p>
 <p>It covers the pace, pointer movement, caps, spacing between
 actions, quiet hours, outreach, the pause after a sign-in challenge, and
 how much runs at once. Safety on is meant to run one thing at a time,
 Weapons tight to keep one profile per platform at a time, and Weapons
-free to let different profiles share a platform (<code>blowhorn risk show</code>
+free to let different profiles share a platform (<code class="code-short">blowhorn risk show</code>
 reports these values, and the run gates enforce them when no explicit
 concurrency value sets them).</p>
 <p>Pick Safety on for a new account or an unattended run, and Weapons free for
@@ -1083,11 +1083,11 @@ under Safety on until it has some history, whatever you chose.</p>
 <p>Any single dial you set yourself wins over the preset for that dial,
 and the rest of the preset still applies around it. A profile with a
 dial set outside its preset is a custom profile: custom is a description of
-your mix, not a fourth choice to pick. <code>blowhorn risk show</code> names the
+your mix, not a fourth choice to pick. <code class="code-short">blowhorn risk show</code> names the
 dials you set outside the preset.</p>
 <p>Choose it in the app on the Posture screen, for everyone, for one
 platform, for one profile, or for one profile on one platform; or use
-<code>blowhorn risk set</code>. The <a href="/docs/reference/configuration/#risk-profile-presets">configuration reference</a>
+<code class="code-short">blowhorn risk set</code>. The <a href="/docs/reference/configuration/#risk-profile-presets">configuration reference</a>
 lists what each preset sets, and <a href="/docs/how-to/settings/choose-your-rules-of-engagement/">Choose your rules of engagement</a>
 says what each preset changes in your day.</p>
 <p>A platform's choice and a profile's choice each cover one dimension, so
@@ -1099,7 +1099,7 @@ profile someone deliberately held back. Going faster for one profile on
 one platform stays possible, but only as a choice made for that one cell.
 When the shared choices cannot be read, the platform level reads Safety
 on until they can, for the same reason.</p>
-<p>Safety on's quiet hours are its own. <code>defaults.quiet_hours</code>
+<p>Safety on's quiet hours are its own. <code class="code-short">defaults.quiet_hours</code>
 is a window you name yourself, in your time zone or a profile's, and it
 holds that profile's scheduled activities whatever preset is in force.</p>
 <h2 id="related">Related</h2><ul>

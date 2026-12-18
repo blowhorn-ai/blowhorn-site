@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -762,7 +762,7 @@ Blowhorn has stored the platform's own user id for that account (in the
 connection's metadata, beside the account page), a renamed handle still
 counts as the same account.
 A Hacker News account page is <code>https://news.ycombinator.com/user?id=&lt;name&gt;</code>:
-the account is the <code>id</code>.</p>
+the account is the <code class="code-short">id</code>.</p>
 <p>When nobody is signed in on LinkedIn, X, Reddit or Hacker News, Blowhorn
 signs in first, the way that platform's activities always have (with the
 login the profile stores, or by waiting for you when the run is not
@@ -792,7 +792,7 @@ rename of the handle does not look like a different account.</li>
 </ul>
 <p>On YouTube the signed-in channel is the one in the address Studio opens. If
 that address names no channel, or your YouTube credential
-(<code>YT_CHANNEL_URL</code>) names none, Blowhorn stops and sends nothing; if Studio
+(<code class="code-short">YT_CHANNEL_URL</code>) names none, Blowhorn stops and sends nothing; if Studio
 opens a different channel than the credential names, it refuses as before.
 Set the credential to your channel's <code>youtube.com/channel/UC...</code> address and
 sign in to the account that owns that channel in the profile's Chrome.</p>
@@ -841,18 +841,18 @@ see <strong>Nothing new found</strong>, wait a little and check again.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome discover                              <span class="c1"># records the sign-in as ada&#39;s account</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Each keeps a persistent Chrome session. Refresh it with <code>profile auth</code>.
+<p>Each keeps a persistent Chrome session. Refresh it with <code class="code-short">profile auth</code>.
 Under the default extension launch mode this is a sign-in by hand: a session
 that is already signed in is confirmed as it stands; otherwise the sign-in
 page opens, nothing is typed, and you finish signing in.
-With <code>--chrome-launch cdp</code>, and a username and password
+With <code class="code-short">--chrome-launch cdp</code>, and a username and password
 stored in the profile's credential in your
-account (<code>LI_USERNAME</code> and <code>LI_PASSWORD</code>, <code>X_USERNAME</code> and <code>X_PASSWORD</code>,
-<code>RDDT_USERNAME</code> and <code>RDDT_PASSWORD</code>, written with <code>blowhorn profile set</code>;
+account (<code class="code-short">LI_USERNAME</code> and <code class="code-short">LI_PASSWORD</code>, <code class="code-short">X_USERNAME</code> and <code class="code-short">X_PASSWORD</code>,
+<code class="code-short">RDDT_USERNAME</code> and <code class="code-short">RDDT_PASSWORD</code>, written with <code class="code-short">blowhorn profile set</code>;
 the app never asks for them), the login is attempted for you; otherwise
 the browser opens and you sign in by hand.
-The <code>persistent</code> launch mode, including <code>auto</code> when your Chrome is not
-ready to attach, is refused for <code>profile auth</code> and signs nothing in.</p>
+The <code class="code-short">persistent</code> launch mode, including <code class="code-short">auto</code> when your Chrome is not
+ready to attach, is refused for <code class="code-short">profile auth</code> and signs nothing in.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -868,8 +868,8 @@ ready to attach, is refused for <code>profile auth</code> and signs nothing in.<
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform reddit --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>With <code>--headless</code> the browser still opens as a background window and the
-manual sign-in is skipped: only the <code>cdp</code> launch mode
+<p>With <code class="code-short">--headless</code> the browser still opens as a background window and the
+manual sign-in is skipped: only the <code class="code-short">cdp</code> launch mode
 attempts the automated login. A
 CAPTCHA or second-factor challenge always hands back to you: unattended
 runs never wait for a person.</p>
@@ -877,8 +877,8 @@ runs never wait for a person.</p>
 Chrome session</strong> instead of a stored password or typed username. When
 setup's Confirm step found you signed in to one of them in a Chrome
 profile and you confirmed it, the profile holds a session key naming that
-Chrome profile (<code>LI_CHROME_SESSION</code>, <code>X_CHROME_SESSION</code>,
-<code>RDDT_CHROME_SESSION</code>, <code>HN_CHROME_SESSION</code>), and runs use the session in
+Chrome profile (<code class="code-short">LI_CHROME_SESSION</code>, <code class="code-short">X_CHROME_SESSION</code>,
+<code class="code-short">RDDT_CHROME_SESSION</code>, <code class="code-short">HN_CHROME_SESSION</code>), and runs use the session in
 the mapped Chrome profile.</p>
 <p>Setup does not ask for your username: the session is the account, and a
 background session check reads the account name off the signed-in page and
@@ -886,8 +886,8 @@ records it when the profile has none yet. If that session signs out, sign in
 again in Chrome; there is no password for Blowhorn to fall back to unless you
 store one too.</p>
 <h3 id="record-your-linkedin-page">Record your LinkedIn page</h3><p>Blowhorn finds your LinkedIn sign-in, which is an email, never your
-<code>/in/</code> name. Without that name it cannot tell your own posts from anyone
-else's, so it skips any <code>Amplify</code> row on LinkedIn for the profile and says
+<code class="code-short">/in/</code> name. Without that name it cannot tell your own posts from anyone
+else's, so it skips any <code class="code-short">Amplify</code> row on LinkedIn for the profile and says
 why. A session check (<code>blowhorn profile status --check-sessions</code>, which
 the app runs in the background) reads the name off your signed-in LinkedIn
 feed and records it when the profile has none yet; it never replaces a page
@@ -927,7 +927,7 @@ Bluesky accepts it, so a refused credential is never saved.</p>
 </figure>
 <p>In a terminal it asks for both (the stored handle is the default; a blank
 app password keeps the stored one). Supply them without a prompt with
-<code>--handle</code> and <code>--app-password-stdin</code>. Otherwise the stored pair is logged
+<code class="code-short">--handle</code> and <code class="code-short">--app-password-stdin</code>. Otherwise the stored pair is logged
 in with and nothing is written. Make the app password in your Bluesky
 account settings with &quot;Allow access to your direct messages&quot; turned on; your
 main password never goes here. Blowhorn sends direct messages as the account,
@@ -935,8 +935,8 @@ so a password without that access is refused, though Bluesky accepts it. An
 app password made before Blowhorn needed direct messages often lacks it: make
 a new one. To have Blowhorn make the app password from your bsky.app sign-in
 in Chrome instead, see <a href="/docs/how-to/set-up/turn-on-bluesky/">Turn on Bluesky</a>.</p>
-<p>Check an app password without storing it with <code>profile verify</code>. It answers
-<code>rejected</code> with the code <code>ErrCredentialNoDirectMessages</code> for one that signs in
+<p>Check an app password without storing it with <code class="code-short">profile verify</code>. It answers
+<code class="code-short">rejected</code> with the code <code>ErrCredentialNoDirectMessages</code> for one that signs in
 but can't reach direct messages:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -951,7 +951,7 @@ but can't reach direct messages:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span><span class="nb">printf</span> <span class="s1">&#39;%s\n&#39;</span> <span class="s2">&#34;</span><span class="nv">$APP_PASSWORD</span><span class="s2">&#34;</span> <span class="p">|</span> blowhorn profile verify --platform bluesky --handle ada.bsky.social --app-password-stdin --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h2 id="github">GitHub</h2><p>Store a personal access token as the profile's <code>GH_TOKEN</code>. It lands in the
+<h2 id="github">GitHub</h2><p>Store a personal access token as the profile's <code class="code-short">GH_TOKEN</code>. It lands in the
 profile's GitHub credential in your account:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -981,10 +981,10 @@ profile's GitHub credential in your account:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>The check reports the login the token signs in as and its scopes. A
-classic token needs <code>user:follow</code> to follow and <code>repo</code> to react; a
+classic token needs <code class="code-short">user:follow</code> to follow and <code class="code-short">repo</code> to react; a
 fine-grained token needs read and write on Followers to follow, and on
 Issues (and Pull requests for PR targets) to react.</p>
-<h2 id="hacker-news">Hacker News</h2><p>Store the login with <code>profile set</code>. The password is read from your
+<h2 id="hacker-news">Hacker News</h2><p>Store the login with <code class="code-short">profile set</code>. The password is read from your
 account; the username is only needed when you sign in with a password:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1001,7 +1001,7 @@ account; the username is only needed when you sign in with a password:</p>
 </figure>
 <p>Or work from a <strong>confirmed Chrome session</strong>: if setup's Confirm step
 found you signed in to Hacker News in a Chrome profile and you confirmed
-it, the profile holds <code>HN_CHROME_SESSION</code> naming that Chrome profile
+it, the profile holds <code class="code-short">HN_CHROME_SESSION</code> naming that Chrome profile
 instead of a password, and runs use that session. Setup does not ask for
 your username: a background session check reads it off the signed-in
 page's header and records it when the profile has none yet. If the
@@ -1050,8 +1050,8 @@ Slack app install is needed. To capture a new workspace, name it:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform slack --profile ada --workspace acme.slack.com</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Omit <code>--workspace</code> to refresh every workspace already listed under
-<code>slack_workspaces</code> in that credential.</p>
+<p>Omit <code class="code-short">--workspace</code> to refresh every workspace already listed under
+<code class="code-short">slack_workspaces</code> in that credential.</p>
 <h2 id="youtube">YouTube</h2><p>Let the extension reach YouTube in the profile's mapped Chrome, and sign in
 to the channel there by hand. In the desktop app, open <strong>Profiles</strong>, open the
 profile, go to its <strong>Browser</strong> tab, pick the Google Chrome profile that has
@@ -1114,7 +1114,7 @@ opens that field; empty the field to remove the channel. From Terminal:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>A handle address (<code>https://www.youtube.com/@name</code>) is refused with the
-reason, in the app and by <code>profile set</code>, and nothing is saved: it names no
+reason, in the app and by <code class="code-short">profile set</code>, and nothing is saved: it names no
 channel ID, and Blowhorn never guesses which channel a handle means. A
 profile that already holds a handle address reads <strong>Needs channel ID</strong> on its
 <strong>Accounts</strong> tab; choose that row and paste the address by ID. Until the
@@ -1191,8 +1191,8 @@ consent refreshes only with the client that issued it.</p>
 </figure>
 <p>Google's consent page opens in your default browser. Sign in, choose
 the channel and allow access. Blowhorn waits up to five minutes for the
-answer on 127.0.0.1, then stores <code>YT_OAUTH_REFRESH_TOKEN</code> and
-<code>YT_OAUTH_SCOPES</code> in the profile's YouTube credential, with the client
+answer on 127.0.0.1, then stores <code class="code-short">YT_OAUTH_REFRESH_TOKEN</code> and
+<code class="code-short">YT_OAUTH_SCOPES</code> in the profile's YouTube credential, with the client
 from step 3 when it came from the environment. If you refuse, close the
 page or let the five minutes pass, nothing is stored; run the command
 again.</p>
@@ -1250,7 +1250,7 @@ with it:</p>
 </figure>
 <p>Blowhorn revokes the refresh token at Google, deletes the YouTube channel
 and video figures it kept for that profile, and clears
-<code>YT_OAUTH_REFRESH_TOKEN</code> and <code>YT_OAUTH_SCOPES</code>. The summary counts the
+<code class="code-short">YT_OAUTH_REFRESH_TOKEN</code> and <code class="code-short">YT_OAUTH_SCOPES</code>. The summary counts the
 figures deleted. Other profiles' figures stay, and so does the OAuth
 client, so giving the consent again needs no setup.</p>
 </li>

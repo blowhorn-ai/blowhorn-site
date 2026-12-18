@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,21 +732,21 @@
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>--pace</code></span></td>
+      <td><span class="table-key"><code class="code-short">--pace</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Pace of the random delays between actions, accepted by every blowhorn command and before the command word as well (<code>blowhorn --pace slow post ...</code>): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code>BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set). Commands that never sleep accept it and say so in their own <code>--help</code></td>
+      <td class="table-desc">Pace of the random delays between actions, accepted by every blowhorn command and before the command word as well (<code>blowhorn --pace slow post ...</code>): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then <code class="code-short">BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set). Commands that never sleep accept it and say so in their own <code class="code-short">--help</code></td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--risk-profile</code></span></td>
+      <td><span class="table-key"><code class="code-short">--risk-profile</code></span></td>
       <td>string</td>
       <td></td>
       <td class="table-desc">Risk Profile this run uses, accepted by every blowhorn command and before the command word as well (<code>blowhorn --risk-profile cautious post ...</code>): cautious, standard or brisk. For one run it beats the schedule's value, the profile's choice and configuration; a value after the command word wins over one before it. An unrecognized value is rejected before anything runs</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--version</code>, <code>-V</code></span></td>
+      <td><span class="table-key"><code class="code-short">--version</code>, <code class="code-short">-V</code></span></td>
       <td>boolean</td>
-      <td><code>false</code></td>
+      <td><code class="code-short">false</code></td>
       <td class="table-desc">Print the version and exit</td>
     </tr>
   </tbody>
@@ -766,57 +766,57 @@
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>--chrome-launch</code></span></td>
+      <td><span class="table-key"><code class="code-short">--chrome-launch</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">How this run reaches Google Chrome, for one run: <code>extension</code> (the default) drives Chrome through the Blowhorn Chrome extension and starts no Playwright Chrome; <code>persistent</code> launches Blowhorn's own Chrome from chrome.automation_data_dir with the mapped profile directory inside it; <code>cdp</code> attaches to a running Chrome that is ready per <code>blowhorn chrome status</code> (daily Chrome asks you to Allow once per connection; a dedicated attach-chrome started with <code>blowhorn chrome attach-chrome start</code> does not); and <code>auto</code> attaches when Chrome is ready and launches otherwise. This flag, then <code>BLOWHORN_CHROME_LAUNCH</code>, then <code>BLOWHORN_BROWSER_DRIVER</code>, then defaults.chrome.launch_mode in .blowhorn.yaml, selects the driver a run actually uses. Any other value is refused before anything runs. Every browser run needs the profile mapped with <code>blowhorn chrome map</code> first, in any mode. A scheduler tick's jobs each resolve their own mode (this flag on the tick, <code>BLOWHORN_CHROME_LAUNCH</code>, the job's driver mode, <code>BLOWHORN_BROWSER_DRIVER</code>, defaults.chrome.launch_mode, then the extension)</td>
+      <td class="table-desc">How this run reaches Google Chrome, for one run: <code class="code-short">extension</code> (the default) drives Chrome through the Blowhorn Chrome extension and starts no Playwright Chrome; <code class="code-short">persistent</code> launches Blowhorn's own Chrome from chrome.automation_data_dir with the mapped profile directory inside it; <code class="code-short">cdp</code> attaches to a running Chrome that is ready per <code class="code-short">blowhorn chrome status</code> (daily Chrome asks you to Allow once per connection; a dedicated attach-chrome started with <code>blowhorn chrome attach-chrome start</code> does not); and <code class="code-short">auto</code> attaches when Chrome is ready and launches otherwise. This flag, then <code class="code-short">BLOWHORN_CHROME_LAUNCH</code>, then <code class="code-short">BLOWHORN_BROWSER_DRIVER</code>, then defaults.chrome.launch_mode in .blowhorn.yaml, selects the driver a run actually uses. Any other value is refused before anything runs. Every browser run needs the profile mapped with <code class="code-short">blowhorn chrome map</code> first, in any mode. A scheduler tick's jobs each resolve their own mode (this flag on the tick, <code class="code-short">BLOWHORN_CHROME_LAUNCH</code>, the job's driver mode, <code class="code-short">BLOWHORN_BROWSER_DRIVER</code>, defaults.chrome.launch_mode, then the extension)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--config</code></span></td>
+      <td><span class="table-key"><code class="code-short">--config</code></span></td>
       <td>string</td>
       <td></td>
       <td class="table-desc">Path to global config file (default: ./.blowhorn.yaml)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--dry-run</code></span></td>
+      <td><span class="table-key"><code class="code-short">--dry-run</code></span></td>
       <td>boolean</td>
-      <td><code>false</code></td>
+      <td><code class="code-short">false</code></td>
       <td class="table-desc">Simulate execution without making changes</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--exclude</code>, <code>--e</code></span></td>
+      <td><span class="table-key"><code class="code-short">--exclude</code>, <code class="code-short">--e</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Profiles to exclude when using <code>--profile</code> all (comma delimited); alias: <code>--e</code>; use <code>none</code> or an empty string to clear configured defaults</td>
+      <td class="table-desc">Profiles to exclude when using <code class="code-short">--profile</code> all (comma delimited); alias: <code class="code-short">--e</code>; use <code class="code-short">none</code> or an empty string to clear configured defaults</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--headed</code></span></td>
+      <td><span class="table-key"><code class="code-short">--headed</code></span></td>
       <td>boolean</td>
-      <td><code>false</code></td>
-      <td class="table-desc">Keep the browser window visible and in front (overrides <code>--headless</code>) so a person can finish a sign-in or challenge</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Keep the browser window visible and in front (overrides <code class="code-short">--headless</code>) so a person can finish a sign-in or challenge</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--headless</code></span></td>
+      <td><span class="table-key"><code class="code-short">--headless</code></span></td>
       <td>boolean</td>
-      <td><code>false</code></td>
-      <td class="table-desc">Run unattended in a background browser window: never headless (Chrome would announce the run as HeadlessChrome to every site) and no waiting for a person at a sign-in or challenge. When the run attaches to your running Chrome (<code>--chrome-launch</code> cdp, or auto while <code>blowhorn chrome status</code> says ready) the tab opens in its own visible Chrome window instead: a hidden tab is throttled, so the previous app is only re-activated once</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Run unattended in a background browser window: never headless (Chrome would announce the run as HeadlessChrome to every site) and no waiting for a person at a sign-in or challenge. When the run attaches to your running Chrome (<code class="code-short">--chrome-launch</code> cdp, or auto while <code class="code-short">blowhorn chrome status</code> says ready) the tab opens in its own visible Chrome window instead: a hidden tab is throttled, so the previous app is only re-activated once</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--log-dir</code></span></td>
+      <td><span class="table-key"><code class="code-short">--log-dir</code></span></td>
       <td>string</td>
       <td></td>
       <td class="table-desc">Directory where daily rotated stdout/stderr logs are persisted while still streaming to the console</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--profile</code></span></td>
+      <td><span class="table-key"><code class="code-short">--profile</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Profile context (name, comma-delimited names, or <code>all</code> alias for all profiles)</td>
+      <td class="table-desc">Profile context (name, comma-delimited names, or <code class="code-short">all</code> alias for all profiles)</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>--verbose</code>, <code>-v</code></span></td>
+      <td><span class="table-key"><code class="code-short">--verbose</code>, <code class="code-short">-v</code></span></td>
       <td>boolean</td>
-      <td><code>false</code></td>
+      <td><code class="code-short">false</code></td>
       <td class="table-desc">Enable verbose output (includes COMMAND SUMMARY)</td>
     </tr>
   </tbody>
@@ -834,20 +834,20 @@
   </thead>
   <tbody>
     <tr>
-      <td><span class="table-key"><code>0</code></span></td>
+      <td><span class="table-key"><code class="code-short">0</code></span></td>
       <td class="table-desc">Success.</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>1</code></span></td>
-      <td class="table-desc">The command failed; with <code>--json</code>, stdout is a Problem (<code>ok: false</code>, <code>error</code>).</td>
+      <td><span class="table-key"><code class="code-short">1</code></span></td>
+      <td class="table-desc">The command failed; with <code class="code-short">--json</code>, stdout is a Problem (<code class="code-short">ok: false</code>, <code class="code-short">error</code>).</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>2</code></span></td>
+      <td><span class="table-key"><code class="code-short">2</code></span></td>
       <td class="table-desc">Usage error: an unknown flag or a bad argument (Click).</td>
     </tr>
     <tr>
-      <td><span class="table-key"><code>3</code></span></td>
-      <td class="table-desc">The store is unavailable (<code>EXIT_STORE_UNAVAILABLE</code>); with <code>--json</code>, stdout is a Problem.</td>
+      <td><span class="table-key"><code class="code-short">3</code></span></td>
+      <td class="table-desc">The store is unavailable (<code class="code-short">EXIT_STORE_UNAVAILABLE</code>); with <code class="code-short">--json</code>, stdout is a Problem.</td>
     </tr>
   </tbody>
 </table>

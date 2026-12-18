@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -744,7 +744,7 @@ Chrome extension and launches nothing of its own. Change it only when one run
 or one job needs a real Chrome window. Advanced page: the default is the right
 choice until you have a reason.</p>
 <h2 id="before-you-start">Before you start</h2><p>Every profile the run acts for must be mapped to a Chrome profile first. A run
-refuses an unmapped profile by name in every mode. <code>blowhorn chrome status</code>
+refuses an unmapped profile by name in every mode. <code class="code-short">blowhorn chrome status</code>
 reports which mode a run would use right now, and every run names the driver
 it used once.</p>
 <h2 id="the-default-the-extension">The default: the extension</h2><p>With nothing set, a run drives your mapped Chrome profiles through the
@@ -773,7 +773,7 @@ X posts and X sign-ins stop before anything is typed. Run those with
 <p>The run launches Blowhorn's own Chrome from its automation directory, with
 your mapped Chrome directory as the profile inside it. No allow dialog ever,
 and it runs beside your open daily Chrome without contending for its lock.
-Each automation profile starts empty, so sign it in once with <code>--headed</code>
+Each automation profile starts empty, so sign it in once with <code class="code-short">--headed</code>
 before a real run.</p>
 <p>The launched window is a normal window placed off to the side (2500,60),
 never minimized and never hidden, with the previous app re-activated so it
@@ -781,7 +781,7 @@ takes no focus. A minimized or app-hidden window puts the page into
 <code>visibilityState: 'hidden'</code> with timers throttled to about one second, which
 is what a site's own scripts see while a flow waits for them;
 the visible posture is what keeps a flow's waits running at pace. A
-<code>--headless</code> request becomes this window, and the unattended argv does not
+<code class="code-short">--headless</code> request becomes this window, and the unattended argv does not
 change.</p>
 <p>A locked screen or a sleeping display covers that window too, which is the
 usual state of an idle Mac at a scheduled run. Blowhorn keeps its tab visible
@@ -813,12 +813,12 @@ Chrome on a tree of its own. Chrome 136 and later ignore the classic port
 switch on the default data directory, which is why this is a separate Chrome
 and not your daily one. Mac only.</p>
 <p><strong>What you are trading.</strong> That Chrome's debugging port has no password and
-asks for no Allow. It is bound to <code>127.0.0.1</code>, so nothing off this computer can
-reach it. But <code>127.0.0.1</code> is shared by every macOS user on this Mac: any
+asks for no Allow. It is bound to <code class="code-short">127.0.0.1</code>, so nothing off this computer can
+reach it. But <code class="code-short">127.0.0.1</code> is shared by every macOS user on this Mac: any
 program running as you, <strong>or as any other user signed in on this Mac</strong>, can
 drive that Chrome and read its cookies, for every account signed in there. That
-is why this route is off by default: <code>start</code> and <code>install-agent</code> refuse unless
-you pass <code>--allow-other-users</code>. Do not use it on a Mac other people sign in to.
+is why this route is off by default: <code class="code-short">start</code> and <code class="code-short">install-agent</code> refuse unless
+you pass <code class="code-short">--allow-other-users</code>. Do not use it on a Mac other people sign in to.
 Sign it in only to the accounts Blowhorn posts from, never your personal email
 or bank.</p>
 <h3 id="section-1-sign-in-once-with-no-debugging">1. Sign in once, with no debugging</h3><figure class="term term-prompt" data-lang="bash">
@@ -856,24 +856,24 @@ the sign-ins are saved. They carry over to the next step.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn post --profile ada --chrome-launch cdp</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>start</code> launches Chrome with <code>--remote-debugging-port=0 --remote-debugging-address=127.0.0.1</code>,
-<code>--disable-blink-features=AutomationControlled</code> and <code>--test-type</code> (the
-same pair launch mode passes, which keeps <code>navigator.webdriver</code> false
-and the unsupported-flag infobar off), plus <code>--no-startup-window</code>, so it
+<p><code class="code-short">start</code> launches Chrome with <code>--remote-debugging-port=0 --remote-debugging-address=127.0.0.1</code>,
+<code>--disable-blink-features=AutomationControlled</code> and <code class="code-short">--test-type</code> (the
+same pair launch mode passes, which keeps <code class="code-short">navigator.webdriver</code> false
+and the unsupported-flag infobar off), plus <code class="code-short">--no-startup-window</code>, so it
 starts with no window and never comes in front of what you are doing. To sign
-a profile in, click Chrome in the Dock to open its window. Then <code>start</code>
+a profile in, click Chrome in the Dock to open its window. Then <code class="code-short">start</code>
 steps back: Blowhorn never drives
 that process directly, only tabs in it. Chrome picks the port and records it
-in <code>DevToolsActivePort</code>. Before every <code>cdp</code> run attaches, Blowhorn checks that
+in <code class="code-short">DevToolsActivePort</code>. Before every <code class="code-short">cdp</code> run attaches, Blowhorn checks that
 the recorded port is listened on by the Chrome holding the tree (its
-<code>SingletonLock</code>), on loopback only, and refuses by name otherwise.</p>
-<p>One step can still bring Chrome forward for a moment: when a <code>cdp</code> run proves
-which profile it is in, it hands Chrome a <code>--new-window</code> command line so the
+<code class="code-short">SingletonLock</code>), on loopback only, and refuses by name otherwise.</p>
+<p>One step can still bring Chrome forward for a moment: when a <code class="code-short">cdp</code> run proves
+which profile it is in, it hands Chrome a <code class="code-short">--new-window</code> command line so the
 right profile opens the proof tab. That handoff is kept because the profile
 proof depends on it.</p>
 <p>That window is Blowhorn's own, so a locked screen or a sleeping display may
 cover it. Blowhorn keeps its tab visible to the page through Chrome's focus
-emulation, so a scheduled <code>cdp</code> run clicks and types at its usual pace while
+emulation, so a scheduled <code class="code-short">cdp</code> run clicks and types at its usual pace while
 your Mac is locked.</p>
 <h3 id="section-3-keep-it-up-for-scheduled-jobs">3. Keep it up for scheduled jobs</h3><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -889,38 +889,38 @@ your Mac is locked.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn config <span class="nb">set</span> defaults.chrome.launch_mode cdp</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code>install-agent</code> adds a LaunchAgent, <code>ai.blowhorn.attach-chrome</code>, that runs
-<code>attach-chrome start</code> once at each login. It never restarts a Chrome you
-quit. With <code>defaults.chrome.data_dir</code> pointing at the tree and
-<code>defaults.chrome.launch_mode</code> set to <code>cdp</code>, every scheduler tick attaches to
+<p><code class="code-short">install-agent</code> adds a LaunchAgent, <code>ai.blowhorn.attach-chrome</code>, that runs
+<code class="code-short">attach-chrome start</code> once at each login. It never restarts a Chrome you
+quit. With <code class="code-short">defaults.chrome.data_dir</code> pointing at the tree and
+<code>defaults.chrome.launch_mode</code> set to <code class="code-short">cdp</code>, every scheduler tick attaches to
 it with no dialog. To pin one job instead of the whole checkout, set that
-job's <code>Driver Mode</code> to <code>cdp</code>. <code>uninstall-agent</code> removes the agent and leaves
-Chrome running. <code>blowhorn uninstall</code> removes it
+job's <code class="code-short">Driver Mode</code> to <code class="code-short">cdp</code>. <code class="code-short">uninstall-agent</code> removes the agent and leaves
+Chrome running. <code class="code-short">blowhorn uninstall</code> removes it
 too.</p>
 <h3 id="day-to-day">Day to day</h3><ul>
 <li><code>blowhorn chrome attach-chrome</code> reports the tree: whether a Chrome holds
-it, its recorded port, and the next step. Any action with <code>--dry-run</code>
+it, its recorded port, and the next step. Any action with <code class="code-short">--dry-run</code>
 prints what it would do and does nothing.</li>
 <li><code>blowhorn chrome attach-chrome stop</code> quits that Chrome the way Cmd-Q does
-(DevTools <code>Browser.close</code>, so a sign-in it just refreshed is saved), waits,
-then sends <code>SIGTERM</code>. It never force-kills, signals only a Chrome started on
-this tree, and skips <code>Browser.close</code> when the recorded port is not that
-Chrome's own. Use it before <code>signin</code> when a site needs signing in again.</li>
+(DevTools <code class="code-short">Browser.close</code>, so a sign-in it just refreshed is saved), waits,
+then sends <code class="code-short">SIGTERM</code>. It never force-kills, signals only a Chrome started on
+this tree, and skips <code class="code-short">Browser.close</code> when the recorded port is not that
+Chrome's own. Use it before <code class="code-short">signin</code> when a site needs signing in again.</li>
 <li>Starting, signing in and stopping are refused when the tree is Chrome's own
 data directory (any channel's, or a link to one). Starting is also refused
 when a Chrome with a port is already up there, and while the tree is open
-without debugging (the <code>signin</code> window). A <code>DevToolsActivePort</code> left by a
+without debugging (the <code class="code-short">signin</code> window). A <code class="code-short">DevToolsActivePort</code> left by a
 crashed Chrome is cleared, not refused.</li>
 </ul>
-<h2 id="one-scheduled-job-its-own-driver">One scheduled job, its own driver</h2><p>A job names its driver in its <code>Driver Mode</code>: <code>default</code>, <code>extension</code>,
-<code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code> or <code>persistent</code>. The two
-<code>extension-</code> values pick the extension and its <a href="/docs/reference/chrome/#extension-mode-classic-or-background">mode</a>
-for that job. Set &quot;browser driver&quot; in the job editor, or the key on <code>blowhorn schedule save</code>. The choice belongs to that job alone and applies to nothing
+<h2 id="one-scheduled-job-its-own-driver">One scheduled job, its own driver</h2><p>A job names its driver in its <code class="code-short">Driver Mode</code>: <code class="code-short">default</code>, <code class="code-short">extension</code>,
+<code class="code-short">extension-classic</code>, <code class="code-short">extension-background</code>, <code class="code-short">cdp</code> or <code class="code-short">persistent</code>. The two
+<code class="code-short">extension-</code> values pick the extension and its <a href="/docs/reference/chrome/#extension-mode-classic-or-background">mode</a>
+for that job. Set &quot;browser driver&quot; in the job editor, or the key on <code class="code-short">blowhorn schedule save</code>. The choice belongs to that job alone and applies to nothing
 else in the pass.</p>
 <p>One explicit override still wins over the job: a launch mode forced on the
-whole tick (<code>--chrome-launch</code> on the tick, or <code>BLOWHORN_CHROME_LAUNCH</code> in its
-environment). A tick forced to <code>extension</code> still runs an <code>extension-classic</code>
-or <code>extension-background</code> job in that job's mode, since the driver is the one
+whole tick (<code class="code-short">--chrome-launch</code> on the tick, or <code class="code-short">BLOWHORN_CHROME_LAUNCH</code> in its
+environment). A tick forced to <code class="code-short">extension</code> still runs an <code class="code-short">extension-classic</code>
+or <code class="code-short">extension-background</code> job in that job's mode, since the driver is the one
 it asked for. The job's log names the driver it used and says when an override
 beat it.</p>
 <h2 id="where-the-setting-is-read">Where the setting is read</h2><p>Top wins over everything below it.</p>
@@ -944,7 +944,7 @@ beat it.</p>
     </tr>
     <tr>
       <td><span class="table-key">one scheduled job</span></td>
-      <td class="table-desc">its <code>Driver Mode</code> (<code>default</code>, <code>extension</code>, <code>extension-classic</code>, <code>extension-background</code>, <code>cdp</code>, <code>persistent</code>)</td>
+      <td class="table-desc">its <code class="code-short">Driver Mode</code> (<code class="code-short">default</code>, <code class="code-short">extension</code>, <code class="code-short">extension-classic</code>, <code class="code-short">extension-background</code>, <code class="code-short">cdp</code>, <code class="code-short">persistent</code>)</td>
     </tr>
     <tr>
       <td><span class="table-key">debugging</span></td>
@@ -952,7 +952,7 @@ beat it.</p>
     </tr>
     <tr>
       <td><span class="table-key">this checkout</span></td>
-      <td class="table-desc"><code>defaults.chrome.launch_mode</code> in <code>.blowhorn.yaml</code></td>
+      <td class="table-desc"><code>defaults.chrome.launch_mode</code> in <code class="code-short">.blowhorn.yaml</code></td>
     </tr>
     <tr>
       <td><span class="table-key">nothing set</span></td>
@@ -961,8 +961,8 @@ beat it.</p>
   </tbody>
 </table>
 </div>
-<p>A value outside the four is refused before anything runs. A forced <code>cdp</code>
-against a Chrome that is not ready is refused with the next step <code>blowhorn chrome status</code> prints; only <code>auto</code> falls back to launching, and says so once.</p>
+<p>A value outside the four is refused before anything runs. A forced <code class="code-short">cdp</code>
+against a Chrome that is not ready is refused with the next step <code class="code-short">blowhorn chrome status</code> prints; only <code class="code-short">auto</code> falls back to launching, and says so once.</p>
 <p>A scheduler tick adds no layer of its own: unless the flag is on the tick's
 argv, each job resolves its own driver.</p>
 <h2 id="when-something-refuses">When something refuses</h2>
@@ -981,7 +981,7 @@ argv, each job resolves its own driver.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>chrome launch mode is cdp but chrome is not ready: &lt;next step&gt;</code></span></td>
-      <td class="table-desc">do the next step, or drop the forced <code>cdp</code></td>
+      <td class="table-desc">do the next step, or drop the forced <code class="code-short">cdp</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code>chrome's 'Allow remote debugging?' dialog was not answered within 120 s; …</code> (20 s for a scheduled job)</span></td>
@@ -997,11 +997,11 @@ argv, each job resolves its own driver.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>… is open in a chrome without remote debugging (pid &lt;n&gt;) …</code></span></td>
-      <td class="table-desc">quit the <code>signin</code> window (Cmd-Q), then <code>attach-chrome start --allow-other-users</code></td>
+      <td class="table-desc">quit the <code class="code-short">signin</code> window (Cmd-Q), then <code>attach-chrome start --allow-other-users</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code>port &lt;n&gt; is listened on by pid &lt;m&gt;, not by the chrome holding …</code></span></td>
-      <td class="table-desc">another program has that port: <code>attach-chrome stop</code>, then <code>start</code></td>
+      <td class="table-desc">another program has that port: <code class="code-short">attach-chrome stop</code>, then <code class="code-short">start</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code>no live chrome holds … so port &lt;n&gt; recorded there is left over …</code></span></td>

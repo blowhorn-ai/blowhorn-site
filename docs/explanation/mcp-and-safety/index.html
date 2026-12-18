@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -732,7 +732,7 @@
   </ul>
 </div>
 </details><p>An AI assistant that connects to Blowhorn over MCP gets no powers of
-its own. The hosted server at <code>https://mcp.blowhorn.ai</code> serves 37 tools
+its own. The hosted server at <code class="code-short">https://mcp.blowhorn.ai</code> serves 37 tools
 at Cloud 1.0.416 and later: 27 reads and ten writes. The reads show
 your queue, profiles, connections, schedules, approval requests and
 activity. The writes add or change content in your queue, create or
@@ -747,14 +747,14 @@ in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant ove
 MCP</a>, and the exact rules are
 in the <a href="/docs/reference/mcp-server/">MCP server reference</a>.</p>
 <h2 id="a-thin-layer-over-the-cli">A thin layer over the CLI</h2><p>The desktop app's process holds no Blowhorn logic of its own. When it
-runs a tool, it runs the matching <code>blowhorn</code> command on your computer
+runs a tool, it runs the matching <code class="code-short">blowhorn</code> command on your computer
 and hands back what it printed. The hosted server does not do that:
 its tools read and write your Blowhorn account directly, as described
 <a href="/docs/explanation/mcp-and-safety/#the-hosted-server">below</a>. There is one
 tool per command on the desktop process, built
 from the same command descriptions the CLI reference is built from,
 except a few that are hidden by default (see below). A new command
-becomes a new tool once the app's <code>blowhorn mcp-server</code> binary is
+becomes a new tool once the app's <code class="code-short">blowhorn mcp-server</code> binary is
 rebuilt, since the binary carries the command descriptions inside it.</p>
 <p>That design is deliberate. Every limit Blowhorn already enforces
 lives in the command, not in the door you came through. Pacing, risk
@@ -781,7 +781,7 @@ and it is also public.</p>
 to ask you before a call. The rules below are what Blowhorn itself
 enforces, whatever the client does with the hints.</p>
 <h2 id="dry-run-first-confirm-to-act">Dry run first, confirm to act</h2><p>A tool that only reads runs as asked. A tool that changes anything
-runs as a dry run unless the call says <code>confirm</code>. So the first answer
+runs as a dry run unless the call says <code class="code-short">confirm</code>. So the first answer
 to &quot;queue this post&quot; is a rehearsal: what would be written, with
 nothing written. The assistant has to come back and confirm.</p>
 <p>That gives you a natural place to say no. A careful assistant shows
@@ -813,7 +813,7 @@ hold the permission.</p>
 <p>No plan includes the feature yet, so for now nothing is held. An
 assistant's confirmed writes keep the approval it sets (an item stays a
 draft unless marked ready), a confirmed approval approves, and a
-confirmed action publishes. On this server, <code>confirm</code> is the go-ahead
+confirmed action publishes. On this server, <code class="code-short">confirm</code> is the go-ahead
 for a single call. Leave calls unconfirmed (they run as dry runs) and
 confirm only what you have read.</p>
 <h2 id="secrets-stay-out-of-the-conversation">Secrets stay out of the conversation</h2><p>The assistant never needs your platform credentials. The commands
@@ -825,7 +825,7 @@ an empty value, or a value from a fixed list, such as whether a token
 is set, comes through as it is, so the assistant can still tell what
 is configured. It never logs a tool's arguments, because
 an argument can itself be a secret.</p>
-<h2 id="the-hosted-server">The hosted server</h2><p>Clients connect to the hosted server at <code>https://mcp.blowhorn.ai</code>
+<h2 id="the-hosted-server">The hosted server</h2><p>Clients connect to the hosted server at <code class="code-short">https://mcp.blowhorn.ai</code>
 (Streamable HTTP). The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
 MCP</a>. Sign-in is OAuth 2.1 with
 dynamic client registration and PKCE, or a Bearer API token. The
@@ -842,7 +842,7 @@ you sign in, and Blowhorn's consent screen shows one line for each,
 such as &quot;Read your content and uploaded media&quot; or &quot;Create, change and
 cancel your schedules, never delete them&quot;. A connection granted only
 read scopes can never write, and a tool whose scope is missing is
-refused with <code>403 insufficient_scope</code>. A scope never adds a
+refused with <code class="code-short">403 insufficient_scope</code>. A scope never adds a
 permission you lack, and some permissions no scope carries, such as
 deciding an approval or deleting a schedule. A Bearer API token acts
 with your own permissions.</p>
@@ -851,7 +851,7 @@ with your own permissions.</p>
 <p><strong>AI apps never approve their own work.</strong> No tool approves or denies
 a request or lifts an approval hold, and Blowhorn refuses an AI app's
 sign-in on those routes. An assistant can read what waits
-(<code>listRequests</code>, <code>getRequest</code>), never decide it.</p>
+(<code class="code-short">listRequests</code>, <code class="code-short">getRequest</code>), never decide it.</p>
 </li>
 <li>
 <p><strong>AI apps never read a secret.</strong> No tool returns a password, token,
@@ -888,7 +888,7 @@ careful client asks you before each one.</p>
 <li>
 <p><strong>Some tools need your plan.</strong> The content, upload and approval tools
 need a Blowhorn plan. Without one, the call is refused with
-<code>plan_required</code> and does nothing; the refusal says what the plan
+<code class="code-short">plan_required</code> and does nothing; the refusal says what the plan
 lacks and that an organization admin or owner can change it.</p>
 </li>
 <li>
@@ -898,13 +898,13 @@ count takes in everything the organization created that day, by a
 person, the desktop app or an AI app, so an AI app cannot use more
 than the plan allows (the reference lists the
 <a href="/docs/reference/mcp-server/#status-handling">tool error each answers</a>). An edit must name
-the version it read (<code>expectedFingerprint</code> or <code>expectedUpdatedAt</code>), so
+the version it read (<code class="code-short">expectedFingerprint</code> or <code class="code-short">expectedUpdatedAt</code>), so
 a stale edit changes nothing, and a retry with the same
-<code>idempotencyKey</code> creates nothing twice.</p>
+<code class="code-short">idempotencyKey</code> creates nothing twice.</p>
 </li>
 </ul>
 <p>Read a draft with the assistant before you let it write, and grant
-<code>content:write</code> only to an AI app you trust to add to your queue.
+<code class="code-short">content:write</code> only to an AI app you trust to add to your queue.
 Pausing your schedule in the app stops what it wrote from going out.</p>
 <p>The desktop app also ships a process that runs on your computer over
 stdio. That process is not the way to connect a client. Approvals for

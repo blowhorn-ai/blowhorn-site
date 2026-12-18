@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,7 +728,7 @@
   </ul>
 </div>
 </details><p>Answer the LinkedIn invitations other people sent you with
-<code>blowhorn accept</code>. It walks your received list accepting one invitation at
+<code class="code-short">blowhorn accept</code>. It walks your received list accepting one invitation at
 a time, with a pause between each.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -746,11 +746,11 @@ a time, with a pause between each.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn accept --profile all --headless       <span class="c1"># every eligible profile, unattended</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h2 id="what---limit-counts">What <code>--limit</code> counts</h2><p>Confirmed acceptances: only an invitation confirmed gone from the
+<h2 id="what---limit-counts">What <code class="code-short">--limit</code> counts</h2><p>Confirmed acceptances: only an invitation confirmed gone from the
 received list counts. A click is not an acceptance, and an invitation
 skipped because LinkedIn warned about it never consumes the budget.
-<code>--limit 0</code> means no limit: the run stops at the examination ceiling.
-A real run that accepts nobody is recorded as <code>noop</code>, never <code>ok</code>, and a
+<code class="code-short">--limit 0</code> means no limit: the run stops at the examination ceiling.
+A real run that accepts nobody is recorded as <code class="code-short">noop</code>, never <code class="code-short">ok</code>, and a
 scheduled activity that did so shows why in its Last Error. If the list
 reads empty after a session check that only reads the page address,
 cookies and page, the run reports an error saying the profile may need to
@@ -759,12 +759,12 @@ sign in to LinkedIn again.</p>
 is left alone, never accepted, and the run carries on. Skips are reported
 by name, apart from acceptances. Ignoring or declining an invitation is
 out of scope: this command only accepts.</p>
-<h2 id="what-a-preview-can-and-cannot-tell-you">What a preview can and cannot tell you</h2><p><code>--dry-run</code> walks the same received list a real run would and stops where
+<h2 id="what-a-preview-can-and-cannot-tell-you">What a preview can and cannot tell you</h2><p><code class="code-short">--dry-run</code> walks the same received list a real run would and stops where
 clicking would start. What it cannot tell you is which people a real run
 would skip: LinkedIn raises its warning only once Accept is clicked. The
 preview says so rather than implying it lists only acceptable
 invitations. It is bounded like the run it previews: it lists at most
-<code>--limit</code> people, and says so with numbers when it stopped short.</p>
+<code class="code-short">--limit</code> people, and says so with numbers when it stopped short.</p>
 <p>Three invitations in a row that could not be accepted halt the run with
 the halt reported: repeated non-confirmation means the page changed
 underneath the run, and continuing would click blindly down a list.</p>

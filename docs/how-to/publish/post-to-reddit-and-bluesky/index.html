@@ -37,11 +37,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2117">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" as="style" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
-<link href="/scss/main.min.1107f3f8cadebd30d31898bf517e1e1a39aa890003385d9a615849a8952f2814.css" rel="stylesheet" integrity="sha256-EQfz&#43;MrevTDTGJi/UX4eGjmqiQADOF2aYVhJqJUvKBQ=" crossorigin="anonymous">
+    <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" as="style" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
+<link href="/scss/main.min.7ab0261d92adbe233f583f27a8adbdcd7f73e8f9fc52af7e823bfff1754ee9c8.css" rel="stylesheet" integrity="sha256-erAmHZKtviM/WD8nqK29zX9z6Pn8Uq9&#43;gjv/8XVO6cg=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.4b6c3150abc39a342282b4de8f5c9eb620d3b63a427d1fe1d184cef934c7db12.css" integrity="sha384-xESvTu0qudIhr3MHgltB7FCgezAV/1hDJJb3z+eHZUc82w4HngPZC9KWL6D2SPh/">
+<link rel="stylesheet" href="/css/site.min.0d807d20d6db7c91035e742bcd2cda41de3be427fecf18af5abe9b4d9af07a93.css" integrity="sha384-8YdBhSm7XOGXhVdOoPZYpCAA+4Op/+udpkvltPKZb9CNacXHzmRgjOqMOC0MrVUD">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -728,9 +728,9 @@
   </ul>
 </div>
 </details><p>Queue posts for Reddit and Bluesky from content activities, then publish them
-with <code>blowhorn post</code>.</p>
-<h2 id="reddit-post-to-a-subreddit">Reddit: post to a subreddit</h2><p>Set <code>Title</code>, put the text in <code>Message Text</code>, and put the subreddit in
-<code>Destination</code> as <code>r/&lt;sub&gt;</code>:</p>
+with <code class="code-short">blowhorn post</code>.</p>
+<h2 id="reddit-post-to-a-subreddit">Reddit: post to a subreddit</h2><p>Set <code class="code-short">Title</code>, put the text in <code class="code-short">Message Text</code>, and put the subreddit in
+<code class="code-short">Destination</code> as <code class="code-short">r/&lt;sub&gt;</code>:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -747,11 +747,11 @@ with <code>blowhorn post</code>.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>A title longer than 300 characters is cut short with a warning. An activity
-with no subreddit in <code>Destination</code> or <code>Amplify</code> is skipped with an error
+with no subreddit in <code class="code-short">Destination</code> or <code class="code-short">Amplify</code> is skipped with an error
 naming the activity.</p>
-<p>A comment on a thread is a <code>Comment on</code> activity, and an upvote is an
-<code>Amplify</code> activity; both are on their own pages.</p>
-<h2 id="bluesky-post-and-thread">Bluesky: post and thread</h2><p>Put the text in <code>Message Text</code>. Past 300 characters the post splits into a
+<p>A comment on a thread is a <code class="code-short">Comment on</code> activity, and an upvote is an
+<code class="code-short">Amplify</code> activity; both are on their own pages.</p>
+<h2 id="bluesky-post-and-thread">Bluesky: post and thread</h2><p>Put the text in <code class="code-short">Message Text</code>. Past 300 characters the post splits into a
 thread at word boundaries:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -770,10 +770,10 @@ thread at word boundaries:</p>
 </figure>
 <p>A thread that stops part-way is recorded with what landed and never
 retried: re-running it would post the landed part twice. Read the run's
-<code>!!!</code> line before you touch that activity again.</p>
-<p>An activity with <code>Image URL</code> attaches that file. A comment on a post is a
-<code>Comment on</code> activity, on its own page.</p>
-<h2 id="bluesky-repost">Bluesky: repost</h2><p>Put the post's Bluesky URL in <code>Amplify</code> and leave <code>Message Text</code> empty:</p>
+<code class="code-short">!!!</code> line before you touch that activity again.</p>
+<p>An activity with <code class="code-short">Image URL</code> attaches that file. A comment on a post is a
+<code class="code-short">Comment on</code> activity, on its own page.</p>
+<h2 id="bluesky-repost">Bluesky: repost</h2><p>Put the post's Bluesky URL in <code class="code-short">Amplify</code> and leave <code class="code-short">Message Text</code> empty:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -792,9 +792,9 @@ with anything stuck to the end of the post's key, such as a full stop or
 a bracket copied along with it, is refused as a link that could not be
 read, and nothing is sent.</p>
 <p>Unlike LinkedIn reposts, a Bluesky repost is not guarded against a second
-run: once the activity is done, leave <code>Date Promoted</code> alone.</p>
+run: once the activity is done, leave <code class="code-short">Date Promoted</code> alone.</p>
 <h2 id="related">Related</h2><ul>
-<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code>blowhorn post</code> in general.</li>
+<li><a href="/docs/how-to/publish/post-content/">Post content</a> - running <code class="code-short">blowhorn post</code> in general.</li>
 <li><a href="/docs/how-to/publish/amplify-a-post/">Amplify an existing post</a> - Reddit upvotes in full.</li>
 <li><a href="/docs/how-to/publish/reply-to-a-post/">Reply to a post</a> - comments on both platforms.</li>
 <li><a href="/docs/how-to/set-up/platform-accounts/">Sign a profile in to each platform</a> -
