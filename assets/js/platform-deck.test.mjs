@@ -123,10 +123,25 @@ test("shouldAutoplay needs the deck in view, the tab visible, no hover, no hold 
   assert.equal(api.shouldAutoplay({ ...base, inView: false }), false);
 });
 
-test("under reduced motion the script leaves the server-rendered deck alone", () => {
+test("under reduced motion the script leaves every card readable and reachable", () => {
   const page = loadPage({ reduce: true });
   assert.equal(page.cards[0].getAttribute("data-o"), null);
+  for (const card of page.cards) {
+    assert.equal(card.getAttribute("aria-hidden"), null);
+    assert.equal(card.link.getAttribute("tabindex"), null);
+  }
   assert.equal(page.pendingTimers(), 0);
+});
+
+test("the initial render hides the side cards from assistive tech and the tab order", () => {
+  const page = loadPage();
+  assert.deepEqual(page.offsets(), [0, 1, 2, 3, -4, -3, -2, -1]);
+  assert.equal(page.cards[0].getAttribute("aria-hidden"), null);
+  assert.equal(page.cards[0].link.getAttribute("tabindex"), null);
+  for (const card of page.cards.slice(1)) {
+    assert.equal(card.getAttribute("aria-hidden"), "true");
+    assert.equal(card.link.getAttribute("tabindex"), "-1");
+  }
 });
 
 test("autoplay waits for the deck to be in view, then advances one card at a time", () => {

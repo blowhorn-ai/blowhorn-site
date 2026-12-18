@@ -14,6 +14,10 @@
     assets/js/platform-deck.js only moves the offsets. It browses by
     autoplay, drag, a click on a side card, the arrow keys and the buttons,
     and autoplay stops on the first interaction.
+    The server renders every card readable and reachable; the script hides
+    the side cards from assistive tech and the tab order (aria-hidden,
+    tabindex -1 on their links) only once it runs, so the static grid
+    below never carries those attributes.
   - Under prefers-reduced-motion, or with scripting off, a static grid of
     every card, fully readable, with no controls. */ -}}
 {{- $platforms := slice -}}
@@ -34,12 +38,12 @@
         deck loops: with eight cards, LinkedIn is 0, X is 1 and YouTube,
         the last card, is -1. */ -}}
       {{- $o := sub (mod (add $i $half) $n) $half -}}
-      <div class="plat-deck-card" role="group" data-plat-deck-card data-plat="{{ $p.key }}" data-o="{{ $o }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $n }}: {{ $p.name }}"{{ if ne $o 0 }} aria-hidden="true"{{ end }}>
+      <div class="plat-deck-card" role="group" data-plat-deck-card data-plat="{{ $p.key }}" data-o="{{ $o }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $n }}: {{ $p.name }}">
         <article class="plat-deck-face">
           <header class="plat-deck-head">
             <span class="logo-tile"><img src="{{ $p.logo | relURL }}" alt="" width="26" height="26" draggable="false"></span>
             <div class="plat-deck-title">
-              <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}"{{ if ne $o 0 }} tabindex="-1"{{ end }}>{{ $p.name }}</a></h3>
+              <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}">{{ $p.name }}</a></h3>
               <p class="plat-deck-via">{{ $entry.via }}{{ if not $entry.posts }} · no posting{{ end }}</p>
             </div>
           </header>

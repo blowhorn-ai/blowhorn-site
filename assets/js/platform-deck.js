@@ -228,5 +228,9 @@
     }, { threshold: [0, 0.5] }).observe(deck);
   }
 
+  // The server leaves every card readable and reachable, for the static
+  // grid; with the coverflow live, hide the side cards from assistive tech
+  // and the tab order now.
+  render();
   syncPauseButton();
 })();
