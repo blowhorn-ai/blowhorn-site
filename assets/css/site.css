@@ -390,13 +390,13 @@ body.docs {
 .docs-page.prose > * + :is(p, ul, ol, dl, blockquote),
 .docs-page.prose li > * + p { margin-top: var(--prose-gap); }
 .docs-page.prose li:not(:where(.docs-toc-inline *, nav *)) + li { margin-top: var(--prose-item-gap); }
-.docs-page :is(p, li, dd, blockquote, td, th) code { color: inherit; }
-.docs-page :is(p, li, dd, blockquote):not(:where(table *)) code { font-size: 0.875em; }
+.docs-page :is(p, li, dd, blockquote, td, th) code:not(:where(pre *)) { color: inherit; }
+.docs-page :is(p, li, dd, blockquote):not(:where(table *)) code:not(:where(pre *)) { font-size: 0.875em; }
 /* A short token (--confirm) stays whole; a longer one still wraps at 320px.
    docs-content.html marks the short ones. */
-.docs-page :is(p, li, dd, blockquote) code.code-short:not(:where(table *)) { white-space: nowrap; }
+.docs-page :is(p, li, dd, blockquote) code.code-short:not(:where(table *, pre *)) { white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
-  .docs-page :is(p, li, dd, blockquote, td) code { background: var(--glass-fill-solid); }
+  .docs-page :is(p, li, dd, blockquote, td) code:not(:where(pre *)) { background: var(--glass-fill-solid); }
 }
 
 /* ---------- Layout ---------- */
