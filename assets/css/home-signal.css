@@ -1017,67 +1017,117 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .constellation-label { display: block; font: 500 14px var(--font-sans); color: var(--ink-muted); margin: var(--space-2) 0; }
 .constellation-ctl { z-index: 1; margin-top: var(--space-4); }
-/* The platforms clip (platforms-clip.html): one framed loop under the section
-   head; its Pause motion reuses the constellation button. */
-.plat-clip { max-width: 960px; margin: var(--space-8) auto var(--space-4); text-align: center; }
-.plat-clip-video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--shadow-soft);
-  background: var(--surface-raised);
-}
-/* The stage holds only the clip, so the button centers on the video and not
-   on the whole figure, which also holds the per-platform strip. */
-.plat-clip-stage { position: relative; }
-.plat-clip-ctl {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  margin: 0;
-}
-.plat-clip-ctl .constellation-pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(15, 23, 42, 0.72);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(6px);
-}
-.plat-clip-ctl .constellation-pause[hidden] { display: none; }
-/* The per-platform activity highlight (home/plat-highlight.html, #652):
-   a colour-coded strip under the clip, one row per platform the film
-   features, in film order. Each action chip is coloured by its action
-   group from data/actions.json, so the mix of colours on a row shows at a
-   glance what that platform supports. Colours are brand tokens only:
-   broadcast is teal, rally is yellow, ranks is charcoal, recon is the
-   teal tint; the legend names the four groups. With motion,
-   platforms-clip.js marks the row the film is on (aria-current) with a
-   tint wash; without JavaScript, or under prefers-reduced-motion, every
-   row reads alike. */
-.plat-highlight { margin-top: var(--space-4); text-align: left; }
-.plat-highlight-legend { margin: 0 0 var(--space-2); font: 500 13px/1.4 var(--font-sans); color: var(--ink-muted); }
-.plat-highlight-legend-label { margin-right: var(--space-2); }
-.plat-highlight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
-.plat-highlight-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
-.plat-highlight-row[aria-current="true"] { background: var(--surface-tint); }
-.plat-highlight-name { font: 600 14px/1.4 var(--font-sans); color: var(--ink); white-space: nowrap; }
-.plat-highlight-name a { color: inherit; text-decoration: none; }
-.plat-highlight-name a:hover { color: var(--link); }
-.plat-highlight-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+/* Action chips: one per activity, colored by its action group from
+   data/actions.json (home/platform-deck.html). Brand tokens only:
+   broadcast is teal, rally is yellow, ranks is charcoal, recon is the teal
+   tint. The deck prints the group name beside its chips, so color is never
+   the only cue. */
 .plat-chip { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-pill); font: 500 12px/1.6 var(--font-sans); white-space: nowrap; }
 .plat-chip-broadcast { background: var(--teal); color: var(--on-teal); }
 .plat-chip-rally { background: var(--yellow); color: var(--on-yellow); }
 .plat-chip-ranks { background: var(--charcoal); color: var(--white); }
 .plat-chip-recon { background: var(--surface-tint); color: var(--link); }
+/* Platform deck (home/platform-deck.html, #1171). With motion it is a
+   coverflow fan: every card sits in the middle of a fixed-height stage and
+   moves by transform only, from its data-o offset (0 focused, -1 and 1
+   beside it, -2 and 2 further out, the rest hidden). The server renders the
+   offsets, so nothing shifts when platform-deck.js mounts. Under
+   prefers-reduced-motion, or with scripting off, the same cards are a
+   static grid with every activity list readable and no controls. */
+.plat-deck {
+  --deck-card-w: min(20rem, 80vw);
+  --deck-step: calc(var(--deck-card-w) * 0.62);
+  /* Tall enough for the longest activity list (LinkedIn and Bluesky,
+     four groups) at every width, so the stage never changes height. */
+  --deck-h: 18rem;
+  margin: var(--space-8) 0 var(--space-4);
+}
+@media (max-width: 359px) { .plat-deck { --deck-h: 20rem; } }
+.plat-deck-stage {
+  position: relative;
+  height: var(--deck-h);
+  overflow-x: clip;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.plat-deck-track { position: absolute; inset: 0; }
+.plat-deck-card {
+  --o: 0;
+  --a: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--deck-card-w) / 2);
+  width: var(--deck-card-w);
+  z-index: calc(10 - var(--a));
+  transform: translateX(calc(var(--o) * var(--deck-step) + var(--deck-drag, 0px))) scale(calc(1 - var(--a) * 0.12));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.5s ease;
+  cursor: pointer;
+}
+.plat-deck-card[data-o="0"] { cursor: auto; }
+.plat-deck-card[data-o="-1"], .plat-deck-card[data-o="1"] { --a: 1; }
+.plat-deck-card[data-o="-2"], .plat-deck-card[data-o="2"] { --a: 2; }
+.plat-deck-card[data-o="-1"] { --o: -1; }
+.plat-deck-card[data-o="1"] { --o: 1; }
+.plat-deck-card[data-o="-2"] { --o: -2; }
+.plat-deck-card[data-o="2"] { --o: 2; }
+.plat-deck-card[data-o="-3"] { --o: -3; --a: 3; }
+.plat-deck-card[data-o="3"] { --o: 3; --a: 3; }
+.plat-deck-card[data-o="-4"] { --o: -4; --a: 3; }
+.plat-deck-card[data-o="4"] { --o: 4; --a: 3; }
+.plat-deck-card[data-o="-3"], .plat-deck-card[data-o="3"],
+.plat-deck-card[data-o="-4"], .plat-deck-card[data-o="4"] { opacity: 0; pointer-events: none; }
+.plat-deck.is-dragging .plat-deck-card { transition: none; }
+/* Side cards keep an opaque face and their logo; only the detail fades,
+   so the reader sees where to go next without reading two lists at once. */
+.plat-deck-card:not([data-o="0"]) .plat-deck-via,
+.plat-deck-card:not([data-o="0"]) .plat-deck-groups { opacity: 0.45; transition: opacity 0.5s ease; }
+.plat-deck-face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--card-pad);
+  text-align: left;
+  background: var(--surface-raised);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--glass-shadow);
+}
+.plat-deck-head { display: flex; align-items: center; gap: var(--space-3); }
+.plat-deck-title { min-width: 0; }
+.plat-deck-name { margin: 0; font: 600 18px/1.3 var(--font-sans); color: var(--ink-wordmark); }
+.plat-deck-name a { color: inherit; text-decoration: none; }
+.plat-deck-name a:hover, .plat-deck-name a:focus-visible { color: var(--link); text-decoration: underline; }
+.plat-deck-via { margin: 0; font: 500 13px/1.4 var(--font-sans); color: var(--ink-muted); }
+.plat-deck-groups { display: grid; gap: var(--space-3); margin: 0; }
+.plat-deck-group { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-2); }
+.plat-deck-group dt { font: 600 12px/1.6 var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); }
+.plat-deck-group dd { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; }
+.plat-deck + .plat-count { text-align: center; }
+.plat-deck-ctl { display: flex; justify-content: center; gap: var(--space-2); margin: var(--space-4) 0 0; }
+.plat-deck-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .plat-deck-stage { height: auto; overflow: visible; -webkit-user-select: auto; user-select: auto; }
+  .plat-deck-track {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--grid-gap);
+  }
+  .plat-deck-card,
+  .plat-deck-card[data-o] {
+    position: static;
+    width: auto;
+    transform: none;
+    opacity: 1;
+    transition: none;
+    pointer-events: auto;
+    cursor: auto;
+  }
+  .plat-deck-ctl { display: none; }
+}
 .constellation-pause {
   height: 38px;
   padding: 0 14px;
