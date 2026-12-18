@@ -58,6 +58,8 @@ make check             # every check, against a fresh production build
 make ci                # what site.yml and workflow-checks.yml run, starting with npm ci
 ```
 
+`package.json` `overrides` pins two transitive dev dependencies that Dependabot cannot raise on its own, because `ajv-cli` 5.0.0 (its latest release) asks for vulnerable ranges: `glob` 14.0.6 (GHSA-c6wh-w8c3-cv3g, GHSA-qxr8-q827-836c; also reached through `html-validate`) and `fast-json-patch` 3.1.1 (GHSA-8gh8-hqwg-xf34). Drop an entry once every package that pulls it in asks for a fixed version, then run `npm install` and `make check`.
+
 Every CI step that runs repository logic is a make target, and the workflow calls that target, so one `make` command reproduces any CI step:
 
 | Target | What it runs | Run by |
