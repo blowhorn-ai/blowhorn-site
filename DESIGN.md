@@ -221,3 +221,5 @@ Paper, mint and command keep their colors in dark mode so a voice looks the same
 - Current assignments: Major's intros and asides (/major/ hero, the home Major card, /brand/, the 404) are `paper`; the home "Fall in, profiles" rally and the army demo's yells are `command`; the agent pages' Try saying prompts are `mint`; the /major/ Greatest hits list is neutral.
 - The storybook variant is retired: its only page, the /home-alt/ preview, was deleted with the flat storybook art.
 
+
+The shared site header binds its menu immediately after the header markup and before the page body, so the narrow-screen menu does not move the content on first paint. With scripts disabled, the full navigation remains available.

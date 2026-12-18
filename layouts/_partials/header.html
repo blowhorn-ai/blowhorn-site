@@ -130,5 +130,8 @@
         {{ partial "download-button.html" (dict "kind" "secondary" "class" "site-cta") }}
       </div>
     </header>
-    {{- $nav := resources.Get "js/nav.js" | minify | fingerprint }}
-    <script src="{{ $nav.RelPermalink }}" defer></script>
+    {{- /* Initialize after the header exists but before the parser reaches main.
+      This keeps the narrow fallback nav from taking up space on the first paint.
+      The production hardener hashes this inline script for CSP. */ -}}
+    {{- $nav := resources.Get "js/nav.js" | minify }}
+    <script>{{ $nav.Content | safeJS }}</script>
