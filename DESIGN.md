@@ -19,7 +19,7 @@ Whitespace separates ideas. A title never touches its content, and sections neve
 | `--grid-gap` | 24px | 32px | Card grid gutters |
 | `--stack-gap` | 16px | 16px | Stacked items (FAQ, lists) |
 | `--card-pad` | 28px | 36px | Card padding |
-| `--text-measure` | 64ch | 64ch | Paragraph line length (running text only; see Tables and wide content) |
+| `--text-measure` | 64ch | 64ch | Paragraph line length (running text only; see Tables and wide content; 48ch in a docs column, see Docs reading) |
 
 Rules:
 
@@ -73,7 +73,7 @@ A reader who lands on a docs page sees the page first. Source: "Docs menu" and "
 
 ## Cards
 
-**Calm look (Lee, 19 Nov 2026).** `assets/css/calm.css` renders every dealt card (`.card`, `.proof-card`, `.machines-card` with a variant class) in one quiet look: the raised surface, a hairline edge, a 24px radius, more padding, and on hover a stronger edge and the soft glass shadow. The variant classes are still dealt by the rules below, so the deal and its checks keep working, but the art, icon and headline carry the emphasis, not the fill. The light page has no ambient gradient field; dark mode keeps one slow teal glow. The rules below describe the variant system calm.css sits on.
+**Calm look (Lee, 19 Nov 2026).** `assets/css/calm.css` renders every dealt card (`.card`, `.proof-card`, `.machines-card` with a variant class) in one quiet look: the raised surface, a hairline edge, a 24px radius, more padding, and on hover a stronger edge and the soft glass shadow. The variant classes are still dealt by the rules below, so the deal and its checks keep working, but the art, icon and headline carry the emphasis, not the fill. The light page has no ambient gradient field; dark mode keeps one slow teal glow, except behind docs (see Docs reading). The rules below describe the variant system calm.css sits on.
 
 Two rules, from the owner's order of 2 Nov 2026:
 
