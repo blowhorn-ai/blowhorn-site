@@ -951,6 +951,9 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 }
 @media (min-width: 640px) { .plat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .plat-catalog { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); text-align: center; margin-top: var(--space-8); }
+/* The Platforms eyebrow is a p capped at --text-measure by `.section-head p`,
+   so it needs auto margins to sit on the centered heading's axis. */
+.platforms-signal .section-head-center > .label { margin-inline: auto; }
 
 /* Signal restores the brand's white tiles. Reveille's #platforms rules frost
    the tile and invert X/GitHub in OS dark; do not change those. */
