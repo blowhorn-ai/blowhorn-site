@@ -1375,22 +1375,30 @@
   <fieldset class="posture-control">
     <legend class="label">Risk Profile</legend>
     <div class="posture-figures">
-      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-cautious" value="cautious">
+      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-cautious" value="cautious" data-posture-label="Safety on">
       <label class="posture-figure" for="posture-cautious" data-tone="safe">
         <img src="/assets/brand/cast/major-roe-safety-on.webp" alt="" width="320" height="320" loading="lazy">
+        <video class="posture-loop" data-src="/assets/brand/cast/major-roe-safety-on-loop.webm" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
         <span class="visually-hidden">Safety on, slow and careful · turtle pace</span>
       </label>
-      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-standard" value="standard" checked>
+      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-standard" value="standard" data-posture-label="Weapons tight" checked>
       <label class="posture-figure" for="posture-standard" data-tone="live">
         <img src="/assets/brand/cast/major-roe-weapons-tight.webp" alt="" width="320" height="320" loading="lazy">
         <video class="posture-loop" data-src="/assets/brand/cast/major-roe-weapons-tight-loop.webm" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
         <span class="visually-hidden">Weapons tight, normal pace, within the platform&#39;s own limits</span>
       </label>
-      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-brisk" value="brisk">
+      <input class="posture-radio visually-hidden" type="radio" name="posture-stop" id="posture-brisk" value="brisk" data-posture-label="Weapons free">
       <label class="posture-figure" for="posture-brisk" data-tone="warn">
         <img src="/assets/brand/cast/major-roe-weapons-free.webp" alt="" width="320" height="320" loading="lazy">
+        <video class="posture-loop" data-src="/assets/brand/cast/major-roe-weapons-free-loop.webm" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
         <span class="visually-hidden">Weapons free, fast and assertive · rabbit pace</span>
       </label>
+    </div>
+    <div class="posture-preview" data-posture-preview hidden>
+      <label class="visually-hidden" for="posture-preview-range">Posture</label>
+      <input id="posture-preview-range" class="posture-preview-range" type="range" min="0" max="2" step="1" value="1">
+      <div class="posture-preview-labels" aria-hidden="true"><label for="posture-cautious">Safety on</label><label for="posture-standard">Weapons tight</label><label for="posture-brisk">Weapons free</label>
+      </div>
     </div>
     <div class="posture-track" aria-hidden="true">
       <label class="posture-dot" for="posture-cautious"></label>
@@ -1716,6 +1724,7 @@
 <script>(function(){var m={"plat-panel-action":"/integrations/#plat-panel-action","plat-panel-category":"/integrations/#plat-panel-category","plat-panel-constellation":"/integrations/#plat-panel-constellation","plat-panel-role":"/integrations/#plat-panel-role"};var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]){location.replace(m[h]);}})();</script>
 
     <script src="/js/home-signal.min.9521114f67a996a7026352583fa88dab95c91d7ecfbe9a3412da38785d962da4.js" defer integrity="sha384-+iwY+bYZ2mozJcuukSKIIUf0+u7zge8MDfy0liRvSVzqWtYsVaO0Z/1tVBvK1GRG"></script>
+    <script src="/js/posture-preview.min.f31e9e9a688140fbeaad1e159b0548478f80308d10cf99659bdfbe6180f2ff16.js" defer integrity="sha384-0foQUc4rxO6VDKKucPjfwag0i506V2brRdyQvypVILwdNgpq4Ct/3zttsbFbiZbH"></script>
     <script src="/js/ai-cards.97c5fe4cb62facec47facb6b6ee77f42c6b732db791afa2da549418d2f6ee341.js" defer integrity="sha384-qKY6/E9arR5lPoEvc+nlSHjztXWZNQcv76xbK8yx80HfVrEvK5MKvZNyZW4sizKt"></script>
     <script src="/js/home-reveal.03a637a508ac7569d7bfa078d7a390092b3d381ab18ed1ff540305ec5f93aa9c.js" defer integrity="sha384-i+yMq8FzKVJd9P+GhVgUz3gNWcZ4ItttF/xPffcKjPYR+W75an2xHPzw6/Fd1dly"></script>
     <script src="/js/hero-cycle.min.b12d0b4319439967cc3b3978b2c3ab38cc7c70efa930b7d7e6f2cb2df56b00f8.js" defer integrity="sha384-L10rE42/XyMaNLJeVKR43eqkE5M/2JJ9EYgE/IAenFc3EwD0yPn/BXaVgHFQ5Lfi"></script>
