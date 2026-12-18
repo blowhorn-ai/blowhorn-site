@@ -205,6 +205,16 @@ const workloadSnap = {
     { persona: null, login: 'leecalcote', kind: 'human', paused: false, router_load: 0, gh_open_prs: null },
   ],
 };
+const guardAt = new Date(Date.now() - 300e3).toISOString();
+const guardSnap = {
+  kind: 'guard', collected_at: guardAt, collector_host: 'bastion', check_age_min: 12, stale: false,
+  summary: { computers: 3, unreachable: 1, flagged: 2, flagged_names: ['mac', 'gone'], freed_gb: 25 },
+  computers: [
+    { name: 'bastion', reachable: true, flags: [], ok: true, errors: 0, pass_age_min: 20, disks: [{ path: '/', free_gb: 142 }, { path: '/data', free_gb: 300 }], low: [], waiting_gb: 0.5, freed_gb: 25, deleted: { stale_targets: 3 } },
+    { name: 'mac', reachable: true, flags: ['last run 130 minutes ago', 'still low: / 4 GB free'], ok: false, errors: 2, pass_age_min: 130, disks: [{ path: '/', free_gb: 4 }], low: ['/'], waiting_gb: 0, freed_gb: 0, deleted: {} },
+    { name: 'gone', reachable: false, flags: ['no readable status: <timeout>'], error: 'no readable status: <timeout>' },
+  ],
+};
 const fleetDb = (byKind, seen = []) => ({
   prepare: (sql) => ({
     bind: (kind, since) => {
@@ -277,7 +287,34 @@ test('fleet data.json returns latest and history, window clamped to 90 days', as
   assert.equal(body.days, 90);
   assert.equal(body.latest.disk.machines[0].name, 'office-imac');
   assert.equal(body.history.workload.length, 1);
-  assert.deepEqual(seen.map((s) => s.kind).sort(), ['disk', 'workload']);
+  assert.deepEqual(seen.map((s) => s.kind).sort(), ['disk', 'guard', 'workload']);
+  assert.equal(body.latest.guard, null);
+});
+test('fleet page shows the disk guard per computer, flags and unreachable ones included', async () => {
+  const html = await (await handle(authed('/fleet/'), fleetEnv({ guard: [guardSnap] }), certsFetch)).text();
+  assert.match(html, /<h2>Disk guard<\/h2>/);
+  assert.match(html, /2 flagged, 1 unreachable, 25 GB freed/);
+  assert.match(html, /<td>bastion<\/td><td>ok<\/td><td class="n">20 min<\/td><td class="n" data-v="142">142 GB<\/td><td class="n">25 GB<\/td><td class="n">3<\/td>/);
+  assert.match(html, /<td>mac<\/td><td><span class="hot">last run 130 minutes ago; still low: \/ 4 GB free<\/span><\/td>/);
+  assert.match(html, /class="n hot" data-v="4"/);
+  assert.match(html, /gone<\/td><td colspan="7" class="stale">Unreachable: no readable status: &lt;timeout&gt;/);
+});
+test('fleet page flags a stale guard snapshot and a guard check that stopped', async () => {
+  const old = { ...guardSnap, collected_at: '2020-01-01T00:00:00Z' };
+  assert.match(await (await handle(authed('/fleet/'), fleetEnv({ guard: [old] }), certsFetch)).text(), /Stale: the check on Bastion/);
+  const stopped = { ...guardSnap, stale: true, check_age_min: 400 };
+  assert.match(await (await handle(authed('/fleet/'), fleetEnv({ guard: [stopped] }), certsFetch)).text(), /from a check 400 minutes old\. Stale/);
+  assert.match(await (await handle(authed('/fleet/'), fleetEnv({}), certsFetch)).text(), /No guard snapshot yet/);
+});
+test('fleet guard.csv flattens one row per computer', async () => {
+  const res = await handle(authed('/fleet/guard.csv'), fleetEnv({ guard: [guardSnap] }), certsFetch);
+  assert.equal(res.status, 200);
+  const rows = (await res.text()).trim().split('\n');
+  assert.equal(rows[0], 'collected_at,name,reachable,ok,errors,pass_age_min,free_gb,low,freed_gb,stale_targets,waiting_gb,flags,error');
+  assert.equal(rows.length, 4);
+  assert.ok(rows[1].startsWith(`${guardAt},bastion,`));
+  assert.match(rows[1].slice(guardAt.length + 1), /^bastion,true,true,0,20,142,,25,3,0\.5,,$/);
+  assert.match(rows[2], /,mac,true,false,2,130,4,\/,0,,0,last run 130 minutes ago; still low: \/ 4 GB free,$/);
 });
 test('fleet CSVs flatten one row per machine or teammate', async () => {
   const e = fleetEnv({ disk: [diskSnap], workload: [workloadSnap] });

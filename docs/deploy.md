@@ -822,13 +822,15 @@ Access check as every static page, so their data changes without a build:
 
 - `/internal/signups/` and `/internal/signups/export`: the `SIGNUPS_DB`
   binding (`blowhorn-signups`), written by the public signup worker.
-- `/fleet/` (moved from `/engineering/fleet/`, which itself moved from `/internal/fleet/`; both old paths now 301 here), plus `data.json`, `workload.csv` and `disk.csv` beside
+- `/fleet/` (moved from `/engineering/fleet/`, which itself moved from `/internal/fleet/`; both old paths now 301 here), plus `data.json`, `workload.csv`, `disk.csv` and `guard.csv` beside
   it (each takes `?days=N`, default 7, at most 90): the `FLEET_DB` binding
   (`blowhorn-fleet-stats`). A zero-token cron on Bastion writes teammate
-  workload every hour and machine disk free every 6 hours into its
+  workload and the disk guard's per-computer report every hour and machine disk free every 3 hours into its
   `snapshots` table (`kind`, `collected_at`, JSON `body`). The teammate workload table defaults to Done 24h descending (highest first, numeric); clicking a column header still sorts, and that choice is kept across refreshes. The collector, its
   schedule and its least-privilege D1 token live in koopverse/firstmate
-  `fleet/fleet-stats/` (koopverse/firstmate#72).
+  `fleet/fleet-stats/` (koopverse/firstmate#72). The Disk guard table reads the `guard`
+  snapshot, which that collector builds from the `fleet-check.json` the guard's `check` writes
+  on Bastion (blowhorn `internal/operator/disk-guard`, kept in step by the version field).
 
 `.github/scripts/resolve-d1.sh` swaps every placeholder `database_id` in
 `wrangler.json` for the real one, creating a database that does not exist yet.

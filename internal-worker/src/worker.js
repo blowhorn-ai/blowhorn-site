@@ -342,11 +342,16 @@ const FLEET_PATHS = new Set([
   '/fleet/data.json',
   '/fleet/disk.csv',
   '/fleet/workload.csv',
+  '/fleet/guard.csv',
 ]);
 const FLEET_TZ = 'America/Chicago';
 // A snapshot older than this is flagged stale: two missed runs.
-const FLEET_STALE_MS = { workload: 2.5 * 3600e3, disk: 12.5 * 3600e3 };
+const FLEET_STALE_MS = { workload: 2.5 * 3600e3, disk: 12.5 * 3600e3, guard: 2.5 * 3600e3 };
 const DISK_FIELDS = ['collected_at', 'name', 'reachable', 'os', 'mount', 'size_bytes', 'used_bytes', 'free_bytes', 'used_pct', 'error'];
+const GUARD_FIELDS = [
+  'collected_at', 'name', 'reachable', 'ok', 'errors', 'pass_age_min', 'free_gb', 'low', 'freed_gb', 'stale_targets',
+  'waiting_gb', 'flags', 'error',
+];
 const WORKLOAD_FIELDS = [
   'collected_at', 'persona', 'login', 'kind', 'paused', 'idle', 'router_load', 'router_open_reviews',
   'router_open_issues', 'handed_24h', 'done_24h', 'gh_open_prs', 'gh_review_requests', 'gh_assigned_issues', 'last_seen',
@@ -430,6 +435,56 @@ function diskTrend(history) {
     })
     .join('');
   return `<h3>Disk used, last 7 days</h3>\n<div class="wide"><table>\n<thead><tr><th>Machine</th>${head}</tr></thead>\n<tbody>${body}</tbody>\n</table></div>`;
+}
+
+// The fleet disk guard (blowhorn internal/operator/disk-guard): one row per computer, from the
+// `guard` snapshot firstmate's fleet-stats publishes each hour.
+function guardRows(snap) {
+  return (snap.computers || []).map((c) => {
+    const disks = Array.isArray(c.disks) ? c.disks : [];
+    const free = disks.length ? Math.min(...disks.map((d) => d.free_gb)) : null;
+    return {
+      ...c,
+      free_gb: Number.isFinite(free) ? free : null,
+      stale_targets: c.deleted && c.deleted.stale_targets !== undefined ? c.deleted.stale_targets : null,
+      low: Array.isArray(c.low) ? c.low.join(' ') : '',
+      flags: Array.isArray(c.flags) ? c.flags.join('; ') : '',
+    };
+  });
+}
+
+function guardTable(snap) {
+  if (!snap) return '';
+  const rows = guardRows(snap)
+    .map((c) => {
+      if (!c.reachable) {
+        return `<tr><td>${escHtml(c.name)}</td><td colspan="7" class="stale">Unreachable: ${escHtml(c.error || 'no answer')}</td></tr>`;
+      }
+      const state = c.flags ? `<span class="hot">${escHtml(c.flags)}</span>` : c.ok ? 'ok' : `failed (${escHtml(num(c.errors))} errors)`;
+      const hot = c.low ? ' hot' : '';
+      return (
+        `<tr><td>${escHtml(c.name)}</td><td>${state}</td><td class="n">${escHtml(num(c.pass_age_min))} min</td>` +
+        `<td class="n${hot}" data-v="${escHtml(num(c.free_gb))}">${c.free_gb === null ? '' : `${escHtml(num(c.free_gb))} GB`}</td>` +
+        `<td class="n">${escHtml(num(c.freed_gb))} GB</td><td class="n">${escHtml(num(c.stale_targets))}</td>` +
+        `<td class="n">${escHtml(num(c.waiting_gb))} GB</td></tr>`
+      );
+    })
+    .join('');
+  return (
+    `<table data-fleet="guard">\n<thead><tr><th>Computer</th><th>State</th><th>Last pass</th><th>Lowest free</th>` +
+    `<th>Freed last pass</th><th>Idle builds removed</th><th>Waiting 24 h</th></tr></thead>\n<tbody>${rows}</tbody>\n</table>`
+  );
+}
+
+function guardNote(snap, nowMs) {
+  if (!snap) return '<p class="stale">No guard snapshot yet.</p>';
+  const age = nowMs - new Date(snap.collected_at).getTime();
+  const when = `Collected ${escHtml(fmtCentral(snap.collected_at))}, from a check ${escHtml(num(snap.check_age_min))} minutes old`;
+  if (snap.stale || Number.isNaN(age) || age > FLEET_STALE_MS.guard) {
+    return `<p class="stale">${when}. Stale: the check on Bastion has not run, or the collector has missed at least two runs.</p>`;
+  }
+  const s = snap.summary || {};
+  return `<p>${when}. ${escHtml(num(s.flagged))} flagged, ${escHtml(num(s.unreachable))} unreachable, ${escHtml(num(s.freed_gb))} GB freed in the last passes.</p>`;
 }
 
 // Highest Done 24h first; missing values last; equal values keep input order.
@@ -573,14 +628,29 @@ async function handleFleet(url, env, nowMs = Date.now()) {
   const since = new Date(nowMs - days * 86400e3).toISOString();
   let disk = [];
   let workload = [];
+  let guard = [];
   try {
-    [disk, workload] = await Promise.all([fleetSnapshots(db, 'disk', since), fleetSnapshots(db, 'workload', since)]);
+    [disk, workload, guard] = await Promise.all([
+      fleetSnapshots(db, 'disk', since),
+      fleetSnapshots(db, 'workload', since),
+      fleetSnapshots(db, 'guard', since),
+    ]);
   } catch {
     return deny(503);
   }
   if (url.pathname === '/fleet/data.json') {
-    const body = { days, latest: { disk: disk[0] || null, workload: workload[0] || null }, history: { disk, workload } };
+    const body = {
+      days,
+      latest: { disk: disk[0] || null, workload: workload[0] || null, guard: guard[0] || null },
+      history: { disk, workload, guard },
+    };
     return new Response(`${JSON.stringify(body)}\n`, { headers: { 'content-type': 'application/json; charset=utf-8', ...ADMIN_HEADERS } });
+  }
+  if (url.pathname === '/fleet/guard.csv') {
+    const rows = guard.flatMap((s) => guardRows(s).map((c) => ({ ...c, collected_at: s.collected_at })));
+    return new Response(csvOf(GUARD_FIELDS, rows), {
+      headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="fleet-guard.csv"', ...ADMIN_HEADERS },
+    });
   }
   if (url.pathname === '/fleet/disk.csv' || url.pathname === '/fleet/workload.csv') {
     const isDisk = url.pathname.endsWith('disk.csv');
@@ -594,12 +664,13 @@ async function handleFleet(url, env, nowMs = Date.now()) {
   }
   const html =
     `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Fleet stats</title><style>${FLEET_CSS}</style></head>\n<body>\n<main>\n` +
-    `<h1>Fleet stats</h1>\n<p>Collected by cron on Bastion with no AI: workload every hour, disk every 6 hours. ` +
+    `<h1>Fleet stats</h1>\n<p>Collected by cron on Bastion with no AI: workload and the disk guard every hour, disk every 3 hours. ` +
     `Times are US Central. Data: <a href="/fleet/data.json">data.json</a>, ` +
-    `<a href="/fleet/workload.csv">workload.csv</a>, <a href="/fleet/disk.csv">disk.csv</a> ` +
+    `<a href="/fleet/workload.csv">workload.csv</a>, <a href="/fleet/disk.csv">disk.csv</a>, <a href="/fleet/guard.csv">guard.csv</a> ` +
     `(add <code>?days=30</code> for a longer window, up to 90).</p>\n` +
     `<h2>Teammate workload</h2>\n${staleNote(workload[0], 'workload', nowMs)}\n${workloadTable(workload[0])}\n` +
     `<h2>Disk free</h2>\n${staleNote(disk[0], 'disk', nowMs)}\n${diskTable(disk[0])}\n${diskTrend(disk.slice(0, 28))}\n` +
+    `<h2>Disk guard</h2>\n${guardNote(guard[0], nowMs)}\n${guardTable(guard[0])}\n` +
     `</main>\n<script>${FLEET_SORT_JS}</script>\n</body>\n</html>\n`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', ...ADMIN_HEADERS } });
 }
