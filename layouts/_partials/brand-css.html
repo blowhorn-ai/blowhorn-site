@@ -14,11 +14,18 @@
 <link rel="preload" href="{{ "assets/brand/fonts/BricolageGrotesque-Variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "assets/brand/fonts/InstrumentSans-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- (resources.Get "css/cards.css" | resources.Copy "assets/brand/cards.css").Publish }}
-{{- $sources := slice (resources.Get "css/site.css") (resources.Get "css/themes.css") (resources.Get "css/home-signal.css") -}}
+{{- $siteCSS := resources.Get "css/site.css" -}}
 {{- $name := "css/site.css" -}}
 {{- if .IsHome -}}
+  {{- /* The home page leaves out the blocks of site.css fenced by
+    home-skip:start / home-skip:end: rules for the download, compare, agents,
+    pricing and docs pages that no home element matches. Every other page
+    keeps them, in place, so the cascade does not change. */ -}}
+  {{- $siteCSS = resources.FromString "css/site-home-src.css" (replaceRE `(?s)/\* home-skip:start[^*]*\*/.*?/\* home-skip:end \*/` "" $siteCSS.Content) -}}
   {{- $name = "css/site-home.css" -}}
-{{- else -}}
+{{- end -}}
+{{- $sources := slice $siteCSS (resources.Get "css/themes.css") (resources.Get "css/home-signal.css") -}}
+{{- if not .IsHome -}}
   {{- $sources = $sources | append (resources.Get "css/action-matrix.css") (resources.Get "css/resources.css") -}}
 {{- end -}}
 {{- $sources = $sources | append (resources.Get "css/cards.css") (resources.Get "css/calm.css") -}}

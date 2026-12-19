@@ -12,9 +12,12 @@ the old URL, and list that redirect in REDIRECTS.
 Usage: check-site-contract.py BUILD_DIR
 """
 
+import os
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 # Published path -> ids that must exist on that page: the section anchors other
 # pages link to, and the sprite symbols and labels the page itself references.
@@ -379,6 +382,49 @@ def check_redirects(root: Path) -> list:
     return missing
 
 
+def check_llms_content(root: Path, base_url: str = "") -> list:
+    """The full export must contain the same content as its linked Markdown files."""
+    index_path = root / "llms.txt"
+    full_path = root / "llms-full.txt"
+    if not index_path.is_file() or not full_path.is_file():
+        return []  # The file existence check already reports this.
+
+    index = index_path.read_text(encoding="utf-8")
+    full = full_path.read_text(encoding="utf-8")
+    headers = list(re.finditer(
+        r"^-{80}\ntitle: [^\n]*\nurl: (?P<url>[^\n]+)\n"
+        r"(?:[^\n]*\n)*?^-{80}\n", full, re.MULTILINE
+    ))
+    if not headers:
+        return ["/llms-full.txt has no page entries"]
+
+    missing = []
+    exported = set()
+    base_path = unquote(urlsplit(base_url).path).rstrip("/") + "/"
+    for number, header in enumerate(headers):
+        url = header.group("url")
+        path = unquote(urlsplit(url).path)
+        if not path.endswith(".md"):
+            continue  # Taxonomy and feed pages may have no Markdown output.
+        if url in exported:
+            missing.append(f"/llms-full.txt lists {url} more than once")
+        exported.add(url)
+        markdown_path = root / path.removeprefix(base_path).lstrip("/")
+        if not markdown_path.is_file():
+            missing.append(f"/llms-full.txt references missing Markdown: {url}")
+            continue
+        end = headers[number + 1].start() if number + 1 < len(headers) else len(full)
+        body = full[header.end():end].strip()
+        markdown = markdown_path.read_text(encoding="utf-8").strip()
+        if body != markdown:
+            missing.append(f"/llms-full.txt content differs from {url}")
+
+    indexed = set(re.findall(r"^- \[[^\n]*?\]\(([^\s)]+\.md)\)", index, re.MULTILINE))
+    for url in sorted(indexed - exported):
+        missing.append(f"/llms-full.txt omits Markdown listed in /llms.txt: {url}")
+    return missing
+
+
 class IdCollector(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -402,6 +448,7 @@ def main(root: Path) -> int:
         missing += [f"/{page}#{anchor} is gone" for anchor in ids if anchor not in collector.ids]
     missing += check_redirects(root)
     missing += [f"/{name} is not published" for name in FILES if not (root / name).is_file()]
+    missing += check_llms_content(root, os.environ.get("BASE_URL", ""))
     cname = root / "CNAME"
     if cname.is_file() and cname.read_text(encoding="utf-8").strip() != "blowhorn.ai":
         missing.append("/CNAME does not name blowhorn.ai")

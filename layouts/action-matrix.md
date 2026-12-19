@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 {{- $mx := partialCached "action-matrix.html" . "action-matrix" -}}
 {{- $copy := $mx.copy -}}
 {{- $counts := partial "platform-counts.html" . -}}
@@ -15,3 +16,4 @@
 {{- end }}
 {{ end }}
 [{{ $copy.docsCta }}]({{ $copy.docsPath }})
+{{ end -}}

@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -23,3 +24,4 @@ By group, because products within a group differ. Checked against vendor pages i
 {{ range .Pages.ByWeight }}
 - [{{ .Title }}]({{ .Permalink }})
 {{- end }}
+{{ end -}}

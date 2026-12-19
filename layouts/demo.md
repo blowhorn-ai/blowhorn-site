@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -11,3 +12,4 @@ Major Blowhorn briefs the launch: one launch, four fronts, zero excuses.
 3. **Sound the call.** The General calls the launch, and each post goes out in turn, starting tomorrow at 9:00.
 
 This is a simulation. Nothing is posted, and nothing leaves your browser.
+{{ end -}}

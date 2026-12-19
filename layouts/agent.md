@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -53,3 +54,4 @@
 {{ range .Params.faq }}
 **{{ .q }}** {{ .a }}
 {{ end }}
+{{ end -}}

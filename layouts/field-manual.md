@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Params.heading | default .Title }}
 {{ with .Params.notice }}
 > {{ . }}
@@ -9,3 +10,4 @@
 {{ range . }}{{ $row := . }}| {{ .platform }} |{{ range $acts }}{{ with index $row .key }} {{ .risk }}{{ with .text }}: {{ . }}{{ end }} |{{ else }} none |{{ end }}{{ end }}
 {{ end }}{{ end }}
 {{ .RenderShortcodes }}
+{{ end -}}

@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Description }}
@@ -14,3 +15,4 @@
 {{- end }}{{- end }}
 
 {{ .Content }}
+{{ end -}}

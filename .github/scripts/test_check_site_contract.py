@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for check-site-contract.py's redirect check: the old legal URLs must
-keep redirecting to the Trust Center pages that replaced them.
+"""Tests for check-site-contract.py's redirect and Markdown export checks.
 
 Run with `make test-scripts` (CI runs it too).
 """
@@ -70,6 +69,54 @@ class RedirectCheckTest(unittest.TestCase):
             self.assertIn(f"group-{group['id']}", ids)
         for action in actions["actions"]:
             self.assertIn(f"action-{action['id']}", ids)
+
+
+class LlmsContentCheckTest(unittest.TestCase):
+    url = "https://blowhorn.ai/integrations/actions/index.md"
+    markdown = "# All actions\n\n| Action | Platform |\n| --- | --- |\n| Post | LinkedIn |\n"
+
+    def record(self, url, body):
+        separator = "-" * 80
+        return f"{separator}\ntitle: Actions\nurl: {url}\n{separator}\n{body}\n"
+
+    def check(self, full, markdown=None, index=None, base_url=""):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "llms-full.txt").write_text(full, encoding="utf-8")
+            (root / "llms.txt").write_text(
+                index if index is not None else f"- [Actions]({self.url})\n",
+                encoding="utf-8",
+            )
+            if markdown is not None:
+                page = root / "integrations/actions/index.md"
+                page.parent.mkdir(parents=True)
+                page.write_text(markdown, encoding="utf-8")
+            return contract.check_llms_content(root, base_url)
+
+    def test_matching_markdown_passes(self):
+        self.assertEqual(self.check(self.record(self.url, self.markdown), self.markdown), [])
+
+    def test_empty_or_raw_content_fails(self):
+        for body in ("", '{{< supported-actions "linkedin" >}}'):
+            with self.subTest(body=body):
+                self.assertIn("content differs", self.check(self.record(self.url, body), self.markdown)[0])
+
+    def test_missing_markdown_file_fails(self):
+        self.assertIn("references missing Markdown", self.check(self.record(self.url, self.markdown))[0])
+
+    def test_missing_export_entry_fails(self):
+        full = self.record("https://blowhorn.ai/tags/", "")
+        self.assertIn("omits Markdown listed", self.check(full, self.markdown)[0])
+
+    def test_non_markdown_entries_are_allowed(self):
+        full = self.record(self.url, self.markdown) + self.record("https://blowhorn.ai/tags/", "")
+        self.assertEqual(self.check(full, self.markdown), [])
+
+    def test_deployment_below_a_path(self):
+        base = "https://example.com/preview/"
+        url = base + "integrations/actions/index.md"
+        self.assertEqual(self.check(self.record(url, self.markdown), self.markdown,
+                                    f"- [Actions]({url})\n", base), [])
 
 
 if __name__ == "__main__":

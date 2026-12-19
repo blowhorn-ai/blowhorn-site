@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.verdict }}
@@ -33,3 +34,4 @@
 **{{ .q }}** {{ .a }}{{ with .link }} [{{ .label }}]({{ .href }}){{ end }}
 {{ end }}
 [Download]({{ "download/" | absURL }})
+{{ end -}}

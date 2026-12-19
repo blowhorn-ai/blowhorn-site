@@ -7,7 +7,9 @@
 */ -}}
 
 {{- define "partials/llms_full_is_valid_page.html" -}}
-{{- $url := .url -}}
+{{- /* Include and exclude rules are relative to the site's root. */ -}}
+{{- $basePath := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+{{- $url := strings.TrimPrefix $basePath .url -}}
 {{- $includeList := .includeList -}}
 {{- $excludeList := .excludeList -}}
 {{- $isIncluded := false -}}
@@ -29,6 +31,7 @@
 {{- return (and $isIncluded (not $isExcluded)) -}}
 {{- end -}}
 
+{{- with (templates.Defer (dict "key" "llms-full")) -}}
 {{- $llms := site.Params.llms | default dict -}}
 {{- if ne ($llms.generate_llms_full_txt | default true) false -}}
 {{- $rawExcludeList := $llms.exclude | default slice -}}
@@ -59,7 +62,7 @@ url: {{ $homeUrl }}
 {{ with $home.Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $home.RawContent }}{{ $home.RawContent }}{{ else }}{{ $home.Params.description }}{{ end }}
+{{ partial "llms-page-content.md" $home }}
 {{- end }}
 
 {{- /* Standalone section pages (top-level sections with no pages at any depth) */ -}}
@@ -77,7 +80,7 @@ url: {{ $url }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- range .Pages.ByWeight }}
 {{- if .IsSection }}
 {{- $show1 := partial "llms_full_is_valid_page.html" (dict "url" .RelPermalink "includeList" $includeList "excludeList" $excludeList) }}
@@ -91,7 +94,7 @@ url: {{ $u1 }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- range .Pages.ByWeight }}
 {{- if .IsSection }}
 {{- $show2 := partial "llms_full_is_valid_page.html" (dict "url" .RelPermalink "includeList" $includeList "excludeList" $excludeList) }}
@@ -105,7 +108,7 @@ url: {{ $u2 }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -132,7 +135,7 @@ url: {{ $url }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Summary | plainify }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- end }}
 {{- end }}
 
@@ -152,7 +155,7 @@ url: {{ $sectionUrl }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- end }}
 {{- range .Pages.ByWeight }}
 {{- if .IsSection }}
@@ -167,7 +170,7 @@ url: {{ $u1 }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- range .Pages.ByWeight }}
 {{- if .IsSection }}
 {{- $show2 := partial "llms_full_is_valid_page.html" (dict "url" .RelPermalink "includeList" $includeList "excludeList" $excludeList) }}
@@ -181,7 +184,7 @@ url: {{ $u2 }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Params.description }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -205,7 +208,7 @@ url: {{ $url }}
 {{ with .Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if .RawContent }}{{ .RawContent }}{{ else }}{{ .Summary | plainify }}{{ end }}
+{{ partial "llms-page-content.md" . }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -227,7 +230,7 @@ url: {{ $taxUrl }}
 {{ with $taxPage.Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $taxPage.RawContent }}{{ $taxPage.RawContent }}{{ else }}{{ $taxPage.Params.description }}{{ end }}
+{{ partial "llms-page-content.md" $taxPage }}
 {{- range $termName, $weightedPages := $taxonomy }}
 {{- $termPage := site.GetPage (printf "%s/%s" $taxonomyName $termName) }}
 {{- if $termPage }}
@@ -242,7 +245,7 @@ url: {{ $termUrl }}
 {{ with $termPage.Params.description }}description: {{ . }}
 {{ end -}}
 --------------------------------------------------------------------------------
-{{ if $termPage.RawContent }}{{ $termPage.RawContent }}{{ else }}{{ $termPage.Params.description }}{{ end }}
+{{ partial "llms-page-content.md" $termPage }}
 {{- end }}
 {{- end }}
 {{- end }}
@@ -250,4 +253,5 @@ url: {{ $termUrl }}
 {{- end }}
 {{- end }}
 
+{{- end -}}
 {{- end -}}

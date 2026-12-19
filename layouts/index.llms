@@ -7,7 +7,9 @@
 */ -}}
 
 {{- define "partials/llms_is_valid_page.html" -}}
-{{- $url := .url -}}
+{{- /* Include and exclude rules are relative to the site's root. */ -}}
+{{- $basePath := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+{{- $url := strings.TrimPrefix $basePath .url -}}
 {{- $includeList := .includeList -}}
 {{- $excludeList := .excludeList -}}
 {{- $isIncluded := false -}}

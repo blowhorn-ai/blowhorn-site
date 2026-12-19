@@ -41,7 +41,8 @@ lint and the tests of the scripts that read a workflow file run in
    - `make check-security-headers`: every page has its Content-Security-Policy
      and the integrity hashes match ([security-headers.md](security-headers.md));
    - `make check-urls`: every public URL and every anchor the site has
-     published still exists
+     published still exists, and `llms-full.txt` contains the Markdown content
+     of the pages it lists
      ([`check-site-contract.py`](../.github/scripts/check-site-contract.py)).
 4. On `master` only (a push or a manual run), `public/` is uploaded as
    `site-production-build`. Pull request checks do not upload this artifact.

@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 {{- $support := hugo.Data.support -}}
 # {{ .Params.heading | default .Title }}
 
@@ -18,3 +19,4 @@ The contact form stores your reason and response preference in the support queue
 {{ range .Params.cards }}
 - **[{{ .title }}]({{ .href }})** - {{ .text }}
 {{- end }}
+{{ end -}}

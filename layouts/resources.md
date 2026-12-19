@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -20,3 +21,4 @@ Articles are in the works.
 ## Docs
 
 [Docs]({{ (site.GetPage "/docs").Permalink }}) - set up, how-to guides and reference.
+{{ end -}}

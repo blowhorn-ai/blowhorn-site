@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Params.heading }}
 
 > {{ .Params.lead }}
@@ -14,3 +15,4 @@
 {{- end }}
 
 {{ .RenderShortcodes }}
+{{ end -}}

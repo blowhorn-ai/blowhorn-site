@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 {{ with .Date }}
 date: {{ .Format "2006-01-02" }}
@@ -7,3 +8,4 @@ date: {{ .Format "2006-01-02" }}
 {{- end }}
 
 {{ if .RawContent }}{{ .RenderShortcodes }}{{ else }}{{ .Summary | plainify }}{{ end }}
+{{ end -}}

@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Params.lead }}
 {{ with .Params.status }}
 Status: {{ . }}
@@ -23,3 +24,4 @@ Status: {{ . }}
 - **{{ .t }}.** {{ .b }}
 {{- end }}
 {{ end }}
+{{ end -}}

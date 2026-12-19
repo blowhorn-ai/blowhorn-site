@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -32,3 +33,4 @@ Blowhorn works with {{ delimit $named ", " }}.
 ## See the code
 
 Blowhorn is open source: [Blowhorn on GitHub](https://github.com/blowhorn-ai). [How Blowhorn compares]({{ (site.GetPage "/compare").RelPermalink }})
+{{ end -}}

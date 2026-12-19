@@ -90,7 +90,7 @@ Every CI step that runs repository logic is a make target, and the workflow call
 | `check-links` | every local link, image, font and `srcset` reference resolves | `site-check` |
 | `check-third-party` | no page, or stylesheet or script it loads, requests another host (except the disclosed GitHub release lookup) | `site-check` |
 | `check-security-headers` | every page carries a Content-Security-Policy meta that hashes its inline scripts and never allows `unsafe-inline` scripts, every first-party script and stylesheet has a matching `integrity`, and `/.well-known/security.txt` is valid RFC 9116 with an `Expires` under a year out ([docs/security-headers.md](docs/security-headers.md)) | `site-check` and the `deploy` job in `site.yml` |
-| `check-urls` | every published URL and anchor still exists | `site-check` |
+| `check-urls` | every published URL and anchor still exists, and the full LLM export matches the Markdown pages it lists | `site-check` |
 | `check-no-internal` | the public build holds nothing from `/internal/`, and its offline search index exists and lists no `/internal/` page | `site-check` |
 | `check-naming` | no page says Layer5 Cloud or Blowhorn Cloud, names Layer5 outside the footer and legal pages, says machines, says Macs in marketing copy, or says networks outside the docs (say platforms); the docs say Chrome profile and Chrome extension | `site-check` |
 | `check-download-links` | no page or script links to `/releases/latest/download` | `site-check` |
@@ -137,6 +137,7 @@ Reveille is the site-wide default (light, dark follows the OS). Signal is a dark
 Nothing on the site loads from another host except Google Analytics 4: no CDN and no web fonts from elsewhere. The id is in `[services.googleAnalytics]` in `hugo.toml`. `layouts/_partials/analytics.html` loads gtag.js on every production page, enables analytics storage and keeps advertising storage denied. It renders only in production builds. The other request to another host while browsing is the download page's release lookup on GitHub's API (`assets/js/download.js`). The footer newsletter form posts to Blowhorn's own signup service only when submitted. The [privacy page](https://blowhorn.ai/privacy.html) discloses all three. The MCP connection guides send three consent-gated GA4 events through that same tag ([docs/docs-attribution.md](docs/docs-attribution.md)). `make site-check` fails a build that loads anything else from another host. The public URLs (`/`, `/privacy.html`, `/terms.html`, `/assets/brand/...`) and the home page's anchors (`#platforms`, `#how`, `#trust`, `#download`) are linked from outside this repository; the same check fails a build that loses one.
 
 The site also publishes [`/llms.txt`](https://blowhorn.ai/llms.txt), [`/llms-full.txt`](https://blowhorn.ai/llms-full.txt) and a Markdown copy of every page (`/legal/privacy/index.md`), as docs.layer5.io does.
+Markdown page templates use `layouts/_partials/capture-markdown.md` to make their rendered content available to the full export. Hugo renders the export after the page outputs, so data-driven content and shortcodes are identical in both. Use the same partial when adding a Markdown page template.
 
 ### CI
 

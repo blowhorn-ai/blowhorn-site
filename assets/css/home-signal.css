@@ -1620,3 +1620,64 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   .posture-preview-labels label { transition: box-shadow 300ms ease-out; }
 }
 @keyframes posture-readout-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Issue #1249: Max Potential First Input Delay. The longest main-thread task
+   on the home page is a Layout and Style pass with no script in it, because
+   every section is laid out on first paint. Sections from the proof
+   interlude down start below the first screen, so the browser skips their
+   rendering until they near the viewport (content-visibility: auto). The
+   hero and #platforms stay out: they are on screen at load. The
+   contain-intrinsic-block-size values reserve each section's measured
+   content height ("auto" remembers the real height once it has rendered),
+   so the scrollbar and the #how, #trust and #download hash jumps do not
+   move. Browsers without content-visibility ignore both declarations. */
+.home-signal > .section:not(#platforms) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--cv-h, 800px);
+}
+.home-signal > .proof-interlude { --cv-h: 272px; }
+.home-signal > #how { --cv-h: 800px; }
+.home-signal > #teams { --cv-h: 657px; }
+.home-signal > #ways-in { --cv-h: 982px; }
+.home-signal > #agents { --cv-h: 1466px; }
+.home-signal > #sound-wave { --cv-h: 384px; }
+.home-signal > #roles { --cv-h: 1564px; }
+.home-signal > [aria-label="Major Blowhorn"] { --cv-h: 366px; }
+.home-signal > #users { --cv-h: 1668px; }
+.home-signal > #trust { --cv-h: 1673px; }
+.home-signal > #tells { --cv-h: 478px; }
+.home-signal > #ai-content { --cv-h: 604px; }
+.home-signal > #pricing { --cv-h: 506px; }
+.home-signal > #download { --cv-h: 734px; }
+@media (max-width: 1023px) {
+  .home-signal > .proof-interlude { --cv-h: 203px; }
+  .home-signal > #how { --cv-h: 1272px; }
+  .home-signal > #teams { --cv-h: 873px; }
+  .home-signal > #ways-in { --cv-h: 1294px; }
+  .home-signal > #agents { --cv-h: 1719px; }
+  .home-signal > #sound-wave { --cv-h: 654px; }
+  .home-signal > #roles { --cv-h: 1924px; }
+  .home-signal > [aria-label="Major Blowhorn"] { --cv-h: 329px; }
+  .home-signal > #users { --cv-h: 2144px; }
+  .home-signal > #trust { --cv-h: 1897px; }
+  .home-signal > #tells { --cv-h: 802px; }
+  .home-signal > #ai-content { --cv-h: 551px; }
+  .home-signal > #pricing { --cv-h: 688px; }
+  .home-signal > #download { --cv-h: 777px; }
+}
+@media (max-width: 767px) {
+  .home-signal > .proof-interlude { --cv-h: 373px; }
+  .home-signal > #how { --cv-h: 1302px; }
+  .home-signal > #teams { --cv-h: 871px; }
+  .home-signal > #ways-in { --cv-h: 2394px; }
+  .home-signal > #agents { --cv-h: 2974px; }
+  .home-signal > #sound-wave { --cv-h: 784px; }
+  .home-signal > #roles { --cv-h: 3261px; }
+  .home-signal > [aria-label="Major Blowhorn"] { --cv-h: 616px; }
+  .home-signal > #users { --cv-h: 3574px; }
+  .home-signal > #trust { --cv-h: 2621px; }
+  .home-signal > #tells { --cv-h: 727px; }
+  .home-signal > #ai-content { --cv-h: 860px; }
+  .home-signal > #pricing { --cv-h: 962px; }
+  .home-signal > #download { --cv-h: 1088px; }
+}

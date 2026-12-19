@@ -1,3 +1,4 @@
+{{ with partial "capture-markdown.md" . -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -9,3 +10,4 @@
 {{ range .Params.pillars }}
 - **{{ .t }}**: {{ .b }}
 {{- end }}
+{{ end -}}
