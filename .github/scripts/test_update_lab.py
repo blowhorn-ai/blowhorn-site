@@ -196,7 +196,28 @@ class RefusalTest(unittest.TestCase):
         self.assertNotIn("print(done", script)
         self.assertNotIn(".stderr", script)
         prints = [line.strip() for line in script.splitlines() if "print(" in line]
-        self.assertEqual(len(prints), 3, prints)
+        self.assertEqual(len(prints), 4, prints)
+
+
+class ProbeTest(unittest.TestCase):
+    # A probe line is public: an Electron process is named only by a fixed kind, never by its command line.
+    def test_a_process_is_named_by_its_electron_type_and_nothing_else(self):
+        cases = {
+            r'"C:\\Users\\runneradmin\\AppData\\Local\\Programs\\blowhorn-desktop\\Blowhorn.exe"': "main",
+            r'"C:\\x\\Blowhorn.exe" --type=renderer --user-data-dir="C:\\x" --app-path="C:\\x\\app.asar"': "renderer",
+            r'"C:\\x\\Blowhorn.exe" --type=gpu-process --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAA': "gpu-process",
+            r'"C:\\x\\Blowhorn.exe" --type=utility --utility-sub-type=network.mojom.NetworkService': "utility",
+            r'"C:\\x\\Blowhorn.exe" --type=secret-sauce': "other",
+        }
+        for command_line, kind in cases.items():
+            with self.subTest(kind=kind):
+                self.assertEqual(update_lab.process_kind(command_line), kind)
+
+    def test_a_number_prints_only_when_it_is_an_integer(self):
+        self.assertEqual(update_lab.number(104857600), "104857600")
+        self.assertEqual(update_lab.number(None), "none")
+        self.assertEqual(update_lab.number("C:\\Users"), "none")
+        self.assertEqual(update_lab.number(True), "none")
 
 
 class VersionsTest(unittest.TestCase):

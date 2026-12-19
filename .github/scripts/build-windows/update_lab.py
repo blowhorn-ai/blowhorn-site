@@ -103,6 +103,11 @@ def say(label, ok, why=""):
     return ok
 
 
+def note(text):
+    """A line of fixed words and numbers only, such as a probe sample."""
+    print(f"update-lab: {text}", flush=True)
+
+
 def refusal(text):
     """The fixed word for an update refusal, never its text."""
     if not isinstance(text, str) or not text:
@@ -206,6 +211,46 @@ def read_healthy(path):
 def installer_copies(update_cache):
     """How many installers an update left in the cache."""
     return sum(1 for _ in update_cache.rglob("*.exe")) if update_cache.is_dir() else 0
+
+
+def cache_files(update_cache):
+    """How many files the update cache holds, and their bytes."""
+    files = [path for path in update_cache.rglob("*") if path.is_file()] if update_cache.is_dir() else []
+    sizes = []
+    for path in files:
+        try:
+            sizes.append(path.stat().st_size)
+        except OSError:
+            continue
+    return len(sizes), sum(sizes)
+
+
+PROCESS_KINDS = ("main", "renderer", "gpu-process", "utility", "crashpad-handler")
+
+
+def process_kind(command_line):
+    """An Electron process's kind from its command line's --type; only a word from PROCESS_KINDS (or other) leaves."""
+    match = re.search(r"--type=([a-z-]+)", command_line or "")
+    if match is None:
+        return "main"
+    return match.group(1) if match.group(1) in PROCESS_KINDS else "other"
+
+
+def process_cpu(exe):
+    """CPU seconds so far per process kind of the app running `exe`; the command line is read here and never printed."""
+    script = (
+        "Get-CimInstance Win32_Process -Filter \"Name='Blowhorn.exe'\" -ErrorAction SilentlyContinue | "
+        "Where-Object { $_.ExecutablePath -and [string]::Equals($_.ExecutablePath, $env:BLOWHORN_LAB_EXE, [StringComparison]::OrdinalIgnoreCase) } | "
+        "ForEach-Object { [string]($_.KernelModeTime + $_.UserModeTime) + ' ' + [string]$_.CommandLine }"
+    )
+    done = powershell(script, exe=exe)
+    cpu = {}
+    for line in done.stdout.splitlines() if done else []:
+        ticks, _, command_line = line.strip().partition(" ")
+        if ticks.isdigit():
+            kind = process_kind(command_line)
+            cpu[kind] = cpu.get(kind, 0.0) + int(ticks) / 1e7
+    return cpu
 
 
 def host_key_present():
@@ -521,6 +566,53 @@ INSTALL = (
     " error: typeof r.error === 'string' ? r.error : null }))"
 )
 PAGE_TEXT = "document.body ? document.body.innerText : ''"
+# What the main process says the update is doing (the preload's updateProgress, an IPC round trip): numbers and a phase.
+PROGRESS = (
+    "window.blowhorn.app.updateProgress().then(p => p ? { phase: p.phase, received: p.receivedBytes, total: p.totalBytes }"
+    " : { phase: null, received: null, total: null })"
+)
+PHASES = ("downloading", "installing", "setup", "relaunching")
+PROBE_EVERY_S = 30
+
+
+def number(value):
+    return str(value) if isinstance(value, int) and not isinstance(value, bool) else "none"
+
+
+def probe_sample(places, port):
+    """One sample, while Update now runs, of which part of the app still answers: the page (a trivial evaluate), the main
+    process (an IPC round trip through the preload), the update's phase and bytes, the cache, and CPU per process kind.
+    Fixed words and numbers only."""
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=5):
+            devtools = "reply"
+    except OSError:
+        devtools = "unreachable"
+    page = page_with_bridge(port, seconds=5) if devtools == "reply" else None
+    renderer, main, phase, received, total = "unreachable", "unreachable", "none", "none", "none"
+    if page is not None:
+        renderer = page.evaluate_result("1 + 1", timeout=5)[0]
+        main, progress = page.evaluate_result(PROGRESS, timeout=5)
+        page.close()
+        if isinstance(progress, dict):
+            phase = progress.get("phase") if progress.get("phase") in PHASES else ("none" if progress.get("phase") is None else "other")
+            received, total = number(progress.get("received")), number(progress.get("total"))
+    count, size = cache_files(places.update_cache)
+    cpu = " ".join(f"{kind} {seconds:.1f}s" for kind, seconds in sorted(process_cpu(places.exe).items())) or "no process"
+    return f"devtools {devtools}, page {renderer}, main {main}, phase {phase} {received}/{total} bytes, cache {count} files {size} bytes, cpu {cpu}"
+
+
+def install_with_probes(page, places, port):
+    """Call Update now on `page` and, until it answers, sample the app every PROBE_EVERY_S seconds."""
+    answer = {}
+    call = threading.Thread(target=lambda: answer.update(result=page.evaluate_result(INSTALL, INSTALL_REPLY_S)), daemon=True)
+    started = time.monotonic()
+    call.start()
+    while True:
+        call.join(PROBE_EVERY_S)
+        if not call.is_alive():
+            return answer.get("result", ("timeout", None))
+        note(f"probe at {int(time.monotonic() - started)}s: {probe_sample(places, port)}")
 
 
 # --- the passes ----------------------------------------------------------------------------------------------------
@@ -553,7 +645,7 @@ def ask_for_update(places, feed, port, running, offered):
         page.close()
         app.kill()
         return False
-    outcome, reply = page.evaluate_result(INSTALL, INSTALL_REPLY_S)
+    outcome, reply = install_with_probes(page, places, port)
     page.close()
     reply = reply if isinstance(reply, dict) else {}
     acknowledged = outcome == "reply" and reply.get("ok") is True and reply.get("relaunching") is True
