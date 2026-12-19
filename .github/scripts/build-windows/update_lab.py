@@ -8,7 +8,10 @@ carry one throwaway signer, so the app's signer check passes exactly as it does 
   install   A installs silently into its default per-user folder, as a person's install does, and is started with
             its update check aimed at a loopback feed (BLOWHORN_E2E_UPDATE_FEED_URL, which the app takes only on
             127.0.0.1) and its DevTools port open (BLOWHORN_REMOTE_DEBUGGING_PORT). A must set its sign-in task and
-            register the Chrome host key, so the passes below can show they survive.
+            register the Chrome host key, so the passes below can show they survive. Both variables are also set
+            in the user-profile environment for the lab's run: the new version the installer's --force-run starts
+            (through WMI) and a previous version NSIS's interrupted-setup watcher reopens get only that environment,
+            not the app's, and every copy must reach the same feed and port.
   update    The feed offers B, with A's own installer as the rollback copy. The lab asks the running app to check and
             to update (the preload's checkForUpdates and installUpdate, what Update now calls). A quits, its helper
             runs B's installer, and B starts: Installed apps lists B, B writes its healthy start, a Blowhorn.exe of
@@ -17,7 +20,8 @@ carry one throwaway signer, so the app's signer check passes exactly as it does 
   rollback  B is started again the same way and the feed offers C, with B's installer as the rollback copy. C installs
             and never reports healthy, so the helper puts B back: Installed apps lists B again, B runs, the app tells
             the person the previous version was restored, the task and the key survive, and no installer copy is left.
-  cleanup   Blowhorn is stopped and uninstalled, and the task and the host key are removed whatever happened.
+  cleanup   Blowhorn is stopped and uninstalled, the task, the host key and the two user-profile variables are
+            removed whatever happened.
 
 This site is public and the product is private: each check prints a fixed label and ok or failed. The versions are
 the lab's own numbers. Nothing the product prints is echoed; an update refusal is named by one fixed word from
@@ -107,6 +111,25 @@ def powershell(script, **values):
     """Run `script` with each value in the environment as BLOWHORN_LAB_<NAME>, never spliced into the script."""
     env = dict(os.environ, **{f"BLOWHORN_LAB_{name.upper()}": str(value) for name, value in values.items()})
     return run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], env=env)
+
+
+SET_USER_VARIABLE = "[Environment]::SetEnvironmentVariable($env:BLOWHORN_LAB_NAME, $env:BLOWHORN_LAB_VALUE, 'User')"
+CLEAR_USER_VARIABLE = "[Environment]::SetEnvironmentVariable($env:BLOWHORN_LAB_NAME, $null, 'User')"
+
+
+def lab_variables(feed, port):
+    return {FEED_ENV: feed.url, DEBUG_PORT_ENV: str(port)}
+
+
+def set_user_variables(variables):
+    """Put the lab's variables in the user-profile environment, which is all a copy started outside the app gets."""
+    done = [powershell(SET_USER_VARIABLE, name=name, value=value) for name, value in variables.items()]
+    return say("the feed and the DevTools port are in the user-profile environment", all(d and d.returncode == 0 for d in done))
+
+
+def clear_user_variables(variables):
+    for name in variables:
+        powershell(CLEAR_USER_VARIABLE, name=name)
 
 
 def wait_for(predicate, seconds, step=2.0):
@@ -417,7 +440,7 @@ PAGE_TEXT = "document.body ? document.body.innerText : ''"
 def launch(places, feed, port):
     """Start the installed app with its update check on the feed and its DevTools port open; it keeps both for the
     helper it starts, which reopens a restored version with the same environment."""
-    env = dict(os.environ, **{FEED_ENV: feed.url, DEBUG_PORT_ENV: str(port)})
+    env = dict(os.environ, **lab_variables(feed, port))
     return subprocess.Popen([str(places.exe)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -493,8 +516,10 @@ def rollback_pass(places, feed, port, installers, kept, broken):
     back = wait_for(restored, ROLLBACK_S, step=3)
     ok &= say(f"{broken} never reports a healthy start", broken not in healthy_seen)
     ok &= say(f"the helper puts {kept} back, and it runs", bool(back), f"listed {installed_version(places.install_dir) or 'none'}")
-    # The restored version is reopened by the helper, with the lab's environment, so its page is reachable again.
+    # The helper reopens the restored version with its own environment; NSIS's watcher may reopen it first, with the
+    # user-profile one. Either way it has the feed and the port, so its page is reachable again.
     page = page_with_bridge(port)
+    ok &= say(f"the restored {kept} opens its DevTools page", page is not None)
     told = False
     if page is not None:
         told = bool(wait_for(lambda: RESTORED in str(page.evaluate(PAGE_TEXT, timeout=10) or ""), OUTCOME_S, step=3))
@@ -529,8 +554,9 @@ def registrations(places, feed, port, version, installers, offered):
     return ok
 
 
-def cleanup(places):
+def cleanup(places, variables):
     stop_blowhorn(places)
+    clear_user_variables(variables)
     uninstaller = next(iter(sorted(places.install_dir.glob("Uninstall*.exe"))), None)
     if uninstaller:
         done = run([str(uninstaller), "/S", f"_?={places.install_dir}"], timeout=300)
@@ -555,18 +581,21 @@ def main(argv=None):
     places = Places()
     feed = Feed()
     port = free_port()
+    variables = lab_variables(feed, port)
     ok = True
     try:
-        ok = install_first(places, installers[first], first)
+        ok = set_user_variables(variables)
+        ok = ok and install_first(places, installers[first], first)
         ok = ok and registrations(places, feed, port, first, installers, second)
         ok = ok and update_pass(places, feed, port, installers, first, second)
         if ok:
-            # The helper's installer started B without the lab's environment: restart it with the feed and the port.
+            # B was started by the installer's --force-run, with the user-profile environment only; start it again
+            # from the lab, as A was, so the helper the next update starts carries the feed and the port.
             stop_blowhorn(places)
             ok = rollback_pass(places, feed, port, installers, second, broken)
     finally:
         feed.stop()
-        cleanup(places)
+        cleanup(places, variables)
     print(f"update-lab: {'all ok' if ok else 'something failed'}", flush=True)
     return 0 if ok else 1
 
