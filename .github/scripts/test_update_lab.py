@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""The Windows update lab's pure parts (issue 5340): the loopback feed it serves, the WebSocket frames it speaks to the
+app's DevTools page, how it names an update refusal without printing it, and the versions it builds. The lab itself
+runs only on the Windows runner (windows-product-ci.yml's update-lab job)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import tempfile
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "build-windows"))
+import update_lab  # noqa: E402
+import update_lab_build  # noqa: E402
+
+
+class FeedTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        folder = Path(self.tmp.name)
+        self.offered = folder / "Blowhorn-3.0.30-x64-setup.exe"
+        self.previous = folder / "Blowhorn-3.0.29-x64-setup.exe"
+        self.offered.write_bytes(b"MZ new installer")
+        self.previous.write_bytes(b"MZ the running version's installer")
+
+    def test_the_manifest_states_each_installer_s_sha256_and_size_from_the_bytes_served(self):
+        document = update_lab.manifest("http://127.0.0.1:5", self.offered, "3.0.30", self.previous, "3.0.29")
+        self.assertEqual(document["version"], "3.0.30")
+        self.assertEqual(document["url"], "http://127.0.0.1:5/files/Blowhorn-3.0.30-x64-setup.exe")
+        self.assertEqual(document["sha256"], hashlib.sha256(b"MZ new installer").hexdigest())
+        self.assertEqual(document["size"], 16)
+        self.assertEqual(
+            document["previous"],
+            {
+                "version": "3.0.29",
+                "url": "http://127.0.0.1:5/files/Blowhorn-3.0.29-x64-setup.exe",
+                "sha256": hashlib.sha256(b"MZ the running version's installer").hexdigest(),
+                "size": 34,
+            },
+        )
+
+    def test_the_feed_serves_its_manifest_and_both_installers_on_loopback_and_counts_them(self):
+        feed = update_lab.Feed()
+        self.addCleanup(feed.stop)
+        self.assertTrue(feed.url.startswith("http://127.0.0.1:"))
+        feed.offer(self.offered, "3.0.30", self.previous, "3.0.29")
+        with urllib.request.urlopen(feed.url) as answer:
+            served = json.loads(answer.read())
+        self.assertEqual(served["version"], "3.0.30")
+        for url, body in ((served["url"], b"MZ new installer"), (served["previous"]["url"], b"MZ the running version's installer")):
+            with urllib.request.urlopen(url) as answer:
+                self.assertEqual(answer.read(), body)
+        self.assertEqual(feed.served, {self.offered.name: 1, self.previous.name: 1})
+        with self.assertRaises(urllib.error.HTTPError) as refused:
+            urllib.request.urlopen(f"{feed.base}/files/other.exe")
+        self.assertEqual(refused.exception.code, 404)
+
+
+class FrameTest(unittest.TestCase):
+    def test_a_masked_hello_frame_matches_rfc_6455_section_5_7(self):
+        frame = update_lab.encode_frame(b"Hello", mask=bytes([0x37, 0xFA, 0x21, 0x3D]))
+        self.assertEqual(frame, bytes([0x81, 0x85, 0x37, 0xFA, 0x21, 0x3D, 0x7F, 0x9F, 0x4D, 0x51, 0x58]))
+        self.assertEqual(update_lab.decode_frame(frame), (True, 0x1, b"Hello", b""))
+
+    def test_an_unmasked_server_frame_decodes_and_keeps_what_follows(self):
+        self.assertEqual(update_lab.decode_frame(bytes([0x81, 0x05]) + b"Hello" + b"\x81"), (True, 0x1, b"Hello", b"\x81"))
+
+    def test_a_frame_still_arriving_reads_as_incomplete(self):
+        self.assertIsNone(update_lab.decode_frame(bytes([0x81, 0x05]) + b"Hel"))
+        self.assertIsNone(update_lab.decode_frame(bytes([0x81])))
+
+    def test_a_payload_of_300_bytes_uses_the_16_bit_length(self):
+        frame = update_lab.encode_frame(b"x" * 300, mask=b"\0\0\0\0")
+        self.assertEqual(frame[1], 0x80 | 126)
+        self.assertEqual(update_lab.decode_frame(frame)[2], b"x" * 300)
+
+
+class RefusalTest(unittest.TestCase):
+    def test_a_refusal_is_named_by_its_fixed_word_never_its_text(self):
+        # Sentences as update-installer-windows.ts and update-checker.ts write them.
+        cases = {
+            "update not started: GitHub states no sha256 for the new installer, so it cannot be checked · nothing was installed": "no-sha256",
+            "update not started: the new installer is signed by Someone, not by this Blowhorn's publisher · nothing was installed": "other-signer",
+            "a sentence no update step writes": "other",
+            "update not started: couldn't get a copy of Blowhorn 3.0.29 to restore if the update fails · x": "no-rollback-copy",
+        }
+        for text, word in cases.items():
+            with self.subTest(word=word):
+                self.assertEqual(update_lab.refusal(text), word)
+        self.assertEqual(update_lab.refusal(None), "none")
+
+    def test_the_lab_prints_only_through_say(self):
+        script = (HERE / "build-windows" / "update_lab.py").read_text()
+        self.assertNotIn("print(done", script)
+        self.assertNotIn(".stderr", script)
+        prints = [line.strip() for line in script.splitlines() if "print(" in line]
+        self.assertEqual(len(prints), 3, prints)
+
+
+class VersionsTest(unittest.TestCase):
+    def test_the_lab_builds_the_product_version_and_the_next_two_patches(self):
+        self.assertEqual(update_lab_build.lab_versions(json.dumps({"version": "3.0.29"})), ["3.0.29", "3.0.30", "3.0.31"])
+
+    def test_a_version_that_is_not_x_y_z_is_refused(self):
+        with self.assertRaises(update_lab_build.BuildError):
+            update_lab_build.lab_versions(json.dumps({"version": "3.0.29-beta.1"}))
+
+    def test_the_build_part_never_holds_a_certificate(self):
+        env = {"PATH": "p", "CSC_LINK": "x", "CSC_KEY_PASSWORD": "y", "WIN_CSC_LINK": "z", "WIN_CSC_KEY_PASSWORD": "w"}
+        self.assertEqual(update_lab_build.without_signing(env), {"PATH": "p"})
+
+
+if __name__ == "__main__":
+    unittest.main()

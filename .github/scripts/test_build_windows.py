@@ -227,9 +227,17 @@ class BuildWindowsWorkflowTest(unittest.TestCase):
 
     def test_the_signatures_are_checked_where_they_are_made_on_both_paths(self):
         step = next(s for s in self.job["steps"] if s.get("name") == "Check the signatures")
-        self.assertEqual(step["run"], "python3 .github/scripts/build-windows/signatures.py product/desktop/release")
+        self.assertEqual(step["run"], 'python3 .github/scripts/build-windows/signatures.py product/desktop/release --record "$RUNNER_TEMP/build-windows/signer.json"')
         self.assertEqual(step["if"], "${{ inputs.target != 'appx' }}")
         self.assertNotIn("env", step)
+
+    def test_the_staged_manifest_carries_the_signer_the_signature_check_recorded(self):
+        # Issue 5340 item 3: the artifact's manifest names the installer's signer, which publish-dmg/windows.py pins.
+        step = next(s for s in self.job["steps"] if s.get("name") == "Stage the installer and its checksum")
+        self.assertIn('"build-windows", "signer.json"', step["run"])
+        self.assertIn('"build-windows-manifest.json"', step["run"])
+        self.assertIn('"signer_thumbprint": signer["signer_thumbprint"]', step["run"])
+        self.assertEqual(step["env"]["EXPECT_REF"], "${{ steps.resolve.outputs.ref }}")
 
 
 if __name__ == "__main__":

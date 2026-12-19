@@ -12,6 +12,7 @@ These tests use an injected job list and product-tag lookup, never GitHub.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import struct
 import sys
@@ -32,6 +33,8 @@ REF = "83f9b1f174ac6989f2cbbd5a10b2fc0fb094bcdb"
 OTHER = "f3f140cdc84b6f2e65c896858d18bf7d01bab702"
 EXE = "Blowhorn-3.0.5-x64-setup.exe"
 CERT = windows.CERT.read_bytes()
+# The preview certificate's thumbprint as Windows prints it, which build-windows.yml records in its manifest.
+PREVIEW_THUMBPRINT = "C091DC07169C7980306937B72E21F261E7B07080"
 
 
 def make_pe(cert: bytes | None = CERT) -> bytes:
@@ -83,11 +86,13 @@ class StageTest(unittest.TestCase):
         os.chdir(self.cwd)
         self.tmp.cleanup()
 
-    def write_artifact(self, exe_bytes: bytes, sha_line: str | None = None):
+    def write_artifact(self, exe_bytes: bytes, sha_line: str | None = None, signer: str = PREVIEW_THUMBPRINT):
         self.artifact.mkdir(exist_ok=True)
         (self.artifact / EXE).write_bytes(exe_bytes)
         digest = hashlib.sha256(exe_bytes).hexdigest()
         (self.artifact / f"{EXE}.sha256").write_text(sha_line or f"{digest}  {EXE}\n")
+        manifest = {"version": "3.0.5", "ref": REF, "installer": EXE, "sha256": digest, "signer_thumbprint": signer}
+        (self.artifact / windows.MANIFEST).write_text(json.dumps(manifest))
 
     def run_main(self, job_list=None, tag_sha=REF):
         listed = jobs() if job_list is None else job_list
@@ -150,6 +155,13 @@ class StageTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out, "windows=false\n")
 
+    def test_an_installer_whose_recorded_signer_is_not_the_preview_certificate_is_left_out(self):
+        # Issue 5340 item 3: the build's manifest records the signer, and only the preview certificate's is taken.
+        self.write_artifact(make_pe(), signer="AB" * 20)
+        code, out = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "windows=false\n")
+
     def test_a_missing_product_token_is_left_out(self):
         self.env["PRODUCT_TOKEN"] = ""
         code, out = self.run_main()
@@ -178,6 +190,8 @@ class AttachWindowsTest(unittest.TestCase):
         self.win.mkdir()
         (self.win / EXE).write_bytes(make_pe())
         (self.win / f"{EXE}.sha256").write_text(f"{attach_dmg.sha256_of(self.win / EXE)}  {EXE}\n")
+        # The folder exactly as stage_cut_windows.py stages it: the installer, its .sha256 and the certificate.
+        (self.win / "Blowhorn-Preview.cer").write_bytes(CERT)
         self.sizes = {
             self.dmg.name: (3, self.dmg_digest),
             self.tarball.name: (3, attach_dmg.sha256_of(self.tarball)),

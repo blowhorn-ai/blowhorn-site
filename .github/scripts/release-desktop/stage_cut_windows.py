@@ -97,6 +97,7 @@ def stage(env: dict, lookup=None, list_jobs=None) -> dict:
         raise Omit(f"the cut built product commit {ref}, which is not desktop-v{version}: {error}") from None
     try:
         exe, digest = windows.check_files(artifact, version)
+        windows.check_manifest(artifact / windows.MANIFEST, version, ref, exe, digest)
         windows.check_signer(exe)
     except windows.WindowsError as error:
         raise Omit(str(error)) from None

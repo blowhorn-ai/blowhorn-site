@@ -1,0 +1,575 @@
+#!/usr/bin/env python3
+"""The Windows in-app update lab: does an installed Blowhorn update itself in place, and roll back? Run on the runner.
+
+windows-product-ci.yml's "Windows update lab" job builds three installers of one product commit
+(update_lab_build.py): version A, version B, and version C, a build that never reports a healthy start. All three
+carry one throwaway signer, so the app's signer check passes exactly as it does between two preview releases. Then:
+
+  install   A installs silently into its default per-user folder, as a person's install does, and is started with
+            its update check aimed at a loopback feed (BLOWHORN_E2E_UPDATE_FEED_URL, which the app takes only on
+            127.0.0.1) and its DevTools port open (BLOWHORN_REMOTE_DEBUGGING_PORT). A must set its sign-in task and
+            register the Chrome host key, so the passes below can show they survive.
+  update    The feed offers B, with A's own installer as the rollback copy. The lab asks the running app to check and
+            to update (the preload's checkForUpdates and installUpdate, what Update now calls). A quits, its helper
+            runs B's installer, and B starts: Installed apps lists B, B writes its healthy start, a Blowhorn.exe of
+            version B runs from the install folder, the sign-in task and the host key are still there, and no
+            installer copy is left in the update cache.
+  rollback  B is started again the same way and the feed offers C, with B's installer as the rollback copy. C installs
+            and never reports healthy, so the helper puts B back: Installed apps lists B again, B runs, the app tells
+            the person the previous version was restored, the task and the key survive, and no installer copy is left.
+  cleanup   Blowhorn is stopped and uninstalled, and the task and the host key are removed whatever happened.
+
+This site is public and the product is private: each check prints a fixed label and ok or failed. The versions are
+the lab's own numbers. Nothing the product prints is echoed; an update refusal is named by one fixed word from
+REFUSALS, never by its text.
+
+Usage: update_lab.py --installers <dir> --versions <A> <B> <C>
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import re
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import chrome_lab  # noqa: E402  (the task name, the host key, the screenshot)
+
+FEED_ENV = "BLOWHORN_E2E_UPDATE_FEED_URL"
+DEBUG_PORT_ENV = "BLOWHORN_REMOTE_DEBUGGING_PORT"
+UNINSTALL_ROOT = r"HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+VERSION = re.compile(r"\d+\.\d+\.\d+")
+# How long each wait may take: the helper's setup limit is 300 s and its healthy grace 90 s.
+APP_START_S = 120
+REGISTRATIONS_S = 180
+INSTALL_S = 420
+HEALTHY_S = 180
+ROLLBACK_S = 900
+LEFTOVER_S = 120
+OUTCOME_S = 240
+# What an update refusal starts with, as one fixed word each. A reply whose text matches none prints "other".
+REFUSALS = (
+    ("no-sha256", "GitHub states no sha256"),
+    ("sha256-mismatch", "does not match the sha256"),
+    ("feed-check", "failed the feed's check"),
+    ("unsigned", "is not signed"),
+    ("signature-broken", "signature does not match its contents"),
+    ("signature-not-intact", "signature is not intact"),
+    ("other-signer", "not by this Blowhorn's publisher"),
+    ("running-unsigned", "carries no signature to compare"),
+    ("wrong-version", "installer is version"),
+    ("not-newer", "is not newer than this Blowhorn"),
+    ("no-rollback-copy", "to restore if the update fails"),
+    ("service-unreadable", "couldn't read the background service"),
+    ("service-busy", "couldn't stop the background service"),
+    ("check-failed", "couldn't confirm the latest version"),
+    ("up-to-date", "already up to date"),
+    ("not-installed-product", "automatic updates are disabled"),
+    ("quit-declined", "installs when you choose Update now again"),
+)
+# What the app says once a failed update put the previous version back (update-windows-helper.ts outcomeReply).
+RESTORED = "the previous version was restored"
+
+
+def say(label, ok, why=""):
+    print(f"update-lab: {label}: {'ok' if ok else 'failed'}{f' ({why})' if why and not ok else ''}", flush=True)
+    return ok
+
+
+def refusal(text):
+    """The fixed word for an update refusal, never its text."""
+    if not isinstance(text, str) or not text:
+        return "none"
+    return next((word for word, phrase in REFUSALS if phrase in text), "other")
+
+
+def run(argv, env=None, timeout=300):
+    try:
+        return subprocess.run(argv, env=env, capture_output=True, text=True, timeout=timeout, check=False, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def powershell(script, **values):
+    """Run `script` with each value in the environment as BLOWHORN_LAB_<NAME>, never spliced into the script."""
+    env = dict(os.environ, **{f"BLOWHORN_LAB_{name.upper()}": str(value) for name, value in values.items()})
+    return run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], env=env)
+
+
+def wait_for(predicate, seconds, step=2.0):
+    deadline = time.monotonic() + seconds
+    while True:
+        value = predicate()
+        if value or time.monotonic() >= deadline:
+            return value
+        time.sleep(step)
+
+
+# --- where the installed app keeps things --------------------------------------------------------------------------
+
+
+class Places:
+    """The per-user install and the files the update reads and writes, from the runner's own folders."""
+
+    def __init__(self, env=os.environ):
+        self.install_dir = Path(env["LOCALAPPDATA"]) / "Programs" / "blowhorn-desktop"
+        self.exe = self.install_dir / "Blowhorn.exe"
+        self.user_data = Path(env["APPDATA"]) / "Blowhorn"
+        self.update_cache = self.user_data / "update-cache"
+        self.healthy = Path(env["USERPROFILE"]) / ".config" / "blowhorn" / "update-healthy"
+
+
+def installed_version(install_dir):
+    """The version Installed apps lists for the Blowhorn install in `install_dir`, or ''; the helper's own rule."""
+    script = (
+        "$prefix = $env:BLOWHORN_LAB_DIR.TrimEnd('\\') + '\\'; "
+        "foreach ($key in (Get-ChildItem -LiteralPath $env:BLOWHORN_LAB_ROOT -ErrorAction SilentlyContinue)) { "
+        "$item = Get-ItemProperty -LiteralPath $key.PSPath -ErrorAction SilentlyContinue; "
+        "if ($item -and ([string]$item.DisplayName).StartsWith('Blowhorn') -and "
+        "([string]$item.UninstallString).IndexOf($prefix, [StringComparison]::OrdinalIgnoreCase) -ge 0) { [string]$item.DisplayVersion; break } }"
+    )
+    done = powershell(script, dir=install_dir, root=UNINSTALL_ROOT)
+    text = (done.stdout.strip().splitlines() or [""])[-1].strip() if done and done.returncode == 0 else ""
+    return text if VERSION.fullmatch(text) else ""
+
+
+def running_versions(exe):
+    """The product versions of the app processes running `exe` (only X.Y.Z words leave here). The engine's own
+    blowhorn.exe, which the sign-in task runs from the same install, has another path and is not counted."""
+    script = (
+        "Get-Process -ErrorAction SilentlyContinue | "
+        "Where-Object { $_.Path -and [string]::Equals($_.Path, $env:BLOWHORN_LAB_EXE, [StringComparison]::OrdinalIgnoreCase) } | "
+        "ForEach-Object { (Get-Item -LiteralPath $_.Path).VersionInfo.ProductVersion }"
+    )
+    done = powershell(script, exe=exe)
+    found = set()
+    for line in done.stdout.splitlines() if done else []:
+        match = re.fullmatch(r"(\d+\.\d+\.\d+)(?:\.0)?", line.strip())
+        if match:
+            found.add(match.group(1))
+    return found
+
+
+def read_healthy(path):
+    try:
+        return path.read_text(encoding="utf-8-sig").strip()
+    except OSError:
+        return None
+
+
+def installer_copies(update_cache):
+    """How many installers an update left in the cache."""
+    return sum(1 for _ in update_cache.rglob("*.exe")) if update_cache.is_dir() else 0
+
+
+def host_key_present():
+    done = run(["reg", "query", chrome_lab.HOST_KEY, "/ve"])
+    return bool(done and done.returncode == 0)
+
+
+def stop_blowhorn(places):
+    """Ends the app and everything it started (the image name also matches the engine's blowhorn.exe)."""
+    run(["taskkill", "/F", "/IM", "Blowhorn.exe", "/T"])
+    wait_for(lambda: not running_versions(places.exe), 30)
+
+
+# --- the loopback feed ---------------------------------------------------------------------------------------------
+
+
+def file_entry(base, path, version):
+    data = path.read_bytes()
+    return {"version": version, "url": f"{base}/files/{path.name}", "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+
+
+def manifest(base, offered, offered_version, previous, previous_version, released_at="2026-12-19T12:00:00"):
+    """The feed the app reads (schemas UpdateFeed): the offered installer, and the running version's own installer as
+    the copy a rollback reruns. Each `sha256` and `size` is worked out from the bytes the feed serves."""
+    document = file_entry(base, offered, offered_version)
+    document["released_at"] = released_at
+    document["previous"] = file_entry(base, previous, previous_version)
+    return document
+
+
+class Feed:
+    """A loopback update feed: `/feed.json` and `/files/<name>`, 404 for anything else; it counts each file served."""
+
+    def __init__(self):
+        self.document = {}
+        self.files = {}
+        self.served = {}
+        feed = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                path = self.path.split("?", 1)[0]
+                if path == "/feed.json":
+                    self.answer(json.dumps(feed.document).encode(), "application/json")
+                    return
+                name = path[len("/files/") :] if path.startswith("/files/") else ""
+                target = feed.files.get(name)
+                if target is None:
+                    self.send_error(404)
+                    return
+                feed.served[name] = feed.served.get(name, 0) + 1
+                self.answer(target.read_bytes(), "application/octet-stream")
+
+            def answer(self, body, kind):
+                self.send_response(200)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.base = f"http://127.0.0.1:{self.server.server_address[1]}"
+        self.url = f"{self.base}/feed.json"
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def offer(self, offered, offered_version, previous, previous_version):
+        self.files = {offered.name: offered, previous.name: previous}
+        self.served = {}
+        self.document = manifest(self.base, offered, offered_version, previous, previous_version)
+
+    def stop(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+# --- DevTools over a WebSocket -------------------------------------------------------------------------------------
+
+
+def encode_frame(payload: bytes, opcode=0x1, mask=None) -> bytes:
+    """One final, masked client frame (RFC 6455 5.2)."""
+    mask = mask if mask is not None else os.urandom(4)
+    head = bytes([0x80 | opcode])
+    size = len(payload)
+    if size < 126:
+        head += bytes([0x80 | size])
+    elif size < 1 << 16:
+        head += bytes([0x80 | 126]) + struct.pack(">H", size)
+    else:
+        head += bytes([0x80 | 127]) + struct.pack(">Q", size)
+    return head + mask + bytes(byte ^ mask[i % 4] for i, byte in enumerate(payload))
+
+
+def decode_frame(buffer: bytes):
+    """(fin, opcode, payload, rest) for the first whole frame in `buffer`, or None while it is incomplete."""
+    if len(buffer) < 2:
+        return None
+    fin, opcode = buffer[0] & 0x80, buffer[0] & 0x0F
+    masked, size = buffer[1] & 0x80, buffer[1] & 0x7F
+    at = 2
+    if size == 126:
+        if len(buffer) < 4:
+            return None
+        size, at = struct.unpack(">H", buffer[2:4])[0], 4
+    elif size == 127:
+        if len(buffer) < 10:
+            return None
+        size, at = struct.unpack(">Q", buffer[2:10])[0], 10
+    key = b""
+    if masked:
+        if len(buffer) < at + 4:
+            return None
+        key, at = buffer[at : at + 4], at + 4
+    if len(buffer) < at + size:
+        return None
+    payload = buffer[at : at + size]
+    if masked:
+        payload = bytes(byte ^ key[i % 4] for i, byte in enumerate(payload))
+    return bool(fin), opcode, payload, buffer[at + size :]
+
+
+class DevTools:
+    """One page of the app over its DevTools WebSocket: Runtime.evaluate and nothing else."""
+
+    def __init__(self, ws_url, timeout=10):
+        match = re.fullmatch(r"ws://127\.0\.0\.1:(\d+)(/.*)", ws_url)
+        if not match:
+            raise OSError("not a loopback DevTools address")
+        self.sock = socket.create_connection(("127.0.0.1", int(match.group(1))), timeout=timeout)
+        key = base64.b64encode(os.urandom(16)).decode()
+        request = (
+            f"GET {match.group(2)} HTTP/1.1\r\nHost: 127.0.0.1:{match.group(1)}\r\nUpgrade: websocket\r\n"
+            f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
+        )
+        self.sock.sendall(request.encode())
+        head = b""
+        while b"\r\n\r\n" not in head:
+            chunk = self.sock.recv(4096)
+            if not chunk:
+                raise OSError("the DevTools handshake closed")
+            head += chunk
+        head, self.buffer = head.split(b"\r\n\r\n", 1)
+        if b" 101 " not in head.split(b"\r\n", 1)[0]:
+            raise OSError("the DevTools handshake was refused")
+        self.next_id = 0
+
+    def receive(self):
+        message = b""
+        while True:
+            frame = decode_frame(self.buffer)
+            if frame is None:
+                chunk = self.sock.recv(65536)
+                if not chunk:
+                    raise OSError("the DevTools connection closed")
+                self.buffer += chunk
+                continue
+            fin, opcode, payload, self.buffer = frame
+            if opcode == 0x8:
+                raise OSError("the DevTools connection closed")
+            if opcode == 0x9:
+                self.sock.sendall(encode_frame(payload, opcode=0xA))
+                continue
+            if opcode in (0x1, 0x0):
+                message += payload
+                if fin:
+                    return json.loads(message)
+
+    def evaluate(self, expression, timeout=30):
+        """The JSON value `expression` resolves to, or None when it threw or no answer came within `timeout`."""
+        self.next_id += 1
+        want = self.next_id
+        call = {"id": want, "method": "Runtime.evaluate", "params": {"expression": expression, "awaitPromise": True, "returnByValue": True}}
+        self.sock.settimeout(timeout)
+        self.sock.sendall(encode_frame(json.dumps(call).encode()))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                answer = self.receive()
+            except (OSError, ValueError):
+                return None
+            if answer.get("id") == want:
+                result = answer.get("result") or {}
+                if "exceptionDetails" in result:
+                    return None
+                return (result.get("result") or {}).get("value")
+        return None
+
+    def close(self):
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+
+def page_with_bridge(port, seconds=APP_START_S):
+    """A DevTools connection to a page of the app that has the preload's `window.blowhorn`, or None."""
+
+    def find():
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=5) as answer:
+                targets = json.loads(answer.read())
+        except (OSError, ValueError):
+            return None
+        for target in targets:
+            url = target.get("webSocketDebuggerUrl")
+            if target.get("type") != "page" or not url:
+                continue
+            try:
+                page = DevTools(url)
+            except OSError:
+                continue
+            if page.evaluate("typeof window.blowhorn?.app?.installUpdate === 'function'", timeout=5) is True:
+                return page
+            page.close()
+        return None
+
+    return wait_for(find, seconds)
+
+
+def free_port():
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+CHECK = (
+    "window.blowhorn.app.checkForUpdates().then(s => ({ current: s.currentVersion ?? null, latest: s.latestVersion ?? null,"
+    " available: s.available === true, error: typeof s.error === 'string' ? s.error : null }))"
+)
+INSTALL = (
+    "window.blowhorn.app.installUpdate().then(r => ({ ok: r.ok === true, relaunching: r.relaunching === true,"
+    " error: typeof r.error === 'string' ? r.error : null }))"
+)
+PAGE_TEXT = "document.body ? document.body.innerText : ''"
+
+
+# --- the passes ----------------------------------------------------------------------------------------------------
+
+
+def launch(places, feed, port):
+    """Start the installed app with its update check on the feed and its DevTools port open; it keeps both for the
+    helper it starts, which reopens a restored version with the same environment."""
+    env = dict(os.environ, **{FEED_ENV: feed.url, DEBUG_PORT_ENV: str(port)})
+    return subprocess.Popen([str(places.exe)], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def ask_for_update(places, feed, port, running, offered):
+    """Start `running`, check, and click update; True once the app accepted the update and began to quit."""
+    app = launch(places, feed, port)
+    page = page_with_bridge(port)
+    ok = say(f"the app {running} opens with its DevTools page", page is not None)
+    if page is None:
+        app.kill()
+        return False
+    status = page.evaluate(CHECK, timeout=60) or {}
+    ok &= say(f"the app runs {running}", status.get("current") == running, f"it says {status.get('current')}")
+    ok &= say(
+        f"the update check offers {offered} from the loopback feed",
+        status.get("available") is True and status.get("latest") == offered,
+        f"offered {status.get('latest')}, refusal {refusal(status.get('error'))}",
+    )
+    if not ok:
+        page.close()
+        app.kill()
+        return False
+    reply = page.evaluate(INSTALL, timeout=900)
+    page.close()
+    # The reply comes once the helper is started and the app is quitting; a connection the quit closed first is fine.
+    accepted = reply is None or (reply.get("ok") is True and reply.get("relaunching") is True)
+    ok &= say("Update now downloads, checks and hands over to the helper", accepted, f"refusal {refusal((reply or {}).get('error'))}")
+    if not accepted:
+        app.kill()
+        return False
+    try:
+        app.wait(timeout=180)
+        quit_ok = True
+    except subprocess.TimeoutExpired:
+        quit_ok = False
+    ok &= say(f"the app {running} quits for the installer", quit_ok)
+    ok &= say("the app downloaded both installers from the feed", len(feed.served) == 2, f"{len(feed.served)} of 2")
+    return ok
+
+
+def survivors(places, label):
+    ok = say(f"{label}: the sign-in task survives", chrome_lab.service_task() is not None)
+    ok &= say(f"{label}: the Chrome host key survives", host_key_present())
+    left = wait_for(lambda: installer_copies(places.update_cache) == 0, LEFTOVER_S, step=5) or installer_copies(places.update_cache) == 0
+    ok &= say(f"{label}: no installer copy is left", left, f"{installer_copies(places.update_cache)} left")
+    return ok
+
+
+def update_pass(places, feed, port, installers, older, newer):
+    feed.offer(installers[newer], newer, installers[older], older)
+    if not ask_for_update(places, feed, port, older, newer):
+        return False
+    ok = say(f"Installed apps lists {newer}", wait_for(lambda: installed_version(places.install_dir) == newer, INSTALL_S), installed_version(places.install_dir) or "none")
+    ok &= say(f"{newer} reports a healthy start", wait_for(lambda: read_healthy(places.healthy) == newer, HEALTHY_S))
+    running = wait_for(lambda: running_versions(places.exe) == {newer}, APP_START_S)
+    ok &= say(f"only {newer} runs from the install folder", bool(running), ",".join(sorted(running_versions(places.exe))) or "none")
+    ok &= survivors(places, "update")
+    shot("update")
+    return ok
+
+
+def rollback_pass(places, feed, port, installers, kept, broken):
+    feed.offer(installers[broken], broken, installers[kept], kept)
+    if not ask_for_update(places, feed, port, kept, broken):
+        return False
+    ok = say(f"Installed apps lists {broken} first", wait_for(lambda: installed_version(places.install_dir) == broken, INSTALL_S))
+    healthy_seen = []
+
+    def restored():
+        healthy_seen.append(read_healthy(places.healthy))
+        return installed_version(places.install_dir) == kept and running_versions(places.exe) == {kept}
+
+    back = wait_for(restored, ROLLBACK_S, step=3)
+    ok &= say(f"{broken} never reports a healthy start", broken not in healthy_seen)
+    ok &= say(f"the helper puts {kept} back, and it runs", bool(back), f"listed {installed_version(places.install_dir) or 'none'}")
+    # The restored version is reopened by the helper, with the lab's environment, so its page is reachable again.
+    page = page_with_bridge(port)
+    told = False
+    if page is not None:
+        told = bool(wait_for(lambda: RESTORED in str(page.evaluate(PAGE_TEXT, timeout=10) or ""), OUTCOME_S, step=3))
+        page.close()
+    ok &= say("the app says the update failed and the previous version was restored", told)
+    ok &= survivors(places, "rollback")
+    shot("rollback")
+    return ok
+
+
+def shot(name):
+    folder = os.environ.get("LAB_SCREENSHOT_DIR")
+    if folder:
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        chrome_lab.screenshot(str(Path(folder) / f"{name}.png"))
+
+
+def install_first(places, installer, version):
+    done = run([str(installer), "/S"], timeout=600)
+    ok = say(f"{version} installs silently", bool(done and done.returncode == 0), "no result" if done is None else f"exit {done.returncode & 0xFFFFFFFF:#x}")
+    return ok and say(f"Installed apps lists {version}", installed_version(places.install_dir) == version)
+
+
+def registrations(places, feed, port, version, installers, offered):
+    """A's first start sets the sign-in task and the host key; the lab waits for both, then lets the app go."""
+    feed.offer(installers[offered], offered, installers[version], version)
+    app = launch(places, feed, port)
+    ok = say("the sign-in task is set", bool(wait_for(chrome_lab.service_task, REGISTRATIONS_S, step=4)))
+    ok &= say("the Chrome host key is registered", bool(wait_for(host_key_present, REGISTRATIONS_S, step=4)))
+    app.kill()
+    stop_blowhorn(places)
+    return ok
+
+
+def cleanup(places):
+    stop_blowhorn(places)
+    uninstaller = next(iter(sorted(places.install_dir.glob("Uninstall*.exe"))), None)
+    if uninstaller:
+        done = run([str(uninstaller), "/S", f"_?={places.install_dir}"], timeout=300)
+        print(f"update-lab: uninstall exit {'no result' if done is None else f'{done.returncode & 0xFFFFFFFF:#x}'}", flush=True)
+    run(["reg", "delete", chrome_lab.HOST_KEY, "/f"])
+    task = chrome_lab.service_task()
+    if task:
+        run(["schtasks", "/Delete", "/TN", task, "/F"])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--installers", required=True, type=Path)
+    parser.add_argument("--versions", required=True, nargs=3, metavar=("A", "B", "C"))
+    args = parser.parse_args(argv)
+    first, second, broken = args.versions
+    installers = {version: args.installers / f"Blowhorn-{version}-x64-setup.exe" for version in args.versions}
+    missing = [version for version, path in installers.items() if not path.is_file()]
+    if missing:
+        say("the three installers are built", False, f"missing {', '.join(missing)}")
+        return 1
+    places = Places()
+    feed = Feed()
+    port = free_port()
+    ok = True
+    try:
+        ok = install_first(places, installers[first], first)
+        ok = ok and registrations(places, feed, port, first, installers, second)
+        ok = ok and update_pass(places, feed, port, installers, first, second)
+        if ok:
+            # The helper's installer started B without the lab's environment: restart it with the feed and the port.
+            stop_blowhorn(places)
+            ok = rollback_pass(places, feed, port, installers, second, broken)
+    finally:
+        feed.stop()
+        cleanup(places)
+    print(f"update-lab: {'all ok' if ok else 'something failed'}", flush=True)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

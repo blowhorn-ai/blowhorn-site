@@ -20,11 +20,17 @@ counts. A changed file reads `HashMismatch`, an unsigned one `NotSigned`.
 Output: one line per file, `<status> <signer> <path under release/>` (signer: preview, other or
 none), then counts. Names of files the installer ships are public; no product output is printed.
 
-Usage: signatures.py <release dir>
+With `--record <file>` a passing check also writes the installer's name and its signer's
+thumbprint there as JSON (`{"installer": ..., "signer_thumbprint": ...}`). build-windows.yml puts
+that in the artifact's build-windows-manifest.json, and publish-dmg/windows.py refuses an artifact
+whose recorded signer is not the preview certificate. A failing check writes nothing.
+
+Usage: signatures.py <release dir> [--record <file>]
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -85,8 +91,14 @@ def powershell_query(paths: list[Path]) -> list[dict]:
     return rows if isinstance(rows, list) else [rows]
 
 
-def check(release: Path, query: Callable[[list[Path]], list[dict]] = powershell_query, thumbprint: str | None = None) -> list[str]:
-    """The report's lines. Raises SignatureError, after building them, when a required file is not preview-signed."""
+def check(
+    release: Path,
+    query: Callable[[list[Path]], list[dict]] = powershell_query,
+    thumbprint: str | None = None,
+    record: Path | None = None,
+) -> list[str]:
+    """The report's lines. Raises SignatureError, after building them, when a required file is not preview-signed.
+    When it passes and `record` is given, writes the installer's name and signer thumbprint there."""
     thumbprint = thumbprint or preview_thumbprint()
     installer, packed = files_to_check(release)
     paths = [installer, *packed]
@@ -111,15 +123,23 @@ def check(release: Path, query: Callable[[list[Path]], list[dict]] = powershell_
         lines.append(f"signatures: not signed by the preview certificate: {', '.join(unsigned)}")
         raise SignatureError("\n".join(lines))
     lines.append("signatures: the installer and every .exe in it are signed by the preview certificate")
+    if record is not None:
+        signer = str(rows[installer].get("thumbprint") or "").upper()
+        record.write_text(json.dumps({"installer": installer.name, "signer_thumbprint": signer}) + "\n", encoding="utf-8")
+        lines.append(f"signatures: recorded the installer's signer {signer}")
     return lines
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print("usage: signatures.py <release dir>", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(prog="signatures.py", description="Report and check a Windows preview's signatures.")
+    parser.add_argument("release", type=Path)
+    parser.add_argument("--record", type=Path)
     try:
-        lines = check(Path(argv[1]).resolve())
+        args = parser.parse_args(argv[1:])
+    except SystemExit as stop:
+        return int(stop.code or 0)
+    try:
+        lines = check(args.release.resolve(), record=args.record)
     except SignatureError as error:
         print(str(error))
         return 1

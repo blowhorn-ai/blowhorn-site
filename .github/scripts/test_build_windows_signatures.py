@@ -6,6 +6,7 @@ rows it answers, keyed by path, and never run PowerShell."""
 
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -89,6 +90,18 @@ class SignaturesTest(unittest.TestCase):
         (self.release / "other-setup.exe").write_bytes(b"x")
         with self.assertRaisesRegex(signatures.SignatureError, "found 2"):
             signatures.check(self.release, self.query())
+
+    def test_a_passing_check_records_the_installer_s_signer_for_the_manifest(self):
+        # Issue 5340 item 3: build-windows.yml records the signer thumbprint in the artifact's manifest.
+        record = Path(self.tmp.name) / "signer.json"
+        signatures.check(self.release, self.query(), record=record)
+        self.assertEqual(json.loads(record.read_text()), {"installer": INSTALLER, "signer_thumbprint": "C091DC07169C7980306937B72E21F261E7B07080"})
+
+    def test_a_failing_check_records_nothing(self):
+        record = Path(self.tmp.name) / "signer.json"
+        with self.assertRaises(signatures.SignatureError):
+            signatures.check(self.release, self.query({INSTALLER: {"thumbprint": "AB" * 20}}), record=record)
+        self.assertFalse(record.exists())
 
     def test_paths_reach_powershell_on_stdin_never_on_its_command_line(self):
         self.assertIn("[Console]::In.ReadToEnd()", signatures.QUERY)
