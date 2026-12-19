@@ -287,7 +287,21 @@
 <li>Posts, video uploads, comments, reactions and invitations to the platforms a profile is configured for, when an approved row is due or when you run a command. Nothing is published from a dry run.</li>
 <li>A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs GitHub credentials: when a GitHub token is already on your computer (<code>GH_TOKEN</code>, <code>GITHUB_TOKEN</code> or <code>gh auth token</code>), the app sends it with that request, and updating downloads the disk image published with the newest release, installs the Blowhorn app from it into <code>/Applications</code> and relaunches. Without a token, the update button opens that release page in your browser and the app downloads nothing itself.</li>
 <li>A request to your account for your organization's plan features, sent with your account token and your organization's id. The app caches the answer in your Keychain.</li>
-<li>No usage analytics. The app carries no analytics or crash-reporting library. The failure reports below are sent by the app itself.</li>
+<li>Link-click counts, when usage data is on, described under <a href="/legal/privacy/#usage-data">Usage data</a>. The app carries no third-party analytics or crash-reporting library. The usage data and failure reports below are sent by the app itself.</li>
+</ul>
+<h3 id="usage-data" class="h3">Usage data</h3><p>When you open a link from the app, such as a documentation page or a website, the app counts the click. The counts go to Blowhorn's own Cloud, not to a third party. No sign-in is needed, so the counts are not tied to your account or organization.</p>
+<ul>
+<li>What is sent, field by field:
+<ul>
+<li><code>link_id</code>: which link was opened. For a Blowhorn documentation page it is the page's name, such as <code>docs:&lt;page&gt;</code>. For any other link it is only the host name, such as <code>host:example.com</code>.</li>
+<li><code>surface</code>: where in the app the link was opened.</li>
+<li><code>day</code>: the day of the click, with repeats of the same link from the same place counted together for that day.</li>
+<li><code>count</code>: how many times it was opened that day.</li>
+<li><code>installId</code>: a random id for this install, never a hardware id. It stays the same for one computer, is not tied to any account, and lets Blowhorn count how many computers opened a link.</li>
+</ul>
+</li>
+<li>What is never sent: the rest of the link (its path, query and fragment), platform paths and account names, your email address, posts, content, config files, logs and Chrome data.</li>
+<li>Turning it off: usage data is on by default. Turn it off with the usage-data setting, &quot;Share usage data&quot;. When off, no click is counted or sent.</li>
 </ul>
 <h3 id="failure-reports" class="h3">Failure reports</h3><p>When the app shows a failure, such as a store it cannot reach, it saves a small failure report on your computer, at most one per cause per day. The report helps fix the problem. It is anonymous: it works while signed out, and it carries no account information. Saved reports can be sent to Blowhorn when reporting is available. Until then, they stay on your computer.</p>
 <ul>
