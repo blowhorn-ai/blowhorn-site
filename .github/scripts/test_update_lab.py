@@ -46,6 +46,13 @@ class FeedTest(unittest.TestCase):
             },
         )
 
+    def test_the_manifest_matches_the_desktop_contract_fixture(self):
+        self.offered.write_bytes(b"lab installer 3.0.30")
+        self.previous.write_bytes(b"lab installer 3.0.29")
+        expected = json.loads((HERE / "fixtures" / "windows-update-lab-feed.json").read_text())
+        actual = update_lab.manifest("http://127.0.0.1:32123", self.offered, "3.0.30", self.previous, "3.0.29")
+        self.assertEqual(actual, expected)
+
     def test_the_feed_serves_its_manifest_and_both_installers_on_loopback_and_counts_them(self):
         feed = update_lab.Feed()
         self.addCleanup(feed.stop)
