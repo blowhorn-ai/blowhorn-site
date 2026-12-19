@@ -558,8 +558,10 @@ The Every run table fits the column at 1440px without scrolling sideways:
 its three versions share one column, each list in a cell goes one item to a
 line, and a suite or failing test name breaks after an underscore when its
 column is narrower than the name (DESIGN.md "Tables and wide content").
-The build fails when the shortcode gets another argument or finds no record,
-which means the mount or the deploy's sparse checkout of it is missing. The
+The shared mount also contains Tells gate reports, which the shortcode skips
+only when both the file name and producer identify a Tells report. It still
+fails on unsupported browser-result schemas or when no browser records are
+mounted. The
 break-even report is wrapped
 by `marketing/strategy/hugo/finance/report/index.md` (layout `internal-raw`),
 and the finance page lists the XLSX and the generator scripts as downloads.
