@@ -3,6 +3,8 @@
 Product intelligence, tips and field notes from the Blowhorn team: how to read your results, schedule well and stay inside every platform&#39;s rules.
 
 
+- [The activities you have not tried yet](https://blowhorn.ai/resources/articles/the-activities-you-have-not-tried-yet/) - Most people use Blowhorn to post, and stop there. The catalogue holds 35 activities across eight platforms, and the ones you have not tried are usually the ones that match the outcome you actually want.
+
 - [Start a post from the page you are reading](https://blowhorn.ai/resources/articles/tip-capture-from-any-page/) - Drag Blowhorn: capture to your bookmarks bar once. Then select a line on any page and click it. Blowhorn opens a new post with your text, the link and the page title already filled in.
 
 - [What fingerprint and bot-detection checkers measure](https://blowhorn.ai/resources/articles/bot-detection-checkers-compared/) - Free fingerprint pages and commercial bot detectors publish different signals, and their popularity counts do not share one measure. This article lists the signal groups, two dated rankings, a coverage matrix that includes Blowhorn Tells, and the Tells gaps on the public backlog.
