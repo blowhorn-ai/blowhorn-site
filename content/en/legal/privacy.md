@@ -2,12 +2,12 @@
 title: Privacy
 heading: What Blowhorn stores, and where
 description: What the Blowhorn website and the Blowhorn app store, where they store it, and what the app sends.
-lead: Last updated 20 November 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+lead: Last updated 19 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 layout: legal
 weight: 10
 aliases:
   - /privacy.html
-lastmod: 2026-11-20
+lastmod: 2026-12-19
 sitemap:
   changefreq: yearly
   priority: 0.3
@@ -84,6 +84,10 @@ The extension works only for the Blowhorn app on your computer, over Chrome's na
 - Sign-in information: a session cookie or token on a supported site, read when the app needs to reuse a sign-in you already have. Today that is your Slack workspace session, which the app keeps in your account (below).
 - Your communications: the posts, comments and messages the app asks it to enter and send as you.
 - Page content: what a page shows, read to tell when an action has finished; a screenshot when an action needs a person to check it; and an export you asked a site for, such as an analytics or connections export, which it catches and hands to the app.
+
+#### Limited Use of Chrome extension data {#limited-use}
+
+The use of information received through the Blowhorn Chrome extension adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements. The extension uses what it reads only to carry out the actions you ask the Blowhorn app to take, and it hands that information to the app and nowhere else.
 
 <div id="in-your-organizations-store-on-layer5-cloud"></div>
 
