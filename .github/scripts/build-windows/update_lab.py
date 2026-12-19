@@ -64,6 +64,13 @@ HEALTHY_S = 180
 ROLLBACK_S = 900
 LEFTOVER_S = 120
 OUTCOME_S = 240
+# Each of the two app downloads is allowed 900 s. Let them return their own
+# failure (plus the two feed checks) before calling it a DevTools timeout.
+INSTALL_REPLY_S = 2 * 900 + 60
+APP_EXIT_S = 180
+EXPECTED_CLOSE_S = 10
+FEED_WRITE_IDLE_S = 60
+TRANSFER_ROLES = ("offered", "rollback")
 # What an update refusal starts with, as one fixed word each. A reply whose text matches none prints "other".
 REFUSALS = (
     ("no-sha256", "GitHub states no sha256"),
@@ -229,13 +236,23 @@ def manifest(base, offered, offered_version, previous, previous_version, release
     return document
 
 
+class Transfer:
+    """Only fixed statuses leave the runner; no path, exception text or product output is logged."""
+
+    def __init__(self):
+        self.requested = False
+        self.sent = False
+        self.state = "not-requested"
+
+
 class Feed:
-    """A loopback update feed: `/feed.json` and `/files/<name>`, 404 for anything else; it counts each file served."""
+    """The fixture records a request separately from sending the complete response."""
 
     def __init__(self):
         self.document = {}
         self.files = {}
-        self.served = {}
+        self.transfers = {}
+        self.lock = threading.Lock()
         feed = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -245,12 +262,50 @@ class Feed:
                     self.answer(json.dumps(feed.document).encode(), "application/json")
                     return
                 name = path[len("/files/") :] if path.startswith("/files/") else ""
-                target = feed.files.get(name)
-                if target is None:
+                with feed.lock:
+                    entry = feed.files.get(name)
+                    if entry is not None:
+                        role, target, size = entry
+                        transfer = feed.transfers[role]
+                        transfer.requested = True
+                        transfer.state = "serving"
+                if entry is None:
                     self.send_error(404)
                     return
-                feed.served[name] = feed.served.get(name, 0) + 1
-                self.answer(target.read_bytes(), "application/octet-stream")
+                state = self.send_installer(target, size)
+                with feed.lock:
+                    transfer.state = state
+                    transfer.sent |= state == "sent"
+
+            def send_installer(self, target, size):
+                try:
+                    stream = target.open("rb")
+                except OSError:
+                    self.send_error(500)
+                    return "fixture-read-error"
+                try:
+                    self.connection.settimeout(FEED_WRITE_IDLE_S)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/octet-stream")
+                    self.send_header("Content-Length", str(size))
+                    self.end_headers()
+                    left = size
+                    while left:
+                        try:
+                            chunk = stream.read(min(left, 1024 * 1024))
+                        except OSError:
+                            return "fixture-read-error"
+                        if not chunk:
+                            return "fixture-short-read"
+                        self.wfile.write(chunk)
+                        left -= len(chunk)
+                    return "sent"
+                except TimeoutError:
+                    return "send-timeout"
+                except OSError:
+                    return "send-disconnected"
+                finally:
+                    stream.close()
 
             def answer(self, body, kind):
                 self.send_response(200)
@@ -268,9 +323,18 @@ class Feed:
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def offer(self, offered, offered_version, previous, previous_version):
-        self.files = {offered.name: offered, previous.name: previous}
-        self.served = {}
-        self.document = manifest(self.base, offered, offered_version, previous, previous_version)
+        document = manifest(self.base, offered, offered_version, previous, previous_version)
+        with self.lock:
+            self.files = {
+                offered.name: ("offered", offered, document["size"]),
+                previous.name: ("rollback", previous, document["previous"]["size"]),
+            }
+            self.transfers = {role: Transfer() for role in TRANSFER_ROLES}
+            self.document = document
+
+    def transfer_results(self):
+        with self.lock:
+            return {role: (transfer.requested, transfer.sent, transfer.state) for role, transfer in self.transfers.items()}
 
     def stop(self):
         self.server.shutdown()
@@ -322,6 +386,10 @@ def decode_frame(buffer: bytes):
     return bool(fin), opcode, payload, buffer[at + size :]
 
 
+class DevToolsClosed(OSError):
+    pass
+
+
 class DevTools:
     """One page of the app over its DevTools WebSocket: Runtime.evaluate and nothing else."""
 
@@ -347,19 +415,23 @@ class DevTools:
             raise OSError("the DevTools handshake was refused")
         self.next_id = 0
 
-    def receive(self):
+    def receive(self, deadline):
         message = b""
         while True:
             frame = decode_frame(self.buffer)
             if frame is None:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError
+                self.sock.settimeout(remaining)
                 chunk = self.sock.recv(65536)
                 if not chunk:
-                    raise OSError("the DevTools connection closed")
+                    raise DevToolsClosed
                 self.buffer += chunk
                 continue
             fin, opcode, payload, self.buffer = frame
             if opcode == 0x8:
-                raise OSError("the DevTools connection closed")
+                raise DevToolsClosed
             if opcode == 0x9:
                 self.sock.sendall(encode_frame(payload, opcode=0xA))
                 continue
@@ -368,25 +440,39 @@ class DevTools:
                 if fin:
                     return json.loads(message)
 
-    def evaluate(self, expression, timeout=30):
-        """The JSON value `expression` resolves to, or None when it threw or no answer came within `timeout`."""
+    def evaluate_result(self, expression, timeout=30):
+        """Return a fixed transport outcome and, only on a reply, its value."""
         self.next_id += 1
         want = self.next_id
         call = {"id": want, "method": "Runtime.evaluate", "params": {"expression": expression, "awaitPromise": True, "returnByValue": True}}
-        self.sock.settimeout(timeout)
-        self.sock.sendall(encode_frame(json.dumps(call).encode()))
         deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            try:
-                answer = self.receive()
-            except (OSError, ValueError):
-                return None
-            if answer.get("id") == want:
+        try:
+            self.sock.settimeout(timeout)
+            self.sock.sendall(encode_frame(json.dumps(call).encode()))
+            while time.monotonic() < deadline:
+                answer = self.receive(deadline)
+                if not isinstance(answer, dict):
+                    return "protocol-error", None
+                if answer.get("id") != want:
+                    continue
+                if "error" in answer:
+                    return "protocol-error", None
                 result = answer.get("result") or {}
                 if "exceptionDetails" in result:
-                    return None
-                return (result.get("result") or {}).get("value")
-        return None
+                    return "script-error", None
+                return "reply", (result.get("result") or {}).get("value")
+        except DevToolsClosed:
+            return "connection-closed", None
+        except TimeoutError:
+            return "timeout", None
+        except (ValueError, AttributeError):
+            return "protocol-error", None
+        except OSError:
+            return "transport-error", None
+        return "timeout", None
+
+    def evaluate(self, expression, timeout=30):
+        return self.evaluate_result(expression, timeout)[1]
 
     def close(self):
         try:
@@ -455,33 +541,53 @@ def ask_for_update(places, feed, port, running, offered):
     if page is None:
         app.kill()
         return False
-    status = page.evaluate(CHECK, timeout=60) or {}
-    ok &= say(f"the app runs {running}", status.get("current") == running, f"it says {status.get('current')}")
+    check_outcome, status = page.evaluate_result(CHECK, timeout=60)
+    status = status if isinstance(status, dict) else {}
+    ok &= say(f"the app runs {running}", status.get("current") == running, check_outcome)
     ok &= say(
         f"the update check offers {offered} from the loopback feed",
         status.get("available") is True and status.get("latest") == offered,
-        f"offered {status.get('latest')}, refusal {refusal(status.get('error'))}",
+        f"reply {check_outcome}, refusal {refusal(status.get('error'))}",
     )
     if not ok:
         page.close()
         app.kill()
         return False
-    reply = page.evaluate(INSTALL, timeout=900)
+    outcome, reply = page.evaluate_result(INSTALL, INSTALL_REPLY_S)
     page.close()
-    # The reply comes once the helper is started and the app is quitting; a connection the quit closed first is fine.
-    accepted = reply is None or (reply.get("ok") is True and reply.get("relaunching") is True)
-    ok &= say("Update now downloads, checks and hands over to the helper", accepted, f"refusal {refusal((reply or {}).get('error'))}")
-    if not accepted:
+    reply = reply if isinstance(reply, dict) else {}
+    acknowledged = outcome == "reply" and reply.get("ok") is True and reply.get("relaunching") is True
+    if acknowledged or outcome == "connection-closed":
+        try:
+            app.wait(timeout=APP_EXIT_S if acknowledged else EXPECTED_CLOSE_S)
+        except subprocess.TimeoutExpired:
+            pass
+    exit_code = app.poll()
+    if acknowledged or outcome == "connection-closed":
+        # The client can consume the last byte before the server thread records the send.
+        wait_for(lambda: all(state != "serving" for _, _, state in feed.transfer_results().values()), 2, step=0.05)
+    transfers_ok = True
+    for role, (requested, sent, state) in feed.transfer_results().items():
+        transfers_ok &= say(f"the {role} installer request reached the feed", requested)
+        transfers_ok &= say(f"the feed sent the complete {role} installer", sent, state)
+    # A deliberate close can beat the reply. It is not a confirmed handoff; only a clean app exit
+    # and both completed sends let the subsequent install/version checks prove what happened.
+    closed_cleanly = outcome == "connection-closed" and exit_code == 0 and transfers_ok
+    if closed_cleanly:
+        say("the app exited before the DevTools reply; installed-version proof still required", True)
+    else:
+        say("the app acknowledged the installer handoff", acknowledged, outcome if outcome != "reply" else refusal(reply.get("error")))
+    if exit_code is None:
+        probe = page_with_bridge(port, seconds=8)
+        say("the renderer answers over a new DevTools connection", probe is not None)
+        if probe is not None:
+            fresh, value = probe.evaluate_result(CHECK, timeout=5)
+            say("the app answers a fresh update check after the handoff check failed", fresh == "reply" and isinstance(value, dict), fresh)
+            probe.close()
+    quit_ok = say(f"the app {running} exited cleanly", exit_code == 0, "still-running" if exit_code is None else "nonzero-exit")
+    if exit_code is None:
         app.kill()
-        return False
-    try:
-        app.wait(timeout=180)
-        quit_ok = True
-    except subprocess.TimeoutExpired:
-        quit_ok = False
-    ok &= say(f"the app {running} quits for the installer", quit_ok)
-    ok &= say("the app downloaded both installers from the feed", len(feed.served) == 2, f"{len(feed.served)} of 2")
-    return ok
+    return (acknowledged or closed_cleanly) and quit_ok and transfers_ok
 
 
 def survivors(places, label):
