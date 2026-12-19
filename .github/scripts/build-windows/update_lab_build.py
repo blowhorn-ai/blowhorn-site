@@ -11,7 +11,8 @@ code. So it builds its own, from product/desktop:
      not the preview certificate, and nothing here reads the windows-preview-signing secrets;
   3. the installer part three times, each signed with that PFX: version A (the product's own version), version B
      (A's patch + 1) and version C (A's patch + 2). C's app is built again first with NEVER_HEALTHY_ENV set, the
-     product's lab-only switch for a build that never reports a healthy start, which every release build leaves off;
+     product's lab-only switch for a build that never reports a healthy start, which every release build leaves off
+     (a rebuild that changes no file under out/ stops the lab: the commit has no such switch);
   4. the PFX is deleted, whatever happened.
 
 Every command's output goes to a private log under --log-dir (build-dmg/timed_run.py), never printed; the step output
@@ -24,6 +25,7 @@ Usage: update_lab_build.py --desktop product/desktop --out <dir> --log-dir <dir>
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -99,6 +101,15 @@ def signer_of(path: Path) -> str:
     return (done.stdout.strip().splitlines() or [""])[-1].strip().upper() if done.returncode == 0 else ""
 
 
+def app_digest(out: Path) -> str:
+    """One sha256 over the built app (electron-vite's out/): every file's path under it and its bytes."""
+    digest = hashlib.sha256()
+    for path in sorted(p for p in out.rglob("*") if p.is_file()):
+        digest.update(path.relative_to(out).as_posix().encode() + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def step(cmd: list[str], label: str, desktop: Path, log: Path, minutes: float, env: dict) -> None:
     status, _, _ = run_logged(cmd, label=label, log=log, timeout_s=minutes * 60, cwd=desktop, env=env, prefix=PREFIX)
     if status != 0:
@@ -124,7 +135,10 @@ def build(desktop: Path, out: Path, logs: Path, temp: Path, env: dict) -> list[s
             env_for = dict(base, BUILD_VERSION=version)
             if never_healthy:
                 env_for[NEVER_HEALTHY_ENV] = "1"
+                healthy = app_digest(desktop / "out")
                 step([pnpm, "build"], "the never-healthy app", desktop, logs / "build-never-healthy.log", 15, env_for)
+                if app_digest(desktop / "out") == healthy:
+                    raise BuildError(f"the app built with {NEVER_HEALTHY_ENV}=1 is the healthy app; this commit has no such switch")
             shutil.rmtree(release, ignore_errors=True)
             signed = dict(env_for, CSC_LINK=str(pfx), CSC_KEY_PASSWORD=password)
             step([node, str(PACKAGE_PART), "installer"], f"the {version} installer", desktop, logs / f"installer-{version}.log", 25, signed)

@@ -88,6 +88,9 @@ class RefusalTest(unittest.TestCase):
         cases = {
             "update not started: GitHub states no sha256 for the new installer, so it cannot be checked · nothing was installed": "no-sha256",
             "update not started: the new installer is signed by Someone, not by this Blowhorn's publisher · nothing was installed": "other-signer",
+            "the update feed did not serve a valid manifest": "feed-invalid",
+            "the update feed request failed: 404": "feed-unreachable",
+            "the update feed request timed out": "feed-timeout",
             "a sentence no update step writes": "other",
             "update not started: couldn't get a copy of Blowhorn 3.0.29 to restore if the update fails · x": "no-rollback-copy",
         }
@@ -111,6 +114,19 @@ class VersionsTest(unittest.TestCase):
     def test_a_version_that_is_not_x_y_z_is_refused(self):
         with self.assertRaises(update_lab_build.BuildError):
             update_lab_build.lab_versions(json.dumps({"version": "3.0.29-beta.1"}))
+
+    def test_the_app_digest_changes_with_any_built_file_and_only_then(self):
+        # The never-healthy rebuild must change the built app; a switch the product ignores leaves it as it was.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "main").mkdir()
+            (out / "main" / "index.js").write_text("healthy()")
+            (out / "preload.js").write_text("bridge()")
+            first = update_lab_build.app_digest(out)
+            (out / "main" / "index.js").write_text("healthy()")
+            self.assertEqual(update_lab_build.app_digest(out), first)
+            (out / "main" / "index.js").write_text("never()")
+            self.assertNotEqual(update_lab_build.app_digest(out), first)
 
     def test_the_build_part_never_holds_a_certificate(self):
         env = {"PATH": "p", "CSC_LINK": "x", "CSC_KEY_PASSWORD": "y", "WIN_CSC_LINK": "z", "WIN_CSC_KEY_PASSWORD": "w"}
