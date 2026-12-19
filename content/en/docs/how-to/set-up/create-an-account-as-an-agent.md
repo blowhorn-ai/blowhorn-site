@@ -5,16 +5,16 @@ weight: 37
 ---
 
 
-Agents create a Blowhorn account with `blowhorn auth sign-up` or
-`blowhorn-axi auth sign-up`, not with an MCP tool. The MCP tool
+Agents create a Blowhorn account with `blowhorn auth signup` or
+`blowhorn-axi auth signup`, not with an MCP tool. The MCP tool
 `auth_sign_up` is intentionally not exposed (`expose: false`), because
 account creation is consequential.
 
 The flag-by-flag reference is [`blowhorn auth
-sign-up`](/docs/reference/cli/auth/#blowhorn-auth-sign-up). The
+signup`](/docs/reference/cli/auth/#blowhorn-auth-signup). The
 HTTP endpoints the CLI calls are listed in the [MCP server
 reference](/docs/reference/mcp-server/#agent-account-sign-up). The
-browser path is `blowhorn auth login --sign-up`. For signing up from
+browser path is `blowhorn auth login --signup`. For signing up from
 the desktop app, see [Create a Blowhorn
 account](/docs/how-to/set-up/create-an-account/).
 
@@ -26,13 +26,13 @@ Read the password from stdin only. Do not pass it on the argument
 list.
 
 ```bash
-printf '%s\n' "$PASSWORD" | blowhorn-axi auth sign-up --email you@example.com --first-name You --last-name Example
+printf '%s\n' "$PASSWORD" | blowhorn-axi auth signup --email you@example.com --first-name You --last-name Example
 ```
 
 or:
 
 ```bash
-blowhorn auth sign-up --email you@example.com --first-name You --last-name Example --password-stdin --json
+blowhorn auth signup --email you@example.com --first-name You --last-name Example --password-stdin --json
 ```
 
 The start call returns a signup id. Keep it for verify and resend.
@@ -48,7 +48,7 @@ local signup-state holds the PKCE verifier; it is not a flag, and you
 cannot finish the sign-up on a different computer.
 
 ```bash
-blowhorn auth sign-up --signup-id <uuid> --code <emailed-code> --json
+blowhorn auth signup --signup-id <uuid> --code <emailed-code> --json
 ```
 
 With blowhorn-axi, on the same computer:
@@ -97,7 +97,7 @@ If the code does not arrive, wait about 60 seconds (honor
 code:
 
 ```bash
-blowhorn auth sign-up --signup-id <uuid> --resend --json
+blowhorn auth signup --signup-id <uuid> --resend --json
 ```
 
 or:
@@ -124,16 +124,11 @@ There is no CLI delete command yet. To remove the account, send
 `DELETE /api/identity/users/self` with the stored token. A 204 means
 the account is gone. After that, the token returns 401.
 
-The commands landed in the
-[sign-up CLI change](https://github.com/blowhorn-ai/blowhorn/pull/4028).
-The axi wrappers landed in the
-[blowhorn-axi sign-up change](https://github.com/blowhorn-ai/blowhorn/pull/4042).
-
 ## Related
 
 - [Create a Blowhorn account](/docs/how-to/set-up/create-an-account/) - sign up from the
   desktop app
-- [`blowhorn auth sign-up`](/docs/reference/cli/auth/#blowhorn-auth-sign-up) -
+- [`blowhorn auth signup`](/docs/reference/cli/auth/#blowhorn-auth-signup) -
   flags and examples
 - [MCP server](/docs/reference/mcp-server/#agent-account-sign-up) -
   the endpoints, and why `auth_sign_up` stays hidden

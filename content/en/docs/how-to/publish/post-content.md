@@ -39,6 +39,12 @@ without publishing and without marking the activity done:
 blowhorn post --profile personal --dry-run
 ```
 
+On X and LinkedIn, a build that refuses a dry run when you add `--headed`
+may describe the refusal as a publishing operation. It refused that window
+mode before the rehearsal ran; it did not turn the rehearsal into a live
+post. Keep `--dry-run` and remove only `--headed` to try the rehearsal in
+the default window mode. A dry run still checks the profile's account.
+
 A dry run still signs in where a real run would: on Hacker News it opens
 the browser and signs in exactly as a real run does, then stops short of
 the submit.

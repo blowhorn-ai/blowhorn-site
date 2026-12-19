@@ -105,7 +105,7 @@ and relaunches the app. See [Update Blowhorn](/docs/how-to/manage/update-blowhor
 ## The console
 
 <figure class="docs-figure">
-  <a href="/assets/docs/desktop-app/console-home.webp"><img src="/assets/docs/desktop-app/console-home.webp" alt="The Blowhorn console on Home: the rail on the left with Dashboard, Activity, Profiles, Performance and Posture, a duty switch and the account button; in the main area a note from Major Blowhorn, the Fleet card with three computers on duty, and a Your results card; the round plus button in the lower right." width="1400" height="1141" loading="lazy" decoding="async"></a>
+  <a href="/assets/docs/desktop-app/console-home.webp"><img src="/assets/docs/desktop-app/console-home.webp" alt="The Blowhorn 3.0.28 console on Home in dark mode, with no Mac window frame: the rail on the left with Dashboard selected, Activity, Profiles, Performance and Posture, a duty switch and the account button; in the main area a note from Major Blowhorn and a Recent activity card; in the right column Your results, with the Fleet card below it, where the Studio laptop's On duty switch is lit and the two other computers are dimmed; the round plus button in the lower right." width="1400" height="1141" loading="lazy" decoding="async"></a>
   <figcaption>The console on Home, with the rail on the left. Shown with demo data.</figcaption>
 </figure>
 
@@ -149,7 +149,8 @@ scheduled run.
 If the background service is not running, a line with a red light appears above
 the switch: **Blowhorn service is not running on this computer**. Nothing
 scheduled goes out until the service runs again. Click the line to open
-[This computer](#this-computer), which says why and offers the fix. To take
+[This computer](#this-computer), which says why and offers the fix; keyboard
+focus moves to the heading of the card that names the problem. To take
 every computer off duty, see [Pause and resume posting](/docs/how-to/schedule/pause/).
 
 ### The account button
@@ -158,9 +159,10 @@ The account button under the switch shows your photo or initials, your name,
 and your organization and plan, for example "Acme · Free plan". It opens a menu
 with:
 
+- Your organization and plan, under your name and email. When you belong to
+  more than one organization, this line is the **Switch organization** picker.
 - **Your account and plan**, which opens your account at
   [cloud.blowhorn.ai](https://cloud.blowhorn.ai).
-- **Switch organization**, when you belong to more than one.
 - **Settings** (⌘,).
 - **Debug**, which opens the [Debug area](#debug-area-and-support).
 - **Help and docs**.
@@ -169,13 +171,19 @@ with:
 The menu works from the keyboard: the arrow keys move, Return chooses and Esc
 closes.
 
+To switch organization, choose the organization line under your email. A list
+drops down from it, with a filter when you belong to more than eight. Choosing
+an organization switches to it and closes the menu. From the keyboard, Return,
+Space or the down arrow opens the list from that line, and Esc closes only the
+list. To move on from the line without opening it, press End, or the up arrow.
+
 When Blowhorn can't read who is signed in, the button says **Your account** with
 a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
 by itself, after a few seconds at first and then every minute, and everything
 comes back when the read answers. To try at once, choose **Try again** in the
 menu. Once you have finished setup, Home and the menu bar also say
-**Couldn't check your sign-in**, and Home has its own **Try again** in the lower
-right corner.
+**Couldn't check your sign-in**, and Home has its own **Try again** beside that
+message, at the top of its status column.
 
 ## New order
 
@@ -206,8 +214,13 @@ one-line summary, and you can press it to change it.
 3. **The message.** Type the post, with a character count. Type `@` to tag
    someone. **Who's who** then asks you to confirm each tag's handle on each
    platform. LinkedIn can't carry tags yet, and YouTube takes none, so tags go
-   to both as plain text. A
-   **Radio net** sketches a conversation between profiles, but cannot deploy yet.
+   to both as plain text. Who's who opens every time you leave this step. Handles
+   your organization has already confirmed are filled in and marked *confirmed*;
+   the rest are guesses until you check them. **Looks right** remembers any
+   handle you added or changed, for everyone in your organization, even if you
+   never send the order. If Blowhorn can't read or save the answers, the order
+   still goes ahead and a line says so.
+   A **Radio net** sketches a conversation between profiles, but cannot deploy yet.
 4. **Landing zone.** Drop or paste images or videos, or choose **LZ clear** for
    none.
 5. **When to march.** Choose **On my mark** to send now, or pick a date and
@@ -250,8 +263,20 @@ Activity holds every post, routine and past run in one place.
   while the rest are read, and the footer says "loading the rest". Scrolling to
   the end shows more as they arrive. Counts and the calendar wait for the whole
   list, so a number you see is never a partial one.
+- If Activity cannot load, a **Can't load your activity** panel says why, with
+  **Try again** or **Sign in**. Items read earlier stay in view under it. With
+  none read yet, the panel shows alone.
 - **Filters** narrows by time (Past, Upcoming), recurrence (Once, Recurring),
   status and date range.
+- In a narrow window, each status keeps to one line, and a long one is cut
+  short. Click or tap the **?** beside a status to see all of it: who a post
+  is waiting for, or a note that it needs the Blowhorn extension in Google
+  Chrome or is left for another computer. Press Escape or click anywhere else
+  to close it. Opening it does not open the item.
+- The line at the bottom of the Recurring list, with how many items show,
+  when they were read and that the list updates with this computer, stays to
+  the left of the round **+** button. In a narrow window it takes a few short
+  lines instead of running under the button.
 - **Findings** shows once you have a keyword watch routine. It lists what
   your watches found, newest first, in **New**, **Snoozed**, **Handled**,
   **Ignored** and **All** tabs, with the number of new findings beside the
@@ -274,7 +299,8 @@ Click any item to open its details. Edits save as you make them.
   run was on this computer, for about two weeks after it. A log stays on the
   computer that did the run, so for a run on another one, open the app there.
 - **A routine left for another computer** says so under its status in the
-  list and at the top of its details. A Windows computer cannot run every kind
+  list (behind the status's **?** in a narrow window) and at the top of its
+  details. A Windows computer cannot run every kind
   of routine yet, so it leaves the ones it cannot run for another computer. The
   routine stays scheduled, its next time goes by and nothing has failed.
 
@@ -329,7 +355,9 @@ Home has two tabs:
 
 - **Today:** whether Blowhorn is working and whether it needs you, your results,
   recent activity and what went wrong. The **Fleet** card lists every computer
-  with its own duty switch. **Needs you** offers **Reconnect** for any account
+  with its own duty switch. When the fleet's duty cannot be read because this
+  computer is signed out, the card offers **Sign in** in place of Retry and
+  Report. **Needs you** offers **Reconnect** for any account
   that has signed out. While setup is unfinished, the button that takes you back
   to it, such as **Finish setting up**, is in the lower right corner.
 - **Resources:** tips, videos and the latest articles from Blowhorn.
@@ -345,13 +373,29 @@ Home has two tabs:
 months, a day, week or month grain, and all accounts or one. The chart draws
 impressions, engagement or followers, and Compare adds the previous period as
 a dashed line. Six figures sit under it: followers, engagement, clicks,
-reach, posts and click rate. A figure that was not collected says "Not
-collected yet". Engagement opens the rate by platform or by type. Three cards
+reach, posts and click rate. A LinkedIn page's impressions, reach,
+engagement and clicks are each day's own figures from the page's analytics
+exports, added up over the period. Reach is the exception: it counts
+different people each day, so it shows the average day, and with several
+accounts in view the average for one account. A day no export covers is a
+gap in the line, never a zero, and a figure that was not collected says "Not
+collected yet". The header's **?** says when each export was last imported.
+Engagement opens the rate by platform or by type. Three cards
 name the top post, the best time to post, and where the impressions landed.
-**Details** holds activity per profile, follower health, LinkedIn pages, the
-HTML report and **Collect now**. The screen refreshes every 60 seconds. The
-trend, the engagement chart and the charts inside Details each have
-**Export**, which saves a PNG or a CSV. With no readings yet, the
+**Posts** counts every post made in the period: each one Blowhorn sent, and
+each one a LinkedIn page's export lists that Blowhorn did not send. A post
+sent from several profiles counts once. **Top post** is the post with the most
+impressions at its latest reading, and the chart's highest point is labelled
+with the top post of that day. **Best time** is the weekday and hour, in your
+time zone, when the posts sent then had the most engagement; a post with no
+send time, such as one written on LinkedIn itself, is left out of it. A post
+with no figures yet still counts as a post, but is never ranked as having
+none.
+**Details** opens a dialog with a tab each for activity per profile
+(**Runs**), follower health (**Health**) and **LinkedIn pages**; the HTML
+report and **Collect now** are at its foot. The screen refreshes every 60
+seconds. The trend, the engagement chart and the charts inside Details each
+have **Export**, which saves a PNG or a CSV. With no readings yet, the
 screen draws no figures: it offers **Collect now**, which takes the first
 readings. See
 [Collect and read your analytics](/docs/how-to/measure/analytics/).
@@ -438,6 +482,44 @@ Something wrong? Send the team a diagnostics package from the app. No terminal n
 Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who chose "Yes, respond to me", and we do not promise a response time. Anonymous cases are read but get no reply. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new package and a new case, keeping what you wrote.
 
 What the package holds, and the matching CLI flow: [Reviewed support packages](/docs/reference/support-packages/).
+
+## Links into the app
+
+The installed desktop app handles `blowhorn://` links without the Chrome
+extension. On macOS the link can start the app or reach an open app. On Windows
+and Linux, open Blowhorn before using a link to a specific screen.
+
+The view and Support links only navigate. They don't send, save or start an action,
+and opening Debug through one skips the in-app audit event. The table shows
+common links.
+
+| Link | Opens |
+|---|---|
+| `blowhorn://open` | The console, where you left it |
+| `blowhorn://view/home` | Home (Dashboard) |
+| `blowhorn://view/content`, `blowhorn://view/jobs` or `blowhorn://view/runs` | Activity |
+| `blowhorn://view/profiles` | Profiles |
+| `blowhorn://view/analytics` | Performance |
+| `blowhorn://view/safety` | Posture |
+| `blowhorn://view/service` | This computer |
+| `blowhorn://view/settings` | Settings |
+| `blowhorn://view/setup` | Setup |
+| `blowhorn://view/diagnostics` or `blowhorn://view/debug` | The Debug area |
+| `blowhorn://debug/support` | The Debug area, at the Support card |
+| `blowhorn://debug/support/send` | The Support card with **Send diagnostics to support** open on its first step. Nothing is built or sent until you choose to. |
+| `blowhorn://setup/chrome` | Setup, with the Chrome panel open |
+| `blowhorn://post/<id>`, `blowhorn://profile/<name>`, `blowhorn://activity/<id>`, `blowhorn://routine/<id>` | That item's details |
+| `blowhorn://new` | New order |
+| `blowhorn://onboarding`, `blowhorn://signin`, `blowhorn://signup` | Guided setup, sign in, create an account |
+
+Until you are signed in and the extension is ready, a link to a locked screen
+opens Home instead. Home, Settings, Setup and the Debug area are always open.
+
+Where a `blowhorn://` link cannot be clicked, as in an email, use its web form:
+`https://blowhorn.ai/open/` followed by the same route, for example
+`https://blowhorn.ai/open/debug/support/`. The page opens the app, and offers
+the download when the app is not installed. It covers every link above except
+the item details, guided setup, sign in and create an account.
 
 ## Related
 

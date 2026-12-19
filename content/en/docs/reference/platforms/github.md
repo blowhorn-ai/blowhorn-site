@@ -8,7 +8,9 @@ weight: 231
 Blowhorn works on GitHub through GitHub's API, never the browser, with the `GH_TOKEN` in your account.
 
 Follows accounts with `blowhorn follow` and lists an audience with
-`blowhorn source --platform github --repo`. Searches issues and pull
+`blowhorn source --platform github --repo`. GitHub shows the stargazers and
+watchers lists only to a repository's admins and collaborators; see
+[Build a GitHub audience](/docs/how-to/grow/build-a-github-audience/#repositories-you-do-not-administer). Searches issues and pull
 requests with `blowhorn find --platform github`, read-only through
 GitHub's search API: `--repo`, `--type`, and `--state` narrow it, and
 the other find filters translate to search qualifiers. See

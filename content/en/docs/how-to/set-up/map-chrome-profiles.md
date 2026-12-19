@@ -87,7 +87,10 @@ when you're signed in there, writes the mapping with the same checks as
 `blowhorn chrome map`, and links each account it found to the profile in
 your account, named for its username. A LinkedIn sign-in with no saved
 username is not linked here; the session check can link it later. The profile's
-handles come from those accounts. A Chrome profile you mark not in use is recorded
+handles come from those accounts. If an X session is signed in but its profile has no
+recorded X handle or account ID, use **Confirm troops** to link the intended account.
+A generic X home address is not an account link, and checking sessions alone does not
+add the missing link. A Chrome profile you mark not in use is recorded
 that way and unmapped on this computer; the Blowhorn profile and its
 credentials stay, and a run of every profile skips it. A profile you had
 already excluded stays excluded. Marking it in use again removes that skip

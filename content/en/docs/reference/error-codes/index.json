@@ -150,6 +150,282 @@
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1003/"
     },
     {
+      "code": "blowhorn-desktop-1004",
+      "numericCode": "1004",
+      "moniker": "ErrServiceNotRegistered",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn's background service is not registered on this computer.",
+      "longDescription": "Nothing is registered to run Blowhorn's background service here, so nothing on the schedule is sent until it is. The service starts at login and runs the schedule while the app is closed.",
+      "probableCauses": [
+        {
+          "id": "never-registered-or-removed",
+          "description": "The service was never registered on this computer, or an update or a cleanup removed its registration.",
+          "remediations": [
+            {
+              "id": "register-service",
+              "description": "Register the service again from This computer. Blowhorn records the engine the service runs, starts it, and reads its status back.",
+              "action": "service.register",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "contact-support",
+              "description": "Contact Blowhorn support from the app and include the last lines of the service log.",
+              "action": "support.contact",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1004/"
+    },
+    {
+      "code": "blowhorn-desktop-1005",
+      "numericCode": "1005",
+      "moniker": "ErrServiceStopped",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn's background service is registered but not running.",
+      "longDescription": "The service is registered with macOS, but macOS is not running it, so nothing on the schedule is sent until it runs.",
+      "probableCauses": [
+        {
+          "id": "registered-not-loaded",
+          "description": "The registration is there but macOS holds no running job for it, for example after the job was unloaded or the computer restarted mid-update.",
+          "remediations": [
+            {
+              "id": "register-service",
+              "description": "Register the service again from This computer. Blowhorn records the engine the service runs, starts it, and reads its status back.",
+              "action": "service.register",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "open-service-log",
+              "description": "Open the service log from This computer. Its last lines name the reason the service stopped.",
+              "action": "service.open-log",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "contact-support",
+              "description": "Contact Blowhorn support from the app and include the last lines of the service log.",
+              "action": "support.contact",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1005/"
+    },
+    {
+      "code": "blowhorn-desktop-1006",
+      "numericCode": "1006",
+      "moniker": "ErrServiceNotRunning",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn's background service is not running.",
+      "longDescription": "macOS holds a job for the service, but no service process is alive and no pass has run lately, so nothing on the schedule is sent. Registering again does nothing while macOS holds a current job.",
+      "probableCauses": [
+        {
+          "id": "process-gone",
+          "description": "The service finished its last pass and exited, or its process stopped, and nothing started it again.",
+          "remediations": [
+            {
+              "id": "restart-service",
+              "description": "Restart the service from This computer. Blowhorn asks it to finish its pass and start again, then reads its status back.",
+              "action": "service.restart",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "register-service",
+              "description": "Register the service again from This computer. Blowhorn records the engine the service runs, starts it, and reads its status back.",
+              "action": "service.register",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "open-service-log",
+              "description": "Open the service log from This computer. Its last lines name the reason the service stopped.",
+              "action": "service.open-log",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "contact-support",
+              "description": "Contact Blowhorn support from the app and include the last lines of the service log.",
+              "action": "support.contact",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1006/"
+    },
+    {
+      "code": "blowhorn-desktop-1007",
+      "numericCode": "1007",
+      "moniker": "ErrServiceKeepsFailing",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn's background service keeps failing as it starts.",
+      "longDescription": "macOS starts the service and it exits with an error again and again. This code is shown when the engine could not name the cause; when it can, the engine's own code for the service exiting is shown instead.",
+      "probableCauses": [
+        {
+          "id": "exits-with-error",
+          "description": "The service starts and exits with an error, and this version of the engine did not say why.",
+          "remediations": [
+            {
+              "id": "register-service",
+              "description": "Register the service again from This computer. Blowhorn records the engine the service runs, starts it, and reads its status back.",
+              "action": "service.register",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "open-service-log",
+              "description": "Open the service log from This computer. Its last lines name the reason the service stopped.",
+              "action": "service.open-log",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "contact-support",
+              "description": "Contact Blowhorn support from the app and include the last lines of the service log.",
+              "action": "support.contact",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1007/"
+    },
+    {
+      "code": "blowhorn-desktop-1008",
+      "numericCode": "1008",
+      "moniker": "ErrServiceTurnedOffInSettings",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn's background service is turned off in System Settings.",
+      "longDescription": "macOS lists Blowhorn under Login Items and the switch is off, so macOS will not run the service and nothing on the schedule is sent.",
+      "probableCauses": [
+        {
+          "id": "login-item-off",
+          "description": "Blowhorn's background item is switched off in System Settings, under General, then Login Items.",
+          "remediations": [
+            {
+              "id": "open-login-items",
+              "description": "Open Login Items in System Settings and turn Blowhorn on.",
+              "action": "system.open-login-items",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1008/"
+    },
+    {
+      "code": "blowhorn-desktop-1009",
+      "numericCode": "1009",
+      "moniker": "ErrServiceFromOtherCopy",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "warning",
+      "shortDescription": "Blowhorn's background service runs from another copy of Blowhorn.",
+      "longDescription": "The service that runs the schedule belongs to a different copy of Blowhorn, or to this app at another version, than the app you are using. The schedule still runs, with that copy's engine.",
+      "probableCauses": [
+        {
+          "id": "other-copy-registered",
+          "description": "A development build, a moved or second install, or an earlier version of this app registered the service.",
+          "remediations": [
+            {
+              "id": "register-service",
+              "description": "Register the service again from This computer. Blowhorn records the engine the service runs, starts it, and reads its status back.",
+              "action": "service.register",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1009/"
+    },
+    {
+      "code": "blowhorn-desktop-1010",
+      "numericCode": "1010",
+      "moniker": "ErrServiceStalled",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "warning",
+      "shortDescription": "Blowhorn's background service is running but has not started a pass lately.",
+      "longDescription": "The service process is alive, but no pass has run for longer than expected, so nothing is looking at the schedule.",
+      "probableCauses": [
+        {
+          "id": "process-wedged",
+          "description": "The service process is stuck, for example waiting on a long pass or a locked file.",
+          "remediations": [
+            {
+              "id": "restart-service",
+              "description": "Restart the service from This computer. Blowhorn asks it to finish its pass and start again, then reads its status back.",
+              "action": "service.restart",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "open-service-log",
+              "description": "Open the service log from This computer. Its last lines name the reason the service stopped.",
+              "action": "service.open-log",
+              "actionPolicy": "requiresApproval"
+            },
+            {
+              "id": "contact-support",
+              "description": "Contact Blowhorn support from the app and include the last lines of the service log.",
+              "action": "support.contact",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1010/"
+    },
+    {
+      "code": "blowhorn-desktop-1011",
+      "numericCode": "1011",
+      "moniker": "ErrServiceStatusUnreadable",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-desktop"
+      },
+      "severity": "error",
+      "shortDescription": "Blowhorn could not read the background service's status.",
+      "longDescription": "The engine could not read the service, or could not read which copy of Blowhorn registered it, so Blowhorn claims nothing about it.",
+      "probableCauses": [
+        {
+          "id": "status-read-failed",
+          "description": "The status read failed or timed out, or the engine could not read who holds the service's label.",
+          "remediations": [
+            {
+              "id": "read-again",
+              "description": "Read the service's status again.",
+              "action": "service.retry-read",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-desktop-1011/"
+    },
+    {
       "code": "blowhorn-engine-1000",
       "numericCode": "1000",
       "moniker": "ErrChromeNotRunning",
@@ -1121,6 +1397,91 @@
         }
       ],
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1028/"
+    },
+    {
+      "code": "blowhorn-engine-1029",
+      "numericCode": "1029",
+      "moniker": "ErrPlanRequired",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "Your organization's plan doesn't include this.",
+      "longDescription": "Your Blowhorn account answered, but the selected organization's plan does not include what this needs, so nothing was read or changed. Your own permissions are not the cause: the same request works once the organization is on a plan that includes it.",
+      "probableCauses": [
+        {
+          "id": "organization-has-no-plan-for-it",
+          "description": "The selected organization has no Blowhorn plan, or its plan does not include this.",
+          "remediations": [
+            {
+              "id": "choose-a-plan",
+              "description": "Ask someone with the Organization Admin or Organization Owner role to put the organization on a Blowhorn plan that includes this, on the plans page of your Blowhorn account."
+            },
+            {
+              "id": "switch-organization",
+              "description": "Switch to an organization whose plan includes this."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1029/"
+    },
+    {
+      "code": "blowhorn-engine-1030",
+      "numericCode": "1030",
+      "moniker": "ErrForbidden",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "Your account doesn't have permission for this in the selected organization.",
+      "longDescription": "Your Blowhorn account answered, but your role in the selected organization does not include the permission this needs, so nothing was read or changed.",
+      "probableCauses": [
+        {
+          "id": "role-lacks-permission",
+          "description": "Your role in the selected organization does not include this permission.",
+          "remediations": [
+            {
+              "id": "ask-for-permission",
+              "description": "Ask someone with the Organization Admin or Organization Owner role to give your role this permission."
+            },
+            {
+              "id": "switch-organization",
+              "description": "Switch to an organization where your role includes it."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1030/"
+    },
+    {
+      "code": "blowhorn-engine-1031",
+      "numericCode": "1031",
+      "moniker": "ErrStoreRateLimited",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "Your Blowhorn account is being rate limited.",
+      "longDescription": "Your Blowhorn account takes only so many requests from one account in a short time. It answered that this account had reached that limit, so nothing was read or written. The answer names how long to wait before asking again.",
+      "probableCauses": [
+        {
+          "id": "too-many-requests",
+          "description": "This computer, or another one signed in to the same account, sent many requests in a short time.",
+          "remediations": [
+            {
+              "id": "wait-then-retry",
+              "description": "Wait for the time the message names, then try again.",
+              "action": "store.retry",
+              "actionPolicy": "requiresApproval"
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1031/"
     }
   ]
 }

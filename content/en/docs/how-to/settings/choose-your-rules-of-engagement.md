@@ -277,11 +277,19 @@ single preset; its targets resolve their own. For a single run you
 start by hand, `blowhorn --risk-profile cautious post ...` overrides
 everything for that run only.
 
+To see whether an activity's own choice differs from Posture, read
+`blowhorn schedule list --json`: each activity's `risk_profile` is the preset
+it runs under and `risk_profile_posture` is the preset Posture gives that
+profile on that platform without the activity's own choice. They match unless
+the activity set its own; both are empty for an activity that names no single
+profile and platform.
+
 An activity's own choice stays as you set it, even when it is looser than
 the Posture page: an activity on Weapons free runs Weapons free while the
-same profile is on Safety on everywhere else. (A choice on one order in New
-order works the other way and can only tighten.) Two things still stand
-above it: the 14-day warm-up, and a limit the platform publishes.
+same profile is on Safety on everywhere else. (A new order has no choice of
+its own: it follows Posture, so it is never looser or tighter than the
+profile and platform it targets.) Two things still stand above it: the
+14-day warm-up, and a limit the platform publishes.
 
 ## A limit the platform publishes is the one hard stop
 

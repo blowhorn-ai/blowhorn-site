@@ -54,6 +54,11 @@ when the profile records no account for the platform yet. To fix each:
   wrong account. Run `blowhorn profile status --check-sessions` and try again.
 - **Nobody was signed in, and the sign-in did not take.** Sign in by hand in
   the profile's mapped Chrome profile (below), then run the activity again.
+  When the platform answered the sign-in with a CAPTCHA, checkpoint or
+  restriction page, its reason follows the colon, and the next run on that
+  profile and platform is held for the
+  [pause after a challenge](/docs/reference/configuration/#pause-after-a-challenge).
+  Answer the challenge by hand in that Chrome profile; Blowhorn never solves one.
 - **No account is recorded.** Run `blowhorn profile status --check-sessions`
   while signed in, which records the account name where none is stored. It
   never replaces an account that is already recorded. The first successful

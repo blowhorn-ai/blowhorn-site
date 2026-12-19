@@ -42,6 +42,32 @@ Blowhorn no longer offers a local or self-hosted store. Settings for one left
 in `.blowhorn.yaml` or `~/.config/blowhorn/store.yaml` by an older version are
 not read, and nothing stored there is brought into your account.
 
+## When your account answers but refuses
+
+A successful `blowhorn store --json` check (`ok: true`, `reachable: true`)
+means Blowhorn could reach your account and read the selected organization's
+membership. It does not test permission to read content or use the posting
+queue. If a content command reports `blowhorn-engine-1030`,
+check the organization in `blowhorn auth status --json`. If you meant to
+work in a different organization, run
+`blowhorn auth switch-organization ORGANIZATION_ID` with that organization's
+ID, then repeat the same content command. If the original organization is
+the right one, ask an admin there for access instead.
+
+Your account can be reachable and still refuse one read or write. The
+command exits 3 with one of these sentences, and the app shows the same
+cause where the page would have been, such as Performance or Activity.
+
+| The command says | What it means | Do this |
+| --- | --- | --- |
+| `The selected organization's plan does not include ...` | The organization has no Blowhorn plan, or one without this feature. Your permissions are not the problem. | The sentence names the plans that include it and who can change the plan. Ask an organization admin or owner to choose one on the plans page it names, or run `blowhorn auth switch-organization` to work in an organization whose plan includes it. |
+| `The signed-in Blowhorn account lacks permission in the selected organization.` | The organization's plan allows it, but your role there does not. | Ask an organization admin or owner for the permission, or switch organization. |
+
+`blowhorn auth status --json` shows the selected organization's plan and the
+permissions your account holds there. These refusals are codes
+[blowhorn-engine-1029](/docs/reference/error-codes/blowhorn-engine-1029/)
+and [blowhorn-engine-1030](/docs/reference/error-codes/blowhorn-engine-1030/).
+
 ## When Blowhorn asks you to slow down
 
 Blowhorn limits how many requests each account makes per minute. Over
@@ -53,9 +79,16 @@ own. A command that is still refused after that prints
 Blowhorn is rate limiting this account (schedules); retrying in 5s.
 ```
 
-and exits 3. The app says "Blowhorn asked this computer to slow down for
-a moment. It will retry on its own." There is nothing to fix: the next
-pass tries again. Run records waiting in the spool go back a few at a time, in the
+and exits 3. With `--json` the answer also carries the code
+[`blowhorn-engine-1031`](/docs/reference/error-codes/blowhorn-engine-1031/)
+and `retry_after`, the whole seconds to wait.
+
+In the app, a save or a list that your account refuses this way says "Your
+Blowhorn account is being rate limited. Try again in 5 seconds." A list's
+notice has a Try again button: wait that long, then press it. A save keeps
+what you typed in the form: wait that long, then save again. For the scheduler's own passes the app says "Blowhorn
+asked this computer to slow down for a moment. It will retry on its own."
+There is nothing to fix: the next pass tries again. Run records waiting in the spool go back a few at a time, in the
 order they were written, and stop at the first refusal, so the records behind
 it wait their turn rather than being lost or reordered.
 

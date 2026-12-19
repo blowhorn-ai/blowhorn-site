@@ -196,7 +196,9 @@ is the one the command and the service read, and the other way round.
   Terminals already open keep their old `PATH`: open a new one. Removing the
   app takes the folder off your `PATH` again. `npx blowhorn-axi` finds the
   same `blowhorn-axi.exe`, with or without the `PATH` entry. Built and tested
-  elsewhere, not yet tried on a real Windows computer.
+  elsewhere, not yet tried on a real Windows computer. The npm package
+  `blowhorn-mcp` installs on Windows from its next release; the release before
+  it lists only macOS, so npm refuses it there with `EBADPLATFORM`.
 
 ## What does not work yet
 
@@ -359,6 +361,14 @@ this computer in `%APPDATA%\Blowhorn` (for example
 `%APPDATA%\Blowhorn Dev`: the first time a newer preview opens, it copies them
 across, so you are not asked to set up again, and it leaves the old folder as
 it is.
+
+The Blowhorn Chrome extension's side panel reads which Blowhorn profile each
+Chrome profile is linked to, whether setup is finished and your Cast
+characters setting from `%LOCALAPPDATA%\Blowhorn`, where the app writes them.
+Earlier previews wrote them to `.local\share\blowhorn` in your user folder,
+where the side panel never found them, so it showed no link. After you update,
+the app writes them to the right folder when it next opens and finds the
+extension connected; the old folder is no longer used.
 
 Earlier previews also kept the engine's settings and logs for the app in a
 `home` folder inside that app folder, apart from the ones the background

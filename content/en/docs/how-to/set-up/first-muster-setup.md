@@ -15,7 +15,8 @@ Once you are signed in, you can also leave it with **Finish later**: that
 finishes setup only when everything setup needs is in place (you are signed
 in, the engine answers, and the extension is ready). Short of that, the
 wizard closes for this session and opens again the next time you open
-Blowhorn, with Home's **Finish setting up** naming what is left. The sign-in
+Blowhorn, with the line beside Home's **Finish setting up** naming the next
+step, such as **Next step: connect the Chrome extension**. The sign-in
 screens don't offer it, since you still need to sign in, and neither do the
 organization pick or the step that sets up your account.
 

@@ -116,9 +116,9 @@ pressed Create account was removed. Nothing now takes the built app from the sig
 page to a signed-in account. These tests cover parts of it:
 
 - `desktop/tests/onboarding.test.ts`: the app recognizes `blowhorn://signup`, and
-  a sign-up runs `blowhorn auth login --sign-up` and opens only the page that
+  a sign-up runs `blowhorn auth login --signup` and opens only the page that
   command names. The command is a fake.
-- `engine/rust/contract/cases/auth-login-dry-run-sign-up-json.json`: that command
+- `engine/rust/contract/cases/auth-login-dry-run-signup-json.json`: that command
   names the sign-up page (`/registration`). It is a dry run, so it opens nothing.
 - `engine/rust/mock-cloud/tests/fixture_api_auth.rs`: the stand-in's own sign-up
   page waits for the email before it answers. It tests the stand-in, not the app.

@@ -218,6 +218,8 @@ Whether connect, invite and follow actions may run: cautious off, standard on es
 
 How long a profile on a platform is held after a CAPTCHA, checkpoint or restriction page: cautious 72 hours, standard 24 hours, brisk 12 hours, counted from the last such record in the ledger. The hold names the reason and the time it can run again. Blowhorn never solves a CAPTCHA or 2FA prompt; a challenge is left for you.
 
+A run stopped at sign-in by such a page counts too, on LinkedIn, X, Reddit, Hacker News and Bluesky: the run records the platform's reason and the next run on that profile and platform is held. For a post, the post summary shows the reason as an error. This includes a signed-out profile that Blowhorn signs back in during the identity check, before the run's first action. A wrong password or a missing credential does not start the pause.
+
 ### Retries of a failed scheduled job
 
 How many times a failed scheduled job may be tried again: cautious 0, standard 0, brisk 1. A login is never retried under any preset, and a retry is never granted for an unknown outcome (a post may have gone out), a warming profile, or a trigger-now run. This dial is about scheduled jobs; within a run, a failed post is not retried, it moves on.
@@ -359,7 +361,7 @@ the effective cap lower. The count is the run ledger in your account,
 over the trailing 24 hours, so the cap holds on every computer sharing
 the account; a row it holds stays queued, reads `held` with the reason
 `daily cap (N <action> a day, your cap)`, and runs when the oldest counted
-action ages past a day. Caps are per day only; the built-in hourly
+action ages past a day. A post or comment run checks the caps again before each row, a connect run before each person, an accept run before each invitation and a follow run before each account, counting what the run has already sent, so one run never sends more than the caps leave; what is left stays queued, on the roster or pending, and the run says it was held for a later run. Caps are per day only; the built-in hourly
 ceilings are unchanged.
 
 Set one with `blowhorn config set defaults.caps.x.post_per_day 3` (an

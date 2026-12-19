@@ -140,6 +140,12 @@ in the app does this for you. See
 [Install the app](/docs/how-to/set-up/install-the-app/) for how to check a download
 yourself.
 
+## If you installed with Homebrew
+
+The app does not update a command line installed with Homebrew. Run
+`brew upgrade blowhorn`, then `blowhorn setup`
+([Install the command line with Homebrew](/docs/how-to/set-up/install-with-homebrew/#upgrade)).
+
 ## Related
 
 - [Install the app](/docs/how-to/set-up/install-the-app/) - download, verify and open
