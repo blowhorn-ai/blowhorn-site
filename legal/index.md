@@ -10,15 +10,15 @@ Blowhorn never acts for you from a server. Every post, comment and reaction is m
 
 ### The extension reports to no server
 
-The extension talks only to the Blowhorn app on your computer, over Chrome's native messaging. It acts only on supported sites, only in the Chrome profiles you install it in, and keeps nothing itself. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
+The extension talks only to the Blowhorn app on your computer, over Chrome&#39;s native messaging. It acts only on supported sites, only in the Chrome profiles you install it in, and keeps nothing itself. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
 
 ### No analytics in the app
 
-The app carries no analytics or crash-reporting library. The one thing it sends about itself is failure reports, described on the privacy page. This website uses Google Analytics to count visits only if you accept its cookie notice, and those cookies are the only ones the site sets. You can change your choice under Cookie preferences. Its other outside request is the release lookup on GitHub. The newsletter form sends your email address to Blowhorn's own signup service only when you submit it. The privacy page describes all three. [What this website does](https://blowhorn.ai/legal/privacy/#this-website)
+The app carries no analytics or crash-reporting library. The one thing it sends about itself is failure reports, described on the privacy page. This website uses Google Analytics to count visits only if you accept its cookie notice, and those cookies are the only ones the site sets. You can change your choice under Cookie preferences. Its other outside request is the release lookup on GitHub. The newsletter form sends your email address to Blowhorn&#39;s own signup service only when you submit it. The privacy page describes all three. [What this website does](https://blowhorn.ai/legal/privacy/#this-website)
 
 ### One account for your queue, analytics and credentials
 
-Your account keeps your queue, schedule, profiles, run history, analytics and platform credentials in sync, so any number of computers, yours or your teammates', run as one fleet. They share one queue, coordinated so the same post isn't sent from two of them. The account privacy policy governs that data. [What your account keeps](https://blowhorn.ai/legal/privacy/#in-your-blowhorn-account)
+Your account keeps your queue, schedule, profiles, run history, analytics and platform credentials in sync, so any number of computers, yours or your teammates&#39;, run as one fleet. They share one queue, coordinated so the same post isn&#39;t sent from two of them. The account privacy policy governs that data. [What your account keeps](https://blowhorn.ai/legal/privacy/#in-your-blowhorn-account)
 
 ### You approve what goes out
 

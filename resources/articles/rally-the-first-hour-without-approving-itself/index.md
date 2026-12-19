@@ -1,9 +1,9 @@
 # Let an agent rally the first hour without approving itself
 
-Plan the first hour of a company post with your teammates' contributed profiles, let an agent queue the work, and keep a person in charge of approval. Why an agent can never approve its own content, and why that is the point.
+Plan the first hour of a company post with your teammates&#39; contributed profiles, let an agent queue the work, and keep a person in charge of approval. Why an agent can never approve its own content, and why that is the point.
 
 
-The company page posts, and then a quiet hour follows. Your teammates meant to react; they were in meetings. The usual fix is a pinned Slack message that says "can everyone like this?", which works once and then becomes noise. A better fix is to plan the first hour before the post goes out, with the people who agreed to take part, and to let an assistant do the tedious scheduling while a person keeps the final say.
+The company page posts, and then a quiet hour follows. Your teammates meant to react; they were in meetings. The usual fix is a pinned Slack message that says &#34;can everyone like this?&#34;, which works once and then becomes noise. A better fix is to plan the first hour before the post goes out, with the people who agreed to take part, and to let an assistant do the tedious scheduling while a person keeps the final say.
 
 ## Plan it as a sequence, not a pile-on
 
@@ -33,10 +33,10 @@ Our announcement goes out from the company profile on Thursday at 10:00. Plan
 first-hour engagement from the contributed profiles: stagger reactions across
 the first 45 minutes, and queue a repost with a short line of my wording from
 two teammates after 10:30. Do a dry run, show me each action and its time, and
-wait for me to say "go". Do not confirm yet.
+wait for me to say &#34;go&#34;. Do not confirm yet.
 ```
 
-Check the dry run before you say go. Is any profile doing more than a person would? Is each action under the right person's profile? Are the times spread, not clustered? Then:
+Check the dry run before you say go. Is any profile doing more than a person would? Is each action under the right person&#39;s profile? Are the times spread, not clustered? Then:
 
 ```text
 Go. Confirm the plan, then list everything now waiting for approval.

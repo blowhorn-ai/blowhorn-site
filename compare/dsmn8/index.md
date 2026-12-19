@@ -1,6 +1,6 @@
 # Blowhorn vs DSMN8
 
-> Blowhorn isn't a bot. It's you. DSMN8 is an employee advocacy and executive influence platform for mid-market and enterprise, with governed programs, approvals and analytics. Blowhorn is a lighter way for small technical teams to amplify through real people on developer platforms, free during early access.
+> Blowhorn isn&#39;t a bot. It&#39;s you. DSMN8 is an employee advocacy and executive influence platform for mid-market and enterprise, with governed programs, approvals and analytics. Blowhorn is a lighter way for small technical teams to amplify through real people on developer platforms, free during early access.
 
 ## Choose DSMN8 if
 
@@ -24,7 +24,7 @@ DSMN8 pricing as of Oct 2026: Custom quote only, annual contract ([source](https
 | | DSMN8 | Blowhorn |
 | --- | --- | --- |
 | Built for | Enterprise programs | Founders, DevRel and small technical teams |
-| Where it acts | The vendor's cloud; employees connect their accounts | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | The vendor&#39;s cloud; employees connect their accounts | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Content library, approvals, gamification | Yes | Not assessed |
 | Governance | Approval workflows, SAML SSO, role controls, audit trails, gamification | Not assessed |
 | Analytics | UTM tracking, earned media value, CRM attribution | LinkedIn, X, Bluesky and YouTube analytics |
@@ -35,7 +35,7 @@ DSMN8 pricing as of Oct 2026: Custom quote only, annual contract ([source](https
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Advocacy works because real people are trusted. DSMN8 governs that trust for large programs. Blowhorn keeps the real-people part and drops the program overhead for teams that just need their people behind a post, free during early access, with no tiers.
 

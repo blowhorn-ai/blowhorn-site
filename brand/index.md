@@ -41,25 +41,25 @@ The Crowhorn: a megaphone that is also a rooster. Use the horizontal lockup unle
 - Teal Bright: #00D3A9, rgb(0, 211, 169). Highlights. Links and focus on dark grounds.
 - Teal Deep: #00756A, rgb(0, 117, 106). Text-safe teal on light grounds: links and focus.
 - Yellow: #EBC017, rgb(235, 192, 23). The accent. Keep it under a tenth of any layout. Never text on light.
-- Coral: #EE5A44, rgb(238, 90, 68). The rooster's comb and wattle, and a brand accent.
+- Coral: #EE5A44, rgb(238, 90, 68). The rooster&#39;s comb and wattle, and a brand accent.
 - Cream: #FFF6E0, rgb(255, 246, 224). Warm grounds for badges and Major Blowhorn.
 
 ### Illustration
 
 - Teal Shade: #008F80, rgb(0, 143, 128). Shading on teal; the hover on teal fills.
-- Mint: #A6EBDF, rgb(166, 235, 223). Major's chest.
-- Amber: #E39A30, rgb(227, 154, 48). Major's hackles.
+- Mint: #A6EBDF, rgb(166, 235, 223). Major&#39;s chest.
+- Amber: #E39A30, rgb(227, 154, 48). Major&#39;s hackles.
 - Yellow Shade: #C99F00, rgb(201, 159, 0). Shading on yellow.
 - Coral Shade: #C2412F, rgb(194, 65, 47). Shading on coral.
 - Khaki: #C9995A, rgb(201, 153, 90). The campaign hat.
-- Khaki Shade: #97683A, rgb(151, 104, 58). The hat's shadow side.
+- Khaki Shade: #97683A, rgb(151, 104, 58). The hat&#39;s shadow side.
 - Leather: #5B361F, rgb(91, 54, 31). The hat band.
 
 ## Type
 
-- Bricolage Grotesque (Display): ExtraBold 800, Bold 700. https://fonts.google.com/specimen/Bricolage+Grotesque
-- Instrument Sans (Text and interface): Regular 400, Medium 500, SemiBold 600. https://fonts.google.com/specimen/Instrument+Sans
-- JetBrains Mono (Code and labels): Regular 400, Medium 500. https://fonts.google.com/specimen/JetBrains+Mono
+- Bricolage Grotesque (Display): ExtraBold 800, Bold 700. https://fonts.google.com/specimen/Bricolage&#43;Grotesque
+- Instrument Sans (Text and interface): Regular 400, Medium 500, SemiBold 600. https://fonts.google.com/specimen/Instrument&#43;Sans
+- JetBrains Mono (Code and labels): Regular 400, Medium 500. https://fonts.google.com/specimen/JetBrains&#43;Mono
 
 ## Major Blowhorn
 
@@ -121,7 +121,7 @@ Every one of them is free to use. Each comes as a PNG with no background, so it 
 - Inspector Whiskers (Fake Patrol): [PNG, no background](https://blowhorn.ai/assets/brand/troops/barn-cat-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/barn-cat.webp)
 - Lance Corporal Squeak (Slack Recon): [PNG, no background](https://blowhorn.ai/assets/brand/troops/mouse-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/mouse.webp)
 - Mama Pekin and the Ducks-in-a-Row Brigade: [PNG, no background](https://blowhorn.ai/assets/brand/troops/duck-pekin-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/duck-pekin.webp)
-- The Mud Crew (Trench Trooper's pigs): [PNG, no background](https://blowhorn.ai/assets/brand/troops/pig-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/pig.webp)
+- The Mud Crew (Trench Trooper&#39;s pigs): [PNG, no background](https://blowhorn.ai/assets/brand/troops/pig-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/pig.webp)
 - Night Watch Officer Hoot: [PNG, no background](https://blowhorn.ai/assets/brand/troops/barn-owl-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/barn-owl.webp)
 - Pigeon Couriers: [PNG, no background](https://blowhorn.ai/assets/brand/troops/pigeon-couriers-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/pigeon-couriers.webp)
 - Pony Express Private Penny (LinkedIn Outreach): [PNG, no background](https://blowhorn.ai/assets/brand/troops/pony-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/pony.webp)
@@ -133,7 +133,7 @@ Every one of them is free to use. Each comes as a PNG with no background, so it 
 - Sergeant Collie (Profile Herder): [PNG, no background](https://blowhorn.ai/assets/brand/troops/sheepdog-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/sheepdog.webp)
 - Sergeant Mother Hen: [PNG, no background](https://blowhorn.ai/assets/brand/troops/chicken-hen-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/chicken-hen.webp)
 - Supply Mule Sarge: [PNG, no background](https://blowhorn.ai/assets/brand/troops/mule-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/mule.webp)
-- Turkey Cadets (The Chief Drill Instructor's cadets): [PNG, no background](https://blowhorn.ai/assets/brand/troops/turkey-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/turkey.webp)
+- Turkey Cadets (The Chief Drill Instructor&#39;s cadets): [PNG, no background](https://blowhorn.ai/assets/brand/troops/turkey-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/turkey.webp)
 - Wing Commander Vee (Team Amplification): [PNG, no background](https://blowhorn.ai/assets/brand/troops/goose-transparent.png), [WebP](https://blowhorn.ai/assets/brand/troops/goose.webp)
 
 ### Troublemakers

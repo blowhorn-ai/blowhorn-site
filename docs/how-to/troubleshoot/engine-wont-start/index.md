@@ -1,7 +1,7 @@
-# Fix Blowhorn when its engine won't start
+# Fix Blowhorn when its engine won&#39;t start
 
 
-> What to do when the menu-bar popup says Blowhorn's engine couldn't start or isn't responding.
+> What to do when the menu-bar popup says Blowhorn&#39;s engine couldn&#39;t start or isn&#39;t responding.
 
 
 The Blowhorn app carries its own engine, the part that runs your jobs and

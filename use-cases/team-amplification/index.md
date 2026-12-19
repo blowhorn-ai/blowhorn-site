@@ -1,6 +1,6 @@
 # One post, every teammate, in the first hour.
 
-> Teammates and supporters add their own profiles to your account and join the wave, each posting as themselves. Schedule one post and every profile you add amplifies it at the moment you pick, and on YouTube they can like the video in a run you start. No 100-seat minimum.
+&gt; Teammates and supporters add their own profiles to your account and join the wave, each posting as themselves. Schedule one post and every profile you add amplifies it at the moment you pick, and on YouTube they can like the video in a run you start. No 100-seat minimum.
 
 ## Sound familiar?
 
@@ -12,18 +12,18 @@
 
 - **Teammates join the wave.** Teammates and supporters add their own profiles to your account and join the wave, each posting as themselves.
 - **Real people, first hour.** Real people, acting as themselves, in the first hour. Blowhorn posts as that person, never as a bot.
-- **Sent once, from one computer.** Coordinated so the same post isn't sent from two computers, however many your team runs.
+- **Sent once, from one computer.** Coordinated so the same post isn&#39;t sent from two computers, however many your team runs.
 - **One pause for the whole wave.** Pause one action, one computer or every computer at once. Resume, and due times carry forward.
 
 ## Or tell your agent
 
-"Queue the launch post for 9:00, have every teammate's profile amplify it, then --dry-run the wave."
+&#34;Queue the launch post for 9:00, have every teammate&#39;s profile amplify it, then --dry-run the wave.&#34;
 
 ## Frequently Asked Questions
 
 **Can I invite my team?** Team invites are coming soon. Today teammates and supporters add their own profiles to your account.
 
-**Will the same post go out twice?** Your computers coordinate through one queue, so the same post isn't sent from two of them.
+**Will the same post go out twice?** Your computers coordinate through one queue, so the same post isn&#39;t sent from two of them.
 
 **Do teammates hand over their sign-ins?** No. A teammate adds their own profile from their own computer, signed in as themselves. Blowhorn posts as that person, never as a bot.
 

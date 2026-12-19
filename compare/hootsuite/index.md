@@ -1,6 +1,6 @@
 # Blowhorn vs Hootsuite
 
-> Blowhorn isn't a bot. It's you. Hootsuite is a full social operations suite for larger teams: inbox, listening, approvals, ads. Blowhorn is a lighter, sharper tool for technical voices who need real people amplifying, as themselves, on developer platforms.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Hootsuite is a full social operations suite for larger teams: inbox, listening, approvals, ads. Blowhorn is a lighter, sharper tool for technical voices who need real people amplifying, as themselves, on developer platforms.
 
 ## Choose Hootsuite if
 
@@ -24,8 +24,8 @@ Hootsuite pricing as of Oct 2026: Standard $99, Professional $199, Advanced $399
 | | Hootsuite | Blowhorn |
 | --- | --- | --- |
 | Built for | Mid-market and enterprise social teams | Technical founders, DevRel, small teams, and agencies running client brands |
-| Where it acts | Hootsuite's cloud, through official apps | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
-| Inbox, listening, approvals | Yes, deep. Approvals from Advanced, SSO and compliance on Enterprise | No. Blowhorn doesn't try to be a suite |
+| Where it acts | Hootsuite&#39;s cloud, through official apps | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Inbox, listening, approvals | Yes, deep. Approvals from Advanced, SSO and compliance on Enterprise | No. Blowhorn doesn&#39;t try to be a suite |
 | Many people amplifying one post | Employee advocacy (Parliament) on Enterprise | Sound wave: one scheduled message, amplified by every profile in your account |
 | Hacker News, GitHub, Slack | No | Yes |
 | AI agents | Wisdom AI in every plan, plus MCP connectors | MCP server, AI skills and a full CLI with --json and --dry-run on writes. AI drafts, you decide |
@@ -34,9 +34,9 @@ Hootsuite pricing as of Oct 2026: Standard $99, Professional $199, Advanced $399
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
-Hootsuite's boost is paid advertising, and ads are a fair, labeled trade. What Blowhorn adds is the thing ads can't buy: people who know you, replying and reposting because they actually care about what you shipped. When platforms crack down on anything that looks like a bot, a reply from a real person still reads as a person.
+Hootsuite&#39;s boost is paid advertising, and ads are a fair, labeled trade. What Blowhorn adds is the thing ads can&#39;t buy: people who know you, replying and reposting because they actually care about what you shipped. When platforms crack down on anything that looks like a bot, a reply from a real person still reads as a person.
 
 ## Frequently Asked Questions {#questions}
 
@@ -44,6 +44,6 @@ Hootsuite's boost is paid advertising, and ads are a fair, labeled trade. What B
 
 **Does Blowhorn have a social inbox or listening?** No. It publishes, replies, amplifies and does careful LinkedIn outreach from your own computers.
 
-**Can my team amplify without an Enterprise contract?** Yes. A sound wave amplifies from every profile in your Blowhorn account, with no enterprise tier needed. Hootsuite's advocacy product sits on Enterprise.
+**Can my team amplify without an Enterprise contract?** Yes. A sound wave amplifies from every profile in your Blowhorn account, with no enterprise tier needed. Hootsuite&#39;s advocacy product sits on Enterprise.
 
 [Download](https://blowhorn.ai/download/)

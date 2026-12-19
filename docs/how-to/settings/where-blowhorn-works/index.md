@@ -1,7 +1,7 @@
 # Choose where Blowhorn works in Chrome
 
 
-> Keep Blowhorn's tab beside yours, split beside your tab, or give it a window of its own mostly behind yours, in the app or from the command line.
+> Keep Blowhorn&#39;s tab beside yours, split beside your tab, or give it a window of its own mostly behind yours, in the app or from the command line.
 
 
 

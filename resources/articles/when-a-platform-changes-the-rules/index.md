@@ -1,6 +1,6 @@
 # When a platform changes the rules
 
-Posting limits shrink, formats change, and yesterday's healthy schedule starts failing. Here is how rule changes show up in your activity, how Blowhorn responds, and the three moves to make on your side.
+Posting limits shrink, formats change, and yesterday&#39;s healthy schedule starts failing. Here is how rule changes show up in your activity, how Blowhorn responds, and the three moves to make on your side.
 
 
 Every platform you post to reserves the right to change the rules, and they exercise it: a daily limit drops, a link format stops working, a kind of post that was fine last month now needs a different flow. Nothing about your schedule changed. Everything about its results can.
@@ -19,7 +19,7 @@ Blowhorn posts from your own browser, signed in as you, so it lives under the sa
 
 - Posting runs watch for the refusal and slow-down signals above, and the failure reason lands on the activity, in plain language, not as a bare error code.
 - Pace controls - typing delay, concurrency and approval gates - are the adjustment dials. When a platform tightens, the response is a slower, smaller, more deliberate run, not a retry storm.
-- A failed post is never retried blindly in a loop. The cause is shown first, because on a changed platform the old retry is how accounts get from "limited" to "suspended".
+- A failed post is never retried blindly in a loop. The cause is shown first, because on a changed platform the old retry is how accounts get from &#34;limited&#34; to &#34;suspended&#34;.
 
 ## Your three moves
 

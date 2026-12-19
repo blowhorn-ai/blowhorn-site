@@ -7,18 +7,18 @@ Blowhorn is free during early access, and paid plans are not set yet. What follo
 
 ## How Blowhorn counts
 
-<figure>
-  <img src="/assets/brand/cast/general-base-640.webp" alt="The General, an old gray billy goat with a white beard, leaning on his cane with his bugle at his ear" width="320" height="180" loading="lazy">
-  <figcaption><strong>The General.</strong> Strategy and results: one report of real likes, replies and follows.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/general-base-640.webp&#34; alt=&#34;The General, an old gray billy goat with a white beard, leaning on his cane with his bugle at his ear&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;The General.&lt;/strong&gt; Strategy and results: one report of real likes, replies and follows.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
-> **The General:** "One thing is metered. The rest is ground you already own. Take it."
+&gt; **The General:** &#34;One thing is metered. The rest is ground you already own. Take it.&#34;
 
 One thing is metered: **voices**. A voice is one name a reader sees as the author. Everything else that other tools charge for is deliberately not metered: not computers, not platforms, not people, not how much you post, not safety, not dry runs, not the command line or MCP, and not approval of your own work. The tips below are all ways of leaning on that shape.
 
 ## Voices
 
-{{< major >}}One name, every platform. If you can count to two, you can count your voices.{{< /major >}}
+{{&lt; major &gt;}}One name, every platform. If you can count to two, you can count your voices.{{&lt; /major &gt;}}
 
 **Count names, not sign-ins.** One voice is one name readers see as the author, and it covers that name on every platform, with one account on each. Your own LinkedIn, X, Bluesky, GitHub and every other account in your name are all one voice: you.
 
@@ -26,14 +26,14 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 
 **Keep your names tidy.** If one X sign-in posts as both you and your company, that is 2 voices, because readers see two names. Give each name its own account only when readers should see two names.
 
-**Budget for Pages, not Groups.** A Company Page is your brand's voice, not yours, and each Showcase Page is a voice of its own. LinkedIn Groups are places you post into, so they never count as voices, even the ones you own.
+**Budget for Pages, not Groups.** A Company Page is your brand&#39;s voice, not yours, and each Showcase Page is a voice of its own. LinkedIn Groups are places you post into, so they never count as voices, even the ones you own.
 
 ## Computers
 
-<figure>
-  <img src="/assets/brand/cast/platoon-private-base-640.webp" alt="Platoon Private, a chicken private in a charcoal cap with his bayonet rifle" width="320" height="180" loading="lazy">
-  <figcaption><strong>Platoon Private.</strong> One shared queue across all your computers, plus team amplification.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/platoon-private-base-640.webp&#34; alt=&#34;Platoon Private, a chicken private in a charcoal cap with his bayonet rifle&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;Platoon Private.&lt;/strong&gt; One shared queue across all your computers, plus team amplification.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
 **Bring every computer.** Computers are never metered on paid plans. One subscription covers as many computers as you like, all sharing one queue, at one flat rate. Install it on every computer you own. (Free covers one Mac.)
 
@@ -41,23 +41,23 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 
 ## People
 
-<figure>
-  <img src="/assets/brand/cast/keyboard-warrior-base-640.webp" alt="Keyboard Warrior, a gold rooster with a keyboard shield and green keys" width="320" height="180" loading="lazy">
-  <figcaption><strong>Keyboard Warrior.</strong> Write the post once, post it everywhere. Teammates post as themselves.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/keyboard-warrior-base-640.webp&#34; alt=&#34;Keyboard Warrior, a gold rooster with a keyboard shield and green keys&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;Keyboard Warrior.&lt;/strong&gt; Write the post once, post it everywhere. Teammates post as themselves.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
 **Bring the whole team.** People are free and unlimited. Teammates who draft, approve, or join launches cost nothing. Only the voices that publish cost.
 
-**Let supporters amplify for free.** A supporter lending their profile to someone else's wave counts against that account's plan, not the supporter's. Amplifier profiles are the cheap way to widen a wave: they only amplify, they never publish.
+**Let supporters amplify for free.** A supporter lending their profile to someone else&#39;s wave counts against that account&#39;s plan, not the supporter&#39;s. Amplifier profiles are the cheap way to widen a wave: they only amplify, they never publish.
 
 **Use approvals; they are included.** Approvals across people are part of the team plan, not a separate fee. Other suites gate approvals per seat.
 
 ## Where you post
 
-<figure>
-  <img src="/assets/brand/cast/trench-trooper-base-640.webp" alt="Trench Trooper, a muddy pig with a tab bayonet and a gold periscope" width="320" height="180" loading="lazy">
-  <figcaption><strong>Trench Trooper.</strong> Fights tab chaos: one queue instead of seven tabs.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/trench-trooper-base-640.webp&#34; alt=&#34;Trench Trooper, a muddy pig with a tab bayonet and a gold periscope&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;Trench Trooper.&lt;/strong&gt; Fights tab chaos: one queue instead of seven tabs.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
 **Post into every group, channel, and subreddit.** Destinations never count, even the ones you run. Groups, subreddits, Slack channels and other places you post into are free.
 
@@ -65,12 +65,12 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 
 ## How much you post
 
-<figure>
-  <img src="/assets/brand/cast/robo-recruit-base-640.webp" alt="Robo-Recruit, a squad of tin-can chickens with wind-up keys, white eyes and blank stares" width="320" height="180" loading="lazy">
-  <figcaption><strong>Robo-Recruit.</strong> Automation that follows the queue exactly, inside your own Chrome.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/robo-recruit-base-640.webp&#34; alt=&#34;Robo-Recruit, a squad of tin-can chickens with wind-up keys, white eyes and blank stares&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;Robo-Recruit.&lt;/strong&gt; Automation that follows the queue exactly, inside your own Chrome.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
-**Post as much as you like.** Activity quantity is never a price lever. Only safety caps apply, and they are the same for everyone and never for sale. Going over a plan's voice count never deletes anything; extra voices sit out until you make room.
+**Post as much as you like.** Activity quantity is never a price lever. Only safety caps apply, and they are the same for everyone and never for sale. Going over a plan&#39;s voice count never deletes anything; extra voices sit out until you make room.
 
 **Check before you post, free, forever.** Dry runs are never refused and never gated, on any plan. Checking is always free.
 
@@ -80,10 +80,10 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 
 ## Paying
 
-<figure>
-  <img src="/assets/brand/cast/corporal-clover-base-640.webp" alt="Corporal Clover, a black-and-white cow in a navy cap, writing in her ledger with a pencil" width="320" height="180" loading="lazy">
-  <figcaption><strong>Corporal Clover.</strong> The records clerk: the run log, the counts, and the record of what was sent.</figcaption>
-</figure>
+&lt;figure&gt;
+  &lt;img src=&#34;/assets/brand/cast/corporal-clover-base-640.webp&#34; alt=&#34;Corporal Clover, a black-and-white cow in a navy cap, writing in her ledger with a pencil&#34; width=&#34;320&#34; height=&#34;180&#34; loading=&#34;lazy&#34;&gt;
+  &lt;figcaption&gt;&lt;strong&gt;Corporal Clover.&lt;/strong&gt; The records clerk: the run log, the counts, and the record of what was sent.&lt;/figcaption&gt;
+&lt;/figure&gt;
 
 **Pay yearly when you can.** A year paid up front costs less than the same plan paid month by month.
 

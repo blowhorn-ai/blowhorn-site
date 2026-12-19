@@ -1,15 +1,15 @@
 # The open web is closing. Show up where your audience is.
 
-AI answers now reuse Reddit's posts without sending the click, and Reddit is answering with logins and its app. Here is what that shift means for anyone who builds an audience in public, and how to keep showing up in your own voice.
+AI answers now reuse Reddit&#39;s posts without sending the click, and Reddit is answering with logins and its app. Here is what that shift means for anyone who builds an audience in public, and how to keep showing up in your own voice.
 
 
-Reddit just reported a strong Q3 2026: revenue of $895 million, up 53% year over year. Its stock fell 30% anyway. As a [venture investor's widely shared analysis](https://lnkd.in/p/gX4awBSH) explains, the market was reacting to a disclosure buried in the results: search referral traffic declined during the quarter and is now falling by more than a million referrals a week.
+Reddit just reported a strong Q3 2026: revenue of $895 million, up 53% year over year. Its stock fell 30% anyway. As a [venture investor&#39;s widely shared analysis](https://lnkd.in/p/gX4awBSH) explains, the market was reacting to a disclosure buried in the results: search referral traffic declined during the quarter and is now falling by more than a million referrals a week.
 
 ## What happened
 
-Reddit's CEO blames Google. Google's AI products use Reddit's content to answer the question, so the reader never needs to visit Reddit.
+Reddit&#39;s CEO blames Google. Google&#39;s AI products use Reddit&#39;s content to answer the question, so the reader never needs to visit Reddit.
 
-Reddit's response is to close up. It plans to put much more of the site behind a login and push more people to its app, trading reach for engagement. Logged-in and app users already bring in more than 80% of its revenue, so the trade makes sense for Reddit. If other platforms follow, the open web moves from "crawl freely and earn from referrals" to "restrict access, license the data and own the user relationship".
+Reddit&#39;s response is to close up. It plans to put much more of the site behind a login and push more people to its app, trading reach for engagement. Logged-in and app users already bring in more than 80% of its revenue, so the trade makes sense for Reddit. If other platforms follow, the open web moves from &#34;crawl freely and earn from referrals&#34; to &#34;restrict access, license the data and own the user relationship&#34;.
 
 ## What it means if you build an audience in public
 

@@ -1,7 +1,7 @@
 # Uninstall Blowhorn
 
 
-> Remove the app, the service, the extension host and the checkout's build products. macOS only.
+> Remove the app, the service, the extension host and the checkout&#39;s build products. macOS only.
 
 
 

@@ -1,6 +1,6 @@
-# Not a bot. It's you.
+# Not a bot. It&#39;s you.
 
-> Platforms are done with bots. Blowhorn isn't one: it's you, on your own computers, under your own profiles, with your people beside you and you in command.
+> Platforms are done with bots. Blowhorn isn&#39;t one: it&#39;s you, on your own computers, under your own profiles, with your people beside you and you in command.
 
 - Category: Getting started
 - Duration: 0:27

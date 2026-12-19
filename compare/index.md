@@ -6,12 +6,12 @@ By group, because products within a group differ. Checked against vendor pages i
 
 | Feature | Blowhorn | Cloud schedulers (Buffer, Hootsuite, Later, Publer, Typefully, Postiz) | LinkedIn growth tools (Taplio, Expandi, PhantomBuster, Waalaxy) | Employee advocacy (Sociabble, EveryoneSocial, DSMN8, Haiilo) | Local multi-profile browsers (Multi-profile and antidetect browsers) |
 | --- | --- | --- | --- | --- | --- |
-| Acts from your own computer, in your real browser, as you | Yes | Vendor servers, via API | Mostly the vendor's cloud | The vendor's platform | Yes |
+| Acts from your own computer, in your real browser, as you | Yes | Vendor servers, via API | Mostly the vendor&#39;s cloud | The vendor&#39;s platform | Yes |
 | As many computers as you like, one shared queue | Yes | One cloud account | One cloud seat per account | One cloud account | One computer at a time |
-| Each teammate posts from their own IP address, with no proxy to buy | Yes | Vendor servers | Mostly an IP the vendor assigns | The vendor's platform | Usually a proxy per profile |
-| Coordinated so two computers don't send the same post | Yes | Not applicable | Not applicable | Not applicable | Up to you |
+| Each teammate posts from their own IP address, with no proxy to buy | Yes | Vendor servers | Mostly an IP the vendor assigns | The vendor&#39;s platform | Usually a proxy per profile |
+| Coordinated so two computers don&#39;t send the same post | Yes | Not applicable | Not applicable | Not applicable | Up to you |
 | Pause one action, one computer or everything | Yes | Per post or queue | Per campaign | Per campaign | Manual |
-| Amplify from every profile you run | Yes | A few | Auto-comment, some | Yes, typically 100+ seats | No |
+| Amplify from every profile you run | Yes | A few | Auto-comment, some | Yes, typically 100&#43; seats | No |
 | Schedule one coordinated wave of amplification from every profile your people add | Yes, in one queue | No | Engagement pods, by hand | Suggested shares, each person posts | No |
 | Hacker News, Reddit, GitHub and Slack in the same queue | Yes | Some; no Hacker News | LinkedIn only | LinkedIn and X first | Any site, by hand |
 | Human pace, CAPTCHA and 2FA handed to you | Yes | Not applicable | Varies | Not applicable | Varies |
@@ -21,7 +21,7 @@ By group, because products within a group differ. Checked against vendor pages i
 
 ## Why it matters
 
-- **It's you, not a bot.** Blowhorn drives the browser you already sign in to. No server logs in with your password, session cookie or 2FA secret. [Details](https://blowhorn.ai/docs/explanation/your-own-chrome/)
+- **It&#39;s you, not a bot.** Blowhorn drives the browser you already sign in to. No server logs in with your password, session cookie or 2FA secret. [Details](https://blowhorn.ai/docs/explanation/your-own-chrome/)
 - **One queue, every computer.** Add computers for coverage. Each action is claimed by one computer, and whichever computer is awake keeps the schedule. [Details](https://blowhorn.ai/docs/explanation/scheduling/)
 - **A fleet behind every post.** Amplify reposts and comments from every profile you run while the post is still fresh. Teammates joining your fleet is coming soon. [Details](https://blowhorn.ai/docs/explanation/distribution/)
 - **Your hand on the switch.** Pause one action, one computer or every computer at once, with the reason recorded. Resume and due times carry forward. [Details](https://blowhorn.ai/docs/explanation/youre-in-control/)
@@ -30,7 +30,7 @@ By group, because products within a group differ. Checked against vendor pages i
 
 ## Credit where due
 
-- Cloud schedulers post with every laptop closed and cover more platforms today, with calendars, approvals and inboxes Blowhorn doesn't try to match.
+- Cloud schedulers post with every laptop closed and cover more platforms today, with calendars, approvals and inboxes Blowhorn doesn&#39;t try to match.
 - LinkedIn growth tools run high-volume outbound sequences. Blowhorn does careful LinkedIn outreach, not a sequencer.
 - Employee advocacy suites bring approvals, content libraries and compliance archiving for large programs.
 - Local multi-profile browsers run on more operating systems. Blowhorn runs on your computer ([System requirements](/docs/reference/requirements/)).

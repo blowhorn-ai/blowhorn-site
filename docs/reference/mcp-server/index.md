@@ -1,7 +1,7 @@
 # MCP server
 
 
-> The hosted MCP server clients connect to, and the desktop app's own process: one tool per CLI command, dry run first for anything that changes state.
+> The hosted MCP server clients connect to, and the desktop app&#39;s own process: one tool per CLI command, dry run first for anything that changes state.
 
 
 The MCP server lets an AI assistant, such as Claude, ChatGPT or Cursor, work

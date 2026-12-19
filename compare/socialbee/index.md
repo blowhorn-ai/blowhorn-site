@@ -22,7 +22,7 @@ SocialBee pricing as of Oct 2026: Bootstrap $29, Accelerate $49, Pro $99 a month
 
 | | SocialBee | Blowhorn |
 | --- | --- | --- |
-| Where it acts | SocialBee's cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | SocialBee&#39;s cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Evergreen category queues | Yes | No |
 | Many people amplifying one post | No | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
 | Hacker News, Reddit, GitHub, Slack | No | Yes |
@@ -32,7 +32,7 @@ SocialBee pricing as of Oct 2026: Bootstrap $29, Accelerate $49, Pro $99 a month
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 A steady feed is good hygiene. The posts that move a technical audience are the ones people argue about in the replies, and those need real people showing up.
 

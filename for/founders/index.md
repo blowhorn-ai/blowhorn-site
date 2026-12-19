@@ -1,11 +1,11 @@
-# You're the company's voice. Keep its keys.
+# You&#39;re the company&#39;s voice. Keep its keys.
 
-> Every launch, across your personal, company and project profiles, from one queue on computers you own. Upload the launch video to YouTube, queue the announcement everywhere else, and Blowhorn does the typing and clicking in your own browser, so nobody else holds the sign-ins that are your company.
+&gt; Every launch, across your personal, company and project profiles, from one queue on computers you own. Upload the launch video to YouTube, queue the announcement everywhere else, and Blowhorn does the typing and clicking in your own browser, so nobody else holds the sign-ins that are your company.
 
 ## Sound familiar?
 
 - **Launch week in tabs.** Personal, company and project profiles, each in its own tab, for every announcement.
-- **A vendor holding your sign-ins.** The sessions that are your company end up on someone else's servers.
+- **A vendor holding your sign-ins.** The sessions that are your company end up on someone else&#39;s servers.
 - **No time to babysit a schedule.** You have a company to run, not a posting calendar to watch.
 
 ## What Blowhorn does for Founders
@@ -19,7 +19,7 @@
 
 Your assistant can line up your launch-day posts on your own profile while you stay in charge. Blowhorn desktop 1.61.0 installs the blowhorn-mcp command in ~/.local/bin, so Claude Code, Claude Desktop, Cursor or VS Code can drive Blowhorn on your own computer. Every write is a dry run until you confirm, and pause stops everything.
 
-"Prepare my launch-day posts from launch.md for my personal profile, spaced across the day. Do a dry run, show me the schedule, wait for me to say "go", then confirm and summarize what is queued."
+&#34;Prepare my launch-day posts from launch.md for my personal profile, spaced across the day. Do a dry run, show me the schedule, wait for me to say &#34;go&#34;, then confirm and summarize what is queued.&#34;
 
 - [Blowhorn MCP server](https://blowhorn.ai/ai/mcp/)
 - [Connect an assistant](https://blowhorn.ai/docs/how-to/set-up/connect-mcp-client/)
@@ -30,7 +30,7 @@ Your assistant can line up your launch-day posts on your own profile while you s
 
 **What lives in my account?** Your queue, schedule, profiles, run history and analytics, so every computer stays in sync. Cookies stay in the browser on each computer, and your account never posts.
 
-**Will it post twice?** Your computers coordinate through one queue, so the same post isn't sent from two of them.
+**Will it post twice?** Your computers coordinate through one queue, so the same post isn&#39;t sent from two of them.
 
 **Windows or Linux?** Not today. Blowhorn runs on macOS 13 or newer.
 

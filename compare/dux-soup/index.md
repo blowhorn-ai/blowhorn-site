@@ -1,6 +1,6 @@
 # Blowhorn vs Dux-Soup
 
-> Blowhorn isn't a bot. It's you. Dux-Soup, now sold as STACKED, wins at LinkedIn drip campaigns with CRM sync, so if volume prospecting on LinkedIn is the job, pick it. Blowhorn is for careful outreach and posts that earn real replies, across many platforms, from your own computers.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Dux-Soup, now sold as STACKED, wins at LinkedIn drip campaigns with CRM sync, so if volume prospecting on LinkedIn is the job, pick it. Blowhorn is for careful outreach and posts that earn real replies, across many platforms, from your own computers.
 
 ## Choose Dux-Soup if
 
@@ -25,7 +25,7 @@ Dux-Soup pricing as of Oct 2026: STACKED local $55 per month ($41.25 annually); 
 | | Dux-Soup | Blowhorn |
 | --- | --- | --- |
 | Built for | Outbound prospecting at volume | Careful outreach plus publishing and amplification |
-| Where it acts | STACKED local, a desktop app on your computer, or STACKED cloud, which runs in Dux-Soup's cloud without your computer on | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | STACKED local, a desktop app on your computer, or STACKED cloud, which runs in Dux-Soup&#39;s cloud without your computer on | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | LinkedIn outreach | Sequences of up to 12 actions: visits, connects, messages, InMails, endorsements, follows | Page invites, connect, accept, withdraw; human-paced with caps |
 | Platforms | LinkedIn, including Sales Navigator and Recruiter | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
 | Amplify one post | No | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
@@ -34,7 +34,7 @@ Dux-Soup pricing as of Oct 2026: STACKED local $55 per month ($41.25 annually); 
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Visits and connects start a relationship, they are not the whole of one. Blowhorn spends its effort where posts earn replies: real conversation in the first hour, from people who know you.
 

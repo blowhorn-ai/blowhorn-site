@@ -1,7 +1,7 @@
 # Set up Blowhorn at first muster
 
 
-> What each step of the desktop app's first-muster setup does, and what it never does.
+> What each step of the desktop app&#39;s first-muster setup does, and what it never does.
 
 
 

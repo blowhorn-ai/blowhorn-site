@@ -37,7 +37,7 @@ Five tin cans. Zero improvising.
 
 A squad of tin-can chickens who do exactly what the queue says, when it says, and not one thing more. They are not a bot farm with fake faces. They work inside your own browser, as you, and freeze for a human the second a CAPTCHA or a two-factor code shows up. The blank stares are a feature: imagination is not in their manual.
 
-- [What Blowhorn will and won't do](https://blowhorn.ai/docs/explanation/youre-in-control/#blowhorn-limits-itself-to-what-a-human-could-do)
+- [What Blowhorn will and won&#39;t do](https://blowhorn.ai/docs/explanation/youre-in-control/#blowhorn-limits-itself-to-what-a-human-could-do)
 - [When a CAPTCHA or code appears](https://blowhorn.ai/docs/how-to/troubleshoot/sign-in-problems/#captcha-and-second-factors)
 - [Preview a run before it posts](https://blowhorn.ai/docs/how-to/publish/post-content/#check-what-a-run-would-pick-up)
 
@@ -52,9 +52,9 @@ A gold rooster with a keyboard for a shield. You write the post one time and he 
 
 ### Mouse Marine
 
-Lands on every platform. Clicks where others can't.
+Lands on every platform. Clicks where others can&#39;t.
 
-A mallard riding a gold trackball on top of an amphibious mouse tank, cursor spear at the ready. When a site has no easy back door, he goes in the front, the way you would: through your own browser, clicking the real buttons. No ghost browsers on a stranger's server. When a CAPTCHA pops up, he salutes and hands it to you.
+A mallard riding a gold trackball on top of an amphibious mouse tank, cursor spear at the ready. When a site has no easy back door, he goes in the front, the way you would: through your own browser, clicking the real buttons. No ghost browsers on a stranger&#39;s server. When a CAPTCHA pops up, he salutes and hands it to you.
 
 - [Why Blowhorn uses your own browser](https://blowhorn.ai/docs/explanation/your-own-chrome/)
 - [What a website sees](https://blowhorn.ai/docs/reference/chrome/#what-a-site-sees-the-user-agent-by-driver)
@@ -64,10 +64,10 @@ A mallard riding a gold trackball on top of an amphibious mouse tank, cursor spe
 
 Not sleepy. Just quiet. Very, very quiet.
 
-Do not let the name fool you. This black-faced sheep has not slept since basic training. He guards your privacy from inside your own browser: each Blowhorn profile gets its own browser profile, and your logged-in sessions stay on your computer instead of in some vendor's cloud. His radar dish never stops sweeping, and the monocle is purely for intimidation.
+Do not let the name fool you. This black-faced sheep has not slept since basic training. He guards your privacy from inside your own browser: each Blowhorn profile gets its own browser profile, and your logged-in sessions stay on your computer instead of in some vendor&#39;s cloud. His radar dish never stops sweeping, and the monocle is purely for intimidation.
 
 - [One browser profile per Blowhorn profile](https://blowhorn.ai/docs/how-to/set-up/map-chrome-profiles/)
-- [What Blowhorn can and can't see](https://blowhorn.ai/docs/reference/chrome/#what-it-reads-and-what-it-never-reads)
+- [What Blowhorn can and can&#39;t see](https://blowhorn.ai/docs/reference/chrome/#what-it-reads-and-what-it-never-reads)
 - [Where your data lives](https://blowhorn.ai/docs/explanation/your-data/)
 
 ### Trench Trooper
@@ -93,7 +93,7 @@ The smallest soldier with the biggest cannon. The moment your post goes live, sh
 
 Packs the posts. Brings the backup.
 
-Backpack full of queued posts, bayonet fixed, never late for formation. He keeps one shared queue across every computer you own, and whichever one is awake picks up the next job. When your post goes out, your teammates' profiles show up to cheer, with no "hey, can everyone like this?" begging in Slack.
+Backpack full of queued posts, bayonet fixed, never late for formation. He keeps one shared queue across every computer you own, and whichever one is awake picks up the next job. When your post goes out, your teammates&#39; profiles show up to cheer, with no &#34;hey, can everyone like this?&#34; begging in Slack.
 
 - [How your computers share one queue](https://blowhorn.ai/docs/explanation/scheduling/)
 - [How teammates share one account](https://blowhorn.ai/docs/explanation/your-data/)
@@ -102,7 +102,7 @@ Backpack full of queued posts, bayonet fixed, never late for formation. He keeps
 
 Short. Round. Furious about gaps in your calendar.
 
-A stocky turkey with a weekly posting schedule he has laminated twice. Posting once in a blue moon isn't a strategy, it's a weather event. Line up the week and he blows the whistle when each post is due, so you keep showing up even on days you forget. He has never been thanked. He prefers it that way.
+A stocky turkey with a weekly posting schedule he has laminated twice. Posting once in a blue moon isn&#39;t a strategy, it&#39;s a weather event. Line up the week and he blows the whistle when each post is due, so you keep showing up even on days you forget. He has never been thanked. He prefers it that way.
 
 - [How scheduling works](https://blowhorn.ai/docs/explanation/scheduling/)
 - [Schedule a post](https://blowhorn.ai/docs/how-to/schedule/schedule-a-job/)
@@ -112,7 +112,7 @@ A stocky turkey with a weekly posting schedule he has laminated twice. Posting o
 
 Pack mule. Carries your secrets. Tells no one.
 
-A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools ask you to hand your logins to their cloud. He keeps them on your own computer and doesn't lend them out, not even to Major. Stubborn? Absolutely. That's the job description.
+A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools ask you to hand your logins to their cloud. He keeps them on your own computer and doesn&#39;t lend them out, not even to Major. Stubborn? Absolutely. That&#39;s the job description.
 
 - [Where your data lives](https://blowhorn.ai/docs/explanation/your-data/)
 - [Where each login is kept](https://blowhorn.ai/docs/reference/profiles/#credential-loading)
@@ -122,13 +122,13 @@ A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools
 
 ### 2026-10-12: Major hears the B word again
 
-Somebody in Slack typed "Blowhard." Major is not angry. Major ran forty laps of the henhouse to show how not angry. Old Thunderlung also not angry. Old Thunderlung was very loud about it.
+Somebody in Slack typed &#34;Blowhard.&#34; Major is not angry. Major ran forty laps of the henhouse to show how not angry. Old Thunderlung also not angry. Old Thunderlung was very loud about it.
 
 ### 2026-10-08: Inspection of the reply section
 
-Major counted the replies on Friday's launch. Thirty-one real humans, one real question, zero bought thumbs. Major cried a little. Allergies. Is dusty in barracks.
+Major counted the replies on Friday&#39;s launch. Thirty-one real humans, one real question, zero bought thumbs. Major cried a little. Allergies. Is dusty in barracks.
 
 ### 2026-10-01: Reveille, new recruits
 
-New computers reported for duty this week. Major lined them up, read the rules, and told each one, "You post what queue says. Nothing more." They have not blinked since.
+New computers reported for duty this week. Major lined them up, read the rules, and told each one, &#34;You post what queue says. Nothing more.&#34; They have not blinked since.
 

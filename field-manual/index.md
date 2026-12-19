@@ -1,6 +1,6 @@
 # The Field Manual: what the feeds reward, and what gets you benched
 
-> We've lost more profiles so you don't have to. Here is what every feed told us, in its own words, and what we learned the hard way.
+> We&#39;ve lost more profiles so you don&#39;t have to. Here is what every feed told us, in its own words, and what we learned the hard way.
 
 
 ## A word from the Major

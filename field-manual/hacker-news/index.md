@@ -1,6 +1,6 @@
 # Hacker News: no second chances
 
-> A submission can't be taken back, and the community can smell a campaign from orbit. The Major salutes, quietly.
+> A submission can&#39;t be taken back, and the community can smell a campaign from orbit. The Major salutes, quietly.
 
 
 ## Roll call of the fallen

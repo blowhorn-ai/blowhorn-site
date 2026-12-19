@@ -1,6 +1,6 @@
 # Blowhorn vs Metricool
 
-> Blowhorn isn't a bot. It's you. Metricool wins on analytics, competitor tracking and ads reporting for brands and agencies. Blowhorn is amplification-first, through real people on developer platforms.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Metricool wins on analytics, competitor tracking and ads reporting for brands and agencies. Blowhorn is amplification-first, through real people on developer platforms.
 
 ## Choose Metricool if
 
@@ -14,7 +14,7 @@
 
 - You need many real profiles to lift one post
 - Hacker News, Reddit, GitHub and Slack message surfaces matter
-- Your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more; after YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API (Posts-tab posts stay in the browser). GitHub, Bluesky and Slack use their APIs.
+- Your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more; after YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API (Posts-tab posts stay in the browser). GitHub, Bluesky and Slack use their APIs.
 
 ## Side by side
 
@@ -22,7 +22,7 @@ Metricool pricing as of Oct 2026: Free plan; Starter from $20 per month, Advance
 
 | | Metricool | Blowhorn |
 | --- | --- | --- |
-| Where it acts | Metricool's cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | Metricool&#39;s cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Analytics and ads reporting | Deep: PDF and PPT reports, custom templates on Advanced, ads reporting | LinkedIn, X, Bluesky and YouTube analytics |
 | Replies and inbox | Unified inbox per brand for Facebook, Instagram and YouTube | No unified inbox claimed. Blowhorn amplifies; it does not run a care desk |
 | Many people amplifying one post | One profile per platform per brand, not many real profiles | Sound wave: one scheduled message, amplified by every profile in your account. Team invites coming soon |
@@ -33,7 +33,7 @@ Metricool pricing as of Oct 2026: Free plan; Starter from $20 per month, Advance
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Metricool tells you which post landed. Blowhorn is built for the post before that: one message carried by many real profiles, not one brand profile measured after the fact.
 

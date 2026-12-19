@@ -1,7 +1,7 @@
 # Choose how Blowhorn reaches Chrome
 
 
-> Stay on the extension default, or attach to your Chrome or launch Blowhorn's own. Advanced.
+> Stay on the extension default, or attach to your Chrome or launch Blowhorn&#39;s own. Advanced.
 
 
 

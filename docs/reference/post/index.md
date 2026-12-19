@@ -1,7 +1,7 @@
 # Posting: pending activities and platform behavior
 
 
-> What 'pending' means for a queue activity, the one-click rule, and how posting behaves on each platform. Every flag and example is in the CLI reference.
+> What &#39;pending&#39; means for a queue activity, the one-click rule, and how posting behaves on each platform. Every flag and example is in the CLI reference.
 
 
 

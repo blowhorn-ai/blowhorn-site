@@ -1,4 +1,4 @@
-# You're in control
+# You&#39;re in control
 
 
 > Every worry in one place: getting banned, posting by mistake, posting twice, embarrassing yourself, and AI running away. The controls that stop each one, and where they live.

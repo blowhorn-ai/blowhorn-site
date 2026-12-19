@@ -1,6 +1,6 @@
 # YouTube: the feed that asks how it went
 
-> YouTube asks its viewers whether a video was worth their time. Make the one they're glad they watched.
+> YouTube asks its viewers whether a video was worth their time. Make the one they&#39;re glad they watched.
 
 
 ## How YouTube recommends

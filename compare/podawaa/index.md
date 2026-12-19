@@ -1,12 +1,12 @@
 # Blowhorn vs Podawaa
 
-> Podawaa is a LinkedIn engagement exchange: members like and comment on each other's posts, with AI comments and paid private options. Blowhorn sells no engagement and focuses on real people who know you.
+> Podawaa is a LinkedIn engagement exchange: members like and comment on each other&#39;s posts, with AI comments and paid private options. Blowhorn sells no engagement and focuses on real people who know you.
 
 ## Choose Podawaa if
 
 - You want automatic early engagement on every LinkedIn post
 - A free community plan to try it suits you
-- You've weighed LinkedIn's stated policy on pods
+- You&#39;ve weighed LinkedIn&#39;s stated policy on pods
 
 [Podawaa](https://www.podawaa.com/)
 
@@ -22,7 +22,7 @@ Podawaa pricing as of Oct 2026: Free plan; paid plans from €29 per month ([sou
 
 | | Podawaa | Blowhorn |
 | --- | --- | --- |
-| How it works | Members like and comment on each other's posts through an extension, or you buy engagement on private plans | Profiles in your account (yours, your teammates', your supporters') amplify your post |
+| How it works | Members like and comment on each other&#39;s posts through an extension, or you buy engagement on private plans | Profiles in your account (yours, your teammates&#39;, your supporters&#39;) amplify your post |
 | Who engages | Other members of the pod or exchange | People who chose to back you |
 | Comments | AI-generated comments offered | Your words; no AI comment generation |
 | Platforms | LinkedIn | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
@@ -31,7 +31,7 @@ Podawaa pricing as of Oct 2026: Free plan; paid plans from €29 per month ([sou
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 An exchange guarantees activity, not interest. The comment that matters is the one from someone who read your post and has something to say. Blowhorn is built to get your post in front of those people, through the profiles of those who already know you.
 

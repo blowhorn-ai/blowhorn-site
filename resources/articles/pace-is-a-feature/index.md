@@ -19,7 +19,7 @@ Keep concurrency low where the risk is highest: a new troop, a platform that jus
 
 ## Approval gates: a human look before it goes out
 
-An approval gate holds a post, or a troop's first run, until a person has looked at it. It catches what pace alone cannot: the wrong target list, a stale link, a post written for one platform landing on another. It is the last check before an action that cannot be taken back.
+An approval gate holds a post, or a troop&#39;s first run, until a person has looked at it. It catches what pace alone cannot: the wrong target list, a stale link, a post written for one platform landing on another. It is the last check before an action that cannot be taken back.
 
 Approval feels like friction when everything is going well, and that is exactly when it is cheapest to keep. Use it on every first run, after any platform change, and for any post where a mistake would be public and embarrassing. Once a troop has posted clean for a full cycle, you can loosen the gate for its routine runs - and put it straight back on the moment the pattern changes.
 

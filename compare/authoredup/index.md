@@ -1,6 +1,6 @@
 # Blowhorn vs AuthoredUp
 
-> AuthoredUp is a lovely LinkedIn writing and analytics companion that stays in your browser. Blowhorn shares that your-own-browser belief: it isn't a bot, it's you, and it adds more platforms, a fleet of computers and real-person amplification.
+> AuthoredUp is a lovely LinkedIn writing and analytics companion that stays in your browser. Blowhorn shares that your-own-browser belief: it isn&#39;t a bot, it&#39;s you, and it adds more platforms, a fleet of computers and real-person amplification.
 
 ## Choose AuthoredUp if
 
@@ -18,12 +18,12 @@
 
 ## Side by side
 
-AuthoredUp pricing as of Oct 2026: Individual $19.95 per month ($16.63 billed annually); Business from $14.95 per profile per month, 3+ profiles ([source](https://authoredup.com/pricing)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
+AuthoredUp pricing as of Oct 2026: Individual $19.95 per month ($16.63 billed annually); Business from $14.95 per profile per month, 3&#43; profiles ([source](https://authoredup.com/pricing)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
 
 | | AuthoredUp | Blowhorn |
 | --- | --- | --- |
 | Best at | Writing and analyzing LinkedIn posts | Publishing, amplifying and outreach across platforms |
-| Where it acts | Your browser, overlaying LinkedIn's editor (Chromium only) | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | Your browser, overlaying LinkedIn&#39;s editor (Chromium only) | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Platforms | LinkedIn | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
 | Scheduling | LinkedIn, through the extension | One queue across every computer and profile, for every platform |
 | Amplify one post | No | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
@@ -33,9 +33,9 @@ AuthoredUp pricing as of Oct 2026: Individual $19.95 per month ($16.63 billed an
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
-AuthoredUp helps you write a post worth discussing. Blowhorn helps the discussion happen, through people who know you replying and reposting from their own profiles. AuthoredUp's own blog draws the line plainly: 'We do not distribute company content to employee accounts.'
+AuthoredUp helps you write a post worth discussing. Blowhorn helps the discussion happen, through people who know you replying and reposting from their own profiles. AuthoredUp&#39;s own blog draws the line plainly: &#39;We do not distribute company content to employee accounts.&#39;
 
 ## Frequently Asked Questions {#questions}
 

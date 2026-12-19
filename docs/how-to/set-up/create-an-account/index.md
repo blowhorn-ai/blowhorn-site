@@ -1,7 +1,7 @@
 # Create a Blowhorn account
 
 
-> Create your Blowhorn account, or sign in, from the desktop app's setup.
+> Create your Blowhorn account, or sign in, from the desktop app&#39;s setup.
 
 
 

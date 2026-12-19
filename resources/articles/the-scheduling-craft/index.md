@@ -14,12 +14,12 @@ A queue is a promise about the future shape of your activity. Two settings decid
 
 Blowhorn shows you the combined picture across troops before anything runs, because the platform only ever sees the combined picture.
 
-## Timing: post for the audience's clock
+## Timing: post for the audience&#39;s clock
 
 The best time to post is when your readers are awake and scrolling, which is rarely the moment you wrote the post. Scheduling exists to separate writing time from posting time:
 
 - Write in batches, whenever you think clearly.
-- Post on the audience's schedule: their morning commute, their lunch scroll, their evening wind-down.
+- Post on the audience&#39;s schedule: their morning commute, their lunch scroll, their evening wind-down.
 - Keep a quiet period. An account that never sleeps reads as automation to platforms and as noise to followers. A daily gap of several hours costs nothing and buys a human rhythm.
 
 ## Queues: short is safe, long is a liability
@@ -32,7 +32,7 @@ A long queue feels productive and ages badly. Links break, announcements go stal
 
 ## A pre-flight check that takes one minute
 
-Before a troop's first run, look at the whole day the way a platform would: total posts, biggest burst, longest gap, quiet hours. If that day looks like a person with something to say, ship it. If it looks like a script, it is one, and spacing is the fix.
+Before a troop&#39;s first run, look at the whole day the way a platform would: total posts, biggest burst, longest gap, quiet hours. If that day looks like a person with something to say, ship it. If it looks like a script, it is one, and spacing is the fix.
 
 This is the second article in the Product intelligence series. The first covered reading your results; the next takes up what happens when a platform changes the rules mid-schedule.
 

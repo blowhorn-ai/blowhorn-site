@@ -1,6 +1,6 @@
 # Blowhorn vs Later
 
-> Blowhorn isn't a bot. It's you. Later wins the visual game: a polished planner for Instagram, TikTok and Pinterest, with a link-in-bio page and creator analytics. If your audience scrolls pictures, pick Later and don't look back. Blowhorn is for the other pain: technical launches that die without replies from real people on LinkedIn, X, Reddit, Hacker News and GitHub, and doing that by hand doesn't scale.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Later wins the visual game: a polished planner for Instagram, TikTok and Pinterest, with a link-in-bio page and creator analytics. If your audience scrolls pictures, pick Later and don&#39;t look back. Blowhorn is for the other pain: technical launches that die without replies from real people on LinkedIn, X, Reddit, Hacker News and GitHub, and doing that by hand doesn&#39;t scale.
 
 ## Choose Later if
 
@@ -23,7 +23,7 @@ Later pricing as of Oct 2026: Starter $18.75, Growth $37.50 and Scale $82.50 per
 | | Later | Blowhorn |
 | --- | --- | --- |
 | Built for | Instagram-first creators and brands | Technical company voices |
-| Where it acts | Later's cloud, through official APIs | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | Later&#39;s cloud, through official APIs | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Visual planning, link in bio | Yes - the heart of the product | No |
 | Many people amplifying one post | No cross-account amplification | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
 | Hacker News, Reddit, GitHub, Slack | No | Yes |
@@ -33,14 +33,14 @@ Later pricing as of Oct 2026: Starter $18.75, Growth $37.50 and Scale $82.50 per
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Later helps a brand look good. Blowhorn helps a message get answered. On developer platforms, a single reply from someone who builds with you outweighs a pile of passive likes.
 
 ## Frequently Asked Questions {#questions}
 
-**Is Later better than Blowhorn?** For visual, Instagram-first brands, yes - and we'd tell you to pick it. For technical launches on LinkedIn, X, Reddit, Hacker News and GitHub, we think Blowhorn is the better fit.
+**Is Later better than Blowhorn?** For visual, Instagram-first brands, yes - and we&#39;d tell you to pick it. For technical launches on LinkedIn, X, Reddit, Hacker News and GitHub, we think Blowhorn is the better fit.
 
-**Does Blowhorn support Instagram?** Not yet. Instagram, Facebook and TikTok are on the way; Blowhorn doesn't post there yet. YouTube is supported: uploads, Posts tab posts, comments, replies and likes, from your own browser, or through YouTube's official API once you give consent.
+**Does Blowhorn support Instagram?** Not yet. Instagram, Facebook and TikTok are on the way; Blowhorn doesn&#39;t post there yet. YouTube is supported: uploads, Posts tab posts, comments, replies and likes, from your own browser, or through YouTube&#39;s official API once you give consent.
 
 [Download](https://blowhorn.ai/download/)

@@ -1,6 +1,6 @@
 # LinkedIn: the feed that counts the seconds
 
-> The Major's most decorated front, and his most crowded cemetery. LinkedIn tells you more about its feed than anyone. Listen.
+> The Major&#39;s most decorated front, and his most crowded cemetery. LinkedIn tells you more about its feed than anyone. Listen.
 
 
 ## Roll call of the fallen

@@ -1,7 +1,7 @@
 # Build a GitHub audience
 
 
-> List a repository's stargazers, contributors, or watchers into your account.
+> List a repository&#39;s stargazers, contributors, or watchers into your account.
 
 
 

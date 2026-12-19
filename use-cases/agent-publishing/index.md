@@ -1,6 +1,6 @@
 # Your agent drafts. You approve. Nothing posts itself.
 
-> Hand your coding agent the Blowhorn CLI and it drafts, dry-runs and schedules posts for you, YouTube uploads included. Every action is scripted, every write is a dry run until you confirm, and only posts you approve go out.
+&gt; Hand your coding agent the Blowhorn CLI and it drafts, dry-runs and schedules posts for you, YouTube uploads included. Every action is scripted, every write is a dry run until you confirm, and only posts you approve go out.
 
 ## Sound familiar?
 
@@ -17,11 +17,11 @@
 
 ## Or tell your agent
 
-"Draft the launch post from CHANGELOG.md for LinkedIn and X, dry-run it with blowhorn post --dry-run, show me the result, then wait for me to approve it."
+&#34;Draft the launch post from CHANGELOG.md for LinkedIn and X, dry-run it with blowhorn post --dry-run, show me the result, then wait for me to approve it.&#34;
 
 ## Frequently Asked Questions
 
-**Can my agent approve its own posts?** No. Activities an agent queues wait for approval, and approving is a person's act: a caller marked as an agent is refused. You approve with blowhorn content approve, and the approval records who approved it and when.
+**Can my agent approve its own posts?** No. Activities an agent queues wait for approval, and approving is a person&#39;s act: a caller marked as an agent is refused. You approve with blowhorn content approve, and the approval records who approved it and when.
 
 **What do I see before I approve?** --check-queue lists what a run would do, opening nothing, and --dry-run rehearses a post without sending it. With --json the output is machine-readable JSON, so your agent can show you exactly what it queued.
 

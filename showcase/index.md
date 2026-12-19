@@ -28,7 +28,7 @@ From one recruit to a full squad. Install Blowhorn on one computer, then the nex
 ## What it does
 
 
-- **It's you, not a bot.** Blowhorn drives the browser you already sign in to. No server logs in with your password, session cookie or 2FA secret.
+- **It&#39;s you, not a bot.** Blowhorn drives the browser you already sign in to. No server logs in with your password, session cookie or 2FA secret.
 - **One queue, every computer.** Add computers for coverage. Each action is claimed by one computer, and whichever computer is awake keeps the schedule.
 - **A fleet behind every post.** Amplify reposts and comments from every profile you run while the post is still fresh. Teammates joining your fleet is coming soon.
 - **Your hand on the switch.** Pause one action, one computer or every computer at once, with the reason recorded. Resume and due times carry forward.

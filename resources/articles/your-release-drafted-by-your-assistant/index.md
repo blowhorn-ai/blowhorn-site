@@ -3,7 +3,7 @@
 Your changelog already says what shipped. Here is how to have an assistant turn it into release posts for the platforms your buyers read, queue them for a good hour, and still keep the decision to send in your own hands.
 
 
-If you are the one person who is the company's public voice, a release has two jobs: ship the code, then tell the people who care. The second job is where launch week goes to die. The changelog is finished, but the posts are not, and every platform wants its own wording. An assistant is good at the first draft. It should not be the one who presses send.
+If you are the one person who is the company&#39;s public voice, a release has two jobs: ship the code, then tell the people who care. The second job is where launch week goes to die. The changelog is finished, but the posts are not, and every platform wants its own wording. An assistant is good at the first draft. It should not be the one who presses send.
 
 ## Start from the changelog, not a blank page
 
@@ -13,7 +13,7 @@ Give the assistant three things: the file, the profile each post goes out from, 
 
 ## Pick the hour before you queue anything
 
-Queued posts land when you say they land, so decide the time first. Hypothesis: a post does better when its first readers are awake and you can answer replies yourself. [Won or lost in the first hour](/resources/articles/won-or-lost-in-the-first-hour/) covers what each platform has and hasn't said, and [the scheduling craft](/resources/articles/the-scheduling-craft/) covers spacing. A simple rule: choose a time you will be at your desk, and leave a gap between platforms so your own posts do not compete for the same first readers.
+Queued posts land when you say they land, so decide the time first. Hypothesis: a post does better when its first readers are awake and you can answer replies yourself. [Won or lost in the first hour](/resources/articles/won-or-lost-in-the-first-hour/) covers what each platform has and hasn&#39;t said, and [the scheduling craft](/resources/articles/the-scheduling-craft/) covers spacing. A simple rule: choose a time you will be at your desk, and leave a gap between platforms so your own posts do not compete for the same first readers.
 
 ## Draft, rehearse, review, go
 
@@ -33,10 +33,10 @@ Read CHANGELOG.md for v2.4. Draft a LinkedIn post from my company profile and a
 Hacker News submission from my personal profile. LinkedIn leads with the outcome
 for a buyer; Hacker News leads with the technical decision and one honest
 trade-off. Queue them for Tuesday 09:00 and Tuesday 11:30. Do a dry run, show me
-the full payloads, and wait for me to say "go". Do not confirm yet.
+the full payloads, and wait for me to say &#34;go&#34;. Do not confirm yet.
 ```
 
-When you reply "go", the next prompt is short:
+When you reply &#34;go&#34;, the next prompt is short:
 
 ```text
 Go. Re-run both confirmed, then list what is queued and when each will fire.
@@ -56,7 +56,7 @@ If something is wrong, say so in plain words and ask for a new dry run. Nothing 
 
 ## Keep the decision yours
 
-The assistant drafts and rehearses; you give the order. An agent can never approve its own content ([how that works](/docs/explanation/mcp-and-safety/)), and if you turn approval mode on, what it queues waits for you in the app until you release it. Pause stops everything if the news changes an hour before launch. [You're in control](/docs/explanation/youre-in-control/) shows how the pieces fit.
+The assistant drafts and rehearses; you give the order. An agent can never approve its own content ([how that works](/docs/explanation/mcp-and-safety/)), and if you turn approval mode on, what it queues waits for you in the app until you release it. Pause stops everything if the news changes an hour before launch. [You&#39;re in control](/docs/explanation/youre-in-control/) shows how the pieces fit.
 
 You still reply to the conversation yourself. Replies in the first hour are where a launch is won, and they are your voice.
 

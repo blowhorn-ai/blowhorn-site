@@ -1,6 +1,6 @@
 # Blowhorn vs Dripify
 
-> Blowhorn isn't a bot. It's you. Dripify is a capable LinkedIn and email drip campaign tool for sales teams, run from its cloud with a Smart Inbox for replies. If simple, always-on drip sequences are the job, pick Dripify, honestly. Blowhorn is for careful outreach and real-person amplification, from your own browser, on every platform you post on.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Dripify is a capable LinkedIn and email drip campaign tool for sales teams, run from its cloud with a Smart Inbox for replies. If simple, always-on drip sequences are the job, pick Dripify, honestly. Blowhorn is for careful outreach and real-person amplification, from your own browser, on every platform you post on.
 
 ## Choose Dripify if
 
@@ -24,8 +24,8 @@ Dripify pricing as of Oct 2026: Pro $59 and Advanced $79 per user per month, bil
 | | Dripify | Blowhorn |
 | --- | --- | --- |
 | Built for | Outbound prospecting at volume, with drip sequences | Careful outreach plus publishing and amplification |
-| Where it acts | Dripify's cloud, no browser extension required | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
-| IP address each post comes from | A dedicated IP on Dripify's servers | Each computer's own internet connection, so each teammate posts from their own IP address. No proxy to buy or run |
+| Where it acts | Dripify&#39;s cloud, no browser extension required | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| IP address each post comes from | A dedicated IP on Dripify&#39;s servers | Each computer&#39;s own internet connection, so each teammate posts from their own IP address. No proxy to buy or run |
 | Email steps | Yes, in the same sequence | No |
 | LinkedIn outreach | Sequences, messages, follow-ups, InMails | Page invites, connect, accept, withdraw; human-paced with caps |
 | Sequences | Visual drag-and-drop builder with conditional branches; A/B tests on Advanced | Scripted, rehearsable actions with --dry-run; AI drafts wait for your approval |
@@ -35,14 +35,14 @@ Dripify pricing as of Oct 2026: Pro $59 and Advanced $79 per user per month, bil
 | Platforms | LinkedIn (plus email) | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
 | Amplify one post | No pods or post boosting in documented features | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
 | Bought engagement | None sold, no pods | None. Blowhorn sells no followers, likes or reposts |
-| Safety | Cloud, dedicated IP, pacing and daily caps; Dripify itself says no tool can guarantee LinkedIn will never restrict an account | Human-paced with caps, quiet hours and a dry run, built to keep your profile within each platform's limits |
+| Safety | Cloud, dedicated IP, pacing and daily caps; Dripify itself says no tool can guarantee LinkedIn will never restrict an account | Human-paced with caps, quiet hours and a dry run, built to keep your profile within each platform&#39;s limits |
 | Price | Per seat, one LinkedIn account per seat; Pro and Advanced, plus Enterprise on custom quote | Free during early access |
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
-A drip sequence is a script for many strangers. Blowhorn spends its effort on posts that people who know you want to reply to. Platforms are cracking down on bots, and the usual fixes look like bots. Doing it by hand doesn't scale, and likes don't move feeds - replies do.
+A drip sequence is a script for many strangers. Blowhorn spends its effort on posts that people who know you want to reply to. Platforms are cracking down on bots, and the usual fixes look like bots. Doing it by hand doesn&#39;t scale, and likes don&#39;t move feeds - replies do.
 
 ## Frequently Asked Questions {#questions}
 

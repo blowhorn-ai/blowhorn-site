@@ -1,12 +1,12 @@
 # Blowhorn vs Lempod
 
-> Lempod runs LinkedIn engagement pods where members automatically like and comment on each other's posts, with AI-generated comment options. Blowhorn takes a different path: people who know you, in your own words.
+> Lempod runs LinkedIn engagement pods where members automatically like and comment on each other&#39;s posts, with AI-generated comment options. Blowhorn takes a different path: people who know you, in your own words.
 
 ## Choose Lempod if
 
 - You want a predictable bump of early likes and comments on LinkedIn
 - Joining pods by industry or location appeals to you
-- You've weighed LinkedIn's stated policy on pods
+- You&#39;ve weighed LinkedIn&#39;s stated policy on pods
 
 [Lempod](https://lempod.com/)
 
@@ -18,11 +18,11 @@
 
 ## Side by side
 
-Lempod pricing as of Oct 2026: Paid plans; see Lempod's pricing page ([source](https://lempod.com/)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
+Lempod pricing as of Oct 2026: Paid plans; see Lempod&#39;s pricing page ([source](https://lempod.com/)). Blowhorn: free plan available, see [pricing](https://blowhorn.ai/pricing/).
 
 | | Lempod | Blowhorn |
 | --- | --- | --- |
-| How it works | Pod members' accounts automatically like and comment on each other's posts | Profiles in your account (yours, your teammates', your supporters') amplify your post |
+| How it works | Pod members&#39; accounts automatically like and comment on each other&#39;s posts | Profiles in your account (yours, your teammates&#39;, your supporters&#39;) amplify your post |
 | Who engages | Other members of the pod or exchange | People who chose to back you |
 | Comments | AI-generated comments offered | Your words; no AI comment generation |
 | Platforms | LinkedIn | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
@@ -31,9 +31,9 @@ Lempod pricing as of Oct 2026: Paid plans; see Lempod's pricing page ([source](h
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
-A pod trades likes with strangers. LinkedIn calls engagement pods inauthentic and says it limits them. Blowhorn's bet is the opposite of a trade: your colleagues and supporters, people who know your work, joining the conversation because they mean it.
+A pod trades likes with strangers. LinkedIn calls engagement pods inauthentic and says it limits them. Blowhorn&#39;s bet is the opposite of a trade: your colleagues and supporters, people who know your work, joining the conversation because they mean it.
 
 ## Frequently Asked Questions {#questions}
 

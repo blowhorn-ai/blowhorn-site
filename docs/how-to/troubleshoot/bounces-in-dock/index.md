@@ -1,4 +1,4 @@
-# The Blowhorn desktop app bounces in my dock and won't start. Why?
+# The Blowhorn desktop app bounces in my dock and won&#39;t start. Why?
 
 
 > What a bouncing dock icon means, and how to get the app open again without a terminal.

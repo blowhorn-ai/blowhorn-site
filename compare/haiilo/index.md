@@ -1,6 +1,6 @@
 # Blowhorn vs Haiilo
 
-> Blowhorn isn't a bot. It's you. Haiilo is an employee experience platform with advocacy as one module, built for larger, distributed organizations. Blowhorn is for small technical teams who want real people amplifying on developer platforms, free during early access.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Haiilo is an employee experience platform with advocacy as one module, built for larger, distributed organizations. Blowhorn is for small technical teams who want real people amplifying on developer platforms, free during early access.
 
 ## Choose Haiilo if
 
@@ -24,7 +24,7 @@ Haiilo pricing as of Oct 2026: Mixed model: quote-only intranet tiers; advocacy 
 | | Haiilo | Blowhorn |
 | --- | --- | --- |
 | Built for | Enterprise programs | Founders, DevRel and small technical teams |
-| Where it acts | The vendor's cloud; employees connect their accounts | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | The vendor&#39;s cloud; employees connect their accounts | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Content library, approvals, gamification | Yes | Not assessed |
 | Beyond advocacy | Employee app and intranet alongside advocacy | Advocacy amplification only, not an intranet or employee app |
 | Analytics | Dashboards, earned media value, UTM attribution in Scaling | LinkedIn, X, Bluesky and YouTube analytics |
@@ -35,7 +35,7 @@ Haiilo pricing as of Oct 2026: Mixed model: quote-only intranet tiers; advocacy 
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Haiilo is right that employees carry more trust than a brand page. Blowhorn brings that trust to small teams on the platforms technical people use, free during early access, with no tiers.
 

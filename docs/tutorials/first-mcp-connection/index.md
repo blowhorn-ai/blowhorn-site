@@ -1,7 +1,7 @@
 # Connect an assistant and read your queue
 
 
-> Add Blowhorn's hosted MCP server to Claude Desktop and ask it to read your content items.
+> Add Blowhorn&#39;s hosted MCP server to Claude Desktop and ask it to read your content items.
 
 
 In this tutorial you connect Claude Desktop to Blowhorn's hosted MCP

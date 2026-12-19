@@ -1,12 +1,12 @@
 # Queue the week. Walk the floor.
 
-> Queue the pre-event, day-of and follow-up posts once. As long as one of your computers set up for that profile is awake, it covers the schedule while you're at the booth.
+&gt; Queue the pre-event, day-of and follow-up posts once. As long as one of your computers set up for that profile is awake, it covers the schedule while you&#39;re at the booth.
 
 ## Sound familiar?
 
 - **The schedule is in your bag.** The talk post is queued on the laptop you closed when you left for the venue.
 - **Speakers forget to share.** Everyone meant to post. The session started anyway.
-- **A comment is another tab.** Sending a comment or reply means another composer for LinkedIn, X, Reddit, Hacker News, YouTube and more, while you're on the floor.
+- **A comment is another tab.** Sending a comment or reply means another composer for LinkedIn, X, Reddit, Hacker News, YouTube and more, while you&#39;re on the floor.
 
 ## How Blowhorn runs it
 
@@ -17,7 +17,7 @@
 
 ## Or tell your agent
 
-"Queue pre-event, day-of and follow-up posts for the talk, then --dry-run."
+&#34;Queue pre-event, day-of and follow-up posts for the talk, then --dry-run.&#34;
 
 ## Frequently Asked Questions
 

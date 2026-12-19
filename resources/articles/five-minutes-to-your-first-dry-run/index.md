@@ -23,7 +23,7 @@ For Claude Code, one line:
 claude mcp add blowhorn -- ~/.local/bin/blowhorn-mcp
 ```
 
-For [Claude Code](/docs/how-to/set-up/connect-mcp-client/#claude-code), [Claude Desktop](/docs/how-to/set-up/connect-mcp-client/#claude-desktop), [Cursor](/docs/how-to/set-up/connect-mcp-client/#cursor) or [VS Code](/docs/how-to/set-up/connect-mcp-client/#vs-code-with-github-copilot), the same command goes into that app's MCP settings. The [connect guide](/docs/how-to/set-up/connect-mcp-client/) has the exact entry for each, and for other clients. Restart the assistant if it asks you to.
+For [Claude Code](/docs/how-to/set-up/connect-mcp-client/#claude-code), [Claude Desktop](/docs/how-to/set-up/connect-mcp-client/#claude-desktop), [Cursor](/docs/how-to/set-up/connect-mcp-client/#cursor) or [VS Code](/docs/how-to/set-up/connect-mcp-client/#vs-code-with-github-copilot), the same command goes into that app&#39;s MCP settings. The [connect guide](/docs/how-to/set-up/connect-mcp-client/) has the exact entry for each, and for other clients. Restart the assistant if it asks you to.
 
 A note on what is not available yet: running it with `npx`, a hosted server and catalog listings are coming soon. For now, you use the local command.
 
@@ -55,7 +55,7 @@ Now ask for a small post, and ask for the rehearsal in the same breath:
 ```text
 Draft one short post saying I am trying Blowhorn with an assistant, for my
 personal profile, scheduled for tomorrow at 10:00. Do a dry run, show me the
-exact text, profile and time, and wait for me to say "go". Do not confirm yet.
+exact text, profile and time, and wait for me to say &#34;go&#34;. Do not confirm yet.
 ```
 
 Every write comes back as a dry run until the assistant runs it again, confirmed. What you see is the payload as it would be queued. Check the profile, the time and the text. Change anything you dislike by asking for a new dry run.
@@ -68,7 +68,7 @@ When it looks right:
 Go. Confirm it, then list what is queued and when it fires.
 ```
 
-The post is now in your queue for tomorrow. The phrase "wait for me to say go" is what keeps the assistant honest; leave it out and you are relying on the default alone, which is safe but easier to misread.
+The post is now in your queue for tomorrow. The phrase &#34;wait for me to say go&#34; is what keeps the assistant honest; leave it out and you are relying on the default alone, which is safe but easier to misread.
 
 ## If something goes wrong
 

@@ -17,7 +17,7 @@ Hypothesis: the same text pasted into all five reads as an announcement, not a c
 
 ## Give the assistant the tag and the audience
 
-If your assistant is not connected yet, [the first-connection tutorial](/docs/tutorials/first-mcp-connection/) gets you there. Point your assistant at the tag and the changelog, name the profile (your project profile for the project's voice, your personal profile for your own), and say who reads each place. Ask for five different drafts, not five variations of one.
+If your assistant is not connected yet, [the first-connection tutorial](/docs/tutorials/first-mcp-connection/) gets you there. Point your assistant at the tag and the changelog, name the profile (your project profile for the project&#39;s voice, your personal profile for your own), and say who reads each place. Ask for five different drafts, not five variations of one.
 
 Begin with a read-only check:
 
@@ -32,9 +32,9 @@ Then the drafts as a rehearsal:
 Write release notes for v2.4 from CHANGELOG.md for Hacker News, GitHub, Reddit,
 Slack and Bluesky on my project profile. Write each one for its place: GitHub
 groups changes with breaking changes first; Hacker News is a plain title and a
-first comment on the design trade-off; Reddit follows the community's rules;
+first comment on the design trade-off; Reddit follows the community&#39;s rules;
 Slack is two lines and a link; Bluesky is one change and a link. Do a dry run,
-show me each one in full, and wait for me to say "go". Do not confirm yet.
+show me each one in full, and wait for me to say &#34;go&#34;. Do not confirm yet.
 ```
 
 ## Preview each one, Hacker News most of all
@@ -42,7 +42,7 @@ show me each one in full, and wait for me to say "go". Do not confirm yet.
 Read every dry run as the reader of that place would. Check:
 
 - Does the Hacker News title say what the thing is, with nothing promotional in it?
-- Does the Reddit draft break the community's self-promotion rule?
+- Does the Reddit draft break the community&#39;s self-promotion rule?
 - Are the links the release page and not the repository root?
 - Is the GitHub text accurate about breaking changes? Contributors act on it.
 - Is each post going out from the right profile?

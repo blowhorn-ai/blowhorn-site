@@ -1,6 +1,6 @@
 # Space the queue, not the burst
 
-If a troop's posts all land inside a few minutes, widen the spacing before you touch anything else. Bursts are the pattern platforms notice, and spacing is the one setting that fixes the shape of a whole run.
+If a troop&#39;s posts all land inside a few minutes, widen the spacing before you touch anything else. Bursts are the pattern platforms notice, and spacing is the one setting that fixes the shape of a whole run.
 
 
 When a run looks spammy, the content is usually innocent and the shape is guilty: ten reasonable posts inside four minutes read as one script, not ten thoughts. Before rewriting anything, widen the gap between posts in the troop and vary it, so the run lands over an hour instead of a moment.

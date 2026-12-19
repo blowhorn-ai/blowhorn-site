@@ -1,6 +1,6 @@
 # Your release deserves more than a post and a prayer.
 
-> Publish and amplify project milestones across project and maintainer profiles on GitHub, Slack, Hacker News, Reddit, LinkedIn, X, Bluesky, YouTube and more, from one queue.
+&gt; Publish and amplify project milestones across project and maintainer profiles on GitHub, Slack, Hacker News, Reddit, LinkedIn, X, Bluesky, YouTube and more, from one queue.
 
 ## Sound familiar?
 
@@ -19,7 +19,7 @@
 
 Your assistant can turn a tagged release into notes for Hacker News, GitHub, Reddit, Slack and Bluesky. Blowhorn desktop 1.61.0 installs the blowhorn-mcp command in ~/.local/bin, so Claude Code, Claude Desktop, Cursor or VS Code can drive Blowhorn on your own computer. Every write is a dry run until you confirm.
 
-"Write the release notes for v2.4 from the changelog for Hacker News, GitHub, Reddit, Slack and Bluesky on my project profile. Do a dry run, show me each one, wait for me to say "go", then confirm and report what was sent."
+&#34;Write the release notes for v2.4 from the changelog for Hacker News, GitHub, Reddit, Slack and Bluesky on my project profile. Do a dry run, show me each one, wait for me to say &#34;go&#34;, then confirm and report what was sent.&#34;
 
 - [Blowhorn MCP server](https://blowhorn.ai/ai/mcp/)
 - [Connect an assistant](https://blowhorn.ai/docs/how-to/set-up/connect-mcp-client/)

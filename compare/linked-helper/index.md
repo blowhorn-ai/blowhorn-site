@@ -1,6 +1,6 @@
 # Blowhorn vs Linked Helper
 
-> Blowhorn isn't a bot. It's you. Linked Helper wins at deep, desktop LinkedIn prospecting, so if LinkedIn is the whole job and you like its depth, pick it. Blowhorn is for careful outreach and posts that earn real replies, across many platforms, from a fleet of your computers.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Linked Helper wins at deep, desktop LinkedIn prospecting, so if LinkedIn is the whole job and you like its depth, pick it. Blowhorn is for careful outreach and posts that earn real replies, across many platforms, from a fleet of your computers.
 
 ## Choose Linked Helper if
 
@@ -25,8 +25,8 @@ Linked Helper pricing as of Oct 2026: Standard from $15 per license per month, l
 | | Linked Helper | Blowhorn |
 | --- | --- | --- |
 | Built for | Outbound prospecting at volume | Careful outreach plus publishing and amplification |
-| Where it acts | A desktop app on your computer, or on a server you control for round-the-clock runs | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
-| Many computers on one queue | One license per LinkedIn account; the local version moves work between computers by hand | As many computers as you like on one queue, coordinated so the same post isn't sent from two computers |
+| Where it acts | A desktop app on your computer, or on a server you control for round-the-clock runs | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Many computers on one queue | One license per LinkedIn account; the local version moves work between computers by hand | As many computers as you like on one queue, coordinated so the same post isn&#39;t sent from two computers |
 | LinkedIn outreach | 30-plus actions: sequences, messages, follow-ups, endorsements, visits, data export | Page invites, connect, accept, withdraw; human-paced with caps |
 | Platforms | LinkedIn, including Sales Navigator, Recruiter and Talent | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack, YouTube and more |
 | Amplify one post | No | Sound wave: one scheduled message, amplified by every profile in your account, including profiles teammates and supporters add |
@@ -35,7 +35,7 @@ Linked Helper pricing as of Oct 2026: Standard from $15 per license per month, l
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
 Automating more invites and visits gets more numbers. Blowhorn caps itself and spends the effort on posts real people want to answer.
 

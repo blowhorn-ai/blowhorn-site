@@ -1,6 +1,6 @@
 # Use cases
 
-> A launch, a release, a conference, a LinkedIn list, a team, an agent that drafts: one queue, posted as you.
+&gt; A launch, a release, a conference, a LinkedIn list, a team, an agent that drafts: one queue, posted as you.
 
 - [Launch day: Make the first hour count.](https://blowhorn.ai/use-cases/launch-day/)
 - [Open source release: Ship the tag. Tell every channel, as you.](https://blowhorn.ai/use-cases/open-source-release/)

@@ -1,6 +1,6 @@
 # Beyond the API
 
-> Platform APIs keep some actions for approved partners. Blowhorn works the way you do, so it isn't limited to what those APIs expose.
+> Platform APIs keep some actions for approved partners. Blowhorn works the way you do, so it isn&#39;t limited to what those APIs expose.
 
 - Category: Features
 - Duration: 0:24

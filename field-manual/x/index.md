@@ -1,6 +1,6 @@
 # X: the feed that published its battle plans
 
-> Most generals hide their maps. X put its ranking code on GitHub. The Major read every line so you don't have to.
+> Most generals hide their maps. X put its ranking code on GitHub. The Major read every line so you don&#39;t have to.
 
 
 ## Roll call of the fallen

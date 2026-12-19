@@ -1,7 +1,7 @@
 # Turn on Bluesky
 
 
-> Switch a profile's Bluesky on from the Google Chrome sign-in you already have, with nothing to copy or paste.
+> Switch a profile&#39;s Bluesky on from the Google Chrome sign-in you already have, with nothing to copy or paste.
 
 
 Bluesky needs an app password before Blowhorn can act there. You can have

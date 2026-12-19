@@ -1,7 +1,7 @@
 # Change how the app looks
 
 
-> Pick the app's theme, make the side rail and the + button solid or tinted glass, choose whether the desktop shows through, and see how times follow your Mac's clock.
+> Pick the app&#39;s theme, make the side rail and the &#43; button solid or tinted glass, choose whether the desktop shows through, and see how times follow your Mac&#39;s clock.
 
 
 

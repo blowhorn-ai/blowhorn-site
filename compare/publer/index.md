@@ -1,6 +1,6 @@
 # Blowhorn vs Publer
 
-> Blowhorn isn't a bot. It's you. Publer wins on budget scheduling, recycling and bulk posting across 13 platforms. Blowhorn is for real-person amplification on the platforms where developers talk.
+> Blowhorn isn&#39;t a bot. It&#39;s you. Publer wins on budget scheduling, recycling and bulk posting across 13 platforms. Blowhorn is for real-person amplification on the platforms where developers talk.
 
 ## Choose Publer if
 
@@ -14,7 +14,7 @@
 
 - One post should be lifted by many real profiles, not recycled
 - Hacker News, Reddit, GitHub and Slack message surfaces are where your audience is
-- Your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more; after YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API (Posts-tab posts stay in the browser). GitHub, Bluesky and Slack use their APIs.
+- Your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more; after YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API (Posts-tab posts stay in the browser). GitHub, Bluesky and Slack use their APIs.
 
 ## Side by side
 
@@ -22,7 +22,7 @@ Publer pricing as of Oct 2026: Free plan for 3 accounts (X needs a paid plan); p
 
 | | Publer | Blowhorn |
 | --- | --- | --- |
-| Where it acts | Publer's cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube's official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
+| Where it acts | Publer&#39;s cloud | Your computers: your own signed-in browser, through the extension, for LinkedIn, X, Reddit, Hacker News, YouTube and more. After YouTube Data API consent, uploads, comments, replies and likes go through YouTube&#39;s official API; Posts-tab posts stay in the browser. GitHub, Bluesky and Slack use their APIs. |
 | Platforms | 13 incl. Instagram, TikTok, Telegram, WordPress, LinkedIn, X, Bluesky | LinkedIn, X, Reddit, Hacker News, GitHub, Bluesky, Slack message via API, YouTube and more |
 | Recycling and bulk scheduling | Yes, including bulk scheduling and recycling on Business | Schedules |
 | Replies and inbox | No unified inbox; replies in native apps | No unified inbox claimed. Blowhorn amplifies; it does not run a care desk |
@@ -34,9 +34,9 @@ Publer pricing as of Oct 2026: Free plan for 3 accounts (X needs a paid plan); p
 
 ## Strong signal, not bought numbers
 
-Blowhorn doesn't sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
+Blowhorn doesn&#39;t sell followers, likes or repost packages, and it never will. A like from someone paid to click is weak signal: it moves a number and nothing else. Strong signal is a reply, a question, a repost with a real take from someone who knows your work, a thread that turns into a discussion. Blowhorn exists to get your message in front of the people who would answer it, through the profiles of real people who chose to back you.
 
-Recycling evergreen posts keeps a feed alive. It doesn't start a discussion. Blowhorn spends its effort on posts that matter, where a real reply matters more than a recycled post.
+Recycling evergreen posts keeps a feed alive. It doesn&#39;t start a discussion. Blowhorn spends its effort on posts that matter, where a real reply matters more than a recycled post.
 
 ## Frequently Asked Questions {#questions}
 
