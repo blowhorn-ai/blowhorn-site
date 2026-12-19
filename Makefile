@@ -96,7 +96,15 @@ include .github/build/Makefile.show-help.mk
 #   test-internal-worker
 #                      Unit tests for the internal Worker's Access token check.
 #   test-scripts       Unit tests for the check scripts in .github/scripts/: test-scripts-site
-#                      (site.yml) then test-scripts-workflows (workflow-checks.yml).
+#                      (site.yml), then test-scripts-workflows and test-cloud-auth-smoke
+#                      (workflow-checks.yml).
+#   test-cloud-auth-smoke
+#                      cargo fmt --check, clippy with -D warnings and the unit tests of
+#                      the Cloud auth smoke driver (a Rust crate). Outside CI it is
+#                      skipped with a note when cargo is missing.
+#   cloud-auth-smoke-build
+#                      Release build of the Cloud auth smoke driver, before any
+#                      cloud-auth-smoke.yml step that gets the smoke secrets.
 #   workflow-check     actionlint on this repository's workflows.
 #   pr-guards          Docs-sync pairing and em dash guard for pull requests
 #                      (pr-guards.yml).
@@ -547,8 +555,8 @@ test-scripts-workflows:
 test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
-## Every check-script test: test-scripts-site, then test-scripts-workflows.
-test-scripts: test-scripts-site test-scripts-workflows
+## Every check-script test: test-scripts-site, then test-scripts-workflows and the Cloud auth smoke driver's checks.
+test-scripts: test-scripts-site test-scripts-workflows test-cloud-auth-smoke
 
 ## Mark a Copilot draft PR ready and approve pending runs for its current head. Requires GH_TOKEN, GITHUB_REPOSITORY and PR_NUMBER.
 copilot-pr-handle:
@@ -621,21 +629,43 @@ dmg-check:
 cloud-auth-smoke-mount:
 	.github/scripts/cloud-auth-smoke/mount.sh
 
+## The Cloud auth smoke driver: a Rust crate whose rust-toolchain.toml pins its toolchain, so cargo runs from its folder.
+CLOUD_AUTH_SMOKE_DIR = .github/scripts/cloud-auth-smoke
+## The release binary cloud-auth-smoke-build makes, relative to CLOUD_AUTH_SMOKE_DIR.
+CLOUD_AUTH_SMOKE_BIN = target/release/cloud-auth-smoke
+
+## Build the Cloud auth smoke driver. cloud-auth-smoke.yml runs it before any step that gets the smoke secrets.
+cloud-auth-smoke-build:
+	cd $(CLOUD_AUTH_SMOKE_DIR) && cargo build --release --locked
+
+## Format check, clippy and unit tests for the Cloud auth smoke driver (no network, no secrets). What workflow-checks.yml runs.
+test-cloud-auth-smoke:
+	@if ! command -v cargo >/dev/null 2>&1; then \
+	  if [ -n "$(CI)" ]; then echo "test-cloud-auth-smoke: cargo is not on PATH" >&2; exit 1; fi; \
+	  echo "skip test-cloud-auth-smoke: cargo is not on PATH (workflow-checks.yml runs it)"; exit 0; \
+	fi; \
+	cd $(CLOUD_AUTH_SMOKE_DIR) && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
+
 ## The last release before the cloud.blowhorn.ai default and the sign-out revoke fix:
 ## up to it, those two checks warn instead of failing.
 CLOUD_FIXES_AFTER ?= 1.24.0
 CLOUD_URL ?= https://cloud.blowhorn.ai
 
-## Sign in to Blowhorn Cloud with a release's bundled CLI: make cloud-auth-smoke CHECK=signin|signup|default ENGINE=<.../Contents/Resources/engine>
+## Sign in to Blowhorn Cloud with a release's bundled CLI, played by the Rust driver in CLOUD_AUTH_SMOKE_DIR:
+## make cloud-auth-smoke CHECK=signin|signup|default ENGINE=<.../Contents/Resources/engine>
+## It runs the prebuilt binary and never cargo, which keeps builds out of the steps that get the smoke secrets.
 cloud-auth-smoke:
 	@test -n "$(ENGINE)" || (echo "usage: make cloud-auth-smoke CHECK=signin|signup|default ENGINE=<Blowhorn.app/Contents/Resources/engine>"; exit 1)
-	@predates=0; if [ -n "$(BLOWHORN_VERSION)" ] && \
+	@engine="$$(cd "$(ENGINE)" && pwd)" || exit 1; \
+	predates=0; if [ -n "$(BLOWHORN_VERSION)" ] && \
 	  [ "$$(printf '%s\n%s\n' "$(BLOWHORN_VERSION)" "$(CLOUD_FIXES_AFTER)" | sort -V | tail -1)" = "$(CLOUD_FIXES_AFTER)" ]; then predates=1; fi; \
+	cd $(CLOUD_AUTH_SMOKE_DIR) || exit 1; \
+	test -x $(CLOUD_AUTH_SMOKE_BIN) || { echo "cloud-auth-smoke: no driver at $(CLOUD_AUTH_SMOKE_DIR)/$(CLOUD_AUTH_SMOKE_BIN); run make cloud-auth-smoke-build first" >&2; exit 1; }; \
 	if [ "$(CHECK)" = default ] && [ $$predates = 1 ]; then \
-	  "$(ENGINE)/bin/python" .github/scripts/cloud-auth-smoke/drive.py default --engine "$(ENGINE)" --cloud "$(CLOUD_URL)" || \
+	  ./$(CLOUD_AUTH_SMOKE_BIN) default --engine "$$engine" --cloud "$(CLOUD_URL)" || \
 	  echo "::warning::Blowhorn $(BLOWHORN_VERSION) predates the cloud.blowhorn.ai default; this check fails from the next release"; \
 	else \
-	  BLOWHORN_PREDATES_CLOUD_FIXES=$$predates "$(ENGINE)/bin/python" .github/scripts/cloud-auth-smoke/drive.py $(CHECK) --engine "$(ENGINE)" --cloud "$(CLOUD_URL)" $(if $(SIGNUP_TAG),--signup-tag $(SIGNUP_TAG)); \
+	  BLOWHORN_PREDATES_CLOUD_FIXES=$$predates ./$(CLOUD_AUTH_SMOKE_BIN) $(CHECK) --engine "$$engine" --cloud "$(CLOUD_URL)" $(if $(SIGNUP_TAG),--signup-tag $(SIGNUP_TAG)); \
 	fi
 
 ## Run the private product repository's CI on a checkout of it, printing only step results,
@@ -847,6 +877,8 @@ clean:
 	dmg-check \
 	cloud-auth-smoke \
 	cloud-auth-smoke-mount \
+	cloud-auth-smoke-build \
+	test-cloud-auth-smoke \
 	product-ci \
 	product-ci-log \
 	build-dmg-encrypt-log \
