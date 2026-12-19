@@ -5,13 +5,17 @@ runs only on the Windows runner (windows-product-ci.yml's update-lab job)."""
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
+import socket
 import sys
 import tempfile
 import unittest
 import urllib.error
 import urllib.request
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest import mock
 
@@ -65,10 +69,23 @@ class FeedTest(unittest.TestCase):
         for url, body in ((served["url"], b"MZ new installer"), (served["previous"]["url"], b"MZ the running version's installer")):
             with urllib.request.urlopen(url) as answer:
                 self.assertEqual(answer.read(), body)
-        self.assertEqual(feed.served, {self.offered.name: 1, self.previous.name: 1})
+        expected = {role: (True, True, "sent") for role in update_lab.TRANSFER_ROLES}
+        self.assertTrue(update_lab.wait_for(lambda: feed.transfer_results() == expected, 2, step=0.01))
         with self.assertRaises(urllib.error.HTTPError) as refused:
             urllib.request.urlopen(f"{feed.base}/files/other.exe")
         self.assertEqual(refused.exception.code, 404)
+
+
+    def test_an_incomplete_fixture_send_is_not_a_completed_transfer(self):
+        feed = update_lab.Feed()
+        self.addCleanup(feed.stop)
+        feed.offer(self.offered, "3.0.30", self.previous, "3.0.29")
+        self.offered.write_bytes(b"")
+        with urllib.request.urlopen(feed.document["url"]) as response:
+            with self.assertRaises(IncompleteRead):
+                response.read()
+        expected = {"offered": (True, False, "fixture-short-read"), "rollback": (False, False, "not-requested")}
+        self.assertTrue(update_lab.wait_for(lambda: feed.transfer_results() == expected, 2, step=0.01))
 
 
 class FrameTest(unittest.TestCase):
@@ -88,6 +105,73 @@ class FrameTest(unittest.TestCase):
         frame = update_lab.encode_frame(b"x" * 300, mask=b"\0\0\0\0")
         self.assertEqual(frame[1], 0x80 | 126)
         self.assertEqual(update_lab.decode_frame(frame)[2], b"x" * 300)
+
+
+class DevToolsOutcomeTest(unittest.TestCase):
+    def evaluate(self, frame):
+        local, server = socket.socketpair()
+        with local, server:
+            page = update_lab.DevTools.__new__(update_lab.DevTools)
+            page.sock, page.next_id, page.buffer = local, 0, b""
+            if frame is not None:
+                server.sendall(frame)
+            return page.evaluate_result("1", timeout=0.1)
+
+    def test_a_timeout_is_not_a_closed_connection_or_a_reply(self):
+        self.assertEqual(self.evaluate(None), ("timeout", None))
+        self.assertEqual(self.evaluate(b"\x88\x00"), ("connection-closed", None))
+        for answer, expected in (
+            ({"id": 1, "result": {"result": {"value": 1}}}, ("reply", 1)),
+            ({"id": 1, "result": {"exceptionDetails": {"text": "not for logs"}}}, ("script-error", None)),
+            ({"id": 1, "error": {"message": "not for logs"}}, ("protocol-error", None)),
+        ):
+            data = json.dumps(answer).encode()
+            with self.subTest(answer=expected[0]):
+                self.assertEqual(self.evaluate(bytes([0x81, len(data)]) + data), expected)
+
+
+class HandoffTest(unittest.TestCase):
+    def ask(self, outcome, transfers, exit_code=None):
+        app = mock.Mock()
+        app.poll.return_value = exit_code
+        page = mock.Mock()
+        page.evaluate_result.side_effect = [
+            ("reply", {"current": "3.0.29", "latest": "3.0.30", "available": True}), outcome,
+        ]
+        feed = mock.Mock()
+        feed.transfer_results.return_value = transfers
+        log = io.StringIO()
+        with mock.patch.object(update_lab, "launch", return_value=app), mock.patch.object(
+            update_lab, "page_with_bridge", side_effect=[page, None]
+        ), contextlib.redirect_stdout(log):
+            accepted = update_lab.ask_for_update(None, feed, 1, "3.0.29", "3.0.30")
+        return accepted, log.getvalue()
+
+    def test_does_not_count_a_missing_reply_as_a_handoff(self):
+        accepted, log = self.ask(("timeout", None), {
+            "offered": (True, False, "send-timeout"), "rollback": (False, False, "not-requested"),
+        })
+        self.assertFalse(accepted)
+        self.assertIn("offered installer request reached the feed: ok", log)
+        self.assertIn("sent the complete offered installer: failed (send-timeout)", log)
+        self.assertIn("rollback installer request reached the feed: failed", log)
+        self.assertIn("acknowledged the installer handoff: failed (timeout)", log)
+        self.assertIn("exited cleanly: failed (still-running)", log)
+
+    def test_an_app_that_closes_before_reply_needs_both_sends_and_clean_exit(self):
+        both = {role: (True, True, "sent") for role in update_lab.TRANSFER_ROLES}
+        for outcome, code, transfers, expected in (
+            ("connection-closed", 0, both, True),
+            ("connection-closed", None, both, False),
+            ("connection-closed", 1, both, False),
+            ("timeout", 0, both, False),
+            ("connection-closed", 0, {**both, "rollback": (False, False, "not-requested")}, False),
+        ):
+            with self.subTest(outcome=outcome, code=code, expected=expected):
+                accepted, log = self.ask((outcome, None), transfers, code)
+                self.assertEqual(accepted, expected)
+                self.assertNotIn("acknowledged the installer handoff: ok", log)
+        self.assertTrue(self.ask(("reply", {"ok": True, "relaunching": True}), both, 0)[0])
 
 
 class RefusalTest(unittest.TestCase):
