@@ -42,6 +42,7 @@ from timed_run import run_logged  # noqa: E402
 PACKAGE_PART = HERE / "package_part.mjs"
 # The product's lab-only build switch: an app built with it set never writes its healthy start (BLOW-629's change).
 NEVER_HEALTHY_ENV = "BLOWHORN_LAB_NEVER_HEALTHY"
+UPDATE_LAB_ENV = "BLOWHORN_WINDOWS_UPDATE_LAB"
 SIGNING_ENV = ("CSC_LINK", "CSC_KEY_PASSWORD", "WIN_CSC_LINK", "WIN_CSC_KEY_PASSWORD")
 SUBJECT = "CN=Blowhorn Update Lab"
 PREFIX = "update-lab-build"
@@ -119,7 +120,8 @@ def step(cmd: list[str], label: str, desktop: Path, log: Path, minutes: float, e
 def build(desktop: Path, out: Path, logs: Path, temp: Path, env: dict) -> list[str]:
     versions = lab_versions((desktop / "package.json").read_text(encoding="utf-8"))
     say(f"versions: {' '.join(versions)}")
-    base = without_signing(env)
+    base = dict(without_signing(env), **{UPDATE_LAB_ENV: "1"})
+    base.pop(NEVER_HEALTHY_ENV, None)
     node = shutil.which("node") or "node"
     pnpm = shutil.which("pnpm") or "pnpm"
     step([node, str(PACKAGE_PART), "build"], "the engine and the app", desktop, logs / "build.log", 40, base)

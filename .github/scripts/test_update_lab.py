@@ -13,6 +13,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "build-windows"))
@@ -45,6 +46,13 @@ class FeedTest(unittest.TestCase):
                 "size": 34,
             },
         )
+
+    def test_the_manifest_matches_the_desktop_contract_fixture(self):
+        self.offered.write_bytes(b"lab installer 3.0.30")
+        self.previous.write_bytes(b"lab installer 3.0.29")
+        expected = json.loads((HERE / "fixtures" / "windows-update-lab-feed.json").read_text())
+        actual = update_lab.manifest("http://127.0.0.1:32123", self.offered, "3.0.30", self.previous, "3.0.29")
+        self.assertEqual(actual, expected)
 
     def test_the_feed_serves_its_manifest_and_both_installers_on_loopback_and_counts_them(self):
         feed = update_lab.Feed()
@@ -131,6 +139,54 @@ class VersionsTest(unittest.TestCase):
     def test_the_build_part_never_holds_a_certificate(self):
         env = {"PATH": "p", "CSC_LINK": "x", "CSC_KEY_PASSWORD": "y", "WIN_CSC_LINK": "z", "WIN_CSC_KEY_PASSWORD": "w"}
         self.assertEqual(update_lab_build.without_signing(env), {"PATH": "p"})
+
+
+class BuildEnvTest(unittest.TestCase):
+    """build() with its process runner and signer faked at the boundary: the env each build step is handed."""
+
+    def run_build(self, inherited, never_healthy_changes_app=True):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        desktop = root / "desktop"
+        (desktop / "out").mkdir(parents=True)
+        (desktop / "package.json").write_text(json.dumps({"version": "3.0.29"}))
+        calls = []
+
+        def fake_run_logged(cmd, *, label, log, timeout_s, cwd, env, prefix):
+            calls.append((label, dict(env)))
+            if env.get("BLOWHORN_LAB_NEVER_HEALTHY") == "1" and never_healthy_changes_app:
+                (desktop / "out" / "main.js").write_text("never healthy")
+            if label.endswith("installer"):
+                release = desktop / "release"
+                release.mkdir(exist_ok=True)
+                (release / f"Blowhorn-{env['BUILD_VERSION']}-x64-setup.exe").write_bytes(b"MZ")
+            return 0, "", ""
+
+        with mock.patch.object(update_lab_build, "run_logged", fake_run_logged), mock.patch.object(
+            update_lab_build, "make_certificate", return_value="A" * 40
+        ), mock.patch.object(update_lab_build, "signer_of", return_value="A" * 40):
+            update_lab_build.build(desktop, root / "installers", root / "logs", root / "temp", inherited)
+        return calls
+
+    def test_every_step_sets_the_lab_flag_and_only_the_c_app_build_sets_never_healthy(self):
+        calls = self.run_build({"BLOWHORN_LAB_NEVER_HEALTHY": "1", "PATH": "x"})
+        self.assertTrue(calls)
+        for label, env in calls:
+            self.assertEqual(env["BLOWHORN_WINDOWS_UPDATE_LAB"], "1", label)
+        never_healthy = [label for label, env in calls if env.get("BLOWHORN_LAB_NEVER_HEALTHY") == "1"]
+        self.assertEqual(never_healthy, ["the never-healthy app", "the 3.0.31 installer"])
+
+    def test_signing_secrets_reach_only_the_installer_steps(self):
+        calls = self.run_build({"CSC_LINK": "inherited", "WIN_CSC_KEY_PASSWORD": "inherited"})
+        for label, env in calls:
+            signed = "CSC_LINK" in env
+            self.assertEqual(signed, label.endswith("installer"), label)
+            self.assertNotIn("WIN_CSC_KEY_PASSWORD", env, label)
+
+    def test_a_never_healthy_rebuild_that_changes_nothing_stops_the_lab(self):
+        with self.assertRaisesRegex(update_lab_build.BuildError, "no such switch"):
+            self.run_build({}, never_healthy_changes_app=False)
 
 
 if __name__ == "__main__":
