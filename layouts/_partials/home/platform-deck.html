@@ -1,0 +1,75 @@
+{{- /* The platform deck on the home page (blowhorn-site #1171): one card per
+  supported platform that has a data/platforms/<id>.yaml, in
+  data/integrations.json order. Each card carries the platform's logo, how
+  Blowhorn connects (the integration's viaLabel) and its full activity list,
+  grouped and colored by the action groups in data/actions.json, so the
+  group name sits beside its color and no separate legend is needed.
+
+  Layout is decided by CSS at first paint, never by the script, so the deck
+  mounts with no layout shift (assets/css/home-signal.css, Platform deck):
+  - With motion, a coverflow fan: the focused card in the middle, its
+    neighbors beside it showing their logos. Each card's place is its
+    data-o offset from the focused card (0 is focused, -1 and 1 beside it,
+    beyond 2 out of view); the server renders LinkedIn in focus and
+    assets/js/platform-deck.js only moves the offsets. It browses by
+    autoplay, drag, a click on a side card, the arrow keys and the buttons,
+    and autoplay stops on the first interaction.
+    The server renders every card readable and reachable; the script hides
+    the side cards from assistive tech and the tab order (aria-hidden,
+    tabindex -1 on their links) only once it runs, so the static grid
+    below never carries those attributes.
+  - Under prefers-reduced-motion, or with scripting off, a static grid of
+    every card, fully readable, with no controls. */ -}}
+{{- $platforms := slice -}}
+{{- range hugo.Data.integrations.platforms -}}
+  {{- $p := . -}}
+  {{- with index hugo.Data.platforms .id }}{{ $platforms = $platforms | append (dict "yaml" . "via" $p.viaLabel "posts" $p.posts) }}{{ end -}}
+{{- end -}}
+{{- $vocab := dict -}}
+{{- range hugo.Data.actions.actions }}{{ $vocab = merge $vocab (dict .id .) }}{{ end -}}
+{{- $n := len $platforms -}}
+{{- $half := div $n 2 -}}
+<section class="plat-deck" data-plat-deck aria-roledescription="carousel" aria-label="Supported platforms and their actions">
+  <div class="plat-deck-stage" data-plat-deck-stage>
+    <div class="plat-deck-track">
+      {{- range $i, $entry := $platforms }}
+      {{- $p := $entry.yaml -}}
+      {{- /* Offset from the first card, wrapped into -half..half-1 so the
+        deck loops: with eight cards, LinkedIn is 0, X is 1 and YouTube,
+        the last card, is -1. */ -}}
+      {{- $o := sub (mod (add $i $half) $n) $half -}}
+      <div class="plat-deck-card" role="group" data-plat-deck-card data-plat="{{ $p.key }}" data-o="{{ $o }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $n }}: {{ $p.name }}">
+        <article class="plat-deck-face">
+          <header class="plat-deck-head">
+            <span class="logo-tile"><img src="{{ $p.logo | relURL }}" alt="" width="26" height="26" draggable="false"></span>
+            <div class="plat-deck-title">
+              <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}">{{ $p.name }}</a></h3>
+              <p class="plat-deck-via">{{ $entry.via }}{{ if not $entry.posts }} · no posting{{ end }}</p>
+            </div>
+          </header>
+          <dl class="plat-deck-groups">
+            {{- range $g := hugo.Data.actions.groups }}
+            {{- $names := slice -}}
+            {{- range $p.actions }}{{ $a := index $vocab .id }}{{ if eq $a.group $g.id }}{{ $names = $names | append $a.name }}{{ end }}{{ end -}}
+            {{- with $names }}
+            <div class="plat-deck-group">
+              <dt>{{ $g.name }}</dt>
+              <dd>
+                {{- range . }}<span class="plat-chip plat-chip-{{ $g.id }}">{{ . }}</span>{{ end -}}
+              </dd>
+            </div>
+            {{- end }}
+            {{- end }}
+          </dl>
+        </article>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="plat-deck-ctl">
+    <button type="button" class="constellation-pause plat-deck-btn" data-plat-deck-prev aria-label="Previous platform"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15,5 8,12 15,19"/></svg></button>
+    <button type="button" class="constellation-pause plat-deck-btn" data-plat-deck-pause aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+    <button type="button" class="constellation-pause plat-deck-btn" data-plat-deck-next aria-label="Next platform"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9,5 16,12 9,19"/></svg></button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-plat-deck-status></p>
+</section>

@@ -1,13 +1,12 @@
-{{- /* Signal platforms section on the home page: the headline, the platforms
-  clip and one link to /integrations/. The interactive map (by type, by role,
+{{- /* Signal platforms section on the home page: the headline, the platform
+  deck and one link to /integrations/. The interactive map (by type, by role,
   constellation, by action) lives on /integrations/ now
   (integrations/platform-views.html), so the home page stays light.
 
-  Per-platform activity highlight: data-plat-highlight on the clip figure
-  marks the strip (home/plat-highlight.html) that colours each featured
-  platform's actions by group, synced to the clip by platforms-clip.js.
-  The clip is a pre-rendered video, so the strip is the overlay: it reads
-  actions from data/platforms/<id>.yaml and needs no re-edit of the film. */ -}}
+  The platform deck (home/platform-deck.html, #1171) is the one browsable
+  component for the integrations story: each card shows a platform's logo,
+  how Blowhorn connects and its full activity list, colored by action
+  group, so the section needs no separate legend or list. */ -}}
 {{- $data := hugo.Data.integrations -}}
 {{- $counts := partial "platform-counts.html" . -}}
       <section id="platforms" class="section platforms-signal" aria-labelledby="platforms-title">
@@ -17,7 +16,7 @@
             <h2 id="platforms-title" class="display">{{ $data.headline }}</h2>
             <p class="body-lg muted">{{ $data.lede }}</p>
           </div>
-          {{- with $data.clip }}{{ partial "home/platforms-clip.html" . }}{{ end }}
+          {{- partial "home/platform-deck.html" . }}
           <p class="plat-count caption muted"><span data-count-activities>{{ $counts.activities }}</span> actions across more platforms than any screen can show.</p>
           <p class="section-body plat-catalog"><a class="button button-secondary" href="{{ (strings.TrimPrefix "/" $data.catalogPath) | relURL }}">See every integration</a>{{ with $data.matrix }} <a class="button button-secondary" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a>{{ end }}</p>
         </div>
