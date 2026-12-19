@@ -85,7 +85,8 @@ deleted after 90 days. The cron trigger (every 15 minutes) enforces it:
 each run deletes signups whose `unsubscribed_at` is at or before 90 days
 ago, alongside the rate-limit prune and the support-forward retry. Each
 prune runs on its own, so one failure never skips the other, and active
-rows are never pruned.
+rows are never pruned. The unsubscribe prune uses a partial SQLite index
+on `unsubscribed_at`; active rows are not in the index.
 
 **Release dependency:** the Cloud email route must be live, the templates
 stored there, and a token minted and set as `CLOUD_EMAIL_TOKEN`. Until then
