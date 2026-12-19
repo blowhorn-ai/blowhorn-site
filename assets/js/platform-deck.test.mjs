@@ -64,6 +64,12 @@ function loadPage({ reduce = false } = {}) {
 
   const timers = [];
   let observer = null;
+  // The prefers-reduced-motion query, which can change while the page is open.
+  const motionQuery = {
+    matches: reduce,
+    listeners: [],
+    addEventListener(type, fn) { if (type === "change") this.listeners.push(fn); },
+  };
   const docListeners = {};
   const context = {
     document: {
@@ -72,7 +78,7 @@ function loadPage({ reduce = false } = {}) {
       addEventListener(type, fn) { (docListeners[type] = docListeners[type] || []).push(fn); },
     },
     window: {
-      matchMedia: () => ({ matches: reduce }),
+      matchMedia: () => motionQuery,
       IntersectionObserver: true,
     },
     IntersectionObserver: class {
@@ -94,6 +100,10 @@ function loadPage({ reduce = false } = {}) {
     pendingTimers: () => timers.filter(Boolean).length,
     runTimers() { const due = timers.splice(0).filter(Boolean); due.forEach((fn) => fn()); },
     scrollIntoView() { observer.cb([{ isIntersecting: true, intersectionRatio: 0.6 }]); },
+    setReducedMotion(on) {
+      motionQuery.matches = on;
+      motionQuery.listeners.forEach((fn) => fn({ matches: on }));
+    },
   };
 }
 
@@ -193,4 +203,82 @@ test("a click on a side card brings it to focus; a drag moves by whole cards", (
   page.stage.fire("pointerup", { pointerId: 1 });
   assert.equal(page.focused(), 3);
   assert.equal(page.stage.style.props["--deck-drag"], undefined);
+});
+
+test("Pause motion pressed from outside the deck stays paused when the pointer leaves", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  assert.equal(page.pendingTimers(), 1);
+  // A mouse press on the button: the pointer enters the deck, the button
+  // takes focus, then the click lands.
+  page.deck.fire("pointerenter", { pointerType: "mouse" });
+  page.deck.fire("focusin", { target: page.pause });
+  page.pause.fire("click");
+  page.deck.fire("pointerleave");
+  assert.equal(page.pause.getAttribute("aria-pressed"), "true");
+  assert.equal(page.pause.getAttribute("aria-label"), "Play motion");
+  assert.equal(page.pendingTimers(), 0);
+  // A second press plays again.
+  page.deck.fire("focusin", { target: page.pause });
+  page.pause.fire("click");
+  assert.equal(page.pause.getAttribute("aria-pressed"), "false");
+  assert.equal(page.pendingTimers(), 1);
+});
+
+test("a cancelled drag does not eat the next tap on a side card", () => {
+  const page = loadPage();
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 400, button: 0 });
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 300 });
+  page.stage.fire("pointercancel", { pointerId: 1 });
+  assert.equal(page.focused(), 0);
+  assert.equal(page.stage.style.props["--deck-drag"], undefined);
+  page.stage.fire("pointerdown", { pointerId: 2, clientX: 600, button: 0 });
+  page.stage.fire("pointerup", { pointerId: 2 });
+  page.stage.fire("click", { target: page.cards[1] });
+  assert.equal(page.focused(), 1);
+});
+
+test("a finished drag still holds back only its own click", () => {
+  const page = loadPage();
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 400, button: 0 });
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 180 });
+  page.stage.fire("pointerup", { pointerId: 1 });
+  assert.equal(page.focused(), 1);
+  page.stage.fire("click", { target: page.cards[3] });
+  assert.equal(page.focused(), 1);
+  page.stage.fire("pointerdown", { pointerId: 2, clientX: 600, button: 0 });
+  page.stage.fire("pointerup", { pointerId: 2 });
+  page.stage.fire("click", { target: page.cards[3] });
+  assert.equal(page.focused(), 3);
+});
+
+test("turning reduced motion on live releases every card and stops autoplay; turning it off restores the coverflow", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  assert.equal(page.pendingTimers(), 1);
+  assert.equal(page.cards[1].getAttribute("aria-hidden"), "true");
+
+  page.setReducedMotion(true);
+  assert.equal(page.pendingTimers(), 0);
+  for (const card of page.cards) {
+    assert.equal(card.getAttribute("aria-hidden"), null);
+    assert.equal(card.link.getAttribute("tabindex"), null);
+  }
+  // Input no longer drives the deck: keys pass through and a click on any
+  // card's link is left alone.
+  let prevented = false;
+  page.deck.fire("keydown", { key: "ArrowRight", preventDefault() { prevented = true; } });
+  assert.equal(prevented, false);
+  assert.equal(page.focused(), 0);
+  page.stage.fire("click", { target: page.cards[2], preventDefault() { prevented = true; } });
+  assert.equal(prevented, false);
+  assert.equal(page.cards[2].getAttribute("aria-hidden"), null);
+  page.deck.fire("focusin", { target: page.cards[2].link });
+  page.setReducedMotion(false);
+  assert.equal(page.cards[0].getAttribute("aria-hidden"), null);
+  for (const card of page.cards.slice(1)) {
+    assert.equal(card.getAttribute("aria-hidden"), "true");
+    assert.equal(card.link.getAttribute("tabindex"), "-1");
+  }
+  assert.equal(page.pendingTimers(), 1);
 });

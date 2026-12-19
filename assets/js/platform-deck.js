@@ -6,7 +6,9 @@
 // while about half the deck is in view, the tab is visible and the pointer
 // is not over the deck; it stops for good on the first interaction, until
 // the reader presses Play motion. Under prefers-reduced-motion the CSS
-// shows a static grid of every card and this script does nothing.
+// shows a static grid of every card: the script then stops autoplay,
+// ignores input and leaves every card readable and reachable. It follows
+// the setting live, in both directions.
 (function () {
   var AUTOPLAY_MS = 3500;
   var DRAG_THRESHOLD_PX = 6;
@@ -44,9 +46,8 @@
   if (typeof document === "undefined") return;
   var deck = document.querySelector("[data-plat-deck]");
   if (!deck) return;
-  var reduce = false;
-  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  if (reduce) return;
+  var motionQuery = null;
+  try { motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)"); } catch (e) {}
 
   var stage = deck.querySelector("[data-plat-deck-stage]");
   var cards = Array.prototype.slice.call(deck.querySelectorAll("[data-plat-deck-card]"));
@@ -57,6 +58,9 @@
 
   var focus = 0;
   var timer = 0;
+  // True while the coverflow is live; false under reduced motion, when the
+  // CSS shows the static grid.
+  var active = false;
   var state = { inView: false, tabHidden: !!document.hidden, hovered: false, held: false, stopped: false };
 
   var PAUSE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
@@ -77,6 +81,15 @@
     });
   }
 
+  // Under the static grid every card is readable and reachable again.
+  function release() {
+    cards.forEach(function (card) {
+      card.removeAttribute("aria-hidden");
+      var link = card.querySelector("a");
+      if (link) link.removeAttribute("tabindex");
+    });
+  }
+
   function announce() {
     if (!status) return;
     var label = cards[focus].getAttribute("aria-label") || "";
@@ -94,7 +107,7 @@
   function schedule() {
     clearTimeout(timer);
     timer = 0;
-    if (!shouldAutoplay(state)) return;
+    if (!active || !shouldAutoplay(state)) return;
     timer = setTimeout(function () {
       timer = 0;
       if (!shouldAutoplay(state)) return;
@@ -126,9 +139,10 @@
   // Buttons.
   var prev = deck.querySelector("[data-plat-deck-prev]");
   var next = deck.querySelector("[data-plat-deck-next]");
-  if (prev) prev.addEventListener("click", function () { stop(); go(focus - 1, { announce: true }); });
-  if (next) next.addEventListener("click", function () { stop(); go(focus + 1, { announce: true }); });
+  if (prev) prev.addEventListener("click", function () { if (!active) return; stop(); go(focus - 1, { announce: true }); });
+  if (next) next.addEventListener("click", function () { if (!active) return; stop(); go(focus + 1, { announce: true }); });
   if (pauseBtn) pauseBtn.addEventListener("click", function () {
+    if (!active) return;
     if (state.held || state.stopped) {
       state.held = false;
       state.stopped = false;
@@ -141,6 +155,7 @@
 
   // Keys, anywhere inside the deck.
   deck.addEventListener("keydown", function (e) {
+    if (!active) return;
     var target = null;
     if (e.key === "ArrowRight") target = focus + 1;
     else if (e.key === "ArrowLeft") target = focus - 1;
@@ -152,8 +167,13 @@
     var inCard = e.target && e.target.closest && e.target.closest("[data-plat-deck-card]");
     go(target, { announce: true, moveFocus: !!inCard });
   });
-  // Tabbing into the deck is an interaction too.
-  deck.addEventListener("focusin", stop);
+  // Tabbing into the deck is an interaction too, except onto Pause motion:
+  // its own click decides, so focus landing there first must not turn a
+  // press of Pause into Play.
+  deck.addEventListener("focusin", function (e) {
+    if (!active || (pauseBtn && e.target === pauseBtn)) return;
+    stop();
+  });
 
   // Drag, and a click on a side card.
   var drag = null;
@@ -163,7 +183,11 @@
     return w * STEP_RATIO;
   }
   stage.addEventListener("pointerdown", function (e) {
+    if (!active) return;
     if (e.button !== undefined && e.button !== 0) return;
+    // A new gesture starts clean: a click held back for an earlier drag
+    // never eats this one.
+    suppressClick = false;
     stop();
     drag = { id: e.pointerId, x: e.clientX, dx: 0, moving: false, step: stepPx() };
   });
@@ -177,21 +201,29 @@
     }
     if (drag.moving) stage.style.setProperty("--deck-drag", drag.dx + "px");
   });
-  function endDrag(e) {
-    if (!drag || (e && e.pointerId !== drag.id)) return;
-    var d = drag;
+  function clearDrag() {
     drag = null;
     deck.classList.remove("is-dragging");
     stage.style.removeProperty("--deck-drag");
+  }
+  stage.addEventListener("pointerup", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag;
+    clearDrag();
     if (d.moving) {
+      // The browser follows a drag's pointerup with a click; hold it back.
       suppressClick = true;
       var s = stepsForDrag(d.dx, d.step);
       if (s) go(focus + s, { announce: true });
     }
-  }
-  stage.addEventListener("pointerup", endDrag);
-  stage.addEventListener("pointercancel", endDrag);
+  });
+  // A cancelled gesture brings no click, so nothing is held back for it.
+  stage.addEventListener("pointercancel", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    clearDrag();
+  });
   stage.addEventListener("click", function (e) {
+    if (!active) return;
     if (suppressClick) {
       suppressClick = false;
       e.preventDefault();
@@ -229,8 +261,25 @@
   }
 
   // The server leaves every card readable and reachable, for the static
-  // grid; with the coverflow live, hide the side cards from assistive tech
-  // and the tab order now.
-  render();
-  syncPauseButton();
+  // grid. With motion, the coverflow goes live: the side cards leave the
+  // accessibility tree and the tab order, and autoplay may run. Under
+  // reduced motion, autoplay stops and every card is released again.
+  function setMotion(reduced) {
+    active = !reduced;
+    if (active) {
+      render();
+    } else {
+      if (drag) clearDrag();
+      suppressClick = false;
+      release();
+    }
+    syncPauseButton();
+    schedule();
+  }
+  setMotion(!!(motionQuery && motionQuery.matches));
+  if (motionQuery) {
+    var onMotionChange = function (e) { setMotion(!!e.matches); };
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+  }
 })();
