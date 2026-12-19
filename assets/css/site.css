@@ -49,6 +49,49 @@
   font-display: swap;
 }
 
+/* Metric-matched fallbacks (issue #1062). Until a brand font arrives, text
+   renders in a local Arial (or its metric twins Liberation Sans and Arimo on
+   Linux) scaled to the brand font's width and line metrics, so the swap no
+   longer rewraps the hero headline and shifts everything under it. Values
+   come from fontTools: size-adjust is the brand font's advance width over
+   Arial's on the hero and platforms copy, and the overrides are the brand
+   font's hhea ascent, descent and line gap divided by that size-adjust.
+   Bricolage is measured at wght 800, opsz 96 (.display-xl, .display).
+   Its size-adjust is then tuned in the browser: fontTools gave 92.63%,
+   which leaves out kerning, and 93.5% is the value at which every
+   data/hero.json headline wraps the same in both fonts from 1200px to
+   1920px. Re-run that sweep if the hero copy or the font changes. */
+@font-face {
+  font-family: "Bricolage Grotesque Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold");
+  font-weight: 200 800;
+  font-style: normal;
+  size-adjust: 93.5%;
+  ascent-override: 99.47%;
+  descent-override: 28.88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular"), local("Arimo"), local("Arimo-Regular");
+  font-weight: 400 500;
+  font-style: normal;
+  size-adjust: 101.68%;
+  ascent-override: 95.4%;
+  descent-override: 24.59%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold");
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 96.91%;
+  ascent-override: 100.09%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light dark;
@@ -117,8 +160,10 @@
   --ambient-4: rgba(0, 179, 159, 0.12);
 
   /* Type */
-  --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
-  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* The tokens.json families, each with its metric-matched fallback face
+     (see "Metric-matched fallbacks" above) right after the brand font. */
+  --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", "Instrument Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Spacing, 4px base */
