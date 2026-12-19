@@ -105,7 +105,20 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - Posts, video uploads, comments, reactions and invitations to the platforms a profile is configured for, when an approved row is due or when you run a command. Nothing is published from a dry run.
 - A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs GitHub credentials: when a GitHub token is already on your computer (`GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`), the app sends it with that request, and updating downloads the disk image published with the newest release, installs the Blowhorn app from it into `/Applications` and relaunches. Without a token, the update button opens that release page in your browser and the app downloads nothing itself.
 - A request to your account for your organization's plan features, sent with your account token and your organization's id. The app caches the answer in your Keychain.
-- No usage analytics. The app carries no analytics or crash-reporting library. The failure reports below are sent by the app itself.
+- Link-click counts, when usage data is on, described under [Usage data](#usage-data). The app carries no third-party analytics or crash-reporting library. The usage data and failure reports below are sent by the app itself.
+
+### Usage data {#usage-data}
+
+When you open a link from the app, such as a documentation page or a website, the app counts the click. The counts go to Blowhorn's own Cloud, not to a third party. No sign-in is needed, so the counts are not tied to your account or organization.
+
+- What is sent, field by field:
+  - `link_id`: which link was opened. For a Blowhorn documentation page it is the page's name, such as `docs:<page>`. For any other link it is only the host name, such as `host:example.com`.
+  - `surface`: where in the app the link was opened.
+  - `day`: the day of the click, with repeats of the same link from the same place counted together for that day.
+  - `count`: how many times it was opened that day.
+  - `installId`: a random id for this install, never a hardware id. It stays the same for one computer, is not tied to any account, and lets Blowhorn count how many computers opened a link.
+- What is never sent: the rest of the link (its path, query and fragment), platform paths and account names, your email address, posts, content, config files, logs and Chrome data.
+- Turning it off: usage data is on by default. Turn it off with the usage-data setting, "Share usage data". When off, no click is counted or sent.
 
 ### Failure reports {#failure-reports}
 
