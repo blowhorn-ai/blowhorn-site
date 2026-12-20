@@ -33,5 +33,5 @@
 
 **Can two automations use one profile at once?** Not on the same platform. While one run holds a profile&#39;s LinkedIn session, a second one waits. Different platforms can run side by side.
 
-**Windows or Linux?** Not today. Blowhorn runs on macOS 13 or newer, as the desktop app or the Python CLI.
+**Windows or Linux?** See what is available for your computer on the Download page. [See downloads and requirements](https://blowhorn.ai/download/)
 

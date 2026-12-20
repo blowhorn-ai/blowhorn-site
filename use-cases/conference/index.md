@@ -25,5 +25,5 @@
 
 **Can speakers join from their own laptops?** You can install Blowhorn on as many of your own computers as you like. Speakers and teammates joining your account with their own profiles is coming soon.
 
-**Windows or Linux at the booth?** Not today. Blowhorn runs on macOS 13 or newer, as the desktop app or the Python CLI.
+**Windows or Linux at the booth?** See what is available for your computer on the Download page. [See downloads and requirements](https://blowhorn.ai/download/)
 
