@@ -5,15 +5,18 @@
   same fields Docsy's index writes, which assets/js/offline-search.js reads. */ -}}
 {{- $entries := slice -}}
 {{- if and (ne .Params.exclude_search true) (in .RelPermalink "/internal/") -}}
-{{- $summary := .Summary | plainify -}}
+{{- /* The table buttons (cmp-bar.html) are not page text. */ -}}
+{{- $bar := `<div class="cmp-bar".*?</div>` -}}
+{{- $summary := .Summary | replaceRE $bar "" | plainify -}}
+{{- $plain := .Content | replaceRE $bar "" | plainify -}}
 {{- $entries = $entries | append (dict
   "ref" .RelPermalink
   "title" .Title
   "categories" (.Params.categories | default "")
   "tags" (.Params.tags | default "")
   "description" (.Description | default $summary | default "")
-  "body" (.Plain | htmlUnescape)
-  "excerpt" ((.Description | default $summary | default .Plain) | htmlUnescape | truncate (site.Params.offlineSearchSummaryLength | default 70) | htmlUnescape)
+  "body" ($plain | htmlUnescape)
+  "excerpt" ((.Description | default $summary | default $plain) | htmlUnescape | truncate (site.Params.offlineSearchSummaryLength | default 70) | htmlUnescape)
 ) -}}
 {{- end -}}
 {{- range .Pages -}}

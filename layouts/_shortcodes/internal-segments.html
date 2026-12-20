@@ -27,7 +27,7 @@
 {{- end -}}
 <style>
 .prose:has(> [data-cmp-block]) { max-width: none; }
-.prose:has(> [data-cmp-block]) > :not([data-cmp-block], .cmp-dialog, .cmp-tip) { max-width: var(--text-measure); }
+.prose:has(> [data-cmp-block]) > :not([data-cmp-block]) { max-width: var(--text-measure); }
 .page .cmp { padding: 0; border-radius: 0; }
 .page .cmp table { max-width: none; }
 .cmp th { white-space: normal; vertical-align: bottom; }
@@ -42,7 +42,7 @@
 </style>
 <div data-cmp-block>
 <p>{{ len $body }} segments. ● primary · ◐ secondary · – not targeted.</p>
-<div class="cmp-bar"><button type="button" class="cmp-btn" data-cmp-maximize aria-label="Open the market segment targeting matrix in an expanded view">⛶ Maximize</button></div>
+{{ partial "cmp-bar.html" "the market segment targeting matrix" }}
 <div class="compare-scroll cmp" data-cmp-region role="region" aria-label="Market segment targeting matrix" tabindex="0"><table>
 <thead><tr>{{ range $i, $name := $head }}<th scope="col" class="{{ index $kinds $i }}">{{ $name }}</th>{{ end }}</tr></thead>
 <tbody>
@@ -51,4 +51,3 @@
 {{- end }}
 </tbody></table></div>
 </div>
-{{ partial "cmp-tools.html" .Page }}

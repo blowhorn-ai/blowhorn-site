@@ -82,6 +82,9 @@ include .github/build/Makefile.show-help.mk
 #   site-internal-search-check
 #                      Verify the internal build includes Pagefind's UI and
 #                      generated search index.
+#   check-internal-tables
+#                      Open every internal page that holds a table in headless
+#                      Chrome and fail if one lacks a working Maximize button.
 #   site, site-internal
 #                      Live-reload servers for the two builds.
 #   site-internal-deploy
@@ -265,7 +268,7 @@ site-internal-build: check-go check-deps check-blowhorn
 	fi
 
 
-.PHONY: site-internal-search-check site-internal-catalog-check
+.PHONY: site-internal-search-check site-internal-catalog-check check-internal-tables
 ## Fail unless the internal build contains Pagefind's UI and generated search index.
 site-internal-search-check:
 	@test -s public-internal/pagefind/pagefind-ui.js \
@@ -277,6 +280,10 @@ site-internal-search-check:
 ## Fail if the built internal catalog references a marketing-assets file missing from public-internal/: make site-internal-catalog-check (after site-internal-build).
 site-internal-catalog-check:
 	$(PYTHON) .github/scripts/check-internal-catalog.py
+
+## Fail if a table on the built internal site (public-internal/) lacks the Maximize button, or the button does not open it: make check-internal-tables (after site-internal-build; needs Chrome).
+check-internal-tables:
+	python3 .github/scripts/check_internal_tables.py
 
 ## Build and run the site locally with live reload (draft and future content enabled).
 site: check-go check-deps

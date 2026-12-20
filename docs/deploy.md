@@ -571,6 +571,36 @@ The user docs under `content/en/docs/` stay on the committed docs-sync copy
 mount would make every public build, including this repository's public CI,
 need a token for the private repository.
 
+### Internal tables
+
+Every table on an internal page has a **Maximize** button, which opens it in a
+dialog over the whole window; the dialog's **Full screen** button fills the
+screen. The public site shows neither.
+
+- `layouts/_partials/cmp-bar.html` is the button. The table render hook
+  (`layouts/_markup/render-table.html`, internal environment only) and the
+  `internal-compare`, `internal-personas`, `internal-segments` and
+  `internal-features` shortcodes put it above their tables, in a
+  `data-cmp-block` around a `data-cmp-region`. Tables that reach the page as
+  Markdown, such as those of `internal-browser-quality` and
+  `internal-markdown`, go through the hook.
+- `layouts/_partials/cmp-tools.html` is the dialog, the tooltip and their
+  styles, once per page, from `layouts/docs/baseof.html`.
+  `layouts/internal-raw.html` adds it and the script to a standalone report,
+  with the tokens the report does not load.
+- `assets/js/cmp-table.js` opens the dialog, and gives a table written as raw
+  HTML (the asset catalog, the break-even report) the same button. The copy in
+  the dialog keeps the page's styles and leaves out rows the page's filters
+  hide.
+
+`make check-internal-tables`, after `make site-internal-build`, presses every
+button in headless Chrome. `test_internal_tables.py` runs the same check in
+CI on an internal build over stand-in content, as the real content is private.
+The deploy runs it on the real build and only warns: an unclosed tag in one
+document can stop that page's scripts, and must not hold back the rest. The
+HTML templates under `/internal/finance/build/` are downloads, not pages, and
+are skipped.
+
 ### Segments and checks
 
 - `public`: every page except `/internal` and `/internal/**`.

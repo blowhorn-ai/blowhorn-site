@@ -1,11 +1,15 @@
-/* Internal comparison tables (layouts/_partials/cmp-tools.html, emitted by
-   the internal-compare and internal-personas shortcodes). Two behaviours:
+/* Maximize, Full screen and note tooltips for every internal table
+   (layouts/_partials/cmp-tools.html, on every internal page; the public docs
+   load this bundle without the dialog, so nothing runs there). Behaviors:
    - Note tooltips: status cells keep only their symbol; the note that the
      CSV keeps in a "<provider> notes" column (or the caveat after an em
      dash in the cell) rides on the symbol in data-note and shows here on
      hover or keyboard focus, positioned clear of the table's scroll
      regions. Inside the expanded dialog the tooltip moves into the
      dialog so it paints in the dialog's top layer.
+   - Raw HTML tables: the templates put a Maximize button (cmp-bar.html)
+     above the tables they render. A table written as HTML, in a page's
+     Markdown or in a standalone report, gets the same block here.
    - Maximize: a block's Maximize button clones its table region into the
      dialog; the dialog's own button toggles full screen. */
 (function () {
@@ -96,6 +100,88 @@
       }
     });
 
+    // The scroll box a raw table already sits in (a <div> holding nothing
+    // else), or a new one around the table.
+    function regionFor(table) {
+      var parent = table.parentElement;
+      if (parent.tagName === 'DIV' && parent.children.length === 1) {
+        return parent;
+      }
+      var region = document.createElement('div');
+      region.className = 'table-scroll';
+      region.tabIndex = 0;
+      region.setAttribute('role', 'group');
+      region.setAttribute('aria-label', 'Table');
+      parent.insertBefore(region, table);
+      region.appendChild(table);
+      return region;
+    }
+
+    // The same bar as layouts/_partials/cmp-bar.html.
+    function addMaximize(table) {
+      var region = regionFor(table);
+      var block = document.createElement('div');
+      block.setAttribute('data-cmp-block', '');
+      region.parentNode.insertBefore(block, region);
+      region.setAttribute('data-cmp-region', '');
+      var bar = document.createElement('div');
+      bar.className = 'cmp-bar';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cmp-btn';
+      button.setAttribute('data-cmp-maximize', '');
+      button.setAttribute('aria-label', 'Maximize the table');
+      button.textContent = 'Maximize';
+      bar.appendChild(button);
+      block.appendChild(bar);
+      block.appendChild(region);
+      // A page's own CSS may hide the region (the asset catalog's grid
+      // view does); the button goes and comes back with it.
+      new ResizeObserver(function () {
+        bar.style.display = region.getClientRects().length ? '' : 'none';
+      }).observe(region);
+    }
+
+    document.querySelectorAll('table').forEach(function (table) {
+      if (!table.closest('[data-cmp-region]') && !table.parentElement.closest('table')) {
+        addMaximize(table);
+      }
+    });
+
+    // A copy of the region for the dialog: without the rows the page's
+    // filters hide, without ids (they would repeat the page's), and inside
+    // empty copies of the classed boxes around it, so CSS scoped to them
+    // still applies.
+    function copyOf(region) {
+      var copy = region.cloneNode(true);
+      var rows = region.querySelectorAll('tr');
+      copy.querySelectorAll('tr').forEach(function (row, i) {
+        if (!rows[i].getClientRects().length) {
+          row.remove();
+        }
+      });
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach(function (el) {
+        el.removeAttribute('id');
+      });
+      // The image lightbox opens under the dialog, so it stays off here.
+      copy.querySelectorAll('img').forEach(function (img) {
+        img.setAttribute('data-modal', 'false');
+      });
+      if (region.closest('.docs-page')) {
+        for (var box = region.parentElement; !box.matches('.docs-page'); box = box.parentElement) {
+          if (box.matches('div[class], section[class]')) {
+            var scope = box.cloneNode(false);
+            scope.removeAttribute('id');
+            scope.setAttribute('data-cmp-scope', '');
+            scope.appendChild(copy);
+            copy = scope;
+          }
+        }
+      }
+      return copy;
+    }
+
     document.addEventListener('click', function (e) {
       var maxBtn = e.target.closest ? e.target.closest('[data-cmp-maximize]') : null;
       if (maxBtn) {
@@ -103,15 +189,19 @@
         var region = block ? block.querySelector('[data-cmp-region]') : null;
         if (region && dialog.showModal) {
           body.innerHTML = '';
-          var clone = region.cloneNode(true);
-          clone.removeAttribute('id');
-          body.appendChild(clone);
+          body.appendChild(copyOf(region));
           hide();
           dialog.showModal();
         }
         return;
       }
       if (e.target.closest && e.target.closest('[data-cmp-close]')) {
+        dialog.close();
+        return;
+      }
+      // A link to a place on this page (a feature's own anchor, a report's
+      // assumption) leaves the dialog, so the reader sees where it lands.
+      if (dialog.open && e.target.closest && e.target.closest('.cmp-dialog-body a[href^="#"]')) {
         dialog.close();
         return;
       }

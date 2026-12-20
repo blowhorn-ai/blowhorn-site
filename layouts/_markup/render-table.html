@@ -22,7 +22,11 @@
   40 characters or more ($descChars) (What it does, Side effects, Meaning), or
   else the one with the most text. Their cells carry table-desc, so site.css
   lets their headers wrap and, in a table of three or more columns, gives
-  each a readable floor wherever it sits. */ -}}
+  each a readable floor wherever it sits.
+
+  On the internal site each table also gets the Maximize button
+  (cmp-bar.html). The public build renders no button and no block. */ -}}
+{{- $internal := eq hugo.Environment "internal" }}
 {{- $class := .Attributes.class | default "" }}
 {{- $matrix := in (split $class " ") "coverage" }}
 {{- $states := dict "Y" "yes" "S" "soon" "P" "partial" "A" "any" "?" "unknown" "N" "no" "D" "closed" }}
@@ -44,7 +48,9 @@
 {{- if $matrix }}
   {{- range .THead }}{{ range $i, $c := . }}{{ if eq (strings.TrimSpace (string $c.Text)) "Blowhorn" }}{{ $usCol = $i }}{{ end }}{{ end }}{{ end }}
 {{- end }}
-<div class="table-scroll" tabindex="0" role="group" aria-label="{{ if $matrix }}Coverage table{{ else }}Table{{ end }}">
+{{ if $internal }}<div data-cmp-block>
+{{ partial "cmp-bar.html" (cond $matrix "the coverage table" "the table") }}
+{{ end }}<div class="table-scroll"{{ if $internal }} data-cmp-region{{ end }} tabindex="0" role="group" aria-label="{{ if $matrix }}Coverage table{{ else }}Table{{ end }}">
 <table{{ with .Attributes.id }} id="{{ . }}"{{ end }}{{ with $class }} class="{{ . }}"{{ end }}>
   <thead>
     {{- range .THead }}
@@ -73,4 +79,5 @@
     {{- end }}
   </tbody>
 </table>
-</div>
+</div>{{ if $internal }}
+</div>{{ end }}
