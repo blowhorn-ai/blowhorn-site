@@ -6,7 +6,7 @@ description: What LinkedIn, X, Reddit and other social feeds reward and penalize
 lead: "We've lost more profiles so you don't have to. Here is what every feed told us, in its own words, and what we learned the hard way."
 layout: field-manual
 checked: 28 October 2026
-lastmod: 2026-11-30
+lastmod: 2026-12-20
 sitemap:
   changefreq: monthly
   priority: 0.5
@@ -49,7 +49,7 @@ These were hard-won battles. This manual passes along that value so you can clai
 
 Blowhorn was built around these lessons. It types at human speed with random pauses, clicks a public action once and never retries it on a guess, hands every CAPTCHA and two-factor prompt to you, and skips LinkedIn invitations that LinkedIn flags as risky ([How Blowhorn paces itself](/docs/explanation/reliability-and-anti-bot-design/), [Why flagged invitations are skipped](/docs/explanation/invitation-safety/)).
 
-None of that makes a behavior allowed. The rules govern what an account does, not which software clicks. Running in your own browser keeps your passwords on your computer; it doesn't make a pod a good idea. The [action matrix](/field-manual/action-matrix/) shows which Blowhorn actions are safe, which need care and which are risky on each platform.
+None of that makes a behavior allowed. The rules govern what an account does, not which software clicks. Running in your own browser means no vendor server logs in as you; it doesn't make a pod a good idea. The [action matrix](/field-manual/action-matrix/) shows which Blowhorn actions are safe, which need care and which are risky on each platform.
 
 Curious what sites can see about your browser? Run the free check at [Blowhorn Tells](https://tells.blowhorn.ai/). It shows what a page can read, not what a platform will decide.
 
