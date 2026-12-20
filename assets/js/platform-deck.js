@@ -260,6 +260,13 @@
     }, { threshold: [0, 0.5] }).observe(deck);
   }
 
+  // Index of the card that holds keyboard focus, or -1.
+  function cardWithFocus() {
+    var el = document.activeElement;
+    if (!el || !deck.contains(el) || !el.closest) return -1;
+    return cards.indexOf(el.closest("[data-plat-deck-card]"));
+  }
+
   // The server leaves every card readable and reachable, for the static
   // grid. With motion, the coverflow goes live: the side cards leave the
   // accessibility tree and the tab order, and autoplay may run. Under
@@ -267,6 +274,15 @@
   function setMotion(reduced) {
     active = !reduced;
     if (active) {
+      // Keyboard focus may already sit on a card's link, reached while the
+      // static grid showed. Bring that card to the front so focus stays
+      // visible and reachable, and keep autoplay stopped, as for any other
+      // interaction.
+      var held = cardWithFocus();
+      if (held !== -1) {
+        focus = held;
+        state.stopped = true;
+      }
       render();
     } else {
       if (drag) clearDrag();

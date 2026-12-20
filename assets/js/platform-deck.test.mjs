@@ -53,6 +53,8 @@ function loadPage({ reduce = false } = {}) {
   const pause = el();
   const status = el();
   const deck = el();
+  deck.contains = (node) => node === deck || [stage, prev, next, pause, status].includes(node)
+    || cards.some((c) => c === node || c.link === node);
   deck.querySelector = (sel) => ({
     "[data-plat-deck-stage]": stage,
     "[data-plat-deck-status]": status,
@@ -74,6 +76,7 @@ function loadPage({ reduce = false } = {}) {
   const context = {
     document: {
       hidden: false,
+      activeElement: null,
       querySelector: (sel) => (sel === "[data-plat-deck]" ? deck : null),
       addEventListener(type, fn) { (docListeners[type] = docListeners[type] || []).push(fn); },
     },
@@ -94,6 +97,7 @@ function loadPage({ reduce = false } = {}) {
 
   return {
     api: context.BlowhornPlatformDeck,
+    setActiveElement(node) { context.document.activeElement = node; },
     cards, deck, stage, prev, next, pause, status,
     offsets: () => cards.map((c) => Number(c.getAttribute("data-o"))),
     focused: () => cards.findIndex((c) => c.getAttribute("data-o") === "0"),
@@ -252,7 +256,7 @@ test("a finished drag still holds back only its own click", () => {
   assert.equal(page.focused(), 3);
 });
 
-test("turning reduced motion on live releases every card and stops autoplay; turning it off restores the coverflow", () => {
+test("turning reduced motion on live releases every card and stops autoplay; turning it off brings the focused card to the front", () => {
   const page = loadPage();
   page.scrollIntoView();
   assert.equal(page.pendingTimers(), 1);
@@ -273,12 +277,37 @@ test("turning reduced motion on live releases every card and stops autoplay; tur
   page.stage.fire("click", { target: page.cards[2], preventDefault() { prevented = true; } });
   assert.equal(prevented, false);
   assert.equal(page.cards[2].getAttribute("aria-hidden"), null);
+
+  // Tab to the third card's link in the static grid, then turn reduced
+  // motion off: that card comes to the front, its link stays reachable, and
+  // autoplay stays stopped while focus is there.
+  page.setActiveElement(page.cards[2].link);
   page.deck.fire("focusin", { target: page.cards[2].link });
   page.setReducedMotion(false);
-  assert.equal(page.cards[0].getAttribute("aria-hidden"), null);
-  for (const card of page.cards.slice(1)) {
+  assert.equal(page.focused(), 2);
+  assert.equal(page.cards[2].getAttribute("aria-hidden"), null);
+  assert.equal(page.cards[2].link.getAttribute("tabindex"), null);
+  page.cards.forEach((card, i) => {
+    if (i === 2) return;
     assert.equal(card.getAttribute("aria-hidden"), "true");
     assert.equal(card.link.getAttribute("tabindex"), "-1");
-  }
+  });
+  assert.equal(page.pendingTimers(), 0);
+  assert.equal(page.pause.getAttribute("aria-pressed"), "true");
+  assert.equal(page.pause.getAttribute("aria-label"), "Play motion");
+
+  // Play resumes autoplay from that card.
+  page.pause.fire("click");
+  assert.equal(page.pendingTimers(), 1);
+  page.runTimers();
+  assert.equal(page.focused(), 3);
+});
+
+test("turning reduced motion off with focus outside the deck restores the coverflow and autoplay", () => {
+  const page = loadPage({ reduce: true });
+  page.scrollIntoView();
+  page.setActiveElement(el());
+  page.setReducedMotion(false);
+  assert.equal(page.focused(), 0);
   assert.equal(page.pendingTimers(), 1);
 });
