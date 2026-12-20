@@ -23,7 +23,7 @@
         <h1 class="display">{{ .Title }}</h1>
         <p class="body-lg muted lede">{{ .Description }}</p>
         {{- if eq .Params.videoType "youtube" }}
-        {{ partial "youtube-embed.html" (dict "id" (.Params.youtubeId | default "") "title" .Title "duration" .Params.duration "poster" (index (.Params.video | default dict) "poster")) }}
+        {{- partial "youtube-embed.html" (dict "id" (.Params.youtubeId | default "") "title" .Title "duration" .Params.duration "poster" (index (.Params.video | default dict) "poster")) }}
         {{- else }}
         <div class="vs-frame">
           <video controls preload="metadata" playsinline{{ with .Params.video }}{{ with .poster }} poster="{{ . | relURL }}"{{ end }}{{ end }}>
