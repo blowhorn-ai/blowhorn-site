@@ -1,6 +1,6 @@
 # Pricing
 
-> Free while early access lasts. Every platform Blowhorn works with, and more than we can list here, as many voices as you run, all from your own browser, as you, without handing anyone your password.
+> Free while early access lasts. Every platform Blowhorn works with, and more than we can list here, as many voices as you run, all from your own browser, as you, with no vendor server logging in as you.
 
 ## Early access: $0 while early access lasts
 
@@ -15,7 +15,7 @@ Paid plans aren&#39;t set yet. When they are, they&#39;ll show up right here, wi
 
 ## Every plan includes
 
-- **No passwords handed over.** Blowhorn posts from your own signed-in browser. We never ask for your password, cookies or two-factor codes.
+- **No server logs in as you.** Blowhorn signs in and posts only from your own computers. Any password or token a run needs is kept in your Blowhorn account.
 - **No license keys.** Your plan lives in your Blowhorn account. Sign in on a computer and it just knows what you have.
 - **Keeps going offline.** Once plans are checked, posting keeps working for up to 72 hours if your computer loses the internet.
 - **Never charged per post.** Plans will count voices, not clicks. Checking before you post is always free.
@@ -45,7 +45,7 @@ Paid plans aren&#39;t set yet. When they are, they&#39;ll show up right here, wi
 
 **How do LinkedIn Pages and Groups count?** You post to a Company Page or Showcase Page through your own LinkedIn sign-in, inside your Blowhorn profile, so there&#39;s no extra login to manage. Counting still goes by the name readers see. A Company Page is your brand&#39;s voice, not yours, and each Showcase Page is a voice of its own. LinkedIn Groups are places you post into, so they&#39;re free and never count as voices, even the ones you own.
 
-**My teammates and I share a brand. How does that count?** The brand is one voice, however many people help with it. A teammate who posts as themselves is their own voice. Nobody hands over a password: Blowhorn never asks for one.
+**My teammates and I share a brand. How does that count?** The brand is one voice, however many people help with it. A teammate who posts as themselves is their own voice. Nobody shares a password: each teammate signs in as themselves.
 
 ### Accounts and computers
 

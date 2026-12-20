@@ -112,7 +112,7 @@ A stocky turkey with a weekly posting schedule he has laminated twice. Posting o
 
 Pack mule. Carries your secrets. Tells no one.
 
-A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools ask you to hand your logins to their cloud. He keeps them on your own computer and doesn&#39;t lend them out, not even to Major. Stubborn? Absolutely. That&#39;s the job description.
+A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools log in as you from their cloud. He signs in only from your own computer and doesn&#39;t lend your logins out, not even to Major. Stubborn? Absolutely. That&#39;s the job description.
 
 - [Where your data lives](https://blowhorn.ai/docs/explanation/your-data/)
 - [Where each login is kept](https://blowhorn.ai/docs/reference/profiles/#credential-loading)

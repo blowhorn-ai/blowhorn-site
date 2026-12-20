@@ -1,6 +1,6 @@
 # LinkedIn hygiene, at human pace.
 
-&gt; Invite people to your page, connect mentees, accept invitations and withdraw stale invites, in your own browser, signed in as you. No password handed to a server, and no full outbound sequencer: flagged invitations are never auto-accepted.
+&gt; Invite people to your page, connect mentees, accept invitations and withdraw stale invites, in your own browser, signed in as you. No vendor server logs in as you. It isn&#39;t a full outbound sequencer, and flagged invitations are never auto-accepted.
 
 ## Sound familiar?
 
@@ -25,7 +25,7 @@
 
 **Will flagged invitations be accepted?** Never auto-accepted. Flagged invitations are skipped; you accept the safe ones and withdraw the stale ones.
 
-**Who signs in to LinkedIn?** You do, in your own browser. Blowhorn types and clicks there, and no password, 2FA secret or session cookie is handed to a vendor&#39;s server.
+**Who signs in to LinkedIn?** You do, in your own browser. Blowhorn types and clicks there, and no vendor server logs in as you.
 
 **Is it an outbound sequencer?** No, and it doesn&#39;t pretend to be one. It covers careful outreach: invite to your page, connect, accept and withdraw.
 

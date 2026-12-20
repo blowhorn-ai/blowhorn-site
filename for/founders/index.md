@@ -28,7 +28,7 @@ Your assistant can line up your launch-day posts on your own profile while you s
 
 ## Frequently Asked Questions
 
-**What lives in my account?** Your queue, schedule, profiles, run history and analytics, so every computer stays in sync. Cookies stay in the browser on each computer, and your account never posts.
+**What lives in my account?** Your queue, schedule, profiles, sign-in credentials, run history and analytics, so every computer stays in sync. Browser cookies stay in the browser on each computer, except a Slack session you connect. Your account never posts.
 
 **Will it post twice?** Your computers coordinate through one queue, so the same post isn&#39;t sent from two of them.
 

@@ -30,7 +30,7 @@ Run each client brand as its own profile and let your assistant queue work for t
 
 **Can clients approve posts?** Not today. There are no client workspaces, roles or approvals yet; share the dry-run instead.
 
-**Where do client credentials live?** Cookies stay in the browser on each computer. GitHub, Hacker News and Slack credentials sync from your account.
+**Where do client credentials live?** Passwords, tokens and app passwords are kept in your Blowhorn account. Browser cookies stay in the browser on each computer, except a Slack session you connect, which your account keeps.
 
 **Is this an antidetect browser?** No. Blowhorn is a real browser, signed in as each profile. Want to see what sites can read about your browser? [Run the free check at Blowhorn Tells](https://tells.blowhorn.ai/)
 

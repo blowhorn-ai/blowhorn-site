@@ -27,5 +27,5 @@
 - [Employee advocacy: Advocacy for the rest of us.](https://blowhorn.ai/solutions/employee-advocacy/)
 - [Distributed teams: One queue for your whole team. No proxies.](https://blowhorn.ai/solutions/distributed-teams/)
 - [Social scheduling: A scheduler that posts as you.](https://blowhorn.ai/solutions/social-scheduling/)
-- [LinkedIn automation: LinkedIn automation without handing over your login.](https://blowhorn.ai/solutions/linkedin-automation/)
+- [LinkedIn automation: LinkedIn automation with no server logging in as you.](https://blowhorn.ai/solutions/linkedin-automation/)
 - [Multi-profile: Many profiles. A real browser. No disguises.](https://blowhorn.ai/solutions/multi-profile/)

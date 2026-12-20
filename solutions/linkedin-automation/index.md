@@ -1,6 +1,6 @@
-# LinkedIn automation without handing over your login.
+# LinkedIn automation with no server logging in as you.
 
-&gt; Blowhorn works LinkedIn in your own browser, signed in as you, at a human pace. No server logs in as you.
+&gt; Blowhorn works LinkedIn in your own browser, signed in as you, at a human pace. Every action runs on your own computer.
 
 ## Sound familiar?
 
