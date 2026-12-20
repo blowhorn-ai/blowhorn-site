@@ -32,7 +32,7 @@ Exit codes:
 | [`blowhorn-axi profile switch`](#blowhorn-axi-profile-switch) | Set a profile as the default profile in global config. |
 | [`blowhorn-axi profile update`](#blowhorn-axi-profile-update) | Replace the description and who a profile represents. |
 | [`blowhorn-axi profile verify`](#blowhorn-axi-profile-verify) | Check a Bluesky app password or a GitHub token without storing it. |
-| [`blowhorn-axi auth sign-up`](#blowhorn-axi-auth-sign-up) | Start a Blowhorn account sign-up; the password is read from stdin |
+| [`blowhorn-axi auth signup`](#blowhorn-axi-auth-signup) | Start a Blowhorn account sign-up; the password is read from stdin |
 | [`blowhorn-axi auth verify`](#blowhorn-axi-auth-verify) | Verify a sign-up with the emailed code, on the same machine |
 | [`blowhorn-axi auth resend`](#blowhorn-axi-auth-resend) | Email a new verification code for a sign-up started on this computer |
 | [`blowhorn-axi auth anonymous-usage-stats`](#blowhorn-axi-auth-anonymous-usage-stats) | Show whether your Blowhorn account shares anonymous usage data for product improvement, or turn it on (`--on`) or off (`--off`). |
@@ -524,12 +524,12 @@ Output: text.
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 | `3` | The shared store could not be reached |
 
-## blowhorn-axi auth sign-up
+## blowhorn-axi auth signup
 
 Start a Blowhorn account sign-up; the password is read from stdin
 
 ```text
-blowhorn-axi auth sign-up [-h] [--email EMAIL] [--first-name FIRST_NAME] [--last-name LAST_NAME]
+blowhorn-axi auth signup [-h] [--email EMAIL] [--first-name FIRST_NAME] [--last-name LAST_NAME]
 ```
 
 | Flag | Type | Default | Description |
@@ -541,7 +541,7 @@ blowhorn-axi auth sign-up [-h] [--email EMAIL] [--first-name FIRST_NAME] [--last
 Examples:
 
 ```bash
-blowhorn-axi auth sign-up --email you@example.com --first-name You --last-name Example
+blowhorn-axi auth signup --email you@example.com --first-name You --last-name Example
 ```
 
 Output: text.
@@ -549,7 +549,7 @@ Output: text.
 | Exit code | Meaning |
 | --- | --- |
 | `0` | The step succeeded |
-| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `1` | blowhorn auth signup refused or failed the step, or its outcome is unknown after a timeout |
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 
 ## blowhorn-axi auth verify
@@ -576,7 +576,7 @@ Output: text.
 | Exit code | Meaning |
 | --- | --- |
 | `0` | The step succeeded |
-| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `1` | blowhorn auth signup refused or failed the step, or its outcome is unknown after a timeout |
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 
 ## blowhorn-axi auth resend
@@ -602,7 +602,7 @@ Output: text.
 | Exit code | Meaning |
 | --- | --- |
 | `0` | The step succeeded |
-| `1` | blowhorn auth sign-up refused or failed the step, or its outcome is unknown after a timeout |
+| `1` | blowhorn auth signup refused or failed the step, or its outcome is unknown after a timeout |
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 
 ## blowhorn-axi auth anonymous-usage-stats
@@ -642,12 +642,12 @@ Output: text.
 Start a Blowhorn sign-in. Without `--confirm` it prints the sign-in address and opens no browser, waits for nothing and saves nothing (a dry run). With `--confirm` the browser opens, and the token is kept on this computer once you allow the app; add `--no-browser` to `--confirm` to open nothing and finish the sign-in at the printed address. The token is never printed.
 
 ```text
-blowhorn-axi auth login [-h] [--sign-up] [--no-browser] [--profile PROFILE] [--confirm] [--dry-run]
+blowhorn-axi auth login [-h] [--signup] [--no-browser] [--profile PROFILE] [--confirm] [--dry-run]
 ```
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--sign-up` | boolean | `false` | Open https://cloud.blowhorn.ai to create a new account instead of signing in; it comes back the same way. |
+| `--signup` | boolean | `false` | Open https://cloud.blowhorn.ai to create a new account instead of signing in; it comes back the same way. |
 | `--no-browser` | boolean | `false` | Print the sign-in address and wait for the answer on 127.0.0.1 without opening a browser (`--json` implies it). |
 | `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
 | `--confirm` | boolean | `false` | Open the browser and finish the sign-in; without it only the address is printed |

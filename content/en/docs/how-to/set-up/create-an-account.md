@@ -35,15 +35,15 @@ says **Sign in** instead. It opens the same page.
   a sign-in. If the wait runs out anyway, your account is kept: verify your
   email, then sign in. You do not need to create the account again.
 
-From the command line, `blowhorn auth login --sign-up` does the same thing
+From the command line, `blowhorn auth login --signup` does the same thing
 and opens the sign-up page directly.
 
 
 ## Create an account from the command line
 
 Agents, and anyone creating an account with no browser, use
-`blowhorn auth sign-up` or `blowhorn-axi auth sign-up`. The MCP tool
+`blowhorn auth signup` or `blowhorn-axi auth signup`. The MCP tool
 `auth_sign_up` is not exposed, because account creation is
 consequential. The steps are in
 [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
-The browser path remains `blowhorn auth login --sign-up`.
+The browser path remains `blowhorn auth login --signup`.

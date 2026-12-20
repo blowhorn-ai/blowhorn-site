@@ -486,9 +486,11 @@ def stop_chrome(proc: subprocess.Popen) -> None:
             continue
 
 
-def measure(build_dir: Path, pages: list[str], chrome: str) -> list[dict]:
+def measure(build_dir: Path, pages: list[str], chrome: str, harness: bytes | None = None) -> list[dict]:
+    """Run a harness page (this check's own, unless another is given) over the
+    built pages in Chrome and return the results it posts."""
     run = Run()
-    handler_class = type("RunHandler", (Handler,), {"harness": harness_html(pages), "run": run})
+    handler_class = type("RunHandler", (Handler,), {"harness": harness or harness_html(pages), "run": run})
     handler = functools.partial(handler_class, directory=str(build_dir))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)

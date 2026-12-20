@@ -104,16 +104,35 @@ the Worker skips the send (`skipped_no_token`) and signups behave as before.
 - Server-generated `subject` (reason plus a unique UUID case number); any submitted subject is ignored. Optional `details`
   (5,000 characters), `diagnostics_reference` (single line, 500 characters).
   References are unverified text, never fetched. Files are not accepted.
+- Optional `submission_id`: a client-generated UUID v4 for one logical
+  support submission. Reuse it with the same message and contact preference
+  after an interruption. JSON clients receive the same `caseId` on a
+  successful retry; form clients receive the usual 303 redirect. Reusing
+  it with different content returns 409. A new submission gets a new ID.
 
 The D1 table `support_messages` is the local record (migrations 0003 to
-0006). The deploy workflow applies migrations before deploying the Worker.
+0006 and 0009). The deploy workflow applies migrations before deploying the Worker.
 0004 adds reason, response preference, diagnostic reference and a unique case
 number; old rows default to feedback/reply. 0005 adds the per-case creation
 proof. 0006 adds the retry bookkeeping (`forward_attempts`,
 `forward_last_status`, `next_forward_at`). Empty identity stays empty,
 never a placeholder email.
 
-Every submission becomes a durable Cloud support case: the Worker POSTs to
+0009 adds a unique index on the optional submission ID. The Worker inserts
+the record atomically before forwarding; a concurrent replay reads the
+original case and returns success. If the original request fails after
+insertion, the scheduled retry forwards that same case and creation proof.
+Existing rows and clients that omit the ID keep their existing behavior.
+
+The website generates an ID before sending the form, temporarily disables
+the submit button, and remembers the pending ID and a SHA-256 fingerprint
+of the form fields in session storage. An interrupted submission can reuse
+the ID even after a reload in the same tab. Changing a message starts a
+new ID, and visiting the support thanks page clears the pending state.
+Browsers with unavailable storage can still reuse an ID on the same page.
+The plain form remains usable when JavaScript is disabled.
+
+Every accepted logical submission becomes a durable Cloud support case: the Worker POSTs to
 `SUPPORT_CASES_URL` (the cases route) with the website client key in
 `SUPPORT_CASES_CLIENT_KEY` (a wrangler secret, set with
 `wrangler secret put SUPPORT_CASES_CLIENT_KEY`). The case number is the

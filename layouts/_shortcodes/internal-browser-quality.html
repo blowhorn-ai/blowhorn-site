@@ -22,9 +22,10 @@
   punctuation mark, so a value renders as its own text and never as
   Markdown; the only HTML is the <br>, <wbr>, &nbsp; and <code> added here.
 
-  The build fails on any other argument, on a record of another schema, and
-  when no record is mounted: the history only grows, so an empty match means
-  the mount, or the deploy's sparse checkout of it, is missing. */ -}}
+  The mount is shared with separate Tells gate reports. Exclude only their
+  recognized name and producer; a malformed browser result still fails.
+  The build fails on any other argument, on a browser record of another
+  schema, and when no browser records are mounted. */ -}}
 {{- define "_partials/inline/internal-browser-quality-version-key.html" -}}
   {{- /* A string that sorts dotted versions part by part as numbers: each
     part is its digit count in three digits, then its digits without leading
@@ -50,12 +51,12 @@
   {{- errorf "internal-browser-quality: the argument must be \"by-chrome\" or \"runs\", not %q (%s)" $which .Position -}}
 {{- end -}}
 {{- $files := resources.Match "internal/browser-results/**.json" -}}
-{{- if not $files -}}
-  {{- errorf "internal-browser-quality: no run record under assets/internal/browser-results, so the mount of blowhorn internal/quality/browser-results is missing (run make site-internal; %s)" .Position -}}
-{{- end -}}
 {{- $runs := slice -}}
 {{- range $files -}}
   {{- $r := transform.Unmarshal . -}}
+  {{- if and (hasPrefix (path.Base .Name) "tells-") (eq ($r.tool | default "") "tells-gate") -}}
+    {{- continue -}}
+  {{- end -}}
   {{- if ne (string $r.schema) "1" -}}
     {{- errorf "internal-browser-quality: %s has schema %v; this shortcode reads schema 1 (%s)" .Name $r.schema $.Position -}}
   {{- end -}}
@@ -93,6 +94,9 @@
     "skipped" $skipped
     "failing" $failing
   ) -}}
+{{- end -}}
+{{- if not $runs -}}
+  {{- errorf "internal-browser-quality: no browser run records under assets/internal/browser-results (run make site-internal; %s)" .Position -}}
 {{- end -}}
 {{- $runs = sort $runs "order" "desc" -}}
 {{- $cell := "inline/internal-browser-quality-cell.html" -}}

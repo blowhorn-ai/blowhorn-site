@@ -162,6 +162,11 @@ jobs:
             echo "::error::The docs heading check failed. Its output is suppressed because this repository is public; reproduce it locally with make site-internal-build && make check-docs-headings HEADINGS_DIR=public-internal."
             exit 1
           fi
+          # A warning, not a failure: one document's stray HTML can stop its
+          # page's scripts, and that must not hold back every other page.
+          if ! make check-internal-tables >/dev/null 2>&1; then
+            echo "::warning::An internal table has no working Maximize button. The details are suppressed because this repository is public; reproduce it locally with make site-internal-build && make check-internal-tables."
+          fi
           rm -rf .internal-src
 
       - name: Point the internal worker at its D1 databases (signups, fleet stats)

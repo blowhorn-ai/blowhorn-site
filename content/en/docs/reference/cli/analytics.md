@@ -1,7 +1,7 @@
 ---
 title: "blowhorn analytics"
 linkTitle: "analytics"
-description: "blowhorn analytics: activities, activity, history, import-exports, operations, pages."
+description: "blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts."
 weight: 101
 ---
 
@@ -14,10 +14,12 @@ The `blowhorn analytics` commands. Each one's `--help` prints the same text.
 | [`analytics`](#blowhorn-analytics) | Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). |
 | [`analytics activities`](#blowhorn-analytics-activities) | Print several activities' results at once, from one set of store reads. |
 | [`analytics activity`](#blowhorn-analytics-activity) | Print one activity's result, read from the store. |
+| [`analytics daily`](#blowhorn-analytics-daily) | Print each page's daily figures, read from the store: impressions, unique impressions, clicks, reactions, comments, reposts and new followers, one row per platform, page and day, oldest day first. |
 | [`analytics history`](#blowhorn-analytics-history) | Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them. |
 | [`analytics import-exports`](#blowhorn-analytics-import-exports) | Read the LinkedIn page content exports already on disk and record each activity's reception figures in the store. |
 | [`analytics operations`](#blowhorn-analytics-operations) | Aggregate the run ledger, read from the store, into operations per profile, per platform, per command, per day or per host. |
 | [`analytics pages`](#blowhorn-analytics-pages) | List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store. |
+| [`analytics posts`](#blowhorn-analytics-posts) | Print the posts made in a window, each with its latest figures, read from the store: impressions, clicks, reactions, comments, reposts and views, one row per post, oldest post first. |
 
 ## blowhorn analytics
 
@@ -30,6 +32,7 @@ blowhorn analytics [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--lookback` | integer |  | Days to look back for export |
+| `--page` | string |  | LinkedIn pages to collect, comma separated: each a page name, a numeric page id or a LinkedIn page URL, from the pages `blowhorn analytics pages` lists. Without it every enabled page is collected. A name that matches none of them is refused before a browser opens. A repeated `--page` keeps the last one. Applies to the LinkedIn part of the run only |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Platform scope for `blowhorn analytics`. One of: bluesky, linkedin, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Pace of the random delays between `blowhorn analytics` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -42,6 +45,7 @@ Examples:
 ```bash
 blowhorn analytics --profile personal --dry-run -v
 blowhorn analytics --profile personal --lookback 365
+blowhorn analytics --platform linkedin --profile personal --page Layer5,Kanvas
 blowhorn analytics --platform x --profile personal,acme
 blowhorn analytics --platform x --profile all --exclude ""
 blowhorn analytics --platform youtube --profile personal
@@ -105,6 +109,35 @@ Examples:
 ```bash
 blowhorn analytics activity 164 --json
 blowhorn analytics activity 164 --profile personal
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn analytics daily
+
+Print each page's daily figures, read from the store: impressions, unique impressions, clicks, reactions, comments, reposts and new followers, one row per platform, page and day, oldest day first. Each figure is that day's own, as the page's analytics export reported it, so a window's total is the sum of its days - except unique impressions, a distinct count for one day that is never added up. A figure the export left blank, and a figure of a day only one of the two exports covers, is null, never zero; reactions, comments, reposts and new followers are net of what was withdrawn that day and can be negative. Reads only the days asked for, with when each export was last recorded. A store that cannot be reached exits 3.
+
+```text
+blowhorn analytics daily [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--since` | string |  | How far back to read: a number with d, w, m or y (30d, 12m, 1y), a day written YYYY-MM-DD, or `all` (default: 12m) |
+| `--until` | string |  | The last day to read, written YYYY-MM-DD (default: today) |
+| `--subject` | string |  | One page, by its exact name (all by default) |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string | `all` | Platform scope for `blowhorn analytics`. One of: bluesky, linkedin, x, youtube, all (`all` means every platform listed here) |
+| `--pace` | string |  | Accepted by `blowhorn analytics daily` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn analytics daily` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn analytics daily --json --since 90d
+blowhorn analytics daily --subject Acme --since 2026-06-01 --until 2026-06-30
 ```
 
 Output: json with `--json`, text otherwise.
@@ -233,6 +266,35 @@ blowhorn analytics pages add Acme company 12345678
 blowhorn analytics pages add AcmeBlog showcase https://www.linkedin.com/showcase/87654321/
 blowhorn analytics pages remove AcmeBlog
 blowhorn analytics pages seed
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn analytics posts
+
+Print the posts made in a window, each with its latest figures, read from the store: impressions, clicks, reactions, comments, reposts and views, one row per post, oldest post first. A post is one Blowhorn sent from the content queue or one the page's analytics export lists that no content item names; reposts and replies are not counted. Its figures are running totals as of its latest reading on or before `--until`, never a sum of readings, and a post with no reading has every figure null, never zero. Only LinkedIn posts are joined to their readings today. Reads the content once and the window's readings once, whatever the number of posts. A store that cannot be reached exits 3.
+
+```text
+blowhorn analytics posts [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--since` | string |  | The first day a post was made on: a number with d, w, m or y (30d, 12m, 1y), a day written YYYY-MM-DD, or `all` (default: 12m) |
+| `--until` | string |  | The last day a post was made on, written YYYY-MM-DD (default: today); figures are as they stood that day |
+| `--subject` | string |  | One page, by its exact name (all by default) |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string | `all` | Platform scope for `blowhorn analytics`. One of: bluesky, linkedin, x, youtube, all (`all` means every platform listed here) |
+| `--pace` | string |  | Accepted by `blowhorn analytics posts` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn analytics posts` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn analytics posts --json --since 90d
+blowhorn analytics posts --subject Acme --since 2026-06-01 --until 2026-06-30
 ```
 
 Output: json with `--json`, text otherwise.

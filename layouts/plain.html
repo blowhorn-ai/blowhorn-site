@@ -1,7 +1,7 @@
 {{- /* Simple content pages (thanks, newsletter): heading + lead + prose.
   heading_id gives the h1 an anchor for the site contract. */ -}}
 {{ define "main" }}
-    <main id="main" class="page">
+    <main id="main" class="page"{{ if .Params.support_submission_confirmed }} data-support-submission-confirmed{{ end }}>
       <div class="wrap">
         <div class="page-head">
           <h1 class="h1"{{ with .Params.heading_id }} id="{{ . }}"{{ end }}>{{ .Params.heading | default .Title }}</h1>
@@ -15,3 +15,10 @@
       </div>
     </main>
 {{- end }}
+
+{{ define "scripts" }}
+  {{- if .Params.support_submission_confirmed }}
+    {{- $supportForm := resources.Get "js/support-form.js" | minify | fingerprint }}
+    <script src="{{ $supportForm.RelPermalink }}" defer></script>
+  {{- end }}
+{{ end }}

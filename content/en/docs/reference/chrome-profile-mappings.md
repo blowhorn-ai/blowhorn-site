@@ -72,7 +72,7 @@ whole list.
   `blowhorn chrome confirm`;
 - after a session check (`blowhorn profile status --check-sessions` or
   `--check-platform`);
-- when you sign in (`blowhorn auth login`, `blowhorn auth sign-up`), after
+- when you sign in (`blowhorn auth login`, `blowhorn auth signup`), after
   the read-back below.
 
 Each time, the sign-ins report follows it.

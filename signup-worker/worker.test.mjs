@@ -1263,7 +1263,8 @@ test('the deployed entry point forwards a support message with the runtime fetch
 // every migration applied.
 
 const ALL_MIGRATIONS = ['0001_init.sql', '0002_rate_limits_window_idx.sql', '0003_support_messages.sql',
-  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql'];
+  '0004_support_preferences.sql', '0005_support_case_proof.sql', '0006_support_forward_retry.sql',
+  '0007_signups_email_kind_idx.sql', '0008_signups_unsubscribed_idx.sql', '0009_support_submission_id.sql'];
 
 function sqliteD1() {
   const sqlite = new DatabaseSync(':memory:');
@@ -1312,6 +1313,141 @@ function recordingForward(statusFor = () => 201) {
 }
 
 const NOW = Date.parse('2026-11-25T03:00:00.000Z');
+
+test('the submission ID migration preserves historical support records', () => {
+  const sqlite = new DatabaseSync(':memory:');
+  try {
+    const here = dirname(fileURLToPath(import.meta.url));
+    for (const migration of ALL_MIGRATIONS.slice(0, -1)) {
+      sqlite.exec(readFileSync(join(here, 'migrations', migration), 'utf8'));
+    }
+    const id = insertRow(sqlite, { forwarded_at: '2026-11-24T01:00:00.000Z' });
+    const previous = getRow(sqlite, id);
+    sqlite.exec(readFileSync(join(here, 'migrations', '0009_support_submission_id.sql'), 'utf8'));
+    assert.deepEqual(getRow(sqlite, id), { ...previous, submission_id: null });
+    insertRow(sqlite);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages WHERE submission_id IS NULL').get().count, 2);
+  } finally { sqlite.close(); }
+});
+
+test('retrying a keyed support request returns the existing case and only forwards once', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const forward = recordingForward();
+    const handle = createHandler(db, { forward });
+    const body = supportBody({ submission_id: crypto.randomUUID() });
+    const first = await handle(post('/api/support', body));
+    const original = await first.json();
+    const replay = await handle(post('/api/support', body));
+    assert.equal(first.status, 200);
+    assert.equal(replay.status, 200);
+    assert.deepEqual(await replay.json(), original);
+    assert.equal(original.caseId, forward.calls[0].body.caseId);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
+    assert.equal(forward.calls.length, 1);
+  } finally { sqlite.close(); }
+});
+
+test('concurrent browser form retries reserve one row before any Cloud response', async () => {
+  const { sqlite, db } = sqliteD1();
+  const body = supportBody({ submission_id: crypto.randomUUID() });
+  let release;
+  let notifyStarted;
+  const started = new Promise((resolve) => { notifyStarted = resolve; });
+  const held = new Promise((resolve) => { release = resolve; });
+  let sends = 0;
+  const forward = { url: 'https://cloud.example.test/api/support/cases', clientKey: 'website-key',
+    fetchImpl: async () => { sends += 1; notifyStarted(); await held; return { status: 201 }; } };
+  const handle = createHandler(db, { forward });
+  const first = handle(formPost('/api/support', body));
+  try {
+    await started;
+    const replay = await handle(formPost('/api/support', body));
+    assert.equal(replay.status, 303);
+    assert.equal(replay.headers.get('location'), 'https://blowhorn.ai/support/thanks/');
+    assert.equal(sends, 1);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
+  } finally {
+    release();
+    const response = await first;
+    sqlite.close();
+    assert.equal(response.status, 303);
+  }
+});
+
+test('reusing a submission ID with changed content is rejected; a new ID permits a new case', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const forward = recordingForward();
+    const handle = createHandler(db, { forward });
+    const body = supportBody({ submission_id: crypto.randomUUID() });
+    assert.equal((await handle(post('/api/support', body))).status, 200);
+    const conflict = await handle(post('/api/support', { ...body, message: 'A different message' }));
+    assert.equal(conflict.status, 409);
+    assert.equal(sqlite.prepare('SELECT message FROM support_messages').get().message, body.message);
+    assert.equal(forward.calls.length, 1);
+    assert.equal((await handle(post('/api/support', { ...body, submission_id: crypto.randomUUID() }))).status, 200);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 2);
+    assert.equal(new Set(forward.calls.map((call) => call.body.caseId)).size, 2);
+  } finally { sqlite.close(); }
+});
+
+test('a lost response after Cloud accepts a keyed submission is retried with the same case and proof', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const forward = recordingForward((_, attempt) => attempt === 1 ? new Error('lost response') : 200);
+    const handle = createHandler(db, { forward });
+    const body = supportBody({ submission_id: crypto.randomUUID() });
+    const first = await (await handle(post('/api/support', body))).json();
+    const stored = sqlite.prepare('SELECT * FROM support_messages').get();
+    assert.equal(stored.forwarded_at, null);
+    const replay = await (await handle(post('/api/support', body))).json();
+    assert.deepEqual(replay, first);
+    assert.equal(forward.calls.length, 1);
+    const retry = await retryUnforwardedSupport(db, forward, Date.parse(stored.next_forward_at) + 1);
+    assert.deepEqual(retry, { selected: 1, forwarded: 1, failed: 0 });
+    assert.equal(forward.calls[1].rawBody, forward.calls[0].rawBody);
+    assert.equal(forward.calls[1].headers['x-support-creation-proof'], forward.calls[0].headers['x-support-creation-proof']);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
+    assert.ok(sqlite.prepare('SELECT forwarded_at FROM support_messages').get().forwarded_at);
+  } finally { sqlite.close(); }
+});
+
+test('submission IDs are validated across JSON and form requests, while legacy submissions still work', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const handle = createHandler(db);
+    for (const testId of ['not-a-uuid', 'x'.repeat(200), ['invalid']]) {
+      assert.equal((await handle(post('/api/support', supportBody({ submission_id: testId })))).status, 400);
+    }
+    assert.equal((await handle(formPost('/api/support', supportBody({ submission_id: 'invalid' })))).status, 400);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 0);
+    const form = new FormData();
+    const body = supportBody({ submission_id: crypto.randomUUID() });
+    for (const [key, value] of Object.entries(body)) form.append(key, String(value));
+    assert.equal((await handle(new Request('https://api.blowhorn.ai/api/support', { method: 'POST', body: form }))).status, 303);
+    assert.equal((await handle(formPost('/api/support', body))).status, 303);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
+    assert.equal((await handle(formPost('/api/support', supportBody({ submission_id: '' })))).status, 303);
+    assert.equal((await handle(post('/api/support', supportBody()))).status, 200);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages WHERE submission_id IS NULL').get().count, 2);
+  } finally { sqlite.close(); }
+});
+
+test('a submission ID does not consume the previous support message byte budget', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const handle = createHandler(db);
+    const body = { reason: 'issue', contact_preference: 'anonymous', message: 'x'.repeat(5000), details: 'y'.repeat(5000) };
+    const size = new URLSearchParams(body).toString().length;
+    assert.ok(size <= MAX_BODY_BYTES);
+    body.source_page = 's'.repeat(MAX_BODY_BYTES - size - '&source_page='.length);
+    assert.equal(new URLSearchParams(body).toString().length, MAX_BODY_BYTES);
+    assert.equal((await handle(formPost('/api/support', { ...body, submission_id: crypto.randomUUID() }))).status, 303);
+    const oversized = await handle(post('/api/support', { message: 'x'.repeat(MAX_BODY_BYTES + 257) }));
+    assert.equal(oversized.status, 413);
+  } finally { sqlite.close(); }
+});
 
 test('a failed request-path forward is replayed by the cron with the identical case, proof and payload', async () => {
   const { sqlite, binding } = sqliteD1();

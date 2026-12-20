@@ -7,7 +7,7 @@
   blowhorn-mcp for a "blowhorn-mcp:<path>" entry. Docs and Field Manual paths
   link to the public site. A feature's video id resolves through the videos
   list, and links to its issue when the entry has one. The table scrolls
-  sideways inside its own region. */ -}}
+  sideways inside its own region, under its Maximize button (cmp-bar.html). */ -}}
 {{- $yaml := resources.Get "internal/features.yaml" -}}
 {{- if not $yaml }}{{ errorf "internal-features: assets/internal/features.yaml is not mounted (run make site-internal)" }}{{ end -}}
 {{- $data := $yaml | transform.Unmarshal -}}
@@ -33,7 +33,7 @@
 .feat-scroll { overflow-x: auto; border-radius: var(--radius-lg); }
 .feat-scroll:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .page .feat-table { max-width: none; min-width: 72rem; }
-.feat-table th { white-space: nowrap; vertical-align: bottom; }
+.feat-table thead th { white-space: nowrap; vertical-align: bottom; }
 .feat-table td { vertical-align: top; }
 .feat-name { font-weight: 600; white-space: nowrap; }
 .feat-name a { color: var(--ink); }
@@ -68,7 +68,9 @@
 {{- range $data.families }}
 <h2 id="family-{{ .id }}">{{ .name }}</h2>
 <p>{{ .summary }}</p>
-<div class="compare-scroll feat-scroll" role="region" aria-label="{{ .name }} features" tabindex="0"><table class="feat-table">
+<div data-cmp-block>
+{{ partial "cmp-bar.html" (printf "the %s features table" .name) }}
+<div class="compare-scroll feat-scroll" data-cmp-region role="region" aria-label="{{ .name }} features" tabindex="0"><table class="feat-table">
 <thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Where</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Docs</th><th scope="col">Field Manual</th><th scope="col">Video</th></tr></thead>
 <tbody>
 {{- range .features }}
@@ -111,5 +113,6 @@
 </tr>
 {{- end }}
 </tbody></table></div>
+</div>
 {{- end }}
 </div>

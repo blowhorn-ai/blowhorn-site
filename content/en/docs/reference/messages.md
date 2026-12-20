@@ -17,6 +17,15 @@ wording, then `error: store unavailable`, and exits 3. There is no
 traceback. Check the connection and run again; nothing was published
 and nothing was marked done.
 
+## This computer is not registered
+
+`error: this computer is not registered` (exit 3) means the scheduler has work
+due but this computer has no registration with your Blowhorn account in the
+selected organization, so it cannot claim anything. The scheduler registers the
+computer by itself before each pass; this appears only when that registration
+did not go through. Sign out and back in in the Blowhorn app, or run
+`blowhorn auth login`, then the next pass claims work. Nothing was started.
+
 Any other store error prints its own sentence and exits 1. A ledger
 write your account refuses names the person and stops the run before its
 next platform action, so the run halts rather than acting without

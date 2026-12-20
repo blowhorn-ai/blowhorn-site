@@ -15,7 +15,8 @@ Once you are signed in, you can also leave it with **Finish later**: that
 finishes setup only when everything setup needs is in place (you are signed
 in, the engine answers, and the extension is ready). Short of that, the
 wizard closes for this session and opens again the next time you open
-Blowhorn, with Home's **Finish setting up** naming what is left. The sign-in
+Blowhorn, with the line beside Home's **Finish setting up** naming the next
+step, such as **Next step: connect the Chrome extension**. The sign-in
 screens don't offer it, since you still need to sign in, and neither do the
 organization pick or the step that sets up your account.
 
@@ -86,7 +87,9 @@ needs something your earlier setup did not do.
   there is nothing to change. **Continue** moves on. The row of five steps
   across the top (Mission, Sign in, Browser, Profiles, First activity) shows
   where you are on every screen, and **Back** at the bottom left returns to
-  the screen before.
+  the screen you came from, and moves the keyboard to its title. Blowhorn keeps
+  the screens you have been through, so Back works the same after you quit and
+  reopen the app.
 - **Profiles:** Blowhorn shows what it found in each Chrome
   profile: the Google account, and the platform accounts signed in or
   saved there. Mark each Chrome profile and each account **in use** or
@@ -106,7 +109,9 @@ needs something your earlier setup did not do.
 
   Until an account is signed in on Blowhorn's profile, a message above the
   list says: in Blowhorn's Google Chrome window, sign in to the accounts
-  Blowhorn posts from. The list stays under it. **Open the window again**
+  Blowhorn posts from. Under it, "Report for duty in the new window." sits
+  above a checklist of the platforms Blowhorn posts to, each marked as it is
+  read signed in on that profile. The list stays under it. **Open the window again**
   reopens the last sign-in page Blowhorn opened, or the window itself. If
   that window does not open, Blowhorn says why beside the button. The app
   looks again about every 15 seconds, and when you come back to its window,

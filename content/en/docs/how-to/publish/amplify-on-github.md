@@ -63,6 +63,30 @@ With the flag, the flag wins over the activity. An activity whose `Amplify` valu
 empty or is not an issue or PR URL is skipped with a per-activity error, and
 the run continues.
 
+## Schedule it, within your reaction limits
+
+A "Post the queue" activity on GitHub amplifies its due rows like the
+command above. Your Risk Profile counts each amplified issue or pull
+request as one reaction, together with the repositories `star` stars, and
+holds the rest at the hourly or daily reaction cap:
+
+```text
+Holding Activity 3 for a later run (hourly cap (25 reaction an hour)).
+```
+
+The run's summary names the cap that held its rows, such as
+`2 held (hourly cap)`. A held row stays queued and runs once the cap has room. A run you start
+by hand is checked the same way, before it adds anything, and that
+includes a run with `--amplify`, which counts toward later runs by the
+reactions it added:
+
+```text
+post: your standard risk profile is holding work on github: hourly cap (25 reaction an hour); it can run after 2026-12-19 10:51. Nothing ran. To run it once anyway, add --ignore-risk
+```
+
+`--ignore-risk` skips the check for that run. To set your own lower limit, see
+[Daily caps](/docs/reference/configuration/#daily-caps).
+
 ## Who runs
 
 `--profile all` expands to every profile that holds a `GH_TOKEN`; a

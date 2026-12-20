@@ -419,7 +419,7 @@ A token without `content:write` is refused with `403 insufficient_scope`.
 If you do not have a Blowhorn account yet, do not look for an MCP tool
 that creates one. The `auth_sign_up` tool is intentionally not
 exposed, because account creation is consequential. Create the
-account with `blowhorn auth sign-up` or `blowhorn-axi auth sign-up`,
+account with `blowhorn auth signup` or `blowhorn-axi auth signup`,
 then come back here for a token. The steps are in
 [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
 

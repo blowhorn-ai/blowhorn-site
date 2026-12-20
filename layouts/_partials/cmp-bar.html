@@ -1,0 +1,12 @@
+{{- /* The Maximize button above an internal table. It opens the table in
+  the dialog from cmp-tools.html, which has the Full screen button
+  (assets/js/cmp-table.js). The block around a table is
+    <div data-cmp-block>
+      {{ partial "cmp-bar.html" "persona targeting matrix" }}
+      <div data-cmp-region ...><table>...</table></div>
+    </div>
+  Context: what the table is, for the button's accessible name. The bar
+  stays out of the search index. cmp-table.js builds the same bar for a raw
+  HTML table, so change both together. */ -}}
+<div class="cmp-bar" data-pagefind-ignore><button type="button" class="cmp-btn" data-cmp-maximize aria-label="Maximize {{ . }}">Maximize</button></div>
+{{- /* */ -}}

@@ -1,16 +1,15 @@
-{{- /* Shared chrome for the internal comparison tables (the
-  internal-compare and internal-personas shortcodes), emitted once per
-  page: the styles for note badges and tooltips, the maximize bar, the
-  expanded-view dialog and the tooltip element. Behaviour lives in
-  assets/js/cmp-table.js (docs bundle): cells carrying data-note show it
-  in the tooltip on hover or focus, and a block's Maximize button clones
-  its table region into the dialog, which can go full screen. Pass the
-  page: {{ partial "cmp-tools.html" .Page }} from a shortcode. */ -}}
-{{- if not (.Scratch.Get "cmpTools") -}}
-{{- .Scratch.Set "cmpTools" true -}}
+{{- /* Maximize and Full screen for every internal table: the styles for the
+  bar (cmp-bar.html), note badges and tooltips, the expanded-view dialog and
+  the tooltip element. Emitted once per page, by layouts/docs/baseof.html in
+  the internal environment and by layouts/internal-raw.html. Behavior lives in
+  assets/js/cmp-table.js: cells carrying data-note show it in the tooltip on
+  hover or focus, and a block's Maximize button clones its table region into
+  the dialog, which can go full screen. The dialog body carries the docs
+  column's classes, so a table looks the same in it as on the page. */ -}}
 <style>
 .cmp-bar { display: flex; justify-content: flex-end; margin-bottom: var(--space-2); }
-.cmp-btn { font: inherit; font-size: 0.85em; padding: 0.3em 0.9em; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.cmp-btn { font: inherit; font-size: 0.875rem; padding: 0.3em 0.9em; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.cmp-btn[data-cmp-maximize]::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.5em; vertical-align: -0.08em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'/%3E%3C/svg%3E") center / contain no-repeat; }
 .cmp-btn:hover { border-color: var(--teal); color: var(--teal-text); }
 .cmp .has-note { position: relative; cursor: help; }
 .cmp .has-note::after { content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); border: 1.5px solid var(--surface); }
@@ -26,8 +25,11 @@
 .cmp-dialog-body { flex: 1; overflow: auto; padding: var(--space-4); }
 .cmp-dialog-body .compare-scroll { overflow: visible; max-height: none; }
 .cmp-dialog-body .compare-scroll table { width: 100%; }
+.cmp-dialog-body [data-cmp-scope] { display: contents; }
+.cmp-dialog-body [data-cmp-region]:not(.compare-scroll) { max-height: 100%; margin: 0; overflow: auto; }
+@media print { .cmp-bar { display: none; } }
 </style>
-<dialog class="cmp-dialog" id="cmp-dialog" aria-label="Expanded table view">
+<dialog class="cmp-dialog" id="cmp-dialog" data-pagefind-ignore aria-label="Expanded table view">
   <div class="cmp-dialog-inner" id="cmp-dialog-inner">
     <div class="cmp-dialog-bar">
       <span class="cmp-dialog-title">Expanded view</span>
@@ -36,8 +38,7 @@
         <button type="button" class="cmp-btn" data-cmp-close>Close</button>
       </span>
     </div>
-    <div class="cmp-dialog-body"></div>
+    <div class="cmp-dialog-body page prose prose-fluid docs-page"></div>
   </div>
 </dialog>
 <div class="cmp-tip" id="cmp-tip" role="tooltip" hidden></div>
-{{- end -}}

@@ -107,6 +107,19 @@ the app, with nothing else to install.
 - A file named `blowhorn` in `~/.local/bin` that Blowhorn did not write is
   never overwritten; the app says so and leaves it alone.
 
+If you want only the command line on a Mac, with no app, install it with
+Homebrew instead: [Install the command line with Homebrew](/docs/how-to/set-up/install-with-homebrew/).
+
+## On Linux
+
+There is no Linux app, but the command line and the agent interface install
+on their own. From a Blowhorn checkout, run `tools/install.sh`: it builds the
+engine with cargo and writes `blowhorn`, `blowhorn-axi` and `blowhorn-mcp` into
+`~/.local/bin`, as the app does on a Mac. Put that folder on your `PATH`, then
+run `blowhorn setup` and `blowhorn auth login`. After that, `npx blowhorn-axi`
+and `blowhorn-axi profile list` work; the npm package lists Linux as a
+supported system.
+
 ## Update
 
 Updates come from the same releases page, and you need no GitHub account
@@ -142,6 +155,8 @@ takes and what to do if it stalls.
   background service, quitting, and updates.
 - [The Blowhorn app, screen by screen](/docs/reference/use-the-desktop-app/) -
   every screen, including Setup.
+- [Install the command line with Homebrew](/docs/how-to/set-up/install-with-homebrew/) -
+  `brew install blowhorn-ai/tap/blowhorn`, without the app
 - [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/) - the
   extension each mapped Chrome profile needs.
 - [Uninstall Blowhorn](/docs/how-to/manage/uninstall/) - remove it cleanly

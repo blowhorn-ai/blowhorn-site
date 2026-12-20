@@ -57,6 +57,13 @@ signal (logging out, for example) has nobody to answer the prompt, so with the
 setting off and a pass in flight it takes **finish, then stop**. With the
 setting on, no quit of any kind touches the service.
 
+On Windows the same setting covers the sign-in task the app set up. With it
+off, quitting stops the service (as `blowhorn service stop` does, waiting a
+short time at most) and asks the same question when a pass is in flight. The
+next time you open Blowhorn it starts the service again, but only if quitting
+the app stopped it: a service you stopped yourself with `blowhorn service stop`
+stays stopped until you run `blowhorn service start`.
+
 ## When the service keeps exiting
 
 If This computer says the background service keeps exiting, the service starts,
@@ -88,16 +95,22 @@ own.
 
 ## When the service is not running
 
-If This computer says the background service is not running, the service stopped and nothing started it again, so nothing scheduled goes out. The screen says so in a card, not a banner: what is wrong, since when, the likely cause read from the service's own state, and the last line it logged. The card offers four things you can do:
+If This computer says the background service is not running, the service stopped and nothing started it again, so nothing scheduled goes out. The screen says so in a card, not a banner: what is wrong, since when, the likely cause read from the service's own state, the last line it logged, and an **error code** to quote to support. For a service that keeps failing with no cause read, the likely cause says how its last run ended: with an error, or stopped by a signal. The rail's red line, "Blowhorn service is not running on this computer", opens it, and moves keyboard focus to the card's heading, so the next Tab reaches the card's first step.
 
-- **Restart the service** asks the service to drain and start again.
-- **Re-register the service** asks the app to register it again from this app.
-- **Open service log** opens the service log.
-- **Report the issue** opens support with the app, engine and extension versions, the diagnosis and the last lines of the log already filled in.
+The card lists the steps for that code, and each step Blowhorn can take is a button, so the fix offered matches the cause:
+
+| State | Error code | Steps |
+|---|---|---|
+| Not registered | `blowhorn-desktop-1004` | **Register the service**, **Contact support** |
+| Registered but stopped | `blowhorn-desktop-1005` | **Register the service**, **Open service log**, **Contact support** |
+| Not running | `blowhorn-desktop-1006` | **Restart the service**, **Register the service**, **Open service log**, **Contact support** |
+| Keeps failing, cause not read | `blowhorn-desktop-1007` | **Register the service**, **Open service log**, **Contact support** |
+
+Four other states show their code and steps in the banner under the header: turned off in System Settings (`blowhorn-desktop-1008`, **Open Login Items**), running from another copy of Blowhorn (`blowhorn-desktop-1009`, **Register the service**), passes stopped while the process is alive (`blowhorn-desktop-1010`, **Restart the service**, **Open service log**, **Contact support**), and a status that cannot be read (`blowhorn-desktop-1011`, **Read again**). [Error codes](/docs/reference/error-codes/) lists each code's causes in full.
 
 After you take one, the screen reads the service again and says whether it now runs. The **On duty** switch follows the same state: it cannot read on while the screen says the service is not running.
 
-A service that keeps exiting gets the same card, with the cause in the diagnosis's words; the full card with its remediations stays on the Troubleshooting tab.
+A service the engine diagnosed as exiting gets the same card with its own code, such as `blowhorn-engine-1007`, and the cause in the diagnosis's words, with four quick buttons (**Restart the service**, **Re-register the service**, **Open service log**, **Report the issue**); the full card with its remediations stays on the Troubleshooting tab.
 
 The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that launchd holds the registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.
 
@@ -128,7 +141,10 @@ background service. Scheduling on this computer runs from the normal install.
 That run also leaves `~/.zshrc`, `~/.local/bin`, the app's open-at-login item,
 the `blowhorn://` link handler and the installed app in `/Applications` alone.
 It never reads the account you signed in with in your login Keychain, and it
-keeps its own sign-in and Google Chrome folders inside its data folder. Its menu bar
+keeps its own sign-in and Google Chrome folders inside its data folder, along with
+the files the app writes for the Chrome side panel and the last schedule reads it
+shows while the engine is slow. So it never changes what the side panel in your own
+Google Chrome shows. Its menu bar
 icon reads `test`, and its tooltip says `Blowhorn (test)`.
 It still reads the service's state, so Setup shows it, and when it quits it
 stops any Chrome it started on a throwaway folder under the system temp

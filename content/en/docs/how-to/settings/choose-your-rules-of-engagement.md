@@ -26,11 +26,21 @@ values (`blowhorn risk set cautious`, `defaults.risk_profile: cautious`,
 the Risk Profile, so old scripts keep working.
 
 Choose it in the app on the **Posture** screen: the slider at the top is
-the choice for everyone, a track from Safety on (slow end, in the
-brand's teal blue) through Weapons tight (teal) to Weapons free (fast
-end, in coral). The same choice shows as a mini-slider in
+the choice for everyone, a track that fades from deep teal at Safety on
+(the slow end) through yellow at Weapons tight to coral at Weapons free
+(the fast end). Drag the Blowhorn logo along it, click a spot on the
+track, or tap one of Major's three poses. The pointer is a hand over the
+slider and a closed hand while you drag; you can move it again while
+your last choice is still saving, and the newest choice is the one kept.
+The same choice shows as a mini-slider in
 the menu-bar popover, which opens Posture, and changing it anywhere
 changes it everywhere.
+
+Posture opens in Simple, with the slider and one line that counts your
+exceptions. Turn on **Show all controls** to see the grid and every limit for
+that visit, or set the view Posture opens in under **Settings > General >
+Rules of engagement**. To set one platform or profile apart from Simple, open
+the **Exceptions** row.
 
 Or use `blowhorn risk set cautious`. `blowhorn risk show` says which preset
 is in effect and where it came from, and `blowhorn risk grid` lists every
@@ -45,7 +55,7 @@ To run one platform more carefully for every profile, for example
 LinkedIn on Safety on while the rest stay on Weapons tight:
 
 1. Open **Posture**.
-2. In the grid, pick the chip in the **Each platform** row under
+2. In the grid, pick the mark in the **Each platform** row under
    **LinkedIn**. It opens a small slider: move it to **Safety on**.
 
 Or, from Terminal:
@@ -57,21 +67,24 @@ blowhorn risk set cautious --platform linkedin
 The choice is kept with your organization, so every computer you run
 Blowhorn on uses it. If your organization cannot keep it yet, it is saved on
 this computer only: the command says `scope: this_computer` with the reason,
-the app says so in one line under the grid, and the chip's slider reads
+the app says so in one line under the grid, and the mark's slider reads
 **Set here, on this computer only**.
 
-Each grid cell shows only its rules of engagement (Safety on, Weapons tight
-or Weapons free), or Warming with the preset it returns to under it; hold the
-pointer over a chip to see where its choice comes from. Your organization's
+Each grid cell is a bullhorn mark with no words: an outline for Safety on,
+filled for Weapons tight, and filled with three sound-wave arcs for Weapons
+free. Their colors match the slider: teal, yellow and coral. A legend above
+the grid explains the marks. If the Voice in Settings, Language and voice, is Plain, the
+same levels read Cautious, Standard and Brisk. Hold the pointer over a mark to
+read its level in words and see where its choice comes from. Your organization's
 choice for that platform comes first, so when it already has one, the command
 says it still applies on every computer and this computer's choice has no
 effect until an organization admin clears it. Choose **Follows Everyone**
-under the same chip's slider, or run `blowhorn risk set default --platform
+under the same mark's slider, or run `blowhorn risk set default --platform
 linkedin`, to clear it.
 
 ## Set one profile, or one profile on one platform
 
-- **One profile on every platform:** pick the chip in that profile's
+- **One profile on every platform:** pick the mark in that profile's
   **Every platform** column and move its slider, or
   `blowhorn risk set cautious --profile company`. When a platform has its own
   choice, the slider's window says that the more careful of the two wins and
@@ -79,9 +92,10 @@ linkedin`, to clear it.
 - **One profile on one platform:** pick that profile's cell under the
   platform, or `blowhorn risk set brisk --profile company --platform x`.
 
-A chip you chose is filled; a dashed chip is inherited, and the line under
-it says where it comes from ("from LinkedIn", "from this profile", "from
-everyone"). To put a cell back, point at it and press its reset, or choose
+A mark on a tinted disc is a choice made in that cell; a mark in a dashed ring
+is inherited, and pointing at it says where it comes from ("from LinkedIn", "from this profile", "from
+everyone"). With **Show all controls** on, one line above the grid says the
+same, and that the more careful choice wins when two apply. To put a cell back, point at it and press its reset, or choose
 **Inherit** in its menu; the menu names what it would inherit first. A
 platform's or a profile's slider says **Set here.** with **Follows Everyone**
 to put it back, or **Follows Everyone** and the preset it follows.
@@ -113,6 +127,16 @@ Under the grid, **The limits Blowhorn keeps** starts from the preset: change
 the pace and daily caps per platform in **by platform** (pick a platform by its
 logo, then slide each cap), and the other limits below it, including typing and
 pointer timing. Each change saves as you make it.
+
+Under **Typing**, a live demo beneath the dials types a few short sentences with
+the settings as you edit them, before anything saves: slide the delay, jitter,
+pauses or mistakes and the demo follows. It runs in the app only and types into
+no page. A mistyped key shows in red until the demo backs it out, and a strip of
+bars under the text shows the gap before each recent key: uneven bars are the
+jitter, amber bars are pauses, and a red bar is a slip. A tally counts mistakes
+corrected and pauses. Pauses and mistakes run on the Playwright driver only, so the demo shows
+Playwright's typing. With reduced motion on, it shows the finished text and waits
+for **Play**.
 
 The header reads "Custom, based on Weapons tight, 3 dials changed" once
 dials move, and **reset to preset** puts every dial back. No dial may exceed a
@@ -238,9 +262,9 @@ those 14 days, from about a quarter of Safety on's caps on day one
 only then does your chosen preset take over.
 
 You can still choose a preset while a profile warms up: on the Posture screen
-its cells keep reading **Warming**, and the line under each chip names the
-preset you chose ("then Weapons free"), which takes over when the warm-up
-ends. The 14 days start at the first run that reached the platform: a run
+each of its cells carries a dark flame badge on the level you chose, which
+takes over when the warm-up ends. Pointing at the cell reads "Warming, then
+Weapons free". The 14 days start at the first run that reached the platform: a run
 that failed before it did anything there, such as one stopped because Chrome
 was missing, does not start them. A profile idle longer than the 15-day
 ledger window warms up again. A run you start yourself is not held by the
@@ -277,11 +301,19 @@ single preset; its targets resolve their own. For a single run you
 start by hand, `blowhorn --risk-profile cautious post ...` overrides
 everything for that run only.
 
+To see whether an activity's own choice differs from Posture, read
+`blowhorn schedule list --json`: each activity's `risk_profile` is the preset
+it runs under and `risk_profile_posture` is the preset Posture gives that
+profile on that platform without the activity's own choice. They match unless
+the activity set its own; both are empty for an activity that names no single
+profile and platform.
+
 An activity's own choice stays as you set it, even when it is looser than
 the Posture page: an activity on Weapons free runs Weapons free while the
-same profile is on Safety on everywhere else. (A choice on one order in New
-order works the other way and can only tighten.) Two things still stand
-above it: the 14-day warm-up, and a limit the platform publishes.
+same profile is on Safety on everywhere else. (A new order has no choice of
+its own: it follows Posture, so it is never looser or tighter than the
+profile and platform it targets.) Two things still stand above it: the
+14-day warm-up, and a limit the platform publishes.
 
 ## A limit the platform publishes is the one hard stop
 

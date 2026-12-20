@@ -1,4 +1,17 @@
 {{- /* A self-contained HTML report mounted into assets/internal/ from
-  the blowhorn repository (config/internal/hugo.toml), emitted as is, outside
-  baseof. The page names it with the `report` front matter key. */ -}}
-{{- with resources.Get .Params.report }}{{ .Content | safeHTML }}{{ else }}{{ errorf "internal-raw: %s is not mounted (run make site-internal)" $.Params.report }}{{ end -}}
+  the blowhorn repository (config/internal/hugo.toml), emitted outside
+  baseof. The page names it with the `report` front matter key. The report is
+  emitted as is, plus the table tools every internal page has (cmp-tools.html
+  and assets/js/cmp-table.js, which gives each of its tables the Maximize
+  button) before </body>. The report does not load site.css, so the tokens
+  the tools use are set here, on the tools alone; it is light only. */ -}}
+{{- with resources.Get .Params.report }}
+{{- $js := resources.Get "js/cmp-table.js" | minify | fingerprint }}
+{{- $tools := printf `<style>
+.cmp-bar, .cmp-dialog, .cmp-tip { --space-2: 8px; --space-3: 12px; --space-4: 16px; --radius-sm: 6px; --surface: #fff; --surface-raised: #F4F7F6; --line-strong: #5B6A70; --teal-text: #00756A; }
+</style>
+%s<script src="%s" integrity="%s" defer></script>
+</body>` (partial "cmp-tools.html" $) $js.RelPermalink $js.Data.Integrity }}
+{{- if not (in .Content "</body>") }}{{ errorf "internal-raw: %s has no </body> for the table tools" $.Params.report }}{{ end }}
+{{- replace .Content "</body>" $tools 1 | safeHTML }}
+{{- else }}{{ errorf "internal-raw: %s is not mounted (run make site-internal)" $.Params.report }}{{ end -}}

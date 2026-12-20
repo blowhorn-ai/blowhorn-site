@@ -1,7 +1,7 @@
 ---
 title: "blowhorn auth"
 linkTitle: "auth"
-description: "blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization."
+description: "blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, signup, status, switch-organization."
 weight: 103
 ---
 
@@ -15,7 +15,7 @@ The `blowhorn auth` commands. Each one's `--help` prints the same text.
 | [`auth login`](#blowhorn-auth-login) | Sign in to Blowhorn at https://cloud.blowhorn.ai in your browser. |
 | [`auth logout`](#blowhorn-auth-logout) | Sign out of Blowhorn and clear the local entitlement attestation cache. |
 | [`auth share-activity-publicly`](#blowhorn-auth-share-activity-publicly) | Show or set whether your completed runs can appear in the public activity feed. |
-| [`auth sign-up`](#blowhorn-auth-sign-up) | Create a Blowhorn account from the command line, with no browser. |
+| [`auth signup`](#blowhorn-auth-signup) | Create a Blowhorn account from the command line, with no browser. |
 | [`auth status`](#blowhorn-auth-status) | Show whether Blowhorn credentials and an entitlement attestation are present. |
 | [`auth switch-organization`](#blowhorn-auth-switch-organization) | Switch the signed-in account to another of its organizations. |
 
@@ -62,7 +62,7 @@ blowhorn auth login [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--sign-up` | boolean | `false` | Open https://cloud.blowhorn.ai to create a new account instead of signing in; it comes back the same way. |
+| `--signup` | boolean | `false` | Open https://cloud.blowhorn.ai to create a new account instead of signing in; it comes back the same way. |
 | `--no-browser` | boolean | `false` | Print the sign-in address and wait for the answer on 127.0.0.1 without opening a browser (`--json` implies it). |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Accepted and ignored by `blowhorn auth`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
@@ -75,7 +75,7 @@ Examples:
 
 ```bash
 blowhorn auth login
-blowhorn auth login --sign-up
+blowhorn auth login --signup
 blowhorn auth login --no-browser --json
 ```
 
@@ -140,14 +140,14 @@ blowhorn auth share-activity-publicly --json
 
 Output: json with `--json`, text otherwise.
 
-## blowhorn auth sign-up
+## blowhorn auth signup
 
 Create a Blowhorn account from the command line, with no browser.
 
-Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the sign-up verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a sign-up started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --sign-up`.
+Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the sign-up verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a sign-up started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
 
 ```text
-blowhorn auth sign-up [OPTIONS]
+blowhorn auth signup [OPTIONS]
 ```
 
 | Flag | Type | Default | Description |
@@ -163,17 +163,17 @@ blowhorn auth sign-up [OPTIONS]
 | `--resend` | boolean | `false` | Email a new verification code for a sign-up started on this computer. |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Accepted and ignored by `blowhorn auth`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
-| `--pace` | string |  | Accepted by `blowhorn auth sign-up` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
-| `--risk-profile` | string |  | Accepted by `blowhorn auth sign-up` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+| `--pace` | string |  | Accepted by `blowhorn auth signup` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn auth signup` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 
 Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
 
 Examples:
 
 ```bash
-blowhorn auth sign-up --email you@example.com --first-name You --last-name Example --password-stdin --json
-blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --code 123456 --json
-blowhorn auth sign-up --signup-id 11111111-1111-4111-8111-111111111111 --resend --json
+blowhorn auth signup --email you@example.com --first-name You --last-name Example --password-stdin --json
+blowhorn auth signup --signup-id 11111111-1111-4111-8111-111111111111 --code 123456 --json
+blowhorn auth signup --signup-id 11111111-1111-4111-8111-111111111111 --resend --json
 ```
 
 Output: json with `--json`, text otherwise.

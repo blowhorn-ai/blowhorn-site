@@ -120,6 +120,9 @@
   --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
   --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* JetBrains Mono draws -<, >-, -- and :// as joined glyphs. A rule that sets
+     commands, paths or URLs in mono sets this too, so they read as typed. */
+  --font-mono-features: "calt" 0, "liga" 0;
 
   /* Spacing, 4px base */
   --space-1: 4px;
@@ -245,6 +248,7 @@ a:where(:hover, :focus-visible) { color: var(--link-hover); }
 
 code, kbd, pre {
   font-family: var(--font-mono);
+  font-feature-settings: var(--font-mono-features);
   font-size: 13px;
   line-height: 20px;
   font-weight: 400;
@@ -806,7 +810,7 @@ body.docs { --measure: var(--measure-docs); }
 .ia-term { background: var(--near-black); color: var(--cream); }
 .ia-term .ia-bar { background: rgba(255, 255, 255, 0.06); border-bottom-color: rgba(255, 255, 255, 0.14); }
 .ia-term .ia-caption { color: rgba(255, 246, 224, 0.6); }
-.ia-code { display: block; padding: 8px 10px 10px; font-family: var(--font-mono); font-size: 8.5px; line-height: 1.9; white-space: nowrap; overflow: hidden; }
+.ia-code { display: block; padding: 8px 10px 10px; font-family: var(--font-mono); font-feature-settings: var(--font-mono-features); font-size: 8.5px; line-height: 1.9; white-space: nowrap; overflow: hidden; }
 .ia-cline { display: block; overflow: hidden; text-overflow: ellipsis; }
 .ia-cline b { color: var(--yellow); font-weight: 700; }
 .ia-cline.ok { color: var(--teal-bright, #00D3A9); }

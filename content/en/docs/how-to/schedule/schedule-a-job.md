@@ -31,7 +31,19 @@ stores it. `blowhorn schedule save` does the same when your change names no plat
 and prints one line saying it did.
 
 Before you save it, **Dry fire** in the editor rehearses the routine as you have it and
-stops before acting, so nothing is sent or changed.
+stops before acting, so nothing is sent or changed. Closing the editor stops it. It works
+for every command the editor offers, with two limits:
+
+- A routine that posts to Hacker News is refused, one on "all" platforms included:
+  rehearsing it would sign in to Hacker News.
+- On Windows, every Dry fire of a routine is refused for now.
+
+Some routines are rehearsed in Google Chrome, signed in as the profile: posts for
+LinkedIn, X or Reddit, accept, withdraw, and an invite that reads your LinkedIn
+connections.
+
+A follow routine for GitHub lists who it would follow. One for Bluesky, X or "all"
+platforms checks the routine and its profiles and lists no one.
 
 To move a job, drag its next time to another time. Only the next one moves, and
 only to a time still ahead; the dashed times after it follow on their own. From

@@ -8,7 +8,9 @@ weight: 231
 Blowhorn works on GitHub through GitHub's API, never the browser, with the `GH_TOKEN` in your account.
 
 Follows accounts with `blowhorn follow` and lists an audience with
-`blowhorn source --platform github --repo`. Searches issues and pull
+`blowhorn source --platform github --repo`. GitHub shows the stargazers and
+watchers lists only to a repository's admins and collaborators; see
+[Build a GitHub audience](/docs/how-to/grow/build-a-github-audience/#repositories-you-do-not-administer). Searches issues and pull
 requests with `blowhorn find --platform github`, read-only through
 GitHub's search API: `--repo`, `--type`, and `--state` narrow it, and
 the other find filters translate to search qualifiers. See
@@ -17,7 +19,10 @@ Under `post`, GitHub
 amplifies only: it adds all five uplifting reactions (+1, laugh,
 hooray, heart, rocket) to the issue or pull request the `--amplify`
 flag or the activity's "Amplify" column names, from every selected profile
-under its own token. Re-running adds none of them twice.
+under its own token. Re-running adds none of them twice. Your Risk
+Profile counts each amplified issue or pull request as one reaction, so a
+`post` run, scheduled or by hand, shares GitHub's reaction caps with
+`star`.
 
 One command group works differently: `blowhorn github` runs through
 GitHub's GraphQL API instead of the REST API, with no CLI to install

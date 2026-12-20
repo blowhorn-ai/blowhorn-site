@@ -4,6 +4,7 @@ heading: Your message is on its way
 heading_id: thanks-title
 description: Your support message reached the Blowhorn team.
 layout: plain
+support_submission_confirmed: true
 url: /support/thanks/
 sitemap:
   disable: true

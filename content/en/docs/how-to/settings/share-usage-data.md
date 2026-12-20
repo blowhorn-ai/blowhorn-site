@@ -49,8 +49,8 @@ what would change without saving anything.
 
 ## Not the same as failure reports
 
-Failure reports are a separate setting, **send failure reports** on the
-Posture screen, described under
+Failure reports are a separate setting, **Send failure reports**, in the same
+Privacy card in Settings, described under
 [Failure reports](/docs/explanation/your-data/#failure-reports). Turning
 one off leaves the other as it is.
 
