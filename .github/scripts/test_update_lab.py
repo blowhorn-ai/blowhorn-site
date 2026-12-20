@@ -220,6 +220,30 @@ class ProbeTest(unittest.TestCase):
         self.assertEqual(update_lab.number(True), "none")
 
 
+class HelperStateTest(unittest.TestCase):
+    # The helper's failure sentences as update-windows-helper.ts writes them; a probe prints only their fixed words.
+    def test_a_helper_failure_is_named_by_its_fixed_words_never_its_text(self):
+        cases = {
+            "the installer ended without installing Blowhorn 3.0.31": "setup-installed-nothing",
+            "the installer did not finish within 300 seconds": "setup-timeout",
+            "the new version did not report a healthy start within 90 seconds": "never-healthy",
+            "the installer could not run: Access to C:\\Users\\runneradmin is denied": "setup-could-not-run",
+            "the new version did not report a healthy start within 90 seconds; the previous installer did not put the previous version back": "never-healthy+rollback-installed-nothing",
+            "the installer could not run: the installer could not be started (code 9)": "setup-not-started",
+            "a sentence the helper never writes": "other",
+        }
+        for text, words in cases.items():
+            with self.subTest(words=words):
+                self.assertEqual(update_lab.helper_failure(text), words)
+        self.assertEqual(update_lab.helper_failure(None), "none")
+
+    def test_an_outcome_prints_its_flags_and_failure_words_only(self):
+        outcome = {"ok": False, "version": "3.0.32", "restored": True, "error": "the new version did not report a healthy start within 90 seconds"}
+        self.assertEqual(update_lab.outcome_words(outcome), "ok no restored yes failure never-healthy")
+        self.assertEqual(update_lab.outcome_words({"ok": "true"}), "ok unreadable restored unreadable failure none")
+        self.assertEqual(update_lab.outcome_words(None), "none")
+
+
 class VersionsTest(unittest.TestCase):
     def test_the_lab_builds_the_product_version_and_the_next_two_patches(self):
         self.assertEqual(update_lab_build.lab_versions(json.dumps({"version": "3.0.29"})), ["3.0.29", "3.0.30", "3.0.31"])

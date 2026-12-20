@@ -253,6 +253,76 @@ def process_cpu(exe):
     return cpu
 
 
+# The update helper's failure sentences (update-windows-helper.ts), as fixed words; joined by "; " when the rollback failed too.
+HELPER_FAILURES = (
+    ("setup-timeout", "did not finish within"),
+    ("setup-installed-nothing", "ended without installing"),
+    ("never-healthy", "did not report a healthy start"),
+    ("setup-not-started", "could not be started"),
+    ("rollback-installed-nothing", "did not put the previous version back"),
+    ("rollback-could-not-run", "the previous installer could not run"),
+    ("setup-could-not-run", "the installer could not run"),
+)
+
+
+def helper_failure(text):
+    """Each part of a helper's failure sentence as its fixed word, never its text."""
+    if not isinstance(text, str) or not text:
+        return "none"
+    words = [next((word for word, phrase in HELPER_FAILURES if phrase in part), "other") for part in text.split("; ")]
+    return "+".join(words)
+
+
+def read_json(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def outcome_words(outcome):
+    if outcome is None:
+        return "none"
+    flag = lambda key: {True: "yes", False: "no"}.get(outcome.get(key), "unreadable")
+    return f"ok {flag('ok')} restored {flag('restored')} failure {helper_failure(outcome.get('error'))}"
+
+
+HELPER_PROCESSES = (
+    "$cache = $env:BLOWHORN_LAB_CACHE.TrimEnd('\\') + '\\'; $helper = 0; $setup = 0; "
+    "foreach ($w in (Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)) { "
+    "if ([string]$w.CommandLine -match 'update\\.ps1') { $helper++ }; "
+    "if ($w.ExecutablePath -and ([string]$w.ExecutablePath).StartsWith($cache, [StringComparison]::OrdinalIgnoreCase)) { $setup++ } }; "
+    "\"$helper $setup\""
+)
+
+
+def helper_state(places):
+    """Where the update helper stands, from its run folders and processes: fixed words and counts only."""
+    runs = sorted(places.update_cache.glob("windows-update-*")) if places.update_cache.is_dir() else []
+    run = runs[-1] if runs else None
+    has = lambda name: "yes" if run is not None and (run / name).is_file() else "no"
+    done = powershell(HELPER_PROCESSES, cache=places.update_cache)
+    counts = (done.stdout.strip().splitlines() or [""])[-1].split() if done and done.returncode == 0 else []
+    helper, setup = (counts + ["?", "?"])[:2] if all(c.isdigit() for c in counts) else ("?", "?")
+    previous = "yes" if Path(f"{places.install_dir}.previous").exists() else "no"
+    return (
+        f"run folders {len(runs)}, plan {has('plan.json')}, script {has('update.ps1')}, outcome {outcome_words(read_json(run / 'outcome.json') if run else None)}, "
+        f"result {outcome_words(read_json(places.user_data / 'update-result.json'))}, helper processes {helper}, setup processes {setup}, "
+        f"install.previous {previous}, listed {installed_version(places.install_dir) or 'none'}"
+    )
+
+
+def wait_noting(predicate, seconds, places, label):
+    """wait_for, noting the helper's state every PROBE_EVERY_S seconds while it waits."""
+    started = time.monotonic()
+    while True:
+        value = wait_for(predicate, min(PROBE_EVERY_S, max(0.0, seconds - (time.monotonic() - started))))
+        if value or time.monotonic() - started >= seconds:
+            return value
+        note(f"{label} at {int(time.monotonic() - started)}s: {helper_state(places)}")
+
+
 def host_key_present():
     done = run(["reg", "query", chrome_lab.HOST_KEY, "/ve"])
     return bool(done and done.returncode == 0)
@@ -694,7 +764,10 @@ def update_pass(places, feed, port, installers, older, newer):
     feed.offer(installers[newer], newer, installers[older], older)
     if not ask_for_update(places, feed, port, older, newer):
         return False
-    ok = say(f"Installed apps lists {newer}", wait_for(lambda: installed_version(places.install_dir) == newer, INSTALL_S), installed_version(places.install_dir) or "none")
+    listed = wait_noting(lambda: installed_version(places.install_dir) == newer, INSTALL_S, places, "helper")
+    ok = say(f"Installed apps lists {newer}", listed, installed_version(places.install_dir) or "none")
+    if not listed:
+        note(f"helper after the wait: {helper_state(places)}")
     ok &= say(f"{newer} reports a healthy start", wait_for(lambda: read_healthy(places.healthy) == newer, HEALTHY_S))
     running = wait_for(lambda: running_versions(places.exe) == {newer}, APP_START_S)
     ok &= say(f"only {newer} runs from the install folder", bool(running), ",".join(sorted(running_versions(places.exe))) or "none")
@@ -714,7 +787,7 @@ def rollback_pass(places, feed, port, installers, kept, broken):
         healthy_seen.append(read_healthy(places.healthy))
         return installed_version(places.install_dir) == kept and running_versions(places.exe) == {kept}
 
-    back = wait_for(restored, ROLLBACK_S, step=3)
+    back = wait_noting(restored, ROLLBACK_S, places, "rollback helper")
     ok &= say(f"{broken} never reports a healthy start", broken not in healthy_seen)
     ok &= say(f"the helper puts {kept} back, and it runs", bool(back), f"listed {installed_version(places.install_dir) or 'none'}")
     # The helper reopens the restored version with its own environment; NSIS's watcher may reopen it first, with the
