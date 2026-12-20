@@ -180,6 +180,7 @@ Rule (Lee, 12 Oct 2026): **anywhere the site shows a command a reader might run,
 4. **Inline commands in prose** (`blowhorn ...` in backticks) get a small copy button after them. A layout marks any other inline command with `data-copy` (`<code data-copy>npx blowhorn-axi</code>`), since the script cannot tell it from a name. Commands with placeholders such as `<url>` are not copyable; show them in a card with the placeholder explained instead.
 5. **Accessible:** the copy button is a real button with an `aria-label`, reachable by keyboard, and "Copied" is announced through an `aria-live` region. Code scrolls horizontally rather than wrapping; it must work at 320px.
 6. **No third-party scripts** for highlighting or copy: Hugo's built-in Chroma with class output, and a small local script.
+7. **Set as typed.** JetBrains Mono's ligatures (`calt` and `liga`) draw `-<`, `>-`, `--` and `://` as joined glyphs. `code`, `kbd` and `pre` turn them off with `font-feature-settings: var(--font-mono-features)`; any other rule that sets commands, paths or URLs in `--font-mono` sets it too, after any `font` shorthand, which resets it.
 
 ## Interface art
 
