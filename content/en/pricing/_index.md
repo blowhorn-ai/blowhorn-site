@@ -2,9 +2,9 @@
 title: Pricing
 seo_title: Blowhorn pricing - free during early access
 description: Blowhorn is free during early access, with no limits on voices or platforms. Paid plans aren't set yet. Here's what a voice is and how plans will count them.
-lead: Free while early access lasts. Every platform Blowhorn works with, and more than we can list here, as many voices as you run, all from your own browser, as you, without handing anyone your password.
+lead: Free while early access lasts. Every platform Blowhorn works with, and more than we can list here, as many voices as you run, all from your own browser, as you, with no vendor server logging in as you.
 layout: pricing
-lastmod: 2026-11-18
+lastmod: 2026-12-20
 sitemap:
   changefreq: monthly
   priority: 0.8
@@ -12,8 +12,8 @@ sitemap:
 # FAQ entries carry a category (Plans, Voices, Accounts and computers). The
 # template groups by category in that order, so keep the list in that order.
 included:
-  - title: No passwords handed over
-    body: Blowhorn posts from your own signed-in browser. We never ask for your password, cookies or two-factor codes.
+  - title: No server logs in as you
+    body: Blowhorn signs in and posts only from your own computers. Any password or token a run needs is kept in your Blowhorn account.
   - title: No license keys
     body: Your plan lives in your Blowhorn account. Sign in on a computer and it just knows what you have.
   - title: Keeps going offline
@@ -49,7 +49,7 @@ faq:
   - q: My teammates and I share a brand. How does that count?
     category: Voices
     visual: shared-brand
-    a: "The brand is one voice, however many people help with it. A teammate who posts as themselves is their own voice. Nobody hands over a password: Blowhorn never asks for one."
+    a: "The brand is one voice, however many people help with it. A teammate who posts as themselves is their own voice. Nobody shares a password: each teammate signs in as themselves."
   - q: What's the difference between a Blowhorn account, a Blowhorn profile and a Chrome profile?
     category: Accounts and computers
     a: "Your Blowhorn account is you as a customer: you sign in at cloud.blowhorn.ai, and it's where a plan lives. A Blowhorn profile holds one sign-in per platform, so a second LinkedIn or X account means a second Blowhorn profile. A Chrome profile belongs to your browser and keeps its saved sign-ins. Blowhorn pairs each Blowhorn profile with a Chrome profile on your computer and posts from there. A Blowhorn profile is usually one voice, but not always: LinkedIn Pages ride along inside the admin's Blowhorn profile and still count as voices of their own."

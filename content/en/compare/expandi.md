@@ -31,7 +31,7 @@
   ],
   "featured": true,
   "group": "LinkedIn growth tools",
-  "lastmod": "2026-11-20",
+  "lastmod": "2026-12-20",
   "layout": "versus",
   "linkTitle": "Expandi",
   "loses": [
@@ -147,7 +147,7 @@
   "verdict": "Blowhorn isn't a bot. It's you. Expandi is a serious outbound machine: LinkedIn and email sequences, branching Smart Sequences, InMails and personalization at volume, run from its cloud. If that volume is the job, pick Expandi, honestly. Blowhorn is for careful outreach and real-person amplification, from your own browser, on every platform you post on.",
   "weight": 21,
   "wins": [
-    "You never hand over your LinkedIn password or cookie to a vendor server",
+    "No vendor server ever logs in to LinkedIn as you",
     "Careful LinkedIn outreach: invite to a page, accept invites, withdraw stale ones, with a dry run first",
     "Posts and amplifies on other platforms too, not just LinkedIn",
     "Safety controls and one pause switch for the whole fleet"

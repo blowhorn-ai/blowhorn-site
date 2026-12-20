@@ -31,11 +31,11 @@ Twitter and JSON-LD descriptions (the tagline stands in when it does not).
 to rotate every variant. Variants not listed never rotate, but still render after the
 rotating ones, so `?hero=<id>` reaches them for review (`?hero=<n>` counts rotating heroes only).
 
-Production rotates 26 heroes, one per UTC day, in priority order (Lee, 18 November
+Production rotates 25 heroes, one per UTC day, in priority order (Lee, 18 November
 2026). He asked for the most compelling variants first, for a layman marketer: a
 concrete pain in plain words, a clear outcome, a privacy angle where the claim is
 honest, and readable copy. Only claims the capability dump supports. No Instagram,
-TikTok or Windows claims. With 26 ids a given hero comes back every 26 days.
+TikTok or Windows claims. With 25 ids a given hero comes back every 25 days.
 
 `copy-paste` is the default and fallback (no-JavaScript, crawlers and social
 previews). Tab chaos is the broadest pain, the headline is plain, and the outcome
@@ -58,35 +58,38 @@ descriptions, so `content/en/_index.md`'s `description` follows `copy-paste`.
 The rest of the rotation keeps every previously approved hero, sorted by the same
 bar. Close cousins of the top three come next, then pricing, identity, fleet and
 control, then narrower agency and team lines, then the AI hybrid set (Yi,
-2026-10-20) plus `r2-ai-orders`. The 18 round 2 heroes (Blowhorn Marketing,
+2026-10-20) plus `r2-ai-orders`. The 17 round 2 heroes (Blowhorn Marketing,
 2026-10-27, approved by Lee) have a headline only, no subhead and no `cta`, so
 their secondary button is "See how it works".
 
 | # | id | Headline | Why this place |
 | --- | --- | --- | --- |
-| 4 | `r2-password` | Your password called. It wants to stay home. | Same custody story as #2, punchy but less specific. |
-| 5 | `r2-ovation` | Your launch deserves an ovation, not a pity like. | Same launch-day pain as #3, shorter and less concrete. |
-| 6 | `r2-sound-wave` | Make a sound wave, not a ripple. | Core amplify differentiator; the metaphor is less plain than #3. |
-| 7 | `r2-advocacy` | Employee advocacy, minus the enterprise invoice. | Pricing pain small marketing teams already have a name for. |
-| 8 | `r2-per-breath` | Social tools charge per seat, per post, per breath. | Familiar SaaS-pricing jab, still no stale numbers. |
-| 9 | `r2-no-meter` | No meter. No credits. No rationing. | Same pricing family, slightly less of a scene. |
-| 10 | `r2-backup` | Not a bot. Just you, with backup. | Identity and privacy in plain words, less of a pain. |
-| 11 | `r2-every-computer` | Every computer you own, reporting for duty. | Unique fleet claim; more feature than pain. |
-| 12 | `r2-halt` | Second thoughts? One button halts the whole army. | Clear control outcome, supported by pause. |
-| 13 | `r2-whisper` | The algorithm can't hear a whisper. | Reach metaphor; the outcome is less explicit. |
-| 14 | `r2-scarecrows` | Bought likes are scarecrows with thumbs up. | Funny anti-fake-engagement line, weaker on outcome. |
-| 15 | `r2-crickets` | Built by a tiny team that got tired of crickets. | Origin story and trust, not a visitor's next action. |
-| 16 | `r2-manners` | Automation with manners. | Safety and pace, a bit vague on its own. |
-| 17 | `r2-juggling` | Juggling clients? Put the balls down. | Agency pain; narrower than the founder-marketer lead. |
-| 18 | `r2-agency-name` | Your agency's name on it. Our army behind it. | White-label agency line, narrower still on the homepage. |
-| 19 | `r2-remote-team` | Remote team. One battle plan. Everyone keeps their own keys. | Strong privacy, but team onboarding is still Coming soon. |
-| 20 | `r2-army-marches` | Close your laptop. The army keeps marching. | Fleet failover is real if another computer is awake; easy to misread as "works while your computer is off", which we do not claim. |
-| 21 | `plug-in-ai` | Automate your social voice. Plug in AI anytime. | Best of the AI set for a marketer, still feature-led. |
-| 22 | `scripted-ai-ready` | Scripted where it counts. AI where it helps. | Former default; the hybrid rule is insider next to tab chaos. |
-| 23 | `ai-optional` | Your voice, automated. AI optional, never in charge. | AI-assist control, less of a concrete pain. |
-| 24 | `same-rules` | You post. Your agent posts. Same rules. | For the agent-heavy user. |
-| 25 | `human-or-ai` | One queue. Every profile. Human or AI. | Fleet plus agents, three ways to drive. |
-| 26 | `r2-ai-orders` | Let your AI give the orders. Blowhorn follows them. | AI-control line, most insider of the set. |
+| 4 | `r2-ovation` | Your launch deserves an ovation, not a pity like. | Same launch-day pain as #3, shorter and less concrete. |
+| 5 | `r2-sound-wave` | Make a sound wave, not a ripple. | Core amplify differentiator; the metaphor is less plain than #3. |
+| 6 | `r2-advocacy` | Employee advocacy, minus the enterprise invoice. | Pricing pain small marketing teams already have a name for. |
+| 7 | `r2-per-breath` | Social tools charge per seat, per post, per breath. | Familiar SaaS-pricing jab, still no stale numbers. |
+| 8 | `r2-no-meter` | No meter. No credits. No rationing. | Same pricing family, slightly less of a scene. |
+| 9 | `r2-backup` | Not a bot. Just you, with backup. | Identity and privacy in plain words, less of a pain. |
+| 10 | `r2-every-computer` | Every computer you own, reporting for duty. | Unique fleet claim; more feature than pain. |
+| 11 | `r2-halt` | Second thoughts? One button halts the whole army. | Clear control outcome, supported by pause. |
+| 12 | `r2-whisper` | The algorithm can't hear a whisper. | Reach metaphor; the outcome is less explicit. |
+| 13 | `r2-scarecrows` | Bought likes are scarecrows with thumbs up. | Funny anti-fake-engagement line, weaker on outcome. |
+| 14 | `r2-crickets` | Built by a tiny team that got tired of crickets. | Origin story and trust, not a visitor's next action. |
+| 15 | `r2-manners` | Automation with manners. | Safety and pace, a bit vague on its own. |
+| 16 | `r2-juggling` | Juggling clients? Put the balls down. | Agency pain; narrower than the founder-marketer lead. |
+| 17 | `r2-agency-name` | Your agency's name on it. Our army behind it. | White-label agency line, narrower still on the homepage. |
+| 18 | `r2-remote-team` | Remote team. One battle plan. Everyone keeps their own keys. | Strong privacy, but team onboarding is still Coming soon. |
+| 19 | `r2-army-marches` | Close your laptop. The army keeps marching. | Fleet failover is real if another computer is awake; easy to misread as "works while your computer is off", which we do not claim. |
+| 20 | `plug-in-ai` | Automate your social voice. Plug in AI anytime. | Best of the AI set for a marketer, still feature-led. |
+| 21 | `scripted-ai-ready` | Scripted where it counts. AI where it helps. | Former default; the hybrid rule is insider next to tab chaos. |
+| 22 | `ai-optional` | Your voice, automated. AI optional, never in charge. | AI-assist control, less of a concrete pain. |
+| 23 | `same-rules` | You post. Your agent posts. Same rules. | For the agent-heavy user. |
+| 24 | `human-or-ai` | One queue. Every profile. Human or AI. | Fleet plus agents, three ways to drive. |
+| 25 | `r2-ai-orders` | Let your AI give the orders. Blowhorn follows them. | AI-control line, most insider of the set. |
+
+The headline "Your password called. It wants to stay home." was removed on 20 December 2026:
+sign-in credentials are kept in the person's Blowhorn account, so do not write a hero that
+says passwords stay on their computer. Browser sessions do, as #2 says.
 
 Hero copy says computer, never Mac, and browser, never Chrome (Lee, 2026-10-28).
 `make check-naming` enforces the Mac half, with no exceptions.

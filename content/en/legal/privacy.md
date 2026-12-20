@@ -2,12 +2,12 @@
 title: Privacy
 heading: What Blowhorn stores, and where
 description: What the Blowhorn website and the Blowhorn app store, where they store it, and what the app sends.
-lead: Last updated 19 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+lead: Last updated 20 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 layout: legal
 weight: 10
 aliases:
   - /privacy.html
-lastmod: 2026-12-19
+lastmod: 2026-12-20
 sitemap:
   changefreq: yearly
   priority: 0.3
@@ -70,16 +70,17 @@ The form on the [support page](/support/) sends a message to the Blowhorn team. 
 
 ### On your computer {#on-your-machine}
 
-- Every action Blowhorn takes is executed on one of your computers. On LinkedIn, X, Reddit, Hacker News and YouTube, it acts through your Chrome profile. On Bluesky, GitHub, Slack and X, it calls the platform's API from your computer. On YouTube, a profile you give the YouTube Data API consent also reads its analytics, and uploads, comments, replies and likes, through Google's YouTube Data and Analytics APIs from your computer.
+- Every action Blowhorn takes is executed on one of your computers. On LinkedIn, X, Reddit, Hacker News, YouTube, Instagram, Facebook and TikTok, it acts through your Chrome profile. On Bluesky, GitHub and Slack, it calls the platform's API from your computer. On YouTube, a profile you give the YouTube Data API consent also reads its analytics, and uploads, comments, replies and likes, through Google's YouTube Data and Analytics APIs from your computer.
+- Publishing to Instagram, Facebook and TikTok is not switched on yet: a run skips a post queued for them and publishes nothing there. For an Instagram Business or Creator account whose access token you store, Blowhorn calls Instagram's Graph API from your computer instead of Chrome. Today it does so only to exchange that token for a new one, when you run `blowhorn profile auth --platform instagram`.
 - Your Blowhorn account keeps the queue and results in sync across your computers and coordinates them. It does not sign in, post or act for you from a server.
-- Configuration lives in `.blowhorn.yaml` inside the installation. The store connection, including its password, lives in `~/.config/blowhorn/store.yaml`, readable only by your user account.
-- For LinkedIn, X, Reddit and Bluesky, the password a run signs in with is read from `profiles/<name>/config.yaml` inside the installation, and `blowhorn profile set` writes it there.
+- Configuration lives in `.blowhorn.yaml` inside the installation. The sign-in to your Blowhorn account lives in your macOS Keychain, or in a `cloud-token` file beside `cloud.yaml`, readable only by your user account. A `~/.config/blowhorn/store.yaml` file left by an older version is no longer read.
+- Blowhorn keeps no platform password, token or app password in a file on your computer. Each one a run signs in with is a credential in [your Blowhorn account](#in-your-blowhorn-account), written there by the `blowhorn profile set` command. A password left in an older version's local profile file is never read.
 - The app keeps its cached copy of your organization's plan features in your macOS Keychain.
-- Run logs are written to the `logs/` directory of the installation. The menu-bar app keeps its preferences and state under `~/Library/Application Support/Blowhorn/`.
+- Run logs are written to the `data/logs/` directory of the installation. The menu-bar app keeps its preferences and state under `~/Library/Application Support/Blowhorn/`.
 
 ### In Chrome, through the Blowhorn extension
 
-The extension works only for the Blowhorn app on your computer, over Chrome's native messaging. It acts only on the sites Blowhorn supports, only in the Chrome profiles you install it in, and only when the app asks. It reaches YouTube only in a Chrome profile where you allowed it to, and you can take that back in Chrome at any time. Everything it reads goes to that app and nowhere else: it reports to no server of its own, and it keeps nothing itself.
+The extension works only for the Blowhorn app on your computer, over Chrome's native messaging. It acts only on the sites Blowhorn supports, only in the Chrome profiles you install it in, and only when the app asks. It reaches YouTube and Instagram only in a Chrome profile where you allowed that site, and you can take that back in Chrome at any time. TikTok is not among its sites yet. Everything it reads goes to that app and nowhere else: it reports to no server of its own, and it keeps nothing itself.
 
 - Sign-in information: a session cookie or token on a supported site, read when the app needs to reuse a sign-in you already have. Today that is your Slack workspace session, which the app keeps in your account (below).
 - Your communications: the posts, comments and messages the app asks it to enter and send as you.
@@ -96,14 +97,17 @@ The use of information received through the Blowhorn Chrome extension adheres to
 Keeping this in your account is what lets you install Blowhorn on any number of computers, your own or your teammates', and run them as one. Every computer works from the same queue, and the computers coordinate through it, so the same post isn't sent from two of them. Your analytics cover every computer. Your content still goes out as long as one of those computers is awake. Your account holds:
 
 - The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures are kept for 30 days, as YouTube's policies require. When you remove the YouTube Data API consent at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), the next YouTube run deletes every YouTube figure kept.
-- Platform credentials, in your organization's credentials table: GitHub tokens, Hacker News passwords, Slack tokens and workspace sessions, and, for YouTube, the channel's address and the Data API consent you gave Google (your own OAuth client's ID and secret, the refresh token and the access granted). The access token that consent refreshes stays in memory for the run and is never stored. For profiles set up before October 2026, it also holds the LinkedIn, X, Reddit and Bluesky passwords copied in when those profiles moved to your account. Blowhorn reads these credentials when it checks which profile may act on which platform. GitHub, Hacker News and Slack runs sign in with the stored value; for Slack that is the workspace session captured from your Chrome, or a Slack app token you enter. LinkedIn, X, Reddit and Bluesky runs sign in with the copy in the local `config.yaml` above.
+- Platform credentials, in your organization's credentials table: GitHub tokens, Hacker News passwords, Slack tokens and workspace sessions, and, for YouTube, the channel's address and the Data API consent you gave Google (your own OAuth client's ID and secret, the refresh token and the access granted). The access token that consent refreshes stays in memory for the run and is never stored. It also holds the LinkedIn, X and Reddit passwords and the Bluesky app passwords a run signs in with. Blowhorn reads these credentials when it checks which profile may act on which platform. Every run signs in with the stored value; for Slack that is the workspace session captured from your Chrome, or a Slack app token you enter.
+- For Instagram, Facebook and TikTok, the credential holds no password, because you sign in to those sites yourself in Chrome. It names the account: your Instagram username, your Facebook profile's address or your TikTok username. If you store them, it also holds an Instagram Business or Creator account's ID and access token, and a Facebook Page's ID and access token.
+- A credential can also name the account it belongs to (a username, a handle, or a profile or channel address) and, for a sign-in you confirmed in Chrome instead of a password, that Chrome profile's folder.
+- API keys, if you store them with `blowhorn profile set`: an X app's key and secret with its access token and secret; a Reddit app's client ID and secret, redirect address, user agent and refresh token; and a Slack app's ID, client ID and secret, signing secret and verification token. No Blowhorn command sends the X, Reddit or Facebook Page values to those platforms today.
 - Which Chrome profile each Blowhorn profile uses on each computer: the computer's name, the Chrome profile's folder and display name, and the Google account signed in to that Chrome profile.
 - The handling of that data is governed by the [account privacy policy](https://layer5.io/company/legal/privacy/).
 
 ### What the app sends
 
 - Posts, video uploads, comments, reactions and invitations to the platforms a profile is configured for, when an approved row is due or when you run a command. Nothing is published from a dry run.
-- A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs GitHub credentials: when a GitHub token is already on your computer (`GH_TOKEN`, `GITHUB_TOKEN` or `gh auth token`), the app sends it with that request, and updating downloads the disk image published with the newest release, installs the Blowhorn app from it into `/Applications` and relaunches. Without a token, the update button opens that release page in your browser and the app downloads nothing itself.
+- A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs no GitHub credentials. When a GitHub token is already in the app's environment (`GH_TOKEN` or `GITHUB_TOKEN`), the app sends it with that request, only so GitHub's limit on anonymous requests doesn't apply. Updating downloads the disk image published with the newest release, installs the Blowhorn app from it into `/Applications` and relaunches. When a release has no disk image, the update button opens that release page in your browser and the app downloads nothing itself.
 - A request to your account for your organization's plan features, sent with your account token and your organization's id. The app caches the answer in your Keychain.
 - Link-click counts, when usage data is on, described under [Usage data](#usage-data). The app carries no third-party analytics or crash-reporting library. The usage data and failure reports below are sent by the app itself.
 
@@ -138,7 +142,7 @@ When the app shows a failure, such as a store it cannot reach, it saves a small 
 - What is never sent: your email address, posts, account names, content, config files, logs and Chrome data.
 - How long reports are kept: Blowhorn keeps failure reports for 90 days.
 - Support follow-up: if you contact support about a failure, you may type in an email address for a follow-up. That address is sent only when you type it in. The automatic report itself contains no email address.
-- Turning it off: failure reports are on by default. Turn them off in Posture, in the "Where your sign-ins live" card, under "Send failure reports". When off, no report is stored or sent.
+- Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under "Send failure reports". When off, no report is stored or sent.
 
 ## Frequently Asked Questions {#questions}
 

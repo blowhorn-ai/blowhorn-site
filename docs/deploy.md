@@ -464,7 +464,8 @@ wide content") also shoots the MCP server reference's tool tables at 1440,
 every docs page. A change to the docs sidebar or contents (DESIGN.md "Docs
 navigation on narrow screens") also shoots a docs page top at 768 and 375 px
 and the opened Docs menu at 375 px; the check opens and closes that menu on
-every docs page below 992px.
+every docs page below 992px. The same check opens the legal pages and fails when
+a short command wraps or the page scrolls sideways.
 
 ## Internal section (Hugo segments and module mounts)
 

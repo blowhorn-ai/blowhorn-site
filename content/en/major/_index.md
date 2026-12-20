@@ -5,7 +5,7 @@ description: The life, legend and loud opinions of Major Blowhorn, Blowhorn's dr
 lead: Thirty years of basic training. One horn. Zero patience for messages nobody hears.
 layout: major
 outputs: ["HTML", "md", "dispatches"]
-lastmod: 2026-11-20
+lastmod: 2026-12-20
 sitemap:
   changefreq: weekly
   priority: 0.4
@@ -184,7 +184,7 @@ troops:
     id: 'gi-donkey'
     img: 'assets/brand/cast/gi-donkey-base.webp'
     alt: 'The G.I., a grumpy donkey in a helmet with a coral blanket and padlocked saddlebags'
-    v: 'A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools ask you to hand your logins to their cloud. He keeps them on your own computer and doesn''t lend them out, not even to Major. Stubborn? Absolutely. That''s the job description.'
+    v: 'A grumpy donkey hauling padlocked saddlebags full of your passwords. Other tools log in as you from their cloud. He signs in only from your own computer and doesn''t lend your logins out, not even to Major. Stubborn? Absolutely. That''s the job description.'
     links:
       - t: "Where your data lives"
         u: '/docs/explanation/your-data/'
