@@ -31,6 +31,10 @@ it also opens the Docs menu like a reader and fails when it does not open, is
 taller than MENU_FRACTION of the screen, marks or shows no current page, or
 does not close on Escape with focus back on its button.
 
+The legal pages (/legal/...) have no docs shell. They are held to two rules:
+no sideways page scroll, and inline code of SHORT_CODE characters or fewer
+stays on one line (DESIGN.md "Docs reading", "Inline code").
+
 Chrome comes from $CHROME_BIN, else the first of CHROME_NAMES on PATH, else
 the macOS app bundle. No Chrome is an error, never a pass.
 
@@ -88,6 +92,9 @@ KEY_CAP = 224
 # The opened Docs menu must fit in this fraction of the screen, so the row
 # that opened it stays in view (the panel itself is capped at 70vh).
 MENU_FRACTION = 0.8
+# Inline code up to this many characters never splits (DESIGN.md "Docs
+# reading"; layouts/_partials/code-short.html marks it).
+SHORT_CODE = 24
 HARNESS_PATH = "/__docs-layout-harness.html"
 RESULT_PATH = "/__docs-layout-result"
 PROGRESS_PATH = "/__docs-layout-progress"
@@ -240,12 +247,23 @@ function keyColumn(doc, win, table) {
   }
   return problems;
 }
+function sideways(doc) {
+  const root = doc.documentElement;
+  if (root.scrollWidth <= root.clientWidth + 1) return [];
+  return ["page scrolls sideways: " + root.scrollWidth + "px wide in a " + root.clientWidth + "px viewport"];
+}
+function measureLegal(doc) {
+  const problems = sideways(doc);
+  for (const code of doc.querySelectorAll(".prose :is(p, li, dd, blockquote) code:not(:where(table *, pre *))")) {
+    if (code.textContent.length <= __SHORT_CODE__ && code.getClientRects().length > 1) {
+      problems.push("short inline code wraps: " + JSON.stringify(code.textContent));
+    }
+  }
+  return problems;
+}
 function measure(doc, win, width) {
   const problems = navigation(doc, win, width);
-  const root = doc.documentElement;
-  if (root.scrollWidth > root.clientWidth + 1) {
-    problems.push("page scrolls sideways: " + root.scrollWidth + "px wide in a " + root.clientWidth + "px viewport");
-  }
+  problems.push(...sideways(doc));
   for (const code of doc.querySelectorAll(".table-scroll :is(th, td) code")) {
     if (code.getClientRects().length > 1) {
       problems.push("table code wraps: " + JSON.stringify(code.textContent.slice(0, 60)));
@@ -301,8 +319,9 @@ function measure(doc, win, width) {
         const doc = f.contentDocument, win = f.contentWindow;
         await doc.fonts.ready;
         await frames();
-        const problems = measure(doc, win, width);
-        if (width < __SHELL_BREAKPOINT__) problems.push(...await menuBehaviour(doc, win));
+        const legal = path.startsWith("/legal/");
+        const problems = legal ? measureLegal(doc) : measure(doc, win, width);
+        if (!legal && width < __SHELL_BREAKPOINT__) problems.push(...await menuBehaviour(doc, win));
         out.push({ path, width, problems });
       }
       f.remove();
@@ -349,6 +368,11 @@ def docs_pages(build_dir: Path) -> tuple[list[str], int]:
     return pages, tables
 
 
+def legal_pages(build_dir: Path) -> list[str]:
+    """The built Trust Center hub and every policy page, as site paths."""
+    return ["/" + html.relative_to(build_dir).as_posix() for html in sorted((build_dir / "legal").rglob("index.html"))]
+
+
 def harness_html(pages: list[str]) -> bytes:
     html = (
         HARNESS.replace("__PAGES__", json.dumps(pages))
@@ -362,6 +386,7 @@ def harness_html(pages: list[str]) -> bytes:
         .replace("__RAIL_BREAKPOINT__", str(RAIL_BREAKPOINT))
         .replace("__MENU_FRACTION__", str(MENU_FRACTION))
         .replace("__KEY_CAP__", str(KEY_CAP))
+        .replace("__SHORT_CODE__", str(SHORT_CODE))
         .replace("__MENU_PERCENT__", str(round(MENU_FRACTION * 100)))
     )
     return html.encode("utf-8")
@@ -552,6 +577,8 @@ def main(argv: list[str] | None = None) -> int:
         if tables == 0:
             print("check-docs-layout: no docs page holds a table; the table rules would pass unmeasured", file=sys.stderr)
             return 2
+        if not args.page:
+            pages += legal_pages(build_dir)
         results = measure(build_dir, pages, find_chrome())
     except (FileNotFoundError, RuntimeError) as err:
         print(f"check-docs-layout: {err}", file=sys.stderr)
@@ -561,10 +588,11 @@ def main(argv: list[str] | None = None) -> int:
         for problem in r["problems"]:
             print(f"{r['path']} at {r['width']}px: {problem}", file=sys.stderr)
     if failures:
-        print(f"check-docs-layout: {len(failures)} page/width pair(s) break DESIGN.md \"Tables and wide content\" or \"Docs navigation on narrow screens\"", file=sys.stderr)
+        print(f"check-docs-layout: {len(failures)} page/width pair(s) break DESIGN.md \"Docs reading\", \"Tables and wide content\" or \"Docs navigation on narrow screens\"", file=sys.stderr)
         return 1
+    legal = sum(p.startswith("/legal/") for p in pages)
     with_tables = "" if tables is None else f" ({tables} with tables)"
-    print(f"check-docs-layout: {len(pages)} docs page(s){with_tables} hold the layout at {', '.join(f'{w}x{h}' for w, h in VIEWPORTS)}")
+    print(f"check-docs-layout: {len(pages) - legal} docs page(s){with_tables} and {legal} legal page(s) hold the layout at {', '.join(f'{w}x{h}' for w, h in VIEWPORTS)}")
     return 0
 
 

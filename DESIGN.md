@@ -45,7 +45,7 @@ Docs pages are read for minutes at a time, so they are calmer than the marketing
 
 - **Type.** Paragraphs, list items, definitions and quotes are 17/28. Paragraphs sit 20px apart and list items 12px apart. The page lead, tables, cards, the inline contents and the page footer keep their own type. The body face stays Instrument Sans.
 - **Measure.** `--text-measure` is 48ch in a docs column, about 65 characters a line in Instrument Sans (`ch` is the width of "0", wider than the average letter).
-- **Inline code.** 0.875em in running text. A token of 24 characters or fewer never splits (`layouts/_partials/docs-content.html` marks it `code-short`); a longer one wraps.
+- **Inline code.** 0.875em in running text. A token of 24 characters or fewer never splits, here and on the legal pages (`layouts/_partials/code-short.html` marks it `code-short`); a longer one wraps. `make check-docs-layout` measures it on the legal pages.
 - **Ground.** No drifting glow behind docs in dark: a plain, still `--surface`.
 - **No pure white.** Docsy's dark text and code colors follow `--ink`.
 

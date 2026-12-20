@@ -294,6 +294,25 @@ class CheckDocsLayoutTest(unittest.TestCase):
         self.assertRegex(err, r'at 768px: key column "Setting" is \d+px for \d+px of content')
         self.assertNotIn("docs nav is open on load", err)
 
+    def test_short_command_that_splits_on_a_legal_page_fails(self) -> None:
+        # Bug: the privacy page split "blowhorn profile set" over two lines
+        # on a phone. A longer path may still wrap there.
+        chrome_or_skip(self)
+        page = self.site / "legal" / "privacy" / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_text(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Privacy</title></head>'
+            '<body><main class="page"><div class="prose" style="width: 120px"><ul><li>Written there by the '
+            "<code>blowhorn profile set</code> command, with state under "
+            "<code>~/Library/Application Support/Blowhorn/</code>.</li></ul></div></main></body></html>",
+            encoding="utf-8",
+        )
+        self.assertEqual(layout.legal_pages(self.site), ["/legal/privacy/index.html"])
+        code, err = run([str(self.site), "--page", "legal/privacy/index.html"])
+        self.assertEqual(code, 1, err)
+        self.assertIn('at 320px: short inline code wraps: "blowhorn profile set"', err)
+        self.assertNotIn("Application Support", err)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,5 @@
+{{- /* Marks short inline code in rendered HTML, so CSS can keep it whole on
+  one line (site.css, code.code-short); a longer run stays free to wrap. See
+  DESIGN.md, "Docs reading". Context: the HTML. Used by docs-content.html and
+  legal.html. */ -}}
+{{- replaceRE `<code>([^<]{1,24})</code>` `<code class="code-short">$1</code>` (string .) | safeHTML -}}
