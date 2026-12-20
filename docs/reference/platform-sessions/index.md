@@ -62,7 +62,7 @@ The report is the computer's whole list and replaces the last one:
 - after a session check (`blowhorn profile status --check-sessions` or
   `--check-platform`), right after the mappings list too, so each sign-in
   names a mapping your account holds;
-- when you sign in (`blowhorn auth login`, `blowhorn auth sign-up`), after
+- when you sign in (`blowhorn auth login`, `blowhorn auth signup`), after
   the [read-back of the mappings](/docs/reference/chrome-profile-mappings/#read-back-at-sign-in).
 
 A report with no entries is sent when no mapping holds a sign-in: it clears

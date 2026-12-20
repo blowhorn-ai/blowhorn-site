@@ -498,6 +498,21 @@ running its older Python native host is moved to `blowhorn-host` by the
 next install, setup or ensure, which says so. `--native-host python` is
 refused: that host is gone.
 
+A run with a data folder of its own (`BLOWHORN_USER_DATA_DIR`, as a
+test or preview run of the desktop app sets it) that still runs on your
+own home folder never writes the native host there, since that launcher
+and manifest are the ones your everyday Chrome starts:
+`chrome extension-install` refuses with nothing written (`--dry-run`
+included), `blowhorn setup` skips its native-host step, and a run's
+on-demand ensure reports that it could not write the host. Give such a
+run a home folder of its own (`HOME`) to install a host into it.
+
+On Windows the host is registered in your own Chrome registry key and
+the manifest goes in your Blowhorn folder, wherever the run's folders
+point, so a run with a data folder of its own never registers it:
+`chrome extension-install` refuses with nothing written (`--dry-run`
+included).
+
 ### What the side panel says about your sign-in
 
 An open side panel changes by itself, with no click or reopen. When you
@@ -835,8 +850,8 @@ first with `blowhorn auth login`. `--group` saves `chromeGroup` and `--window` s
 the same way. `--dry-run`, with a mode, `--group` or `--window`, reads that stored account,
 reports it with the change on top, and writes nothing; when the account cannot be read it says why
 and changes nothing. `--json` prints one object: `mode`,
-`source` (`rollback`, `account` or `default`), `account`, `account_error`,
-`rollback`, `rollback_error`, `features`, `group` and `group_account`, `window`
+`source` (`account` or `default`), `account`, `account_error`,
+`features`, `group` and `group_account`, `window`
 (`side_tab`, `own_window` or `split_view`) and `window_account`, and `written`.
 
 ## `blowhorn chrome active-tab`

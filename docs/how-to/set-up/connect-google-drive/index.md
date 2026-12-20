@@ -13,9 +13,11 @@ computer never sees a Google password or token.
 ## From the app
 
 1. Open Settings from the account menu (or press ⌘,), then choose **Connections**.
-2. Choose **Connect**. Your browser opens your Blowhorn account's Google Drive page.
-3. Sign in to Blowhorn there if it asks, as the same person who is signed in to
-   the app. Then choose your Google account and allow access.
+2. Choose **Connect**. Your browser opens a page that names the Blowhorn account
+   and organization that will receive the Drive. The app asked Blowhorn for this
+   link with its own sign-in, so the browser does not ask you to sign in to
+   Blowhorn. The link works once and expires after about a minute.
+3. Choose **Continue**, then choose your Google account and allow access.
 4. Come back to the app. The card says **Connected as** your Google email as soon
    as the connection appears. It checks again every few seconds for five minutes,
    and whenever you come back to the window; **Check again** checks at once.
@@ -29,8 +31,8 @@ with Google and removes the connection.
 
 ## From the command line
 
-Open the page in your browser and wait up to five minutes for the new
-connection:
+Open the one-time connect page in your browser and wait up to five minutes for the
+new connection:
 
 ```bash
 blowhorn storage connect gdrive --wait 300
@@ -50,9 +52,13 @@ Every command takes `--json`. See [`blowhorn storage`](/docs/reference/cli/stora
 
 ## When it does not connect
 
-- **Signed in to Blowhorn as someone else in your browser:** sign in there as the
-  same person who is signed in to the app, then connect again. An attempt started
-  as one person cannot finish as another.
+- **The page says the link expired or was used:** choose **Connect** again for a
+  new link. Each link works once, for about a minute.
+- **Your browser asks you to sign in to Blowhorn, or shows a sign-in error:**
+  Blowhorn has not yet turned on one-time links for your account's server, so the
+  app opened the Google Drive page that needs a browser sign-in. Sign in there as
+  the same person who is signed in to the app, then connect again. An attempt
+  started as one person cannot finish as another.
 - **Google Drive connections are not available yet:** your Blowhorn account cannot
   connect Google Drive yet. Try again later.
 - **No organization chosen:** a connection takes the organization chosen in your

@@ -28,7 +28,8 @@ account, never a file on your computer. Every action Blowhorn takes runs on one 
 computers; Blowhorn never signs in or acts for you from a server.
 
 The daily logs, the run ledger copy, and the scheduler heartbeat live under the log
-directory. The sign-in to your account lives in your keychain, or in a 0600
+directory. The run ledger copy is also counted toward every limit, so keep it: without it
+a computer cannot tell a lost run history from an empty one. The sign-in to your account lives in your keychain, or in a 0600
 `cloud-token` file beside `cloud.yaml` outside the engine's folder. A plan attestation,
 once fetched, is kept in your keychain for the offline grace.
 
@@ -110,8 +111,8 @@ queue is cleared from your computer once Cloud accepts it; one Cloud
 refuses stays queued and is retried with a growing delay, at most a
 day apart.
 
-You can turn reports off: Posture has a "Send failure reports" switch
-in the "Where your sign-ins live" card,
+You can turn reports off: Settings has a "Send failure reports" switch
+in the Privacy card, beside Usage sharing,
 and `blowhorn config set defaults.diagnostics.enabled false` does the
 same from the command line. Off means nothing is queued or sent.
 

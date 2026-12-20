@@ -159,7 +159,7 @@ What each public command needs, and which engine answers it:
 | `auth login` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `auth logout` | - | - | - | - | yes | - | rust | yes | hidden | - | yes |
 | `auth share-activity-publicly` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
-| `auth sign-up` | - | - | - | - | yes | - | rust | no | hidden | - | yes |
+| `auth signup` | - | - | - | - | yes | - | rust | no | hidden | - | yes |
 | `auth status` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `auth switch-organization` | - | - | - | - | yes | - | rust | yes | destructive | - | yes |
 | `chrome active-tab` | - | - | - | - | yes | - | rust | yes | ro | - | yes |

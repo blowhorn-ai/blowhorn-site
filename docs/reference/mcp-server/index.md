@@ -75,9 +75,9 @@ into two tools:
 - **Run** - the service, the desktop app, and the store:
   `service status`, `service tick-now`, `desktop status`, and
   `store`.
-- **Observe** - what happened: `analytics history`,
-  `analytics activity`, `analytics activities`, `diagnostics reports`,
-  and `report`.
+- **Observe** - what happened: `analytics history`, `analytics daily`,
+  `analytics posts`, `analytics activity`, `analytics activities`,
+  `diagnostics reports`, and `report`.
 - **Meta** - the computer itself: `setup` and `upgrade`. `uninstall`
   is hidden by default.
 
@@ -101,6 +101,9 @@ prints the tool list and exits. The npm package
 launcher too, released separately from the app, and is not a server to
 point a client at. Until its next release it starts the server only when
 `~/.local/bin/blowhorn-mcp` exists (the app or `tools/install.sh` writes it).
+On Windows, npm installs this package from blowhorn-mcp's next release; the
+release before it lists only macOS, so npm refuses it there with
+`EBADPLATFORM`.
 
 From a checkout with the Rust engine built (`make engine-rust-build`),
 the checkout's `blowhorn-mcp` launcher runs that binary's `mcp-server`
@@ -261,7 +264,10 @@ that place:
   (`keychain` or `file`);
 - a value whose schema is marked `x-mcp-not-secret: true`, such as
   `profile_status`'s `credential_keys_present`, which lists the names of
-  the credential keys that are set, never their values.
+  the credential keys that are set, never their values, and
+  `platforms_capabilities`'s Bluesky `actions.app_password` facts, which
+  say how the app-password endpoints answer and are read only from
+  Blowhorn's own capability registry.
 
 This holds for every session, whatever its protocol version, so the text
 and `structuredContent` always say the same thing.
@@ -387,7 +393,7 @@ They are not in
 use. The answer never says how to enable it: that is the operator's
 choice, below. Their `x-mcp` (or the `x-mcp` variant that
 names them) says `expose: false`. Account creation is consequential,
-so agents use `blowhorn auth sign-up` or `blowhorn-axi auth sign-up`
+so agents use `blowhorn auth signup` or `blowhorn-axi auth signup`
 instead of opting `auth_sign_up` in. The steps are in [Create an
 account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
 
@@ -413,7 +419,7 @@ BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS=auth_logout \
 ### Agent account sign-up
 
 Do not opt `auth_sign_up` in to create an account. Use
-`blowhorn auth sign-up` or `blowhorn-axi auth sign-up`, as described
+`blowhorn auth signup` or `blowhorn-axi auth signup`, as described
 in [Create an account as an
 agent](/docs/how-to/set-up/create-an-account-as-an-agent/). The CLI
 sends these requests to `https://cloud.blowhorn.ai`. Every request
@@ -430,10 +436,7 @@ sends `User-Agent: blowhorn-cli/<version>` and no `Cookie` header.
 
 The token is kept the same way `blowhorn auth login` keeps it, and
 never appears in `--json` output. Never print the password, the
-token, or the verifier. The commands landed in the
-[sign-up CLI change](https://github.com/blowhorn-ai/blowhorn/pull/4028).
-The axi wrappers landed in the
-[blowhorn-axi sign-up change](https://github.com/blowhorn-ai/blowhorn/pull/4042).
+token, or the verifier.
 
 ### MCP calls act as the signed-in account
 
@@ -516,9 +519,12 @@ there becomes the string `"[redacted]"`.
 
 The server checks every tool's schema when it starts and refuses to
 start if a secret-named field would reject `"[redacted]"` without being
-kept by one of those rules, so no tool declares a schema it can never
-meet. In the current schemas no field is affected. The "only before
-redaction" row above remains as a safety net. Some MCP client libraries
+kept by one of those rules. The check reads the field names a schema
+declares. A secret-named key that is only a key of an open map, such as
+the name of a fact section in `platforms_capabilities`, is known only
+when the command prints it, so the check cannot see it; such a key is
+declared by name where it appears and marked there. The "only before
+redaction" row above is the safety net for any the check cannot see. Some MCP client libraries
 refuse a result that has no `structuredContent` from a tool that
 declares an `outputSchema`; with such a client, read such a result as
 text, or use a session on an earlier protocol version.

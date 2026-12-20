@@ -16,6 +16,14 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-desktop-1001](/docs/reference/error-codes/blowhorn-desktop-1001/) | ErrServiceUnreachableAfterUpgrade | error | The Blowhorn service cannot be reached after the update. |
 | [blowhorn-desktop-1002](/docs/reference/error-codes/blowhorn-desktop-1002/) | ErrServiceRegistrationStale | warning | The service registration belongs to an older Blowhorn build. |
 | [blowhorn-desktop-1003](/docs/reference/error-codes/blowhorn-desktop-1003/) | ErrNativeHostLauncherStale | warning | The browser's native-host launcher points at an older Blowhorn build. |
+| [blowhorn-desktop-1004](/docs/reference/error-codes/blowhorn-desktop-1004/) | ErrServiceNotRegistered | error | Blowhorn's background service is not registered on this computer. |
+| [blowhorn-desktop-1005](/docs/reference/error-codes/blowhorn-desktop-1005/) | ErrServiceStopped | error | Blowhorn's background service is registered but not running. |
+| [blowhorn-desktop-1006](/docs/reference/error-codes/blowhorn-desktop-1006/) | ErrServiceNotRunning | error | Blowhorn's background service is not running. |
+| [blowhorn-desktop-1007](/docs/reference/error-codes/blowhorn-desktop-1007/) | ErrServiceKeepsFailing | error | Blowhorn's background service keeps failing as it starts. |
+| [blowhorn-desktop-1008](/docs/reference/error-codes/blowhorn-desktop-1008/) | ErrServiceTurnedOffInSettings | error | Blowhorn's background service is turned off in System Settings. |
+| [blowhorn-desktop-1009](/docs/reference/error-codes/blowhorn-desktop-1009/) | ErrServiceFromOtherCopy | warning | Blowhorn's background service runs from another copy of Blowhorn. |
+| [blowhorn-desktop-1010](/docs/reference/error-codes/blowhorn-desktop-1010/) | ErrServiceStalled | warning | Blowhorn's background service is running but has not started a pass lately. |
+| [blowhorn-desktop-1011](/docs/reference/error-codes/blowhorn-desktop-1011/) | ErrServiceStatusUnreadable | error | Blowhorn could not read the background service's status. |
 
 ## blowhorn-engine
 
@@ -50,4 +58,8 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1026](/docs/reference/error-codes/blowhorn-engine-1026/) | ErrRunHistoryTruncated | informational | Run history is longer than the window Blowhorn reads, so the oldest runs were not read. |
 | [blowhorn-engine-1027](/docs/reference/error-codes/blowhorn-engine-1027/) | ErrCredentialNoDirectMessages | error | This Bluesky app password can't reach direct messages. |
 | [blowhorn-engine-1028](/docs/reference/error-codes/blowhorn-engine-1028/) | ErrCommandNotAvailableHere | error | This command is not available in this version of Blowhorn yet. |
+| [blowhorn-engine-1029](/docs/reference/error-codes/blowhorn-engine-1029/) | ErrPlanRequired | error | Your organization's plan doesn't include this. |
+| [blowhorn-engine-1030](/docs/reference/error-codes/blowhorn-engine-1030/) | ErrForbidden | error | Your account doesn't have permission for this in the selected organization. |
+| [blowhorn-engine-1031](/docs/reference/error-codes/blowhorn-engine-1031/) | ErrStoreRateLimited | error | Your Blowhorn account is being rate limited. |
+| [blowhorn-engine-1032](/docs/reference/error-codes/blowhorn-engine-1032/) | ErrRunHistoryUntrusted | warning | The run history cannot be relied on, so no limit can be checked. |
 

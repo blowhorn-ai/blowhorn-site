@@ -96,15 +96,24 @@ Start from what you saw. Each symptom names its fix page.
   <activity>`. See [Find out why a job did not run](/docs/how-to/schedule/why-not-run/).
 - **Nothing is claimed on this computer.** You may be paused. See [Pause and
   resume posting](/docs/how-to/schedule/pause/).
+- **The Dashboard Fleet card says you're signed out, so the fleet's duty can't
+  be read.** This computer has no sign-in to your Blowhorn account, or
+  Blowhorn refused the one it has. Press **Sign in** on the card and finish
+  signing in; the card then reads the fleet again. Retry and Report do not
+  apply to this case.
 - **The Dashboard Fleet card says it can't tell whether the fleet is off
-  duty.** The list read behind it failed; the card shows the error, with
-  Retry to re-read it and Report to send it to support. The last errors are
-  also saved on this computer. See [Run a diagnostics check with
-  Tells](/docs/how-to/troubleshoot/diagnostics/#the-fleets-last-read-errors).
+  duty.** The list read behind it failed for another reason; the card shows
+  the error, with Retry to re-read it and Report to send it to support. The
+  last errors are also saved on this computer. See [Run a diagnostics check
+  with Tells](/docs/how-to/troubleshoot/diagnostics/#the-fleets-last-read-errors).
 - **Every account-backed command exits 3 saying your account is unavailable.**
   Nothing was claimed and nothing is lost. Run `blowhorn store`, find the
   sentence it prints in [Fix cannot reach your account](/docs/how-to/troubleshoot/store-unavailable/),
   and do what it says; usually that is `blowhorn auth login`.
+- **Performance or Activity does not load, and a command says the selected
+  organization's plan does not include it.** The organization needs a
+  Blowhorn plan; your permissions are fine. See [When your account answers but
+  refuses](/docs/how-to/troubleshoot/store-unavailable/#when-your-account-answers-but-refuses).
 
 ## Related
 

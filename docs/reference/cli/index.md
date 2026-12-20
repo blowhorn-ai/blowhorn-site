@@ -114,9 +114,9 @@ and checked against it, so a page says what `--help` says.
 | Command | What it does |
 | --- | --- |
 | [`blowhorn accept`](/docs/reference/cli/accept/) | Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. |
-| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, history, import-exports, operations, pages. |
+| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts. |
 | [`blowhorn approvals`](/docs/reference/cli/approvals/) | blowhorn approvals: approve, deny, list. |
-| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, sign-up, status, switch-organization. |
+| [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, signup, status, switch-organization. |
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
 | [`blowhorn classify-url`](/docs/reference/cli/classify-url/) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn comment`](/docs/reference/cli/comment/) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags. |
@@ -130,6 +130,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
+| [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
 | [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
@@ -162,7 +163,7 @@ and checked against it, so a page says what `--help` says.
   last read of the plan failed when it did
 - `auth login` signs you in to [Blowhorn](https://cloud.blowhorn.ai) in your browser (Blowhorn's native client
   sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
-  verifier, with no consent page). Pass `--sign-up` to open the sign-up page instead if you are new - see [Create
+  verifier, with no consent page). Pass `--signup` to open the sign-up page instead if you are new - see [Create
   a Blowhorn account](/docs/how-to/set-up/create-an-account/). It keeps a `purpose=blowhorn` Blowhorn API token in
   the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
   without Blowhorn straight to Blowhorn to start the beta. `--no-browser` prints the address instead of opening
@@ -430,14 +431,17 @@ are colorized; `--json` always returns the unchanged machine-readable result,
 and setting `NO_COLOR` disables terminal color.
 
 `blowhorn desktop start` records the spawned pid (and its log path) under
-`data/logs/desktop/.desktop-start` in the checkout and refuses a second start while
+`data/logs/machine/desktop/.desktop-start` (or `data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout and refuses a second start while
 that pid is still alive, reporting the existing pid and log path and exiting
 non-zero. `--log-dir` moves the log file and never that record, so a second
 start with a different `--log-dir` is refused the same way. `--wait` records
 this process instead and clears the record when the app exits. A claim whose
 pid is dead is ignored and rewritten. If the pid is alive but no longer the
 desktop app (a reused pid after an unclean kill), the refusal names the file to
-delete: remove `data/logs/desktop/.desktop-start` and start again.
+delete: remove that file and start again. `--wait` creates only the folder holding that
+record, never the log folder, so a log folder it cannot create does not stop it. If the record
+cannot be written after a detached start, the app and everything it started are stopped and the
+command fails (macOS and Linux; on Windows only the failure is reported).
 
 Command → supported platforms (central mapping):
 
@@ -499,6 +503,8 @@ own command's activity of the table, so a `github` schedule activity is a `follo
 `post` (amplify).
 
 `--profile all` is supported for `post`, `accept`, `follow`, `unfollow`, `comment`, `analytics`, `report`, and `find`, and is always treated as an alias expansion (never a concrete profile).
+
+GitHub shows a repository's `stargazers` and `watchers` (`subscribers`) only to its admins and collaborators. For another account a run prints `not listed` for each withheld list, exits 1, and goes on to the other repositories and audiences.
 
 `blowhorn source` collects people into your account. `--platform github` requires at least one repeatable `--repo` (`owner/name`) and takes `--audience` (default `stargazers`: `owner`, `contributors`, `forks`, `stargazers`, `watchers`, `subscribers`, `issues`, or `all` only when you type it), and `--platform all` is rejected. `--limit` caps how many people a run examines; omitted, there is no cap. Once that many have been examined the run stops without pulling another login. A `--repo` that is blank, or that is not a single `owner/name` (a URL included), is rejected by name.
 

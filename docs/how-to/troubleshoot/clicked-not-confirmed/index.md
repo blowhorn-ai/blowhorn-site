@@ -14,7 +14,8 @@ not a result: only you settle it, by looking at the platform yourself.
 
 When no confirmation follows the click, `Date Promoted` carries `clicked,
 outcome not read` with the time, no promotion link is written, and the activity is
-not counted as posted. No later run posts it again. In the desktop app, the
+not counted as posted. No later run posts it again. The click still counts
+toward the profile's daily and hourly caps, since it may have gone out. In the desktop app, the
 activity's result reads `clicked, outcome not read` with `clicked` and the time
 of the click, never `sent`.
 

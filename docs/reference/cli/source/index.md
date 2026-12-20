@@ -8,7 +8,7 @@
 
 <a id="blowhorn-source"></a>
 
-GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. A GitHub run lists the audience with the profile's stored `GH_TOKEN`. `--dry-run` lists that audience and writes nothing. Addresses are not printed. It does not follow, connect, or send mail.
+GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. A GitHub run lists the audience with the profile's stored `GH_TOKEN`. `--dry-run` lists that audience and writes nothing. GitHub shows the stargazers and watchers lists only to a repository's admins and collaborators; for another account the run says so, exits 1 and still lists any other audience asked for. Addresses are not printed. It does not follow, connect, or send mail.
 
 ```text
 blowhorn source [OPTIONS]

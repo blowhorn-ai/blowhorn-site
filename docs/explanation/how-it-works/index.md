@@ -51,6 +51,7 @@ reads clicked, outcome not read, and waits for you.
 - [Platforms](/docs/reference/platforms/) - what each platform leg does.
 - [Why Blowhorn uses your own browser](/docs/explanation/your-own-chrome/) - the extension leg.
 - [How scheduling works](/docs/explanation/scheduling/) - the service leg.
+- [How a computer joins your account](/docs/explanation/computers-and-connections/) - registration and the Fleet card.
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - watch the engine work.
 - [You're in control](/docs/explanation/youre-in-control/) - what Blowhorn will and won't do on its own.
 

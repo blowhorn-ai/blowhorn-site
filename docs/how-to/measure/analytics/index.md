@@ -59,7 +59,7 @@ row per profile; YouTube reads the 30 days ending yesterday, and a run that
 covers every platform leaves out a profile with no YouTube credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
 figures it read. In the
-app, Performance collects on demand with Collect now, under Details, and
+app, Performance collects on demand with Collect now, in Details, and
 draws the period you pick.
 
 If the profile is not signed in to LinkedIn and the sign-in does not take, no
@@ -69,8 +69,8 @@ page is read and nothing is recorded; the run says so. See
 ## Choose the LinkedIn pages
 
 The LinkedIn pages a collection walks belong to your organization, not to a
-fixed list. Manage them in the app from the Performance view's "linkedin
-pages" card - add a page, switch one off, or remove it - or from the command
+fixed list. Manage them in the app on the LinkedIn pages tab of Performance's
+Details - add a page, switch one off, or remove it - or from the command
 line:
 
 ```bash
@@ -96,6 +96,19 @@ organization's list, then edit the list from there; seeding never overwrites
 a list you have already made your own. With pages configured and every one
 disabled, a collection says so in one line and collects nothing.
 
+To collect from only some of the enabled pages for one run, name them with
+`--page`, separated by commas. Each is a page name (any case), its numeric id
+or its LinkedIn URL:
+
+```bash
+blowhorn analytics --platform linkedin --profile personal --page Layer5,Kanvas
+```
+
+A name that is not one of your organization's pages is refused before Chrome
+opens, and the refusal lists the pages you do have. Without `--page`, every
+enabled page is collected. The app's New order does not offer this choice yet:
+a saved routine has nowhere to keep it.
+
 ## Read the history
 
 ```bash
@@ -117,6 +130,52 @@ so an X profile has a net change and no unfollowed figure at all.
 A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like
 the follower figures).
+
+## Read the daily figures
+
+```bash
+blowhorn analytics daily --since 30d
+blowhorn analytics daily --since 2026-08-01 --until 2026-08-31 --subject "Acme" --json
+```
+
+`daily` prints what each page received on each day: impressions, unique
+impressions, clicks, reactions, comments, reposts and new followers, one row
+per platform, page and day, oldest first. The figures come from the page's
+analytics exports that a collection or an import recorded in your account,
+whichever computer recorded them. `--since` takes days, weeks, months, years,
+a day written `YYYY-MM-DD`, or `all`; `--until` takes a day and defaults to
+today; `--subject` and `--platform` narrow to one page or one platform.
+
+A figure the export left blank prints as `N/A` (`null` with `--json`), and a
+day no export covers has no row. Add up the days for a period's total, except
+unique impressions: they count distinct people on one day and are never
+summed. The `--json` answer also says when each export was last recorded
+(`freshness`), so you can tell how fresh the figures are.
+
+## Read your posts and their latest figures
+
+```bash
+blowhorn analytics posts --since 90d
+blowhorn analytics posts --since 2026-08-01 --until 2026-08-31 --subject "Acme" --json
+```
+
+`posts` prints every post made in the window, oldest first, each with its
+latest figures: impressions, clicks, likes, comments, reposts and views. A
+post is one Blowhorn sent from your content queue, or one your page's
+analytics export lists that no queued post matches, such as a post written
+on LinkedIn itself. Reposts and replies are not counted as posts.
+
+A post's figures are running totals, so `posts` shows the latest reading on
+or before `--until`, never a sum of readings: a past window shows the figures
+as they stood then. A post with no reading yet prints `N/A` for every figure
+(`null` with `--json`), never zero. Only LinkedIn page posts have readings
+today; a post on another platform is listed with no figures. With `--json`,
+each post also carries the page it is on, when it was sent, its link, its
+picture and the content item and profile that sent it (both empty for a post
+only the export lists, which has no send time).
+
+`--since`, `--until`, `--subject` and `--platform` take the same values as
+`daily`.
 
 ## Read one activity's result
 
@@ -201,7 +260,12 @@ engagement chart, activity per profile and the follower health table.
 
 The PNG is the chart as it is shown: the figures you picked, Line or Area,
 its axes and legend, in your light or dark theme, at twice the screen's pixel
-density. **Export**, **Figures** and the help **?** are left out.
+density. **Export**, **Figures** and the help **?** are left out. Each
+account or page photo the chart shows is in the picture too. If the app
+can't copy a photo into the picture (its site doesn't allow it), that disc
+shows its initials, as it does on screen when a photo doesn't load. A disc
+with no initials to show stops the export: you see "Couldn't export the
+chart." with the reason behind its **?**.
 
 The CSV is the data behind the chart, one row per reading, oldest first, in
 UTF-8 with commas. Its first column is the period: `date` (yyyy-mm-dd) for a

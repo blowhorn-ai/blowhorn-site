@@ -78,6 +78,16 @@ repository was confirmed by at least one profile; a `--dry-run` never
 fails for confirming nothing, only when it could not produce a preview
 for any profile at all.
 
+## Your reaction caps
+
+A star counts as a reaction toward your risk profile's caps. Before each
+repository after the first, the run checks what is left of the profile's
+hourly and daily reaction caps, counting the stars it has already sent.
+At a cap it stops, says `GitHub: holding the repositories not reached for
+a later run`, and its summary's status reads `held for a later run` with
+the reason. Run the same command later to star the rest; repositories
+already starred are counted apart and never starred twice.
+
 ## A 404 that means the token, not the repository
 
 GitHub answers `404` rather than `403` for a token lacking the scope,

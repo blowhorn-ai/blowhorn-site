@@ -16,7 +16,7 @@ blowhorn invite [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off or a pause after a sign-in challenge). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
+| `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off, a pause after a sign-in challenge or a run history that cannot be checked). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
 | `--page` | string |  | Page ID/name (1/2/3, or the name of the page), or a LinkedIn company or showcase admin URL |
 | `--source` | string | `scrape` | Invitation source |
 | `--limit` | integer | `20` | Maximum candidates this run collects and examines on the invite page (e.g. `--limit` 20 walks 20, never more); each one that can be invited is invited, so a run may send fewer than the limit. 0 is the stop-on-invited sentinel, which examines at most 49 |

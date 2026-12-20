@@ -49,9 +49,16 @@ echo '{"Platform": "LinkedIn", "Profile": "company", "Message Text": "Release da
 ```
 
 Posting is one click per run. A clicked control with no confirmation
-read back is recorded as clicked, outcome not read, counted for
-nothing, and never retried by the run. See
+read back is recorded as clicked, outcome not read, counted as neither
+posted nor failed, and never retried by the run. It still counts toward
+the Risk Profile's caps, since it may have gone out. See
 [How Blowhorn avoids repeat posts](/docs/explanation/never-twice/).
+
+A run checks your Risk Profile's caps again before each activity after
+the first. An activity past a cap is not sent and stays pending, and the
+summary's status names the cap that held it: `2 held (hourly cap)`,
+`1 held (daily cap)`, or both. A reply waiting for its parent's post reads
+`held (waiting for its parent)`.
 
 ## Platform behavior
 

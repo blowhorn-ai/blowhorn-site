@@ -18,9 +18,13 @@ Name the log root for the account or computer involved. Do not use another
 person's account directory. The output directory must not exist.
 
 `--log-dir` takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
-`launchd.stdout.log`, `launchd.stderr.log` and `service/state.json` in the folder you name, and the
-error log and the day's stdout and stderr copies in the account's folder (or `machine/` when nobody is
-signed in) that the log layout resolves for it. A path already inside a scoped folder is that folder.
+`launchd.stdout.log`, `launchd.stderr.log`, `service/state.json` and the extension's activity log in the
+`machine/` folder beside `accounts/`, and the error log, the day's stdout and stderr copies and the
+spooled failure reports in the account's folder (or `machine/` when nobody is signed in) that the log
+layout resolves for it. A path already inside a scoped folder is that folder. Naming an account's folder
+therefore still finds the service's state, which only the `machine/` folder holds. Every `.json` file in
+the failure folder is listed under its own name (`2026-12-18__unknown__3.0.28.json`); a file there
+that is not a readable report is counted in the manifest as `failures: some-reports-unreadable`.
 
 ```sh
 blowhorn diagnostics bundle --log-dir ./data/logs --output ./support-review --json
@@ -30,7 +34,7 @@ blowhorn diagnostics bundle-preview --file ./support-review/support.tgz --json
 The preview shows every included JSON file and the whole archive's SHA256. Review all of it.
 No network request is made by either command. Missing components are listed explicitly.
 The package includes OS/version/architecture, known component versions, bounded service state,
-registered error codes and known exception types from recent log tails, and reduced existing
+registered error codes from recent log tails (the engine ends each plain-text error line with its code, such as `schedule tick: error: store unavailable (blowhorn-engine-1016)`), and reduced existing
 failure records. App version is read from the desktop's engine record when available. Extension
 version is unavailable unless the shared collector's caller supplies it; the collector never mistakes
 the source extension manifest for an installed extension version.
@@ -39,7 +43,9 @@ The environment file also lists each Google Chrome profile directory (`Default`,
 whether the Blowhorn extension is installed and enabled there and at what version, read from that
 profile's installed-extension preferences. It reads profile directory names and those extension
 entries only: never display names, account emails, cookies, history, bookmarks, saved logins or
-extension storage. A profile whose extension entry is missing carries a reason.
+extension storage. A profile whose extension entry is missing carries a reason. If a recognized
+profile directory has no Preferences file for the extension reader, its extension status is listed
+as unknown rather than leaving the profile out.
 
 When the Chrome extension has run, the package also holds `activity.json`, an optional sixth file
 under the same `blowhorn.support-bundle/v1` schema. The extension keeps a content-free activity log

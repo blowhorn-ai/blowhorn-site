@@ -8,7 +8,7 @@
 
 The run-history ledger could not be read. (**ErrRunHistoryUnreadable**, severity: warning)
 
-The risk gate reads recent run history before a schedule runs. That read failed. An unreadable ledger is never treated as an empty history: a new profile's warm-up hold cannot come from a read failure, so a schedule is neither held nor freed on the strength of history that was never read.
+The risk gate reads recent run history before a schedule runs. That read failed. An unreadable ledger is never treated as an empty history: no limit can be checked without it, so a scheduled pass runs nothing and a run by hand is held until it can be read.
 
 ## Probable causes and remediations
 

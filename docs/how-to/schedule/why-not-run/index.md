@@ -43,6 +43,19 @@ quote it in a bug report with `--json` for the same answer scripts can read.
 - **Not due.** `Next Run At` has not passed yet. The service wakes for it when it
   comes; `schedule status` says whether the service is still passing over the
   schedule on this computer.
+- **Run history cannot be trusted.** No limit can be checked, so nothing scheduled
+  runs. The `run history` line carries the reason:
+  - *could not be read*: the hold lifts when your account answers again.
+  - *is missing* runs, or runs are *filed under another organization*: the hold lifts
+    when the history lists them again, or once they are more than 72 hours old.
+  - *too long to read back*: make activities repeat less often, or turn some off.
+  - *this computer's own run record could not be read*: check that you can open the
+    `runs` folder, whose path `blowhorn schedule status --json` gives as `runs_dir`. If
+    you can, a line in it is damaged, and the hold lifts 72 hours after the next run or
+    pass recorded after it.
+
+  [What every limit counts](/docs/reference/configuration/#the-run-history-every-limit-counts)
+  has the rule.
 - **Gave up.** The last run used the activity's final retry, so it is `failed`
   with no next time. For a repeating activity the whole series has stopped -
   deliberately: repeated failures usually mean a broken sign-in or a platform
