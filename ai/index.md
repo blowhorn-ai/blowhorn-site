@@ -11,5 +11,5 @@ Blowhorn is built so AI agents can run your marketing as safely as you can. Ever
 
 - **Rehearsal first.** Any action an agent asks for is a dry run until it is told to go. It sees exactly what would happen before anything is posted.
 - **Your limits, every time.** The risk limits you set for each profile apply to every agent action. An agent can&#39;t post more, or faster, than you allow.
-- **Runs on your computer.** Agents drive Blowhorn on your own computer, from your own browser. Your passwords never leave your computer.
+- **Runs on your computer.** Agents drive Blowhorn on your own computer, from your own browser. Your sign-in credentials are kept in your Blowhorn account. No vendor server logs in as you.
 
