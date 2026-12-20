@@ -29,7 +29,7 @@
     }
   ],
   "group": "LinkedIn growth tools",
-  "lastmod": "2026-11-20",
+  "lastmod": "2026-12-20",
   "layout": "versus",
   "linkTitle": "Dripify",
   "loses": [
@@ -145,7 +145,7 @@
   "verdict": "Blowhorn isn't a bot. It's you. Dripify is a capable LinkedIn and email drip campaign tool for sales teams, run from its cloud with a Smart Inbox for replies. If simple, always-on drip sequences are the job, pick Dripify, honestly. Blowhorn is for careful outreach and real-person amplification, from your own browser, on every platform you post on.",
   "weight": 24,
   "wins": [
-    "You never hand over your LinkedIn password or cookie to a vendor server",
+    "No vendor server ever logs in to LinkedIn as you",
     "Careful LinkedIn outreach: invite to a page, accept invites, withdraw stale ones, with a dry run first",
     "Posts and amplifies on other platforms too, not just LinkedIn",
     "Safety controls and one pause switch for the whole fleet"
