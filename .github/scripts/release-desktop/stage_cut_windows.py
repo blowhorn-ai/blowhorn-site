@@ -15,12 +15,14 @@ the log, and the cut publishes the Mac build only.
 - the product commit the cut prepared and built (PRODUCT_REF) is the commit
   desktop-v<version> (or refs/releases/desktop-v<version>) points at, the rule
   publish-dmg/windows.py applies to a dispatched run;
-- the artifact holds exactly Blowhorn-<version>-x64-setup.exe and its .sha256, and
-  that .sha256 names the installer and matches its bytes;
+- the artifact holds exactly Blowhorn-<version>-x64-setup.exe, its .sha256 and
+  build-windows-manifest.json, and that .sha256 names the installer and matches its bytes;
+- the manifest names this version, the cut's product commit, the installer and its
+  sha256, and its signer thumbprint is Blowhorn-Preview.cer's;
 - the installer's Authenticode signature block carries Blowhorn-Preview.cer, the
   pinned public preview certificate.
 
-The file, checksum and signer checks are publish-dmg/windows.py's own functions, so
+The file, checksum, manifest and signer checks are publish-dmg/windows.py's own functions, so
 both publish paths accept the same installer. On success it stages dist/windows/
 with the installer, its .sha256 and Blowhorn-Preview.cer.
 
@@ -97,6 +99,7 @@ def stage(env: dict, lookup=None, list_jobs=None) -> dict:
         raise Omit(f"the cut built product commit {ref}, which is not desktop-v{version}: {error}") from None
     try:
         exe, digest = windows.check_files(artifact, version)
+        windows.check_manifest(artifact / windows.MANIFEST, version, ref, exe, digest)
         windows.check_signer(exe)
     except windows.WindowsError as error:
         raise Omit(str(error)) from None

@@ -12,8 +12,8 @@ One section per platform.
 - GitHub takes a token.
 - Hacker News takes a username and password, or a confirmed Chrome session.
 - Slack takes a captured session.
-- YouTube takes a Chrome sign-in, the channel's address and, for analytics
-  and the Data API, your own OAuth consent.
+- YouTube takes the channel's address and, for a real run and analytics,
+  your own OAuth consent.
 
 Do the mapping first
 ([Map Blowhorn profiles to Chrome profiles](/docs/how-to/set-up/map-chrome-profiles/)):
@@ -65,12 +65,12 @@ when the profile records no account for the platform yet. To fix each:
   run that can read the platform's user id stores that id too, so a later
   rename of the handle does not look like a different account.
 
-On YouTube the signed-in channel is the one in the address Studio opens. If
-that address names no channel, or your YouTube credential
-(`YT_CHANNEL_URL`) names none, Blowhorn stops and sends nothing; if Studio
-opens a different channel than the credential names, it refuses as before.
-Set the credential to your channel's `youtube.com/channel/UC...` address and
-sign in to the account that owns that channel in the profile's Chrome.
+On YouTube the account is the channel the Data API consent was given for.
+If your YouTube credential (`YT_CHANNEL_URL`) names no channel, or the
+consent is for a different channel than the credential names, Blowhorn
+refuses the upload and sends nothing. Set the credential to your channel's
+`youtube.com/channel/UC...` address and give the consent as the Google
+account that owns that channel.
 
 ## LinkedIn, X, Reddit
 
@@ -161,8 +161,9 @@ Blowhorn finds your LinkedIn sign-in, which is an email, never your
 else's, so it skips any `Amplify` row on LinkedIn for the profile and says
 why. A session check (`blowhorn profile status --check-sessions`, which
 the app runs in the background) reads the name off your signed-in LinkedIn
-feed and records it when the profile has none yet; it never replaces a page
-you recorded. To record the page yourself, once, on the LinkedIn account
+feed, or opens your own profile page (`linkedin.com/in/me/`) when the feed
+does not show it, and records it when the profile has none yet; it never
+replaces a page you recorded. To record the page yourself, once, on the LinkedIn account
 already mapped to the profile:
 
 ```bash
@@ -248,49 +249,42 @@ blowhorn profile get ada
 ## Slack
 
 Capture your signed-in web session into the profile's Slack credential in
-your account:
-
-```bash
-blowhorn profile auth --platform slack --profile ada
-```
-
-A browser window opens; sign in to Slack, and the session is extracted. No
-Slack app install is needed. To capture a new workspace, name it:
+your account, naming the workspace:
 
 ```bash
 blowhorn profile auth --platform slack --profile ada --workspace acme.slack.com
 ```
 
+The workspace opens in a tab of the profile's own Chrome. If you are not signed
+in, sign in to Slack there; Blowhorn waits up to five minutes. It checks the
+session with Slack and stores it under the workspace's name (`ACME_SLACK_XOXC_TOKEN`,
+`ACME_SLACK_D_COOKIE` and the rest). No Slack app install is needed.
+
 Omit `--workspace` to refresh every workspace already listed under
 `slack_workspaces` in that credential.
 
+When Slack signs you out, a post you run yourself captures the session again
+the same way, once per run, and then sends. A scheduled post does not open
+Chrome: it fails and names the `blowhorn profile auth` command to run.
+
 ## YouTube
 
-Let the extension reach YouTube in the profile's mapped Chrome, and sign in
-to the channel there by hand. In the desktop app, open **Profiles**, open the
-profile, go to its **Browser** tab, pick the Google Chrome profile that has
-**Turn on YouTube**, and choose it. From Terminal:
+A YouTube run goes through the YouTube Data API and opens no Google Chrome.
+A profile needs two things: its channel's address, below, and, for any
+real upload, comment, reply or like, the
+[Data API consent](#give-the-youtube-data-api-consent). Without the
+consent, a real run of those is refused with nothing sent, and a dry run
+says so for each one. A Posts-tab post is refused in every real run, because the
+Data API has no call for it
+([What a real run refuses](/docs/reference/platforms/youtube/#what-a-real-run-refuses)).
 
-```bash
-blowhorn chrome open-profile ada --sign-in youtube
-```
+The desktop app also offers **Turn on YouTube** on a profile's **Browser**
+tab, and `blowhorn chrome open-profile ada --sign-in youtube` does the same
+from Terminal: they let the extension reach YouTube in that Chrome profile,
+and open YouTube there for you to sign in. No YouTube run of this version
+uses that permission or sign-in, so you can skip it.
 
-A Blowhorn page opens in that Chrome profile: choose **Allow YouTube**, then
-**Allow** when Chrome asks, then sign in to YouTube on the page it goes on
-to. If Chrome says the page is blocked, the Blowhorn extension is not in
-that Chrome profile yet: add it there first. **Discover** does not look for
-a YouTube sign-in, so there is nothing to check afterward.
-
-Only the Google Chrome profile a YouTube run would use has the button. If the
-profile has several Chrome profiles and none is chosen for YouTube, choose one
-first: in the desktop app, choose **Use this Chrome profile** on the one you
-want. From Terminal:
-
-```bash
-blowhorn chrome map ada 'Profile 2' --for youtube
-```
-
-Then give the profile its channel: the channel's address by ID, like
+Give the profile its channel: the channel's address by ID, like
 `https://www.youtube.com/channel/UC...`. YouTube shows the ID at
 [youtube.com/account_advanced](https://www.youtube.com/account_advanced)
 while you are signed in to the channel.
@@ -314,12 +308,11 @@ profile has a channel, its YouTube activities are not eligible.
 
 ### Give the YouTube Data API consent
 
-Analytics, and uploads, comments, replies and likes through the Data API
-instead of Google Chrome, need the profile's own OAuth consent. Uploads
-through the Data API are experimental and have not been live-verified;
-Studio in signed-in Google Chrome is the supported default when this
-consent is not given. The consent is given to your own Google Cloud
-OAuth client: Blowhorn ships none.
+Analytics, and every real upload, comment, reply and like, need the
+profile's own OAuth consent: without it, analytics skips the profile and a
+real run of the others is refused with nothing sent. Uploads, comments, replies and likes through the Data
+API are experimental and have not been live-verified. The consent is
+given to your own Google Cloud OAuth client: Blowhorn ships none.
 
 1. In the [Google Cloud console](https://console.cloud.google.com/), in a
    project of your own, enable the **YouTube Data API v3** and the
@@ -429,6 +422,58 @@ revocation path has been live-checked against Google.
 The daily deletion of YouTube figures older than 30 days is separate,
 and runs across the organization; see
 [How long YouTube figures are kept](/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept).
+
+## Instagram
+
+Blowhorn posts to Instagram in your signed-in Google Chrome. A Business or
+Creator account can instead publish through Instagram's Graph API with an
+Instagram Login access token, which needs no browser. That path is still
+being built: until it passes its live check, Blowhorn sends nothing to
+Instagram with the token, and the refresh below runs only as a preview.
+
+Store the account's numeric ID and its long-lived access token in the
+profile's credential:
+
+```bash
+blowhorn profile set ada IG_USER_ID=17841400000000000 IG_ACCESS_TOKEN=IGQVJ...
+```
+
+### Refresh the Instagram access token
+
+A long-lived Instagram Login token lasts about 60 days. Instagram
+refreshes it only once it is at least 24 hours old, and never after it
+has expired, so refresh it some time in between:
+
+1. See which profiles hold a token to refresh, sending nothing:
+
+   ```bash
+   blowhorn profile auth --platform instagram --profile ada --dry-run
+   ```
+
+2. Refresh it:
+
+   ```bash
+   blowhorn profile auth --platform instagram --profile ada
+   ```
+
+   Blowhorn sends the stored token to Instagram once and stores the new
+   one Instagram answers with over `IG_ACCESS_TOKEN`. The summary says how
+   long the new token lasts. Neither token is ever shown.
+
+If Instagram refuses, for example because the token is under 24 hours
+old or has expired, the summary gives Instagram's reason and nothing is
+stored, so the token you had still works if it had not expired. An
+expired token cannot be refreshed: make a new one and store it with
+`profile set`. If Instagram says to slow down, Blowhorn stops for the
+rest of that run and skips the profiles it had not reached yet.
+
+`--profile all` refreshes every profile that holds `IG_ACCESS_TOKEN`;
+`profile auth --all` leaves Instagram out. Until the Graph path passes its
+live check, step 2 changes nothing and answers:
+
+```text
+blowhorn: profile auth cannot run this: a profile auth that signs in or stores a credential, before its live check is approved
+```
 
 ## Related
 

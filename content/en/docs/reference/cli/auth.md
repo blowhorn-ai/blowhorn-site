@@ -144,7 +144,7 @@ Output: json with `--json`, text otherwise.
 
 Create a Blowhorn account from the command line, with no browser.
 
-Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the sign-up verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a sign-up started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
+Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the signup verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a signup started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
 
 ```text
 blowhorn auth signup [OPTIONS]
@@ -157,10 +157,10 @@ blowhorn auth signup [OPTIONS]
 | `--last-name` | string |  | Family name of the new user. |
 | `--password` | string |  | Password of the new account. Prefer `--password-stdin` so the password is not in the process list. |
 | `--password-stdin` | boolean | `false` | Read the password from stdin (one line). |
-| `--client-name` | string |  | Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn). |
-| `--signup-id` | string |  | Id of a sign-up started on this computer, for `--code` or `--resend`. |
+| `--client-name` | string |  | Name of this client, recorded on the signup and on the minted API token (default: blowhorn). |
+| `--signup-id` | string |  | Id of a signup started on this computer, for `--code` or `--resend`. |
 | `--code` | string |  | The six-digit verification code from the email. |
-| `--resend` | boolean | `false` | Email a new verification code for a sign-up started on this computer. |
+| `--resend` | boolean | `false` | Email a new verification code for a signup started on this computer. |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Accepted and ignored by `blowhorn auth`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
 | `--pace` | string |  | Accepted by `blowhorn auth signup` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -182,7 +182,7 @@ Output: json with `--json`, text otherwise.
 
 Show whether Blowhorn credentials and an entitlement attestation are present.
 
-Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's. `--offline` answers from presence checks only: it reads no saved secret, so macOS shows no Keychain prompt, and it makes no network request (the desktop app runs it at launch). Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token is configured.
+Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's. `--offline` makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a Keychain prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token this program can read is kept.
 
 ```text
 blowhorn auth status [OPTIONS]
@@ -190,7 +190,7 @@ blowhorn auth status [OPTIONS]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--offline` | boolean | `false` | Check only whether a token and a saved plan are present; read no secret and make no request. |
+| `--offline` | boolean | `false` | Check only whether a token this program can read and a saved plan are kept; make no request. |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Accepted and ignored by `blowhorn auth`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
 | `--pace` | string |  | Accepted by `blowhorn auth status` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |

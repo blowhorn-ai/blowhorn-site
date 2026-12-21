@@ -123,7 +123,11 @@ is the one the command and the service read, and the other way round.
   carries on by itself once it is done. If its button does not open Google
   Chrome, the screen says so: open it from the Start menu, then come back to
   Blowhorn. The welcome screen and its sign-in
-  button come after. The tray icon is drawn white on a dark
+  button come after. Sign-in opens in Google Chrome, whatever your default
+  browser is (Microsoft Edge included): Blowhorn works through Chrome, so
+  that is where your Blowhorn session belongs. Only a computer with no
+  Google Chrome opens sign-in in the default browser, and Blowhorn says so
+  when it does. The tray icon is drawn white on a dark
   taskbar and black on a light one, so it can be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
   your user when it starts, with no extra step from you, and the uninstaller
@@ -351,7 +355,20 @@ point, quits, runs the installer silently and reopens Blowhorn. If the new
 version does not report that it started within 90 seconds, or the installer
 fails, the previous version's installer runs and reopens that version. Either
 way a failure is shown in the update window when Blowhorn opens, saying whether
-your previous version was restored. Your data stays in your Blowhorn account.
+your previous version was restored. Blowhorn then deletes both downloaded
+installers. Your data stays in your Blowhorn account.
+
+Before it quits, Blowhorn waits up to 20 seconds for the update helper to
+report that it started. If it does not, Blowhorn stays open, starts its
+background service again and says that nothing was installed; **Update now**
+can be tried again. The helper keeps a step log, `update.log`, in the update's
+folder under the update cache until the next launch removes it.
+
+**Windows 3.0.30 cannot update itself in the app.** Its helper never runs, so
+**Update now** quits Blowhorn and installs nothing. Update from 3.0.30 by hand:
+download the newer installer from the [download page](https://blowhorn.ai/download/)
+and run it over the old one, as below. In-app updates work again from the
+version after 3.0.30.
 
 If you prefer to update by hand, quit Blowhorn from its tray icon, download the
 newer installer from the [download page](https://blowhorn.ai/download/) and run
@@ -391,8 +408,12 @@ It never replaces a file already there: where both had a `.blowhorn.yaml`, the
 one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
 in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
 Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
-removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone. It first ends Blowhorn's programs, including
+removes the app, its Chrome connection, its start-at-sign-in task and its
+`blowhorn://` link handler, and leaves your data folder alone. It first ends Blowhorn's programs, including
 the one Chrome starts for the extension. If one keeps coming back, the
 uninstaller says so, leaves the app installed and exits with code 2; close what
 restarts it and run it again.
+
+The `resources` folder inside the install folder holds `LICENSE`, Blowhorn's own
+license, and `THIRD-PARTY-NOTICES.txt`, the license notice for the one
+Windows-only component this build adds (`uds_windows`).

@@ -39,22 +39,22 @@ install.
 
 The owner tells you who manages it: the desktop app registered it itself, or
 the command line installed it from a file. When the app owns it, the app's
-setting "keep this computer on duty after quit" (on by default)
+setting **Keep this computer on duty after quit** (on by default)
 decides whether quitting stops it. Quitting with a pass in flight asks what to
 do, in a small prompt in the Blowhorn window that lists what is running:
 
-- **finish, then stop** lets the service end the pass, then stops it.
-- **cancel and stop** ends the pass after the step in progress - the post being
+- **Finish, then stop** lets the service end the pass, then stops it.
+- **Cancel and stop** ends the pass after the step in progress - the post being
   published, or a run that can't be interrupted safely - and the rest goes back
   to the queue. It resumes the next time Blowhorn or the service starts, and
   nothing is marked failed.
-- **stay open** (or closing the prompt) changes nothing.
+- **Stay open** (or closing the prompt) changes nothing.
 
 However the app is quit - the menu, Cmd-Q, the menu-bar icon's Quit, a quit
 from another app, or a `SIGTERM`, `SIGINT` or `SIGHUP` - it stops the commands
 it started, removes its menu-bar icon and exits within a few seconds. A quit by
 signal (logging out, for example) has nobody to answer the prompt, so with the
-setting off and a pass in flight it takes **finish, then stop**. With the
+setting off and a pass in flight it takes **Finish, then stop**. With the
 setting on, no quit of any kind touches the service.
 
 On Windows the same setting covers the sign-in task the app set up. With it
@@ -176,6 +176,14 @@ definition stays, and `service start` loads it again. `service update` brings
 a file-installed definition up to date with the checkout, and only reloads
 when it differs.
 
+A definition installed before the engine became a single binary still passes
+`engine/blowhorn.py` as its first argument, puts the checkout's `venv/bin`
+first on `PATH` and sets `PYTHONUNBUFFERED`. It keeps running, because the
+wrapper it starts drops that argument, but `service status` reports it out of
+date on `ProgramArguments` and `EnvironmentVariables`. Run `service update`
+once to rewrite it. An attach Chrome agent from that time is rewritten the same
+way by `blowhorn chrome attach-chrome install-agent --allow-other-users`.
+
 Every verb takes `--dry-run` to print what it would do, and `--json` for the
 shape the app reads.
 
@@ -190,7 +198,7 @@ on returns to the queue exactly as claimed, with no retry counted, and the
 next pass takes it up again. The run ledger records the pass as cancelled,
 never failed. It works the same on Windows, where the background service runs
 from the sign-in task: the cancel asks that service to stop its pass, and
-quitting the app with a pass in flight offers it as **cancel and stop**.
+quitting the app with a pass in flight offers it as **Cancel and stop**.
 
 ## Related
 

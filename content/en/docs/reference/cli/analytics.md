@@ -18,12 +18,12 @@ The `blowhorn analytics` commands. Each one's `--help` prints the same text.
 | [`analytics history`](#blowhorn-analytics-history) | Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them. |
 | [`analytics import-exports`](#blowhorn-analytics-import-exports) | Read the LinkedIn page content exports already on disk and record each activity's reception figures in the store. |
 | [`analytics operations`](#blowhorn-analytics-operations) | Aggregate the run ledger, read from the store, into operations per profile, per platform, per command, per day or per host. |
-| [`analytics pages`](#blowhorn-analytics-pages) | List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store. |
+| [`analytics pages`](#blowhorn-analytics-pages) | List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store. |
 | [`analytics posts`](#blowhorn-analytics-posts) | Print the posts made in a window, each with its latest figures, read from the store: impressions, clicks, reactions, comments, reposts and views, one row per post, oldest post first. |
 
 ## blowhorn analytics
 
-Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X and Bluesky append a follower/following trend row to the profile's CSV history.
+Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account.
 
 ```text
 blowhorn analytics [OPTIONS]
@@ -49,6 +49,7 @@ blowhorn analytics --platform linkedin --profile personal --page Layer5,Kanvas
 blowhorn analytics --platform x --profile personal,acme
 blowhorn analytics --platform x --profile all --exclude ""
 blowhorn analytics --platform youtube --profile personal
+blowhorn analytics --platform bluesky --profile personal
 ```
 
 Output: json with `--json`, text otherwise.
@@ -234,7 +235,7 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics pages
 
-List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and `seed` writes those pages into the store once so the organization can edit its own list from there. `--dry-run` shows an add, remove or seed without writing. A store that cannot be reached exits 3.
+List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. A connect takes the page by its LinkedIn address, its public name or its numeric id; unless it has both the id and a `--name`, it opens the page in the LinkedIn admin profile's Chrome (`--profile`) to read its id, kind and name, and names the page from its title when no `--name` is given. A rename gives a page a new name. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and `seed` writes those pages into the store once so the organization can edit its own list from there. `--dry-run` shows an add, connect, rename, remove or seed without opening a page or writing. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics pages [OPTIONS] [pages_action] [pages_name] [pages_kind] [pages_id]
@@ -242,14 +243,16 @@ blowhorn analytics pages [OPTIONS] [pages_action] [pages_name] [pages_kind] [pag
 
 | Argument | Required | Description |
 | --- | --- | --- |
-| `pages_action` | no | What to do: list (the default), add, remove or seed |
-| `pages_name` | no | The page's display name, as analytics history names it (add and remove) |
+| `pages_action` | no | What to do: list (the default), add, connect, rename, remove or seed |
+| `pages_name` | no | The page's display name, as analytics history names it (add, rename and remove); for connect, the page itself: its LinkedIn address, its public name (the part after /company/) or its numeric id |
 | `pages_kind` | no | The page's LinkedIn kind: company or showcase (add; read from the URL when the page value is one) |
 | `pages_id` | no | The page's numeric LinkedIn id, or its LinkedIn page URL (add) |
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--disabled` | boolean | `false` | Add the page disabled: listed, but collection skips it until it is added again without this flag |
+| `--name` | string |  | The name to give the page: for connect, instead of the name read from the page; for rename, the page's new name |
+| `--kind` | string |  | The page's LinkedIn kind for connect, company (the default) or showcase, when the page is given by its public name or id; an address carries its own |
+| `--disabled` | boolean | `false` | Add or connect the page disabled: listed, but collection skips it until it is added again without this flag |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string | `all` | Platform scope for `blowhorn analytics`. One of: bluesky, linkedin, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Accepted by `blowhorn analytics pages` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -264,6 +267,10 @@ blowhorn analytics pages
 blowhorn analytics pages list --json
 blowhorn analytics pages add Acme company 12345678
 blowhorn analytics pages add AcmeBlog showcase https://www.linkedin.com/showcase/87654321/
+blowhorn analytics pages connect https://www.linkedin.com/company/acme/ --profile lee
+blowhorn analytics pages connect acme --profile lee
+blowhorn analytics pages connect 12345678 --name Acme
+blowhorn analytics pages rename Acme --name "Acme Inc"
 blowhorn analytics pages remove AcmeBlog
 blowhorn analytics pages seed
 ```

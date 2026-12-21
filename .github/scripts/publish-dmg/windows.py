@@ -22,14 +22,17 @@ release is never created with a Windows build nobody verified:
   refs/releases/desktop-v<version>) points at, the same rule a signed DMG build
   follows (build-dmg/require_signed_ref.py);
 - the run's blowhorn-windows-preview artifact holds exactly
-  Blowhorn-<version>-x64-setup.exe and its .sha256, and that .sha256 names the
-  installer and matches its bytes;
+  Blowhorn-<version>-x64-setup.exe, its .sha256 and build-windows-manifest.json,
+  and that .sha256 names the installer and matches its bytes;
+- the manifest names this version, the run's product commit, the installer and
+  its sha256, and its signer_thumbprint (what build-windows/signatures.py read
+  from the installer) is the preview certificate's;
 - the installer's Authenticode signature block carries Blowhorn-Preview.cer,
   the public preview certificate kept next to this script, whose sha256
   (CERT_SHA256) is pinned here.
 
 It stages dist/windows/ with the installer, its .sha256 and
-Blowhorn-Preview.cer, and writes windows=true plus windows_installer,
+Blowhorn-Preview.cer (never the manifest, which is no release asset), and writes windows=true plus windows_installer,
 windows_sha256 and windows_size to GITHUB_OUTPUT.
 
 Env: WINDOWS_RUN_ID (empty or a run id), VERSION (vX.Y.Z, as resolve.sh
@@ -58,6 +61,7 @@ from require_signed_ref import RefError, peel, require_signed_ref  # noqa: E402
 WORKFLOW_PATH = ".github/workflows/build-windows.yml"
 BRANCH = "master"
 ARTIFACT = "blowhorn-windows-preview"
+MANIFEST = "build-windows-manifest.json"
 JOBS = ("Windows build", "Windows smoke")
 CERT = HERE / "Blowhorn-Preview.cer"
 # sha256 of the DER certificate, which is also its SHA-256 fingerprint
@@ -136,12 +140,15 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def check_files(folder: Path, version: str) -> tuple[Path, str]:
-    """The installer and its verified sha256, once the artifact holds exactly the installer and a matching .sha256."""
+def check_files(folder: Path, version: str, extra: tuple[str, ...] = (MANIFEST,)) -> tuple[Path, str]:
+    """The installer and its verified sha256, once `folder` holds exactly the installer, a matching .sha256 and
+    `extra`: the build's manifest in build-windows.yml's artifact (check_manifest reads it), or the certificate in a
+    folder this repository staged for a release."""
     exe = installer_name(version)
     names = sorted(path.name for path in folder.iterdir())
-    if names != sorted([exe, f"{exe}.sha256"]):
-        raise WindowsError(f"the artifact holds {names}, expected exactly {exe} and {exe}.sha256")
+    expected = sorted([exe, f"{exe}.sha256", *extra])
+    if names != expected:
+        raise WindowsError(f"the artifact holds {names}, expected exactly {', '.join(expected)}")
     match = SHA256_LINE.fullmatch((folder / f"{exe}.sha256").read_text(encoding="ascii", errors="replace"))
     if not match or match.group(2) != exe:
         raise WindowsError(f"{exe}.sha256 is not '<sha256>  {exe}'")
@@ -149,6 +156,27 @@ def check_files(folder: Path, version: str) -> tuple[Path, str]:
     if actual != match.group(1):
         raise WindowsError(f"{exe} hashes to {actual}, but its .sha256 says {match.group(1)}")
     return folder / exe, actual
+
+
+def preview_thumbprint(cert: Path = CERT) -> str:
+    """The preview certificate's thumbprint as Windows prints it: the SHA-1 of its DER bytes, upper case."""
+    return hashlib.sha1(cert.read_bytes()).hexdigest().upper()
+
+
+def check_manifest(path: Path, version: str, ref: str, exe: Path, digest: str, cert: Path = CERT) -> None:
+    """The build's manifest names this build, and the signer it recorded is the preview certificate."""
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise WindowsError(f"{MANIFEST} is not JSON") from None
+    if not isinstance(manifest, dict):
+        raise WindowsError(f"{MANIFEST} is not an object")
+    for field, want in (("version", version), ("ref", ref), ("installer", exe.name), ("sha256", digest)):
+        if manifest.get(field) != want:
+            raise WindowsError(f"{MANIFEST} {field} is {manifest.get(field)!r}, expected {want!r}")
+    signer = str(manifest.get("signer_thumbprint") or "").upper()
+    if signer != preview_thumbprint(cert):
+        raise WindowsError(f"{MANIFEST} records signer {signer or 'none'}, not the preview certificate {preview_thumbprint(cert)}")
 
 
 def signature_block(path: Path) -> bytes:
@@ -230,6 +258,7 @@ def fetch(env: dict, lookup=peel) -> dict:
                 + done.stderr.strip()[:300]
             )
         exe, digest = check_files(folder, version)
+        check_manifest(folder / MANIFEST, version, ref, exe, digest)
         check_signer(exe)
         staged = Path(tmp) / "staged"
         staged.mkdir()

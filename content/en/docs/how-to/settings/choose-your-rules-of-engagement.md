@@ -123,10 +123,10 @@ will use, and you change them in Posture.
 
 ## Adjust the limits yourself
 
-Under the grid, **The limits Blowhorn keeps** starts from the preset: change
-the pace and daily caps per platform in **by platform** (pick a platform by its
-logo, then slide each cap), and the other limits below it, including typing and
-pointer timing. Each change saves as you make it.
+Posture's **Limits** tab starts from the preset: change the pace and daily caps
+per platform in **By platform**, a tab inside **Speed and amount** (pick a
+platform by its logo, then slide each cap), and the other limits in its rows,
+including typing and pointer timing. Each change saves as you make it.
 
 Under **Typing**, a live demo beneath the dials types a few short sentences with
 the settings as you edit them, before anything saves: slide the delay, jitter,

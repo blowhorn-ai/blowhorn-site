@@ -5,9 +5,11 @@ weight: 195
 ---
 
 Every command that needs your Blowhorn account prints one sentence and exits 3
-when it cannot use the account. Your profiles, content items, schedules and run
-history live in your account, not on this computer, so there is no local copy
-to fall back to. A tick in that state claims nothing and runs nothing, but still
+when it cannot use the account. When the cause is a missing or refused sign-in,
+the command also prints ``Run `blowhorn auth login` to sign in.`` and its summary
+says `error: not signed in` rather than `error: store unavailable`. Your
+profiles, content items, schedules and run history live in your account, not on
+this computer, so there is no local copy to fall back to. A tick in that state claims nothing and runs nothing, but still
 writes its heartbeat, so `blowhorn schedule status` keeps answering with your
 account as the last tick saw it.
 

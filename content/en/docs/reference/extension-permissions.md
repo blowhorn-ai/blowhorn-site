@@ -37,13 +37,18 @@ uses the extension to approve it:
 
 - `www.youtube.com`, `youtube.com`, `studio.youtube.com` (YouTube and
   YouTube Studio)
+- `www.instagram.com`, `instagram.com` (Instagram)
 
-Chrome asks you, and only when you click **Allow YouTube** on the
-Blowhorn page that the desktop app's **Turn on YouTube** (on a profile's
-**Browser** tab) or `blowhorn chrome open-profile <profile> --sign-in youtube`
-(or `blowhorn chrome create-profile --sign-in youtube`) opens. Until you allow it, the extension cannot open those sites, and a
-YouTube action stops before it opens anything and says how to turn
-YouTube on. Once allowed, the extension treats those sites like the
+Chrome asks you, and only when you click **Allow YouTube** or **Allow
+Instagram** on the Blowhorn page that
+`blowhorn chrome open-profile <profile> --sign-in youtube` or
+`--sign-in instagram` (or `blowhorn chrome create-profile --sign-in ...`)
+opens. For YouTube, the desktop app's **Turn on YouTube** (on a profile's
+**Browser** tab) opens the same page; Instagram is turned on with the
+command. Until you allow a site, the extension cannot open it, and an
+action there stops before it opens anything and says how to turn the
+site on. Each site is its own choice: allowing YouTube does not allow
+Instagram. Once allowed, the extension treats those sites like the
 ones above: the same content script, in the tab it opened. You can take
 it back in Chrome at any time, under **Site access** on the Blowhorn
 extension's **Details** page in `chrome://extensions`. The extension then

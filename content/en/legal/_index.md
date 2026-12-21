@@ -17,7 +17,7 @@ glance:
     link: /legal/privacy/#on-your-machine
     linkText: What stays on your computer
   - title: The extension reports to no server
-    text: The extension talks only to the Blowhorn app on your computer, over Chrome's native messaging. It acts only on supported sites, only in the Chrome profiles you install it in, and keeps nothing itself.
+    text: The extension talks only to the Blowhorn app on your computer, over Chrome's native messaging. It acts only on supported sites, only in the Chrome profiles you install it in. What it keeps, such as its activity log, stays on your computer.
     link: /legal/privacy/#in-chrome-through-the-blowhorn-extension
     linkText: What the extension reads
   - title: No analytics in the app

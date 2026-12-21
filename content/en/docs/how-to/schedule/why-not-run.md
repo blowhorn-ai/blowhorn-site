@@ -15,9 +15,9 @@ blowhorn schedule why 7
 ```text
 activity 7 · post · your-profile · linkedin
 
-  enabled        yes
+  state          in effect
   valid          yes
-  paused         no - activity not held, studio not paused, all-machines not paused
+  paused         no - activity not paused, studio not paused, all-machines not paused
   due            yes - next_run_at 2026-08-31 06:00:00, 14 min ago
   claimed        yes - laptop:9912 since 2026-08-31 06:02:10, lease expires 2026-08-31 06:32:10
   this machine   studio · store reachable · last pass 2026-08-31 06:14:02 (2 min ago)
@@ -26,12 +26,13 @@ activity 7 · post · your-profile · linkedin
 studio did not run activity 7 because laptop:9912 claimed it at 2026-08-31 06:02:10 and still holds the lease (expires 2026-08-31 06:32:10).
 ```
 
-Read it top to bottom: enabled, valid, paused (naming the scope and how to lift
+Read it top to bottom: state (in effect or on hold), valid, paused (naming the scope and how to lift
 it), due, claimed, this computer, last run. The closing sentence is the answer;
 quote it in a bug report with `--json` for the same answer scripts can read.
 
 ## What the common answers mean
 
+- **On hold.** The activity's `Enabled` column is no. It is a hold, not a pause: `blowhorn schedule release --activity 7` puts it back in effect.
 - **Paused.** The scope is named: the activity, this computer, or all computers. Lift
   it with `blowhorn schedule resume`, with `--all` or `--activity 7` to match.
 - **Claimed by another computer.** A claim is a lease, not a lock: the holder

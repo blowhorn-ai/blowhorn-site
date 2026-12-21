@@ -36,8 +36,9 @@ name: Build Windows preview
 # Private source is checked out sparsely (same exclusions as build-dmg.yml).
 # Every command's output goes to a log under RUNNER_TEMP that is never printed,
 # uploaded or cached; step output is fixed labels, statuses and counts. The
-# signed installer plus its sha256 is the one artifact publish-dmg.yml reads
-# (blowhorn-windows-preview, 1 day). The win11 path also hands its unsigned
+# signed installer, its sha256 and build-windows-manifest.json (version, product
+# commit, sha256 and signer thumbprint) are the one artifact publish-dmg.yml reads
+# (blowhorn-windows-preview, 1 day); publishing refuses it without the manifest. The win11 path also hands its unsigned
 # engine and app bundle to the signing job as blowhorn-windows-win11-build
 # (1 day): the same files the installer ships. The smoke job keeps an app
 # screenshot for 3 days.
@@ -353,20 +354,25 @@ jobs:
           echo "build-windows: installer: built"
 
       # What electron-builder signed, on either path: the installer and every .exe in it must carry
-      # the preview certificate; DLLs and native modules are listed. File names only.
+      # the preview certificate; DLLs and native modules are listed. File names only. The installer's
+      # signer thumbprint is recorded for the manifest below.
       - name: Check the signatures
         if: ${{ inputs.target != 'appx' }}
-        run: python3 .github/scripts/build-windows/signatures.py product/desktop/release
+        run: python3 .github/scripts/build-windows/signatures.py product/desktop/release --record "$RUNNER_TEMP/build-windows/signer.json"
 
+      # The installer, its checksum and, for the tester installer, build-windows-manifest.json: the version, the
+      # product commit, the sha256 and the signer thumbprint the signature check recorded. publish-dmg/windows.py
+      # refuses the artifact unless that thumbprint is the preview certificate's; the manifest is never a release asset.
       - name: Stage the installer and its checksum
         env:
           EXPECT_VERSION: ${{ steps.resolve.outputs.version }}
+          EXPECT_REF: ${{ steps.resolve.outputs.ref }}
           PACKAGE_TARGET: ${{ inputs.target }}
         run: |
           set -euo pipefail
           mkdir -p dist
           python3 - <<'PY'
-          import hashlib, os, shutil
+          import hashlib, json, os, shutil
           from pathlib import Path
           src = Path("product/desktop/release")
           suffix = "appx" if os.environ["PACKAGE_TARGET"] == "appx" else "exe"
@@ -379,6 +385,13 @@ jobs:
           digest = hashlib.sha256(exe.read_bytes()).hexdigest()
           shutil.copy2(exe, Path("dist") / exe.name)
           Path("dist", exe.name + ".sha256").write_text(f"{digest}  {exe.name}\n")
+          if suffix == "exe":
+              signer = json.loads(Path(os.environ["RUNNER_TEMP"], "build-windows", "signer.json").read_text())
+              if signer.get("installer") != exe.name:
+                  raise SystemExit("the signature check recorded another installer")
+              manifest = {"version": os.environ["EXPECT_VERSION"], "ref": os.environ["EXPECT_REF"], "installer": exe.name, "sha256": digest, "signer_thumbprint": signer["signer_thumbprint"]}
+              Path("dist", "build-windows-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+              print(f"signer {manifest['signer_thumbprint']} recorded")
           print(f"staged {exe.name} ({exe.stat().st_size} bytes)")
           PY
 

@@ -33,29 +33,29 @@ Launch `Blowhorn.app`. It runs the engine it carries and never looks for a
 checkout of this repository. If that engine can't start, it opens on
 **Setup**. Otherwise the guided setup opens
 first: finish it ([Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/)),
-then choose **run setup again** on Settings' **Setup** page. Setup shows four
+then choose **Run setup again** on Settings' **Setup** page. Setup shows four
 checks, each either `ok` or offering the action that fixes it.
 
 Work down the activities:
 
-1. **Blowhorn folder** - `bundled in the app`. If it asks you to move
+1. **Blowhorn folder** - `Bundled in the app`. If it asks you to move
    Blowhorn to Applications, do that and open it again; see
    [Fix Blowhorn when its engine won't start](/docs/how-to/troubleshoot/engine-wont-start/).
-2. **helper tools** - the engine's program ships in the app, so this activity
+2. **Helper tools** - the engine's program ships in the app, so this activity
    has nothing to install.
-3. **organization connection** - the connection to your account. When it warns, it
-   shows why (for example `Not signed in to Blowhorn. Sign in to continue.`) and a **test connection**
-   button; sign in from the app, then click **test connection** to check again.
-4. **this computer on duty** - nothing to do here: once the activities above are ok
+3. **Organization connection** - the connection to your account. When it warns, it
+   shows why (for example `Not signed in to Blowhorn. Sign in to continue.`) and a **Test connection**
+   button; sign in from the app, then click **Test connection** to check again.
+4. **This computer on duty** - nothing to do here: once the activities above are ok
    the app registers the service itself, and this activity only reports it. You do
    not need it to finish this tutorial.
 
-Each probe is bounded by a 20-second timeout (60 s for your account's full **test
+Each probe is bounded by a 20-second timeout (60 s for your account's full **Test
 connection**), so an activity that cannot answer will tell you rather than hang.
 
 ## 3. Turn on dry-run before anything else {#section-3-turn-on-dry-run-before-anything-else}
 
-Still on the Setup screen, find the **dry fire by default** switch below the
+Still on the Setup screen, find the **Dry fire by default** switch below the
 four activities and turn it **on**.
 
 This is the important step of this tutorial. With it on, runs you start from

@@ -71,11 +71,22 @@ def good_jobs(smoke: str = "success") -> dict:
     return {"jobs": [{"name": "Windows build", "conclusion": "success"}, {"name": "Windows smoke", "conclusion": smoke}]}
 
 
-def write_artifact(folder: Path, exe_bytes: bytes, sha_line: str | None = None, extra: str | None = None) -> None:
+# The preview certificate's thumbprint, typed as Windows prints it (Get-AuthenticodeSignature's Thumbprint).
+PREVIEW_THUMBPRINT = "C091DC07169C7980306937B72E21F261E7B07080"
+
+
+def manifest_for(exe_bytes: bytes, **changes) -> dict:
+    manifest = {"version": "3.0.5", "ref": REF, "installer": EXE, "sha256": hashlib.sha256(exe_bytes).hexdigest(), "signer_thumbprint": PREVIEW_THUMBPRINT}
+    manifest.update(changes)
+    return manifest
+
+
+def write_artifact(folder: Path, exe_bytes: bytes, sha_line: str | None = None, extra: str | None = None, manifest: dict | None = None) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / EXE).write_bytes(exe_bytes)
     digest = hashlib.sha256(exe_bytes).hexdigest()
     (folder / f"{EXE}.sha256").write_text(sha_line if sha_line is not None else f"{digest}  {EXE}\n")
+    (folder / windows.MANIFEST).write_text(json.dumps(manifest if manifest is not None else manifest_for(exe_bytes)))
     if extra:
         (folder / extra).write_text("x")
 
@@ -150,6 +161,37 @@ class FileAndSignerChecksTest(unittest.TestCase):
             windows.check_files(self.folder, "3.0.5")
         with self.assertRaisesRegex(windows.WindowsError, "expected exactly"):
             windows.check_files(self.folder, "3.0.6")
+
+    def test_an_artifact_without_its_manifest_fails(self):
+        write_artifact(self.folder, make_pe())
+        (self.folder / windows.MANIFEST).unlink()
+        with self.assertRaisesRegex(windows.WindowsError, "expected exactly"):
+            windows.check_files(self.folder, "3.0.5")
+
+    def test_a_manifest_naming_this_build_and_the_preview_signer_passes(self):
+        # Issue 5340 item 3: the recorded signer must be the preview certificate's.
+        exe = make_pe()
+        write_artifact(self.folder, exe)
+        path, digest = windows.check_files(self.folder, "3.0.5")
+        windows.check_manifest(self.folder / windows.MANIFEST, "3.0.5", REF, path, digest)
+        self.assertEqual(windows.preview_thumbprint(), PREVIEW_THUMBPRINT)
+
+    def test_a_manifest_with_another_signer_or_another_build_fails(self):
+        exe = make_pe()
+        for change in (
+            {"signer_thumbprint": "AB" * 20},
+            {"signer_thumbprint": ""},
+            {"version": "3.0.4"},
+            {"ref": "b" * 40},
+            {"installer": "Blowhorn-3.0.4-x64-setup.exe"},
+            {"sha256": "0" * 64},
+        ):
+            write_artifact(self.folder, exe, manifest=manifest_for(exe, **change))
+            with self.subTest(change=change), self.assertRaises(windows.WindowsError):
+                windows.check_manifest(self.folder / windows.MANIFEST, "3.0.5", REF, self.folder / EXE, hashlib.sha256(exe).hexdigest())
+        (self.folder / windows.MANIFEST).write_text("not json")
+        with self.assertRaisesRegex(windows.WindowsError, "not JSON"):
+            windows.check_manifest(self.folder / windows.MANIFEST, "3.0.5", REF, self.folder / EXE, hashlib.sha256(exe).hexdigest())
 
     def test_an_installer_signed_with_the_preview_certificate_passes_in_both_pe_formats(self):
         for magic in (0x10B, 0x20B):

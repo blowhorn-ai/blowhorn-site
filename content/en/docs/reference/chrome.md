@@ -154,7 +154,11 @@ starts its own copy from those rows alone.
 directory name and the display identity, then any mapping on this computer
 whose directory Chrome no longer lists, marked missing with the exact
 `blowhorn chrome unmap` command that removes it; `--json` carries those
-under `stale_mappings`. Chrome does not have to be running. `blowhorn chrome suggest` prints a proposed mapping for every
+under `stale_mappings`. Chrome does not have to be running. The mappings
+belong to the Blowhorn account you are signed in to, so signed out it
+lists nothing: it says to sign in with `blowhorn auth login` and exits 3,
+and `blowhorn chrome discover --local` lists this computer's Chrome
+profiles without a sign-in. `blowhorn chrome suggest` prints a proposed mapping for every
 Blowhorn profile your account knows. `blowhorn chrome map <profile>
 <directory>` writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. `blowhorn chrome unmap
@@ -425,8 +429,19 @@ or as any other user signed in here, can drive that Chrome and read its
 cookies. So the route is off by default: `start` and `install-agent`
 refuse unless you pass `--allow-other-users`, and print that warning
 when they run. Sign it in only to the accounts Blowhorn posts from. The
-desktop app does not offer it. The tree and every folder Blowhorn
-creates under `~/.blowhorn` are owner-only (`0700`).
+desktop app does not offer it. The tree, every folder Blowhorn
+creates under `~/.blowhorn` and `~/.blowhorn` itself are owner-only
+(`0700`): every Blowhorn run closes `~/.blowhorn` again if something
+else left it open to other users.
+
+On a Mac this Chrome keeps its crash reports in the tree too
+(`~/.blowhorn/attach-chrome/Crashpad`), apart from your daily Chrome's
+in `~/Library/Application Support/Google/Chrome/Crashpad`. Chrome
+would otherwise share your daily Chrome's crash folder whatever tree
+it runs on, so `start` and `signin` name the tree's folder when they
+start it, and so do a command that asks it to open a window and a run
+that opens Chrome on it. Your own Chrome is never told where to keep
+its crash reports.
 
 A debugging port, and Playwright's `--remote-debugging-pipe`, each make
 Chrome report `navigator.webdriver` as `true`. `start` and launch mode
@@ -438,8 +453,8 @@ unsupported-flag infobar off.
 | --- | --- |
 | `status` (default) | reads the tree's `Local State`, `DevToolsActivePort` and `SingletonLock`; opens nothing |
 | `signin` | opens the tree with no debugging switch, for the one-time sign-in; quit it after |
-| `start --allow-other-users` | launches Chrome detached with `--remote-debugging-port=0 --remote-debugging-address=127.0.0.1 --disable-blink-features=AutomationControlled --test-type`, then prints the setup steps |
-| `stop` | DevTools `Browser.close` (only when the recorded port is proven that Chrome's own loopback port), waits, then `SIGTERM`; signals only a Chrome started on this tree, never `SIGKILL`, and refuses a tree that is a real Chrome's own folder |
+| `start --allow-other-users` | launches Chrome detached with `--remote-debugging-port=0 --remote-debugging-address=127.0.0.1 --disable-blink-features=AutomationControlled --test-type`, no first window and no first-run pages (`--no-startup-window --no-first-run --no-default-browser-check`), then prints the setup steps |
+| `stop` | DevTools `Browser.close` (only when the recorded port is proven that Chrome's own loopback port), waits 10 s, then `SIGTERM`; signals only a Chrome started on this tree, never `SIGKILL`, and refuses a tree that is a real Chrome's own folder |
 | `install-agent --allow-other-users` | writes and loads `~/Library/LaunchAgents/ai.blowhorn.attach-chrome.plist`, which runs `start` at each login and logs to `data/logs/attach-chrome-agent.*.log` (or `--log-dir`) |
 | `uninstall-agent` | unloads and removes that LaunchAgent; Chrome keeps running |
 
@@ -988,8 +1003,15 @@ extension works on YouTube only in a Chrome profile that allowed it
 window opens first on the extension's own page. Choose **Allow YouTube**,
 then **Allow** when Chrome asks, and the page goes on to YouTube for you to
 sign in. In a profile that already allowed it, the page goes straight on.
-`url` in `--json` is that extension page. A YouTube action in a profile that
-has not allowed it stops before it opens anything and names this command.
+`url` in `--json` is that extension page. No YouTube run uses the
+permission today: a YouTube run goes through the Data API and opens no
+Chrome ([YouTube](/docs/reference/platforms/youtube/)).
+
+`--sign-in instagram` turns Instagram on the same way: the window opens
+first on the extension's page, you choose **Allow Instagram**, then
+**Allow** when Chrome asks, and the page goes on to Instagram's sign-in
+page. The desktop app has no Turn on row for Instagram yet, so this
+command is how you turn it on.
 
 ## `blowhorn chrome create-profile`
 
@@ -1029,21 +1051,26 @@ Chrome profile** runs it too, with an optional label that becomes the new
 card's Blowhorn profile name when you turn that card on. The label lives
 in the app only: Chrome's own files are never written.
 
-After the window opens, it reads `Local State` back until a short bounded
-wait (10 seconds) runs out, so the answer says whether Chrome listed the
+After the window opens, it reads `Local State` back until a bounded wait
+(30 seconds) runs out, so the answer says whether Chrome listed the
 profile (`confirmed`): a missing directory after the wait is a named
-failure, not a silent spinner, though the window was opened. A `Local State`
+failure, not a silent spinner, though the window was opened. Chrome writes
+`Local State` about ten seconds after it makes a profile, so the answer for
+a new profile takes that long; a profile Chrome already listed is answered
+at once. A `Local State`
 it cannot read at all - corrupt or unreadable - ends the wait at once
 instead of paying it out; a file that is only missing so far keeps waiting,
-the same as a readable file that does not list the profile yet. With
+the same as a readable file that does not list the profile yet, which is
+what a Chrome that has never run before writes first. With
 `--sign-in <platform>` the window opens on that platform's sign-in page
 instead of a new tab, so setup can guide the sign-in in that window, one
 platform at a time, without a mapping: the profile is not mapped yet at
 that point.
 
-`--sign-in youtube` opens first on the Blowhorn extension's page that
-turns YouTube on, as `open-profile` does: choose **Allow YouTube**, then
-**Allow** when Chrome asks, and the page goes on to YouTube. A Chrome
+`--sign-in youtube` and `--sign-in instagram` open first on the Blowhorn
+extension's page that turns that site on, as `open-profile` does: choose
+**Allow YouTube** or **Allow Instagram**, then **Allow** when Chrome asks,
+and the page goes on to the site. A Chrome
 profile Chrome has just made has no Blowhorn extension yet, so Chrome
 shows that page as blocked. Then add the extension there with
 `blowhorn chrome extension-enable --chrome-profile "<directory>"` and run
@@ -1192,9 +1219,8 @@ reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
 in Chrome.", never "Not found yet", and one whose saved logins could not
 be read (`saved_login_unread`) and that shows no sign-in reads "Couldn't
-read the saved logins in Chrome.". The expiry is not yet stored
-in your Blowhorn account: persisting it on the session account is a
-follow-up that needs its storage change approved first.
+read the saved logins in Chrome.". A survey that records keeps the
+expiry on the account in your Blowhorn account (below).
 
 For LinkedIn, X and Reddit the account is the browser sign-in, so
 discovery records it in your Blowhorn account. For each Chrome profile
@@ -1207,6 +1233,11 @@ picks this Chrome profile for:
   to the profile, or reuses the one it already maps;
 - a sign-in that ended marks that account `disconnected`. Nothing is
   deleted or unmapped;
+- the account keeps when the sign-in ends, as discovery read it from
+  the login cookie (`session_expires_at`), and drops it once the sign-in
+  has ended. A survey that only brings that date up to date answers
+  `unchanged`. `blowhorn profile status --check-sessions` reads no
+  cookie, so it leaves the date as it stands;
 - an account the profile turned off (`ignored`) is left as it is;
 - a sign-in that could not be read (`session_unread`) records nothing:
   the account stays as it was, `connected` included.
@@ -1246,13 +1277,15 @@ existing mapping, an existing profile named by `profileId` or `profile`,
 or, with `"create": true`, a new profile in your Blowhorn account representing
 the member `userId` names, or nobody for a brand; `email` and `subject`
 are refused by name); store the attached platforms' credentials in
-your Blowhorn account (usernames; `LI_CHROME_SESSION` / `HN_CHROME_SESSION`
-naming the directory when `session` is set; `GH_TOKEN`; `BLUESKY_HANDLE`
+your Blowhorn account (usernames; `LI_CHROME_SESSION`, `X_CHROME_SESSION`,
+`RDDT_CHROME_SESSION` / `HN_CHROME_SESSION` naming the directory when
+`session` is set; `GH_TOKEN`; `BLUESKY_HANDLE`
 with `BLUESKY_APP_PASSWORD`), never in a file on this computer; then write
 the mapping with `chrome map`'s own checks; then record each attached
 platform's username as the profile's account there; then record the
-attached LinkedIn, X and Reddit sign-ins, as `chrome discover` does, and,
-as there, nothing for a sign-in whose cookie file could not be read. Both
+attached LinkedIn, X and Reddit sign-ins, as `chrome discover` does,
+with when each sign-in ends, and, as there, nothing for a sign-in whose
+cookie file could not be read. Both
 land in each result's `accounts`. A LinkedIn sign-in with no saved
 username still becomes the account, and `session` alone writes
 `LI_CHROME_SESSION` with no `LI_USERNAME`; any other username platform

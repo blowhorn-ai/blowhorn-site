@@ -3,11 +3,20 @@
 signing secrets only on the GitHub-hosted build step, short-lived artifacts, and the win11 path's
 self-hosted job holding no signing secret and reachable only through this workflow's dispatch."""
 
+import hashlib
+import json
+import os
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "publish-dmg"))
+import windows  # noqa: E402
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / "workflows"
 WORKFLOW = WORKFLOWS / "build-windows.yml"
@@ -227,9 +236,50 @@ class BuildWindowsWorkflowTest(unittest.TestCase):
 
     def test_the_signatures_are_checked_where_they_are_made_on_both_paths(self):
         step = next(s for s in self.job["steps"] if s.get("name") == "Check the signatures")
-        self.assertEqual(step["run"], "python3 .github/scripts/build-windows/signatures.py product/desktop/release")
+        self.assertEqual(step["run"], 'python3 .github/scripts/build-windows/signatures.py product/desktop/release --record "$RUNNER_TEMP/build-windows/signer.json"')
         self.assertEqual(step["if"], "${{ inputs.target != 'appx' }}")
         self.assertNotIn("env", step)
+
+    def test_the_staged_manifest_carries_the_signer_the_signature_check_recorded(self):
+        # Issue 5340 item 3: the artifact's manifest names the installer's signer, which publish-dmg/windows.py pins.
+        step = next(s for s in self.job["steps"] if s.get("name") == "Stage the installer and its checksum")
+        self.assertIn('"build-windows", "signer.json"', step["run"])
+        self.assertIn('"build-windows-manifest.json"', step["run"])
+        self.assertIn('"signer_thumbprint": signer["signer_thumbprint"]', step["run"])
+        self.assertEqual(step["env"]["EXPECT_REF"], "${{ steps.resolve.outputs.ref }}")
+
+    def run_staging(self, root, recorded_installer):
+        """Runs the staging step's own script in `root`, as the job does after the signature check recorded a signer."""
+        step = next(s for s in self.job["steps"] if s.get("name") == "Stage the installer and its checksum")
+        release = root / "product" / "desktop" / "release"
+        release.mkdir(parents=True)
+        (release / "Blowhorn-3.0.31-x64-setup.exe").write_bytes(b"MZ lab installer 3.0.31")
+        record = root / "temp" / "build-windows" / "signer.json"
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({"installer": recorded_installer, "signer_thumbprint": windows.preview_thumbprint()}) + "\n")
+        env = {"PATH": os.environ["PATH"], "RUNNER_TEMP": str(root / "temp"), "EXPECT_VERSION": "3.0.31", "EXPECT_REF": "a" * 40, "PACKAGE_TARGET": "nsis"}
+        # stdin /dev/null: with a socket as stdin bash reads the system bashrc into the step's output (test_build_dmg.py).
+        return subprocess.run(["bash", "-c", step["run"]], cwd=root, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+
+    def test_the_staged_artifact_passes_the_publish_check_it_feeds(self):
+        # The step only runs on a master release build, so its script runs here and its artifact goes through
+        # publish-dmg/windows.py's own file and manifest checks.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            done = self.run_staging(root, "Blowhorn-3.0.31-x64-setup.exe")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            dist = root / "dist"
+            exe, digest = windows.check_files(dist, "3.0.31")
+            windows.check_manifest(dist / windows.MANIFEST, "3.0.31", "a" * 40, exe, digest)
+            self.assertEqual(digest, hashlib.sha256(b"MZ lab installer 3.0.31").hexdigest())
+
+    def test_staging_refuses_a_signer_recorded_for_another_installer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            done = self.run_staging(root, "Blowhorn-3.0.30-x64-setup.exe")
+            self.assertNotEqual(done.returncode, 0)
+            self.assertIn("the signature check recorded another installer", done.stderr)
+            self.assertFalse((root / "dist" / windows.MANIFEST).exists())
 
 
 if __name__ == "__main__":

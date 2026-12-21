@@ -115,9 +115,10 @@ def _write_sha256sums(directory: Path, entries: list[tuple[str, str]]) -> Path:
 
 
 def windows_assets(folder: Path, version: str) -> list[tuple[Path, str]]:
-    """The staged installer, its .sha256 and the certificate, each with its sha256, once they check out."""
+    """The staged installer, its .sha256 and the certificate, each with its sha256, once they check out. The folder is
+    what stage_cut_windows.py staged: the installer, its .sha256 and Blowhorn-Preview.cer, never the build manifest."""
     try:
-        exe, digest = windows.check_files(folder, version)
+        exe, digest = windows.check_files(folder, version, extra=(windows.CERT.name,))
         windows.check_signer(exe)
     except windows.WindowsError as error:
         raise AttachError(f"Windows preview: {error}") from None

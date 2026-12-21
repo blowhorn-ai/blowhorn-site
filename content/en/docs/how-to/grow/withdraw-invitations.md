@@ -55,11 +55,11 @@ counted, and is left for a later run.
 
 | Outcome | Meaning | Counts against `--limit`? |
 |---|---|---|
-| `WITHDRAWN` | read as gone from the list | **yes** |
-| `TOO_NEW` | parsed age below the threshold | no |
-| `UNREADABLE_AGE` | age text not recognized | no |
-| `UNCONFIRMED` | acted on, still listed afterwards | no |
-| `FAILED` | control missing or undeliverable | no |
+| Withdrawn | read as gone from the list | **yes** |
+| Too new | parsed age below the threshold | no |
+| Unreadable | age text not recognized | no |
+| Unconfirmed | acted on, still listed afterwards | no |
+| Failed | control missing or undeliverable | no |
 
 Three outcomes in a row that are not a confirmed withdrawal halt the run,
 and a halted run is reported as halted, never as success.

@@ -83,7 +83,7 @@ the [YouTube page](/docs/reference/platforms/youtube/).
 |---|---|---|
 | Visibility | `private`, `unlisted`, or `public` | `private` |
 | Short | `yes` or `no` (JSON `true` and `false` are written as `yes` and `no`; the string `"true"` is refused) | Not a Short |
-| Community | `yes` or `no`: `yes` makes the activity a post on the channel's Posts tab instead of an upload | An upload |
+| Community | `yes` or `no`: `yes` makes the activity a post on the channel's Posts tab instead of an upload, which a real run refuses ([What a real run refuses](/docs/reference/platforms/youtube/#what-a-real-run-refuses)) | An upload |
 
 A payload may spell a setting's name in any case. A setting shows in an
 activity's values only once it's set; clearing it to blank removes it. A

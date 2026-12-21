@@ -119,23 +119,72 @@ answer.
 ## Teach Blowhorn a step it got stuck on
 
 When a click fails because Blowhorn found nothing to click, or another element
-covered the target, the panel offers **Show me**.
+covered the target, the panel offers **Show me**. Some steps look for their
+target before clicking it: opening Instagram's New post and pressing its Next
+button, and X's Reply and Repost buttons. When one of those finds nothing on
+the page, the panel offers **Show me** too. The run waits up to 30
+seconds for you to press it, and the Blowhorn button shows **!** while it
+waits, so you can open the panel even if it was closed. If nobody presses
+**Show me** in that time, the step fails as it would have, and the run goes on
+or ends.
 
-1. Click **Show me**. Blowhorn takes you to the tab, as with Take over.
+1. Click **Show me**. Blowhorn takes you to the tab, as with Take over. The
+   run waits for you from here, with no time limit.
 2. Click the element yourself, the way the step should have.
 3. Click **Give back**. Blowhorn reads the element you clicked through its
    debugger connection - its role, its name and a selector for it - and keeps
-   it as a hint for that page. The next time the same step fails there,
-   Blowhorn tries your hint before giving up.
+   it as a hint for that step on that page.
 
-Hints stay on this computer, in the extension's own storage; they are never
-sent to your Blowhorn account or anywhere else. A hint only applies to the
-page you taught it on. If the site changes and the hint stops matching,
-Blowhorn fails the step as it did before, and you can teach it again.
+The step still counts as failed in this run, and Blowhorn does not click the
+element again: your own click already reached the page. The run's output
+says the hint was kept:
 
-Known limit: Blowhorn records the element your click focused. If your click
-moved to another page, there is nothing focused to record and the panel says
-so.
+```text
+Blowhorn kept the element you showed for this step, and presses it the next time this step finds no target here
+```
+
+The next time that step finds nothing to click on that page, Blowhorn clicks
+the element you showed it instead, and the run's output says so:
+
+```text
+this step did not find its own target, so Blowhorn pressed the element you showed it for this step
+```
+
+For a step that looks for its target first, the run's output says:
+
+```text
+this step did not find its own target, so Blowhorn uses the element you showed it for this step
+```
+
+Blowhorn uses a hint only where it cannot go wrong quietly:
+
+- For the step you taught, on the page you taught it on: the same site and
+  path. What you showed for one step is never clicked for another.
+- When the step's own click pressed nothing. A click that may have reached the
+  page is never followed by a second one.
+- While the hint points at exactly one element. If the site changes and the
+  hint matches nothing, or more than one element, Blowhorn fails the step as it
+  did before and offers **Show me** again.
+
+Showing a step again replaces the hint you gave for it before, which is how
+you correct one. Hints stay on this computer, in the extension's own storage;
+they are never sent to your Blowhorn account or anywhere else.
+
+Known limits:
+
+- Blowhorn records the element your click focused, for the page the step
+  failed on. If your click moved to another page, there is nothing to record
+  for that page and the panel says so.
+- Of the steps that look for their target first, only the four above offer
+  **Show me**. The others stop before any click and offer nothing to show.
+  That includes every step that posts, sends, connects, invites, withdraws,
+  accepts or signs in, because a hint skips the checks Blowhorn makes before
+  those clicks, and they cannot be taken back.
+- A step that looks for its target inside one post or one dialog offers
+  nothing either: a hint is kept for the whole page, and could point at the
+  same button of another post.
+- A hint recorded before Blowhorn kept the step with it is not used. Show the
+  step again the next time the panel offers.
 
 ## Related
 
