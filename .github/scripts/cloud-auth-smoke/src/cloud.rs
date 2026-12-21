@@ -177,7 +177,7 @@ pub fn get_flow(s: &Client, base: &str, kind: &str, fid: &str) -> Res<(Value, Va
     Ok((object("flow"), object("config")))
 }
 
-/// The form field named `name`; the last one wins, as in drive.py's dict.
+/// The form field named `name`; when a name repeats, the last one wins.
 fn node<'a>(flow: &'a Value, name: &str) -> Option<&'a Value> {
     flow.get("nodes")?.as_array()?.iter().rev().find(|n| {
         n.get("attributes")
