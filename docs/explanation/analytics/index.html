@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -766,9 +768,12 @@ reads across runs. Nothing is estimated and no reach is promised.</p>
 days, impressions, and reactions, each read from the page's own
 analytics export during collection. LinkedIn collects for one profile
 at a time; a run asked for all profiles says so and collects none for
-LinkedIn. X and Bluesky append one follower and following trend activity
-each per run instead of tiles: two counts and a timestamp, growing the
-CSV history the report reads.</p>
+LinkedIn. X and Bluesky each add one follower and following reading per
+run instead of tiles: two counts and a date, kept in your Blowhorn
+account so growth reads across runs. X's reading also grows the CSV
+history beside the exports. Bluesky's is read through Bluesky's API with
+the profile's app password, with no browser, and a profile that cannot
+sign in gets no reading rather than a zero one.</p>
 <p><code class="code-short">blowhorn analytics</code> collects into <code class="code-short">data/analytics/</code> in the engine's folder
 (<code>~/Library/Application Support/Blowhorn/home</code> for the app, or a contributor's
 checkout) and records the readings beside the exports, so a later
@@ -809,8 +814,9 @@ top post but takes no part in the best time. A post with no reading yet is
 still a post, and has no figures rather than zero ones.</p>
 <p>A dry run prints the tile shapes with no values, proving the shape of
 the read without touching a platform. Bluesky page-style tiles do not
-exist: Bluesky gives the trend activity, and asking the tiles for more
-would be inventing numbers the platform never showed.</p>
+exist: Bluesky gives the follower and following totals, and asking the
+tiles for more would be inventing numbers the platform never showed.
+Two totals give a net change, never how many followed and how many left.</p>
 <p>An activity's result keeps the same line. Its delivery is measured: the
 recorded promotion stamp and link, and the run that ended just after the
 stamp, which names the computer and Chrome profile.</p>
@@ -835,7 +841,7 @@ collected, the result says so and why, instead of showing a zero.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

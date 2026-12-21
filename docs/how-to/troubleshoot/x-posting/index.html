@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -755,6 +757,7 @@
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
   <ul>
+    <li><a href="#before-composing-blowhorn-cant-confirm-the-signed-in-account">Before composing, Blowhorn can't confirm the signed-in account</a></li>
     <li><a href="#under-the-extensions-classic-mode-nothing-is-typed">Under the extension's classic mode, nothing is typed</a></li>
     <li><a href="#after-the-click-check-the-account">After the click, check the account</a></li>
     <li><a href="#related">Related</a></li>
@@ -766,6 +769,20 @@ what it can: the page address for a <code class="code-short">/status/</code> lin
 link, or the post's own words in the feed. None of those readings was ever
 captured against the live service, so every one of them is a model, not a
 fact.</p>
+<h2 id="before-composing-blowhorn-cant-confirm-the-signed-in-account">Before composing, Blowhorn can't confirm the signed-in account</h2><p>A valid X session tells you somebody is signed in. It doesn't tell Blowhorn
+that it's the account recorded for the activity's profile. If Blowhorn
+can't read a username or a comparable account ID from the signed-in page,
+it stops before opening the composer. Nothing is typed or published.</p>
+<ol>
+<li>Open X yourself in the <a href="/docs/how-to/set-up/map-chrome-profiles/">mapped Chrome profile</a>.
+Check the username shown by X against the account named in the error.</li>
+<li>If the signed-in account is different, sign in to the intended account
+in that Chrome profile before trying again. If it matches and Blowhorn
+still can't confirm it, <a href="https://blowhorn.ai/support/">contact support</a>
+with the error and say which Chrome launch mode you used. Don't change
+a correctly recorded account just to retry. Leave the activity pending
+while you check.</li>
+</ol>
 <h2 id="under-the-extensions-classic-mode-nothing-is-typed">Under the extension's classic mode, nothing is typed</h2><p>In <a href="/docs/reference/chrome/#extension-mode-classic-or-background">classic mode</a>, or with an older Blowhorn extension in Google Chrome, typing sets X's editor text without the input event X reads,
 so X keeps an empty post and Post stays disabled. The run stops before
 anything is typed or clicked:</p>
@@ -799,7 +816,7 @@ breaks, with media on the first post only.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 11, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/troubleshoot/x-posting.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -832,6 +849,7 @@ breaks, with media on the first post only.</p>
     </div>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
+    <li><a href="#before-composing-blowhorn-cant-confirm-the-signed-in-account">Before composing, Blowhorn can't confirm the signed-in account</a></li>
     <li><a href="#under-the-extensions-classic-mode-nothing-is-typed">Under the extension's classic mode, nothing is typed</a></li>
     <li><a href="#after-the-click-check-the-account">After the click, check the account</a></li>
     <li><a href="#related">Related</a></li>

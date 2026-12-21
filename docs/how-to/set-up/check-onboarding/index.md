@@ -112,15 +112,15 @@ The check walks the variants in turn; `--variant <name>` runs one:
 
 **No walk checks Create account.** The welcome has one button, **Continue in your
 browser**, which opens the sign-in page for a new account too, so the walk that
-pressed Create account was removed. Nothing now takes the built app from the sign-up
+pressed Create account was removed. Nothing now takes the built app from the signup
 page to a signed-in account. These tests cover parts of it:
 
 - `desktop/tests/onboarding.test.ts`: the app recognizes `blowhorn://signup`, and
-  a sign-up runs `blowhorn auth login --signup` and opens only the page that
+  a signup runs `blowhorn auth login --signup` and opens only the page that
   command names. The command is a fake.
 - `engine/rust/contract/cases/auth-login-dry-run-signup-json.json`: that command
-  names the sign-up page (`/registration`). It is a dry run, so it opens nothing.
-- `engine/rust/mock-cloud/tests/fixture_api_auth.rs`: the stand-in's own sign-up
+  names the signup page (`/registration`). It is a dry run, so it opens nothing.
+- `engine/rust/mock-cloud/tests/fixture_api_auth.rs`: the stand-in's own signup
   page waits for the email before it answers. It tests the stand-in, not the app.
 
 The walks also check three things that a real re-run once got wrong. The first two
@@ -178,7 +178,9 @@ On macOS the Chrome for this check is launched with a throwaway
 and `--password-store=basic`. A user-data directory outside that temp
 directory is refused. Every Chrome Blowhorn itself starts on that folder
 during the check, such as the extension's store page during setup, carries
-the same two switches, so macOS never shows "Keychain Not Found".
+the same two switches, so macOS never shows "Keychain Not Found". That
+Chrome's crash database stays in the throwaway folder too, whether or not you
+watch the windows, rather than in your own Chrome's.
 
 The check also sets `BLOWHORN_MUTE_AUDIO=1`, so the app and every Chrome it starts
 stay silent. On macOS it is quiet too (`BLOWHORN_QUIET_WINDOWS=1`): the app's window

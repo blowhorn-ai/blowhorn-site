@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -870,8 +872,8 @@ of NEXT UP: what holds this computer, and the items waiting until you reenlist.<
 <p>An activity is claimed only when none of the three scopes says paused: this computer,
 all computers, or that activity. <code class="code-short">--all</code> and <code class="code-short">--activity</code> live in your account, so every
 computer sharing it honours them on its next claim; the flagless pause never
-touches your account. In the app every scope is one duty switch, reading
-<strong>On duty</strong> or <strong>Off duty</strong>:</p>
+touches your account. In the app the computer and the fleet are each one duty
+switch, reading <strong>On duty</strong> or <strong>Off duty</strong>:</p>
 <ul>
 <li>
 <p><strong>This computer</strong> - the rail's switch, the popover's <strong>This computer</strong>
@@ -893,26 +895,27 @@ hover. When the account that took leave cannot be named, it says &quot;someone o
 your team&quot;. Each computer's switch is held until the fleet is back on duty.</p>
 </li>
 <li>
-<p><strong>This order</strong> (<code class="code-short">--activity N</code>) - the duty switch on the item's row in the
-Routines list or on its calendar chip, reading <strong>On duty</strong> or <strong>Off duty</strong>,
-and the same hold in the item's details as <strong>On watch</strong> or <strong>Off watch</strong>.
-Off watch opens an optional reason under the switch: <strong>Save</strong> sends the
-reason, <strong>Skip</strong> sends none, and Escape sends nothing. Clicking away keeps
-the reason open and sends nothing. If the hold cannot be written, the reason
-stays so you can press Save or Skip again. While it is held, the item's
-details (click the item and it opens in a dialog, a box over the screen)
-show who held it, when and why where the <strong>When</strong> row opens, with <strong>Resume</strong>.</p>
+<p><strong>This order</strong> (<code class="code-short">--activity N</code>) - <code>blowhorn schedule pause --activity N</code>
+holds one activity on every computer, with an optional reason. The app has no
+switch for it: a pause set from the command line shows as <strong>Paused</strong> beside
+the activity's status in the Routines list, with <strong>Resume</strong>. In the item's
+details (click the item and it opens in a dialog, a box over the screen), the
+<strong>When</strong> row shows who paused it, when and why, with <strong>Resume</strong>.</p>
 </li>
 </ul>
 <p>Home's Fleet card puts one switch on every computer in the list. This
 computer's switch is the same as the rail's. Another computer's switch shows
 the duty it last reported and is held: take leave on that computer from its
 own Blowhorn app, or take leave for the whole fleet.</p>
-<p>Lifting one scope leaves the other two as they were. A held activity still reads
+<p>Lifting one scope leaves the other two as they were. A paused activity still reads
 <code class="code-short">due: yes</code> beside <code class="code-short">paused: yes</code> in <code class="code-short">blowhorn schedule list</code>: due keeps meaning
-its time has passed. A pause is not <code class="code-short">Enabled: no</code>: turning an activity off is
-editorial, with no reason. In the app that is the details' state pill:
-<strong>On hold</strong> is <code class="code-short">Enabled: no</code>, and <strong>Resume</strong> turns it back on.</p>
+its time has passed.</p>
+<p>A pause is not a hold. Putting an activity <strong>On hold</strong> is the <code class="code-short">Enabled</code> column
+set to no, with no reason and no pause: <code>blowhorn schedule hold --activity N</code>
+does it and <code>blowhorn schedule release --activity N</code> puts it back <strong>In effect</strong>.
+In the app the switch on a row in the Routines and Upcoming lists, on a calendar
+chip, in the routine editor, and the pill in the details do the same.
+<code>schedule resume --activity N</code> lifts only a pause.</p>
 <p><code class="code-short">trigger-now</code> on a held activity exits 1 and names the scope. <code class="code-short">--ignore-pause</code> on
 <code class="code-short">tick</code> or <code class="code-short">trigger-now</code> overrides every scope, and a dry run previews through
 the pause: held activities read <code class="code-short">held</code> rather than <code class="code-short">would-run</code>.</p>
@@ -968,7 +971,7 @@ only - a command you run by hand is yours, exactly as a pause never stops one.</
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/pause.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

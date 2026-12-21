@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -771,6 +773,11 @@
         <li><a href="#take-the-youtube-data-api-consent-back">Take the YouTube Data API consent back</a></li>
       </ul>
     </li>
+    <li><a href="#instagram">Instagram</a>
+      <ul>
+        <li><a href="#refresh-the-instagram-access-token">Refresh the Instagram access token</a></li>
+      </ul>
+    </li>
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
@@ -781,8 +788,8 @@
 <li>GitHub takes a token.</li>
 <li>Hacker News takes a username and password, or a confirmed Chrome session.</li>
 <li>Slack takes a captured session.</li>
-<li>YouTube takes a Chrome sign-in, the channel's address and, for analytics
-and the Data API, your own OAuth consent.</li>
+<li>YouTube takes the channel's address and, for a real run and analytics,
+your own OAuth consent.</li>
 </ul>
 <p>Do the mapping first
 (<a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a>):
@@ -829,12 +836,12 @@ never replaces an account that is already recorded. The first successful
 run that can read the platform's user id stores that id too, so a later
 rename of the handle does not look like a different account.</li>
 </ul>
-<p>On YouTube the signed-in channel is the one in the address Studio opens. If
-that address names no channel, or your YouTube credential
-(<code class="code-short">YT_CHANNEL_URL</code>) names none, Blowhorn stops and sends nothing; if Studio
-opens a different channel than the credential names, it refuses as before.
-Set the credential to your channel's <code>youtube.com/channel/UC...</code> address and
-sign in to the account that owns that channel in the profile's Chrome.</p>
+<p>On YouTube the account is the channel the Data API consent was given for.
+If your YouTube credential (<code class="code-short">YT_CHANNEL_URL</code>) names no channel, or the
+consent is for a different channel than the credential names, Blowhorn
+refuses the upload and sends nothing. Set the credential to your channel's
+<code>youtube.com/channel/UC...</code> address and give the consent as the Google
+account that owns that channel.</p>
 <h2 id="linkedin-x-reddit">LinkedIn, X, Reddit</h2><p>Blowhorn never asks for these passwords. The account is your own sign-in,
 in the Chrome profile your Blowhorn profile is mapped to.</p>
 <p>In the desktop app, open <strong>Profiles</strong>, open the profile, and go to its <strong>Browser</strong>
@@ -929,8 +936,9 @@ store one too.</p>
 else's, so it skips any <code class="code-short">Amplify</code> row on LinkedIn for the profile and says
 why. A session check (<code>blowhorn profile status --check-sessions</code>, which
 the app runs in the background) reads the name off your signed-in LinkedIn
-feed and records it when the profile has none yet; it never replaces a page
-you recorded. To record the page yourself, once, on the LinkedIn account
+feed, or opens your own profile page (<code class="code-short">linkedin.com/in/me/</code>) when the feed
+does not show it, and records it when the profile has none yet; it never
+replaces a page you recorded. To record the page yourself, once, on the LinkedIn account
 already mapped to the profile:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -1060,22 +1068,7 @@ session signs out, sign back in in Chrome, or store a password as above.</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <h2 id="slack">Slack</h2><p>Capture your signed-in web session into the profile's Slack credential in
-your account:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform slack --profile ada</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>A browser window opens; sign in to Slack, and the session is extracted. No
-Slack app install is needed. To capture a new workspace, name it:</p>
+your account, naming the workspace:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1089,48 +1082,29 @@ Slack app install is needed. To capture a new workspace, name it:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform slack --profile ada --workspace acme.slack.com</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
+<p>The workspace opens in a tab of the profile's own Chrome. If you are not signed
+in, sign in to Slack there; Blowhorn waits up to five minutes. It checks the
+session with Slack and stores it under the workspace's name (<code class="code-short">ACME_SLACK_XOXC_TOKEN</code>,
+<code class="code-short">ACME_SLACK_D_COOKIE</code> and the rest). No Slack app install is needed.</p>
 <p>Omit <code class="code-short">--workspace</code> to refresh every workspace already listed under
 <code class="code-short">slack_workspaces</code> in that credential.</p>
-<h2 id="youtube">YouTube</h2><p>Let the extension reach YouTube in the profile's mapped Chrome, and sign in
-to the channel there by hand. In the desktop app, open <strong>Profiles</strong>, open the
-profile, go to its <strong>Browser</strong> tab, pick the Google Chrome profile that has
-<strong>Turn on YouTube</strong>, and choose it. From Terminal:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome open-profile ada --sign-in youtube</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>A Blowhorn page opens in that Chrome profile: choose <strong>Allow YouTube</strong>, then
-<strong>Allow</strong> when Chrome asks, then sign in to YouTube on the page it goes on
-to. If Chrome says the page is blocked, the Blowhorn extension is not in
-that Chrome profile yet: add it there first. <strong>Discover</strong> does not look for
-a YouTube sign-in, so there is nothing to check afterward.</p>
-<p>Only the Google Chrome profile a YouTube run would use has the button. If the
-profile has several Chrome profiles and none is chosen for YouTube, choose one
-first: in the desktop app, choose <strong>Use this Chrome profile</strong> on the one you
-want. From Terminal:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome map ada <span class="s1">&#39;Profile 2&#39;</span> --for youtube</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>Then give the profile its channel: the channel's address by ID, like
+<p>When Slack signs you out, a post you run yourself captures the session again
+the same way, once per run, and then sends. A scheduled post does not open
+Chrome: it fails and names the <code class="code-short">blowhorn profile auth</code> command to run.</p>
+<h2 id="youtube">YouTube</h2><p>A YouTube run goes through the YouTube Data API and opens no Google Chrome.
+A profile needs two things: its channel's address, below, and, for any
+real upload, comment, reply or like, the
+<a href="/docs/how-to/set-up/platform-accounts/#give-the-youtube-data-api-consent">Data API consent</a>. Without the
+consent, a real run of those is refused with nothing sent, and a dry run
+says so for each one. A Posts-tab post is refused in every real run, because the
+Data API has no call for it
+(<a href="/docs/reference/platforms/youtube/#what-a-real-run-refuses">What a real run refuses</a>).</p>
+<p>The desktop app also offers <strong>Turn on YouTube</strong> on a profile's <strong>Browser</strong>
+tab, and <code>blowhorn chrome open-profile ada --sign-in youtube</code> does the same
+from Terminal: they let the extension reach YouTube in that Chrome profile,
+and open YouTube there for you to sign in. No YouTube run of this version
+uses that permission or sign-in, so you can skip it.</p>
+<p>Give the profile its channel: the channel's address by ID, like
 <code>https://www.youtube.com/channel/UC...</code>. YouTube shows the ID at
 <a href="https://www.youtube.com/account_advanced">youtube.com/account_advanced</a>
 while you are signed in to the channel.</p>
@@ -1158,12 +1132,11 @@ channel ID, and Blowhorn never guesses which channel a handle means. A
 profile that already holds a handle address reads <strong>Needs channel ID</strong> on its
 <strong>Accounts</strong> tab; choose that row and paste the address by ID. Until the
 profile has a channel, its YouTube activities are not eligible.</p>
-<h3 id="give-the-youtube-data-api-consent">Give the YouTube Data API consent</h3><p>Analytics, and uploads, comments, replies and likes through the Data API
-instead of Google Chrome, need the profile's own OAuth consent. Uploads
-through the Data API are experimental and have not been live-verified;
-Studio in signed-in Google Chrome is the supported default when this
-consent is not given. The consent is given to your own Google Cloud
-OAuth client: Blowhorn ships none.</p>
+<h3 id="give-the-youtube-data-api-consent">Give the YouTube Data API consent</h3><p>Analytics, and every real upload, comment, reply and like, need the
+profile's own OAuth consent: without it, analytics skips the profile and a
+real run of the others is refused with nothing sent. Uploads, comments, replies and likes through the Data
+API are experimental and have not been live-verified. The consent is
+given to your own Google Cloud OAuth client: Blowhorn ships none.</p>
 <ol>
 <li>
 <p>In the <a href="https://console.cloud.google.com/">Google Cloud console</a>, in a
@@ -1318,6 +1291,83 @@ revocation path has been live-checked against Google.</p>
 <p>The daily deletion of YouTube figures older than 30 days is separate,
 and runs across the organization; see
 <a href="/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are kept</a>.</p>
+<h2 id="instagram">Instagram</h2><p>Blowhorn posts to Instagram in your signed-in Google Chrome. A Business or
+Creator account can instead publish through Instagram's Graph API with an
+Instagram Login access token, which needs no browser. That path is still
+being built: until it passes its live check, Blowhorn sends nothing to
+Instagram with the token, and the refresh below runs only as a preview.</p>
+<p>Store the account's numeric ID and its long-lived access token in the
+profile's credential:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile <span class="nb">set</span> ada <span class="nv">IG_USER_ID</span><span class="o">=</span><span class="m">17841400000000000</span> <span class="nv">IG_ACCESS_TOKEN</span><span class="o">=</span>IGQVJ...</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<h3 id="refresh-the-instagram-access-token">Refresh the Instagram access token</h3><p>A long-lived Instagram Login token lasts about 60 days. Instagram
+refreshes it only once it is at least 24 hours old, and never after it
+has expired, so refresh it some time in between:</p>
+<ol>
+<li>
+<p>See which profiles hold a token to refresh, sending nothing:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform instagram --profile ada --dry-run</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+</li>
+<li>
+<p>Refresh it:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform instagram --profile ada</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Blowhorn sends the stored token to Instagram once and stores the new
+one Instagram answers with over <code class="code-short">IG_ACCESS_TOKEN</code>. The summary says how
+long the new token lasts. Neither token is ever shown.</p>
+</li>
+</ol>
+<p>If Instagram refuses, for example because the token is under 24 hours
+old or has expired, the summary gives Instagram's reason and nothing is
+stored, so the token you had still works if it had not expired. An
+expired token cannot be refreshed: make a new one and store it with
+<code class="code-short">profile set</code>. If Instagram says to slow down, Blowhorn stops for the
+rest of that run and skips the profiles it had not reached yet.</p>
+<p><code class="code-short">--profile all</code> refreshes every profile that holds <code class="code-short">IG_ACCESS_TOKEN</code>;
+<code class="code-short">profile auth --all</code> leaves Instagram out. Until the Graph path passes its
+live check, step 2 changes nothing and answers:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn: profile auth cannot run this: a profile auth that signs in or stores a credential, before its live check is approved</span></span></code></pre></div></div>
+</figure>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/map-chrome-profiles/">Map Blowhorn profiles to Chrome profiles</a> - the
 mapping every browser sign-in opens in.</li>
@@ -1333,7 +1383,7 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1380,6 +1430,11 @@ permission.</li>
       <ul>
         <li><a href="#give-the-youtube-data-api-consent">Give the YouTube Data API consent</a></li>
         <li><a href="#take-the-youtube-data-api-consent-back">Take the YouTube Data API consent back</a></li>
+      </ul>
+    </li>
+    <li><a href="#instagram">Instagram</a>
+      <ul>
+        <li><a href="#refresh-the-instagram-access-token">Refresh the Instagram access token</a></li>
       </ul>
     </li>
     <li><a href="#related">Related</a></li>

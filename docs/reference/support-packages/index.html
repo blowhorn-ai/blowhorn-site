@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -757,17 +759,20 @@
   <ul>
     <li><a href="#collect-and-inspect">Collect and inspect</a></li>
     <li><a href="#prepare-one-feedback-point">Prepare one feedback point</a></li>
+    <li><a href="#write-to-support-without-a-package">Write to support without a package</a></li>
     <li><a href="#send-only-after-approval">Send only after approval</a></li>
     <li><a href="#prompt-for-an-ai-assistant">Prompt for an AI assistant</a></li>
   </ul>
 </div>
 </details><p>Support diagnostics are opt-in. Collect and preview locally before sending anything.
 The commands ship with the 3.0 desktop app and its bundled <code class="code-short">blowhorn</code> command. The same collector
-backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
-<a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop app</a>. The app's <strong>Contact support</strong>
-buttons (on a failed store read, a stopped service or a fleet read error) open that same card, so
-every way of writing to support goes through the review and shows its thanks only once the case
-has gone out.</p>
+backs the desktop app's Contact support dialog, which walks the same steps on screen; see
+<a href="/docs/reference/use-the-desktop-app/#debug-area-and-support">Use the desktop app</a>. The dialog opens from the
+Help menu, from Settings, from the Debug area's Support card and from the <strong>Contact support</strong>
+buttons on a failed store read, a stopped service or a fleet read error, so every way of writing to
+support goes through the review and shows its thanks only once the case has gone out.</p>
+<p>A package is optional. A case without one carries your message and reply address only: leave out
+<code class="code-short">--file</code> and <code class="code-short">--approve-sha256</code> (see <a href="/docs/reference/support-packages/#write-to-support-without-a-package">Write to support without a package</a>).</p>
 <h2 id="collect-and-inspect">Collect and inspect</h2><p>Name the log root for the account or computer involved. Do not use another
 person's account directory. The output directory must not exist.</p>
 <p><code class="code-short">--log-dir</code> takes the log root (the folder the desktop passes) or one scoped folder. The bundle reads
@@ -809,8 +814,11 @@ as unknown rather than leaving the profile out.</p>
 <p>When the Chrome extension has run, the package also holds <code class="code-short">activity.json</code>, an optional sixth file
 under the same <code>blowhorn.support-bundle/v1</code> schema. The extension keeps a content-free activity log
 (one record per step it performs: step name, ok/failed/timeout, a short error code, duration, the
-platform host, and versions). The engine copies new records into its own store beside the
-logs, so the history covers every Chrome profile and survives an extension uninstall.</p>
+platform host, and versions). A step is something a run asked the extension to do. The check its
+connection to the app answers every few seconds is not one: extension versions through 3.0.29
+recorded each check as a <code class="code-short">heartbeat</code> step, and later versions record none. The engine copies new
+records into its own store beside the logs, so the history covers every Chrome profile and
+survives an extension uninstall.</p>
 <p>The file holds the newest records per profile (attributed by profile directory name) and counts of
 attempts and failures by platform host, step and error code, so a platform-wide break is visible
 at a glance. It never holds post text, account names or handles, cookies, page titles, page
@@ -845,7 +853,8 @@ file or folder inside the log directory that links somewhere else is listed as m
 </span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Reasons: feedback, issue, product, pricing, and connect. For a reply, set
+<p>Reasons: feedback, issue, product, pricing, and connect. In the app they read Share feedback,
+Report a problem, Ask about the product, Pricing or licensing, and Get in touch. For a reply, set
 <code class="code-short">contactPreference</code> to <code class="code-short">reply</code> and add <code class="code-short">email</code>; <code class="code-short">name</code> is optional. Anonymous discards any
 accidentally supplied contact fields before the request is saved. Anonymous means no contact
 identity in the request, not invisible transport: Cloud and the hosting provider receive network
@@ -870,6 +879,29 @@ There is no automatic AI decomposition that silently changes your report.</p>
 <p>Replace <code class="code-short">ARCHIVE_SHA256</code> with the exact value from the preview. This is still local-only. Inspect
 the returned feedback and record its <code class="code-short">requestSha256</code>. The private state file holds the case id,
 creation proof and later upload token. Never paste, attach or commit that file.</p>
+<h2 id="write-to-support-without-a-package">Write to support without a package</h2><p>A question, feedback or a pricing enquiry needs no diagnostics. Leave <code class="code-short">--file</code> and <code class="code-short">--approve-sha256</code>
+out of <code class="code-short">case-prepare</code>, and <code class="code-short">--approve-sha256</code> out of <code class="code-short">case-send</code>:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn diagnostics <span class="k">case</span>-prepare --feedback-file ./feedback.json <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --state-file ./support-review/case.json --api-base https://cloud.blowhorn.ai --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn diagnostics <span class="k">case</span>-send --state-file ./support-review/case.json <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --approve-feedback-sha256 REQUEST_SHA256 --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>The prepared request then holds no <code class="code-short">packageSha256</code>, and the answer prints no <code class="code-short">sha256</code>. <code class="code-short">case-send</code>
+creates the case, uploads nothing, and prints the case id. <code class="code-short">--file</code> and <code class="code-short">--approve-sha256</code> come
+together or not at all, and a checksum offered for a case that has no package is refused. The
+case reaches the team as pending, like any case whose private issue is still being filed. The app
+version is not part of a package-less case, because no package carries it.</p>
 <h2 id="send-only-after-approval">Send only after approval</h2><p>The Cloud support-case API and archive adapter must be deployed and configured before this step
 can succeed. <code class="code-short">case-send</code> needs the diagnostics client key, and finds it itself: first
 <code class="code-short">BLOWHORN_DIAGNOSTICS_KEY</code> when you set it, then the <code class="code-short">diagnostics-key.json</code> file the release
@@ -934,7 +966,7 @@ package and retry the same case; do not claim success or create a duplicate case
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 20, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/support-packages.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -969,6 +1001,7 @@ package and retry the same case; do not claim success or create a duplicate case
   <ul>
     <li><a href="#collect-and-inspect">Collect and inspect</a></li>
     <li><a href="#prepare-one-feedback-point">Prepare one feedback point</a></li>
+    <li><a href="#write-to-support-without-a-package">Write to support without a package</a></li>
     <li><a href="#send-only-after-approval">Send only after approval</a></li>
     <li><a href="#prompt-for-an-ai-assistant">Prompt for an AI assistant</a></li>
   </ul>

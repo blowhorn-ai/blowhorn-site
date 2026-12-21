@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -1111,7 +1113,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-signup">blowhorn auth signup</h2><p>Create a Blowhorn account from the command line, with no browser.</p>
-<p>Asks Blowhorn for a sign-up challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with <code class="code-short">--signup-id</code> and <code class="code-short">--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code class="code-short">blowhorn auth login</code> does. The token, your password and the sign-up verifier are never printed. <code class="code-short">--password-stdin</code> reads the password from stdin (preferred for agents); <code class="code-short">--password</code> is also accepted. <code class="code-short">--json</code> prints one object and never prompts. <code class="code-short">--resend</code> asks Blowhorn to email a new code for a sign-up started on this computer. <code class="code-short">--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --signup</code>.</p>
+<p>Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with <code class="code-short">--signup-id</code> and <code class="code-short">--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code class="code-short">blowhorn auth login</code> does. The token, your password and the signup verifier are never printed. <code class="code-short">--password-stdin</code> reads the password from stdin (preferred for agents); <code class="code-short">--password</code> is also accepted. <code class="code-short">--json</code> prints one object and never prompts. <code class="code-short">--resend</code> asks Blowhorn to email a new code for a signup started on this computer. <code class="code-short">--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --signup</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1166,13 +1168,13 @@
       <td><span class="table-key"><code class="code-short">--client-name</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Name of this client, recorded on the sign-up and on the minted API token (default: blowhorn).</td>
+      <td class="table-desc">Name of this client, recorded on the signup and on the minted API token (default: blowhorn).</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--signup-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Id of a sign-up started on this computer, for <code class="code-short">--code</code> or <code class="code-short">--resend</code>.</td>
+      <td class="table-desc">Id of a signup started on this computer, for <code class="code-short">--code</code> or <code class="code-short">--resend</code>.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--code</code></span></td>
@@ -1184,7 +1186,7 @@
       <td><span class="table-key"><code class="code-short">--resend</code></span></td>
       <td>boolean</td>
       <td><code class="code-short">false</code></td>
-      <td class="table-desc">Email a new verification code for a sign-up started on this computer.</td>
+      <td class="table-desc">Email a new verification code for a signup started on this computer.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1232,7 +1234,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-status">blowhorn auth status</h2><p>Show whether Blowhorn credentials and an entitlement attestation are present.</p>
-<p>Reports token configured (never the token value), organization id, api_base, enforcement mode (<code class="code-short">BLOWHORN_ENTITLEMENT</code>), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; <code>BLOWHORN_CLOUD_ORGANIZATION</code> still wins when set, and the plan read and shown is that organization's. <code class="code-short">--offline</code> answers from presence checks only: it reads no saved secret, so macOS shows no Keychain prompt, and it makes no network request (the desktop app runs it at launch). Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. <code class="code-short">--offline</code> exits 3 only when no token is configured.</p>
+<p>Reports token configured (never the token value), organization id, api_base, enforcement mode (<code class="code-short">BLOWHORN_ENTITLEMENT</code>), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; <code>BLOWHORN_CLOUD_ORGANIZATION</code> still wins when set, and the plan read and shown is that organization's. <code class="code-short">--offline</code> makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a Keychain prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. <code class="code-short">--offline</code> exits 3 only when no token this program can read is kept.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1257,7 +1259,7 @@
       <td><span class="table-key"><code class="code-short">--offline</code></span></td>
       <td>boolean</td>
       <td><code class="code-short">false</code></td>
-      <td class="table-desc">Check only whether a token and a saved plan are present; read no secret and make no request.</td>
+      <td class="table-desc">Check only whether a token this program can read and a saved plan are kept; make no request.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1393,7 +1395,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/auth.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

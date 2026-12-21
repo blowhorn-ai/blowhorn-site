@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -923,7 +925,11 @@ that (for example &quot;Open Google Chrome once so it can set itself up&quot;), 
 carries on by itself once it is done. If its button does not open Google
 Chrome, the screen says so: open it from the Start menu, then come back to
 Blowhorn. The welcome screen and its sign-in
-button come after. The tray icon is drawn white on a dark
+button come after. Sign-in opens in Google Chrome, whatever your default
+browser is (Microsoft Edge included): Blowhorn works through Chrome, so
+that is where your Blowhorn session belongs. Only a computer with no
+Google Chrome opens sign-in in the default browser, and Blowhorn says so
+when it does. The tray icon is drawn white on a dark
 taskbar and black on a light one, so it can be seen.</p>
 </li>
 <li>
@@ -1223,7 +1229,18 @@ point, quits, runs the installer silently and reopens Blowhorn. If the new
 version does not report that it started within 90 seconds, or the installer
 fails, the previous version's installer runs and reopens that version. Either
 way a failure is shown in the update window when Blowhorn opens, saying whether
-your previous version was restored. Your data stays in your Blowhorn account.</p>
+your previous version was restored. Blowhorn then deletes both downloaded
+installers. Your data stays in your Blowhorn account.</p>
+<p>Before it quits, Blowhorn waits up to 20 seconds for the update helper to
+report that it started. If it does not, Blowhorn stays open, starts its
+background service again and says that nothing was installed; <strong>Update now</strong>
+can be tried again. The helper keeps a step log, <code class="code-short">update.log</code>, in the update's
+folder under the update cache until the next launch removes it.</p>
+<p><strong>Windows 3.0.30 cannot update itself in the app.</strong> Its helper never runs, so
+<strong>Update now</strong> quits Blowhorn and installs nothing. Update from 3.0.30 by hand:
+download the newer installer from the <a href="https://blowhorn.ai/download/">download page</a>
+and run it over the old one, as below. In-app updates work again from the
+version after 3.0.30.</p>
 <p>If you prefer to update by hand, quit Blowhorn from its tray icon, download the
 newer installer from the <a href="https://blowhorn.ai/download/">download page</a> and run
 it over the old one. If Blowhorn is still open,
@@ -1260,16 +1277,19 @@ It never replaces a file already there: where both had a <code class="code-short
 one in <code>%LOCALAPPDATA%\Blowhorn\home</code> stays, and the app's earlier copy is left
 in <code>%APPDATA%\Blowhorn Dev\home</code> for you to compare. To remove Blowhorn, open <strong>Settings, Apps,
 Installed apps</strong>, choose <strong>Blowhorn</strong> and <strong>Uninstall</strong>. The uninstaller
-removes the app, its Chrome connection and its start-at-sign-in task, and
-leaves your data folder alone. It first ends Blowhorn's programs, including
+removes the app, its Chrome connection, its start-at-sign-in task and its
+<code class="code-short">blowhorn://</code> link handler, and leaves your data folder alone. It first ends Blowhorn's programs, including
 the one Chrome starts for the extension. If one keeps coming back, the
 uninstaller says so, leaves the app installed and exits with code 2; close what
 restarts it and run it again.</p>
+<p>The <code class="code-short">resources</code> folder inside the install folder holds <code class="code-short">LICENSE</code>, Blowhorn's own
+license, and <code class="code-short">THIRD-PARTY-NOTICES.txt</code>, the license notice for the one
+Windows-only component this build adds (<code class="code-short">uds_windows</code>).</p>
 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-on-windows-preview.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

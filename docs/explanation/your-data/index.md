@@ -23,6 +23,10 @@ sign-in is good, when it ends, and whether it was made with your own
 password or an app password. The sign-in's tokens are never written,
 logged, shown, or sent to your account.
 
+Blowhorn's own Chrome trees and the background service's sockets live in `~/.blowhorn`.
+That folder is yours alone: each Blowhorn run closes it to the other people who sign in
+to the same Mac, even when another tool made it open to them.
+
 Every password, token and app password a run signs in with is a credential in your
 account, never a file on your computer. Every action Blowhorn takes runs on one of your
 computers; Blowhorn never signs in or acts for you from a server.
@@ -41,9 +45,8 @@ the same queue, and the computers coordinate through it, so the same post
 isn't sent from two of them, and your analytics cover every computer.
 
 Your account holds platform credentials too: GitHub tokens, Hacker News
-passwords, and Slack tokens and captured sessions. For profiles set up
-before October 2026, it also holds the LinkedIn, X, Reddit and Bluesky
-passwords copied in when those profiles moved to your account.
+passwords, Slack tokens and captured sessions, and the LinkedIn, X, Reddit
+and Bluesky passwords and app passwords, for every profile.
 
 A Bluesky app password that Blowhorn makes for you can read and send direct messages as
 well as post; it is kept only in the profile's Bluesky credential, and turning Bluesky
@@ -100,7 +103,12 @@ A report carries exactly these fields:
 - the failure (its surface, its cause name, its code, a redacted
   one-sentence message, and how many scheduler ticks it skipped)
 - the schema contract versions this build speaks
-- only while you are signed in, the installation id for your account
+- a report id for your computer: a random id Blowhorn makes the first
+  time it queues a report, used for failure reports only, so repeats from
+  one computer can be counted together. It is never your account's id, the
+  id your computer is registered under when you sign in, or a hardware id,
+  and it is the same whichever account is signed in, or none. It is made
+  only while failure reports are on, and left out when it cannot be kept
 
 It never carries a config file, a log, browser data, a platform account name, a profile
 name, a path, a token, or an email. Host names in the message are reduced to "cloud" or

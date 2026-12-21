@@ -98,8 +98,8 @@ blowhorn schedule resume --activity 7
 An activity is claimed only when none of the three scopes says paused: this computer,
 all computers, or that activity. `--all` and `--activity` live in your account, so every
 computer sharing it honours them on its next claim; the flagless pause never
-touches your account. In the app every scope is one duty switch, reading
-**On duty** or **Off duty**:
+touches your account. In the app the computer and the fleet are each one duty
+switch, reading **On duty** or **Off duty**:
 
 - **This computer** - the rail's switch, the popover's **This computer**
   switch, and this computer's row on Home's Fleet card, the flagless pause above.
@@ -117,26 +117,28 @@ touches your account. In the app every scope is one duty switch, reading
   in quotes when one was given, and a Since line with the full date and time on
   hover. When the account that took leave cannot be named, it says "someone on
   your team". Each computer's switch is held until the fleet is back on duty.
-- **This order** (`--activity N`) - the duty switch on the item's row in the
-  Routines list or on its calendar chip, reading **On duty** or **Off duty**,
-  and the same hold in the item's details as **On watch** or **Off watch**.
-  Off watch opens an optional reason under the switch: **Save** sends the
-  reason, **Skip** sends none, and Escape sends nothing. Clicking away keeps
-  the reason open and sends nothing. If the hold cannot be written, the reason
-  stays so you can press Save or Skip again. While it is held, the item's
-  details (click the item and it opens in a dialog, a box over the screen)
-  show who held it, when and why where the **When** row opens, with **Resume**.
+- **This order** (`--activity N`) - `blowhorn schedule pause --activity N`
+  holds one activity on every computer, with an optional reason. The app has no
+  switch for it: a pause set from the command line shows as **Paused** beside
+  the activity's status in the Routines list, with **Resume**. In the item's
+  details (click the item and it opens in a dialog, a box over the screen), the
+  **When** row shows who paused it, when and why, with **Resume**.
 
 Home's Fleet card puts one switch on every computer in the list. This
 computer's switch is the same as the rail's. Another computer's switch shows
 the duty it last reported and is held: take leave on that computer from its
 own Blowhorn app, or take leave for the whole fleet.
 
-Lifting one scope leaves the other two as they were. A held activity still reads
+Lifting one scope leaves the other two as they were. A paused activity still reads
 `due: yes` beside `paused: yes` in `blowhorn schedule list`: due keeps meaning
-its time has passed. A pause is not `Enabled: no`: turning an activity off is
-editorial, with no reason. In the app that is the details' state pill:
-**On hold** is `Enabled: no`, and **Resume** turns it back on.
+its time has passed.
+
+A pause is not a hold. Putting an activity **On hold** is the `Enabled` column
+set to no, with no reason and no pause: `blowhorn schedule hold --activity N`
+does it and `blowhorn schedule release --activity N` puts it back **In effect**.
+In the app the switch on a row in the Routines and Upcoming lists, on a calendar
+chip, in the routine editor, and the pill in the details do the same.
+`schedule resume --activity N` lifts only a pause.
 
 `trigger-now` on a held activity exits 1 and names the scope. `--ignore-pause` on
 `tick` or `trigger-now` overrides every scope, and a dry run previews through

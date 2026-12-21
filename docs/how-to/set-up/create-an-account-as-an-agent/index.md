@@ -13,7 +13,7 @@ account creation is consequential.
 The flag-by-flag reference is [`blowhorn auth
 signup`](/docs/reference/cli/auth/#blowhorn-auth-signup). The
 HTTP endpoints the CLI calls are listed in the [MCP server
-reference](/docs/reference/mcp-server/#agent-account-sign-up). The
+reference](/docs/reference/mcp-server/#agent-account-signup). The
 browser path is `blowhorn auth login --signup`. For signing up from
 the desktop app, see [Create a Blowhorn
 account](/docs/how-to/set-up/create-an-account/).
@@ -43,9 +43,9 @@ The emailed code is a plain six-digit number from
 `Blowhorn <no-reply@mail.blowhorn.ai>`. If it is not in the inbox,
 check the spam folder.
 
-Verify on the same computer that started the sign-up. The owner-only
+Verify on the same computer that started the signup. The owner-only
 local signup-state holds the PKCE verifier; it is not a flag, and you
-cannot finish the sign-up on a different computer.
+cannot finish the signup on a different computer.
 
 ```bash
 blowhorn auth signup --signup-id <uuid> --code <emailed-code> --json
@@ -64,11 +64,13 @@ kept.
 
 ### If verify says the address was already verified
 
-Opening the link in the verification email also verifies the address,
-and so can a mail scanner that opens links for safety checks before you
-read the message. When that happens first, verify fails with
-`signup_verified_elsewhere` and keeps no token. Your account is ready
-anyway: sign in with the email address and password you chose.
+The verification email for a command-line signup carries only the
+code, with no link, so opening the email, or a mail scanner checking
+it, does not verify the address. Verify fails with
+`signup_verified_elsewhere` and keeps no token only when the address
+was verified another way first, such as by typing the code on the
+verification page in a browser. Your account is ready anyway: sign in
+with the email address and password you chose.
 
 ```bash
 blowhorn auth login
@@ -80,15 +82,15 @@ or, with blowhorn-axi:
 blowhorn-axi auth login --confirm
 ```
 
-Unlike sign-up, sign-in needs a browser on this computer: it finishes
+Unlike signup, sign-in needs a browser on this computer: it finishes
 when the browser returns to an address on 127.0.0.1 here. With
 `blowhorn auth login --no-browser` it prints the sign-in address
 instead of opening it, for you or a person to open in a browser on this
 computer.
 
-Do not start the sign-up again: the address already has an account.
-To lower the chance, enter the code as soon as it arrives and do not
-open the link in the email.
+Do not start the signup again: the address already has an account.
+To get the token on this computer, enter the code with the verify
+command, not on a web page.
 
 ## 3. Resend {#section-3-resend}
 
@@ -130,7 +132,7 @@ the account is gone. After that, the token returns 401.
   desktop app
 - [`blowhorn auth signup`](/docs/reference/cli/auth/#blowhorn-auth-signup) -
   flags and examples
-- [MCP server](/docs/reference/mcp-server/#agent-account-sign-up) -
+- [MCP server](/docs/reference/mcp-server/#agent-account-signup) -
   the endpoints, and why `auth_sign_up` stays hidden
 - [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/) - point a
   client at the hosted server once you have an account

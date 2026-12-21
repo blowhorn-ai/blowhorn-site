@@ -59,9 +59,11 @@ stays queued for a later run; its other platforms are not affected. The
 rule covers the API platforms (Slack, Bluesky, GitHub) as well as the
 browser ones.
 
-A queued Slack post whose session has expired is refreshed before the run
-takes the platform's lock, so the refresh -- which opens that same session
--- is never refused by the run's own lock. If you would rather let different
+A queued Slack post you run yourself whose session has expired is captured
+again, once, in the profile's own Chrome before the run takes the platform's
+lock, so the capture -- which opens that same session -- is never refused by
+the run's own lock. A scheduled run never opens a browser for it: the post
+fails and names `blowhorn profile auth --platform slack`. If you would rather let different
 profiles act on the same platform at once, set the option to `profile` in
 Posture or in `.blowhorn.yaml`, and the one-profile-one-platform rule above
 still holds either way. This behaviour lives in your rules of engagement

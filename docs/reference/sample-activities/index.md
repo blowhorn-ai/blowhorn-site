@@ -5,7 +5,7 @@
 
 
 The sample activities are ready-made routines. `blowhorn schedule bootstrap`
-seeds an empty schedule with them, the desktop app's **add sample routines**
+seeds an empty schedule with them, the desktop app's **Add sample routines**
 dialog offers the same list, and setup's final step picks from it. The one
 list they all read is the schema-owned catalog
 `schemas/data/sample-activities.json`; this page renders it.
@@ -18,13 +18,30 @@ platform, considering profiles in name order and never naming a deleted
 profile; until one is connected, its profile is the `<profile>` placeholder
 to fill in the same way.
 
+A sample that starts **on** does so only when you have a connected account it
+needs, the first thing its Needs column names. `blowhorn schedule bootstrap`
+seeds every sample, and one with no such account lands **off**, for you to
+turn on once the account is connected; the app's dialog holds such a sample
+back and says what to connect. Morning numbers runs for every profile, and
+that run collects X, YouTube and Bluesky alone, so it needs one of those
+three connected and setup's final step offers it under X and Bluesky.
+`blowhorn schedule bootstrap --dry-run` reads no accounts, so it lists every
+sample as the Starts column has it.
+
 The list holds 19 samples. Reddit numbers, GitHub numbers and a YouTube
 comment sample are not on it, because none of the three can be scheduled
 today; the YouTube numbers sample is.
 
+A numbers sample counts only what Blowhorn reads on its platform: your
+followers and following on X and on Bluesky, and your views, likes and
+comments on YouTube.
+Morning numbers runs as every profile, and a run for every profile leaves
+LinkedIn pages out, so collect those with a run for one profile: see
+[Collect and read your analytics](/docs/how-to/measure/analytics/).
+
 | Sample | What it does | When | Needs | Starts |
 |---|---|---|---|---|
-| Morning numbers (`morning-numbers`) | Counts your real likes, replies and follows across every connected account. | every day at 08:00 | a connected account on any platform | on |
+| Morning numbers (`morning-numbers`) | Counts your X and Bluesky followers and following, and your YouTube views, likes and comments, every morning. | every day at 08:00 | X, YouTube, or Bluesky connected | on |
 | Weekly report (`weekly-report`) | Writes a weekly record of what went out and where it landed. | every Monday at 08:30 | a connected account on any platform | on |
 | Post your LinkedIn queue (`post-linkedin-queue`) | Posts whatever is waiting in your LinkedIn queue, once. | once at 09:30 | LinkedIn connected | off |
 | Accept invitations (`accept-invitations`) | Accepts the LinkedIn invitations you have received, up to ten a day. | every day at 11:00 | LinkedIn connected | on |
@@ -32,16 +49,17 @@ today; the YouTube numbers sample is.
 | Invite connections to your page (`invite-connections`) | Invites your LinkedIn connections to follow your company page, up to twenty a day. | every day at 10:00 | LinkedIn connected; a LinkedIn company page you manage | off |
 | Follow accounts on X (`follow-accounts-x`) | Follows the X accounts on your list, a few a day. | every day at 18:00 | X connected; a list of accounts to follow | off |
 | Post your X queue each morning (`post-x-queue`) | Posts whatever is waiting in your X queue, every morning. | every day at 09:00 | X connected | off |
-| X numbers, weekly (`x-numbers`) | Counts your X likes, replies and follows once a week. | every Monday at 09:00 | X connected | on |
+| X numbers, weekly (`x-numbers`) | Counts your X followers and following once a week. | every Monday at 09:00 | X connected | on |
 | Post your Bluesky queue (`post-bluesky-queue`) | Posts whatever is waiting in your Bluesky queue, every morning. | every day at 09:15 | Bluesky connected | off |
 | Follow accounts on Bluesky (`follow-accounts-bluesky`) | Follows the Bluesky accounts on your list, a few a day. | every day at 17:30 | Bluesky connected; a list of accounts to follow | off |
-| Bluesky numbers, weekly (`bluesky-numbers`) | Counts your Bluesky likes, replies and follows once a week. | every Monday at 09:15 | Bluesky connected | on |
+| Bluesky numbers, weekly (`bluesky-numbers`) | Counts your Bluesky followers and following once a week. | every Monday at 09:15 | Bluesky connected | on |
 | Post your Reddit queue (`post-reddit-queue`) | Posts whatever is waiting in your Reddit queue, once. | once at 09:30 | Reddit connected | off |
-| Announce in Slack (`announce-in-slack`) | Posts your announcement to the Slack channel you name, each morning. | daily at 10:00 | Slack connected; the channel Blowhorn announces in | off |
+| Announce in Slack (`announce-in-slack`) | Posts your announcement to the Slack channel you name, each morning. | every day at 10:00 | Slack connected; the channel Blowhorn announces in | off |
 | Amplify your GitHub releases (`amplify-github-releases`) | Adds uplifting reactions to the GitHub release you name, once a day. | every day at 12:00 | GitHub connected; a release to amplify | off |
 | Follow your project's contributors (`follow-github-contributors`) | Follows contributors to the GitHub repository you name, a few a week. | every Friday at 16:00 | GitHub connected; a repository whose contributors to follow | off |
-| Submit to Hacker News, held for approval (`submit-to-hacker-news`) | Submits whatever is waiting in your Hacker News queue, once. A submission cannot be taken back. | once at 09:30 | Hacker News connected | off |
+| Submit to Hacker News, held for approval (`submit-to-hacker-news`) | Submits whatever is waiting in your Hacker News queue, once. A submission cannot be taken back, so this stays off until you turn it on. | once at 09:30 | Hacker News connected | off |
 | YouTube numbers, weekly (`youtube-numbers`) | Counts your YouTube views, likes and comments once a week. | every Monday at 09:30 | YouTube connected | on |
+| Connect with mentees (`connect-with-mentees`) | Sends LinkedIn connection requests to the people on your mentee roster, up to ten a day. | every day at 15:00 | LinkedIn connected; a roster of people to connect with | off |
 
 ## Related
 

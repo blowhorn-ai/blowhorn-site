@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -808,7 +810,7 @@
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-pages"><code class="code-short">analytics pages</code></a></span></td>
-      <td class="table-desc">List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store.</td>
+      <td class="table-desc">List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-posts"><code class="code-short">analytics posts</code></a></span></td>
@@ -817,7 +819,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-analytics">blowhorn analytics</h2><p>Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor <code class="code-short">--lookback</code>; X and Bluesky append a follower/following trend row to the profile's CSV history.</p>
+<h2 id="blowhorn-analytics">blowhorn analytics</h2><p>Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor <code class="code-short">--lookback</code>; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -894,7 +896,8 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform linkedin --profile personal --page Layer5,Kanvas
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform x --profile personal,acme
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform x --profile all --exclude <span class="s2">&#34;&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform youtube --profile personal</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform youtube --profile personal
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform bluesky --profile personal</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
@@ -1396,7 +1399,7 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
-<h2 id="blowhorn-analytics-pages">blowhorn analytics pages</h2><p>List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and <code class="code-short">seed</code> writes those pages into the store once so the organization can edit its own list from there. <code class="code-short">--dry-run</code> shows an add, remove or seed without writing. A store that cannot be reached exits 3.</p>
+<h2 id="blowhorn-analytics-pages">blowhorn analytics pages</h2><p>List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. A connect takes the page by its LinkedIn address, its public name or its numeric id; unless it has both the id and a <code class="code-short">--name</code>, it opens the page in the LinkedIn admin profile's Chrome (<code class="code-short">--profile</code>) to read its id, kind and name, and names the page from its title when no <code class="code-short">--name</code> is given. A rename gives a page a new name. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and <code class="code-short">seed</code> writes those pages into the store once so the organization can edit its own list from there. <code class="code-short">--dry-run</code> shows an add, connect, rename, remove or seed without opening a page or writing. A store that cannot be reached exits 3.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1419,12 +1422,12 @@
     <tr>
       <td><span class="table-key"><code class="code-short">pages_action</code></span></td>
       <td>no</td>
-      <td class="table-desc">What to do: list (the default), add, remove or seed</td>
+      <td class="table-desc">What to do: list (the default), add, connect, rename, remove or seed</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">pages_name</code></span></td>
       <td>no</td>
-      <td class="table-desc">The page's display name, as analytics history names it (add and remove)</td>
+      <td class="table-desc">The page's display name, as analytics history names it (add, rename and remove); for connect, the page itself: its LinkedIn address, its public name (the part after /company/) or its numeric id</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">pages_kind</code></span></td>
@@ -1452,10 +1455,22 @@
   </thead>
   <tbody>
     <tr>
+      <td><span class="table-key"><code class="code-short">--name</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The name to give the page: for connect, instead of the name read from the page; for rename, the page's new name</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--kind</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The page's LinkedIn kind for connect, company (the default) or showcase, when the page is given by its public name or id; an address carries its own</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><code class="code-short">--disabled</code></span></td>
       <td>boolean</td>
       <td><code class="code-short">false</code></td>
-      <td class="table-desc">Add the page disabled: listed, but collection skips it until it is added again without this flag</td>
+      <td class="table-desc">Add or connect the page disabled: listed, but collection skips it until it is added again without this flag</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1500,6 +1515,10 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages list --json
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages add Acme company <span class="m">12345678</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages add AcmeBlog showcase https://www.linkedin.com/showcase/87654321/
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect https://www.linkedin.com/company/acme/ --profile lee
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect acme --profile lee
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect <span class="m">12345678</span> --name Acme
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages rename Acme --name <span class="s2">&#34;Acme Inc&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages remove AcmeBlog
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages seed</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
@@ -1592,7 +1611,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

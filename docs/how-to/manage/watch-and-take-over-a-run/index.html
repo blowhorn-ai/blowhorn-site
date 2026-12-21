@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -852,22 +854,81 @@ run it again.</li>
 shows <strong>!</strong> and its tooltip asks the question until you open the panel and
 answer.</p>
 <h2 id="teach-blowhorn-a-step-it-got-stuck-on">Teach Blowhorn a step it got stuck on</h2><p>When a click fails because Blowhorn found nothing to click, or another element
-covered the target, the panel offers <strong>Show me</strong>.</p>
+covered the target, the panel offers <strong>Show me</strong>. Some steps look for their
+target before clicking it: opening Instagram's New post and pressing its Next
+button, and X's Reply and Repost buttons. When one of those finds nothing on
+the page, the panel offers <strong>Show me</strong> too. The run waits up to 30
+seconds for you to press it, and the Blowhorn button shows <strong>!</strong> while it
+waits, so you can open the panel even if it was closed. If nobody presses
+<strong>Show me</strong> in that time, the step fails as it would have, and the run goes on
+or ends.</p>
 <ol>
-<li>Click <strong>Show me</strong>. Blowhorn takes you to the tab, as with Take over.</li>
+<li>Click <strong>Show me</strong>. Blowhorn takes you to the tab, as with Take over. The
+run waits for you from here, with no time limit.</li>
 <li>Click the element yourself, the way the step should have.</li>
 <li>Click <strong>Give back</strong>. Blowhorn reads the element you clicked through its
 debugger connection - its role, its name and a selector for it - and keeps
-it as a hint for that page. The next time the same step fails there,
-Blowhorn tries your hint before giving up.</li>
+it as a hint for that step on that page.</li>
 </ol>
-<p>Hints stay on this computer, in the extension's own storage; they are never
-sent to your Blowhorn account or anywhere else. A hint only applies to the
-page you taught it on. If the site changes and the hint stops matching,
-Blowhorn fails the step as it did before, and you can teach it again.</p>
-<p>Known limit: Blowhorn records the element your click focused. If your click
-moved to another page, there is nothing focused to record and the panel says
-so.</p>
+<p>The step still counts as failed in this run, and Blowhorn does not click the
+element again: your own click already reached the page. The run's output
+says the hint was kept:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Blowhorn kept the element you showed for this step, and presses it the next time this step finds no target here</span></span></code></pre></div></div>
+</figure>
+<p>The next time that step finds nothing to click on that page, Blowhorn clicks
+the element you showed it instead, and the run's output says so:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">this step did not find its own target, so Blowhorn pressed the element you showed it for this step</span></span></code></pre></div></div>
+</figure>
+<p>For a step that looks for its target first, the run's output says:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">this step did not find its own target, so Blowhorn uses the element you showed it for this step</span></span></code></pre></div></div>
+</figure>
+<p>Blowhorn uses a hint only where it cannot go wrong quietly:</p>
+<ul>
+<li>For the step you taught, on the page you taught it on: the same site and
+path. What you showed for one step is never clicked for another.</li>
+<li>When the step's own click pressed nothing. A click that may have reached the
+page is never followed by a second one.</li>
+<li>While the hint points at exactly one element. If the site changes and the
+hint matches nothing, or more than one element, Blowhorn fails the step as it
+did before and offers <strong>Show me</strong> again.</li>
+</ul>
+<p>Showing a step again replaces the hint you gave for it before, which is how
+you correct one. Hints stay on this computer, in the extension's own storage;
+they are never sent to your Blowhorn account or anywhere else.</p>
+<p>Known limits:</p>
+<ul>
+<li>Blowhorn records the element your click focused, for the page the step
+failed on. If your click moved to another page, there is nothing to record
+for that page and the panel says so.</li>
+<li>Of the steps that look for their target first, only the four above offer
+<strong>Show me</strong>. The others stop before any click and offer nothing to show.
+That includes every step that posts, sends, connects, invites, withdraws,
+accepts or signs in, because a hint skips the checks Blowhorn makes before
+those clicks, and they cannot be taken back.</li>
+<li>A step that looks for its target inside one post or one dialog offers
+nothing either: a hint is kept for the whole page, and could point at the
+same button of another post.</li>
+<li>A hint recorded before Blowhorn kept the step with it is not used. Show the
+step again the next time the panel offers.</li>
+</ul>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/reference/use-the-chrome-extension/">The Chrome extension, at a glance</a> - the side panel layout when nothing is running.</li>
 <li><a href="/docs/reference/extension-permissions/">Chrome extension permissions</a> - what
@@ -878,7 +939,7 @@ the side panel permission allows.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 6, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/manage/watch-and-take-over-a-run.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -768,7 +770,7 @@
       <ul>
         <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
         <li><a href="#hidden-tools">Hidden tools</a></li>
-        <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
+        <li><a href="#agent-account-signup">Agent account signup</a></li>
         <li><a href="#mcp-calls-act-as-the-signed-in-account">MCP calls act as the signed-in account</a></li>
       </ul>
     </li>
@@ -821,7 +823,7 @@ ships, which speaks stdio and is not a client configuration.</p>
 the few <a href="/docs/reference/mcp-server/#hidden-tools">hidden by default</a>, named by the operation id
 (<code class="code-short">post</code>, <code class="code-short">schedule_trigger_now</code>, <code class="code-short">profile_list</code>, and so on). A few
 commands are split into two tools, so a distinct form gets its own
-tool: a read-only check, a fleet-wide scope, or a sign-up form. The
+tool: a read-only check, a fleet-wide scope, or a signup form. The
 base tool refuses the split-out argument and names the tool that owns
 it.</p>
 <p>A command added to the CLI appears as a tool once that binary is
@@ -859,7 +861,7 @@ connection, invitation, and reconciliation actions.</li>
 <code class="code-short">chrome profiles</code>, <code class="code-short">chrome map</code>, <code class="code-short">slack send</code>, and <code class="code-short">slack whoami</code>,
 among others.</li>
 <li><strong>Run</strong> - the service, the desktop app, and the store:
-<code class="code-short">service status</code>, <code class="code-short">service tick-now</code>, <code class="code-short">desktop status</code>, and
+<code class="code-short">service status</code>, <code class="code-short">service start</code>, <code class="code-short">desktop status</code>, and
 <code class="code-short">store</code>.</li>
 <li><strong>Observe</strong> - what happened: <code class="code-short">analytics history</code>, <code class="code-short">analytics daily</code>,
 <code class="code-short">analytics posts</code>, <code class="code-short">analytics activity</code>, <code class="code-short">analytics activities</code>,
@@ -903,10 +905,8 @@ subcommand:</p>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>It takes the same options and environment as below. The server exists
-only in that binary: <code>BLOWHORN_FRONT_DOOR=python</code>, which hands CLI
-commands to the Python engine, does not apply to it, and a checkout
-that has not built the binary cannot start it (<code class="code-short">blowhorn-mcp</code> says so
-on stderr and exits 1).</p>
+only in that binary, and a checkout that has not built the binary cannot
+start it (<code class="code-short">blowhorn-mcp</code> says so on stderr and exits 1).</p>
 <p>The server reads the bundle from <code class="code-short">--schema</code>, then
 <code class="code-short">BLOWHORN_MCP_OPENAPI</code>, and otherwise the bundle compiled into the
 binary. It runs the <code class="code-short">blowhorn</code> named by <code class="code-short">--cli</code>, then
@@ -1272,7 +1272,7 @@ the rest and leaves a hidden one it is not serving alone.</p>
 </span></span></span><span class="line"><span class="cl">  ~/.local/bin/blowhorn-mcp --allow-hidden-tool service_uninstall</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h3 id="agent-account-sign-up">Agent account sign-up</h3><p>Do not opt <code class="code-short">auth_sign_up</code> in to create an account. Use
+<h3 id="agent-account-signup">Agent account signup</h3><p>Do not opt <code class="code-short">auth_sign_up</code> in to create an account. Use
 <code class="code-short">blowhorn auth signup</code> or <code class="code-short">blowhorn-axi auth signup</code>, as described
 in <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an
 agent</a>. The CLI
@@ -2963,7 +2963,7 @@ entries; the one named <code>io.github.blowhorn-ai/blowhorn</code> with
 <code>&quot;isLatest&quot;: true</code> is the current one.</p>
 <p>See also the <a href="/docs/reference/cli/">CLI reference</a> for the commands themselves,
 <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a>
-for command-line account sign-up,
+for command-line account signup,
 <a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a>
 for the client-by-client setup steps, and
 <a href="/docs/reference/configuration/">Settings and configuration</a> for the config and
@@ -2972,7 +2972,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -3018,7 +3018,7 @@ environment the server's subprocesses inherit.</p>
       <ul>
         <li><a href="#destructive-and-additive-tools">Destructive and additive tools</a></li>
         <li><a href="#hidden-tools">Hidden tools</a></li>
-        <li><a href="#agent-account-sign-up">Agent account sign-up</a></li>
+        <li><a href="#agent-account-signup">Agent account signup</a></li>
         <li><a href="#mcp-calls-act-as-the-signed-in-account">MCP calls act as the signed-in account</a></li>
       </ul>
     </li>

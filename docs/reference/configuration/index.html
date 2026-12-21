@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -789,7 +791,7 @@
   </ul>
 </div>
 </details><p>How Blowhorn resolves what a run uses, and where its output goes.
-<code>engine/blowhorn/config_schema.py</code> is the one list of options; <code class="code-short">blowhorn config show</code> prints each with its stored, environment, effective, and
+<code>engine/rust/core/src/config/options.rs</code> is the one list of options; <code class="code-short">blowhorn config show</code> prints each with its stored, environment, effective, and
 source values. <code class="code-short">blowhorn config set</code> edits the file without rewriting
 it: comments, order, and quoting survive, and a <code class="code-short">null</code> stays <code class="code-short">null</code>.</p>
 <p>A file that cannot be read as YAML is reported once on stderr and read as
@@ -798,12 +800,12 @@ a file changes nothing and says so. A stored number written in words is
 refused by name (<code class="code-short">config show --json</code> included). A key written twice keeps
 its last value, as it always has; <code class="code-short">config set</code> refuses such a file (it says
 it is not valid YAML) so the edit never guesses which of the two you meant.</p>
-<p>The file reads as YAML 1.1 does, in both engines. <code class="code-short">yes</code>, <code class="code-short">no</code>, <code class="code-short">on</code> and
+<p>The file reads as YAML 1.1 does. <code class="code-short">yes</code>, <code class="code-short">no</code>, <code class="code-short">on</code> and
 <code class="code-short">off</code> (in any case) are yes and no, so a text option written <code class="code-short">off</code> or <code class="code-short">yes</code>
 is read as that yes or no rather than as the word (quote it, <code class="code-short">'off'</code>, to
 keep the word). <code class="code-short">010</code> is eight, and <code class="code-short">1e3</code> is text.</p>
 <p>One list of words reads as on, in every yes/no option and every yes/no
-environment variable, whichever engine reads it: <code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> and
+environment variable: <code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> and
 <code class="code-short">on</code>, in any case. Everything else - <code class="code-short">0</code>, <code class="code-short">false</code>, <code class="code-short">no</code>, <code class="code-short">off</code>, an
 empty value, a number such as <code class="code-short">2</code>, a word it does not know - reads as off.</p>
 <p>A stored <code class="code-short">null</code> is no value: <code class="code-short">config show</code> reports the option's built-in,
@@ -999,7 +1001,7 @@ environment variables.</p>
       <td><span class="table-key"><code>defaults.diagnostics.enabled</code></span></td>
       <td class="table-desc"><code>BLOWHORN_DIAGNOSTICS_ENABLED</code></td>
       <td>on</td>
-      <td class="table-desc">Queue and send anonymous failure reports (see <a href="/docs/explanation/your-data/#failure-reports">Failure reports</a>); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (<code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> or <code class="code-short">on</code>, in any case) turns them on; anything else written there (<code class="code-short">false</code>, <code class="code-short">0</code>, an empty value) turns them off</td>
+      <td class="table-desc">Queue and send anonymous failure reports (see <a href="/docs/explanation/your-data/#failure-reports">Failure reports</a>); off means nothing is queued or sent, and the Send failure reports switch in Settings, in the Privacy card, is the same choice. Only an on word (<code class="code-short">1</code>, <code class="code-short">true</code>, <code class="code-short">yes</code>, <code class="code-short">y</code> or <code class="code-short">on</code>, in any case) turns them on; anything else written there (<code class="code-short">false</code>, <code class="code-short">0</code>, an empty value) turns them off</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>defaults.chrome.launch_mode</code></span></td>
@@ -1200,7 +1202,7 @@ not read and is not brought into your account.</p>
 <p>A platform's choice is shared: it is written to your organization, so every computer you run Blowhorn on reads the same one, and <code class="code-short">blowhorn risk show</code> and <code class="code-short">risk grid</code> say &quot;every computer&quot;. When your organization cannot keep it yet, <code class="code-short">risk set --platform</code> writes it to <code>defaults.risk_profile_by_platform</code> in this computer's <code class="code-short">.blowhorn.yaml</code> instead, says so (<code class="code-short">scope: this_computer</code>, with the reason), and the Posture screen labels it &quot;this computer only&quot;. The organization's choice is read before this computer's file, so when the organization already has a choice for that platform, the command also says that choice still applies on every computer.</p>
 <p>The organization's choices are written back as a whole map, so a write that cannot be guarded against another admin's change (no <code class="code-short">ETag</code> on the read) or that would drop a platform this version does not know is kept on this computer the same way. A platform this version does not know is left out when the choices are read. Choosing <code class="code-short">default</code> for a platform clears both. When the shared choices cannot be read, the platform level reads cautious until they can, so a run holds toward caution rather than falling through to a looser choice.</p>
 <p>The platforms a Risk Profile covers are LinkedIn, X, Bluesky, Reddit, Hacker News, Slack and GitHub.</p>
-<h3 id="risk-profile-dials">Risk Profile dials</h3><p>Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop link map in <code>desktop/src/shared/docs-links.ts</code> (<code class="code-short">RISK_PROFILE_DIAL_DOCS</code>) mirrors this table, so the slider and these docs agree on targets.</p>
+<h3 id="risk-profile-dials">Risk Profile dials</h3><p>Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop reaches them through the feature index: <code>RISK_PROFILE_DIAL_FEATURE</code> in <code>desktop/src/shared/docs-links.ts</code> names each dial's feature, and that feature's entry names the page its info button opens.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -1327,7 +1329,7 @@ not read and is not brought into your account.</p>
 <li>a pointer that jumps</li>
 <li>a press on a point that no longer hits what was aimed at</li>
 </ul>
-<p>Nothing is typed or pressed, that item of work fails, and nothing is retried. <code class="code-short">v2</code> applies to runs the Rust engine drives; leave it at <code class="code-short">v1</code> unless you mean to try it.</p>
+<p>Nothing is typed or pressed, that item of work fails, and nothing is retried. Leave it at <code class="code-short">v1</code> unless you mean to try <code class="code-short">v2</code>.</p>
 <h2 id="approval-before-publishing">Approval before publishing</h2><p>Approval before publishing is a Team plan feature. No plan includes it
 yet, so today nothing is held: whoever writes a content activity sets its
 <code class="code-short">Approved?</code>, and an action that publishes without an activity publishes
@@ -1495,7 +1497,7 @@ per-command flag.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/configuration.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -756,8 +758,15 @@
   <div class="docs-toc-inline__list">
   <ul>
     <li><a href="#at-a-glance">At a glance</a></li>
+    <li><a href="#new-activity-from-the-page">New activity from the page</a>
+      <ul>
+        <li><a href="#save-to-blowhorn">Save to Blowhorn</a></li>
+      </ul>
+    </li>
     <li><a href="#the-toolbar-button">The toolbar button</a></li>
     <li><a href="#the-side-panel-when-idle">The side panel when idle</a></li>
+    <li><a href="#the-activity-log">The activity log</a></li>
+    <li><a href="#tips">Tips</a></li>
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
@@ -788,19 +797,20 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
 <p><strong>3. The run area.</strong> The task, then the status line. <strong>Details</strong> opens the address and each step. It never shows what was typed. A <strong>?</strong> beside the status line says: &quot;The debugging bar means Blowhorn is typing. It can show in other windows.&quot;</p>
 </li>
 <li>
-<p><strong>4. The control bar.</strong> Fixed to the bottom in every state, same three buttons: <strong>Stop</strong>, <strong>Pause</strong> or <strong>Resume</strong>, and <strong>Take over</strong> or <strong>Give back</strong>. While nothing is running <strong>Stop</strong> and <strong>Pause</strong> stay in place and are disabled, and the right-hand button reads <strong>New activity</strong>: it opens a New activity view for the current page on the same bar, with <strong>Back</strong> to return.</p>
-<p>While nothing is running, the panel also opens this view by itself when the tab you are on has something to offer, and follows you as you switch tabs. It never opens the app and shows no error when it does this. <strong>Back</strong> keeps the panel on <strong>Standing by</strong> for that page until you change tab or go to another address. Under the heading, one line says where you are: &quot;Ready on LinkedIn · Maya Patel&quot; (the Blowhorn profile this Chrome profile is mapped to), or the site's name and &quot;no Blowhorn activity here&quot;.</p>
-<p>When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as <strong>Limit</strong>, <strong>Older than</strong> and <strong>Withdraw now</strong> (unchecked, so a withdraw only previews). A teal <strong>Picked</strong> box above the fields says so, for example &quot;Picked for this page: Accept invitations&quot;, with why: &quot;The only activity for invitations received.&quot; When the page has several, the title is <strong>This post</strong> for a post you can answer or rally, or <strong>New activity</strong> otherwise, the view lists the choices, and the box reads &quot;3 fit this post. Answer the line is picked.&quot; Choosing another updates it.</p>
-<p><strong>Answer the line</strong> and <strong>Compose</strong> include a message, a <strong>Snippets</strong> hook (Snippets are not in this version), and a compact <strong>Media</strong> well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers. When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is <strong>Save to Blowhorn</strong> and the view drafts a new activity from the page. Under <strong>From this page</strong> you tick what goes with it: the page's link (always included), the text you selected, and up to four of the page's images, named by file, the page's preview image first. <strong>Your thought</strong> is a box for your own words. <strong>Save draft</strong> opens the Blowhorn app's New activity with the draft filled in: your thought, then the selected text in quotation marks, the link, and the first image you ticked as its media link. Nothing is posted until you finish it there. The panel can read the selection and images only on a tab you opened the panel on with the toolbar button; otherwise it offers the link and says &quot;Select text on the page, then right-click Save to Blowhorn to bring it here.&quot; A tip on the title lists the sites Blowhorn works on.</p>
-<p>Right-clicking a page, a link, an image or selected text on any web page also offers <strong>Save to Blowhorn</strong>, which sends what you clicked to New activity the same way, without the panel.</p>
-<p>The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads <strong>March</strong>, or <strong>Accept</strong> for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on.</p>
-<p><strong>Compose</strong> and a Slack <strong>Answer the line</strong> cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the <strong>Media</strong> well (media does not go with a start yet). On a Mac, a start opens the Blowhorn app in the menu bar when it is not running, and the run starts without waiting for it; its window opens only if setup is unfinished or the menu bar icon is off. If Chrome cannot reach Blowhorn's helper at all, the panel opens a tab that opens the app (choose <strong>Open Blowhorn</strong> if Chrome asks) and its notice reads &quot;Opening Blowhorn. Try again once it's open.&quot; Nothing starts until you try again. Any other failed start reads &quot;Didn't start. Try again.&quot; A start that succeeds means Blowhorn launched the run; it does not confirm the run began, so watch the status line.</p>
+<p><strong>4. The control bar.</strong> Fixed to the bottom in every state, same three buttons: <strong>Stop</strong>, <strong>Pause</strong> or <strong>Resume</strong>, and <strong>Take over</strong> or <strong>Give back</strong>. While nothing is running <strong>Stop</strong> and <strong>Pause</strong> stay in place and are disabled, and the right-hand button reads <strong>New activity</strong>: it opens a New activity view for the current page on the same bar, with <strong>Back</strong> to return (<a href="/docs/reference/use-the-chrome-extension/#new-activity-from-the-page">New activity from the page</a>).</p>
 <p>Dragging the Blowhorn tab out of its tab group is the same as <strong>Take over</strong>. <strong>Show me</strong> sits under the status line only when Blowhorn offers to be taught a step. How to use them is in <a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run in Chrome</a>.</p>
 </li>
 <li>
 <p><strong>5. This Chrome profile.</strong> Whether this Chrome profile is linked and ready. Here it reads &quot;Blowhorn needs its app on your Mac,&quot; with a setup guide link and <strong>Download the Blowhorn app</strong>. When the app is connected, this section tells you whether the profile is ready, or asks you to map it. It changes by itself while the panel is open (<a href="/docs/reference/chrome/#what-the-side-panel-says-about-your-sign-in">what the side panel says about your sign-in</a>).</p>
 </li>
 </ul>
+<h2 id="new-activity-from-the-page">New activity from the page</h2><p>While nothing is running, <strong>New activity</strong> on the control bar opens a view for the current page. The panel also opens this view by itself when the tab you are on has something to offer, and follows you as you switch tabs. It never opens the app and shows no error when it does this. <strong>Back</strong> keeps the panel on <strong>Standing by</strong> for that page until you change tab or go to another address. Under the heading, one line says where you are: &quot;Ready on LinkedIn · Maya Patel&quot; (the Blowhorn profile this Chrome profile is mapped to), or the site's name and &quot;no Blowhorn activity here&quot;.</p>
+<p>When the page has exactly one activity (accept, withdraw, invite to the LinkedIn admin page you are on, or a single post), the view preselects it and shows only its fields, such as <strong>Limit</strong>, <strong>Older than</strong> and <strong>Withdraw now</strong> (unchecked, so a withdraw only previews). A teal <strong>Picked</strong> box above the fields says so, for example &quot;Picked for this page: Accept invitations&quot;, with why: &quot;The only activity for invitations received.&quot; When the page has several, the title is <strong>This post</strong> for a post you can answer or rally, or <strong>New activity</strong> otherwise, the view lists the choices, and the box reads &quot;3 fit this post. Answer the line is picked.&quot; Choosing another updates it.</p>
+<p><strong>Answer the line</strong> and <strong>Compose</strong> include a message, a <strong>Snippets</strong> hook (Snippets are not in this version), and a compact <strong>Media</strong> well for images or video. Each platform has its own size and count limits, which the well's tooltip says without inventing numbers.</p>
+<p>The run button starts an ad hoc run now for Accept, Withdraw, Rally, Answer the line (LinkedIn, Reddit and Bluesky) and Invite, and it runs even when the duty toggle is Off; the toggle is a status, not a lock. The button reads <strong>March</strong>, or <strong>Accept</strong> for accept. A message is required before March is available for Answer the line; Rally, Accept, Withdraw and Invite can run with the fields already shown. Invite runs for the admin page you are on.</p>
+<p><strong>Compose</strong> and a Slack <strong>Answer the line</strong> cannot start from the panel yet, so the button is disabled with a short tooltip, and so is March while files are in the <strong>Media</strong> well (media does not go with a start yet). On a Mac, a start opens the Blowhorn app in the menu bar when it is not running, and the run starts without waiting for it; its window opens only if setup is unfinished or the menu bar icon is off. If Chrome cannot reach Blowhorn's helper at all, the panel opens a tab that opens the app (choose <strong>Open Blowhorn</strong> if Chrome asks) and its notice reads &quot;Opening Blowhorn. Try again once it's open.&quot; Nothing starts until you try again. Any other failed start reads &quot;Didn't start. Try again.&quot; A start that succeeds means Blowhorn launched the run; it does not confirm the run began, so watch the status line.</p>
+<h3 id="save-to-blowhorn">Save to Blowhorn</h3><p>When the page is Hacker News or a site Blowhorn has no orders for (including Facebook, which is not a platform), the title is <strong>Save to Blowhorn</strong> and the view drafts a new activity from the page. Under <strong>From this page</strong> you tick what goes with it: the page's link (always included), the text you selected, and up to four of the page's images, named by file, the page's preview image first. <strong>Your thought</strong> is a box for your own words. <strong>Save draft</strong> opens the Blowhorn app's New activity with the draft filled in: your thought, then the selected text in quotation marks, the link, and the first image you ticked as its media link. Nothing is posted until you finish it there. The panel can read the selection and images only on a tab you opened the panel on with the toolbar button; otherwise it offers the link and says &quot;Select text on the page, then right-click Save to Blowhorn to bring it here.&quot; A tip on the title lists the sites Blowhorn works on.</p>
+<p>Right-clicking a page, a link, an image or selected text on any web page also offers <strong>Save to Blowhorn</strong>, which sends what you clicked to New activity the same way, without the panel.</p>
 <h2 id="the-toolbar-button">The toolbar button</h2><figure class="docs-figure">
   <a href="/assets/docs/chrome-extension/toolbar-button.webp"><img src="/assets/docs/chrome-extension/toolbar-button.webp" alt="The right side of Chrome's toolbar, showing the star, the grey Blowhorn button, the Extensions puzzle piece, a separator, the profile button, and the Chrome menu." width="700" height="113" loading="lazy" decoding="async"></a>
   <figcaption>The Blowhorn button in Chrome's toolbar, to the left of the Extensions puzzle piece. It is grey while the app is not connected.</figcaption>
@@ -813,6 +823,14 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
   <a href="/assets/docs/chrome-extension/sidepanel-idle.webp"><img src="/assets/docs/chrome-extension/sidepanel-idle.webp" alt="The Blowhorn side panel when nothing is running. The This Chrome profile section says Blowhorn needs its app on your Mac, with a setup guide link and a Download the Blowhorn app button." width="720" height="993" loading="lazy" decoding="async"></a>
   <figcaption>The side panel when nothing is running, and the Blowhorn app is not connected yet. The heading reads Standing by. The line reads Blowhorn's work shows here.</figcaption>
 </figure>
+<h2 id="the-activity-log">The activity log</h2><p><strong>Activity log</strong>, under <strong>This Chrome profile</strong>, is this Chrome profile's short record of each step Blowhorn takes:
+no post text, names, cookies or page addresses. It stays on this computer unless you send a support case, which
+includes it (<a href="/docs/reference/support-packages/">support packages</a>). <strong>Clear activity log</strong> empties it.</p>
+<p>The log grows only while Blowhorn works in this Chrome profile: each step adds one small record, and a Chrome
+left open with nothing running adds none. It keeps the newest 5,000 steps and none older than 14 days.</p>
+<h2 id="tips">Tips</h2><p>A <strong>?</strong> or a control with more to say shows a tip when you point at it or move to it with Tab. Each tip ends with a
+docs icon that opens the part of these docs about it in a new tab: move the pointer into the tip, or press Tab once
+more, to reach it. Esc closes the tip.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/install-the-chrome-extension/">Install the Chrome extension</a> - add it in each Chrome profile you post from.</li>
 <li><a href="/docs/how-to/manage/watch-and-take-over-a-run/">Watch, pause or take over a run in Chrome</a> - Stop, Pause, and Take over in the bar at the bottom.</li>
@@ -826,7 +844,7 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 17, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-chrome-extension.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -860,8 +878,15 @@ Blowhorn's tab when Blowhorn needs you, when you take over, and when the run end
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
     <li><a href="#at-a-glance">At a glance</a></li>
+    <li><a href="#new-activity-from-the-page">New activity from the page</a>
+      <ul>
+        <li><a href="#save-to-blowhorn">Save to Blowhorn</a></li>
+      </ul>
+    </li>
     <li><a href="#the-toolbar-button">The toolbar button</a></li>
     <li><a href="#the-side-panel-when-idle">The side panel when idle</a></li>
+    <li><a href="#the-activity-log">The activity log</a></li>
+    <li><a href="#tips">Tips</a></li>
     <li><a href="#related">Related</a></li>
   </ul>
 </nav>

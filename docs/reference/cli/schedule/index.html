@@ -14,12 +14,12 @@
       })();
     </script>
 <title>blowhorn schedule: Blowhorn</title>
-    <meta name="description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
+    <meta name="description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.">
     <link rel="canonical" href="https://blowhorn.ai/docs/reference/cli/schedule/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="blowhorn schedule: Blowhorn">
-    <meta property="og:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
+    <meta property="og:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.">
     <meta property="og:url" content="https://blowhorn.ai/docs/reference/cli/schedule/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="blowhorn schedule: Blowhorn">
-    <meta name="twitter:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.">
+    <meta name="twitter:description" content="blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -750,7 +752,7 @@
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
   </div>
 </div>
-<p class="body-lg docs-lead">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</p>
+<p class="body-lg docs-lead">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.</p>
 <details class="docs-toc-inline">
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
@@ -761,8 +763,10 @@
     <li><a href="#blowhorn-schedule-duty">blowhorn schedule duty</a></li>
     <li><a href="#blowhorn-schedule-fleet">blowhorn schedule fleet</a></li>
     <li><a href="#blowhorn-schedule-get">blowhorn schedule get</a></li>
+    <li><a href="#blowhorn-schedule-hold">blowhorn schedule hold</a></li>
     <li><a href="#blowhorn-schedule-list">blowhorn schedule list</a></li>
     <li><a href="#blowhorn-schedule-pause">blowhorn schedule pause</a></li>
+    <li><a href="#blowhorn-schedule-release">blowhorn schedule release</a></li>
     <li><a href="#blowhorn-schedule-resume">blowhorn schedule resume</a></li>
     <li><a href="#blowhorn-schedule-save">blowhorn schedule save</a></li>
     <li><a href="#blowhorn-schedule-status">blowhorn schedule status</a></li>
@@ -809,12 +813,20 @@
       <td class="table-desc">Return a single scheduled action with all fields.</td>
     </tr>
     <tr>
+      <td><span class="table-key"><a href="/docs/reference/cli/schedule/#blowhorn-schedule-hold"><code class="code-short">schedule hold</code></a></span></td>
+      <td class="table-desc">Put one scheduled activity on hold: nothing claims it and it keeps its row, its schedule and its history until <code>blowhorn schedule release --activity N</code>.</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/schedule/#blowhorn-schedule-list"><code class="code-short">schedule list</code></a></span></td>
       <td class="table-desc">List scheduled actions and whether they are currently due.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/schedule/#blowhorn-schedule-pause"><code class="code-short">schedule pause</code></a></span></td>
       <td class="table-desc">Pause all scheduled processing: every tick keeps running but claims no activities until <code class="code-short">blowhorn schedule resume</code>, and due times carry forward.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><a href="/docs/reference/cli/schedule/#blowhorn-schedule-release"><code class="code-short">schedule release</code></a></span></td>
+      <td class="table-desc">Put one on-hold scheduled activity back in effect, the reverse of <code>blowhorn schedule hold --activity N</code>: it is claimed again when due.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/schedule/#blowhorn-schedule-resume"><code class="code-short">schedule resume</code></a></span></td>
@@ -1288,6 +1300,78 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
+<h2 id="blowhorn-schedule-hold">blowhorn schedule hold</h2><p>Put one scheduled activity on hold: nothing claims it and it keeps its row, its schedule and its history until <code>blowhorn schedule release --activity N</code>. This writes only the activity's Enabled column (on hold is Enabled no) and says the state it found if it was already on hold. It is not a pause: <code>blowhorn schedule pause --activity N</code> is the separate hold with a reason, lifted by <code>blowhorn schedule resume --activity N</code>. <code class="code-short">--activity</code> is required.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn schedule hold [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Flag</span></th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col" class="table-desc">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--activity</code></span></td>
+      <td>integer</td>
+      <td></td>
+      <td class="table-desc">The scheduled activity to put on hold, by number. Only its Enabled column is written, so nothing else about the activity and no pause changes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--json</code></span></td>
+      <td>boolean</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--platform</code></span></td>
+      <td>string</td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">Platform filter for <code class="code-short">blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code class="code-short">all</code> applies no filter, so every scheduled activity is included)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--pace</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code class="code-short">blowhorn schedule hold</code> because <code class="code-short">--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code class="code-short">BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--risk-profile</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code class="code-short">blowhorn schedule hold</code> because <code class="code-short">--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code class="code-short">--config</code>, <code class="code-short">--log-dir</code>, <code class="code-short">--profile</code>, <code class="code-short">--exclude</code>, <code class="code-short">--headless</code>, <code class="code-short">--chrome-launch</code>, <code class="code-short">--headed</code>, <code class="code-short">--dry-run</code>, <code class="code-short">--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule hold --activity <span class="m">7</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule hold --activity <span class="m">7</span> --dry-run
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule hold --activity <span class="m">7</span> --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-schedule-list">blowhorn schedule list</h2><p>List scheduled actions and whether they are currently due. With several machines sharing the store the Locked By column names the holder and marks this machine's own claims; a paused action reads paused: yes beside its due state, because due keeps meaning its time has passed.</p>
 <p><code class="code-short">--limit</code> reads that many activities from where <code class="code-short">--offset</code> starts (0 when omitted), at most 500, instead of the whole queue. A larger number is read as 500. A filter still applies after that window, so the list can be shorter than the limit while more remain. With <code class="code-short">--json</code> the answer carries window.nextOffset. <code class="code-short">--offset</code> without <code class="code-short">--limit</code> is an error.</p>
 <figure class="term term-output" data-lang="text">
@@ -1411,7 +1495,7 @@
       <td><span class="table-key"><code class="code-short">--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td class="table-desc">Pause one scheduled activity instead of a whole machine: that job is claimed by nobody until <code>blowhorn schedule resume --activity N</code>, and every other activity keeps running everywhere. Distinct from setting the activity's Enabled to no, which is an editorial state with no reason and no intent to resume</td>
+      <td class="table-desc">Pause one scheduled activity instead of a whole machine: that job is claimed by nobody until <code>blowhorn schedule resume --activity N</code>, and every other activity keeps running everywhere. Distinct from <code>blowhorn schedule hold --activity N</code>, which puts the activity on hold with no reason and no pause</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1459,7 +1543,79 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
-<h2 id="blowhorn-schedule-resume">blowhorn schedule resume</h2><p>Resume scheduled processing after <code class="code-short">blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up. The same three scopes: without a flag this machine's own pause is lifted, <code class="code-short">--all</code> lifts the pause every machine sharing the store honours, and <code class="code-short">--activity</code> N lifts one paused action. Lifting one scope leaves the other two as they were.</p>
+<h2 id="blowhorn-schedule-release">blowhorn schedule release</h2><p>Put one on-hold scheduled activity back in effect, the reverse of <code>blowhorn schedule hold --activity N</code>: it is claimed again when due. This writes only the activity's Enabled column (in effect is Enabled yes) and says the state it found if it was already in effect. It does not lift a pause: <code>blowhorn schedule resume --activity N</code> lifts that. <code class="code-short">--activity</code> is required.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn schedule release [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Flag</span></th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col" class="table-desc">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--activity</code></span></td>
+      <td>integer</td>
+      <td></td>
+      <td class="table-desc">The scheduled activity to put back in effect, by number. Only its Enabled column is written, so nothing else about the activity and no pause changes</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--json</code></span></td>
+      <td>boolean</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--platform</code></span></td>
+      <td>string</td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">Platform filter for <code class="code-short">blowhorn schedule</code>: it selects which scheduled activities this command reads or acts on, and is not a platform blowhorn posts to directly. One of: bluesky, github, hn, linkedin, reddit, slack, x, youtube, all (<code class="code-short">all</code> applies no filter, so every scheduled activity is included)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--pace</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule release</code> because <code class="code-short">--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code class="code-short">BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--risk-profile</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn schedule release</code> because <code class="code-short">--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code class="code-short">--config</code>, <code class="code-short">--log-dir</code>, <code class="code-short">--profile</code>, <code class="code-short">--exclude</code>, <code class="code-short">--headless</code>, <code class="code-short">--chrome-launch</code>, <code class="code-short">--headed</code>, <code class="code-short">--dry-run</code>, <code class="code-short">--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule release --activity <span class="m">7</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule release --activity <span class="m">7</span> --dry-run
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule release --activity <span class="m">7</span> --json</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
+<h2 id="blowhorn-schedule-resume">blowhorn schedule resume</h2><p>Resume scheduled processing after <code class="code-short">blowhorn schedule pause</code>; activities that fell due meanwhile run once, as soon as the service takes them up. The same three scopes: without a flag this machine's own pause is lifted, <code class="code-short">--all</code> lifts the pause every machine sharing the store honours, and <code class="code-short">--activity</code> N lifts one paused action. Lifting one scope leaves the other two as they were. An activity put on hold with <code class="code-short">blowhorn schedule hold</code> is not paused: <code>blowhorn schedule release --activity N</code> puts it back in effect.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1490,7 +1646,7 @@
       <td><span class="table-key"><code class="code-short">--activity</code></span></td>
       <td>integer</td>
       <td></td>
-      <td class="table-desc">Let one held scheduled activity be claimed again, on every machine, the one <code>blowhorn schedule pause --activity N</code> held. Every other scope stays as it is</td>
+      <td class="table-desc">Let one held scheduled activity be claimed again, on every machine, the one <code>blowhorn schedule pause --activity N</code> held. Every other scope stays as it is. An activity that is only on hold is not paused, and <code>blowhorn schedule release --activity N</code> puts it back in effect</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1619,7 +1775,7 @@
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --payload <span class="s1">&#39;{&#34;Command&#34;:&#34;report&#34;,&#34;Profile&#34;:&#34;all&#34;,&#34;Run At&#34;:&#34;2026-03-12 08:00:00&#34;}&#39;</span> --json
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Run At&#34;:&#34;2026-03-13 08:00:00&#34;}&#39;</span> --json
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">4</span> --payload <span class="s1">&#39;{&#34;Next Run At&#34;:&#34;2026-10-20 09:00:00&#34;}&#39;</span> --json
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Enabled&#34;:&#34;FALSE&#34;}&#39;</span> --expected-fingerprint 3f2a1c --json</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn schedule save --activity <span class="m">7</span> --payload <span class="s1">&#39;{&#34;Recurrence&#34;:&#34;daily&#34;}&#39;</span> --expected-fingerprint 3f2a1c --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
@@ -1949,7 +2105,7 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
-<h2 id="blowhorn-schedule-why">blowhorn schedule why</h2><p>Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it: whether the activity is enabled and valid, whether anything is pausing it (the activity itself, this machine, or every machine), whether it is due, whether another machine holds the claim and when that lease expires, whether this machine can reach the store and when it last ticked, and what the run history says happened the last time it ran. Reads only -- it claims nothing, runs nothing and changes nothing, so it is safe against an activity that is mid-flight.</p>
+<h2 id="blowhorn-schedule-why">blowhorn schedule why</h2><p>Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it: whether the activity is in effect or on hold, and valid, whether anything is pausing it (the activity itself, this machine, or every machine), whether it is due, whether another machine holds the claim and when that lease expires, whether this machine can reach the store and when it last ticked, and what the run history says happened the last time it ran. Reads only -- it claims nothing, runs nothing and changes nothing, so it is safe against an activity that is mid-flight.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2037,7 +2193,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/schedule.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -2076,8 +2232,10 @@
     <li><a href="#blowhorn-schedule-duty">blowhorn schedule duty</a></li>
     <li><a href="#blowhorn-schedule-fleet">blowhorn schedule fleet</a></li>
     <li><a href="#blowhorn-schedule-get">blowhorn schedule get</a></li>
+    <li><a href="#blowhorn-schedule-hold">blowhorn schedule hold</a></li>
     <li><a href="#blowhorn-schedule-list">blowhorn schedule list</a></li>
     <li><a href="#blowhorn-schedule-pause">blowhorn schedule pause</a></li>
+    <li><a href="#blowhorn-schedule-release">blowhorn schedule release</a></li>
     <li><a href="#blowhorn-schedule-resume">blowhorn schedule resume</a></li>
     <li><a href="#blowhorn-schedule-save">blowhorn schedule save</a></li>
     <li><a href="#blowhorn-schedule-status">blowhorn schedule status</a></li>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -976,15 +978,15 @@
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-auth-signup"><code class="code-short">blowhorn-axi auth signup</code></a></span></td>
-      <td class="table-desc">Start a Blowhorn account sign-up; the password is read from stdin</td>
+      <td class="table-desc">Start a Blowhorn account signup; the password is read from stdin</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-auth-verify"><code class="code-short">blowhorn-axi auth verify</code></a></span></td>
-      <td class="table-desc">Verify a sign-up with the emailed code, on the same machine</td>
+      <td class="table-desc">Verify a signup with the emailed code, on the same machine</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-auth-resend"><code class="code-short">blowhorn-axi auth resend</code></a></span></td>
-      <td class="table-desc">Email a new verification code for a sign-up started on this computer</td>
+      <td class="table-desc">Email a new verification code for a signup started on this computer</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-auth-anonymous-usage-stats"><code>blowhorn-axi auth anonymous-usage-stats</code></a></span></td>
@@ -1184,11 +1186,11 @@
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-diagnostics-case-prepare"><code>blowhorn-axi diagnostics case-prepare</code></a></span></td>
-      <td class="table-desc">Prepare one feedback point and bind it to the exact reviewed package checksum.</td>
+      <td class="table-desc">Prepare one feedback point as a support case, with a reviewed package (<code class="code-short">--file</code> and <code class="code-short">--approve-sha256</code>) or without one.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-diagnostics-case-send"><code>blowhorn-axi diagnostics case-send</code></a></span></td>
-      <td class="table-desc">Upload the approved support package and feedback to Cloud.</td>
+      <td class="table-desc">Create the prepared support case in Cloud and upload its package, if it has one.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/blowhorn-axi/#blowhorn-axi-platforms-capabilities"><code>blowhorn-axi platforms capabilities</code></a></span></td>
@@ -2531,7 +2533,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-auth-signup">blowhorn-axi auth signup</h2><p>Start a Blowhorn account sign-up; the password is read from stdin</p>
+<h2 id="blowhorn-axi-auth-signup">blowhorn-axi auth signup</h2><p>Start a Blowhorn account signup; the password is read from stdin</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2613,7 +2615,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-auth-verify">blowhorn-axi auth verify</h2><p>Verify a sign-up with the emailed code, on the same machine</p>
+<h2 id="blowhorn-axi-auth-verify">blowhorn-axi auth verify</h2><p>Verify a signup with the emailed code, on the same machine</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2638,7 +2640,7 @@
       <td><span class="table-key"><code class="code-short">--signup-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Id of a sign-up started on this computer.</td>
+      <td class="table-desc">Id of a signup started on this computer.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--code</code></span></td>
@@ -2689,7 +2691,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-auth-resend">blowhorn-axi auth resend</h2><p>Email a new verification code for a sign-up started on this computer</p>
+<h2 id="blowhorn-axi-auth-resend">blowhorn-axi auth resend</h2><p>Email a new verification code for a signup started on this computer</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2714,7 +2716,7 @@
       <td><span class="table-key"><code class="code-short">--signup-id</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Id of a sign-up started on this computer.</td>
+      <td class="table-desc">Id of a signup started on this computer.</td>
     </tr>
   </tbody>
 </table>
@@ -3168,7 +3170,7 @@
       <td><span class="table-key"><code class="code-short">--offline</code></span></td>
       <td>boolean</td>
       <td><code class="code-short">false</code></td>
-      <td class="table-desc">Check only whether a token and a saved plan are present; read no secret and make no request.</td>
+      <td class="table-desc">Check only whether a token this program can read and a saved plan are kept; make no request.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--profile</code></span></td>
@@ -4494,7 +4496,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-analytics">blowhorn-axi analytics</h2><p>Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor <code class="code-short">--lookback</code>; X and Bluesky append a follower/following trend row to the profile's CSV history.</p>
+<h2 id="blowhorn-axi-analytics">blowhorn-axi analytics</h2><p>Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor <code class="code-short">--lookback</code>; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -7553,7 +7555,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-diagnostics-case-prepare">blowhorn-axi diagnostics case-prepare</h2><p>Prepare one feedback point and bind it to the exact reviewed package checksum. Writes private retry state; sends nothing. Needs <code class="code-short">--confirm</code>; without it nothing is written and blowhorn is not called, because the child has no <code class="code-short">--dry-run</code>.</p>
+<h2 id="blowhorn-axi-diagnostics-case-prepare">blowhorn-axi diagnostics case-prepare</h2><p>Prepare one feedback point as a support case, with a reviewed package (<code class="code-short">--file</code> and <code class="code-short">--approve-sha256</code>) or without one. Writes private retry state; sends nothing. Needs <code class="code-short">--confirm</code>; without it nothing is written and blowhorn is not called, because the child has no <code class="code-short">--dry-run</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -7578,7 +7580,7 @@
       <td><span class="table-key"><code class="code-short">--file</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Reviewed local support archive</td>
+      <td class="table-desc">Reviewed local support archive to attach; leave it out to send a case with no package</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--feedback-file</code></span></td>
@@ -7596,7 +7598,7 @@
       <td><span class="table-key"><code class="code-short">--approve-sha256</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Exact SHA256 shown by bundle-preview</td>
+      <td class="table-desc">Exact SHA256 shown by bundle-preview; required with <code class="code-short">--file</code>, refused without it</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--api-base</code></span></td>
@@ -7664,7 +7666,7 @@
   </tbody>
 </table>
 </div>
-<h2 id="blowhorn-axi-diagnostics-case-send">blowhorn-axi diagnostics case-send</h2><p>Upload the approved support package and feedback to Cloud. Requires both preview checksums; preserves private state for safe retry. Needs <code class="code-short">--confirm</code>; without it nothing is uploaded and blowhorn is not called, because the child has no <code class="code-short">--dry-run</code>.</p>
+<h2 id="blowhorn-axi-diagnostics-case-send">blowhorn-axi diagnostics case-send</h2><p>Create the prepared support case in Cloud and upload its package, if it has one. Requires the request checksum, and the package checksum when there is a package; preserves private state for safe retry. Needs <code class="code-short">--confirm</code>; without it nothing is uploaded and blowhorn is not called, because the child has no <code class="code-short">--dry-run</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -7695,7 +7697,7 @@
       <td><span class="table-key"><code class="code-short">--approve-sha256</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Approved archive digest</td>
+      <td class="table-desc">Approved archive digest; required when the case has a package, refused when it has none</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>--approve-feedback-sha256</code></span></td>
@@ -13540,7 +13542,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/blowhorn-axi.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

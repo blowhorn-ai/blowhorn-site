@@ -51,7 +51,7 @@ from yours.
 
 In the console window the update covers the whole window, so you can see it
 is working wherever you started it; nothing else can be done until Blowhorn
-reopens. In the menu-bar popup the update card shows the same steps. Each
+reopens. In the menu-bar popup the same steps show under **Open console**. Each
 step is named as it happens:
 
 1. **downloading**, with a progress bar, the percent done, how many MB of the
@@ -83,7 +83,7 @@ step is named as it happens:
 
    If the update cannot relaunch, the current version stays open and
    registers the service again. If Blowhorn asks what to do about work in
-   progress before it closes and you choose **stay open**, the new version
+   progress before it closes and you choose **Stay open**, the new version
    stays installed and opens the next time you start Blowhorn, or when you
    press **update** again.
 
@@ -105,7 +105,7 @@ If a scheduled pass is running when the new version opens, the carry waits
 until the pass ends, and the background service keeps running meanwhile.
 If the carry cannot finish, the service is put back as it was and the next launch
 tries again. A notification says what was carried, and the Setup screen's
-**this computer on duty** row and the Service screen carry the same line.
+**This computer on duty** row and the Service screen carry the same line.
 
 ## If an update stalls
 
@@ -113,31 +113,51 @@ If the download stops moving for 30 seconds, or a step runs for well over
 its usual time, Blowhorn says so and offers two buttons (in the console,
 **Close** also hides the update window while the update keeps going):
 
-- **retry** stops the update and starts it again. Your current version stays
+- **Retry** stops the update and starts it again. Your current version stays
   installed until the new one takes its place. Once the new version is in
-  Applications, retry cannot stop the update: if finishing setup ends well,
+  Applications, Retry cannot stop the update: if finishing setup ends well,
   Blowhorn reopens on the new version, and if it fails, your current version
   is put back. Nothing is downloaded again.
-- **release page** opens the release on GitHub so you can update by hand.
+- **Release page** opens the release on GitHub so you can update by hand.
 
 On Windows nothing is installed until Blowhorn closes for the Windows
-installer, so retry starts the update again up to that point. Once Blowhorn
-is stopping its background service to close, retry cannot stop the update:
+installer, so Retry starts the update again up to that point. Once Blowhorn
+is stopping its background service to close, Retry cannot stop the update:
 the installer runs and Blowhorn reopens on the new version, or on your
 current version if the install fails
 ([Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/)).
+Windows 3.0.30 cannot update itself in the app: install the next version by
+running its installer by hand.
 
 The info button after the two buttons says how long nothing has moved.
 
 ## If an update fails
 
 Blowhorn says what went wrong and that your current version is still
-installed, with **retry** to start again and **release page** to update by
+installed, with **Retry** to start again and **Release page** to update by
 hand. The release page opens only when you choose it.
 
 If the new version is installed but Blowhorn could not reopen itself, it
 says so and offers no release page. Quit Blowhorn and open it again to
 start the new version.
+
+### If an older Mac install reports a missing Python file
+
+If the update fails during finishing setup and names `engine/bin/python`,
+an older install is trying to use Python. The current Mac app includes its
+own engine and doesn't need Python.
+
+- **The message says the previous app was restored.** Quit Blowhorn, then
+  [download, verify, and install the signed Mac app](/docs/how-to/set-up/install-the-app/).
+  Replace the app in Applications without running an uninstaller. If the
+  replacement still doesn't start, see
+  [Fix Blowhorn when its engine won't start](/docs/how-to/troubleshoot/engine-wont-start/).
+- **The message says rollback failed, or doesn't confirm restoration.**
+  Keep the backup if the message names one. Before replacing anything,
+  [contact support](https://blowhorn.ai/support/) with the exact message.
+
+Your Blowhorn settings and data live outside the app. Don't delete the data
+folder or your Google Chrome profiles to fix this update.
 
 ## Update by hand
 

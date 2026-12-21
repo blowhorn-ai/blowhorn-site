@@ -1,16 +1,16 @@
 # Collect and read your analytics
 
 
-> Collect LinkedIn, X and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.
+> Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.
 
 
 
-Collect follower numbers from LinkedIn, X and YouTube, then read them back as
+Collect follower numbers from LinkedIn, X, Bluesky and YouTube, then read them back as
 dated series in the app or the command line.
 
-Blowhorn collects LinkedIn pages, X profiles and YouTube channels. A Bluesky
-scope is accepted by the command but collects nothing today, so scope your
-runs to `linkedin`, `x` and `youtube`. YouTube analytics are read-only
+Blowhorn collects LinkedIn pages, X profiles, Bluesky accounts and YouTube
+channels. Bluesky is read through its API with the profile's own app password,
+the one `follow` and `comment` use, so it needs no browser. YouTube analytics are read-only
 metrics: Blowhorn never writes or changes figures on YouTube. They are
 read through each profile's own OAuth consent. Figures are kept for 30
 days, and a daily organization-wide purge deletes YouTube readings older
@@ -51,43 +51,107 @@ See
 ```bash
 blowhorn analytics --platform linkedin --profile ada --lookback 30
 blowhorn analytics --platform x --profile all
+blowhorn analytics --platform bluesky --profile ada
 blowhorn analytics --platform youtube --profile ada
 ```
 
-LinkedIn exports honor `--lookback`; X appends a follower and following trend
-row per profile; YouTube reads the 30 days ending yesterday, and a run that
-covers every platform leaves out a profile with no YouTube credential. Each
+LinkedIn exports honor `--lookback`; X and Bluesky append a follower and
+following trend row per profile; a Bluesky profile whose app password does not
+sign in, or signs in as another account than the one the profile records, gets
+a failed row and no reading, and the other profiles are still read. That row's
+status is a few words, such as `login failed` or `error: wrong account`; the
+line above the summary gives the reason in full, and names both accounts when
+the account is the wrong one
+([the account check](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts)). YouTube reads the 30 days ending yesterday, and a run that
+covers every platform leaves out a profile with no YouTube or Bluesky credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
-figures it read. In the
+or Bluesky figures it read. In the
 app, Performance collects on demand with Collect now, in Details, and
 draws the period you pick.
+
+A YouTube profile that is not read in full gets a few words in the summary's
+Status column: `skipped: no consent`, `held: API quota` or `held: rate limit`,
+or `error:` and a short cause, such as `error: consent revoked`. The line
+above the summary gives the reason in full, once, and the run's record keeps
+it. A profile with no consent is skipped, and its run records nothing for it.
+
+On X, Blowhorn
+[checks who is signed in](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts)
+before it reads a profile's counts. A profile that check stops gets a failed
+row and no reading, and the other profiles are still read. That row's status
+is a few words, such as `error: account not confirmed` or
+`error: wrong account`. A profile whose counts cannot be read for another
+reason, such as an access challenge, a profile X does not show or a browser
+session that does not open, gets a few words too, such as
+`error: access challenge`, `error: profile not found` or
+`error: session did not open`. Either way the line above the summary gives
+the reason in full, once, and the run's record keeps it. With `--json`, the
+receipt's `status` for that profile is the same few words.
 
 If the profile is not signed in to LinkedIn and the sign-in does not take, no
 page is read and nothing is recorded; the run says so. See
 [Recover a session](/docs/how-to/troubleshoot/sign-in-problems/#linkedin).
 
+A run for every profile, `--profile all` or a list of names, leaves LinkedIn
+out and says so, because a LinkedIn page's figures belong to one admin. Collect
+LinkedIn with one profile.
+
 ## Choose the LinkedIn pages
 
 The LinkedIn pages a collection walks belong to your organization, not to a
 fixed list. Manage them in the app on the LinkedIn pages tab of Performance's
-Details - add a page, switch one off, or remove it - or from the command
-line:
+Details - connect a page, rename it, switch one off, or remove it - or from
+the command line.
+
+To connect a page in the app:
+
+1. Choose the LinkedIn admin profile on the tab, if it is not chosen yet.
+   Blowhorn opens the page through that profile.
+2. Under **Page address, name or id**, enter the page however you know it:
+   its full address (`https://www.linkedin.com/company/acme`), just its
+   public name (`acme`), or its numeric id (`12345678`). Choose **Company**
+   or **Showcase** if the address does not say which.
+3. Leave **Name (optional)** empty to use the name the page shows on
+   LinkedIn, or type the name you want.
+4. Select **Connect page**. Blowhorn opens the page, reads its id and name,
+   and adds it to the list. The line under the form names the page it
+   connected.
+
+To call a page something else later, select **Rename** on its row, type the
+new name and select **Save** (**Cancel** or Escape keeps the old one). The
+figures collected before a rename stay under the old name in your history,
+and the new name starts a new series.
+
+From the command line:
 
 ```bash
 blowhorn analytics pages
-blowhorn analytics pages add Acme company 12345678
+blowhorn analytics pages connect https://www.linkedin.com/company/acme/ --profile lee
+blowhorn analytics pages connect acme --profile lee
+blowhorn analytics pages connect 12345678 --name Acme
+blowhorn analytics pages rename Acme --name "Acme Inc"
 blowhorn analytics pages add AcmeBlog showcase https://www.linkedin.com/showcase/87654321/
 blowhorn analytics pages remove AcmeBlog
 ```
 
-Each page is a name, a kind (`company` or `showcase`) and the page's numeric
-LinkedIn id; an add also accepts the page's LinkedIn URL and reads the kind
-and id from it. Add `--disabled` to list a page without collecting from it,
-and add it again without the flag to collect from it again. Collection walks
-the enabled pages and only those, so two organizations sharing one install
-each collect their own pages. When your organization has no pages yet, the
-card in the app says "no company page connected yet" and its **connect page**
-button takes you to the add form, which is right there.
+`connect` takes a page's address, public name or numeric id, with `--kind
+company` (the default) or `--kind showcase` when the address does not say.
+With a numeric id and a `--name`, it writes the page at once and opens
+nothing. Otherwise it opens the page in Chrome through the `--profile` you
+name, which must be a profile signed in to LinkedIn, and reads the page's id
+and the name the page shows; `--name` overrides that name. Connecting a page
+that is already on the list writes nothing and says so. Add `--dry-run` to
+see which address it would open without opening it.
+
+`add` writes a page from a name, a kind (`company` or `showcase`) and the
+page's numeric LinkedIn id, or a LinkedIn address that carries the id; given
+a public name instead, it is refused with the `connect` line that would work.
+Add `--disabled` to `add` or `connect` to list a page without collecting from
+it, and add it again without the flag to collect from it again. Collection
+walks the enabled pages and only those, so two organizations sharing one
+install each collect their own pages. When your organization has no pages
+yet, the tab says "No company page connected yet", and its **Connect page**
+button takes you to the connect form, which is right below it.
 
 An organization that has not configured any pages yet keeps collecting the
 pages it collected before per-organization configuration. Run
@@ -116,7 +180,7 @@ blowhorn analytics history --since 30d
 blowhorn analytics history --subject ada --json
 ```
 
-`history` renders every LinkedIn page and every X profile as one dated series
+`history` renders every LinkedIn page and every X and Bluesky profile as one dated series
 from your account, whichever computer collected it. `--since` takes days, weeks,
 months, years or `all`, and filters which points print, never what the 30-day
 figures compute from. When the history cannot be read (no organization is
@@ -124,8 +188,8 @@ selected, say), the table says why instead of showing an empty history.
 
 Treat the 30-day net, growth rate and unfollowed figures as derived, not
 measured: the output labels them so. LinkedIn measures new followers, so only
-LinkedIn pages carry an unfollowed figure. X measures nothing but the total,
-so an X profile has a net change and no unfollowed figure at all.
+LinkedIn pages carry an unfollowed figure. X and Bluesky measure nothing but the
+total, so an X or Bluesky profile has a net change and no unfollowed figure at all.
 
 A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like

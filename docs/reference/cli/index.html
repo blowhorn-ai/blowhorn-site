@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -791,7 +793,7 @@ resolved. Each command's flags and examples are on <a href="/docs/reference/cli/
 Use <code class="code-short">blowhorn -h</code> (or <code class="code-short">blowhorn --help</code>) to view help and command examples.</p>
 <p><strong>Every command's <code class="code-short">--help</code> carries a description specific to that command and at least one worked example</strong>, and commands with genuinely distinct modes carry one example per mode - a source, a platform, a sentinel value, or the preview-then-<code class="code-short">--apply</code> pair. Where a command has a <code class="code-short">--dry-run</code> or a preview posture, at least one example leads with it, so nothing in the help text sends, posts, or connects for real without saying so. Sentinel values are spelled out rather than left to be discovered: <code class="code-short">--limit 0</code> means target-only mode on <code class="code-short">follow</code> and &quot;no limit&quot; on <code class="code-short">schedule tick</code>.</p>
 <p>This is a standing rule, not a one-off pass. Every registered command must expose a non-empty description and an examples epilog containing at least one example that runs that very command, and no two commands may share a description or an examples block; no test checks that part now. Every example in every epilog must name a real command and real flags, and <code>every_help_example_names_a_real_command_and_real_flags</code> (<code>engine/rust/cli/src/native/help.rs</code>) fails when one does not. A new command must not ship without contextual help and examples.</p>
-<p>The <code class="code-short">blowhorn</code> command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. A command it does not answer yet is refused by name in the app's engine; in a source checkout it is handed to the Python engine in the checkout's virtualenv, which <code class="code-short">tools/install.sh</code> creates (<code>pip install -r engine/requirements.txt</code> fills a fresh one). That hand-off, and the Python engine with it, is being retired.</p>
+<p>The <code class="code-short">blowhorn</code> command is one compiled program (the engine's Rust front door): it reads the command line and draws every help screen itself, and the app carries it with no Python. It is the only engine, in the app and in a source checkout alike: a case it does not answer is refused by name before anything is written, never handed to another program.</p>
 <p>Global flags (available on all commands):</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -902,6 +904,10 @@ and checked against it, so a page says what <code class="code-short">--help</cod
       <td class="table-desc">blowhorn config: get, path, set, show.</td>
     </tr>
     <tr>
+      <td><span class="table-key"><a href="/docs/reference/cli/connect/"><code class="code-short">blowhorn connect</code></a></span></td>
+      <td class="table-desc">Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th...</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/content/"><code class="code-short">blowhorn content</code></a></span></td>
       <td class="table-desc">blowhorn content: approve, delete, get, list, posts, save.</td>
     </tr>
@@ -963,7 +969,7 @@ and checked against it, so a page says what <code class="code-short">--help</cod
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/schedule/"><code class="code-short">blowhorn schedule</code></a></span></td>
-      <td class="table-desc">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</td>
+      <td class="table-desc">blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/service/"><code class="code-short">blowhorn service</code></a></span></td>
@@ -1036,7 +1042,7 @@ enforcement mode, a summary of the last entitlement attestation, and why the
 last read of the plan failed when it did</li>
 <li><code class="code-short">auth login</code> signs you in to <a href="https://cloud.blowhorn.ai">Blowhorn</a> in your browser (Blowhorn's native client
 sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
-verifier, with no consent page). Pass <code class="code-short">--signup</code> to open the sign-up page instead if you are new - see <a href="/docs/how-to/set-up/create-an-account/">Create
+verifier, with no consent page). Pass <code class="code-short">--signup</code> to open the signup page instead if you are new - see <a href="/docs/how-to/set-up/create-an-account/">Create
 a Blowhorn account</a>. It keeps a <code class="code-short">purpose=blowhorn</code> Blowhorn API token in
 the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
 without Blowhorn straight to Blowhorn to start the beta. <code class="code-short">--no-browser</code> prints the address instead of opening
@@ -1218,7 +1224,7 @@ waiting between confirmed profiles as <code class="code-short">send</code> does)
 <a href="/docs/reference/platforms/slack/">Slack</a>.</p>
 <p><code class="code-short">blowhorn-axi</code> is the agent interface to those writes, installed next to <code class="code-short">blowhorn</code> by <code class="code-short">tools/install.sh</code> (<a href="/docs/reference/cli/blowhorn-axi/">its
 reference</a>). The installed launcher runs the engine binary (<code class="code-short">blowhorn axi</code>);
-<code>BLOWHORN_FRONT_DOOR=python</code>, or no binary, runs the Python module. It runs <code class="code-short">blowhorn slack … --json</code> and prints
+with no binary built it names the build command and exits 127. It runs <code class="code-short">blowhorn slack … --json</code> and prints
 TOON with a <code class="code-short">help[]</code> of next commands:</p>
 <ul>
 <li><code class="code-short">blowhorn-axi</code> (home: <code class="code-short">count</code>, <code class="code-short">session_ready</code> and each profile's <code class="code-short">slack_auth</code>)</li>
@@ -1334,7 +1340,7 @@ command fails (macOS and Linux; on Windows only the failure is reported).</p>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">analytics</code></span></td>
-      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">bluesky</code>, <code class="code-short">all</code></td>
+      <td class="table-desc"><code class="code-short">linkedin</code>, <code class="code-short">x</code>, <code class="code-short">youtube</code>, <code class="code-short">bluesky</code>, <code class="code-short">all</code></td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">report</code></span></td>
@@ -1469,7 +1475,7 @@ own command's activity of the table, so a <code class="code-short">github</code>
 </span></span><span class="line"><span class="cl">blowhorn desktop status --json
 </span></span><span class="line"><span class="cl">blowhorn service status --json
 </span></span><span class="line"><span class="cl">blowhorn service install --dry-run
-</span></span><span class="line"><span class="cl">blowhorn service tick-now --follow
+</span></span><span class="line"><span class="cl">blowhorn service start --dry-run
 </span></span><span class="line"><span class="cl">blowhorn service cancel --dry-run
 </span></span><span class="line"><span class="cl">blowhorn service adopt --by file --dry-run
 </span></span><span class="line"><span class="cl">blowhorn service stop --json
@@ -1494,9 +1500,7 @@ config excludes it, and only <code class="code-short">--profile all</code> defer
 way it went - <code class="code-short">Excluding profiles: …</code> when the list is applied, <code>Ignoring configured exclusions (…): --profile named the profiles to run explicitly.</code> when it is not. They used to print the
 first line either way, so a run could announce excluding a profile it was about to process.</p>
 <p><code class="code-short">blowhorn follow</code> folds its target-owned auto-exclusion into the same list, so an explicit
-<code class="code-short">--profile</code> overrides that too. Multi-platform commands that filter per profile inside
-<code class="code-short">browser.iterate_profiles</code> are the exception: those exclusions always apply, and that command
-says so plainly.</p>
+<code class="code-short">--profile</code> overrides that too.</p>
 <p>Profile workflows:</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
@@ -1523,6 +1527,7 @@ says so plainly.</p>
 </span></span><span class="line"><span class="cl">blowhorn profile auth --platform bluesky --profile your-profile --from-chrome  # makes the app password from the bsky.app sign-in in the mapped Chrome profile, checks it and stores it
 </span></span><span class="line"><span class="cl">blowhorn profile auth --platform bluesky --profile your-profile --from-chrome --dry-run  # checks the bsky.app sign-in in the mapped Chrome profile and sends nothing
 </span></span><span class="line"><span class="cl">blowhorn profile auth --platform youtube --profile your-profile  # the Data API consent in your browser, with your own OAuth client; nothing stored if you refuse
+</span></span><span class="line"><span class="cl">blowhorn profile auth --platform instagram --profile your-profile  # a new Instagram Graph access token, stored only once Instagram answers with it; never printed
 </span></span><span class="line"><span class="cl">blowhorn profile auth --platform reddit --profile all --exclude &#34;&#34;
 </span></span><span class="line"><span class="cl">blowhorn profile auth --all</span></span></code></pre></div></div>
 </figure>
@@ -1565,6 +1570,9 @@ direct messages, and stores it; it needs no switch, and <code class="code-short"
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/config/">blowhorn config</a></h5>
     <p>blowhorn config: get, path, set, show.</p>
+  </div><div class="entry">
+    <h5><a href="/docs/reference/cli/connect/">blowhorn connect</a></h5>
+    <p>Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th...</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/content/">blowhorn content</a></h5>
     <p>blowhorn content: approve, delete, get, list, posts, save.</p>
@@ -1612,7 +1620,7 @@ direct messages, and stores it; it needs no switch, and <code class="code-short"
     <p>blowhorn risk: grid, set, show.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/schedule/">blowhorn schedule</a></h5>
-    <p>blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, list, pause, resume, save, status, tick, trigger-now, validate, why.</p>
+    <p>blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/service/">blowhorn service</a></h5>
     <p>blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update.</p>

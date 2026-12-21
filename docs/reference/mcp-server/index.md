@@ -27,7 +27,7 @@ That process is generated, not hand-written. The app's
 the few [hidden by default](#hidden-tools), named by the operation id
 (`post`, `schedule_trigger_now`, `profile_list`, and so on). A few
 commands are split into two tools, so a distinct form gets its own
-tool: a read-only check, a fleet-wide scope, or a sign-up form. The
+tool: a read-only check, a fleet-wide scope, or a signup form. The
 base tool refuses the split-out argument and names the tool that owns
 it.
 
@@ -73,7 +73,7 @@ into two tools:
   `chrome profiles`, `chrome map`, `slack send`, and `slack whoami`,
   among others.
 - **Run** - the service, the desktop app, and the store:
-  `service status`, `service tick-now`, `desktop status`, and
+  `service status`, `service start`, `desktop status`, and
   `store`.
 - **Observe** - what happened: `analytics history`, `analytics daily`,
   `analytics posts`, `analytics activity`, `analytics activities`,
@@ -114,10 +114,8 @@ engine/rust/target/release/blowhorn mcp-server
 ```
 
 It takes the same options and environment as below. The server exists
-only in that binary: `BLOWHORN_FRONT_DOOR=python`, which hands CLI
-commands to the Python engine, does not apply to it, and a checkout
-that has not built the binary cannot start it (`blowhorn-mcp` says so
-on stderr and exits 1).
+only in that binary, and a checkout that has not built the binary cannot
+start it (`blowhorn-mcp` says so on stderr and exits 1).
 
 The server reads the bundle from `--schema`, then
 `BLOWHORN_MCP_OPENAPI`, and otherwise the bundle compiled into the
@@ -416,7 +414,7 @@ BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS=auth_logout \
   ~/.local/bin/blowhorn-mcp --allow-hidden-tool service_uninstall
 ```
 
-### Agent account sign-up
+### Agent account signup
 
 Do not opt `auth_sign_up` in to create an account. Use
 `blowhorn auth signup` or `blowhorn-axi auth signup`, as described
@@ -1319,7 +1317,7 @@ entries; the one named `io.github.blowhorn-ai/blowhorn` with
 
 See also the [CLI reference](/docs/reference/cli/) for the commands themselves,
 [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/)
-for command-line account sign-up,
+for command-line account signup,
 [Connect an AI assistant over MCP](/docs/how-to/set-up/connect-mcp-client/)
 for the client-by-client setup steps, and
 [Settings and configuration](/docs/reference/configuration/) for the config and

@@ -14,12 +14,12 @@
       })();
     </script>
 <title>Collect and read your analytics: Blowhorn</title>
-    <meta name="description" content="Collect LinkedIn, X and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
+    <meta name="description" content="Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
     <link rel="canonical" href="https://blowhorn.ai/docs/how-to/measure/analytics/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="Collect and read your analytics: Blowhorn">
-    <meta property="og:description" content="Collect LinkedIn, X and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
+    <meta property="og:description" content="Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
     <meta property="og:url" content="https://blowhorn.ai/docs/how-to/measure/analytics/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="Collect and read your analytics: Blowhorn">
-    <meta name="twitter:description" content="Collect LinkedIn, X and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
+    <meta name="twitter:description" content="Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity&#39;s result and the HTML report.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -750,7 +752,7 @@
     <span class="visually-hidden" role="status" aria-live="polite" data-copy-markdown-status></span>
   </div>
 </div>
-<p class="body-lg docs-lead">Collect LinkedIn, X and YouTube follower numbers, read the history, one activity's result and the HTML report.</p>
+<p class="body-lg docs-lead">Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity's result and the HTML report.</p>
 <details class="docs-toc-inline">
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
@@ -769,11 +771,11 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Collect follower numbers from LinkedIn, X and YouTube, then read them back as
+</details><p>Collect follower numbers from LinkedIn, X, Bluesky and YouTube, then read them back as
 dated series in the app or the command line.</p>
-<p>Blowhorn collects LinkedIn pages, X profiles and YouTube channels. A Bluesky
-scope is accepted by the command but collects nothing today, so scope your
-runs to <code class="code-short">linkedin</code>, <code class="code-short">x</code> and <code class="code-short">youtube</code>. YouTube analytics are read-only
+<p>Blowhorn collects LinkedIn pages, X profiles, Bluesky accounts and YouTube
+channels. Bluesky is read through its API with the profile's own app password,
+the one <code class="code-short">follow</code> and <code class="code-short">comment</code> use, so it needs no browser. YouTube analytics are read-only
 metrics: Blowhorn never writes or changes figures on YouTube. They are
 read through each profile's own OAuth consent. Figures are kept for 30
 days, and a daily organization-wide purge deletes YouTube readings older
@@ -832,23 +834,69 @@ YouTube's policies require; other profiles' figures stay:</p>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform linkedin --profile ada --lookback <span class="m">30</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform x --profile all
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform bluesky --profile ada
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics --platform youtube --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>LinkedIn exports honor <code class="code-short">--lookback</code>; X appends a follower and following trend
-row per profile; YouTube reads the 30 days ending yesterday, and a run that
-covers every platform leaves out a profile with no YouTube credential. Each
+<p>LinkedIn exports honor <code class="code-short">--lookback</code>; X and Bluesky append a follower and
+following trend row per profile; a Bluesky profile whose app password does not
+sign in, or signs in as another account than the one the profile records, gets
+a failed row and no reading, and the other profiles are still read. That row's
+status is a few words, such as <code class="code-short">login failed</code> or <code class="code-short">error: wrong account</code>; the
+line above the summary gives the reason in full, and names both accounts when
+the account is the wrong one
+(<a href="/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts">the account check</a>). YouTube reads the 30 days ending yesterday, and a run that
+covers every platform leaves out a profile with no YouTube or Bluesky credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
-figures it read. In the
+or Bluesky figures it read. In the
 app, Performance collects on demand with Collect now, in Details, and
 draws the period you pick.</p>
+<p>A YouTube profile that is not read in full gets a few words in the summary's
+Status column: <code class="code-short">skipped: no consent</code>, <code class="code-short">held: API quota</code> or <code class="code-short">held: rate limit</code>,
+or <code class="code-short">error:</code> and a short cause, such as <code class="code-short">error: consent revoked</code>. The line
+above the summary gives the reason in full, once, and the run's record keeps
+it. A profile with no consent is skipped, and its run records nothing for it.</p>
+<p>On X, Blowhorn
+<a href="/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts">checks who is signed in</a>
+before it reads a profile's counts. A profile that check stops gets a failed
+row and no reading, and the other profiles are still read. That row's status
+is a few words, such as <code>error: account not confirmed</code> or
+<code class="code-short">error: wrong account</code>. A profile whose counts cannot be read for another
+reason, such as an access challenge, a profile X does not show or a browser
+session that does not open, gets a few words too, such as
+<code class="code-short">error: access challenge</code>, <code class="code-short">error: profile not found</code> or
+<code>error: session did not open</code>. Either way the line above the summary gives
+the reason in full, once, and the run's record keeps it. With <code class="code-short">--json</code>, the
+receipt's <code class="code-short">status</code> for that profile is the same few words.</p>
 <p>If the profile is not signed in to LinkedIn and the sign-in does not take, no
 page is read and nothing is recorded; the run says so. See
 <a href="/docs/how-to/troubleshoot/sign-in-problems/#linkedin">Recover a session</a>.</p>
+<p>A run for every profile, <code class="code-short">--profile all</code> or a list of names, leaves LinkedIn
+out and says so, because a LinkedIn page's figures belong to one admin. Collect
+LinkedIn with one profile.</p>
 <h2 id="choose-the-linkedin-pages">Choose the LinkedIn pages</h2><p>The LinkedIn pages a collection walks belong to your organization, not to a
 fixed list. Manage them in the app on the LinkedIn pages tab of Performance's
-Details - add a page, switch one off, or remove it - or from the command
-line:</p>
+Details - connect a page, rename it, switch one off, or remove it - or from
+the command line.</p>
+<p>To connect a page in the app:</p>
+<ol>
+<li>Choose the LinkedIn admin profile on the tab, if it is not chosen yet.
+Blowhorn opens the page through that profile.</li>
+<li>Under <strong>Page address, name or id</strong>, enter the page however you know it:
+its full address (<code>https://www.linkedin.com/company/acme</code>), just its
+public name (<code class="code-short">acme</code>), or its numeric id (<code class="code-short">12345678</code>). Choose <strong>Company</strong>
+or <strong>Showcase</strong> if the address does not say which.</li>
+<li>Leave <strong>Name (optional)</strong> empty to use the name the page shows on
+LinkedIn, or type the name you want.</li>
+<li>Select <strong>Connect page</strong>. Blowhorn opens the page, reads its id and name,
+and adds it to the list. The line under the form names the page it
+connected.</li>
+</ol>
+<p>To call a page something else later, select <strong>Rename</strong> on its row, type the
+new name and select <strong>Save</strong> (<strong>Cancel</strong> or Escape keeps the old one). The
+figures collected before a rename stay under the old name in your history,
+and the new name starts a new series.</p>
+<p>From the command line:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -860,19 +908,30 @@ line:</p>
     </button>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages add Acme company <span class="m">12345678</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect https://www.linkedin.com/company/acme/ --profile lee
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect acme --profile lee
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages connect <span class="m">12345678</span> --name Acme
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages rename Acme --name <span class="s2">&#34;Acme Inc&#34;</span>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages add AcmeBlog showcase https://www.linkedin.com/showcase/87654321/
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics pages remove AcmeBlog</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Each page is a name, a kind (<code class="code-short">company</code> or <code class="code-short">showcase</code>) and the page's numeric
-LinkedIn id; an add also accepts the page's LinkedIn URL and reads the kind
-and id from it. Add <code class="code-short">--disabled</code> to list a page without collecting from it,
-and add it again without the flag to collect from it again. Collection walks
-the enabled pages and only those, so two organizations sharing one install
-each collect their own pages. When your organization has no pages yet, the
-card in the app says &quot;no company page connected yet&quot; and its <strong>connect page</strong>
-button takes you to the add form, which is right there.</p>
+<p><code class="code-short">connect</code> takes a page's address, public name or numeric id, with <code class="code-short">--kind company</code> (the default) or <code class="code-short">--kind showcase</code> when the address does not say.
+With a numeric id and a <code class="code-short">--name</code>, it writes the page at once and opens
+nothing. Otherwise it opens the page in Chrome through the <code class="code-short">--profile</code> you
+name, which must be a profile signed in to LinkedIn, and reads the page's id
+and the name the page shows; <code class="code-short">--name</code> overrides that name. Connecting a page
+that is already on the list writes nothing and says so. Add <code class="code-short">--dry-run</code> to
+see which address it would open without opening it.</p>
+<p><code class="code-short">add</code> writes a page from a name, a kind (<code class="code-short">company</code> or <code class="code-short">showcase</code>) and the
+page's numeric LinkedIn id, or a LinkedIn address that carries the id; given
+a public name instead, it is refused with the <code class="code-short">connect</code> line that would work.
+Add <code class="code-short">--disabled</code> to <code class="code-short">add</code> or <code class="code-short">connect</code> to list a page without collecting from
+it, and add it again without the flag to collect from it again. Collection
+walks the enabled pages and only those, so two organizations sharing one
+install each collect their own pages. When your organization has no pages
+yet, the tab says &quot;No company page connected yet&quot;, and its <strong>Connect page</strong>
+button takes you to the connect form, which is right below it.</p>
 <p>An organization that has not configured any pages yet keeps collecting the
 pages it collected before per-organization configuration. Run
 <code>blowhorn analytics pages seed</code> once to write those pages into your
@@ -913,15 +972,15 @@ a saved routine has nowhere to keep it.</p>
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">history</span> --subject ada --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p><code class="code-short">history</code> renders every LinkedIn page and every X profile as one dated series
+<p><code class="code-short">history</code> renders every LinkedIn page and every X and Bluesky profile as one dated series
 from your account, whichever computer collected it. <code class="code-short">--since</code> takes days, weeks,
 months, years or <code class="code-short">all</code>, and filters which points print, never what the 30-day
 figures compute from. When the history cannot be read (no organization is
 selected, say), the table says why instead of showing an empty history.</p>
 <p>Treat the 30-day net, growth rate and unfollowed figures as derived, not
 measured: the output labels them so. LinkedIn measures new followers, so only
-LinkedIn pages carry an unfollowed figure. X measures nothing but the total,
-so an X profile has a net change and no unfollowed figure at all.</p>
+LinkedIn pages carry an unfollowed figure. X and Bluesky measure nothing but the
+total, so an X or Bluesky profile has a net change and no unfollowed figure at all.</p>
 <p>A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like
 the follower figures).</p>
@@ -1180,7 +1239,7 @@ fresh numbers.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/measure/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

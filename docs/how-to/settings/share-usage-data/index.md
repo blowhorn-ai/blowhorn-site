@@ -21,7 +21,7 @@ you sign in to Blowhorn on follows it.
 1. Open **Settings** from the account menu.
 2. In the Privacy card, switch **Usage sharing** off (or back on).
 
-The line under the switch says your choice is saved and that no usage data is collected yet. The info button beside Usage sharing explains the choice, and that failure reports stay a separate setting in Posture.
+The line under the switch says your choice is saved and that no usage data is collected yet. The info button beside Usage sharing explains the choice, and that failure reports are a separate choice: the Send failure reports switch below it in the same card.
 
 The switch saves to your account straight away. While your account cannot
 be read (you are signed out or offline) the switch is disabled and shows the

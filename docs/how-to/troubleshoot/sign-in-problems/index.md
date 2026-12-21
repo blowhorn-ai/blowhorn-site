@@ -68,6 +68,12 @@ again.
 
 ## Reddit
 
+When `profile auth` asks you to sign in by hand, wait for the sign-in page
+and finish there. A blank Chrome tab is not a successful sign-in. Blowhorn
+waits up to the time shown in the terminal, then reports if it could not
+confirm the sign-in. If the sign-in page never loads, open the mapped Chrome
+profile, check that Reddit loads there, and sign in before trying again.
+
 When Reddit reports the session expired, sign in again in the mapped Chrome
 profile and run again. A failed step leaves a screenshot and a scrubbed copy
 of the page under `data/accounts/<user id>/cache/diagnostics/<profile>/`

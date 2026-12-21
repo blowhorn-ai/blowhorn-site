@@ -123,7 +123,7 @@ supported system.
 
 Updates come from the same releases page, and you need no GitHub account
 for them. The app checks for a newer release every four hours (or when you
-press **check now**), and once more each time you open it.
+press **Check now**), and once more each time you open it.
 
 When an installed Blowhorn opens and that check finds a newer release it can
 install, a prompt in the console window asks before anything is downloaded.

@@ -95,6 +95,13 @@ else. Reacting to your own issue or pull request is allowed: it is
 ordinary on GitHub, so leave that profile out with `--exclude` when you do
 not want it.
 
+Before a live run reacts to anything, Blowhorn
+[checks that the token signs in as the GitHub account the profile records](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts).
+A profile that check stops adds no reaction, and the other profiles still
+run. In the summary table its status is a few words, such as
+`error: wrong account`. The line above the summary gives the reason in
+full, once, and the run's record keeps it.
+
 ## Already reacted is not an error
 
 GitHub answers `201` when it creates a reaction and `200` when the

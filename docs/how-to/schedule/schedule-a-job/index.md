@@ -35,7 +35,8 @@ for every command the editor offers, with two limits:
 
 - A routine that posts to Hacker News is refused, one on "all" platforms included:
   rehearsing it would sign in to Hacker News.
-- On Windows, every Dry fire of a routine is refused for now.
+- On Windows, the editor offers Dry fire only for a command that Windows runs, which for
+  now is the report. For any other command the button is not shown.
 
 Some routines are rehearsed in Google Chrome, signed in as the profile: posts for
 LinkedIn, X or Reddit, accept, withdraw, and an invite that reads your LinkedIn
@@ -61,27 +62,29 @@ day risks the account. `blowhorn schedule why <activity>` says when a series
 has stopped; give the job a new time, as above, to restart the series with a
 fresh set of retries.
 
-If you have no routines yet, the screen offers "add sample routines…" instead. It shows
+If you have no routines yet, the screen offers "Add sample routines…" instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
-you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. When
+you want, then press the button that counts them, such as "Add 2 routines". A starter
+routine can be ticked only once the platform it needs is connected to its profile; until
+then it is grayed out and says which connection to make, such as "Connect LinkedIn to turn this on". When
 Blowhorn can't read your connections, it says so instead and nothing can be ticked
 until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.
 
-A starter routine that was added is greyed out for the rest of that
-visit, so adding again never makes a second copy; if an add stops partway, the ones
+A starter routine that was added is grayed out for the rest of that
+visit, so adding again never makes a second copy. If an add stops partway, the dialog
+says how many were added and why the next one was not; the ones
 that landed stay added and the rest can be ticked again. Once you have routines, the
-"add sample routines…" button stays in the Routines header, so you can add starter
-routines later; a starter routine you already have is greyed out there too. The
-"invite connections" starter routine invites to a preset company page; to invite to another
+"Add sample routines…" button stays in the Routines header, so you can add starter
+routines later; a starter routine you already have is grayed out there too. The
+"Invite connections to your page" starter routine invites to a preset company page; to invite to another
 page, open the routine after adding it and change its page.
 
 Open a job (click it, or focus it and press Enter) and its details appear in a
 dialog, a box over the screen. Open its **What**, **When** or **Rules** row to
 change it in place, or choose **Do it now** to run it without waiting for its
-time. The pill beside its title puts it **On hold** or back **In effect**. The title bar's **On watch** / **Off watch** switch is that routine's own duty hold. With "dry fire" on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.
+time. The pill beside its title puts it **On hold** or back **In effect**; the switch on its row in the list does the same. With **Dry fire** on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.
 
 ## From the command line
 

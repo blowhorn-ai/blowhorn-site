@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -773,6 +775,10 @@ at a safe point (between passes, or by Stop in the side panel) exits 75.</p>
 wording, then <code class="code-short">error: store unavailable</code>, and exits 3. There is no
 traceback. Check the connection and run again; nothing was published
 and nothing was marked done.</p>
+<p><code>Not signed in to Blowhorn. Sign in to continue.</code> (or <code>Blowhorn refused the sign-in. Sign in again to continue.</code> when a sign-in expired or was revoked)
+means this computer has no usable sign-in. The run adds
+<code>Run `blowhorn auth login` to sign in.</code>, ends with <code>error: not signed in (blowhorn-engine-1015)</code>, and exits 3. Run <code class="code-short">blowhorn auth login</code>, or sign in
+from the app, and run again. With <code class="code-short">--json</code> the answer is <code>{&quot;ok&quot;: false, &quot;error&quot;: ..., &quot;code&quot;: &quot;blowhorn-engine-1015&quot;}</code>.</p>
 <h2 id="this-computer-is-not-registered">This computer is not registered</h2><p><code>error: this computer is not registered</code> (exit 3) means the scheduler has work
 due but this computer has no registration with your Blowhorn account in the
 selected organization, so it cannot claim anything. The scheduler registers the
@@ -805,12 +811,26 @@ Allow dialog, and run again. In a scheduled pass the Allow window is
 short; prefer the extension default.</p>
 <p><code class="code-short">extension_outdated</code> with two versions: the installed extension is older
 than the run needs. Reload or update the extension and run again.</p>
-<p><code>error: chrome unavailable (blowhorn-engine-NNNN)</code>: Chrome was not
-running, Blowhorn opened it for the run, and the start did not get as far
-as the extension. The sentence above the summary says what happened and
-what to do, and the code names the case; the codes are listed under
+<p><code>error: chrome unavailable</code>, with <code class="code-short">(blowhorn-engine-NNNN)</code> after it when
+the case has a code: the run could not get a tab in Chrome at all, so
+nothing was read, clicked or sent. Most often Chrome was not running,
+Blowhorn opened it for the run, and the start did not get as far as the
+extension; the same line ends a run when the extension does not answer.
+The sentence above the summary says what happened and what to do, and the
+code names the case; the codes are listed under
 <a href="/docs/reference/chrome/#opening-chrome-when-it-is-closed">Opening Chrome when it is closed</a>.
-Exit 1.</p>
+Exit 1, and the run's record keeps the sentence as its error.</p>
+<p><code>error: chrome profile refused</code>: the same ending for one profile's own
+cause: its Chrome profile mapping does not hold, or another Blowhorn run
+is using that profile on the same site. The sentence above the summary
+says which. Exit 1 for a run that named the profile; a run over every
+profile skips it and goes on.</p>
+<p><code class="code-short">analytics</code> and <code class="code-short">profile auth</code> put a few words on the row instead. An X
+<code class="code-short">analytics</code> row's status reads <code>error: session did not open</code>, or
+<code class="code-short">error: session busy</code> when another Blowhorn run is using that profile on
+X, and the run still completes. A <code class="code-short">profile auth</code> row reads
+<code>failed (chrome unavailable)</code> or <code>failed (chrome profile refused)</code> with
+the sentence as its detail.</p>
 <p><code>Chrome didn't respond. Make sure Chrome is open with the Blowhorn extension, then try again.</code>:
 a scheduled run's Chrome extension did not answer in time. Last Error shows
 this sentence. The log keeps the raw timeout line. Open Chrome with the
@@ -885,7 +905,7 @@ names.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/messages.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

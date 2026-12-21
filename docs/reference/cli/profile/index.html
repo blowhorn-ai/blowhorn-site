@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -944,6 +946,7 @@
 <p>slack - Hybrid: session credentials (xoxc token + d cookie) captured through the run's browser driver (the extension by default), saved to the profile's Slack credential in the store, and reused for direct API calls. No Slack app install required. Use <code class="code-short">--workspace</code> &lt;host&gt; to capture a new workspace; omit it to refresh every workspace listed under <code class="code-short">slack_workspaces</code> in that credential. Use <code class="code-short">--mode</code> paste for the legacy OAuth-token flow.</p>
 <p>bluesky - No browser. Logs in to Bluesky with a handle and app password -- the same login every post makes -- and stores the pair only when Bluesky accepts it, so a refused credential is never saved. For one named profile in a terminal it asks for both (the stored handle is the default; a blank app password keeps the stored one); <code class="code-short">--handle</code> and <code class="code-short">--app-password-stdin</code> supply them without a prompt. Otherwise the stored pair is logged in with and nothing is written. <code class="code-short">--from-chrome</code> makes the app password for you instead, from the bsky.app sign-in in the profile's Chrome profile, so there is nothing to paste. That sign-in must use your main password (full access), not an app password. The new password is stored only when Bluesky accepts it and it can reach direct messages, and it is never shown. With <code class="code-short">--dry-run</code> it checks the sign-in and sends nothing.</p>
 <p>youtube - No Chrome. Runs the YouTube Data API's OAuth consent that analytics and the experimental API upload, edit, playlist, comment and like paths use, for exactly one named profile. Google's consent page opens in your default browser, where you sign in and choose the channel yourself; Blowhorn waits up to five minutes for Google's answer on 127.0.0.1 and keeps the refresh token and the scopes Google granted in the profile's YouTube credential, with the OAuth client that issued them. The client is your own Google Cloud OAuth client (type Desktop app), read from the credential's <code class="code-short">YT_OAUTH_CLIENT_ID</code> / <code class="code-short">YT_OAUTH_CLIENT_SECRET</code> or else from <code>BLOWHORN_YOUTUBE_OAUTH_CLIENT_ID</code> / <code>BLOWHORN_YOUTUBE_OAUTH_CLIENT_SECRET</code>; Blowhorn ships none and never stores a password. A refused or abandoned consent stores nothing, a scheduled run never opens it, and <code class="code-short">--all</code> does not include it. <code class="code-short">--revoke</code> takes the consent back at once: it revokes the refresh token at Google, deletes that profile's stored YouTube analytics readings and clears <code class="code-short">YT_OAUTH_REFRESH_TOKEN</code> / <code class="code-short">YT_OAUTH_SCOPES</code>, keeping the OAuth client so a new consent needs no setup. Signing in to YouTube in Chrome for browser uploads is <code>blowhorn chrome open-profile &lt;profile&gt; --sign-in youtube</code>.</p>
+<p>instagram - No browser. Refreshes the Instagram Login access token a Business or Creator account publishes through the Graph API with: it sends the profile's stored <code class="code-short">IG_ACCESS_TOKEN</code> to Instagram once and stores the new token Instagram answers with over it. A long-lived token lasts about 60 days, and Instagram refreshes one only once it is at least 24 hours old and has not expired. A refused or unreadable refresh stores nothing and keeps the token that still works, and neither token is ever printed. Runs for every named profile holding <code class="code-short">IG_ACCESS_TOKEN</code>, <code class="code-short">--profile</code> all included; <code class="code-short">--all</code> does not include it. With <code class="code-short">--dry-run</code> it sends nothing.</p>
 <p>How LinkedIn, X and Reddit sign in depends on the launch mode:</p>
 <p>extension (the default) - a sign-in by hand that types nothing. The platform's signed-in page opens in your mapped Chrome profile, and a session that is already signed in is confirmed as it stands. Otherwise the sign-in page opens once and the run waits for you to sign in there.</p>
 <p>cdp (<code class="code-short">--chrome-launch</code> cdp, or auto when your Chrome is ready to attach) - an automated login with the stored username and password, with fallback to manual browser entry.</p>
@@ -1022,7 +1025,7 @@
       <td><span class="table-key"><code class="code-short">--platform</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Platform scope for <code class="code-short">blowhorn profile</code>. One of: bluesky, linkedin, reddit, slack, x, youtube, all (<code class="code-short">all</code> means every platform listed here)</td>
+      <td class="table-desc">Platform scope for <code class="code-short">blowhorn profile</code>. One of: bluesky, instagram, linkedin, reddit, slack, x, youtube, all (<code class="code-short">all</code> means linkedin, x, reddit and slack, as <code class="code-short">--all</code> does)</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--pace</code></span></td>
@@ -1065,7 +1068,9 @@
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform youtube --profile company --json
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform youtube --profile personal --dry-run
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform youtube --profile personal --revoke
-</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform youtube --profile company --revoke --dry-run --json</span></span></code></pre></div></div>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform youtube --profile company --revoke --dry-run --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform instagram --profile brand --dry-run
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform instagram --profile brand --json</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
@@ -1901,7 +1906,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/profile.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

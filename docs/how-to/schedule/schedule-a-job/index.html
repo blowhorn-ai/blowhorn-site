@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -785,7 +787,8 @@ for every command the editor offers, with two limits:</p>
 <ul>
 <li>A routine that posts to Hacker News is refused, one on &quot;all&quot; platforms included:
 rehearsing it would sign in to Hacker News.</li>
-<li>On Windows, every Dry fire of a routine is refused for now.</li>
+<li>On Windows, the editor offers Dry fire only for a command that Windows runs, which for
+now is the report. For any other command the button is not shown.</li>
 </ul>
 <p>Some routines are rehearsed in Google Chrome, signed in as the profile: posts for
 LinkedIn, X or Reddit, accept, withdraw, and an invite that reads your LinkedIn
@@ -806,25 +809,27 @@ usually mean a broken sign-in or a platform checkpoint, and trying again every
 day risks the account. <code>blowhorn schedule why &lt;activity&gt;</code> says when a series
 has stopped; give the job a new time, as above, to restart the series with a
 fresh set of retries.</p>
-<p>If you have no routines yet, the screen offers &quot;add sample routines…&quot; instead. It shows
+<p>If you have no routines yet, the screen offers &quot;Add sample routines…&quot; instead. It shows
 each starter routine with its character, what it does and when it runs. Tick the ones
-you want, then add them. A starter routine can be ticked only once the platform it needs
-is connected to its profile; until then it says which connection to make. When
+you want, then press the button that counts them, such as &quot;Add 2 routines&quot;. A starter
+routine can be ticked only once the platform it needs is connected to its profile; until
+then it is grayed out and says which connection to make, such as &quot;Connect LinkedIn to turn this on&quot;. When
 Blowhorn can't read your connections, it says so instead and nothing can be ticked
 until a later read sees them. Starter
 routines are added to what you have, and they never replace or edit routines you
 already set up.</p>
-<p>A starter routine that was added is greyed out for the rest of that
-visit, so adding again never makes a second copy; if an add stops partway, the ones
+<p>A starter routine that was added is grayed out for the rest of that
+visit, so adding again never makes a second copy. If an add stops partway, the dialog
+says how many were added and why the next one was not; the ones
 that landed stay added and the rest can be ticked again. Once you have routines, the
-&quot;add sample routines…&quot; button stays in the Routines header, so you can add starter
-routines later; a starter routine you already have is greyed out there too. The
-&quot;invite connections&quot; starter routine invites to a preset company page; to invite to another
+&quot;Add sample routines…&quot; button stays in the Routines header, so you can add starter
+routines later; a starter routine you already have is grayed out there too. The
+&quot;Invite connections to your page&quot; starter routine invites to a preset company page; to invite to another
 page, open the routine after adding it and change its page.</p>
 <p>Open a job (click it, or focus it and press Enter) and its details appear in a
 dialog, a box over the screen. Open its <strong>What</strong>, <strong>When</strong> or <strong>Rules</strong> row to
 change it in place, or choose <strong>Do it now</strong> to run it without waiting for its
-time. The pill beside its title puts it <strong>On hold</strong> or back <strong>In effect</strong>. The title bar's <strong>On watch</strong> / <strong>Off watch</strong> switch is that routine's own duty hold. With &quot;dry fire&quot; on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.</p>
+time. The pill beside its title puts it <strong>On hold</strong> or back <strong>In effect</strong>; the switch on its row in the list does the same. With <strong>Dry fire</strong> on, a run rehearses the routine and claims nothing. When the account is not connected, the preview says the activity is blocked and why, in the same words a real run would meet.</p>
 <h2 id="from-the-command-line">From the command line</h2><p>List what is scheduled and whether each activity is due:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
@@ -965,7 +970,7 @@ profile's choice: see <a href="/docs/how-to/settings/choose-your-rules-of-engage
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/schedule-a-job.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -772,7 +774,7 @@
 <code class="code-short">auth_sign_up</code> is intentionally not exposed (<code class="code-short">expose: false</code>), because
 account creation is consequential.</p>
 <p>The flag-by-flag reference is <a href="/docs/reference/cli/auth/#blowhorn-auth-signup"><code class="code-short">blowhorn auth signup</code></a>. The
-HTTP endpoints the CLI calls are listed in the <a href="/docs/reference/mcp-server/#agent-account-sign-up">MCP server
+HTTP endpoints the CLI calls are listed in the <a href="/docs/reference/mcp-server/#agent-account-signup">MCP server
 reference</a>. The
 browser path is <code>blowhorn auth login --signup</code>. For signing up from
 the desktop app, see <a href="/docs/how-to/set-up/create-an-account/">Create a Blowhorn
@@ -811,9 +813,9 @@ list.</p>
 <h2 id="section-2-verify-on-the-same-computer">2. Verify, on the same computer</h2><p>The emailed code is a plain six-digit number from
 <code>Blowhorn &lt;no-reply@mail.blowhorn.ai&gt;</code>. If it is not in the inbox,
 check the spam folder.</p>
-<p>Verify on the same computer that started the sign-up. The owner-only
+<p>Verify on the same computer that started the signup. The owner-only
 local signup-state holds the PKCE verifier; it is not a flag, and you
-cannot finish the sign-up on a different computer.</p>
+cannot finish the signup on a different computer.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -845,11 +847,13 @@ cannot finish the sign-up on a different computer.</p>
 does. The token never appears in the JSON. If the server answers that
 provisioning is still running, the CLI retries until the token is
 kept.</p>
-<h3 id="if-verify-says-the-address-was-already-verified">If verify says the address was already verified</h3><p>Opening the link in the verification email also verifies the address,
-and so can a mail scanner that opens links for safety checks before you
-read the message. When that happens first, verify fails with
-<code>signup_verified_elsewhere</code> and keeps no token. Your account is ready
-anyway: sign in with the email address and password you chose.</p>
+<h3 id="if-verify-says-the-address-was-already-verified">If verify says the address was already verified</h3><p>The verification email for a command-line signup carries only the
+code, with no link, so opening the email, or a mail scanner checking
+it, does not verify the address. Verify fails with
+<code>signup_verified_elsewhere</code> and keeps no token only when the address
+was verified another way first, such as by typing the code on the
+verification page in a browser. Your account is ready anyway: sign in
+with the email address and password you chose.</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -877,14 +881,14 @@ anyway: sign in with the email address and password you chose.</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn-axi auth login --confirm</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Unlike sign-up, sign-in needs a browser on this computer: it finishes
+<p>Unlike signup, sign-in needs a browser on this computer: it finishes
 when the browser returns to an address on 127.0.0.1 here. With
 <code>blowhorn auth login --no-browser</code> it prints the sign-in address
 instead of opening it, for you or a person to open in a browser on this
 computer.</p>
-<p>Do not start the sign-up again: the address already has an account.
-To lower the chance, enter the code as soon as it arrives and do not
-open the link in the email.</p>
+<p>Do not start the signup again: the address already has an account.
+To get the token on this computer, enter the code with the verify
+command, not on a web page.</p>
 <h2 id="section-3-resend">3. Resend</h2><p>If the code does not arrive, wait about 60 seconds (honor
 <code>verification.resendAvailableAt</code>), then resend, and use the newest
 code:</p>
@@ -940,7 +944,7 @@ the account is gone. After that, the token returns 401.</p>
 desktop app</li>
 <li><a href="/docs/reference/cli/auth/#blowhorn-auth-signup"><code class="code-short">blowhorn auth signup</code></a> -
 flags and examples</li>
-<li><a href="/docs/reference/mcp-server/#agent-account-sign-up">MCP server</a> -
+<li><a href="/docs/reference/mcp-server/#agent-account-signup">MCP server</a> -
 the endpoints, and why <code class="code-short">auth_sign_up</code> stays hidden</li>
 <li><a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over MCP</a> - point a
 client at the hosted server once you have an account</li>
@@ -951,7 +955,7 @@ wrappers</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/create-an-account-as-an-agent.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

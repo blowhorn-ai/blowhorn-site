@@ -183,10 +183,14 @@ needs something your earlier setup did not do.
   [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
 - **First activity:** pick a platform to start with. Platforms with an
   account you signed in to come first, and the rest say they need an account
-  first. Then add a sample activity for that platform: each one says what it
-  does, when it runs and what it needs, and **Add** puts it in Activity held,
-  off, until you turn it on. **See every sample activity** opens the full
-  list. Or choose **Start from New activity** to make your own with that
+  first, also when you come back to setup at this step. Then add a sample
+  activity for that platform: each one says what it does, when it runs and
+  what it needs. **Add** saves it on or off as the Starts column of
+  [Sample activities](/docs/reference/sample-activities/) says, and the line
+  under **Add** says which: a sample that starts on, such as Weekly report or
+  Accept invitations, runs on its schedule, and one that publishes or sends
+  waits in Activity held, off, until you turn it on. **See every sample
+  activity** opens the full list. Or choose **Start from New activity** to make your own with that
   platform already picked. **Skip for now** finishes guided setup, and Home
   won't ask for a first activity again. See
   [Sample activities](/docs/reference/sample-activities/).
@@ -238,8 +242,8 @@ nothing here.
   turned on in at least one Chrome profile, set to install by your
   organization's policy, or answering. Getting ready never adds the
   extension twice: once Chrome is set to add it, it writes nothing again.
-- **Open it again any time:** choose **guided setup** at the bottom of
-  Settings.
+- **Open it again any time:** choose **Guided setup** on Settings' **Setup**
+  page.
 - **Missing tools come first:** if Blowhorn's own tools aren't set up on this
   computer yet, the Setup screen shows first. See
   [Install the app](/docs/how-to/set-up/install-the-app/).

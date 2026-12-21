@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -801,22 +803,22 @@ pass is running stops, and Blowhorn says it is already running on this
 install.</p>
 <p>The owner tells you who manages it: the desktop app registered it itself, or
 the command line installed it from a file. When the app owns it, the app's
-setting &quot;keep this computer on duty after quit&quot; (on by default)
+setting <strong>Keep this computer on duty after quit</strong> (on by default)
 decides whether quitting stops it. Quitting with a pass in flight asks what to
 do, in a small prompt in the Blowhorn window that lists what is running:</p>
 <ul>
-<li><strong>finish, then stop</strong> lets the service end the pass, then stops it.</li>
-<li><strong>cancel and stop</strong> ends the pass after the step in progress - the post being
+<li><strong>Finish, then stop</strong> lets the service end the pass, then stops it.</li>
+<li><strong>Cancel and stop</strong> ends the pass after the step in progress - the post being
 published, or a run that can't be interrupted safely - and the rest goes back
 to the queue. It resumes the next time Blowhorn or the service starts, and
 nothing is marked failed.</li>
-<li><strong>stay open</strong> (or closing the prompt) changes nothing.</li>
+<li><strong>Stay open</strong> (or closing the prompt) changes nothing.</li>
 </ul>
 <p>However the app is quit - the menu, Cmd-Q, the menu-bar icon's Quit, a quit
 from another app, or a <code class="code-short">SIGTERM</code>, <code class="code-short">SIGINT</code> or <code class="code-short">SIGHUP</code> - it stops the commands
 it started, removes its menu-bar icon and exits within a few seconds. A quit by
 signal (logging out, for example) has nobody to answer the prompt, so with the
-setting off and a pass in flight it takes <strong>finish, then stop</strong>. With the
+setting off and a pass in flight it takes <strong>Finish, then stop</strong>. With the
 setting on, no quit of any kind touches the service.</p>
 <p>On Windows the same setting covers the sign-in task the app set up. With it
 off, quitting stops the service (as <code class="code-short">blowhorn service stop</code> does, waiting a
@@ -947,6 +949,13 @@ would run it. <code class="code-short">service stop</code> drains the pass in fl
 definition stays, and <code class="code-short">service start</code> loads it again. <code class="code-short">service update</code> brings
 a file-installed definition up to date with the checkout, and only reloads
 when it differs.</p>
+<p>A definition installed before the engine became a single binary still passes
+<code class="code-short">engine/blowhorn.py</code> as its first argument, puts the checkout's <code class="code-short">venv/bin</code>
+first on <code class="code-short">PATH</code> and sets <code class="code-short">PYTHONUNBUFFERED</code>. It keeps running, because the
+wrapper it starts drops that argument, but <code class="code-short">service status</code> reports it out of
+date on <code class="code-short">ProgramArguments</code> and <code class="code-short">EnvironmentVariables</code>. Run <code class="code-short">service update</code>
+once to rewrite it. An attach Chrome agent from that time is rewritten the same
+way by <code>blowhorn chrome attach-chrome install-agent --allow-other-users</code>.</p>
 <p>Every verb takes <code class="code-short">--dry-run</code> to print what it would do, and <code class="code-short">--json</code> for the
 shape the app reads.</p>
 <h2 id="cancel-a-pass-in-flight">Cancel a pass in flight</h2><figure class="term term-prompt" data-lang="bash">
@@ -967,7 +976,7 @@ on returns to the queue exactly as claimed, with no retry counted, and the
 next pass takes it up again. The run ledger records the pass as cancelled,
 never failed. It works the same on Windows, where the background service runs
 from the sign-in task: the cancel asks that service to stop its pass, and
-quitting the app with a pass in flight offers it as <strong>cancel and stop</strong>.</p>
+quitting the app with a pass in flight offers it as <strong>Cancel and stop</strong>.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a> - create the activities the passes run</li>
 <li><a href="/docs/how-to/schedule/pause/">Pause and resume posting</a> - hold claims without stopping the service</li>
@@ -979,7 +988,7 @@ quitting the app with a pass in flight offers it as <strong>cancel and stop</str
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/background-service.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

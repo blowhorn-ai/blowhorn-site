@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -782,9 +784,9 @@ order the scheduler itself decides it, and ends in one plain sentence:</p>
   </figcaption>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">activity 7 · post · your-profile · linkedin
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">  enabled        yes
+</span></span><span class="line"><span class="cl">  state          in effect
 </span></span><span class="line"><span class="cl">  valid          yes
-</span></span><span class="line"><span class="cl">  paused         no - activity not held, studio not paused, all-machines not paused
+</span></span><span class="line"><span class="cl">  paused         no - activity not paused, studio not paused, all-machines not paused
 </span></span><span class="line"><span class="cl">  due            yes - next_run_at 2026-08-31 06:00:00, 14 min ago
 </span></span><span class="line"><span class="cl">  claimed        yes - laptop:9912 since 2026-08-31 06:02:10, lease expires 2026-08-31 06:32:10
 </span></span><span class="line"><span class="cl">  this machine   studio · store reachable · last pass 2026-08-31 06:14:02 (2 min ago)
@@ -792,10 +794,13 @@ order the scheduler itself decides it, and ends in one plain sentence:</p>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">studio did not run activity 7 because laptop:9912 claimed it at 2026-08-31 06:02:10 and still holds the lease (expires 2026-08-31 06:32:10).</span></span></code></pre></div></div>
 </figure>
-<p>Read it top to bottom: enabled, valid, paused (naming the scope and how to lift
+<p>Read it top to bottom: state (in effect or on hold), valid, paused (naming the scope and how to lift
 it), due, claimed, this computer, last run. The closing sentence is the answer;
 quote it in a bug report with <code class="code-short">--json</code> for the same answer scripts can read.</p>
 <h2 id="what-the-common-answers-mean">What the common answers mean</h2><ul>
+<li>
+<p><strong>On hold.</strong> The activity's <code class="code-short">Enabled</code> column is no. It is a hold, not a pause: <code>blowhorn schedule release --activity 7</code> puts it back in effect.</p>
+</li>
 <li>
 <p><strong>Paused.</strong> The scope is named: the activity, this computer, or all computers. Lift
 it with <code class="code-short">blowhorn schedule resume</code>, with <code class="code-short">--all</code> or <code class="code-short">--activity 7</code> to match.</p>
@@ -860,7 +865,7 @@ so it is safe against an activity that is mid-flight.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/why-not-run.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -32,9 +32,9 @@ Exit codes:
 | [`blowhorn-axi profile switch`](#blowhorn-axi-profile-switch) | Set a profile as the default profile in global config. |
 | [`blowhorn-axi profile update`](#blowhorn-axi-profile-update) | Replace the description and who a profile represents. |
 | [`blowhorn-axi profile verify`](#blowhorn-axi-profile-verify) | Check a Bluesky app password or a GitHub token without storing it. |
-| [`blowhorn-axi auth signup`](#blowhorn-axi-auth-signup) | Start a Blowhorn account sign-up; the password is read from stdin |
-| [`blowhorn-axi auth verify`](#blowhorn-axi-auth-verify) | Verify a sign-up with the emailed code, on the same machine |
-| [`blowhorn-axi auth resend`](#blowhorn-axi-auth-resend) | Email a new verification code for a sign-up started on this computer |
+| [`blowhorn-axi auth signup`](#blowhorn-axi-auth-signup) | Start a Blowhorn account signup; the password is read from stdin |
+| [`blowhorn-axi auth verify`](#blowhorn-axi-auth-verify) | Verify a signup with the emailed code, on the same machine |
+| [`blowhorn-axi auth resend`](#blowhorn-axi-auth-resend) | Email a new verification code for a signup started on this computer |
 | [`blowhorn-axi auth anonymous-usage-stats`](#blowhorn-axi-auth-anonymous-usage-stats) | Show whether your Blowhorn account shares anonymous usage data for product improvement, or turn it on (`--on`) or off (`--off`). |
 | [`blowhorn-axi auth login`](#blowhorn-axi-auth-login) | Start a Blowhorn sign-in. |
 | [`blowhorn-axi auth logout`](#blowhorn-axi-auth-logout) | Sign out of Blowhorn and clear the local entitlement attestation cache. |
@@ -84,8 +84,8 @@ Exit codes:
 | [`blowhorn-axi schedule why`](#blowhorn-axi-schedule-why) | Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it. |
 | [`blowhorn-axi diagnostics bundle`](#blowhorn-axi-diagnostics-bundle) | Collect a private, redacted support package locally. |
 | [`blowhorn-axi diagnostics bundle-preview`](#blowhorn-axi-diagnostics-bundle-preview) | Show every JSON file in a local support archive and its approval checksum. |
-| [`blowhorn-axi diagnostics case-prepare`](#blowhorn-axi-diagnostics-case-prepare) | Prepare one feedback point and bind it to the exact reviewed package checksum. |
-| [`blowhorn-axi diagnostics case-send`](#blowhorn-axi-diagnostics-case-send) | Upload the approved support package and feedback to Cloud. |
+| [`blowhorn-axi diagnostics case-prepare`](#blowhorn-axi-diagnostics-case-prepare) | Prepare one feedback point as a support case, with a reviewed package (`--file` and `--approve-sha256`) or without one. |
+| [`blowhorn-axi diagnostics case-send`](#blowhorn-axi-diagnostics-case-send) | Create the prepared support case in Cloud and upload its package, if it has one. |
 | [`blowhorn-axi platforms capabilities`](#blowhorn-axi-platforms-capabilities) | Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. |
 | [`blowhorn-axi slack profiles`](#blowhorn-axi-slack-profiles) | List every profile's captured Slack workspaces (or only the `--profile` names given), the credentials each holds (session, user-token, bot-token) and which one `--slack-auth` would use. |
 | [`blowhorn-axi slack whoami`](#blowhorn-axi-slack-whoami) | Ask Slack (auth.test) who a profile's Slack credential is in one workspace: user, user id and team, with the credential `--slack-auth` allowed and whether that was a fallback. |
@@ -526,7 +526,7 @@ Output: text.
 
 ## blowhorn-axi auth signup
 
-Start a Blowhorn account sign-up; the password is read from stdin
+Start a Blowhorn account signup; the password is read from stdin
 
 ```text
 blowhorn-axi auth signup [-h] [--email EMAIL] [--first-name FIRST_NAME] [--last-name LAST_NAME]
@@ -554,7 +554,7 @@ Output: text.
 
 ## blowhorn-axi auth verify
 
-Verify a sign-up with the emailed code, on the same machine
+Verify a signup with the emailed code, on the same machine
 
 ```text
 blowhorn-axi auth verify [-h] [--signup-id SIGNUP_ID] [--code CODE]
@@ -562,7 +562,7 @@ blowhorn-axi auth verify [-h] [--signup-id SIGNUP_ID] [--code CODE]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--signup-id` | string |  | Id of a sign-up started on this computer. |
+| `--signup-id` | string |  | Id of a signup started on this computer. |
 | `--code` | string |  | The six-digit verification code from the email. |
 
 Examples:
@@ -581,7 +581,7 @@ Output: text.
 
 ## blowhorn-axi auth resend
 
-Email a new verification code for a sign-up started on this computer
+Email a new verification code for a signup started on this computer
 
 ```text
 blowhorn-axi auth resend [-h] [--signup-id SIGNUP_ID]
@@ -589,7 +589,7 @@ blowhorn-axi auth resend [-h] [--signup-id SIGNUP_ID]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--signup-id` | string |  | Id of a sign-up started on this computer. |
+| `--signup-id` | string |  | Id of a signup started on this computer. |
 
 Examples:
 
@@ -741,7 +741,7 @@ blowhorn-axi auth status [-h] [--offline] [--profile PROFILE] [--dry-run]
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--offline` | boolean | `false` | Check only whether a token and a saved plan are present; read no secret and make no request. |
+| `--offline` | boolean | `false` | Check only whether a token this program can read and a saved plan are kept; make no request. |
 | `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
 | `--dry-run` | boolean | `false` | Simulate execution without making changes |
 
@@ -1197,7 +1197,7 @@ Output: text.
 
 ## blowhorn-axi analytics
 
-Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X and Bluesky append a follower/following trend row to the profile's CSV history.
+Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account.
 
 ```text
 blowhorn-axi analytics [-h] [--lookback LOOKBACK] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run] {activities,activity,history,import-exports,operations,pages} ...
@@ -2143,7 +2143,7 @@ Output: text.
 
 ## blowhorn-axi diagnostics case-prepare
 
-Prepare one feedback point and bind it to the exact reviewed package checksum. Writes private retry state; sends nothing. Needs `--confirm`; without it nothing is written and blowhorn is not called, because the child has no `--dry-run`.
+Prepare one feedback point as a support case, with a reviewed package (`--file` and `--approve-sha256`) or without one. Writes private retry state; sends nothing. Needs `--confirm`; without it nothing is written and blowhorn is not called, because the child has no `--dry-run`.
 
 ```text
 blowhorn-axi diagnostics case-prepare [-h] [--file FILE] [--feedback-file FEEDBACK_FILE] [--state-file STATE_FILE] [--approve-sha256 APPROVE_SHA256] [--api-base API_BASE] [--confirm] [--dry-run]
@@ -2151,10 +2151,10 @@ blowhorn-axi diagnostics case-prepare [-h] [--file FILE] [--feedback-file FEEDBA
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
-| `--file` | string |  | Reviewed local support archive |
+| `--file` | string |  | Reviewed local support archive to attach; leave it out to send a case with no package |
 | `--feedback-file` | string |  | Reviewed JSON with one feedback point and reply preference |
 | `--state-file` | string |  | New private retry state file; never share it |
-| `--approve-sha256` | string |  | Exact SHA256 shown by bundle-preview |
+| `--approve-sha256` | string |  | Exact SHA256 shown by bundle-preview; required with `--file`, refused without it |
 | `--api-base` | string |  | Approved HTTPS Cloud origin, without a path |
 | `--confirm` | boolean | `false` | Write the private retry state; without it nothing is written |
 | `--dry-run` | boolean | `false` | Nothing is written and blowhorn is not called |
@@ -2177,7 +2177,7 @@ Output: text.
 
 ## blowhorn-axi diagnostics case-send
 
-Upload the approved support package and feedback to Cloud. Requires both preview checksums; preserves private state for safe retry. Needs `--confirm`; without it nothing is uploaded and blowhorn is not called, because the child has no `--dry-run`.
+Create the prepared support case in Cloud and upload its package, if it has one. Requires the request checksum, and the package checksum when there is a package; preserves private state for safe retry. Needs `--confirm`; without it nothing is uploaded and blowhorn is not called, because the child has no `--dry-run`.
 
 ```text
 blowhorn-axi diagnostics case-send [-h] [--state-file STATE_FILE] [--approve-sha256 APPROVE_SHA256] [--approve-feedback-sha256 APPROVE_FEEDBACK_SHA256] [--confirm] [--dry-run]
@@ -2186,7 +2186,7 @@ blowhorn-axi diagnostics case-send [-h] [--state-file STATE_FILE] [--approve-sha
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--state-file` | string |  | Private case retry state file |
-| `--approve-sha256` | string |  | Approved archive digest |
+| `--approve-sha256` | string |  | Approved archive digest; required when the case has a package, refused when it has none |
 | `--approve-feedback-sha256` | string |  | Exact request digest from case-prepare |
 | `--confirm` | boolean | `false` | Upload the approved package; without it nothing is sent |
 | `--dry-run` | boolean | `false` | Nothing is sent and blowhorn is not called |

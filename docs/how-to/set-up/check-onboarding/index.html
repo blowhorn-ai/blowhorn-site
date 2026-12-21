@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -870,15 +872,15 @@ the app. Setup reopens past the profile choice, not on it again.</li>
 </ul>
 <p><strong>No walk checks Create account.</strong> The welcome has one button, <strong>Continue in your
 browser</strong>, which opens the sign-in page for a new account too, so the walk that
-pressed Create account was removed. Nothing now takes the built app from the sign-up
+pressed Create account was removed. Nothing now takes the built app from the signup
 page to a signed-in account. These tests cover parts of it:</p>
 <ul>
 <li><code>desktop/tests/onboarding.test.ts</code>: the app recognizes <code class="code-short">blowhorn://signup</code>, and
-a sign-up runs <code>blowhorn auth login --signup</code> and opens only the page that
+a signup runs <code>blowhorn auth login --signup</code> and opens only the page that
 command names. The command is a fake.</li>
 <li><code>engine/rust/contract/cases/auth-login-dry-run-signup-json.json</code>: that command
-names the sign-up page (<code class="code-short">/registration</code>). It is a dry run, so it opens nothing.</li>
-<li><code>engine/rust/mock-cloud/tests/fixture_api_auth.rs</code>: the stand-in's own sign-up
+names the signup page (<code class="code-short">/registration</code>). It is a dry run, so it opens nothing.</li>
+<li><code>engine/rust/mock-cloud/tests/fixture_api_auth.rs</code>: the stand-in's own signup
 page waits for the email before it answers. It tests the stand-in, not the app.</li>
 </ul>
 <p>The walks also check three things that a real re-run once got wrong. The first two
@@ -930,7 +932,9 @@ stays closed, including on macOS.</p>
 and <code class="code-short">--password-store=basic</code>. A user-data directory outside that temp
 directory is refused. Every Chrome Blowhorn itself starts on that folder
 during the check, such as the extension's store page during setup, carries
-the same two switches, so macOS never shows &quot;Keychain Not Found&quot;.</p>
+the same two switches, so macOS never shows &quot;Keychain Not Found&quot;. That
+Chrome's crash database stays in the throwaway folder too, whether or not you
+watch the windows, rather than in your own Chrome's.</p>
 <p>The check also sets <code class="code-short">BLOWHORN_MUTE_AUDIO=1</code>, so the app and every Chrome it starts
 stay silent. On macOS it is quiet too (<code class="code-short">BLOWHORN_QUIET_WINDOWS=1</code>): the app's window
 stays invisible and never takes the focus, and the throwaway Google Chrome starts with
@@ -950,7 +954,7 @@ token in the throwaway home and does not write the login keychain.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/check-onboarding.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -25,18 +25,18 @@ says **Sign in** instead. It opens the same page.
 
 - **You sign up in your browser,** on Blowhorn's own page, never in the app.
 - **Google and GitHub work too:** they always run in your browser.
-- **Nothing to copy or paste:** when sign-up finishes, the page hands you
+- **Nothing to copy or paste:** when signup finishes, the page hands you
   back to the app and the step ticks off.
 - **Signing up with an email address adds a step:** Blowhorn sends you a
   verification email. After you follow its link, the browser goes straight
   back to the app and the step ticks off by itself. You do not need to
   switch back to the app or press anything there.
-  The app waits ten minutes for the browser, the same for a sign-up as for
+  The app waits ten minutes for the browser, the same for a signup as for
   a sign-in. If the wait runs out anyway, your account is kept: verify your
   email, then sign in. You do not need to create the account again.
 
 From the command line, `blowhorn auth login --signup` does the same thing
-and opens the sign-up page directly.
+and opens the signup page directly.
 
 
 ## Create an account from the command line

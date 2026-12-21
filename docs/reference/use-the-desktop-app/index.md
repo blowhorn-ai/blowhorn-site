@@ -36,7 +36,16 @@ console's main areas.
 Hover or focus a control, a rail item or a `?`, and a tip says what it is. A
 tip always sits on its own color, never the color of what it describes: a
 cream panel in the Light and Day themes, a darker warm grey in Dark and a
-slate in Night.
+slate in Night. Its words keep the contrast the accessibility guidelines ask
+for (WCAG AA) on that color in every theme.
+
+A tip that explains part of Blowhorn ends with a docs icon, a page with lines,
+that opens the part of these docs about it in your browser. When that part has
+a video, a play icon beside it plays the video in a window over the app; press
+Esc or click outside it to close the video. Move the pointer into the tip, or
+press Tab from what it describes, to reach the icons. A tip that only shows
+the full text of something shortened, such as a long name or an exact date,
+has no icons.
 
 ## The menu bar and the popover
 
@@ -66,7 +75,8 @@ From top to bottom, the popover shows:
   in Content's **Sent** tab.
 - **Duty:** the **This computer** and **Fleet** switches. Each name opens its
   screen.
-- **Open console**, and an update card when a new version is ready.
+- **Open console**. When a new version is ready, the same row shows it with
+  **Update** at its right end.
 
 A notice line appears under the header when something needs you, such as an
 outage. To stop everything, use the [Posture](#posture) screen or
@@ -104,7 +114,7 @@ order from that page. Without the extension, New order still opens, and any
 kind that needs the extension says so with **Install the extension** and **Try
 again**.
 
-When an update is ready, **Update** on the popover's update card installs it
+When an update is ready, **Update** at the bottom of the popover installs it
 and relaunches the app. See [Update Blowhorn](/docs/how-to/manage/update-blowhorn/).
 
 ## The console
@@ -146,8 +156,11 @@ keys to pick and press Return to run it.
   plus New activity (`⌘N`, or `Ctrl+N` on Windows).
 
 On Windows the console's menu bar (File, Edit, View, Window, Help) stays hidden
-until you tap Alt, and tap Alt again to hide it. Settings is in **File**,
-and `Ctrl+,` opens it from anywhere in the console.
+until you tap Alt. Tapping Alt shows it and opens **File**: the arrow keys move
+through its items, Enter chooses one and Esc closes the menu. Alt with a menu's
+first letter opens that menu (`Alt+E` for Edit, `Alt+V` for View, `Alt+W` for
+Window, `Alt+H` for Help). Tap Alt again to hide the bar. Settings is in
+**File**, and `Ctrl+,` opens it from anywhere in the console.
 
 Lists that update on their own, such as History, have no Refresh button.
 Activity reads again when you come back to the window.
@@ -197,8 +210,14 @@ as a short message when an edit goes through.
 ### The account button
 
 The account button under the switch shows your photo or initials, your name,
-and your organization and plan, for example "Acme · Free plan". It opens a menu
-with:
+and your organization and plan, for example "Acme · Free plan". It shows only
+while this computer is signed in, by the same test every screen that reads your
+account uses: a sign-in saved on this computer that Blowhorn cannot read, such as
+one another build of Blowhorn saved, counts as signed out, so the button is gone
+and those screens offer **Sign in**. When your sign-in expires or is revoked,
+the app sees it the next time it reads your account and checks your sign-in
+again: the button is gone and the app opens on **Welcome back**, with no click
+needed. It opens a menu with:
 
 - Your organization and plan, under your name and email. When you belong to
   more than one organization, this line is the **Switch organization** picker.
@@ -253,20 +272,33 @@ one-line summary, and you can press it to change it.
 2. **From the desk of.** Pick one or more profiles. Each profile sends its own
    copy to each platform, so two platforms from two profiles makes four posts.
 3. **The message.** Type the post, with a character count. Type `@` to tag
-   someone. **Who's who** then asks you to confirm each tag's handle on each
-   platform. LinkedIn can't carry tags yet, and YouTube takes none, so tags go
-   to both as plain text. Who's who opens every time you leave this step. Handles
-   your organization has already confirmed are filled in and marked *confirmed*;
-   the rest are guesses until you check them. **Looks right** remembers any
-   handle you added or changed, for everyone in your organization, even if you
-   never send the order. If Blowhorn can't read or save the answers, the order
-   still goes ahead and a line says so.
+   someone, and [Who's who](#whos-who) confirms each tag when you leave this step.
    A **Radio net** sketches a conversation between profiles, but cannot deploy yet.
+   From the keyboard, the arrow keys move between **Single dispatch** and
+   **Radio net**, Space or Return picks one, and focus stays on your pick.
 4. **Landing zone.** Drop or paste images or videos, or choose **LZ clear** for
    none.
-5. **When to march.** Choose **On my mark** to send now, or pick a date and
-   time. **Repeat it?** turns the order into a routine. See
-   [Schedule a job](/docs/how-to/schedule/schedule-a-job/).
+5. **When to march.** When the order goes out; see [When to march](#when-to-march).
+
+The **?** beside **Orders that fit** opens the **Field manual** on the order's
+left: each kind of order in plain words, and what it does on each platform you
+picked. The order moves over so both show whole. The **Manifest**, the summary
+on the order's right, tucks away while the manual is open if the window has no
+room for all three. Press Esc, or the **?** again, to close the manual.
+
+The manual always shows at its full width, so the **?** is offered only where
+the window has room for the whole manual beside the order: about 890 pixels
+wide in English, and wider in a language with longer words. Narrowing the
+window past that closes the manual and takes the **?** away until the window is
+wide enough again. There, the info button on each kind of order still says what
+that order does.
+
+The order keeps your place when you work from the keyboard. **Next** and
+**LZ clear** move you to the first control of the step they open, and
+**Lock it in** leaves you on **When to march**, so Tab carries on from there.
+Removing a file or a radio net reply moves you to the one after it, or to the
+control that adds another. Holding Return down on one of these buttons presses
+it once, never the control you land on.
 
 The buttons at the bottom:
 
@@ -283,6 +315,25 @@ The buttons at the bottom:
 - **Hold in reserve** saves the posts unapproved, so nothing goes out until
   someone approves them in Activity.
 - **Cancel** closes the order without saving.
+
+### Who's who
+
+Who's who asks you to confirm each tag's handle on each platform. It opens
+every time you leave **The message** with a tag in it. LinkedIn can't carry
+tags yet, and YouTube takes none, so tags go to both as plain text. Handles
+your organization has already confirmed are filled in and marked *confirmed*;
+the rest are guesses until you check them. **Looks right** remembers any
+handle you added or changed, for everyone in your organization, even if you
+never send the order. If Blowhorn can't read or save the answers, the order
+still goes ahead and a line says so.
+
+### When to march
+
+Choose **On my mark** to send now, or pick a date and time. **Repeat it?**
+turns the order into a routine. See
+[Schedule a job](/docs/how-to/schedule/schedule-a-job/).
+
+### The debrief
 
 After you deploy, the debrief lists each platform and when its posts go out.
 **Debrief** opens Performance on this order's posts. If a platform
@@ -516,8 +567,17 @@ Open Settings from the account menu, the menu-bar popover's gear, or press
 down the left. Changes save as you make them, so there is no Save button. Close
 it with the X or Esc and you are back where you were.
 
-- **General:** appearance, notifications, Major Blowhorn, sounds and usage
-  sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
+- **General:** appearance, language and voice, notifications, Major Blowhorn,
+  sounds and usage sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
+  **Language** is System, which follows your computer's language, English (US) or
+  English (UK). English (UK) spells words the British way (organisation, cancelled)
+  and writes dates day first; a computer set to English for Australia, New Zealand,
+  Ireland or India gets English (UK) under System. Dates, times and numbers across
+  the app are written in the language you pick, on your computer's 12- or 24-hour clock.
+  **Voice** picks Military or Plain words for the console, menus and popover.
+  The Blowhorn extension in Chrome follows the language and voice you pick here
+  once the app is running; before it hears from the app, the extension uses
+  Chrome's own language and Plain words.
 - **Connections:** your Google Drive connections: connect, check again, rename
   and disconnect. See [Connect Google Drive](/docs/how-to/set-up/connect-google-drive/).
 - **Background & updates:** startup, staying on duty after you quit, the
@@ -529,6 +589,24 @@ it with the X or Esc and you are back where you were.
 Settings edits the same `.blowhorn.yaml` file the command line reads. See
 [Settings and configuration](/docs/reference/configuration/).
 
+### Language and voice
+
+**Language** is English (United States) for now. **Voice** sets the app's
+wording: **Military** is Blowhorn's own voice ("In effect", "On hold"), and
+**Plain** drops the motif ("Active", "Paused"). The change shows at once.
+
+### Major Blowhorn
+
+Major Blowhorn and his cast guide you through setup and fill empty screens
+with a word of advice. Turn off his tips and reactions under **General**,
+**Notifications**.
+
+### Sounds
+
+Short sounds play for launches and new orders. Turn them off under
+**General**, **Notifications**, or pick the family they come from in
+**Sound genre**: bugle, pipes, drums or fanfare.
+
 ## Setup
 
 Setup is a checklist the app opens on when its engine is not ready. It checks
@@ -537,21 +615,32 @@ this computer is on duty. Each row reports ok, warn or off, with the fix that
 clears it. You can map Chrome profiles and register the background service
 right from this screen.
 
+Beside the checklist, switches set whether Blowhorn shows in the menu bar,
+starts there, opens at login, keeps this computer on duty after you quit, and
+dry fires by default. A switch something else holds off says why on the line
+under it, such as **Turn on Show in the menu bar first.**
+
 If you are setting up for the first time, the app opens guided setup instead.
 See [Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/).
 
 ## Debug area and support
 
-Something wrong? Send the team a diagnostics package from the app. No terminal needed.
+Something wrong, or a question? Write to the team from the app. No terminal needed. The Contact
+support dialog opens from any of these:
 
-1. Open the account menu, choose **Debug**, and find the **Support** card.
-2. Click **Send diagnostics to support**. The dialog walks four steps:
-   1. Build the package on this computer. Nothing is uploaded.
-   2. Review every included file.
-   3. Say what happened. Choose "No, send anonymously" or "Yes, respond to me" (asks for your email, name optional).
-   4. Check the frozen request and the archive checksum, then Send.
+- **Help > Contact support…** in the menu bar (the Help menu is new on macOS, and on Windows it sits beside About).
+- **Settings > General > Support**, the **Contact support** row.
+- The Debug area's **Support** card, from the account menu.
+- The **Contact support** buttons beside a failed store read, a stopped service or a fleet read error, which fill in a short report for you.
 
-Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who chose "Yes, respond to me", and we do not promise a response time. Anonymous cases are read but get no reply. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new package and a new case, keeping what you wrote.
+The dialog walks these steps:
+
+1. **Write.** Choose a reason (Report a problem, Share feedback, Ask about the product, Pricing or licensing, Get in touch) and write your message. The reply address starts as your account's email when you are signed in; clear it to send anonymously. **Attach diagnostics** starts on for Report a problem and off for every other reason, and your own choice outranks that default.
+2. **Build and review**, only while Attach diagnostics is on. Build the package on this computer, then look at every included file. Nothing is uploaded.
+3. **Confirm.** The dialog shows the exact request, the destination and, when a package is attached, its checksum. A request without diagnostics says so.
+4. **Send.** One button sends the case.
+
+Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who gave a reply address, and we do not promise a response time. Anonymous cases are read but get no reply. Going back from Confirm keeps your draft. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new case, keeping what you wrote.
 
 What the package holds, and the matching CLI flow: [Reviewed support packages](/docs/reference/support-packages/).
 
@@ -578,7 +667,7 @@ common links.
 | `blowhorn://view/setup` | Setup |
 | `blowhorn://view/diagnostics` or `blowhorn://view/debug` | The Debug area |
 | `blowhorn://debug/support` | The Debug area, at the Support card |
-| `blowhorn://debug/support/send` | The Support card with **Send diagnostics to support** open on its first step. Nothing is built or sent until you choose to. |
+| `blowhorn://debug/support/send` | The Support card with **Contact support** open on its first step. Nothing is built or sent until you choose to. |
 | `blowhorn://setup/chrome` | Setup, with the Chrome panel open |
 | `blowhorn://post/<id>`, `blowhorn://profile/<name>`, `blowhorn://activity/<id>`, `blowhorn://routine/<id>` | That item's details |
 | `blowhorn://new` | New order |

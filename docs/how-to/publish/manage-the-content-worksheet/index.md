@@ -130,7 +130,7 @@ Blowhorn**, and right-clicking a page, a link, an image or selected text
 offers **Save to Blowhorn** too. See
 [Use the Chrome extension](/docs/reference/use-the-chrome-extension/).
 
-To install it, open **Settings › Setup** (or **Activity › Upcoming → from browser**) and
+To install it, open **Settings › Setup** and choose **Bookmarklet** (or **Activity › Upcoming → from browser**) and
 drag the **Blowhorn: capture** link onto your Google Chrome bookmarks bar. The empty Activities
 list offers the same chip and copy button, so the bookmarklet is one drag away before the first
 capture. If you would rather paste, choose **copy code**, add a bookmark in Google Chrome named

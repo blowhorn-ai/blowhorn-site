@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -768,14 +770,26 @@
         <li><a href="#the-account-button">The account button</a></li>
       </ul>
     </li>
-    <li><a href="#new-order">New order</a></li>
+    <li><a href="#new-order">New order</a>
+      <ul>
+        <li><a href="#whos-who">Who's who</a></li>
+        <li><a href="#when-to-march">When to march</a></li>
+        <li><a href="#the-debrief">The debrief</a></li>
+      </ul>
+    </li>
     <li><a href="#activity">Activity</a></li>
     <li><a href="#profiles">Profiles</a></li>
     <li><a href="#home">Home</a></li>
     <li><a href="#performance">Performance</a></li>
     <li><a href="#this-computer">This computer</a></li>
     <li><a href="#posture">Posture</a></li>
-    <li><a href="#settings">Settings</a></li>
+    <li><a href="#settings">Settings</a>
+      <ul>
+        <li><a href="#language-and-voice">Language and voice</a></li>
+        <li><a href="#major-blowhorn">Major Blowhorn</a></li>
+        <li><a href="#sounds">Sounds</a></li>
+      </ul>
+    </li>
     <li><a href="#setup">Setup</a></li>
     <li><a href="#debug-area-and-support">Debug area and support</a></li>
     <li><a href="#links-into-the-app">Links into the app</a></li>
@@ -810,7 +824,15 @@ you, such as an outage.</li>
 <p>Hover or focus a control, a rail item or a <code class="code-short">?</code>, and a tip says what it is. A
 tip always sits on its own color, never the color of what it describes: a
 cream panel in the Light and Day themes, a darker warm grey in Dark and a
-slate in Night.</p>
+slate in Night. Its words keep the contrast the accessibility guidelines ask
+for (WCAG AA) on that color in every theme.</p>
+<p>A tip that explains part of Blowhorn ends with a docs icon, a page with lines,
+that opens the part of these docs about it in your browser. When that part has
+a video, a play icon beside it plays the video in a window over the app; press
+Esc or click outside it to close the video. Move the pointer into the tip, or
+press Tab from what it describes, to reach the icons. A tip that only shows
+the full text of something shortened, such as a long name or an exact date,
+has no icons.</p>
 <h2 id="the-menu-bar-and-the-popover">The menu bar and the popover</h2><p>The icon itself has its own page for each system:
 <a href="/docs/reference/menu-bar/">The menu bar icon</a> on macOS and
 <a href="/docs/reference/system-tray/">The system tray icon</a> on Windows. They say what a click and a
@@ -835,7 +857,8 @@ opens a post's proof link in Google Chrome, and <strong>N more ›</strong> open
 in Content's <strong>Sent</strong> tab.</li>
 <li><strong>Duty:</strong> the <strong>This computer</strong> and <strong>Fleet</strong> switches. Each name opens its
 screen.</li>
-<li><strong>Open console</strong>, and an update card when a new version is ready.</li>
+<li><strong>Open console</strong>. When a new version is ready, the same row shows it with
+<strong>Update</strong> at its right end.</li>
 </ul>
 <p>A notice line appears under the header when something needs you, such as an
 outage. To stop everything, use the <a href="/docs/reference/use-the-desktop-app/#posture">Posture</a> screen or
@@ -866,7 +889,7 @@ Chrome. An open post opens the engage sheet, and any other page starts a new
 order from that page. Without the extension, New order still opens, and any
 kind that needs the extension says so with <strong>Install the extension</strong> and <strong>Try
 again</strong>.</p>
-<p>When an update is ready, <strong>Update</strong> on the popover's update card installs it
+<p>When an update is ready, <strong>Update</strong> at the bottom of the popover installs it
 and relaunches the app. See <a href="/docs/how-to/manage/update-blowhorn/">Update Blowhorn</a>.</p>
 <h2 id="the-console">The console</h2><figure class="docs-figure">
   <a href="/assets/docs/desktop-app/console-home.webp"><img src="/assets/docs/desktop-app/console-home.webp" alt="The Blowhorn 3.0.28 console on Home in dark mode, with no Mac window frame: the rail on the left with Dashboard selected, Activity, Profiles, Performance and Posture, a duty switch and the account button; in the main area a note from Major Blowhorn and a Recent activity card; in the right column Your results, with the Fleet card below it, where the Studio laptop's On duty switch is lit and the two other computers are dimmed; the round plus button in the lower right." width="1400" height="1141" loading="lazy" decoding="async"></a>
@@ -900,8 +923,11 @@ Re-authenticate all profiles on Profiles.</li>
 plus New activity (<code class="code-short">⌘N</code>, or <code class="code-short">Ctrl+N</code> on Windows).</li>
 </ul>
 <p>On Windows the console's menu bar (File, Edit, View, Window, Help) stays hidden
-until you tap Alt, and tap Alt again to hide it. Settings is in <strong>File</strong>,
-and <code class="code-short">Ctrl+,</code> opens it from anywhere in the console.</p>
+until you tap Alt. Tapping Alt shows it and opens <strong>File</strong>: the arrow keys move
+through its items, Enter chooses one and Esc closes the menu. Alt with a menu's
+first letter opens that menu (<code class="code-short">Alt+E</code> for Edit, <code class="code-short">Alt+V</code> for View, <code class="code-short">Alt+W</code> for
+Window, <code class="code-short">Alt+H</code> for Help). Tap Alt again to hide the bar. Settings is in
+<strong>File</strong>, and <code class="code-short">Ctrl+,</code> opens it from anywhere in the console.</p>
 <p>Lists that update on their own, such as History, have no Refresh button.
 Activity reads again when you come back to the window.</p>
 <h3 id="the-duty-switch">The duty switch</h3><p>The switch at the bottom of the rail covers this computer only: <strong>On duty</strong> or
@@ -940,8 +966,14 @@ header stays quiet. <strong>Connect</strong>, <strong>Disconnect</strong>, <stro
 switch that cannot be saved says so under itself. &quot;Changes saved&quot; still appears
 as a short message when an edit goes through.</p>
 <h3 id="the-account-button">The account button</h3><p>The account button under the switch shows your photo or initials, your name,
-and your organization and plan, for example &quot;Acme · Free plan&quot;. It opens a menu
-with:</p>
+and your organization and plan, for example &quot;Acme · Free plan&quot;. It shows only
+while this computer is signed in, by the same test every screen that reads your
+account uses: a sign-in saved on this computer that Blowhorn cannot read, such as
+one another build of Blowhorn saved, counts as signed out, so the button is gone
+and those screens offer <strong>Sign in</strong>. When your sign-in expires or is revoked,
+the app sees it the next time it reads your account and checks your sign-in
+again: the button is gone and the app opens on <strong>Welcome back</strong>, with no click
+needed. It opens a menu with:</p>
 <ul>
 <li>Your organization and plan, under your name and email. When you belong to
 more than one organization, this line is the <strong>Switch organization</strong> picker.</li>
@@ -989,21 +1021,31 @@ your organization's permission. See
 <li><strong>From the desk of.</strong> Pick one or more profiles. Each profile sends its own
 copy to each platform, so two platforms from two profiles makes four posts.</li>
 <li><strong>The message.</strong> Type the post, with a character count. Type <code class="code-short">@</code> to tag
-someone. <strong>Who's who</strong> then asks you to confirm each tag's handle on each
-platform. LinkedIn can't carry tags yet, and YouTube takes none, so tags go
-to both as plain text. Who's who opens every time you leave this step. Handles
-your organization has already confirmed are filled in and marked <em>confirmed</em>;
-the rest are guesses until you check them. <strong>Looks right</strong> remembers any
-handle you added or changed, for everyone in your organization, even if you
-never send the order. If Blowhorn can't read or save the answers, the order
-still goes ahead and a line says so.
-A <strong>Radio net</strong> sketches a conversation between profiles, but cannot deploy yet.</li>
+someone, and <a href="/docs/reference/use-the-desktop-app/#whos-who">Who's who</a> confirms each tag when you leave this step.
+A <strong>Radio net</strong> sketches a conversation between profiles, but cannot deploy yet.
+From the keyboard, the arrow keys move between <strong>Single dispatch</strong> and
+<strong>Radio net</strong>, Space or Return picks one, and focus stays on your pick.</li>
 <li><strong>Landing zone.</strong> Drop or paste images or videos, or choose <strong>LZ clear</strong> for
 none.</li>
-<li><strong>When to march.</strong> Choose <strong>On my mark</strong> to send now, or pick a date and
-time. <strong>Repeat it?</strong> turns the order into a routine. See
-<a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a>.</li>
+<li><strong>When to march.</strong> When the order goes out; see <a href="/docs/reference/use-the-desktop-app/#when-to-march">When to march</a>.</li>
 </ol>
+<p>The <strong>?</strong> beside <strong>Orders that fit</strong> opens the <strong>Field manual</strong> on the order's
+left: each kind of order in plain words, and what it does on each platform you
+picked. The order moves over so both show whole. The <strong>Manifest</strong>, the summary
+on the order's right, tucks away while the manual is open if the window has no
+room for all three. Press Esc, or the <strong>?</strong> again, to close the manual.</p>
+<p>The manual always shows at its full width, so the <strong>?</strong> is offered only where
+the window has room for the whole manual beside the order: about 890 pixels
+wide in English, and wider in a language with longer words. Narrowing the
+window past that closes the manual and takes the <strong>?</strong> away until the window is
+wide enough again. There, the info button on each kind of order still says what
+that order does.</p>
+<p>The order keeps your place when you work from the keyboard. <strong>Next</strong> and
+<strong>LZ clear</strong> move you to the first control of the step they open, and
+<strong>Lock it in</strong> leaves you on <strong>When to march</strong>, so Tab carries on from there.
+Removing a file or a radio net reply moves you to the one after it, or to the
+control that adds another. Holding Return down on one of these buttons presses
+it once, never the control you land on.</p>
 <p>The buttons at the bottom:</p>
 <ul>
 <li><strong>Post now</strong> or <strong>Schedule</strong> adds one post per platform and profile to the
@@ -1020,7 +1062,18 @@ with &quot;Nothing was posted.&quot; Dry fire is for posts, not actions.</li>
 someone approves them in Activity.</li>
 <li><strong>Cancel</strong> closes the order without saving.</li>
 </ul>
-<p>After you deploy, the debrief lists each platform and when its posts go out.
+<h3 id="whos-who">Who's who</h3><p>Who's who asks you to confirm each tag's handle on each platform. It opens
+every time you leave <strong>The message</strong> with a tag in it. LinkedIn can't carry
+tags yet, and YouTube takes none, so tags go to both as plain text. Handles
+your organization has already confirmed are filled in and marked <em>confirmed</em>;
+the rest are guesses until you check them. <strong>Looks right</strong> remembers any
+handle you added or changed, for everyone in your organization, even if you
+never send the order. If Blowhorn can't read or save the answers, the order
+still goes ahead and a line says so.</p>
+<h3 id="when-to-march">When to march</h3><p>Choose <strong>On my mark</strong> to send now, or pick a date and time. <strong>Repeat it?</strong>
+turns the order into a routine. See
+<a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a>.</p>
+<h3 id="the-debrief">The debrief</h3><p>After you deploy, the debrief lists each platform and when its posts go out.
 <strong>Debrief</strong> opens Performance on this order's posts. If a platform
 refuses, the debrief lists each refusal with <strong>Re-engage</strong> to retry or
 <strong>Withdraw</strong> to drop it. What already went out is never sent twice.</p>
@@ -1224,8 +1277,17 @@ and <a href="/docs/reference/configuration/#which-choice-wins">Which choice wins
 down the left. Changes save as you make them, so there is no Save button. Close
 it with the X or Esc and you are back where you were.</p>
 <ul>
-<li><strong>General:</strong> appearance, notifications, Major Blowhorn, sounds and usage
-sharing. See <a href="/docs/how-to/settings/appearance/">Change how the app looks</a>.</li>
+<li><strong>General:</strong> appearance, language and voice, notifications, Major Blowhorn,
+sounds and usage sharing. See <a href="/docs/how-to/settings/appearance/">Change how the app looks</a>.
+<strong>Language</strong> is System, which follows your computer's language, English (US) or
+English (UK). English (UK) spells words the British way (organisation, cancelled)
+and writes dates day first; a computer set to English for Australia, New Zealand,
+Ireland or India gets English (UK) under System. Dates, times and numbers across
+the app are written in the language you pick, on your computer's 12- or 24-hour clock.
+<strong>Voice</strong> picks Military or Plain words for the console, menus and popover.
+The Blowhorn extension in Chrome follows the language and voice you pick here
+once the app is running; before it hears from the app, the extension uses
+Chrome's own language and Plain words.</li>
 <li><strong>Connections:</strong> your Google Drive connections: connect, check again, rename
 and disconnect. See <a href="/docs/how-to/set-up/connect-google-drive/">Connect Google Drive</a>.</li>
 <li><strong>Background &amp; updates:</strong> startup, staying on duty after you quit, the
@@ -1236,26 +1298,42 @@ update channel and uninstall.</li>
 </ul>
 <p>Settings edits the same <code class="code-short">.blowhorn.yaml</code> file the command line reads. See
 <a href="/docs/reference/configuration/">Settings and configuration</a>.</p>
+<h3 id="language-and-voice">Language and voice</h3><p><strong>Language</strong> is English (United States) for now. <strong>Voice</strong> sets the app's
+wording: <strong>Military</strong> is Blowhorn's own voice (&quot;In effect&quot;, &quot;On hold&quot;), and
+<strong>Plain</strong> drops the motif (&quot;Active&quot;, &quot;Paused&quot;). The change shows at once.</p>
+<h3 id="major-blowhorn">Major Blowhorn</h3><p>Major Blowhorn and his cast guide you through setup and fill empty screens
+with a word of advice. Turn off his tips and reactions under <strong>General</strong>,
+<strong>Notifications</strong>.</p>
+<h3 id="sounds">Sounds</h3><p>Short sounds play for launches and new orders. Turn them off under
+<strong>General</strong>, <strong>Notifications</strong>, or pick the family they come from in
+<strong>Sound genre</strong>: bugle, pipes, drums or fanfare.</p>
 <h2 id="setup">Setup</h2><p>Setup is a checklist the app opens on when its engine is not ready. It checks
 the engine, your organization connection, your Chrome profiles, and whether
 this computer is on duty. Each row reports ok, warn or off, with the fix that
 clears it. You can map Chrome profiles and register the background service
 right from this screen.</p>
+<p>Beside the checklist, switches set whether Blowhorn shows in the menu bar,
+starts there, opens at login, keeps this computer on duty after you quit, and
+dry fires by default. A switch something else holds off says why on the line
+under it, such as <strong>Turn on Show in the menu bar first.</strong></p>
 <p>If you are setting up for the first time, the app opens guided setup instead.
 See <a href="/docs/how-to/set-up/first-muster-setup/">Set up Blowhorn at first muster</a>.</p>
-<h2 id="debug-area-and-support">Debug area and support</h2><p>Something wrong? Send the team a diagnostics package from the app. No terminal needed.</p>
+<h2 id="debug-area-and-support">Debug area and support</h2><p>Something wrong, or a question? Write to the team from the app. No terminal needed. The Contact
+support dialog opens from any of these:</p>
+<ul>
+<li><strong>Help &gt; Contact support…</strong> in the menu bar (the Help menu is new on macOS, and on Windows it sits beside About).</li>
+<li><strong>Settings &gt; General &gt; Support</strong>, the <strong>Contact support</strong> row.</li>
+<li>The Debug area's <strong>Support</strong> card, from the account menu.</li>
+<li>The <strong>Contact support</strong> buttons beside a failed store read, a stopped service or a fleet read error, which fill in a short report for you.</li>
+</ul>
+<p>The dialog walks these steps:</p>
 <ol>
-<li>Open the account menu, choose <strong>Debug</strong>, and find the <strong>Support</strong> card.</li>
-<li>Click <strong>Send diagnostics to support</strong>. The dialog walks four steps:
-<ol>
-<li>Build the package on this computer. Nothing is uploaded.</li>
-<li>Review every included file.</li>
-<li>Say what happened. Choose &quot;No, send anonymously&quot; or &quot;Yes, respond to me&quot; (asks for your email, name optional).</li>
-<li>Check the frozen request and the archive checksum, then Send.</li>
+<li><strong>Write.</strong> Choose a reason (Report a problem, Share feedback, Ask about the product, Pricing or licensing, Get in touch) and write your message. The reply address starts as your account's email when you are signed in; clear it to send anonymously. <strong>Attach diagnostics</strong> starts on for Report a problem and off for every other reason, and your own choice outranks that default.</li>
+<li><strong>Build and review</strong>, only while Attach diagnostics is on. Build the package on this computer, then look at every included file. Nothing is uploaded.</li>
+<li><strong>Confirm.</strong> The dialog shows the exact request, the destination and, when a package is attached, its checksum. A request without diagnostics says so.</li>
+<li><strong>Send.</strong> One button sends the case.</li>
 </ol>
-</li>
-</ol>
-<p>Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who chose &quot;Yes, respond to me&quot;, and we do not promise a response time. Anonymous cases are read but get no reply. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new package and a new case, keeping what you wrote.</p>
+<p>Sending opens a support ticket with the team, and the dialog shows your case reference. Keep it if you write in. Replies go only to people who gave a reply address, and we do not promise a response time. Anonymous cases are read but get no reply. Going back from Confirm keeps your draft. A failed send keeps its state, so Try again resumes the same case without a duplicate. If support turns the case down, Try again cannot help, so the dialog offers Start over: a new case, keeping what you wrote.</p>
 <p>What the package holds, and the matching CLI flow: <a href="/docs/reference/support-packages/">Reviewed support packages</a>.</p>
 <h2 id="links-into-the-app">Links into the app</h2><p>The installed desktop app handles <code class="code-short">blowhorn://</code> links without the Chrome
 extension. On macOS the link can start the app or reach an open app. On Windows
@@ -1319,7 +1397,7 @@ common links.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>blowhorn://debug/support/send</code></span></td>
-      <td class="table-desc">The Support card with <strong>Send diagnostics to support</strong> open on its first step. Nothing is built or sent until you choose to.</td>
+      <td class="table-desc">The Support card with <strong>Contact support</strong> open on its first step. Nothing is built or sent until you choose to.</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">blowhorn://setup/chrome</code></span></td>
@@ -1363,7 +1441,7 @@ the item details, guided setup, sign in and create an account.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/use-the-desktop-app.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1409,14 +1487,26 @@ the item details, guided setup, sign in and create an account.</p>
         <li><a href="#the-account-button">The account button</a></li>
       </ul>
     </li>
-    <li><a href="#new-order">New order</a></li>
+    <li><a href="#new-order">New order</a>
+      <ul>
+        <li><a href="#whos-who">Who's who</a></li>
+        <li><a href="#when-to-march">When to march</a></li>
+        <li><a href="#the-debrief">The debrief</a></li>
+      </ul>
+    </li>
     <li><a href="#activity">Activity</a></li>
     <li><a href="#profiles">Profiles</a></li>
     <li><a href="#home">Home</a></li>
     <li><a href="#performance">Performance</a></li>
     <li><a href="#this-computer">This computer</a></li>
     <li><a href="#posture">Posture</a></li>
-    <li><a href="#settings">Settings</a></li>
+    <li><a href="#settings">Settings</a>
+      <ul>
+        <li><a href="#language-and-voice">Language and voice</a></li>
+        <li><a href="#major-blowhorn">Major Blowhorn</a></li>
+        <li><a href="#sounds">Sounds</a></li>
+      </ul>
+    </li>
     <li><a href="#setup">Setup</a></li>
     <li><a href="#debug-area-and-support">Debug area and support</a></li>
     <li><a href="#links-into-the-app">Links into the app</a></li>

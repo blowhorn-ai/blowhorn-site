@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -926,7 +928,11 @@ starts its own copy from those rows alone.</p>
 directory name and the display identity, then any mapping on this computer
 whose directory Chrome no longer lists, marked missing with the exact
 <code class="code-short">blowhorn chrome unmap</code> command that removes it; <code class="code-short">--json</code> carries those
-under <code class="code-short">stale_mappings</code>. Chrome does not have to be running. <code class="code-short">blowhorn chrome suggest</code> prints a proposed mapping for every
+under <code class="code-short">stale_mappings</code>. Chrome does not have to be running. The mappings
+belong to the Blowhorn account you are signed in to, so signed out it
+lists nothing: it says to sign in with <code class="code-short">blowhorn auth login</code> and exits 3,
+and <code>blowhorn chrome discover --local</code> lists this computer's Chrome
+profiles without a sign-in. <code class="code-short">blowhorn chrome suggest</code> prints a proposed mapping for every
 Blowhorn profile your account knows. <code>blowhorn chrome map &lt;profile&gt; &lt;directory&gt;</code> writes one mapping; it checks the directory exists in
 Chrome and refuses a name Chrome no longer has. <code>blowhorn chrome unmap &lt;profile&gt;</code> removes one mapping. A mapping is identity, never
 permission: it says where the run acts, not what it may do, and there
@@ -1230,8 +1236,18 @@ or as any other user signed in here, can drive that Chrome and read its
 cookies. So the route is off by default: <code class="code-short">start</code> and <code class="code-short">install-agent</code>
 refuse unless you pass <code class="code-short">--allow-other-users</code>, and print that warning
 when they run. Sign it in only to the accounts Blowhorn posts from. The
-desktop app does not offer it. The tree and every folder Blowhorn
-creates under <code class="code-short">~/.blowhorn</code> are owner-only (<code class="code-short">0700</code>).</p>
+desktop app does not offer it. The tree, every folder Blowhorn
+creates under <code class="code-short">~/.blowhorn</code> and <code class="code-short">~/.blowhorn</code> itself are owner-only
+(<code class="code-short">0700</code>): every Blowhorn run closes <code class="code-short">~/.blowhorn</code> again if something
+else left it open to other users.</p>
+<p>On a Mac this Chrome keeps its crash reports in the tree too
+(<code>~/.blowhorn/attach-chrome/Crashpad</code>), apart from your daily Chrome's
+in <code>~/Library/Application Support/Google/Chrome/Crashpad</code>. Chrome
+would otherwise share your daily Chrome's crash folder whatever tree
+it runs on, so <code class="code-short">start</code> and <code class="code-short">signin</code> name the tree's folder when they
+start it, and so do a command that asks it to open a window and a run
+that opens Chrome on it. Your own Chrome is never told where to keep
+its crash reports.</p>
 <p>A debugging port, and Playwright's <code class="code-short">--remote-debugging-pipe</code>, each make
 Chrome report <code class="code-short">navigator.webdriver</code> as <code class="code-short">true</code>. <code class="code-short">start</code> and launch mode
 both pass <code>--disable-blink-features=AutomationControlled</code> and
@@ -1257,11 +1273,11 @@ unsupported-flag infobar off.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code>start --allow-other-users</code></span></td>
-      <td class="table-desc">launches Chrome detached with <code>--remote-debugging-port=0 --remote-debugging-address=127.0.0.1 --disable-blink-features=AutomationControlled --test-type</code>, then prints the setup steps</td>
+      <td class="table-desc">launches Chrome detached with <code>--remote-debugging-port=0 --remote-debugging-address=127.0.0.1 --disable-blink-features=AutomationControlled --test-type</code>, no first window and no first-run pages (<code>--no-startup-window --no-first-run --no-default-browser-check</code>), then prints the setup steps</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">stop</code></span></td>
-      <td class="table-desc">DevTools <code class="code-short">Browser.close</code> (only when the recorded port is proven that Chrome's own loopback port), waits, then <code class="code-short">SIGTERM</code>; signals only a Chrome started on this tree, never <code class="code-short">SIGKILL</code>, and refuses a tree that is a real Chrome's own folder</td>
+      <td class="table-desc">DevTools <code class="code-short">Browser.close</code> (only when the recorded port is proven that Chrome's own loopback port), waits 10 s, then <code class="code-short">SIGTERM</code>; signals only a Chrome started on this tree, never <code class="code-short">SIGKILL</code>, and refuses a tree that is a real Chrome's own folder</td>
     </tr>
     <tr>
       <td><span class="table-key"><code>install-agent --allow-other-users</code></span></td>
@@ -1851,8 +1867,14 @@ extension works on YouTube only in a Chrome profile that allowed it
 window opens first on the extension's own page. Choose <strong>Allow YouTube</strong>,
 then <strong>Allow</strong> when Chrome asks, and the page goes on to YouTube for you to
 sign in. In a profile that already allowed it, the page goes straight on.
-<code class="code-short">url</code> in <code class="code-short">--json</code> is that extension page. A YouTube action in a profile that
-has not allowed it stops before it opens anything and names this command.</p>
+<code class="code-short">url</code> in <code class="code-short">--json</code> is that extension page. No YouTube run uses the
+permission today: a YouTube run goes through the Data API and opens no
+Chrome (<a href="/docs/reference/platforms/youtube/">YouTube</a>).</p>
+<p><code class="code-short">--sign-in instagram</code> turns Instagram on the same way: the window opens
+first on the extension's page, you choose <strong>Allow Instagram</strong>, then
+<strong>Allow</strong> when Chrome asks, and the page goes on to Instagram's sign-in
+page. The desktop app has no Turn on row for Instagram yet, so this
+command is how you turn it on.</p>
 <h2 id="blowhorn-chrome-create-profile"><code>blowhorn chrome create-profile</code></h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1896,20 +1918,25 @@ profile and when it has several profiles already. Profiles' <strong>Add a Google
 Chrome profile</strong> runs it too, with an optional label that becomes the new
 card's Blowhorn profile name when you turn that card on. The label lives
 in the app only: Chrome's own files are never written.</p>
-<p>After the window opens, it reads <code class="code-short">Local State</code> back until a short bounded
-wait (10 seconds) runs out, so the answer says whether Chrome listed the
+<p>After the window opens, it reads <code class="code-short">Local State</code> back until a bounded wait
+(30 seconds) runs out, so the answer says whether Chrome listed the
 profile (<code class="code-short">confirmed</code>): a missing directory after the wait is a named
-failure, not a silent spinner, though the window was opened. A <code class="code-short">Local State</code>
+failure, not a silent spinner, though the window was opened. Chrome writes
+<code class="code-short">Local State</code> about ten seconds after it makes a profile, so the answer for
+a new profile takes that long; a profile Chrome already listed is answered
+at once. A <code class="code-short">Local State</code>
 it cannot read at all - corrupt or unreadable - ends the wait at once
 instead of paying it out; a file that is only missing so far keeps waiting,
-the same as a readable file that does not list the profile yet. With
+the same as a readable file that does not list the profile yet, which is
+what a Chrome that has never run before writes first. With
 <code>--sign-in &lt;platform&gt;</code> the window opens on that platform's sign-in page
 instead of a new tab, so setup can guide the sign-in in that window, one
 platform at a time, without a mapping: the profile is not mapped yet at
 that point.</p>
-<p><code class="code-short">--sign-in youtube</code> opens first on the Blowhorn extension's page that
-turns YouTube on, as <code class="code-short">open-profile</code> does: choose <strong>Allow YouTube</strong>, then
-<strong>Allow</strong> when Chrome asks, and the page goes on to YouTube. A Chrome
+<p><code class="code-short">--sign-in youtube</code> and <code class="code-short">--sign-in instagram</code> open first on the Blowhorn
+extension's page that turns that site on, as <code class="code-short">open-profile</code> does: choose
+<strong>Allow YouTube</strong> or <strong>Allow Instagram</strong>, then <strong>Allow</strong> when Chrome asks,
+and the page goes on to the site. A Chrome
 profile Chrome has just made has no Blowhorn extension yet, so Chrome
 shows that page as blocked. Then add the extension there with
 <code>blowhorn chrome extension-enable --chrome-profile &quot;&lt;directory&gt;&quot;</code> and run
@@ -2081,9 +2108,8 @@ reads only &quot;Session found&quot;, never signed in. A sign-in whose cookie fi
 could not be read (<code class="code-short">session_unread</code>) reads &quot;Couldn't read the sign-in
 in Chrome.&quot;, never &quot;Not found yet&quot;, and one whose saved logins could not
 be read (<code class="code-short">saved_login_unread</code>) and that shows no sign-in reads &quot;Couldn't
-read the saved logins in Chrome.&quot;. The expiry is not yet stored
-in your Blowhorn account: persisting it on the session account is a
-follow-up that needs its storage change approved first.</p>
+read the saved logins in Chrome.&quot;. A survey that records keeps the
+expiry on the account in your Blowhorn account (below).</p>
 <p>For LinkedIn, X and Reddit the account is the browser sign-in, so
 discovery records it in your Blowhorn account. For each Chrome profile
 mapped on this computer, in use, whose identity still reads <code class="code-short">ok</code>, and
@@ -2095,6 +2121,11 @@ connection of that kind, <code class="code-short">connected</code>, with no cred
 to the profile, or reuses the one it already maps;</li>
 <li>a sign-in that ended marks that account <code class="code-short">disconnected</code>. Nothing is
 deleted or unmapped;</li>
+<li>the account keeps when the sign-in ends, as discovery read it from
+the login cookie (<code class="code-short">session_expires_at</code>), and drops it once the sign-in
+has ended. A survey that only brings that date up to date answers
+<code class="code-short">unchanged</code>. <code>blowhorn profile status --check-sessions</code> reads no
+cookie, so it leaves the date as it stands;</li>
 <li>an account the profile turned off (<code class="code-short">ignored</code>) is left as it is;</li>
 <li>a sign-in that could not be read (<code class="code-short">session_unread</code>) records nothing:
 the account stays as it was, <code class="code-short">connected</code> included.</li>
@@ -2146,13 +2177,15 @@ existing mapping, an existing profile named by <code class="code-short">profileI
 or, with <code class="code-short">&quot;create&quot;: true</code>, a new profile in your Blowhorn account representing
 the member <code class="code-short">userId</code> names, or nobody for a brand; <code class="code-short">email</code> and <code class="code-short">subject</code>
 are refused by name); store the attached platforms' credentials in
-your Blowhorn account (usernames; <code class="code-short">LI_CHROME_SESSION</code> / <code class="code-short">HN_CHROME_SESSION</code>
-naming the directory when <code class="code-short">session</code> is set; <code class="code-short">GH_TOKEN</code>; <code class="code-short">BLUESKY_HANDLE</code>
+your Blowhorn account (usernames; <code class="code-short">LI_CHROME_SESSION</code>, <code class="code-short">X_CHROME_SESSION</code>,
+<code class="code-short">RDDT_CHROME_SESSION</code> / <code class="code-short">HN_CHROME_SESSION</code> naming the directory when
+<code class="code-short">session</code> is set; <code class="code-short">GH_TOKEN</code>; <code class="code-short">BLUESKY_HANDLE</code>
 with <code class="code-short">BLUESKY_APP_PASSWORD</code>), never in a file on this computer; then write
 the mapping with <code class="code-short">chrome map</code>'s own checks; then record each attached
 platform's username as the profile's account there; then record the
-attached LinkedIn, X and Reddit sign-ins, as <code class="code-short">chrome discover</code> does, and,
-as there, nothing for a sign-in whose cookie file could not be read. Both
+attached LinkedIn, X and Reddit sign-ins, as <code class="code-short">chrome discover</code> does,
+with when each sign-in ends, and, as there, nothing for a sign-in whose
+cookie file could not be read. Both
 land in each result's <code class="code-short">accounts</code>. A LinkedIn sign-in with no saved
 username still becomes the account, and <code class="code-short">session</code> alone writes
 <code class="code-short">LI_CHROME_SESSION</code> with no <code class="code-short">LI_USERNAME</code>; any other username platform
@@ -2336,7 +2369,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -808,7 +810,8 @@ X posts and X sign-ins stop before anything is typed. Run those with
 your mapped Chrome directory as the profile inside it. No allow dialog ever,
 and it runs beside your open daily Chrome without contending for its lock.
 Each automation profile starts empty, so sign it in once with <code class="code-short">--headed</code>
-before a real run.</p>
+before a real run. On a Mac that Chrome also keeps its crash reports in the
+automation directory, never in your own Chrome's folder.</p>
 <p>The launched window is a normal window placed off to the side (2500,60),
 never minimized and never hidden, with the previous app re-activated so it
 takes no focus. A minimized or app-hidden window puts the page into
@@ -894,7 +897,9 @@ the sign-ins are saved. They carry over to the next step.</p>
 <code>--disable-blink-features=AutomationControlled</code> and <code class="code-short">--test-type</code> (the
 same pair launch mode passes, which keeps <code class="code-short">navigator.webdriver</code> false
 and the unsupported-flag infobar off), plus <code class="code-short">--no-startup-window</code>, so it
-starts with no window and never comes in front of what you are doing. To sign
+starts with no window and never comes in front of what you are doing, and
+<code>--no-first-run --no-default-browser-check</code>, so a profile you add to it
+opens straight to a new tab instead of Chrome's welcome page. To sign
 a profile in, click Chrome in the Dock to open its window. Then <code class="code-short">start</code>
 steps back: Blowhorn never drives
 that process directly, only tabs in it. Chrome picks the port and records it
@@ -1054,7 +1059,7 @@ argv, each job resolves its own driver.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 14, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/launch-mode.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

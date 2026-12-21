@@ -43,7 +43,7 @@ desktop you are using, which is why it opens with an edge showing beside yours. 
 - on another desktop (Space)
 
 When your Chrome window fills the screen there is no room for the edge, so leave a
-little space on the right of your window, or use **beside your tabs**.
+little space on the right of your window, or use **Beside your tabs**.
 
 The setting follows your account to every computer you use Blowhorn on, and a run
 reads it once when it starts.
@@ -52,7 +52,7 @@ reads it once when it starts.
 
 1. Open **Settings**, then **Setup**.
 2. On the **Chrome extension** card, under **Where Blowhorn works**, choose
-   **beside your tabs**, **in its own window, mostly behind yours**, or **split beside your tab**.
+   **Beside your tabs**, **In its own window, mostly behind yours**, or **Split beside your tab**.
 
 ## From the command line
 

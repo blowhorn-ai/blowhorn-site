@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -1123,7 +1125,7 @@
       <td><span class="table-key"><code class="code-short">--sign-in</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Open on this platform's sign-in page instead of a new tab, so the person signs in there first; the profile is not mapped yet, so no mapping is chosen. For youtube the window opens first on the Blowhorn extension's page that turns YouTube on (choose Allow YouTube); a new Chrome profile has no extension yet, so Chrome shows that page as blocked until you add the extension there. One of linkedin, x, reddit, hn, slack, bluesky, github, youtube</td>
+      <td class="table-desc">Open on this platform's sign-in page instead of a new tab, so the person signs in there first; the profile is not mapped yet, so no mapping is chosen. For youtube or instagram the window opens first on the Blowhorn extension's page that turns that site on (choose Allow YouTube or Allow Instagram); a new Chrome profile has no extension yet, so Chrome shows that page as blocked until you add the extension there. One of linkedin, x, reddit, hn, slack, bluesky, github, youtube, instagram</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--profile-directory</code></span></td>
@@ -1824,7 +1826,7 @@
       <td><span class="table-key"><code class="code-short">--sign-in</code></span></td>
       <td>string</td>
       <td></td>
-      <td class="table-desc">Open on this platform's sign-in page instead of a new tab, and choose the mapping by that platform, as a run would. For youtube the window opens first on the Blowhorn extension's page that turns YouTube on in that Chrome profile (choose Allow YouTube), then goes on to YouTube. One of linkedin, x, reddit, hn, slack, bluesky, github, youtube</td>
+      <td class="table-desc">Open on this platform's sign-in page instead of a new tab, and choose the mapping by that platform, as a run would. For youtube or instagram the window opens first on the Blowhorn extension's page that turns that site on in that Chrome profile (choose Allow YouTube or Allow Instagram), then goes on to the site. One of linkedin, x, reddit, hn, slack, bluesky, github, youtube, instagram</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">--json</code></span></td>
@@ -1872,7 +1874,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-chrome-profiles">blowhorn chrome profiles</h2><p>List every profile Chrome knows: its directory name (the identity a mapping uses), its display name, the signed-in Google account (blank when nobody is signed in), a marker on the profile Chrome used last, and the Blowhorn profile it is mapped to on this machine with whether that mapping's recorded name and account still match (<code class="code-short">ok</code> or <code class="code-short">drift</code>). The profile list is read from <code class="code-short">Local State</code> in the Chrome data directory, beside <code class="code-short">DevToolsActivePort</code>, and from no other file; the mapping is read from the store once; no browser opens.</p>
-<p>After the profiles Chrome lists, a mapping on this machine whose directory Chrome no longer lists is named as a stale mapping, with the profile and platforms it belongs to and the exact <code>blowhorn chrome unmap &lt;profile&gt; &quot;&lt;directory&gt;&quot;</code> command that removes it; nothing is removed silently. <code class="code-short">--json</code> emits the same list as JSON with a stable shape: one object per profile with directory, display_name, account, gaia_name, last_used, mapped_to (a Blowhorn profile name or null) and identity (<code class="code-short">ok</code>, <code class="code-short">drift</code> or null when unmapped), plus host and stale_mappings (each stale mapping with directory, display_name, account, mapped_to, mapped_platforms, identity <code class="code-short">missing</code> and unmap_command), for a script or the desktop app to read. When <code class="code-short">Local State</code> is missing or cannot be read the command says so in one line and exits 1; a store that cannot be reached is the named cause and exit 3.</p>
+<p>After the profiles Chrome lists, a mapping on this machine whose directory Chrome no longer lists is named as a stale mapping, with the profile and platforms it belongs to and the exact <code>blowhorn chrome unmap &lt;profile&gt; &quot;&lt;directory&gt;&quot;</code> command that removes it; nothing is removed silently. <code class="code-short">--json</code> emits the same list as JSON with a stable shape: one object per profile with directory, display_name, account, gaia_name, last_used, mapped_to (a Blowhorn profile name or null) and identity (<code class="code-short">ok</code>, <code class="code-short">drift</code> or null when unmapped), plus host and stale_mappings (each stale mapping with directory, display_name, account, mapped_to, mapped_platforms, identity <code class="code-short">missing</code> and unmap_command), for a script or the desktop app to read. When <code class="code-short">Local State</code> is missing or cannot be read the command says so in one line and exits 1; a store that cannot be reached is the named cause and exit 3. The mappings belong to the Blowhorn account you sign in to, so signed out it reads nothing, says to sign in with <code class="code-short">blowhorn auth login</code>, names <code>blowhorn chrome discover --local</code>, which lists this computer's Chrome profiles without a sign-in, and exits 3 (<code class="code-short">--json</code> keeps the signed-out code blowhorn-engine-1015).</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2321,7 +2323,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 16, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

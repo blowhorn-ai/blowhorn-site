@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -931,6 +933,10 @@ Chrome, and follower counts grant nothing.</p>
       <td><span class="table-key">YouTube</span></td>
       <td class="table-desc"><code class="code-short">YT_CHANNEL_URL</code>, the channel's address by ID (the <code class="code-short">YT_OAUTH_*</code> keys beside it for analytics and the experimental Data API write path)</td>
     </tr>
+    <tr>
+      <td><span class="table-key">Instagram</span></td>
+      <td class="table-desc"><code class="code-short">IG_USERNAME</code> for your signed-in Chrome, or <code class="code-short">IG_USER_ID</code> and <code class="code-short">IG_ACCESS_TOKEN</code> for a Business or Creator account through the Graph API</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -948,7 +954,11 @@ bsky.app sign-in in the profile's mapped Chrome profile (see below).
 YouTube Data API consent in your default browser and stores the refresh token it
 returns, with your own OAuth client, and <code class="code-short">--revoke</code> takes it back: revoked at
 Google, that profile's YouTube figures deleted and the token cleared
-(<a href="/docs/reference/platforms/youtube/#the-data-api-consent">YouTube</a>).</p>
+(<a href="/docs/reference/platforms/youtube/#the-data-api-consent">YouTube</a>).
+<code>blowhorn profile auth --platform instagram</code> exchanges the stored
+<code class="code-short">IG_ACCESS_TOKEN</code> for a new one that lasts about 60 days and stores it
+only once Instagram answers with it
+(<a href="/docs/how-to/set-up/platform-accounts/#refresh-the-instagram-access-token">Refresh the Instagram access token</a>).</p>
 <p>LinkedIn and Hacker News also accept a <strong>confirmed Chrome session</strong>
 instead of a password: <code class="code-short">LI_CHROME_SESSION</code> and <code class="code-short">HN_CHROME_SESSION</code> name
 the Chrome profile directory whose signed-in session the person
@@ -1021,7 +1031,7 @@ permission: it says where the run acts, not what it may do.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/profiles.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

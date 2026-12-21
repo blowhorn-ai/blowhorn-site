@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -776,6 +778,9 @@ stored sign-in in memory and keeps only who is signed in, whether the
 sign-in is good, when it ends, and whether it was made with your own
 password or an app password. The sign-in's tokens are never written,
 logged, shown, or sent to your account.</p>
+<p>Blowhorn's own Chrome trees and the background service's sockets live in <code class="code-short">~/.blowhorn</code>.
+That folder is yours alone: each Blowhorn run closes it to the other people who sign in
+to the same Mac, even when another tool made it open to them.</p>
 <p>Every password, token and app password a run signs in with is a credential in your
 account, never a file on your computer. Every action Blowhorn takes runs on one of your
 computers; Blowhorn never signs in or acts for you from a server.</p>
@@ -791,9 +796,8 @@ your own or your teammates', and run them as one. Every computer works from
 the same queue, and the computers coordinate through it, so the same post
 isn't sent from two of them, and your analytics cover every computer.</p>
 <p>Your account holds platform credentials too: GitHub tokens, Hacker News
-passwords, and Slack tokens and captured sessions. For profiles set up
-before October 2026, it also holds the LinkedIn, X, Reddit and Bluesky
-passwords copied in when those profiles moved to your account.</p>
+passwords, Slack tokens and captured sessions, and the LinkedIn, X, Reddit
+and Bluesky passwords and app passwords, for every profile.</p>
 <p>A Bluesky app password that Blowhorn makes for you can read and send direct messages as
 well as post; it is kept only in the profile's Bluesky credential, and turning Bluesky
 off does not delete it on Bluesky (delete it in bsky.app, Settings, Privacy and
@@ -841,7 +845,12 @@ email, and no post text.</p>
 <li>the failure (its surface, its cause name, its code, a redacted
 one-sentence message, and how many scheduler ticks it skipped)</li>
 <li>the schema contract versions this build speaks</li>
-<li>only while you are signed in, the installation id for your account</li>
+<li>a report id for your computer: a random id Blowhorn makes the first
+time it queues a report, used for failure reports only, so repeats from
+one computer can be counted together. It is never your account's id, the
+id your computer is registered under when you sign in, or a hardware id,
+and it is the same whichever account is signed in, or none. It is made
+only while failure reports are on, and left out when it cannot be kept</li>
 </ul>
 <p>It never carries a config file, a log, browser data, a platform account name, a profile
 name, a path, a token, or an email. Host names in the message are reduced to &quot;cloud&quot; or
@@ -891,7 +900,7 @@ every computer you use Blowhorn on follows it. To change it, see
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/your-data.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

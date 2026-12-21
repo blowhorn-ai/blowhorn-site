@@ -59,7 +59,7 @@ override the standing per-platform paces. `blowhorn config show --json`
 reports the effective pace for every platform and which setting supplied
 it.
 
-In the app, **by platform** on the Posture screen shows the same per-platform
+In the app, **By platform** on the Posture screen shows the same per-platform
 paces: pick a platform by its logo, then choose **fast**, **normal** or **slow**
 for it, or **default** to run at the pace for every platform again. A pace set
 as a number in the file shows as its own read-only segment (such as `1.5x`);
@@ -69,18 +69,20 @@ choosing any other pace replaces it. Each choice saves as you make it. While
 ## Cap a day's actions
 
 Every platform and action has a built-in daily ceiling, the safe limit. In
-**by platform** on the Posture screen each action is a standing slider with its
-safe limit marked and the track past it hatched as out of bounds. Slide a cap
+**By platform** on the Posture screen each action is a standing slider, named
+under it (**New activity**, **Reactions**, **Comments**, **Shares**,
+**Outreach** and **Accepts**, as the platform has them), with its **Safe limit**
+marked and the track past it hatched as out of bounds. Slide a cap
 down to set your own; the thumb stops at the safe limit, and a thumb left at the
 top means no cap of your own, so the ceiling applies. Double-click a slider, or
 choose **Reset to safe limits**, to put it back. A cap saves when you let go of
 the thumb. A cap of your own can only lower the ceiling, never raise it.
 
-YouTube is on that row of logos. Daily Caps offers only its new-activity
-slider. The list under the slider is Blowhorn's own per-activity ceilings,
-read from `platforms capabilities`, and the slider does not change that list.
-Comment, reaction and outreach sliders stay off that screen until each action
-is enforced on its own. There is no subscribe command yet. The counts and the
+YouTube is on that row of logos, with **New activity**, **Comments** and
+**Reactions** sliders. The list above the sliders is Blowhorn's own
+per-activity ceilings, read from `platforms capabilities`, and the sliders do
+not change that list. The outreach slider stays off for YouTube until a
+subscribe command exists to enforce it. The counts and the
 pages checked are on the
 [YouTube reference](/docs/reference/platforms/youtube/#per-profile-daily-ceilings).
 

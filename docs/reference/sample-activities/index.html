@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -759,7 +761,7 @@
   </ul>
 </div>
 </details><p>The sample activities are ready-made routines. <code>blowhorn schedule bootstrap</code>
-seeds an empty schedule with them, the desktop app's <strong>add sample routines</strong>
+seeds an empty schedule with them, the desktop app's <strong>Add sample routines</strong>
 dialog offers the same list, and setup's final step picks from it. The one
 list they all read is the schema-owned catalog
 <code>schemas/data/sample-activities.json</code>; this page renders it.</p>
@@ -770,9 +772,24 @@ A sample that acts as one profile names the first profile connected on its
 platform, considering profiles in name order and never naming a deleted
 profile; until one is connected, its profile is the <code class="code-short">&lt;profile&gt;</code> placeholder
 to fill in the same way.</p>
+<p>A sample that starts <strong>on</strong> does so only when you have a connected account it
+needs, the first thing its Needs column names. <code>blowhorn schedule bootstrap</code>
+seeds every sample, and one with no such account lands <strong>off</strong>, for you to
+turn on once the account is connected; the app's dialog holds such a sample
+back and says what to connect. Morning numbers runs for every profile, and
+that run collects X, YouTube and Bluesky alone, so it needs one of those
+three connected and setup's final step offers it under X and Bluesky.
+<code>blowhorn schedule bootstrap --dry-run</code> reads no accounts, so it lists every
+sample as the Starts column has it.</p>
 <p>The list holds 19 samples. Reddit numbers, GitHub numbers and a YouTube
 comment sample are not on it, because none of the three can be scheduled
 today; the YouTube numbers sample is.</p>
+<p>A numbers sample counts only what Blowhorn reads on its platform: your
+followers and following on X and on Bluesky, and your views, likes and
+comments on YouTube.
+Morning numbers runs as every profile, and a run for every profile leaves
+LinkedIn pages out, so collect those with a run for one profile: see
+<a href="/docs/how-to/measure/analytics/">Collect and read your analytics</a>.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -788,9 +805,9 @@ today; the YouTube numbers sample is.</p>
   <tbody>
     <tr>
       <td><span class="table-key">Morning numbers (<code class="code-short">morning-numbers</code>)</span></td>
-      <td class="table-desc">Counts your real likes, replies and follows across every connected account.</td>
+      <td class="table-desc">Counts your X and Bluesky followers and following, and your YouTube views, likes and comments, every morning.</td>
       <td>every day at 08:00</td>
-      <td>a connected account on any platform</td>
+      <td>X, YouTube, or Bluesky connected</td>
       <td>on</td>
     </tr>
     <tr>
@@ -844,7 +861,7 @@ today; the YouTube numbers sample is.</p>
     </tr>
     <tr>
       <td><span class="table-key">X numbers, weekly (<code class="code-short">x-numbers</code>)</span></td>
-      <td class="table-desc">Counts your X likes, replies and follows once a week.</td>
+      <td class="table-desc">Counts your X followers and following once a week.</td>
       <td>every Monday at 09:00</td>
       <td>X connected</td>
       <td>on</td>
@@ -865,7 +882,7 @@ today; the YouTube numbers sample is.</p>
     </tr>
     <tr>
       <td><span class="table-key">Bluesky numbers, weekly (<code class="code-short">bluesky-numbers</code>)</span></td>
-      <td class="table-desc">Counts your Bluesky likes, replies and follows once a week.</td>
+      <td class="table-desc">Counts your Bluesky followers and following once a week.</td>
       <td>every Monday at 09:15</td>
       <td>Bluesky connected</td>
       <td>on</td>
@@ -880,7 +897,7 @@ today; the YouTube numbers sample is.</p>
     <tr>
       <td><span class="table-key">Announce in Slack (<code class="code-short">announce-in-slack</code>)</span></td>
       <td class="table-desc">Posts your announcement to the Slack channel you name, each morning.</td>
-      <td>daily at 10:00</td>
+      <td>every day at 10:00</td>
       <td>Slack connected; the channel Blowhorn announces in</td>
       <td>off</td>
     </tr>
@@ -900,7 +917,7 @@ today; the YouTube numbers sample is.</p>
     </tr>
     <tr>
       <td><span class="table-key">Submit to Hacker News, held for approval (<code class="code-short">submit-to-hacker-news</code>)</span></td>
-      <td class="table-desc">Submits whatever is waiting in your Hacker News queue, once. A submission cannot be taken back.</td>
+      <td class="table-desc">Submits whatever is waiting in your Hacker News queue, once. A submission cannot be taken back, so this stays off until you turn it on.</td>
       <td>once at 09:30</td>
       <td>Hacker News connected</td>
       <td>off</td>
@@ -912,6 +929,13 @@ today; the YouTube numbers sample is.</p>
       <td>YouTube connected</td>
       <td>on</td>
     </tr>
+    <tr>
+      <td><span class="table-key">Connect with mentees (<code class="code-short">connect-with-mentees</code>)</span></td>
+      <td class="table-desc">Sends LinkedIn connection requests to the people on your mentee roster, up to ten a day.</td>
+      <td>every day at 15:00</td>
+      <td>LinkedIn connected; a roster of people to connect with</td>
+      <td>off</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -922,7 +946,7 @@ today; the YouTube numbers sample is.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 2, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/sample-activities.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

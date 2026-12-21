@@ -1,7 +1,7 @@
 # How scheduling works
 
 
-> Ten-minute passes, one shared queue across computers, leases, and the three pause scopes.
+> Passes that run when something is due, one shared queue across computers, leases, and the three pause scopes.
 
 
 

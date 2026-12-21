@@ -42,7 +42,8 @@ The run launches Blowhorn's own Chrome from its automation directory, with
 your mapped Chrome directory as the profile inside it. No allow dialog ever,
 and it runs beside your open daily Chrome without contending for its lock.
 Each automation profile starts empty, so sign it in once with `--headed`
-before a real run.
+before a real run. On a Mac that Chrome also keeps its crash reports in the
+automation directory, never in your own Chrome's folder.
 
 The launched window is a normal window placed off to the side (2500,60),
 never minimized and never hidden, with the previous app re-activated so it
@@ -118,7 +119,9 @@ blowhorn post --profile ada --chrome-launch cdp
 `--disable-blink-features=AutomationControlled` and `--test-type` (the
 same pair launch mode passes, which keeps `navigator.webdriver` false
 and the unsupported-flag infobar off), plus `--no-startup-window`, so it
-starts with no window and never comes in front of what you are doing. To sign
+starts with no window and never comes in front of what you are doing, and
+`--no-first-run --no-default-browser-check`, so a profile you add to it
+opens straight to a new tab instead of Chrome's welcome page. To sign
 a profile in, click Chrome in the Dock to open its window. Then `start`
 steps back: Blowhorn never drives
 that process directly, only tabs in it. Chrome picks the port and records it

@@ -56,6 +56,13 @@ profile's Google Chrome session, Bluesky through its handle and app password,
 GitHub through its `GH_TOKEN`
 ([Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/)).
 
+Before a live run follows anyone, Blowhorn
+[checks who is signed in](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts).
+A profile that check stops follows nobody, and the other profiles still
+run. In the summary table its status is a few words, such as
+`error: wrong account` or `error: account not confirmed`. The line above
+the summary gives the reason in full, once, and the run's record keeps it.
+
 ## Previewing a GitHub follow run
 
 `--dry-run` on GitHub is not a generic stop-before-the-browser gate: there

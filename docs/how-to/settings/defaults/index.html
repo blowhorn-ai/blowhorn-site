@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c25ce023fc68b2104add6f94c982de7f.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.6874d66992fe9a122d9cd17186e98723.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -505,6 +505,8 @@
     <a href="/docs/reference/cli/communities/" title="blowhorn communities" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicommunities"><span class="">communities</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconfig-li">
     <a href="/docs/reference/cli/config/" title="blowhorn config" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconfig"><span class="">config</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencecliconnect-li">
+    <a href="/docs/reference/cli/connect/" title="blowhorn connect" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencecliconnect"><span class="">connect</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclicontent-li">
     <a href="/docs/reference/cli/content/" title="blowhorn content" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceclicontent"><span class="">content</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceclidesktop-li">
@@ -842,24 +844,26 @@ while Slack and GitHub run at the normal pace.</p>
 override the standing per-platform paces. <code>blowhorn config show --json</code>
 reports the effective pace for every platform and which setting supplied
 it.</p>
-<p>In the app, <strong>by platform</strong> on the Posture screen shows the same per-platform
+<p>In the app, <strong>By platform</strong> on the Posture screen shows the same per-platform
 paces: pick a platform by its logo, then choose <strong>fast</strong>, <strong>normal</strong> or <strong>slow</strong>
 for it, or <strong>default</strong> to run at the pace for every platform again. A pace set
 as a number in the file shows as its own read-only segment (such as <code class="code-short">1.5x</code>);
 choosing any other pace replaces it. Each choice saves as you make it. While
 <code class="code-short">BLOWHORN_PACE</code> is set, the window says that pace is in effect on every platform.</p>
 <h2 id="cap-a-days-actions">Cap a day's actions</h2><p>Every platform and action has a built-in daily ceiling, the safe limit. In
-<strong>by platform</strong> on the Posture screen each action is a standing slider with its
-safe limit marked and the track past it hatched as out of bounds. Slide a cap
+<strong>By platform</strong> on the Posture screen each action is a standing slider, named
+under it (<strong>New activity</strong>, <strong>Reactions</strong>, <strong>Comments</strong>, <strong>Shares</strong>,
+<strong>Outreach</strong> and <strong>Accepts</strong>, as the platform has them), with its <strong>Safe limit</strong>
+marked and the track past it hatched as out of bounds. Slide a cap
 down to set your own; the thumb stops at the safe limit, and a thumb left at the
 top means no cap of your own, so the ceiling applies. Double-click a slider, or
 choose <strong>Reset to safe limits</strong>, to put it back. A cap saves when you let go of
 the thumb. A cap of your own can only lower the ceiling, never raise it.</p>
-<p>YouTube is on that row of logos. Daily Caps offers only its new-activity
-slider. The list under the slider is Blowhorn's own per-activity ceilings,
-read from <code class="code-short">platforms capabilities</code>, and the slider does not change that list.
-Comment, reaction and outreach sliders stay off that screen until each action
-is enforced on its own. There is no subscribe command yet. The counts and the
+<p>YouTube is on that row of logos, with <strong>New activity</strong>, <strong>Comments</strong> and
+<strong>Reactions</strong> sliders. The list above the sliders is Blowhorn's own
+per-activity ceilings, read from <code class="code-short">platforms capabilities</code>, and the sliders do
+not change that list. The outreach slider stays off for YouTube until a
+subscribe command exists to enforce it. The counts and the
 pages checked are on the
 <a href="/docs/reference/platforms/youtube/#per-profile-daily-ceilings">YouTube reference</a>.</p>
 <p>The same window draws how runs overlap under the rules in force, with one
@@ -943,7 +947,7 @@ judged by the date in the file name. Nothing else in the directory is pruned.</p
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/defaults.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
