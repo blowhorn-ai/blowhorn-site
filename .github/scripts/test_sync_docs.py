@@ -76,6 +76,36 @@ class SyncDocsTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result, site
 
+    def sync_routes(self, tree):
+        """Run the sync with --routes-data over a site copy that says "old"."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in tree.items():
+                path = root / "product" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            data = root / "routes.json"
+            data.write_text("old", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(root / "product"), str(root / "site-docs"),
+                 "--ref", "test-ref", "--routes-data", str(data)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return result, data.read_text(encoding="utf-8")
+
+    # Intent (the task that moved the site onto the routes registry): the docs
+    # sync carries the public projection into data/routes.json.
+    def test_routes_projection_is_carried(self):
+        projection = '{"platforms": []}\n'
+        _, carried = self.sync_routes(product({"reference/platforms/routes.json": projection}))
+        self.assertEqual(carried, projection)
+
+    def test_ref_without_a_projection_keeps_the_site_copy(self):
+        result, carried = self.sync_routes(product({"tutorials/a.md": PAGE.format(title="A", link="a.md")}))
+        self.assertEqual(carried, "old")
+        self.assertIn("routes.json is missing at test-ref", result.stdout + result.stderr)
+
     def test_copies_only_public_sections(self):
         _, site = self.assert_synced(product({
             "README.md": "---\ntitle: docs\n---\n# docs\n",

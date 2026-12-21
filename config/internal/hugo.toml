@@ -78,6 +78,11 @@ renderSegments = ["internal"]
     [[module.imports.mounts]]
       source = "marketing/strategy/finance/build"
       target = "assets/internal/finance/build"
+    # The routes registry: the feature index joins its platforms column
+    # through each route's feature id.
+    [[module.imports.mounts]]
+      source = "schemas/data/platform-capabilities.json"
+      target = "assets/internal/platform-capabilities.json"
     # Data for /internal/strategy/compare/ (CSV: Hugo's data/ does not take
     # CSV, so it mounts into assets and the shortcode unmarshals it).
     [[module.imports.mounts]]

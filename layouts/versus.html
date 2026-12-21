@@ -11,16 +11,16 @@
 {{ define "main" }}
     {{- $p := .Params -}}
     {{- /* The optional network_logos strip and the logos section name
-      platforms by id; each one's name and logo come from its
-      data/platforms/<id>.yaml (the platforms' own art under
+      platforms by id; each one's name and logo come from
+      registry.html (the platforms' own art under
       static/assets/platforms/, unmodified), so a new platform needs no
-      edit here. An id with no YAML fails the build. */ -}}
+      edit here. An unknown id fails the build. */ -}}
     {{- $platLogos := dict -}}
     {{- range $id := union ($p.network_logos | default slice) ($p.logos | default slice) -}}
-      {{- with index hugo.Data.platforms $id -}}
-        {{- $platLogos = merge $platLogos (dict $id (dict "src" .logo "alt" (replaceRE ` \(.*\)$` "" .name))) -}}
+      {{- with index (partialCached "registry.html" . "registry").byId $id -}}
+        {{- $platLogos = merge $platLogos (dict $id (dict "src" .logo "alt" .name)) -}}
       {{- else -}}
-        {{- errorf "versus: %s names platform %q, which has no data/platforms/%s.yaml" $.File.Path $id $id -}}
+        {{- errorf "versus: %s names platform %q, which is not in the registry" $.File.Path $id -}}
       {{- end -}}
     {{- end -}}
     <main id="main" class="page agent-page versus-page">

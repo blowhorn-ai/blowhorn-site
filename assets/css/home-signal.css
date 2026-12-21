@@ -911,8 +911,9 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
 .plat-action {
   display: inline-flex;
   align-items: center;
-  height: 38px;
-  padding: 0 16px;
+  min-height: 38px;
+  padding: 4px 16px;
+  line-height: 1.3;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -1056,7 +1057,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 /* The per-platform activity highlight (home/plat-highlight.html, #652):
    a colour-coded strip under the clip, one row per platform the film
    features, in film order. Each action chip is coloured by its action
-   group from data/actions.json, so the mix of colours on a row shows at a
+   group from the registry, so the mix of colours on a row shows at a
    glance what that platform supports. Colours are brand tokens only:
    broadcast is teal, rally is yellow, ranks is charcoal, recon is the
    teal tint; the legend names the four groups. With motion,
@@ -1072,8 +1073,8 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .plat-highlight-name { font: 600 14px/1.4 var(--font-sans); color: var(--ink); white-space: nowrap; }
 .plat-highlight-name a { color: inherit; text-decoration: none; }
 .plat-highlight-name a:hover { color: var(--link); }
-.plat-highlight-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.plat-chip { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-pill); font: 500 12px/1.6 var(--font-sans); white-space: nowrap; }
+.plat-highlight-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; }
+.plat-chip { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-pill); font: 500 12px/1.6 var(--font-sans); }
 .plat-chip-broadcast { background: var(--teal); color: var(--on-teal); }
 .plat-chip-rally { background: var(--yellow); color: var(--on-yellow); }
 .plat-chip-ranks { background: var(--charcoal); color: var(--white); }
@@ -1237,8 +1238,10 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .integration-actions a {
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  padding: 0 10px;
+  /* An action's name is a phrase: a long one wraps and the pill grows with it. */
+  min-height: 28px;
+  padding: 3px 10px;
+  line-height: 1.3;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   color: var(--ink);

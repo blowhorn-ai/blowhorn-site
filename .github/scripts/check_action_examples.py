@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fail if action examples, vocabulary, or YAML actions drift apart.
+"""Fail if the action examples do not match the registry (data/routes.json).
 
-Every supported action on every supported platform must have an
+Every shipped action on every shipped platform must have a
 data/action_examples.json entry (placeholders allowed). CLI commands marked
 available must name a subcommand whose CLI reference page matches, and each
 flag must belong to that subcommand's section (plus shared flags when the
-section says it takes them), not merely appear somewhere on the page.
+section says it takes them), not merely appear somewhere on the page. A command with
+no reference page may name a how-to page that shows it word for word.
 
 Usage: check_action_examples.py
 """
@@ -16,6 +17,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import registry_data
 
 ROOT = Path(__file__).resolve().parents[2]
 FLAG_RE = re.compile(r"--[a-z][a-z0-9-]*")
@@ -28,26 +31,12 @@ TITLE_RE = re.compile(r'^title:\s*"?blowhorn ([^"\n]+?)"?\s*$', re.M)
 EM_DASH = "\u2014"
 
 
-def yaml_action_ids(platform_id: str, root: Path = ROOT) -> list[str]:
-    path = root / "data" / "platforms" / f"{platform_id}.yaml"
-    if not path.is_file():
-        return []
-    return [
-        line.split("id:", 1)[1].strip()
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.startswith("  - id:")
-    ]
-
-
 def supported_pairs() -> list[tuple[str, str]]:
-    data = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-    pairs = []
-    for item in data["platforms"]:
-        if item["status"] != "supported":
-            continue
-        for action in yaml_action_ids(item["id"]):
-            pairs.append((item["id"], action))
-    return pairs
+    return [
+        (slug, action)
+        for slug in registry_data.shipped_platforms()
+        for action in registry_data.action_ids(slug)
+    ]
 
 
 def cli_page(cli_ref: str) -> Path:
@@ -132,6 +121,13 @@ def check_cli_available(platform: str, action: str, cli: dict) -> list[str]:
     if not words:
         problems.append(f"{label} CLI command has no subcommand")
         return problems
+    if ref.startswith("/docs/how-to/"):
+        # A command with no CLI reference page points at its how-to, which
+        # has to show the command as written.
+        page = ROOT / "content" / "en" / (ref.strip("/") + ".md")
+        if not page.is_file() or command not in page.read_text(encoding="utf-8"):
+            problems.append(f"{label} cliRef {ref} does not show {command!r}")
+        return problems
     page = cli_page(ref)
     slug = ref.strip("/").rsplit("/", 1)[-1]
     if words[0] != slug:
@@ -160,12 +156,7 @@ def check_cli_available(platform: str, action: str, cli: dict) -> list[str]:
 
 def main() -> int:
     problems: list[str] = []
-    vocab = json.loads((ROOT / "data/actions.json").read_text(encoding="utf-8"))
     examples = json.loads((ROOT / "data/action_examples.json").read_text(encoding="utf-8"))
-    vocab_ids = [a["id"] for a in vocab["actions"]]
-    vocab_set = set(vocab_ids)
-    if len(vocab_ids) != len(vocab_set):
-        problems.append("data/actions.json repeats an action id")
 
     order = examples.get("surfaces") or []
     if order != ["app", "cli", "rest", "mcp", "skill"]:
@@ -181,10 +172,6 @@ def main() -> int:
         if key in seen:
             problems.append(f"duplicate example for {key[0]} {key[1]}")
         seen.add(key)
-        if ex["action"] not in vocab_set:
-            problems.append(
-                f"example {key[0]} {key[1]} uses an action id not in data/actions.json"
-            )
         if key not in pair_set:
             problems.append(
                 f"example {key[0]} {key[1]} is not a supported platform action"
@@ -203,10 +190,6 @@ def main() -> int:
             )
 
     for platform, action in pairs:
-        if action not in vocab_set:
-            problems.append(
-                f"data/platforms/{platform}.yaml action {action} is not in data/actions.json"
-            )
         if (platform, action) not in seen:
             problems.append(
                 f"missing action_examples entry for {platform} {action}"

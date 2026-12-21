@@ -1,0 +1,75 @@
+{{- /* Every platform and action fact on the site, from data/routes.json: the
+  public projection of the product's routes registry, copied in by the docs
+  sync (.github/scripts/sync-docs.py). Never edit that file or keep a second
+  copy of a fact from it. data/integrations.json adds only what is the site's
+  own, keyed by the registry's platform slug: column order, logo and example
+  link. A registry platform without such a row fails the build, because a
+  page cannot draw it without a logo.
+  Usage: partialCached "registry.html" . "registry"
+  Returns dict:
+    platforms: in the site's order; id (the slug), name, logo, docs, reach,
+      viaLabel, status ("supported" or "coming-soon"), posts, category
+      ("chrome", "api" or "rally"), exampleLink, demoMeta, resolved (shipped
+      actions), planned (coming-soon actions), actions (shipped names),
+      actionIds, actionLinks.
+    byId: platforms by id.
+    groups: the action groups (id, name, summary).
+    actions: every action once, in group order (id, name, group, description,
+      slug).
+    vocab: actions by id. */ -}}
+{{- $reg := hugo.Data.routes -}}
+{{- if not $reg }}{{ errorf "registry: data/routes.json is missing; run make docs-sync" }}{{ end -}}
+{{- $bySlug := dict -}}
+{{- range $reg.platforms }}{{ $bySlug = merge $bySlug (dict .slug .) }}{{ end -}}
+{{- $platforms := slice -}}
+{{- $byId := dict -}}
+{{- range hugo.Data.integrations.platforms -}}
+  {{- $row := . -}}
+  {{- $p := index $bySlug $row.id -}}
+  {{- if not $p }}{{ errorf "registry: data/integrations.json platform %q is not in data/routes.json" $row.id }}{{ end -}}
+  {{- $shipped := slice -}}
+  {{- $planned := slice -}}
+  {{- $names := slice -}}
+  {{- $ids := slice -}}
+  {{- $links := slice -}}
+  {{- $posts := false -}}
+  {{- range $p.operations -}}
+    {{- $a := dict "id" .id "name" .name "group" .group "description" (.behavior | default .summary) "limits" (.limits | default "") "slug" (printf "action-%s" .id) -}}
+    {{- if eq .status "shipped" -}}
+      {{- $shipped = $shipped | append $a -}}
+      {{- $names = $names | append .name -}}
+      {{- $ids = $ids | append .id -}}
+      {{- $links = $links | append (dict "id" .id "name" .name "slug" $a.slug) -}}
+      {{- if eq .id "post" }}{{ $posts = true }}{{ end -}}
+    {{- else -}}
+      {{- $planned = $planned | append $a -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $status := cond (eq $p.availability "shipped") "supported" "coming-soon" -}}
+  {{- $browser := hasPrefix $p.reach "Browser" -}}
+  {{- $via := cond $browser "Your browser" (printf "%s API" $p.name) -}}
+  {{- $category := cond $browser "chrome" "api" -}}
+  {{- if and (eq $status "supported") (not $posts) }}{{ $category = "rally" }}{{ end -}}
+  {{- $meta := cond $browser "via your browser, as you" (printf "via the %s, as you" $via) -}}
+  {{- if ne $status "supported" }}{{ $via = "Coming soon" }}{{ end -}}
+  {{- $out := dict "id" $p.slug "name" $p.name "logo" $row.logo "docs" $p.docs "reach" $p.reach "viaLabel" $via "status" $status "posts" $posts "category" $category "exampleLink" $row.exampleLink "demoMeta" $meta "resolved" $shipped "planned" $planned "actions" $names "actionIds" $ids "actionLinks" $links -}}
+  {{- $platforms = $platforms | append $out -}}
+  {{- $byId = merge $byId (dict $p.slug $out) -}}
+{{- end -}}
+{{- range $slug, $p := $bySlug -}}
+  {{- if not (index $byId $slug) }}{{ errorf "registry: data/routes.json platform %q needs a row (logo) in data/integrations.json" $slug }}{{ end -}}
+{{- end -}}
+{{- $actions := slice -}}
+{{- $vocab := dict -}}
+{{- range $g := $reg.groups -}}
+  {{- range $p := $reg.platforms -}}
+    {{- range where $p.operations "group" $g.id -}}
+      {{- if not (index $vocab .id) -}}
+        {{- $a := dict "id" .id "name" .name "group" .group "description" .summary "slug" (printf "action-%s" .id) -}}
+        {{- $vocab = merge $vocab (dict .id $a) -}}
+        {{- $actions = $actions | append $a -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "platforms" $platforms "byId" $byId "groups" $reg.groups "actions" $actions "vocab" $vocab -}}

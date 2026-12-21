@@ -35,7 +35,9 @@ PAGES = {
         "plat-panel-category", "plat-panel-role", "plat-panel-constellation", "plat-panel-action",
         "action-post", "action-comment", "action-reply", "action-amplify",
         "action-react", "action-follow", "action-unfollow", "action-accept",
-        "action-withdraw", "action-find", "action-analytics",
+        "action-withdraw", "action-find", "action-analytics", "action-star",
+        "action-connect", "action-invite", "action-communities",
+        "action-source", "action-squatters",
     ],
     "integrations/actions/index.html": [
         "main", "matrix-title",
@@ -43,6 +45,8 @@ PAGES = {
         "action-post", "action-comment", "action-reply", "action-amplify",
         "action-react", "action-star", "action-follow", "action-unfollow",
         "action-accept", "action-withdraw", "action-find", "action-analytics",
+        "action-connect", "action-invite", "action-communities",
+        "action-source", "action-squatters",
     ],
     "download/index.html": [
         "main", "glyph-download", "download-title", "download-status",

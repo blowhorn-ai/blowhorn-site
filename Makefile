@@ -57,7 +57,6 @@ include .github/build/Makefile.show-help.mk
 #                      table, or a docs page carries a hand-written action list.
 #   check-action-matrix Production build, then fail if the site action matrix
 #                      (/integrations/actions/) or the docs all-actions table
-#                      drifts from data/actions.json plus data/platforms/, or
 #                      links to a dead page or anchor.
 #   check-platform-pages Production build, then fail if a platform page drifts
 #                      from data/platform_pages.json, leaks into the sitemap,
@@ -380,11 +379,10 @@ check-security-headers: site-build
 check-urls: site-build
 	python3 .github/scripts/check-site-contract.py $(BUILD_DIR)
 
-## Validate every data file that has a JSON Schema in schemas/ (data/hero.json, data/machines.json, data/home_ai.json, data/roles.json, data/use_cases.json, data/solutions.json, data/themes.json, data/integrations.json, data/hero_demo.json, data/actions.json, data/action_examples.json, data/tells.json, data/support.json, data/docs_events.json, data/activity_feed.examples.json, internal-worker/access.json).
+## Validate every data file that has a JSON Schema in schemas/ (data/hero.json, data/machines.json, data/home_ai.json, data/roles.json, data/use_cases.json, data/solutions.json, data/themes.json, data/integrations.json, data/hero_demo.json, data/action_examples.json, data/tells.json, data/support.json, data/docs_events.json, data/activity_feed.examples.json, internal-worker/access.json).
 ## Role, use-case and solution schemas $ref shared line/text/card types; ajv -r loads that file.
 ## data/docs_events.json $refs the docs event payload types in schemas/defs/docs-event.schema.json (ajv -r).
-## check_action_examples.py also requires every supported YAML action to have an example.
-## check_action_matrix.py --source checks action groups, matrix exceptions and platform order.
+## check_action_examples.py also requires every shipped registry action to have an example.
 check-schemas:
 	npx --no-install ajv-cli validate --strict=false -s schemas/hero.schema.json -d data/hero.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/machines.schema.json -d data/machines.json
@@ -397,7 +395,6 @@ check-schemas:
 	npx --no-install ajv-cli validate --strict=false -s schemas/integrations.schema.json -d data/integrations.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/hero_demo.schema.json -d data/hero_demo.json
 	npx --no-install ajv-cli validate --strict=false -r schemas/event_feed_page.schema.json -s schemas/activity_feed.examples.schema.json -d data/activity_feed.examples.json
-	npx --no-install ajv-cli validate --strict=false -s schemas/actions.schema.json -d data/actions.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/app_links.schema.json -d data/app_links.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/action_examples.schema.json -d data/action_examples.json
 	npx --no-install ajv-cli validate --strict=false -s schemas/tells.schema.json -d data/tells.json
@@ -412,7 +409,6 @@ check-schemas:
 	npx --no-install ajv-cli validate --strict=false --spec=draft2020 -s schemas/signup_email.schema.json -r schemas/defs/confirmation-email.schema.json -d signup-worker/email.config.json
 	python3 .github/scripts/check_action_examples.py
 	python3 .github/scripts/check_bookmarklet.py
-	python3 .github/scripts/check_action_matrix.py --source
 	python3 .github/scripts/check_platform_pages.py --source
 
 ## Production build, then fail if / is not the home-page theme (themes.json default plus _index.md front matter), the Reveille preview lost today's look, or a theme-specific content file appeared outside content/en/home-reveille.md.
@@ -423,7 +419,7 @@ check-theme: site-build
 check-platform-docs: site-build
 	python3 .github/scripts/check_platform_docs.py $(BUILD_DIR)
 
-## Production build, then fail if the action matrix page or the docs all-actions table drifts from data/actions.json and data/platforms/, links to a dead page or anchor, or loses its links from / and /integrations/.
+## Production build, then fail if a link in the action matrix page or the docs all-actions table is dead.
 check-action-matrix: site-build
 	python3 .github/scripts/check_action_matrix.py $(BUILD_DIR)
 
@@ -687,10 +683,10 @@ build-dmg-log:
 	@python3 .github/scripts/encrypted-log/fetch_log.py --kind build-dmg --name "$(JOB)" --run "$(RUN)" \
 		--key "$(or $(KEY),$(CI_LOG_KEY))" $(if $(ATTEMPT),--attempt "$(ATTEMPT)")
 
-## Sync the user docs from a blowhorn checkout at $(SOURCE_DIR) into $(DOCS_DIR): make docs-sync REF=<tag|branch|sha> (see docs/deploy.md).
+## Sync the user docs and the routes registry projection (data/routes.json) from a blowhorn checkout at $(SOURCE_DIR) into $(DOCS_DIR): make docs-sync REF=<tag|branch|sha> (see docs/deploy.md).
 docs-sync:
 	@test -n "$(REF)" || (echo "usage: make docs-sync REF=<tag|branch|sha of blowhorn> [SOURCE_DIR=path/to/checkout]"; exit 1)
-	python3 .github/scripts/sync-docs.py "$(SOURCE_DIR)" "$(DOCS_DIR)" --ref "$(REF)"
+	python3 .github/scripts/sync-docs.py "$(SOURCE_DIR)" "$(DOCS_DIR)" --ref "$(REF)" --routes-data data/routes.json
 
 ## Regenerate the CLI reference pages in the $(SOURCE_DIR) checkout from its schema and parser (what sync-docs.yml runs before the sync; needs the product's pinned Rust toolchain, or typer and PyYAML for an older ref).
 docs-cli-reference:

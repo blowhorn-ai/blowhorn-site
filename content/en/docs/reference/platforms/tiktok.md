@@ -5,8 +5,14 @@ description: "What Blowhorn can do on TikTok, and how each action behaves there.
 weight: 243
 ---
 
-Blowhorn works on TikTok in your own signed-in Google Chrome,
-and this page lists what it can do there.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+TikTok is coming soon. Blowhorn does not run there yet, so what follows is what is planned.
+
+- **Planned reach:** Browser, through the extension.
+- **Planned:** publish a post.
+
+<!-- END generated opening -->
 
 <!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 

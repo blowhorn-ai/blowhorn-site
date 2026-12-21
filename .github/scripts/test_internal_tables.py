@@ -69,6 +69,16 @@ PRODUCT = {
         '<tr class="off"><td>Filtered out</td></tr></tbody></table></div></section>',
     ),
     "internal/features/hugo/features/_index.md": page("Features", "{{< internal-features >}}"),
+    "schemas/data/platform-capabilities.json": json.dumps(
+        {
+            "platform_labels": {"linkedin": "LinkedIn"},
+            "routes": {
+                "platforms": {
+                    "linkedin": {"post": [{"route": "extension", "status": "shipped", "feature": "publishing-one"}]}
+                }
+            },
+        }
+    ),
     "internal/features/features.yaml": "videos: []\nfamilies:\n"
     + "".join(
         f"  - id: {id}\n    name: {name}\n    summary: What it covers.\n    features:\n"

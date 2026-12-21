@@ -1,17 +1,16 @@
 {{- /* Platform views on /integrations/: the interactive map (by type, by
   role, constellation, by action), moved here from the home page so the home
   page stays light. Driven by data/integrations.json treatments; behaviour in
-  assets/js/home-signal.js (bindPlatforms on [data-platforms]). Supported
-  name/logo/actions come from hugo.Data.platforms plus data/actions.json.
+  assets/js/home-signal.js (bindPlatforms on [data-platforms]). Platform
+  names, logos and actions come from the registry (registry.html).
   By role: every role in data/roles.json, in weight order, highlights its own
   platforms list; an id that is not a platform here fails the build. */ -}}
 {{- $data := hugo.Data.integrations -}}
 {{- $roles := sort hugo.Data.roles.roles "weight" -}}
 {{- $counts := partial "platform-counts.html" . -}}
-{{- $rows := slice -}}
-{{- range $data.platforms }}{{ $rows = $rows | append (partial "integration-row.html" .) }}{{ end -}}
-{{- $byId := dict -}}
-{{- range $rows }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
+{{- $reg := partialCached "registry.html" . "registry" -}}
+{{- $rows := $reg.platforms -}}
+{{- $byId := $reg.byId -}}
 {{- range $roles }}{{ $slug := .slug }}{{ range .platforms }}{{ if not (index $byId .) }}{{ errorf "data/roles.json role %q lists platform %q, which is not in data/integrations.json platforms" $slug . }}{{ end }}{{ end }}{{ end -}}
       <section id="platform-views" class="section platforms-signal platform-views" aria-labelledby="platform-views-title" data-platforms>
         <div class="section-head">

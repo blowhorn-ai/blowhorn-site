@@ -1,9 +1,8 @@
 {{- /* Action matrix at /integrations/actions/: every action by every
   platform, at a glance. Rows, columns and cells come from
-  layouts/_partials/action-matrix.html (data/actions.json plus
-  data/platforms/<id>.yaml via data/integrations.json); copy from
+  layouts/_partials/action-matrix.html (the registry, data/routes.json); copy from
   data/integrations.json matrix. Status by exception: a supported cell is a
-  plain dot, a cell the platform lacks is empty; labels from
+  plain dot, a planned one a hollow ring, a cell the platform lacks is empty; labels from
   matrix.exceptions are accessible names and tooltips only. Theme tokens
   only, so Reveille and Signal both apply. Without JS each dot keeps a title
   tooltip; with assets/js/action-matrix.js one shared tooltip follows hover
@@ -53,12 +52,14 @@
                   </tr>
                   {{- range .actions }}
                   <tr class="matrix-row" id="action-{{ .id }}" data-matrix-action="{{ .id }}">
-                    <th scope="row" class="matrix-action" title="{{ .description }}">{{ .name }}</th>
+                    <th scope="row" class="matrix-action" title="{{ .description }}">{{ if eq .id "comment" }}<span id="action-reply"></span>{{ end }}{{ .name }}</th>
                     {{- range .cells }}
                     <td class="matrix-cell is-{{ .status }}" data-matrix-cell="{{ .action }}:{{ .platform }}" data-status="{{ .status }}">
                       {{- if .href -}}
                       {{- $tip := printf "%s on %s" .actionName .platformName -}}
                       <a href="{{ .href | relURL }}" title="{{ $tip }}: {{ .note }}" data-tip-title="{{ $tip }}" data-tip="{{ .note }}">{{ partial "action-matrix-mark.html" .status }}<span class="visually-hidden">{{ $tip }}</span></a>
+                      {{- else if eq .status "soon" -}}
+                      <span title="{{ .actionName }} on {{ .platformName }}: {{ .statusLabel }}">{{ partial "action-matrix-mark.html" .status }}<span class="visually-hidden">{{ .statusLabel }}</span></span>
                       {{- else -}}
                       <span class="visually-hidden">{{ .statusLabel }}</span>
                       {{- end -}}
@@ -71,6 +72,7 @@
               </table>
             </section>
           </div>
+          <p class="matrix-legend caption muted">{{ partial "action-matrix-mark.html" "soon" }} {{ index $mx.labels "soon" }}</p>
           <div class="matrix-tip" role="tooltip" id="matrix-tip" hidden><p class="matrix-tip-title"></p><p class="matrix-tip-body"></p></div>
         </div>
 

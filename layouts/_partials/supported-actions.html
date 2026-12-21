@@ -1,23 +1,16 @@
-{{- /* Supported actions for one platform, from data/platforms/<key>.yaml
-  plus data/actions.json. The platform docs page (shortcode supported-actions)
-  and the agent pages both render through this partial, so the two can't
-  drift. Table columns: action, what it does, limits/notes. Each action
-  name links to its usage section (#action-<id>) rendered below the table,
-  so there is no separate Example column. A listed action is supported, so
-  rows carry no Supported label or check; a platform with no actions
-  listed yet shows one plain row with no icon and no status label.
-  Platforms with no YAML still get this table, empty of actions.
+{{- /* Supported actions for one platform, from the registry (registry.html).
+  The platform docs page renders through this partial. Table columns: action,
+  what it does, limits/notes. Each action name links to its usage section
+  (#action-<id>) rendered below the table, so there is no separate Example
+  column. A listed action is supported, so rows carry no Supported label or
+  check. A coming-soon platform lists its planned actions, each marked Coming
+  soon, with no link or example.
   Usage: partial "supported-actions.html" (dict "key" "linkedin") */ -}}
 {{- $key := .key -}}
 {{- if not $key }}{{ errorf "supported-actions: set key" }}{{ end -}}
-{{- $d := index hugo.Data.platforms $key -}}
-{{- $row := false -}}
-{{- range hugo.Data.integrations.platforms -}}
-  {{- if eq .id $key }}{{ $row = . }}{{ end -}}
-{{- end -}}
-{{- if not $row }}{{ errorf "supported-actions: %q is not in data/integrations.json platforms" $key }}{{ end -}}
-{{- $actions := slice -}}
-{{- if $d }}{{ with $d.actions }}{{ $actions = . }}{{ end }}{{ end -}}
+{{- $p := index (partialCached "registry.html" . "registry").byId $key -}}
+{{- if not $p }}{{ errorf "supported-actions: %q is not a registry platform" $key }}{{ end -}}
+{{- $actions := $p.resolved -}}
 <section class="supported-actions-wrap" tabindex="0" aria-label="Supported actions" data-supported-actions="{{ $key }}">
 <table class="supported-actions">
   <thead>
@@ -29,8 +22,7 @@
   </thead>
   <tbody>
   {{- if $actions }}
-    {{- range $actions }}
-      {{- $a := partial "action-resolve.html" . -}}
+    {{- range $a := $actions }}
       <tr>
         <th scope="row"><a href="#{{ $a.slug }}">{{ $a.name }}</a></th>
         <td data-label="What it does">{{ $a.description }}</td>
@@ -38,11 +30,13 @@
       </tr>
     {{- end }}
   {{- else }}
+    {{- range $p.planned }}
     <tr>
-      <th scope="row">None listed</th>
-      <td data-label="What it does">Blowhorn lists no actions for this platform.</td>
-      <td data-label="Limits / notes">None</td>
+      <th scope="row">{{ .name }}</th>
+      <td data-label="What it does">{{ .description }}</td>
+      <td data-label="Limits / notes">Coming soon</td>
     </tr>
+    {{- end }}
   {{- end }}
   </tbody>
 </table>
@@ -50,8 +44,7 @@
 {{- if $actions }}
 <h2 id="examples">Examples</h2>
 {{- range $actions }}
-  {{- $a := partial "action-resolve.html" . -}}
-  {{ partial "action-examples.html" (dict "platform" $key "action" $a.id) }}
+  {{ partial "action-examples.html" (dict "platform" $key "action" .id) }}
 {{- end -}}
 {{- end -}}
 {{- /**/ -}}

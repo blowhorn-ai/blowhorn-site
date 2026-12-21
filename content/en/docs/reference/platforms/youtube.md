@@ -5,29 +5,28 @@ description: "What Blowhorn can do on YouTube, and how each action behaves there
 weight: 241
 ---
 
-Blowhorn works on YouTube in your own signed-in Google Chrome, through the
-extension. The extension reaches YouTube only once you allow it, one Chrome
-profile at a time. To grant that permission and sign in to your channel in
-the desktop app, open **Profiles**, open the profile, go to its **Browser**
-tab, pick the Google Chrome profile that runs YouTube for it, and choose
-**Turn on YouTube**. The guided setup's list of Google Chrome profiles has
-the same button once Blowhorn is added to that profile. From Terminal:
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
 
-```bash
-blowhorn chrome open-profile <profile> --sign-in youtube
-```
+Blowhorn works on YouTube.
 
-Either way, a Blowhorn page opens in that Chrome profile: choose **Allow
-YouTube**, then **Allow** when Chrome asks, then sign in to YouTube on the
-page it goes on to. Until the permission is granted, a YouTube run is
-refused with nothing sent.
+- **Reach:** Data API, with your own consent.
+- **Signs in with:** Google consent (YouTube Data API) (`YT_CHANNEL_URL`, `YT_OAUTH_REFRESH_TOKEN`, `YT_OAUTH_SCOPES`, `YT_OAUTH_CLIENT_ID`, `YT_OAUTH_CLIENT_SECRET`), kept in your Blowhorn account.
 
-The button is on one Google Chrome profile only: the one a YouTube run of
-that profile uses, which is the Chrome profile mapped for YouTube, else the
-profile's only one, else its default. When a profile has several Chrome
-profiles and none of those picks one, or the one they pick is no longer
-in Google Chrome (a deleted Chrome profile), no Chrome profile has the
-button.
+<!-- END generated opening -->
+
+The desktop app still offers **Turn on YouTube** on a profile's **Browser**
+tab (and in the guided setup's list of Google Chrome profiles, once
+Blowhorn is added to that profile), and `blowhorn chrome open-profile
+<profile> --sign-in youtube` still opens a Blowhorn page in that Chrome profile where you choose **Allow
+YouTube**, then **Allow** when Chrome asks, then sign in to YouTube. That
+lets the extension reach YouTube in that Chrome profile. No YouTube run of
+this version uses that permission, so a run works without it.
+
+The button is on one Google Chrome profile only: the Chrome profile mapped
+for YouTube, else the profile's only one, else its default. When a profile
+has several Chrome profiles and none of those picks one, or the one they
+pick is no longer in Google Chrome (a deleted Chrome profile), no Chrome
+profile has the button.
 
 Each says so in plain words ("Choose which Chrome profile to use for
 YouTube", or "The Chrome profile this person used for YouTube is no longer in
@@ -42,9 +41,11 @@ another account since it was linked, that Chrome profile reads "This Chrome
 profile changed since it was linked." and offers **Confirm** instead of the
 button. The desktop app never asks you to run a command.
 
-A profile can post to YouTube once it has `YT_CHANNEL_URL` in its credential,
-set to the channel's address by ID (`https://www.youtube.com/channel/UC...`,
-shown at youtube.com/account_advanced). In the desktop app it is the
+A profile's YouTube activities are eligible once it has `YT_CHANNEL_URL` in
+its credential, set to the channel's address by ID
+(`https://www.youtube.com/channel/UC...`, shown at
+youtube.com/account_advanced). A real run also needs the
+[Data API consent](#the-data-api-consent). In the desktop app it is the
 **Channel address** field on the same **YouTube** row of the profile's
 **Browser** tab. Once it is set, the profile's **Accounts** tab lists YouTube
 by its channel ID, with **Channel set** (nothing checks a YouTube sign-in
@@ -63,70 +64,48 @@ and the field shows why until you replace it.
 
 ## Live checks
 
-Uploads through YouTube Studio, in signed-in Google Chrome, are the
-supported path and the default. One hand-supervised private Studio upload
-has already been run (2026-11-19): the upload page, the hidden
-file input, overwriting the title Studio fills from the file name, three
-presses of Next, and choosing Private so the final button reads Save.
-Unlisted and Public, the Checks page, the made-for-kids radio, and the
-rest of the dialog selectors have not been live-clicked; they are
-modeled.
-
-Uploads through the YouTube Data API are experimental and have not been
-live-verified. Giving the Data API consent switches uploads, comments,
-replies and likes onto that path; there is no fallback to Studio.
-Without the consent, uploads use Studio. Analytics, comments, replies
-and likes through the Data API have not had a live check either.
+No YouTube path of this version has had a live check. Uploads, comments,
+replies and likes through the Data API are experimental and have not been
+live-verified, and neither have analytics, the consent, its refresh or its
+revocation. A failure on the Data API never falls back to Google Chrome.
 
 Worked examples for each activity are in
 [Post to YouTube](/docs/how-to/publish/post-to-youtube/).
 
 ## What Blowhorn does on YouTube
 
-- **Uploads a video** with `blowhorn post --platform youtube`. Set the
-  activity's `Video URL`, `Title` and `Message Text` (the description).
-  Blowhorn walks YouTube Studio's upload dialog: Details, Video elements,
-  Checks and Visibility. It answers "made for kids" with No, and stops if
-  Studio Checks reports a problem, with nothing published.
-
-  The channel is checked when the upload page shows, once Details opens, and
-  again just before the final click; a mismatch stops the activity with
-  nothing published.
-
-  Visibility is chosen explicitly and verified before that
-  click: Blowhorn selects the row's setting, reads it back, and clicks
-  only when the final button reads Save (private or unlisted) or Publish
-  (public). If the button does not match, the click is refused. Nothing
-  is read after a successful click, so the activity is recorded as
-  *clicked, outcome not read*: check the upload in YouTube Studio.
-  Studio's walk does not set a custom thumbnail. When the activity also
-  has an `Image URL`, the report says a custom thumbnail is not yet in
-  the Studio walk. Set it in YouTube Studio.
+- **Uploads a video** with `blowhorn post --platform youtube`, through the
+  Data API, when the profile has the [Data API consent](#the-data-api-consent).
+  Set the activity's `Video URL`, `Title` and `Message Text` (the
+  description). The upload is resumable, under your own OAuth client; see
+  [Data API uploads](#data-api-uploads). Without the consent, a real run
+  is refused, and a dry run checks the upload, then says the real run
+  refuses it and counts it as failed
+  ([What a real run refuses](#what-a-real-run-refuses)).
 - **Visibility** is the activity's `Visibility` setting: `private` (the
-  default), `unlisted` or `public`. Any other value is refused. Through
-  the Data API, the visibility is read back from YouTube's answer after
-  the upload and a different one is reported, not undone; see the Data
-  API upload below.
+  default), `unlisted` or `public`. Any other value is refused. The
+  visibility is sent with the upload, read back from YouTube's answer, and
+  a different one is reported, not undone.
 
   **Short** set to `yes` marks a Short; the video must be 3 minutes or less
   and vertical or square (not wider than it is tall). That length and shape
   are measured only once the file is on disk, so a plan-only `--dry-run`
-  (which opens no browser) does not catch a Short that is too long or too
-  wide. A live run, or a Google Chrome dry fire that downloads the file,
-  refuses it before Studio's dialog proceeds (or, on the Data API path,
-  before any byte is sent). See [YouTube
+  does not catch a Short that is too long or too wide. A real run refuses
+  it once the file is downloaded, before any byte is sent. See [YouTube
   settings](/docs/reference/content-queue/#youtube-settings).
-- **Comments, replies and likes.** `Comment on` set to a video address is a
-  comment, and set to a comment's address (its `&lc=` link) is a reply.
-  `Amplify` set to a video address with no `Message Text` is a like.
-  A comment or reply with an `@name` in it is refused before anything is
-  typed. A reply to a reply is refused. If the Like button already reads
-  as pressed, Blowhorn leaves it alone and records the like as done.
-  That differs from Facebook, where an already-reacted post is left
-  unclicked and is not recorded as done.
-- **Posts on the Posts tab.** `Community` set to `yes` makes the activity a
-  post on your channel's Posts tab instead of an upload. Posts run only in
-  signed-in Chrome; there is no Data API call for them. A title, a video,
+- **Comments, replies and likes**, through the Data API, when the profile
+  has the consent. `Comment on` set to a video address is a comment, and
+  set to a comment's address (its `&lc=` link) is a reply. `Amplify` set
+  to a video address with no `Message Text` is a like. A comment or reply
+  with an `@name` in it is refused before anything is sent. A reply to a
+  reply is refused. Without the consent, a real run is refused, and a dry
+  run checks each comment, reply or like, then says the real run refuses
+  it and counts it as failed.
+- **Previews posts on the Posts tab.** `Community` set to `yes` makes the
+  activity a post on your channel's Posts tab instead of an upload. A real
+  run is refused, because the Data API has no call for a Posts-tab post;
+  a dry run checks the post, then says the real run refuses it and counts
+  it as failed. A title, a video,
   `Comment on`, `Amplify` or an `@` tag on a post row is refused by name.
   YouTube states no text length, so none is checked. At most one image
   (`Image URL`) may be attached. That image is the post's picture. It is
@@ -145,18 +124,39 @@ Worked examples for each activity are in
   is in [How long YouTube figures are
   kept](#how-long-youtube-figures-are-kept).
 
-  With that consent in place, uploads, comments, replies and likes go
-  through the Data API too, instead of Google Chrome; uploads on that
-  path are experimental and have not been live-verified. A failure on
-  one path never falls back to the other. Studio remains the supported
-  default for uploads when the profile has no Data API consent.
+## What a real run refuses
+
+Before a real `blowhorn post` run, scheduled or started by you, downloads
+a video or sends anything, it reads every pending YouTube activity of every profile in the run. The first
+one that needs the signed-in YouTube page refuses the whole run: it exits 1,
+prints nothing on standard output, and sends nothing, for any activity or
+profile.
+
+| The pending activity | What the run prints on standard error |
+|---|---|
+| An upload, from a profile without the Data API consent | `blowhorn: post cannot run this: a real YouTube upload without a consent, which Studio's upload dialog makes` |
+| A comment, reply or like, from a profile without the consent | `blowhorn: post cannot run this: a real YouTube comment, reply or like without a consent, which the watch page makes` |
+| A Posts-tab post, with or without the consent | `blowhorn: post cannot run this: a real YouTube post on the Posts tab, which the signed-in page makes` |
+
+A dry fire of one unsaved YouTube order (`post --dry-run --payload-stdin`,
+and **Dry fire** in the desktop app's New order) is refused too, with or
+without the consent: `post cannot run this: a dry fire on a platform whose
+walk is not modelled (YouTube's upload dialog)`. A plan-only `--dry-run`
+of the saved queue is not refused: it checks each row, then prints, for
+each row a real run refuses, the line it refuses it with and what to do,
+and counts that row as failed. For an upload without the consent:
+
+```text
+YouTube: a real run refuses this row, and the whole run with it, before anything is sent: a real YouTube upload without a consent, which Studio's upload dialog makes. Give the profile the YouTube Data API consent first: blowhorn profile auth --platform youtube --profile your-profile
+```
 
 ## The Data API consent
 
 Analytics, and uploads, comments, replies and likes through the Data API,
 read the profile's own OAuth consent from its YouTube credential.
-Uploads through the Data API are experimental and not live-verified;
-Studio is the supported default when this consent is not given:
+Without it, analytics skips the profile and a real upload, comment, reply
+or like is refused. Uploads through the Data API are experimental and not
+live-verified:
 
 | Key | What it holds |
 |---|---|
@@ -234,15 +234,18 @@ purge stays organization-wide.
 
 ## What Blowhorn does not do on YouTube
 
-- **A scheduled run never comments, replies, likes or posts on the Posts
-  tab.** YouTube treats automated engagement as spam, so those activities
-  wait for a run you start yourself.
-- **No sign-in for you.** You sign in to YouTube by hand. A sign-in page, a
-  verification step, a captcha, or YouTube sending the tab off its own site
-  (where Blowhorn cannot read the address) stops YouTube for that profile.
+- **No Google Chrome.** A YouTube run never opens YouTube Studio, the
+  Posts tab or a watch page, so it makes no Studio upload and no Posts-tab
+  post, and it never falls back to Chrome when the Data API fails.
+- **A scheduled run never comments, replies or likes.** YouTube treats
+  automated engagement as spam, so with the consent those activities wait
+  for a run you start yourself. Without the consent, the scheduled run is
+  refused whole, as [What a real run refuses](#what-a-real-run-refuses)
+  says.
 - **No cards or end screens** on an upload, and no likes on comments.
-- **One channel per profile**: the one `YT_CHANNEL_URL` names. If Studio
-  shows another channel, the activity stops with nothing published.
+- **One channel per profile**: the one `YT_CHANNEL_URL` names. If the
+  consent was given for another channel, the upload is refused with
+  nothing sent.
 
 Every profile has daily ceilings of its own on YouTube: 3 uploads, 2
 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5 subscribes a
@@ -254,14 +257,12 @@ rows against those ceilings for the rest of the same run, so it holds
 what the real run would; it does not stamp the activity, so the count
 does not carry into tomorrow.
 
-Without a Data API consent, a [dry fire](/docs/reference/post/) walks Studio's upload
-dialog up to the final button and stops there. Studio keeps the upload as
-private once the file is attached, so delete it in YouTube Studio
-afterward. With a consent, a dry fire goes through the Data API and only
-prints the plan: nothing is sent and no draft is left. A dry run does not
-spend the Data API project's unit budget, because nothing is sent.
+A dry run does not spend the Data API project's unit budget, because
+nothing is sent.
 
-Through the Data API, an upload is experimental and has not been
+## Data API uploads
+
+An upload through the Data API is experimental and has not been
 live-verified. It is a resumable upload under your own OAuth client. The file
 is sent in chunks (8 MiB by default, in 256 KiB units). A dropped connection
 is resumed on the next run of the same row (same file, channel and metadata)
@@ -348,38 +349,46 @@ The engine can also edit a video's title, description or visibility, delete
 a video, and add a video to a playlist through the Data API. Blowhorn does
 not yet expose a command or a queue action for those calls.
 
-Subscribe outreach can open a channel address and click Subscribe once,
-never on a button that already reads Subscribed, and never on the
-profile's own channel. It has no command yet (it belongs beside `follow`).
-A scheduled run would hold it.
+Blowhorn does not subscribe to channels: no command or queue action
+sends a subscribe.
 
-## When a Studio walk stops after the file is attached
+## Held activities in the run summary
 
-As soon as the file input takes the video, Studio saves the upload as
-private, including during a dry fire through Chrome. If the Google Chrome session is lost
-after that, or the walk stops on Checks or a channel mismatch, the row
-fails and the report tells you the draft is still in YouTube Studio.
-If attaching the file itself fails after the browser may have sent it,
-the report says Studio may have saved a draft; check YouTube Studio.
+A held activity is not sent and stays pending for a later run. The run
+prints why under the activity, `Holding Activity N for a later run
+(<reason>).`, and the POST SUMMARY's Status column counts the held
+activities by the same reason, for example `1 held (daily cap), 2 held
+(rate limit)`.
 
-When the attach itself succeeded, Blowhorn also records the leftover
-draft for that row on this computer (owner-only, next to the Data API
-upload sessions, and not in your Blowhorn account). A later Studio post
-of the same row is held and the file is not attached again. The run
-summary for that hold says "held (Studio draft to resolve)". A hold for
-a daily cap still says "held (daily cap)".
+| Status reads | What held the activity |
+|---|---|
+| `held (daily cap)` | A per-profile daily ceiling below, or your own `defaults.caps.youtube` cap. |
+| `held (API quota)` | The Data API project's quota is spent (`quotaExceeded`), or the run reached the units set in `BLOWHORN_YOUTUBE_API_DAILY_UNITS`. |
+| `held (rate limit)` | YouTube answered too many requests too quickly (`rateLimitExceeded`, `userRateLimitExceeded` or HTTP 429). |
+| `held (upload limit)` | The channel reached the number of videos YouTube lets it upload (`uploadLimitExceeded`), or the run started the uploads set in `BLOWHORN_YOUTUBE_API_DAILY_UPLOADS`. |
+| `held (upload to resume)` | A Data API upload stopped after six failures in a row with no progress (`BLOWHORN_YOUTUBE_UPLOAD_MAX_ATTEMPTS`). Its session is kept, and the next run of the same row resumes it. |
+| `held (needs a run you start)` | A scheduled run reached a comment, reply or like, which runs only in a run you start yourself. |
 
-The one sentence names the draft's title, when it was attached, and the video
-id or Studio address when the walk read one, and it tells you to delete or
-finish the draft in YouTube Studio, then run `blowhorn post
---resolve-studio-draft` for the row. That command clears the record for the
-pending YouTube uploads the post would run. It does not open Chrome, attach a
-file, or mark the activity done. The next post attaches again.
+A quota, rate-limit or upload-limit answer halts the Data API for the
+rest of the run. Every later Data API activity in that run is held for
+the same reason as the first.
 
-A Studio post that clicks the final button clears the
-record too. A Data API upload of the row leaves the record where it is
-and still resumes its own session. A plan-only `--dry-run` does not
-download the file, so it cannot see the record.
+## Studio draft records from an earlier version
+
+An earlier version of Blowhorn uploaded through YouTube Studio in Google
+Chrome. When a Studio walk stopped after the file was attached, Studio kept
+the upload as a private draft, and Blowhorn recorded that draft for the row
+on this computer (owner-only, next to the Data API upload sessions, and not
+in your Blowhorn account). This version makes no Studio upload, so it
+records no draft and holds no activity for one.
+
+`blowhorn post --resolve-studio-draft` still clears such a record, once you
+have deleted or finished the draft in YouTube Studio. It clears the record
+for each pending YouTube upload the post would run. It does not open
+Chrome, upload a file, or mark the activity done. A Data API upload of the
+row leaves the record where it is and still resumes its own session. A
+plan-only `--dry-run` does not download the file, so it cannot see the
+record.
 
 ## Per-profile daily ceilings
 
@@ -463,6 +472,6 @@ The limits Blowhorn knows for YouTube.
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column and setting each platform reads.
 - [Chrome](/docs/reference/chrome/) - `chrome open-profile` and the extension.
-- [Set up your platform accounts](/docs/how-to/set-up/platform-accounts/#youtube) - the sign-in and the Data API consent, step by step.
+- [Set up your platform accounts](/docs/how-to/set-up/platform-accounts/#youtube) - the channel ID and the Data API consent, step by step.
 - [Why Blowhorn uses your own browser](/docs/explanation/your-own-chrome/) - browser versus API.
 - [You're in control](/docs/explanation/youre-in-control/) - every safety control in one place.

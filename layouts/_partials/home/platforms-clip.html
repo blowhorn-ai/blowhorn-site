@@ -10,17 +10,14 @@
   clip: one colour-coded row per platform the film features, in film order,
   synced to the clip by platforms-clip.js. Called with the clip. */ -}}
 {{- $clip := . -}}
-{{- /* Platforms the film features, in film order: data/integrations.json
-  order, only those with a data/platforms/<id>.yaml. The figcaption names
-  the fewest and most actions so the differences are in the caption text;
-  the strip itself lists every platform's actions. */ -}}
-{{- $featured := slice -}}
-{{- range hugo.Data.integrations.platforms -}}
-  {{- with index hugo.Data.platforms .id }}{{ $featured = $featured | append . }}{{ end -}}
-{{- end -}}
+{{- /* Platforms the film features, in film order: the supported platforms,
+  in data/integrations.json order. The figcaption names the fewest and most
+  actions so the differences are in the caption text; the strip itself lists
+  every platform's actions. */ -}}
+{{- $featured := where (partialCached "registry.html" . "registry").platforms "status" "supported" -}}
 {{- $min := 99 -}}{{- $max := 0 -}}{{- $minName := "" -}}{{- $maxName := "" -}}
 {{- range $featured -}}
-  {{- $n := len .actions -}}
+  {{- $n := len .resolved -}}
   {{- if lt $n $min }}{{ $min = $n }}{{ $minName = .name }}{{ end -}}
   {{- if gt $n $max }}{{ $max = $n }}{{ $maxName = .name }}{{ end -}}
 {{- end -}}

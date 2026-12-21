@@ -63,23 +63,6 @@ def write_tmp(payload):
     return Path(tmp.name)
 
 
-class ActionsSchemaTest(unittest.TestCase):
-    def test_checked_in_actions_pass(self):
-        result = ajv(ROOT / "schemas/actions.schema.json", ROOT / "data/actions.json")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-
-    def test_em_dash_description_fails(self):
-        payload = json.loads((ROOT / "data/actions.json").read_text(encoding="utf-8"))
-        broken = copy.deepcopy(payload)
-        broken["actions"][0]["description"] = "Publish — as you"
-        tmp = write_tmp(broken)
-        try:
-            result = ajv(ROOT / "schemas/actions.schema.json", tmp)
-            self.assertNotEqual(result.returncode, 0)
-        finally:
-            tmp.unlink(missing_ok=True)
-
-
 class ActionExamplesSchemaTest(unittest.TestCase):
     def test_checked_in_examples_pass(self):
         result = ajv(
@@ -88,18 +71,18 @@ class ActionExamplesSchemaTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_coverage_matches_yaml(self):
+    def test_coverage_matches_the_registry(self):
         self.assertEqual(check.main(), 0)
 
-    def test_yaml_ids_are_in_vocabulary(self):
-        vocab = {
-            a["id"]
-            for a in json.loads((ROOT / "data/actions.json").read_text(encoding="utf-8"))[
-                "actions"
-            ]
-        }
-        for platform, action in check.supported_pairs():
-            self.assertIn(action, vocab, f"{platform} {action}")
+    def test_how_to_reference_must_show_the_command(self):
+        """LinkedIn connect is published on every public page, and the CLI
+        reference has no connect page, so its example points at the how-to."""
+        ref = "/docs/how-to/grow/connect-on-linkedin/"
+        shown = {"command": "blowhorn connect --profile personal --dry-run", "cliRef": ref}
+        self.assertEqual(check.check_cli_available("linkedin", "connect", shown), [])
+        invented = {"command": "blowhorn connect --everyone", "cliRef": ref}
+        found = check.check_cli_available("linkedin", "connect", invented)
+        self.assertTrue(any("does not show" in p for p in found), found)
 
     def test_comment_page_does_not_leak_post_example_flags(self):
         comment = (

@@ -107,7 +107,7 @@
           </div>
         </section>
 {{- else if and (eq .name "platforms") (ne $p.show_platforms false) }}
-        {{- /* Supported actions per platform: the same data/platforms/*.yaml the
+        {{- /* Supported actions per platform: the same registry rows the
           platform docs pages render, so the two always agree. */}}
         <section class="agent-section agent-platforms" aria-labelledby="platforms-title">
           <div class="section-head">
@@ -118,13 +118,12 @@
           <table class="agent-actions-table">
             <thead><tr><th scope="col">Platform</th><th scope="col">Action</th><th scope="col">How it behaves</th><th scope="col">Limits</th></tr></thead>
             <tbody>
-          {{- range sort hugo.Data.platforms "weight" }}
+          {{- range where (partialCached "registry.html" . "registry").platforms "status" "supported" }}
             {{- $pl := . }}
-            {{- range $i, $a := .actions }}
-              {{- $act := partial "action-resolve.html" $a -}}
+            {{- range $i, $act := .resolved }}
               <tr{{ if eq $i 0 }} class="agent-actions-first"{{ end }}>
                 {{- if eq $i 0 }}
-                <th scope="rowgroup" rowspan="{{ len $pl.actions }}" class="agent-actions-platform"><a href="{{ $pl.docs | relURL }}"><span class="logo-tile"><img src="{{ $pl.logo | relURL }}" alt="" width="28" height="28"></span><span>{{ $pl.name }}</span></a></th>
+                <th scope="rowgroup" rowspan="{{ len $pl.resolved }}" class="agent-actions-platform"><a href="{{ $pl.docs | relURL }}"><span class="logo-tile"><img src="{{ $pl.logo | relURL }}" alt="" width="28" height="28"></span><span>{{ $pl.name }}</span></a></th>
                 {{- end }}
                 <td class="agent-actions-name"><a href="{{ $pl.docs | relURL }}#{{ $act.slug }}">{{ $act.name }}</a></td>
                 <td>{{ $act.description }}</td>

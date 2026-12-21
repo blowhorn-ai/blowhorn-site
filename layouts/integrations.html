@@ -1,13 +1,13 @@
 {{- /* Integrations catalog at /integrations/, driven by data/integrations.json.
-  Supported name, logo and actions come from hugo.Data.platforms plus
-  data/actions.json. By-action filter chips are vocabulary ids the yaml
-  lists, never a hand-written list. */ -}}
+  Platform names, reach, availability and actions come from the registry
+  (registry.html); the file holds the page's copy and each category's words.
+  By-action filter chips are the actions a platform ships, never a
+  hand-written list. */ -}}
 {{ define "main" }}
     {{- $counts := partial "platform-counts.html" . -}}
     {{- $rows := slice -}}
-    {{- range hugo.Data.integrations.platforms }}{{ $rows = $rows | append (partial "integration-row.html" .) }}{{ end -}}
-    {{- $byId := dict -}}
-    {{- range $rows }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
+    {{- $reg := partialCached "registry.html" . "registry" -}}
+    {{- $rows = $reg.platforms -}}
     {{- $cats := hugo.Data.integrations.categories -}}
     {{- $actions := partial "action-index.html" $rows -}}
     <main id="main" class="page integrations-page">
@@ -33,15 +33,15 @@
           </div>
         </nav>
         {{- range $cats }}
+        {{- $members := where $rows "category" .id }}
         <section class="section" aria-labelledby="cat-{{ .id }}" data-action-catalog>
           <div class="section-head">
             <h2 id="cat-{{ .id }}" class="h2">{{ .name }}</h2>
             <p class="muted">{{ .summary }}</p>
           </div>
-          {{- $deal := partial "card-deal.html" (dict "n" (len .platforms) "grid" "grid-3") }}
+          {{- $deal := partial "card-deal.html" (dict "n" (len $members) "grid" "grid-3") }}
           <ul class="grid grid-3 section-body" data-card-deal="{{ delimit $deal " " }}">
-            {{- range $i, $pid := .platforms }}
-            {{- $p := index $byId $pid }}
+            {{- range $i, $p := $members }}
             <li class="card integration-card {{ index $deal $i }}" data-action-card data-actions="{{ delimit $p.actionIds " " }}" data-plat-id="{{ $p.id }}">
               <a class="integration-card-main" href="{{ $p.docs | relURL }}">
                 <span class="logo-tile"><img src="{{ $p.logo | relURL }}" alt="" width="28" height="28"></span>
@@ -64,6 +64,8 @@
         {{- $act := . }}
         <section class="section action-group" id="{{ $act.slug }}" data-action-group="{{ $act.id }}" aria-labelledby="{{ $act.slug }}-title">
           <div class="section-head">
+            {{- /* Reply folded into Comment or reply; old deep links land here. */ -}}
+            {{- if eq $act.id "comment" }}<span id="action-reply"></span>{{ end }}
             <h2 id="{{ $act.slug }}-title" class="h2">{{ $act.name }}</h2>
             <p class="muted">{{ $act.description }}</p>
           </div>

@@ -1,7 +1,8 @@
 name: Sync product docs
 
 # Mirrors the private product docs (blowhorn-ai/blowhorn docs/{tutorials,
-# how-to,reference,explanation} and docs/README.md) into content/en/docs/
+# how-to,reference,explanation} and docs/README.md) into content/en/docs/,
+# and the routes registry projection into data/routes.json,
 # and opens or updates one 'docs: sync from <ref>' pull request, then starts
 # site.yml on that branch itself: pushes and pull requests made with
 # github.token never start pull_request or push workflows, so site.yml would
@@ -127,7 +128,7 @@ jobs:
           OPEN_PR: ${{ steps.base.outputs.open_pr }}
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- content/en/docs)" ]; then
+          if [ -z "$(git status --porcelain -- content/en/docs data/routes.json)" ]; then
             echo "No docs changes to sync."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -137,7 +138,7 @@ jobs:
           # noreply address), so GitHub attributes them to that user.
           git config user.name "arjunmehta-git"
           git config user.email "231106746+arjunmehta-git@users.noreply.github.com"
-          git add content/en/docs
+          git add content/en/docs data/routes.json
           git commit -s -m "docs: sync from ${SYNC_REF}" \
             -m "Source: blowhorn-ai/blowhorn@${PRODUCT_SHA}."
           git push --force-with-lease origin "$SYNC_BRANCH"
@@ -151,6 +152,7 @@ jobs:
             echo "  section's _index.md its landing; docs/README.md is the product's GitHub index and is not copied."
             echo "- The product's reference/cli.md becomes the reference/cli/ section index, and the per-command"
             echo "  pages in reference/cli/, regenerated from the product's CLI schema at that ref, land beside it."
+            echo "- docs/reference/platforms/routes.json becomes data/routes.json, which the platform and action pages render."
             echo "- Gated pages (draft: true) stay unpublished until the product ungates them."
             echo "- The sync merges this PR itself once the site checks it started on it pass, and the merge deploys."
             echo

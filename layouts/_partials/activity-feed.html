@@ -4,11 +4,11 @@
    public event feed (data-feed-url, built from params.cloud_url) and shows
    it only while it is fresh; on an empty feed, a failure or an invalid
    payload it rotates the bundled examples, labelled as such. Platform names
-   and first-party logo paths come from data/platforms/*.yaml (data-platforms).
+   and first-party logo paths come from the registry (registry.html, data-platforms).
    The monogram hue class is the first 8 hex digits of userId mod 12, the same
    rule as monogramHue() in the script. The network badges on the avatar
    follow networksFor() and badgeStack(): networks (else platform) resolved
-   to data/platforms by id or name, without repeats, in platform weight order
+   to registry platforms by id or name, without repeats, in the site's platform order
    then unknown names as listed, three at most with a +N badge past that.
    docs/activity-feed.md */ -}}
 {{- $feed := index hugo.Data "activity_feed.examples" -}}
@@ -23,17 +23,18 @@
 {{- if not $feed }}{{ errorf "activity feed: data/activity_feed.examples.json is missing" }}{{ end -}}
 {{- $first := index $feed.data 0 -}}
 {{- if not $first }}{{ errorf "activity feed: data/activity_feed.examples.json has no data" }}{{ end -}}
+{{- $rows := (partialCached "registry.html" . "registry").platforms -}}
 {{- $platforms := dict -}}
-{{- range $id, $p := hugo.Data.platforms -}}
-  {{- $platforms = merge $platforms (dict $id (dict "name" (replaceRE ` \(.*\)$` "" $p.name) "logo" ($p.logo | relURL))) -}}
+{{- range $rows -}}
+  {{- $platforms = merge $platforms (dict .id (dict "name" .name "logo" (.logo | relURL))) -}}
 {{- end -}}
 {{- $fp := index $platforms $first.platform -}}
-{{- if not $fp }}{{ errorf "activity feed: no data/platforms entry for %q" $first.platform }}{{ end -}}
+{{- if not $fp }}{{ errorf "activity feed: no registry platform %q" $first.platform }}{{ end -}}
 {{- /* Network badges for the static first example, as networksFor() and badgeStack() build them. */ -}}
 {{- $names := $first.networks | default (slice $fp.name) -}}
 {{- $known := slice -}}
-{{- range sort hugo.Data.platforms "weight" -}}
-  {{- $id := .key -}}
+{{- range $rows -}}
+  {{- $id := .id -}}
   {{- $bare := lower (replaceRE ` \(.*\)$` "" .name) -}}
   {{- range $names -}}
     {{- $n := lower (replaceRE ` \(.*\)$` "" (trim . " ")) -}}

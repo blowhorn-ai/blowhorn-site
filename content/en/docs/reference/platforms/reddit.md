@@ -5,7 +5,14 @@ description: "What Blowhorn can do on Reddit, and how each action behaves there.
 weight: 227
 ---
 
-Blowhorn works on Reddit in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to Reddit there once, by hand. The credential Blowhorn checks is `RDDT_USERNAME`, kept in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Reddit.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`RDDT_CHROME_SESSION`, `RDDT_USERNAME`, `RDDT_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts to the subreddit the activity's "Destination" names as `r/<name>`; with
 no subreddit the activity is skipped, never guessed. Comments when "Comment

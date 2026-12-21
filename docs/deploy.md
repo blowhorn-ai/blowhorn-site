@@ -366,6 +366,10 @@ here, on the public site repository.
    "Blowhorn" (the naming rule `check_naming.py` enforces; fenced code is
    left alone), and each rename is reported as a converter warning. `docs/internal/`, `docs/gtm/` and any path listed in the
    product's `internal-paths.txt` (when it exists: `release/internal-paths.txt` in the product's current layout, else `docs/` or the product root) are never copied.
+   The sync also copies the product's `docs/reference/platforms/routes.json`,
+   the public projection of its routes registry, to `data/routes.json`, which
+   every platform and action page renders from. A ref without the file keeps
+   the site's copy and says so in the sync warnings.
 2. The product is the only source for `content/en/docs/`: the docs
    landing comes from the product's `docs/_index.md` and each section
    landing from that section's `_index.md`. `docs/README.md` is the

@@ -40,13 +40,12 @@
 {{- end }}
 
 ## What {{ cond (eq .File.ContentBaseName "cli") "the CLI" (.Params.who | default .Params.tool) }} can do on each platform
-{{ range sort hugo.Data.platforms "weight" }}
+{{ range where (partialCached "registry.html" . "registry").platforms "status" "supported" }}
 {{- $pl := . }}
 ### {{ $pl.name }}
 
 {{ $pl.reach }}. [{{ $pl.name }} docs]({{ $pl.docs | absURL }})
-{{ range $pl.actions }}
-{{- $act := partial "action-resolve.html" . }}
+{{ range $act := $pl.resolved }}
 - **[{{ $act.name }}]({{ $pl.docs | absURL }}#{{ $act.slug }})**: {{ $act.description }}{{ with $act.limits }} Limits: {{ . }}{{ end }}
 {{- end }}
 {{ end }}
