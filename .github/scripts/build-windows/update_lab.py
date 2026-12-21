@@ -15,11 +15,12 @@ carry one throwaway signer, so the app's signer check passes exactly as it does 
   update    The feed offers B, with A's own installer as the rollback copy. The lab asks the running app to check and
             to update (the preload's checkForUpdates and installUpdate, what Update now calls). A quits, its helper
             runs B's installer, and B starts: Installed apps lists B, B writes its healthy start, a Blowhorn.exe of
-            version B runs from the install folder, the sign-in task and the host key are still there, and no
-            installer copy is left in the update cache.
+            version B runs from the install folder, the sign-in task is still there, B registers the host key
+            again (the installer removes it), and no installer copy is left in the update cache.
   rollback  B is started again the same way and the feed offers C, with B's installer as the rollback copy. C installs
             and never reports healthy, so the helper puts B back: Installed apps lists B again, B runs, the app tells
-            the person the previous version was restored, the task and the key survive, and no installer copy is left.
+            the person the previous version was restored, the task survives, the key is registered again, and no
+            installer copy is left.
   cleanup   Blowhorn is stopped and uninstalled, the task, the host key and the two user-profile variables are
             removed whatever happened.
 
@@ -754,7 +755,10 @@ def ask_for_update(places, feed, port, running, offered):
 
 def survivors(places, label):
     ok = say(f"{label}: the sign-in task survives", chrome_lab.service_task() is not None)
-    ok &= say(f"{label}: the Chrome host key survives", host_key_present())
+    # The installer deletes the host key before it ends the old version (installer.nsh customCheckAppRunning), and the
+    # new version registers it again in its background-service registrar's first pass, 20 s or more after launch and
+    # after its healthy start. So the key is waited for, as on A's first start, never read once.
+    ok &= say(f"{label}: the Chrome host key is registered again", bool(wait_for(host_key_present, REGISTRATIONS_S, step=4)))
     left = wait_for(lambda: installer_copies(places.update_cache) == 0, LEFTOVER_S, step=5) or installer_copies(places.update_cache) == 0
     ok &= say(f"{label}: no installer copy is left", left, f"{installer_copies(places.update_cache)} left")
     return ok
