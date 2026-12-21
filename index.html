@@ -24,7 +24,7 @@
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site-home.min.d320a7f0176790629ddb05d9bfb22885e5f05ac96c58101cee9b34f2b3318ba8.css" integrity="sha384-vgmziH5F3F/cQrH2MX8z5CXr2M1aHpvxPGKoiFTcaxE+tvzqQ5+l7icLUp68/FDD">
+<link rel="stylesheet" href="/css/site-home.min.f2b1cdec4deac9bc329942e08c4ea47d1dffd8b524283d465c3950b8565b5d91.css" integrity="sha384-g1lL3EaWebByHHwuHlWly6RAKlQhIIldn8jGSKAXdwb6XhGq33iqgVM52GDcLSUo">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -550,20 +550,159 @@
             <p class="label">Platforms</p>
             <h2 id="platforms-title" class="display">One queue. Every platform that matters.</h2>
             <p class="body-lg muted">Give good posts a head start with real conversation.</p>
-          </div><figure class="plat-clip" data-plat-clip data-plat-highlight="" aria-labelledby="plat-clip-title">
-  <figcaption class="visually-hidden"><span id="plat-clip-title">Every platform Blowhorn supports</span>. A 10-second loop. A row of platform logos slides by: LinkedIn, X, Reddit, Hacker News, Slack, Bluesky and GitHub, then YouTube, Instagram, TikTok and Facebook. A cursor picks each supported platform in turn, and its card shows how Blowhorn reaches it and the actions it takes there. Supported actions differ by platform, from 2 on Hacker News to 8 on LinkedIn.</figcaption>
-  <div class="plat-clip-stage">
-    <video class="plat-clip-video logo-on-light" controls muted loop playsinline preload="none" width="1920" height="1080" poster="/assets/video/supported-platforms-light-poster.webp" aria-labelledby="plat-clip-title">
-      <source src="/assets/video/supported-platforms-light.webm" type="video/webm">
-      <source src="/assets/video/supported-platforms-light.mp4" type="video/mp4">
-    </video>
-    <video class="plat-clip-video logo-on-dark" controls muted loop playsinline preload="none" width="1920" height="1080" poster="/assets/video/supported-platforms-dark-poster.webp" aria-labelledby="plat-clip-title">
-      <source src="/assets/video/supported-platforms-dark.webm" type="video/webm">
-      <source src="/assets/video/supported-platforms-dark.mp4" type="video/mp4">
-    </video>
-    <p class="plat-clip-ctl"><button type="button" class="constellation-pause" data-plat-clip-pause aria-pressed="false" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></p>
-  </div><div class="plat-highlight">
-  <p class="plat-highlight-legend"><span class="plat-highlight-legend-label">Colour by action type:</span>
+          </div><figure class="plat-stage-fig" data-plat-stage data-plat-seconds="2.5" aria-labelledby="plat-stage-title">
+  <figcaption class="visually-hidden"><span id="plat-stage-title">Every platform Blowhorn supports</span>. One card per supported platform shows how Blowhorn reaches it and the actions it takes there. Supported actions differ by platform, from 2 on Hacker News to 8 on LinkedIn.</figcaption>
+  <div class="plat-stage">
+    <div class="plat-stage-cards">
+      <section class="plat-stage-card" id="plat-stage-linkedin" data-plat-card="linkedin" aria-labelledby="plat-stage-name-linkedin">
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/linkedin-in-bug.png" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-linkedin">LinkedIn</h3>
+            <p class="plat-stage-via">Your browser</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Accept invitations</li>
+          <li class="plat-stage-action">Withdraw stale invitations</li>
+          <li class="plat-stage-action">Collect performance statistics</li>
+          <li class="plat-stage-action">Send connection requests</li>
+          <li class="plat-stage-action">Invite connections to follow a Page</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-x" data-plat-card="x" aria-labelledby="plat-stage-name-x" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/x-logo-black.png" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-x">X</h3>
+            <p class="plat-stage-via">Your browser</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Follow accounts</li>
+          <li class="plat-stage-action">Collect performance statistics</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-reddit" data-plat-card="reddit" aria-labelledby="plat-stage-name-reddit" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/reddit-logo.png" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-reddit">Reddit</h3>
+            <p class="plat-stage-via">Your browser</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Find posts (find and watch)</li>
+          <li class="plat-stage-action">Read the subreddits a profile belongs to</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-hacker-news" data-plat-card="hacker-news" aria-labelledby="plat-stage-name-hacker-news" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-hacker-news">Hacker News</h3>
+            <p class="plat-stage-via">Your browser</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-slack" data-plat-card="slack" aria-labelledby="plat-stage-name-slack" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/slack-mark.svg" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-slack">Slack</h3>
+            <p class="plat-stage-via">Slack API</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">React to a message</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-bluesky" data-plat-card="bluesky" aria-labelledby="plat-stage-name-bluesky" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/bluesky-butterfly-blue.svg" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-bluesky">Bluesky</h3>
+            <p class="plat-stage-via">Bluesky API</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Follow accounts</li>
+          <li class="plat-stage-action">Unfollow accounts</li>
+          <li class="plat-stage-action">Find posts (find and watch)</li>
+          <li class="plat-stage-action">Collect performance statistics</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-github" data-plat-card="github" aria-labelledby="plat-stage-name-github" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-github">GitHub</h3>
+            <p class="plat-stage-via">GitHub API</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Star a repository</li>
+          <li class="plat-stage-action">Follow accounts</li>
+          <li class="plat-stage-action">Find posts (find and watch)</li>
+          <li class="plat-stage-action">List a repository&#39;s audience</li>
+          <li class="plat-stage-action">Sweep stale issue assignees</li>
+        </ul>
+      </section>
+      <section class="plat-stage-card" id="plat-stage-youtube" data-plat-card="youtube" aria-labelledby="plat-stage-name-youtube" hidden>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-youtube">YouTube</h3>
+            <p class="plat-stage-via">YouTube API</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          <li class="plat-stage-action">Publish a post</li>
+          <li class="plat-stage-action">Comment or reply</li>
+          <li class="plat-stage-action">Amplify a post (repost, quote, like, upvote or react)</li>
+          <li class="plat-stage-action">Collect performance statistics</li>
+        </ul>
+      </section>
+    </div>
+    <div class="plat-stage-rail" data-plat-rail hidden>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-linkedin" data-plat-tab="linkedin" aria-controls="plat-stage-linkedin" aria-label="LinkedIn"><span class="logo-tile"><img src="/assets/platforms/linkedin-in-bug.png" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-x" data-plat-tab="x" aria-controls="plat-stage-x" aria-label="X"><span class="logo-tile"><img src="/assets/platforms/x-logo-black.png" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-reddit" data-plat-tab="reddit" aria-controls="plat-stage-reddit" aria-label="Reddit"><span class="logo-tile"><img src="/assets/platforms/reddit-logo.png" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-hacker-news" data-plat-tab="hacker-news" aria-controls="plat-stage-hacker-news" aria-label="Hacker News"><span class="logo-tile"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-slack" data-plat-tab="slack" aria-controls="plat-stage-slack" aria-label="Slack"><span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-bluesky" data-plat-tab="bluesky" aria-controls="plat-stage-bluesky" aria-label="Bluesky"><span class="logo-tile"><img src="/assets/platforms/bluesky-butterfly-blue.svg" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-github" data-plat-tab="github" aria-controls="plat-stage-github" aria-label="GitHub"><span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span></button>
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-youtube" data-plat-tab="youtube" aria-controls="plat-stage-youtube" aria-label="YouTube"><span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span></button>
+    </div>
+    <p class="plat-stage-ctl"><button type="button" class="constellation-pause" data-plat-stage-pause aria-pressed="false" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></p>
+  </div><div class="plat-highlight" data-plat-highlight>
+  <p class="plat-highlight-legend"><span class="plat-highlight-legend-label">Color by action type:</span>
     <span class="plat-chip plat-chip-broadcast">Broadcast</span>
     <span class="plat-chip plat-chip-rally">Rally</span>
     <span class="plat-chip plat-chip-ranks">Ranks</span>
@@ -1761,7 +1900,7 @@
 
 <script>(function(){var m={"plat-panel-action":"/integrations/#plat-panel-action","plat-panel-category":"/integrations/#plat-panel-category","plat-panel-constellation":"/integrations/#plat-panel-constellation","plat-panel-role":"/integrations/#plat-panel-role"};var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]){location.replace(m[h]);}})();</script>
 
-    <script src="/js/home-signal.min.9521114f67a996a7026352583fa88dab95c91d7ecfbe9a3412da38785d962da4.js" defer integrity="sha384-+iwY+bYZ2mozJcuukSKIIUf0+u7zge8MDfy0liRvSVzqWtYsVaO0Z/1tVBvK1GRG"></script>
+    <script src="/js/home-signal.min.7131e0706ec7c66c4c96f61887f16c8dd4da53e6a2355fba34bfa506b8ff1e61.js" defer integrity="sha384-MmSCKGuOB3OpAtOR0ejukirDw6ArbPMJL93PDeLaqycb8cIyKbP7zqMxiWCxn4MU"></script>
     <script src="/js/posture-preview.min.f31e9e9a688140fbeaad1e159b0548478f80308d10cf99659bdfbe6180f2ff16.js" defer integrity="sha384-0foQUc4rxO6VDKKucPjfwag0i506V2brRdyQvypVILwdNgpq4Ct/3zttsbFbiZbH"></script>
     <script src="/js/ai-cards.97c5fe4cb62facec47facb6b6ee77f42c6b732db791afa2da549418d2f6ee341.js" defer integrity="sha384-qKY6/E9arR5lPoEvc+nlSHjztXWZNQcv76xbK8yx80HfVrEvK5MKvZNyZW4sizKt"></script>
     <script src="/js/home-reveal.03a637a508ac7569d7bfa078d7a390092b3d381ab18ed1ff540305ec5f93aa9c.js" defer integrity="sha384-i+yMq8FzKVJd9P+GhVgUz3gNWcZ4ItttF/xPffcKjPYR+W75an2xHPzw6/Fd1dly"></script>
