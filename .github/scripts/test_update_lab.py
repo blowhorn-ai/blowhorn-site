@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import socket
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -249,12 +250,34 @@ class RefusalTest(unittest.TestCase):
                 self.assertEqual(update_lab.refusal(text), word)
         self.assertEqual(update_lab.refusal(None), "none")
 
-    def test_the_lab_prints_only_through_say(self):
-        script = (HERE / "build-windows" / "update_lab.py").read_text()
-        self.assertNotIn("print(done", script)
-        self.assertNotIn(".stderr", script)
-        prints = [line.strip() for line in script.splitlines() if "print(" in line]
-        self.assertEqual(len(prints), 4, prints)
+    def test_a_failing_machine_never_leaks_child_output_into_the_public_log(self):
+        sentinel = "PRODUCT-SECRET-SENTINEL"
+        leaked = subprocess.CompletedProcess([], 3, stdout=sentinel, stderr=sentinel)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            installers = root / "installers"
+            installers.mkdir()
+            for version in ("3.0.30", "3.0.31", "3.0.32"):
+                (installers / f"Blowhorn-{version}-x64-setup.exe").write_bytes(b"MZ")
+            places = update_lab.Places(
+                {"LOCALAPPDATA": str(root / "local"), "APPDATA": str(root / "roaming"), "USERPROFILE": str(root / "home")}
+            )
+            places.install_dir.mkdir(parents=True)
+            (places.install_dir / "Uninstall Blowhorn.exe").write_bytes(b"MZ")
+            log = io.StringIO()
+            with mock.patch.object(update_lab, "Places", return_value=places), mock.patch.object(
+                update_lab, "existing_install", return_value=""
+            ), mock.patch.object(update_lab, "run", return_value=leaked), mock.patch.object(
+                update_lab, "stop_blowhorn"
+            ), contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+                code = update_lab.main(["--installers", str(installers), "--versions", "3.0.30", "3.0.31", "3.0.32"])
+        self.assertEqual(code, 1)
+        self.assertNotIn(sentinel, log.getvalue())
+        lines = log.getvalue().splitlines()
+        self.assertIn("update-lab: something failed", lines)
+        self.assertTrue(any(line.startswith("update-lab: uninstall exit") for line in lines))
+        for line in lines:
+            self.assertRegex(line, r"^update-lab: ")
 
 
 class ProbeTest(unittest.TestCase):
