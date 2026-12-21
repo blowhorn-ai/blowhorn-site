@@ -1,6 +1,6 @@
 ---
 title: "How scheduling works"
-description: "Ten-minute passes, one shared queue across computers, leases, and the three pause scopes."
+description: "Passes that run when something is due, one shared queue across computers, leases, and the three pause scopes."
 weight: 286
 ---
 

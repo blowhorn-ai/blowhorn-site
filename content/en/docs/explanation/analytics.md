@@ -13,9 +13,12 @@ LinkedIn tiles count the page: total followers, new followers over 30
 days, impressions, and reactions, each read from the page's own
 analytics export during collection. LinkedIn collects for one profile
 at a time; a run asked for all profiles says so and collects none for
-LinkedIn. X and Bluesky append one follower and following trend activity
-each per run instead of tiles: two counts and a timestamp, growing the
-CSV history the report reads.
+LinkedIn. X and Bluesky each add one follower and following reading per
+run instead of tiles: two counts and a date, kept in your Blowhorn
+account so growth reads across runs. X's reading also grows the CSV
+history beside the exports. Bluesky's is read through Bluesky's API with
+the profile's app password, with no browser, and a profile that cannot
+sign in gets no reading rather than a zero one.
 
 `blowhorn analytics` collects into `data/analytics/` in the engine's folder
 (`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's
@@ -60,8 +63,9 @@ still a post, and has no figures rather than zero ones.
 
 A dry run prints the tile shapes with no values, proving the shape of
 the read without touching a platform. Bluesky page-style tiles do not
-exist: Bluesky gives the trend activity, and asking the tiles for more
-would be inventing numbers the platform never showed.
+exist: Bluesky gives the follower and following totals, and asking the
+tiles for more would be inventing numbers the platform never showed.
+Two totals give a net change, never how many followed and how many left.
 
 An activity's result keeps the same line. Its delivery is measured: the
 recorded promotion stamp and link, and the run that ended just after the

@@ -45,6 +45,7 @@ queue.
 
 ## Related
 
+- [`blowhorn connect`](/docs/reference/cli/connect/) - every flag.
 - [Platform action matrix](https://blowhorn.ai/field-manual/action-matrix/) - how LinkedIn's own rules grade connection requests.
 - [LinkedIn](/docs/reference/platforms/linkedin/) - everything Blowhorn does on LinkedIn.
 - [Withdraw stale invitations](/docs/how-to/grow/withdraw-invitations/) - free room under LinkedIn's ceiling on pending invitations.

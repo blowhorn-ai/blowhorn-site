@@ -36,12 +36,10 @@ It writes nothing to your Blowhorn account - no post, routine, ledger entry
 or run record - and `--json` ends with the result. Hacker News is refused,
 because its dry run signs in. The app's New order uses it for **Dry fire**.
 
-A YouTube upload from a profile without a Data API consent is walked
-through Studio's upload dialog as far as the Visibility page and stops
-before the final button, so nothing is published. Studio saves the upload
-as private as soon as the video is attached, so the dry fire's last line
-says so; delete that private upload in YouTube Studio. With a consent, the
-upload goes through the Data API and the dry fire only prints the plan.
+A YouTube order is refused, with or without a Data API consent, and exits
+1: `post cannot run this: a dry fire on a platform whose walk is not
+modelled (YouTube's upload dialog)`. Save it and preview it with a
+plan-only `--dry-run` instead.
 
 ```bash
 echo '{"Platform": "LinkedIn", "Profile": "company", "Message Text": "Release day."}' \
@@ -58,16 +56,24 @@ A run checks your Risk Profile's caps again before each activity after
 the first. An activity past a cap is not sent and stays pending, and the
 summary's status names the cap that held it: `2 held (hourly cap)`,
 `1 held (daily cap)`, or both. A reply waiting for its parent's post reads
-`held (waiting for its parent)`.
+`held (waiting for its parent)`. A YouTube activity can also be held for a
+reason that is not a cap, such as a Data API rate limit or a scheduled run
+that leaves an engagement for a run you start; the status names that reason
+too. See
+[Held activities in the run summary](/docs/reference/platforms/youtube/#held-activities-in-the-run-summary).
 
 ## Platform behavior
 
-LinkedIn, X, Reddit, Hacker News, and YouTube drive your Google Chrome
-through the extension. Slack, Bluesky, and GitHub post through their APIs.
-A plan-only YouTube `--dry-run` opens no browser: it only plans each
-upload, comment, reply, like and Posts tab post, so it needs no Chrome
-profile, extension or window. A dry fire (`--payload-stdin`) still walks
-Studio's dialog in Chrome. Reddit
+LinkedIn, X, Reddit and Hacker News drive your Google Chrome through the
+extension. Slack, Bluesky, GitHub and YouTube post through their APIs, and
+YouTube only with the profile's own Data API consent. A YouTube run opens
+no browser: a plan-only `--dry-run` checks each upload, comment, reply,
+like and Posts-tab post and says which ones a real run refuses, and a
+real run sends uploads, comments, replies
+and likes through the Data API. A real run refuses, before anything is
+sent, an upload, comment, reply or like from a profile without the
+consent, and every Posts-tab post
+([YouTube](/docs/reference/platforms/youtube/#what-a-real-run-refuses)). Reddit
 activities need their subreddit as `r/<name>` in "Destination" or "Amplify";
 without one the activity is skipped. A "Comment on" activity addressed to a
 LinkedIn or Reddit location becomes a comment under `post` as well as
@@ -76,6 +82,13 @@ under `comment`; X has no comment flow.
 GitHub is amplify-only under `post`: `--platform github` needs an
 `--amplify` issue or pull-request URL, or a GitHub activity's "Amplify"
 column, and refuses without one.
+
+### Long posts become threads
+
+On X and Bluesky, a message too long for one post goes out as a thread
+instead of being cut: past 274 characters on X, and past 300 on Bluesky.
+On X each cut falls at the best break it finds: a paragraph, a line, the end
+of a sentence, then a word. A thread is never split inside a tag.
 
 ### Tags
 

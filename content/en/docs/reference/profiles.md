@@ -130,6 +130,7 @@ Chrome, and follower counts grant nothing.
 | Bluesky | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` |
 | GitHub | `GH_TOKEN` |
 | YouTube | `YT_CHANNEL_URL`, the channel's address by ID (the `YT_OAUTH_*` keys beside it for analytics and the experimental Data API write path) |
+| Instagram | `IG_USERNAME` for your signed-in Chrome, or `IG_USER_ID` and `IG_ACCESS_TOKEN` for a Business or Creator account through the Graph API |
 
 Every platform reads its credential from your account, and only from
 there: a run takes the secret from the same read that decided the profile
@@ -148,6 +149,10 @@ YouTube Data API consent in your default browser and stores the refresh token it
 returns, with your own OAuth client, and `--revoke` takes it back: revoked at
 Google, that profile's YouTube figures deleted and the token cleared
 ([YouTube](/docs/reference/platforms/youtube/#the-data-api-consent)).
+`blowhorn profile auth --platform instagram` exchanges the stored
+`IG_ACCESS_TOKEN` for a new one that lasts about 60 days and stores it
+only once Instagram answers with it
+([Refresh the Instagram access token](/docs/how-to/set-up/platform-accounts/#refresh-the-instagram-access-token)).
 
 LinkedIn and Hacker News also accept a **confirmed Chrome session**
 instead of a password: `LI_CHROME_SESSION` and `HN_CHROME_SESSION` name

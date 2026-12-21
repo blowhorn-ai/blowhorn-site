@@ -227,9 +227,9 @@ profile's copy was confirmed.
 
 ## From the desktop app
 
-Settings has one **chrome extension** card, on its **Setup** page. Its **Install route** list is the
-route: **every profile** or **turn on in each profile**; what Chrome does for each sits behind its **?**.
-The button stays **install chrome extension** either way. Below it, **Extension mode** and
+Settings has one **Chrome extension** card, on its **Setup** page. Its **Install route** list is the
+route: **Every profile** or **Turn on in each profile**; what Chrome does for each sits behind its **?**.
+The button stays **Install Chrome extension** either way. Below it, **Extension mode** and
 **Where Blowhorn works** are lists of choices, with the explanation behind each **?**, and **Keep the Blowhorn tab group
 open** is a switch: on keeps the group open beside your tabs, off keeps it collapsed. After the command, the card lists
 one row per Chrome profile with the same words the terminal prints.

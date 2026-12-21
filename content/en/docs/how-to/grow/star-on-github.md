@@ -67,6 +67,13 @@ everywhere else. Starring your own repository is ordinary on GitHub, so
 there is no self-exclusion: leave that profile out with `--exclude`
 when you do not want it.
 
+Before a live run stars anything, Blowhorn
+[checks that the token signs in as the GitHub account the profile records](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts).
+A profile that check stops stars nothing, and the other profiles still
+run. In the summary table its status is a few words, such as
+`error: wrong account`. The `Error processing profile` line above the
+summary gives the reason in full, once, and the run's record keeps it.
+
 ## Already starred is not an error
 
 A repository the profile already starred is counted apart, never

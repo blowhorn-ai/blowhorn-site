@@ -36,8 +36,11 @@ is disabled. **Confirm** maps the same directory again when Chrome's name
 or account has changed. A deleted Chrome profile has no confirm: pick
 another.
 
-The Setup screen's **chrome profiles** row reports the same state for every
-profile at once.
+The Setup screen's **Chrome profiles** row reports the same state for every
+profile at once. Its **Map Chrome profiles** button lists each Blowhorn
+profile without a mapping, with a **Map** button beside its name and, under
+the name, the Chrome profile it would map to: the folder, the name Chrome
+shows and the signed-in account. Press **Map** to map that one.
 
 ## Open the mapped profile
 

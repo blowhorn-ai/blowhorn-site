@@ -30,7 +30,7 @@ connects the rest. What a profile holds is in the
 
 ## From the desktop app
 
-1. Open **Profiles** and click **add profile**.
+1. Open **Profiles** and click **Add profile**.
 2. Type the **name**: lowercase letters, digits, `-` or `_`. Add a
    **description** if you like.
 3. Under **who is this profile?**, choose **you**, **someone in your

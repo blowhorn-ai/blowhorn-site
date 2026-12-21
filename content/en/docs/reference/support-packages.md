@@ -6,11 +6,14 @@ weight: 232
 
 Support diagnostics are opt-in. Collect and preview locally before sending anything.
 The commands ship with the 3.0 desktop app and its bundled `blowhorn` command. The same collector
-backs the desktop app's Support card in the Debug area, which walks the same steps on screen; see
-[Use the desktop app](/docs/reference/use-the-desktop-app/#debug-area-and-support). The app's **Contact support**
-buttons (on a failed store read, a stopped service or a fleet read error) open that same card, so
-every way of writing to support goes through the review and shows its thanks only once the case
-has gone out.
+backs the desktop app's Contact support dialog, which walks the same steps on screen; see
+[Use the desktop app](/docs/reference/use-the-desktop-app/#debug-area-and-support). The dialog opens from the
+Help menu, from Settings, from the Debug area's Support card and from the **Contact support**
+buttons on a failed store read, a stopped service or a fleet read error, so every way of writing to
+support goes through the review and shows its thanks only once the case has gone out.
+
+A package is optional. A case without one carries your message and reply address only: leave out
+`--file` and `--approve-sha256` (see [Write to support without a package](#write-to-support-without-a-package)).
 
 ## Collect and inspect
 
@@ -50,8 +53,11 @@ as unknown rather than leaving the profile out.
 When the Chrome extension has run, the package also holds `activity.json`, an optional sixth file
 under the same `blowhorn.support-bundle/v1` schema. The extension keeps a content-free activity log
 (one record per step it performs: step name, ok/failed/timeout, a short error code, duration, the
-platform host, and versions). The engine copies new records into its own store beside the
-logs, so the history covers every Chrome profile and survives an extension uninstall.
+platform host, and versions). A step is something a run asked the extension to do. The check its
+connection to the app answers every few seconds is not one: extension versions through 3.0.29
+recorded each check as a `heartbeat` step, and later versions record none. The engine copies new
+records into its own store beside the logs, so the history covers every Chrome profile and
+survives an extension uninstall.
 
 The file holds the newest records per profile (attributed by profile directory name) and counts of
 attempts and failures by platform host, step and error code, so a platform-wide break is visible
@@ -86,7 +92,8 @@ Create `feedback.json` with the exact message you want to share:
 }
 ```
 
-Reasons: feedback, issue, product, pricing, and connect. For a reply, set
+Reasons: feedback, issue, product, pricing, and connect. In the app they read Share feedback,
+Report a problem, Ask about the product, Pricing or licensing, and Get in touch. For a reply, set
 `contactPreference` to `reply` and add `email`; `name` is optional. Anonymous discards any
 accidentally supplied contact fields before the request is saved. Anonymous means no contact
 identity in the request, not invisible transport: Cloud and the hosting provider receive network
@@ -104,6 +111,24 @@ blowhorn diagnostics case-prepare --file ./support-review/support.tgz \
 Replace `ARCHIVE_SHA256` with the exact value from the preview. This is still local-only. Inspect
 the returned feedback and record its `requestSha256`. The private state file holds the case id,
 creation proof and later upload token. Never paste, attach or commit that file.
+
+## Write to support without a package
+
+A question, feedback or a pricing enquiry needs no diagnostics. Leave `--file` and `--approve-sha256`
+out of `case-prepare`, and `--approve-sha256` out of `case-send`:
+
+```sh
+blowhorn diagnostics case-prepare --feedback-file ./feedback.json \
+  --state-file ./support-review/case.json --api-base https://cloud.blowhorn.ai --json
+blowhorn diagnostics case-send --state-file ./support-review/case.json \
+  --approve-feedback-sha256 REQUEST_SHA256 --json
+```
+
+The prepared request then holds no `packageSha256`, and the answer prints no `sha256`. `case-send`
+creates the case, uploads nothing, and prints the case id. `--file` and `--approve-sha256` come
+together or not at all, and a checksum offered for a case that has no package is refused. The
+case reaches the team as pending, like any case whose private issue is still being filed. The app
+version is not part of a package-less case, because no package carries it.
 
 ## Send only after approval
 

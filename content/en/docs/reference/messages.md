@@ -17,6 +17,14 @@ wording, then `error: store unavailable`, and exits 3. There is no
 traceback. Check the connection and run again; nothing was published
 and nothing was marked done.
 
+`Not signed in to Blowhorn. Sign in to continue.` (or `Blowhorn refused the
+sign-in. Sign in again to continue.` when a sign-in expired or was revoked)
+means this computer has no usable sign-in. The run adds
+``Run `blowhorn auth login` to sign in.``, ends with `error: not signed in
+(blowhorn-engine-1015)`, and exits 3. Run `blowhorn auth login`, or sign in
+from the app, and run again. With `--json` the answer is `{"ok": false,
+"error": ..., "code": "blowhorn-engine-1015"}`.
+
 ## This computer is not registered
 
 `error: this computer is not registered` (exit 3) means the scheduler has work
@@ -63,12 +71,28 @@ short; prefer the extension default.
 `extension_outdated` with two versions: the installed extension is older
 than the run needs. Reload or update the extension and run again.
 
-`error: chrome unavailable (blowhorn-engine-NNNN)`: Chrome was not
-running, Blowhorn opened it for the run, and the start did not get as far
-as the extension. The sentence above the summary says what happened and
-what to do, and the code names the case; the codes are listed under
+`error: chrome unavailable`, with `(blowhorn-engine-NNNN)` after it when
+the case has a code: the run could not get a tab in Chrome at all, so
+nothing was read, clicked or sent. Most often Chrome was not running,
+Blowhorn opened it for the run, and the start did not get as far as the
+extension; the same line ends a run when the extension does not answer.
+The sentence above the summary says what happened and what to do, and the
+code names the case; the codes are listed under
 [Opening Chrome when it is closed](/docs/reference/chrome/#opening-chrome-when-it-is-closed).
-Exit 1.
+Exit 1, and the run's record keeps the sentence as its error.
+
+`error: chrome profile refused`: the same ending for one profile's own
+cause: its Chrome profile mapping does not hold, or another Blowhorn run
+is using that profile on the same site. The sentence above the summary
+says which. Exit 1 for a run that named the profile; a run over every
+profile skips it and goes on.
+
+`analytics` and `profile auth` put a few words on the row instead. An X
+`analytics` row's status reads `error: session did not open`, or
+`error: session busy` when another Blowhorn run is using that profile on
+X, and the run still completes. A `profile auth` row reads
+`failed (chrome unavailable)` or `failed (chrome profile refused)` with
+the sentence as its detail.
 
 `Chrome didn't respond. Make sure Chrome is open with the Blowhorn extension, then try again.`:
 a scheduled run's Chrome extension did not answer in time. Last Error shows

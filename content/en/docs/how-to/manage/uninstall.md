@@ -217,7 +217,7 @@ the engine in that folder still runs with the app closed.
 Rust binary, with no Python or venv required. A Rust-only bundle uses its
 `bin/blowhorn`; a checkout uses `engine/rust/target/release/blowhorn`.
 If that binary is missing, the script stops and asks you to build it or reinstall
-the app. It never falls back to Python. `BLOWHORN_FRONT_DOOR=python` is refused.
+the app. It never falls back to Python, and `BLOWHORN_FRONT_DOOR=python` changes nothing.
 The script's `--chrome-data-dir DIR` spelling sets `BLOWHORN_CHROME_DATA_DIR`;
 the other flags, including `--log-dir`, go to the native command unchanged.
 

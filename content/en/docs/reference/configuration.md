@@ -6,7 +6,7 @@ weight: 218
 
 
 How Blowhorn resolves what a run uses, and where its output goes.
-`engine/blowhorn/config_schema.py` is the one list of options; `blowhorn
+`engine/rust/core/src/config/options.rs` is the one list of options; `blowhorn
 config show` prints each with its stored, environment, effective, and
 source values. `blowhorn config set` edits the file without rewriting
 it: comments, order, and quoting survive, and a `null` stays `null`.
@@ -18,13 +18,13 @@ refused by name (`config show --json` included). A key written twice keeps
 its last value, as it always has; `config set` refuses such a file (it says
 it is not valid YAML) so the edit never guesses which of the two you meant.
 
-The file reads as YAML 1.1 does, in both engines. `yes`, `no`, `on` and
+The file reads as YAML 1.1 does. `yes`, `no`, `on` and
 `off` (in any case) are yes and no, so a text option written `off` or `yes`
 is read as that yes or no rather than as the word (quote it, `'off'`, to
 keep the word). `010` is eight, and `1e3` is text.
 
 One list of words reads as on, in every yes/no option and every yes/no
-environment variable, whichever engine reads it: `1`, `true`, `yes`, `y` and
+environment variable: `1`, `true`, `yes`, `y` and
 `on`, in any case. Everything else - `0`, `false`, `no`, `off`, an
 empty value, a number such as `2`, a word it does not know - reads as off.
 
@@ -89,7 +89,7 @@ environment variables.
 | `defaults.reddit_reading` | `BLOWHORN_REDDIT_READING` | off | Whether Blowhorn reads Reddit: `find --platform reddit` and `watch --platform reddit`, and Reddit inside `--platform all`. Off, a Reddit search or watch is refused, `find --platform all` leaves Reddit out, and `watch --platform all` searches the rest and says Reddit was not searched. In the app, it is **Reddit reading** in Settings, Advanced. See [Find posts on Reddit](/docs/how-to/grow/find-on-reddit/) |
 | `defaults.logs.directory` | `BLOWHORN_LOG_DIR` | `data/logs/` in the checkout | Where daily logs go |
 | `defaults.logs.retention_days` | `BLOWHORN_LOG_RETENTION_DAYS` | 30 | Days of daily logs kept; 0 keeps all |
-| `defaults.diagnostics.enabled` | `BLOWHORN_DIAGNOSTICS_ENABLED` | on | Queue and send anonymous failure reports (see [Failure reports](/docs/explanation/your-data/#failure-reports)); off means nothing is queued or sent, and the Send failure reports switch in Posture is the same choice. Only an on word (`1`, `true`, `yes`, `y` or `on`, in any case) turns them on; anything else written there (`false`, `0`, an empty value) turns them off |
+| `defaults.diagnostics.enabled` | `BLOWHORN_DIAGNOSTICS_ENABLED` | on | Queue and send anonymous failure reports (see [Failure reports](/docs/explanation/your-data/#failure-reports)); off means nothing is queued or sent, and the Send failure reports switch in Settings, in the Privacy card, is the same choice. Only an on word (`1`, `true`, `yes`, `y` or `on`, in any case) turns them on; anything else written there (`false`, `0`, an empty value) turns them off |
 | `defaults.chrome.launch_mode` | `BLOWHORN_CHROME_LAUNCH` | `extension` | How a run reaches Google Chrome |
 | `defaults.chrome.automation_data_dir` | `BLOWHORN_CHROME_AUTOMATION_DATA_DIR` | Blowhorn's own directory | Where a launched Chrome keeps its session |
 | `defaults.chrome.data_dir` | `BLOWHORN_CHROME_DATA_DIR` | Your real Chrome directory | Where the installed Chrome is read from |
@@ -175,7 +175,7 @@ The platforms a Risk Profile covers are LinkedIn, X, Bluesky, Reddit, Hacker New
 
 ### Risk Profile dials
 
-Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop link map in `desktop/src/shared/docs-links.ts` (`RISK_PROFILE_DIAL_DOCS`) mirrors this table, so the slider and these docs agree on targets.
+Each dial below is one row of the presets table, with a stable anchor the desktop info buttons deep-link to. The desktop reaches them through the feature index: `RISK_PROFILE_DIAL_FEATURE` in `desktop/src/shared/docs-links.ts` names each dial's feature, and that feature's entry names the page its info button opens.
 
 | Dial | Anchor |
 |---|---|
@@ -293,7 +293,7 @@ How long a click stays held (`defaults.pointer_click_hold_min_ms` to `defaults.p
 - a pointer that jumps
 - a press on a point that no longer hits what was aimed at
 
-Nothing is typed or pressed, that item of work fails, and nothing is retried. `v2` applies to runs the Rust engine drives; leave it at `v1` unless you mean to try it.
+Nothing is typed or pressed, that item of work fails, and nothing is retried. Leave it at `v1` unless you mean to try `v2`.
 
 ## Approval before publishing
 
