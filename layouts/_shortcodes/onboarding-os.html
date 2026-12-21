@@ -5,6 +5,6 @@
   {{- if $hasWindows -}}
   <p class="label onboarding-panel-label">{{ if eq $os "windows" }}Windows Preview{{ else }}macOS{{ end }}</p>
   {{- end -}}
-  {{ .Inner | .Page.RenderString }}
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
 </div>
 {{- end -}}
