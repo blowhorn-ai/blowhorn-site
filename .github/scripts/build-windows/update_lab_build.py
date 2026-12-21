@@ -40,7 +40,7 @@ sys.path.insert(0, str(HERE.parent / "build-dmg"))
 from timed_run import run_logged  # noqa: E402
 
 PACKAGE_PART = HERE / "package_part.mjs"
-# The product's lab-only build switch: an app built with it set never writes its healthy start (BLOW-629's change).
+# The product's lab-only build switch: an app built with it set never writes its healthy start.
 NEVER_HEALTHY_ENV = "BLOWHORN_LAB_NEVER_HEALTHY"
 UPDATE_LAB_ENV = "BLOWHORN_WINDOWS_UPDATE_LAB"
 SIGNING_ENV = ("CSC_LINK", "CSC_KEY_PASSWORD", "WIN_CSC_LINK", "WIN_CSC_KEY_PASSWORD")

@@ -6,8 +6,8 @@ windows-product-ci.yml's "Windows update lab" job builds three installers of one
 carry one throwaway signer, so the app's signer check passes exactly as it does between two preview releases. Then:
 
   install   A installs silently into its default per-user folder, as a person's install does, and is started with
-            its update check aimed at a loopback feed (BLOWHORN_E2E_UPDATE_FEED_URL, which the app takes only on
-            127.0.0.1) and its DevTools port open (BLOWHORN_REMOTE_DEBUGGING_PORT). A must set its sign-in task and
+            its update check aimed at a loopback feed (BLOWHORN_E2E_UPDATE_FEED_URL, which the app takes only on a
+            loopback address) and its DevTools port open (BLOWHORN_REMOTE_DEBUGGING_PORT). A must set its sign-in task and
             register the Chrome host key, so the passes below can show they survive. Both variables are also set
             in the user-profile environment for the lab's run: the new version the installer's --force-run starts
             (through WMI) and a previous version NSIS's interrupted-setup watcher reopens get only that environment,
@@ -22,7 +22,8 @@ carry one throwaway signer, so the app's signer check passes exactly as it does 
             the person the previous version was restored, the task survives, the key is registered again, and no
             installer copy is left.
   cleanup   Blowhorn is stopped and uninstalled, the task, the host key and the two user-profile variables are
-            removed whatever happened.
+            removed whatever happened. So the lab refuses to start where Blowhorn is already installed: it is for a
+            throwaway runner, never a person's PC. Its screenshots are the app's own page, taken over DevTools.
 
 This site is public and the product is private: each check prints a fixed label and ok or failed. The versions are
 the lab's own numbers. Nothing the product prints is echoed; an update refusal is named by one fixed word from
@@ -51,7 +52,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import chrome_lab  # noqa: E402  (the task name, the host key, the screenshot)
+import chrome_lab  # noqa: E402  (the task name and the host key)
 
 FEED_ENV = "BLOWHORN_E2E_UPDATE_FEED_URL"
 DEBUG_PORT_ENV = "BLOWHORN_REMOTE_DEBUGGING_PORT"
@@ -183,6 +184,15 @@ def installed_version(install_dir):
     done = powershell(script, dir=install_dir, root=UNINSTALL_ROOT)
     text = (done.stdout.strip().splitlines() or [""])[-1].strip() if done and done.returncode == 0 else ""
     return text if VERSION.fullmatch(text) else ""
+
+
+def existing_install(places):
+    """'' on a machine without Blowhorn, else a fixed word for what is there."""
+    if places.install_dir.exists():
+        return "install folder"
+    if installed_version(places.install_dir):
+        return "Installed apps"
+    return ""
 
 
 def running_versions(exe):
@@ -556,11 +566,11 @@ class DevTools:
                 if fin:
                     return json.loads(message)
 
-    def evaluate_result(self, expression, timeout=30):
-        """Return a fixed transport outcome and, only on a reply, its value."""
+    def command(self, method, params, timeout=30):
+        """Send one DevTools command; return a fixed transport outcome and, only on a reply, its result object."""
         self.next_id += 1
         want = self.next_id
-        call = {"id": want, "method": "Runtime.evaluate", "params": {"expression": expression, "awaitPromise": True, "returnByValue": True}}
+        call = {"id": want, "method": method, "params": params}
         deadline = time.monotonic() + timeout
         try:
             self.sock.settimeout(timeout)
@@ -573,10 +583,7 @@ class DevTools:
                     continue
                 if "error" in answer:
                     return "protocol-error", None
-                result = answer.get("result") or {}
-                if "exceptionDetails" in result:
-                    return "script-error", None
-                return "reply", (result.get("result") or {}).get("value")
+                return "reply", answer.get("result") or {}
         except DevToolsClosed:
             return "connection-closed", None
         except TimeoutError:
@@ -587,8 +594,25 @@ class DevTools:
             return "transport-error", None
         return "timeout", None
 
+    def evaluate_result(self, expression, timeout=30):
+        """Return a fixed transport outcome and, only on a reply, its value."""
+        outcome, result = self.command("Runtime.evaluate", {"expression": expression, "awaitPromise": True, "returnByValue": True}, timeout)
+        if outcome != "reply":
+            return outcome, None
+        if "exceptionDetails" in result:
+            return "script-error", None
+        return "reply", (result.get("result") or {}).get("value")
+
     def evaluate(self, expression, timeout=30):
         return self.evaluate_result(expression, timeout)[1]
+
+    def capture_png(self, timeout=30):
+        """The page as the app draws it (Page.captureScreenshot), PNG bytes, or None."""
+        outcome, result = self.command("Page.captureScreenshot", {"format": "png"}, timeout)
+        try:
+            return base64.b64decode(result["data"], validate=True) if outcome == "reply" else None
+        except (KeyError, TypeError, ValueError):
+            return None
 
     def close(self):
         try:
@@ -776,7 +800,10 @@ def update_pass(places, feed, port, installers, older, newer):
     running = wait_for(lambda: running_versions(places.exe) == {newer}, APP_START_S)
     ok &= say(f"only {newer} runs from the install folder", bool(running), ",".join(sorted(running_versions(places.exe))) or "none")
     ok &= survivors(places, "update")
-    shot("update")
+    page = page_with_bridge(port, seconds=30)
+    if page is not None:
+        shot("update", page)
+        page.close()
     return ok
 
 
@@ -801,18 +828,25 @@ def rollback_pass(places, feed, port, installers, kept, broken):
     told = False
     if page is not None:
         told = bool(wait_for(lambda: RESTORED in str(page.evaluate(PAGE_TEXT, timeout=10) or ""), OUTCOME_S, step=3))
+        # Taken while the notice shows, from the app's own page: a whole-screen capture can show other windows on top.
+        shot("rollback", page)
         page.close()
     ok &= say("the app says the update failed and the previous version was restored", told)
     ok &= survivors(places, "rollback")
-    shot("rollback")
     return ok
 
 
-def shot(name):
+def shot(name, page):
+    """The app's page as it draws it, to LAB_SCREENSHOT_DIR/<name>.png. A missing picture fails no check."""
     folder = os.environ.get("LAB_SCREENSHOT_DIR")
-    if folder:
-        Path(folder).mkdir(parents=True, exist_ok=True)
-        chrome_lab.screenshot(str(Path(folder) / f"{name}.png"))
+    if not folder:
+        return
+    png = page.capture_png()
+    if png is None:
+        note(f"no {name} screenshot: the page did not return one")
+        return
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    (Path(folder) / f"{name}.png").write_bytes(png)
 
 
 def install_first(places, installer, version):
@@ -857,6 +891,12 @@ def main(argv=None):
         say("the three installers are built", False, f"missing {', '.join(missing)}")
         return 1
     places = Places()
+    # The lab installs into the real per-user folder and its cleanup uninstalls Blowhorn and removes its host key and
+    # sign-in task, so it never starts on a machine that already has Blowhorn: only a throwaway runner.
+    present = existing_install(places)
+    if present:
+        say("no Blowhorn is installed before the lab starts", False, present)
+        return 1
     feed = Feed()
     port = free_port()
     variables = lab_variables(feed, port)

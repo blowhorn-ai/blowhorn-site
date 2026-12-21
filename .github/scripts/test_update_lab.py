@@ -5,6 +5,7 @@ runs only on the Windows runner (windows-product-ci.yml's update-lab job)."""
 
 from __future__ import annotations
 
+import base64
 import contextlib
 import hashlib
 import io
@@ -128,6 +129,63 @@ class DevToolsOutcomeTest(unittest.TestCase):
             data = json.dumps(answer).encode()
             with self.subTest(answer=expected[0]):
                 self.assertEqual(self.evaluate(bytes([0x81, len(data)]) + data), expected)
+
+
+    def test_a_page_screenshot_is_the_png_the_page_returned_or_none(self):
+        # The review of issue 5340's lab: the kept screenshots come from the app's own page, not the whole screen.
+        png = b"\x89PNG\r\n\x1a\n lab picture"
+        for answer, expected in (
+            ({"id": 1, "result": {"data": base64.b64encode(png).decode()}}, png),
+            ({"id": 1, "result": {"data": "not base64!"}}, None),
+            ({"id": 1, "error": {"message": "not for logs"}}, None),
+        ):
+            data = json.dumps(answer).encode()
+            local, server = socket.socketpair()
+            with local, server, self.subTest(expected=expected):
+                page = update_lab.DevTools.__new__(update_lab.DevTools)
+                page.sock, page.next_id, page.buffer = local, 0, b""
+                server.sendall(bytes([0x81, len(data)]) + data)
+                self.assertEqual(page.capture_png(timeout=0.5), expected)
+
+
+class ExistingInstallTest(unittest.TestCase):
+    """The lab installs into the real per-user folder and its cleanup removes Blowhorn, so it refuses a machine that
+    already has Blowhorn (review of issue 5340's lab)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.installers = root / "installers"
+        self.installers.mkdir()
+        for version in ("3.0.30", "3.0.31", "3.0.32"):
+            (self.installers / f"Blowhorn-{version}-x64-setup.exe").write_bytes(b"MZ")
+        env = {"LOCALAPPDATA": str(root / "local"), "APPDATA": str(root / "roaming"), "USERPROFILE": str(root / "home")}
+        self.places = update_lab.Places(env)
+
+    def run_lab(self):
+        log = io.StringIO()
+        with mock.patch.object(update_lab, "Places", return_value=self.places), mock.patch.object(
+            update_lab, "installed_version", return_value=""
+        ), mock.patch.object(update_lab, "set_user_variables") as variables, mock.patch.object(
+            update_lab, "cleanup"
+        ) as cleanup, mock.patch.object(update_lab, "install_first", return_value=False), contextlib.redirect_stdout(log):
+            code = update_lab.main(["--installers", str(self.installers), "--versions", "3.0.30", "3.0.31", "3.0.32"])
+        return code, variables, cleanup, log.getvalue()
+
+    def test_a_machine_with_a_blowhorn_install_folder_is_refused_before_anything_changes(self):
+        self.places.install_dir.mkdir(parents=True)
+        code, variables, cleanup, log = self.run_lab()
+        self.assertEqual(code, 1)
+        self.assertIn("no Blowhorn is installed before the lab starts: failed (install folder)", log)
+        variables.assert_not_called()
+        cleanup.assert_not_called()
+
+    def test_a_machine_without_blowhorn_goes_on_to_the_install(self):
+        code, variables, cleanup, log = self.run_lab()
+        self.assertNotIn("no Blowhorn is installed", log)
+        variables.assert_called_once()
+        cleanup.assert_called_once()
 
 
 class HandoffTest(unittest.TestCase):

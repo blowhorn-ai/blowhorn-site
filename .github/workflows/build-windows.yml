@@ -36,8 +36,9 @@ name: Build Windows preview
 # Private source is checked out sparsely (same exclusions as build-dmg.yml).
 # Every command's output goes to a log under RUNNER_TEMP that is never printed,
 # uploaded or cached; step output is fixed labels, statuses and counts. The
-# signed installer plus its sha256 is the one artifact publish-dmg.yml reads
-# (blowhorn-windows-preview, 1 day). The win11 path also hands its unsigned
+# signed installer, its sha256 and build-windows-manifest.json (version, product
+# commit, sha256 and signer thumbprint) are the one artifact publish-dmg.yml reads
+# (blowhorn-windows-preview, 1 day); publishing refuses it without the manifest. The win11 path also hands its unsigned
 # engine and app bundle to the signing job as blowhorn-windows-win11-build
 # (1 day): the same files the installer ships. The smoke job keeps an app
 # screenshot for 3 days.
