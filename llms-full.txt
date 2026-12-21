@@ -3367,7 +3367,7 @@ Blowhorn never acts for you from a server. Every post, comment and reaction is m
 
 ### The extension reports to no server
 
-The extension talks only to the Blowhorn app on your computer, over Chrome&#39;s native messaging. It acts only on supported sites, only in the Chrome profiles you install it in, and keeps nothing itself. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
+The extension talks only to the Blowhorn app on your computer, over Chrome&#39;s native messaging. It acts only on supported sites, only in the Chrome profiles you install it in. What it keeps, such as its activity log, stays on your computer. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
 
 ### No analytics in the app
 
@@ -3427,7 +3427,7 @@ description: What the Blowhorn website and the Blowhorn app store, where they st
 --------------------------------------------------------------------------------
 # What Blowhorn stores, and where
 
-> Last updated 20 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+> Last updated 21 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 
 
 ## This website
@@ -3497,11 +3497,23 @@ The form on the [support page](/support/) sends a message to the Blowhorn team. 
 
 ### In Chrome, through the Blowhorn extension
 
-The extension works only for the Blowhorn app on your computer, over Chrome's native messaging. It acts only on the sites Blowhorn supports, only in the Chrome profiles you install it in, and only when the app asks. It reaches YouTube and Instagram only in a Chrome profile where you allowed that site, and you can take that back in Chrome at any time. TikTok is not among its sites yet. Everything it reads goes to that app and nowhere else: it reports to no server of its own, and it keeps nothing itself.
+The extension works only for the Blowhorn app on your computer, over Chrome's native messaging. It acts only on the sites Blowhorn supports, only in the Chrome profiles you install it in, and only when the app asks. It reaches YouTube and Instagram only in a Chrome profile where you allowed that site, and you can take that back in Chrome at any time. TikTok is not among its sites yet. Everything it reads goes to that app and nowhere else: it reports to no server of its own.
 
-- Sign-in information: a session cookie or token on a supported site, read when the app needs to reuse a sign-in you already have. Today that is your Slack workspace session, which the app keeps in your account (below).
-- Your communications: the posts, comments and messages the app asks it to enter and send as you.
-- Page content: what a page shows, read to tell when an action has finished; a screenshot when an action needs a person to check it; and an export you asked a site for, such as an analytics or connections export, which it catches and hands to the app.
+- Personal information: the names, usernames and profile addresses on the pages it reads for the app, and your numeric account ID on X, Instagram and Facebook. The app reads that ID from one cookie on the site and keeps it in [your Blowhorn account](#in-your-blowhorn-account), to tell which account a Chrome profile uses.
+- Sign-in information: a supported site's cookies, read when the app checks that you are signed in there or reuses a sign-in you already have. For Slack that is your workspace session and token, which the app keeps in your account (below). It also types the site username and password the app gives it into a sign-in form when a profile is signed out there.
+- Your communications: the posts, comments and invitation notes the app asks it to enter and send as you, and the posts, comments and invitations it reads on those sites.
+- Tab addresses: the address of every open tab, on any site, read on your computer to set its toolbar button. The address and title of the tab you are on go to the app when it asks and while the side panel is open, so the panel can offer what fits that page.
+- Activity in its own tab: the method, address and status of the requests Blowhorn's tab makes while the app watches for one, the element you clicked for Show me, and a count of the input events that tab received. It records no keystroke, click or pointer position in any other tab.
+- Page content: the text, HTML, images and links of the pages it reads for the app, including to tell when an action has finished; a screenshot of its own tab; and the title, selected text and image addresses of a page you save to Blowhorn. When you ask a site for an export, today the LinkedIn Page analytics export, it catches the file and hands it to the app.
+
+It keeps these on your computer, in Chrome's local extension storage (`chrome.storage.local`), never synced:
+
+- A pairing token the app sets, to tell your Chrome profiles apart.
+- The app's language and voice.
+- An activity log of up to 5,000 records over 14 days: the time, step, outcome, duration, site host, extension version and an error code. It never holds page content, typed text or a full address. You can clear it in the side panel.
+- Up to 200 Show me hints: the step that failed, the page's origin and path, the time, and the role, label or first 200 characters of text of the element you clicked, with selectors that can hold a link address.
+
+The log and the hints go only to the app, when it asks. The app adds the log to a support package only when you choose to send one. Until Chrome closes, the extension also keeps its own tab, tab group and window, and the address and title it last gave the app, in Chrome's session storage.
 
 #### Limited Use of Chrome extension data {#limited-use}
 
@@ -3516,7 +3528,7 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures are kept for 30 days, as YouTube's policies require. When you remove the YouTube Data API consent at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), the next YouTube run deletes every YouTube figure kept.
 - Platform credentials, in your organization's credentials table: GitHub tokens, Hacker News passwords, Slack tokens and workspace sessions, and, for YouTube, the channel's address and the Data API consent you gave Google (your own OAuth client's ID and secret, the refresh token and the access granted). The access token that consent refreshes stays in memory for the run and is never stored. It also holds the LinkedIn, X and Reddit passwords and the Bluesky app passwords a run signs in with. Blowhorn reads these credentials when it checks which profile may act on which platform. Every run signs in with the stored value; for Slack that is the workspace session captured from your Chrome, or a Slack app token you enter.
 - For Instagram, Facebook and TikTok, the credential holds no password, because you sign in to those sites yourself in Chrome. It names the account: your Instagram username, your Facebook profile's address or your TikTok username. If you store them, it also holds an Instagram Business or Creator account's ID and access token, and a Facebook Page's ID and access token.
-- A credential can also name the account it belongs to (a username, a handle, or a profile or channel address) and, for a sign-in you confirmed in Chrome instead of a password, that Chrome profile's folder.
+- A credential can also name the account it belongs to (a username, a handle, a profile or channel address, or the numeric account ID the extension reads on X, Instagram and Facebook) and, for a sign-in you confirmed in Chrome instead of a password, that Chrome profile's folder.
 - API keys, if you store them with `blowhorn profile set`: an X app's key and secret with its access token and secret; a Reddit app's client ID and secret, redirect address, user agent and refresh token; and a Slack app's ID, client ID and secret, signing secret and verification token. No Blowhorn command sends the X, Reddit or Facebook Page values to those platforms today.
 - Which Chrome profile each Blowhorn profile uses on each computer: the computer's name, the Chrome profile's folder and display name, and the Google account signed in to that Chrome profile.
 - The handling of that data is governed by the [account privacy policy](https://layer5.io/company/legal/privacy/).

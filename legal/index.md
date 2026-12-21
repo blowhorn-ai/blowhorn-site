@@ -10,7 +10,7 @@ Blowhorn never acts for you from a server. Every post, comment and reaction is m
 
 ### The extension reports to no server
 
-The extension talks only to the Blowhorn app on your computer, over Chrome&#39;s native messaging. It acts only on supported sites, only in the Chrome profiles you install it in, and keeps nothing itself. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
+The extension talks only to the Blowhorn app on your computer, over Chrome&#39;s native messaging. It acts only on supported sites, only in the Chrome profiles you install it in. What it keeps, such as its activity log, stays on your computer. [What the extension reads](https://blowhorn.ai/legal/privacy/#in-chrome-through-the-blowhorn-extension)
 
 ### No analytics in the app
 
