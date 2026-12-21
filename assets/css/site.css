@@ -1878,9 +1878,9 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
 .docs-page table:not(.coverage) th:not(.table-desc) { white-space: nowrap; }
 /* An action's name is a phrase ("Amplify a post (repost, quote, like, upvote
    or react)"), not a key: it wraps, so a phone never scrolls sideways. */
-.docs-page table.supported-actions:not(.coverage) tbody th:first-child { width: 14rem; white-space: normal; }
+.docs-page table.supported-actions:not(.coverage) tr > th:first-child { width: 12rem; white-space: normal; }
 @media (max-width: 719px) {
-  .docs-page table.supported-actions:not(.coverage) tbody th:first-child { width: 100%; }
+  .docs-page table.supported-actions:not(.coverage) tr > th:first-child { width: 100%; }
 }
 .table-scroll { overflow-x: auto; max-width: 100%; overscroll-behavior-x: contain; }
 .table-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
