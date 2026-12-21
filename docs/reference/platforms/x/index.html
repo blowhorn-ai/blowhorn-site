@@ -41,7 +41,7 @@
 <link href="/scss/main.min.b7a243cc0763fb7cfb5d0c141b63501fd20661ccce4e6454343a8bfddd2a106c.css" rel="stylesheet" integrity="sha256-t6JDzAdj&#43;3z7XQwUG2NQH9IGYczOTmRUNDqL/d0qEGw=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.b3518130ac62f9f78828ecb56f2d9b0e782431d78bc4607692aaf2c5a4b0e00f.css" integrity="sha384-9kWM5+kNZViNeojhV7GErhovw6dtwuZsHerr7IMITvve8mPJrctLg8+6rhYneKKz">
+<link rel="stylesheet" href="/css/site.min.bc844f2c4c6ad457b07cb31f2cb9cf7520b280c52a64933e7d670c673baeb17f.css" integrity="sha384-eGsks/9o1upXCszMAuAsajlsSj+cHlfD3xOYdUCv3itj7vF9V1oO3FCphtY8eCLR">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c09ad97d708a93b954f2d3aec114b0a3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f1d97c42e26b8241feaa092f2ff6e576.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -339,6 +339,10 @@
     <a href="/docs/how-to/grow/watch-keywords/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowwatch-keywords"><span class="">Watch keywords</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowaccept-invitations-li">
     <a href="/docs/how-to/grow/accept-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowaccept-invitations"><span class="">Accept incoming invitations</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowinvite-to-a-linkedin-page-li">
+    <a href="/docs/how-to/grow/invite-to-a-linkedin-page/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowinvite-to-a-linkedin-page"><span class="">Invite connections to follow a LinkedIn Page</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowconnect-on-linkedin-li">
+    <a href="/docs/how-to/grow/connect-on-linkedin/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowconnect-on-linkedin"><span class="">Send LinkedIn connection requests</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowsquatter-sweep-li">
     <a href="/docs/how-to/grow/squatter-sweep/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowsquatter-sweep"><span class="">Sweep stalled GitHub assignments</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowwithdraw-invitations-li">
@@ -757,7 +761,13 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on X in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to X there once, by hand. The credential Blowhorn checks is <code class="code-short">X_USERNAME</code>, kept in your account.</p>
+</details><!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+<p>Blowhorn works on X.</p>
+<ul>
+<li><strong>Reach:</strong> Browser, through the extension.</li>
+<li><strong>Signs in with:</strong> Chrome sign-in (<code class="code-short">X_CHROME_SESSION</code>, <code class="code-short">X_USERNAME</code>, <code class="code-short">X_PASSWORD</code>), kept in your Blowhorn account.</li>
+</ul>
+<!-- END generated opening -->
 <p>Posts from an activity; a message past 274 characters goes out as a thread.
 If a post asks for media and the upload into the compose form fails, the
 post is not sent: nothing is clicked, the row stays pending, and the
@@ -825,32 +835,38 @@ a checkmark, and no setting in Blowhorn goes past any of the three
       <th scope="col">Limits / notes</th>
     </tr>
   </thead>
-  <tbody><tr>
-        <th scope="row"><a href="#action-post">Post</a></th>
+  <tbody>
+      <tr>
+        <th scope="row"><a href="#action-post">Publish a post</a></th>
         <td data-label="What it does">Publishes your message, with an image if you add one. A message longer than 274 characters goes out as a thread.</td>
         <td data-label="Limits / notes">X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-reply">Reply</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-comment">Comment or reply</a></th>
         <td data-label="What it does">Replies in a conversation when your post is addressed to it.</td>
         <td data-label="Limits / notes">X publishes 200 replies a day for an account without a checkmark, and no setting in Blowhorn goes past it.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-amplify">Amplify</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></th>
         <td data-label="What it does">Retweets or quotes a post from each of your profiles.</td>
         <td data-label="Limits / notes">None</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-follow">Follow</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-follow">Follow accounts</a></th>
         <td data-label="What it does">Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target&#39;s followers, never the target itself, skipping anyone you already follow.</td>
         <td data-label="Limits / notes">At most 400 follows per profile a day, and 15 in any 15 minutes, counted from that profile&#39;s follow log on this computer.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-analytics">Analytics</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-analytics">Collect performance statistics</a></th>
         <td data-label="What it does">Records your follower and following counts on each run, so you can watch the trend.</td>
         <td data-label="Limits / notes">Read-only.</td>
       </tr>
   </tbody>
 </table>
 </section>
-<h2 id="examples">Examples</h2><section class="action-example" id="action-post" aria-labelledby="action-post-title">
-  <h3 id="action-post-title" class="h3">Post</h3>
+<h2 id="examples">Examples</h2>
+  <section class="action-example" id="action-post" aria-labelledby="action-post-title">
+  <h3 id="action-post-title" class="h3">Publish a post</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-post">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-x-post-tab-app" href="#ex-x-post-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -898,28 +914,29 @@ a checkmark, and no setting in Blowhorn goes past any of the three
   <div class="tabs-panel" id="ex-x-post-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">x Post examples</p>
+  <p class="visually-hidden">x Publish a post examples</p>
 </div>
-</section><section class="action-example" id="action-reply" aria-labelledby="action-reply-title">
-  <h3 id="action-reply-title" class="h3">Reply</h3>
-  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-reply">
+</section>
+  <section class="action-example" id="action-comment" aria-labelledby="action-comment-title">
+  <h3 id="action-comment-title" class="h3">Comment or reply</h3>
+  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-comment">
   <div class="tabs-list">
-    <a class="tabs-tab" id="ex-x-reply-tab-app" href="#ex-x-reply-app" data-tab="app" data-tab-status="placeholder">App</a>
-    <a class="tabs-tab" id="ex-x-reply-tab-cli" href="#ex-x-reply-cli" data-tab="cli" data-tab-status="placeholder">CLI</a>
-    <a class="tabs-tab" id="ex-x-reply-tab-rest" href="#ex-x-reply-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
-    <a class="tabs-tab is-on" id="ex-x-reply-tab-mcp" href="#ex-x-reply-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
-    <a class="tabs-tab" id="ex-x-reply-tab-skill" href="#ex-x-reply-skill" data-tab="skill" data-tab-status="available">Skill</a>
+    <a class="tabs-tab" id="ex-x-comment-tab-app" href="#ex-x-comment-app" data-tab="app" data-tab-status="placeholder">App</a>
+    <a class="tabs-tab" id="ex-x-comment-tab-cli" href="#ex-x-comment-cli" data-tab="cli" data-tab-status="placeholder">CLI</a>
+    <a class="tabs-tab" id="ex-x-comment-tab-rest" href="#ex-x-comment-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
+    <a class="tabs-tab is-on" id="ex-x-comment-tab-mcp" href="#ex-x-comment-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
+    <a class="tabs-tab" id="ex-x-comment-tab-skill" href="#ex-x-comment-skill" data-tab="skill" data-tab-status="available">Skill</a>
   </div>
-  <div class="tabs-panel" id="ex-x-reply-app" data-tab-panel="app" data-tab-index="0">
-    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/x/reply.png</code> to fill this pane.</p></div>
+  <div class="tabs-panel" id="ex-x-comment-app" data-tab-panel="app" data-tab-index="0">
+    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/x/comment.png</code> to fill this pane.</p></div>
   </div>
-  <div class="tabs-panel" id="ex-x-reply-cli" data-tab-panel="cli" data-tab-index="1">
+  <div class="tabs-panel" id="ex-x-comment-cli" data-tab-panel="cli" data-tab-index="1">
     <div class="tabs-soon"><p class="ui">Not in the CLI yet</p><p class="caption muted">X replies are not a distinct blowhorn command yet. Queue the tweet URL in Comment on.</p></div>
   </div>
-  <div class="tabs-panel" id="ex-x-reply-rest" data-tab-panel="rest" data-tab-index="2">
+  <div class="tabs-panel" id="ex-x-comment-rest" data-tab-panel="rest" data-tab-index="2">
     <div class="tabs-soon"><p class="ui">Coming soon</p><p class="caption muted">The Blowhorn REST API is coming soon. Until then, use the CLI or MCP.</p></div>
   </div>
-  <div class="tabs-panel" id="ex-x-reply-mcp" data-tab-panel="mcp" data-tab-index="3">
+  <div class="tabs-panel" id="ex-x-comment-mcp" data-tab-panel="mcp" data-tab-index="3">
     <p class="caption muted">Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go. <a href="/ai/mcp/">Blowhorn MCP server</a></p><figure class="term" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -934,13 +951,14 @@ a checkmark, and no setting in Blowhorn goes past any of the three
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
   </div>
-  <div class="tabs-panel" id="ex-x-reply-skill" data-tab-panel="skill" data-tab-index="4">
+  <div class="tabs-panel" id="ex-x-comment-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">x Reply examples</p>
+  <p class="visually-hidden">x Comment or reply examples</p>
 </div>
-</section><section class="action-example" id="action-amplify" aria-labelledby="action-amplify-title">
-  <h3 id="action-amplify-title" class="h3">Amplify</h3>
+</section>
+  <section class="action-example" id="action-amplify" aria-labelledby="action-amplify-title">
+  <h3 id="action-amplify-title" class="h3">Amplify a post (repost, quote, like, upvote or react)</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-amplify">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-x-amplify-tab-app" href="#ex-x-amplify-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -988,10 +1006,11 @@ a checkmark, and no setting in Blowhorn goes past any of the three
   <div class="tabs-panel" id="ex-x-amplify-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">x Amplify examples</p>
+  <p class="visually-hidden">x Amplify a post (repost, quote, like, upvote or react) examples</p>
 </div>
-</section><section class="action-example" id="action-follow" aria-labelledby="action-follow-title">
-  <h3 id="action-follow-title" class="h3">Follow</h3>
+</section>
+  <section class="action-example" id="action-follow" aria-labelledby="action-follow-title">
+  <h3 id="action-follow-title" class="h3">Follow accounts</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-follow">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-x-follow-tab-app" href="#ex-x-follow-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1039,10 +1058,11 @@ a checkmark, and no setting in Blowhorn goes past any of the three
   <div class="tabs-panel" id="ex-x-follow-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">x Follow examples</p>
+  <p class="visually-hidden">x Follow accounts examples</p>
 </div>
-</section><section class="action-example" id="action-analytics" aria-labelledby="action-analytics-title">
-  <h3 id="action-analytics-title" class="h3">Analytics</h3>
+</section>
+  <section class="action-example" id="action-analytics" aria-labelledby="action-analytics-title">
+  <h3 id="action-analytics-title" class="h3">Collect performance statistics</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-x-analytics">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-x-analytics-tab-app" href="#ex-x-analytics-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1090,7 +1110,7 @@ a checkmark, and no setting in Blowhorn goes past any of the three
   <div class="tabs-panel" id="ex-x-analytics-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">x Analytics examples</p>
+  <p class="visually-hidden">x Collect performance statistics examples</p>
 </div>
 </section>
 
@@ -1111,7 +1131,7 @@ command. There is no comment flow for X under <code class="code-short">blowhorn 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/platforms/x.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -4,7 +4,14 @@
 > What Blowhorn can do on Reddit, and how each action behaves there.
 
 
-Blowhorn works on Reddit in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to Reddit there once, by hand. The credential Blowhorn checks is `RDDT_USERNAME`, kept in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Reddit.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`RDDT_CHROME_SESSION`, `RDDT_USERNAME`, `RDDT_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts to the subreddit the activity's "Destination" names as `r/<name>`; with
 no subreddit the activity is skipped, never guessed. Comments when "Comment
@@ -25,10 +32,11 @@ The limits Blowhorn knows for Reddit.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Publishes your post to the subreddit you name, as r/<name>. Limits: A post with no subreddit is skipped, never guessed.
-- **[Comment](#action-comment)**: Comments on the Reddit post or comment you point it at.
-- **[Amplify](#action-amplify)**: Upvotes a post from each of your profiles.
+- **[Publish a post](#action-post)**: Publishes your post to the subreddit you name, as r/<name>. Limits: A post with no subreddit is skipped, never guessed.
+- **[Comment or reply](#action-comment)**: Comments on the Reddit post or comment you point it at.
+- **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Upvotes a post from each of your profiles.
+- **[Find posts (find and watch)](#action-find)**: Searches Reddit for the words you give it, in your own signed-in browser. Limits: Read-only. Needs the Read Reddit permission and reading turned on.
+- **[Read the subreddits a profile belongs to](#action-communities)**: Lists the subreddits each profile's Reddit account has joined. Limits: Read-only. The list is kept on this computer.
 
 
 ## Reddit posts and comments

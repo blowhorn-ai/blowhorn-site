@@ -4,7 +4,14 @@
 > What Blowhorn can do on GitHub, and how each action behaves there.
 
 
-Blowhorn works on GitHub through GitHub's API, never the browser, with the `GH_TOKEN` in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on GitHub.
+
+- **Reach:** API, never the browser.
+- **Signs in with:** Pasted GitHub token (`GH_TOKEN`, `GH_USERNAME`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Follows accounts with `blowhorn follow` and lists an audience with
 `blowhorn source --platform github --repo`. GitHub shows the stargazers and
@@ -46,11 +53,12 @@ No limits are recorded for GitHub.
 ## Supported actions
 
 
-
-- **[React](#action-react)**: Adds the five upbeat reactions (+1, laugh, hooray, heart, rocket) to an issue or pull request from each of your profiles. Running it again adds none of them twice. Limits: GitHub doesn't publish posts; it needs an issue or pull request link.
-- **[Star](#action-star)**: Stars each named repository from every selected profile, over the REST API. A repository already starred is counted apart, never starred twice. Limits: GitHub only. Repositories are named on the command line; star cannot be scheduled.
-- **[Follow](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself.
-- **[Find](#action-find)**: Searches issues and pull requests by query, with repository, type, and state filters. Limits: Read-only. Issues and pull requests only, not repositories or code.
+- **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Adds the five upbeat reactions (+1, laugh, hooray, heart, rocket) to an issue or pull request from each of your profiles. Running it again adds none of them twice. Limits: GitHub doesn't publish posts; it needs an issue or pull request link.
+- **[Star a repository](#action-star)**: Stars each named repository from every selected profile, over the REST API. A repository already starred is counted apart, never starred twice. Limits: GitHub only. Repositories are named on the command line; star cannot be scheduled.
+- **[Follow accounts](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself.
+- **[Find posts (find and watch)](#action-find)**: Searches issues and pull requests by query, with repository, type, and state filters. Limits: Read-only. Issues and pull requests only, not repositories or code.
+- **[List a repository's audience](#action-source)**: Lists one audience of one or more repositories, stargazers unless you name another, and stores one row per login. Limits: GitHub shows the stargazers and watchers lists only to a repository's admins and collaborators.
+- **[Sweep stale issue assignees](#action-squatters)**: Finds issues whose assignee has gone quiet, posts a polite fixed-template nudge, and after a grace period with no reply releases the assignment so someone else can pick the issue up. Limits: Never reassigns to another person and never closes an issue.
 
 
 ## Related

@@ -41,7 +41,7 @@
 <link href="/scss/main.min.b7a243cc0763fb7cfb5d0c141b63501fd20661ccce4e6454343a8bfddd2a106c.css" rel="stylesheet" integrity="sha256-t6JDzAdj&#43;3z7XQwUG2NQH9IGYczOTmRUNDqL/d0qEGw=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.b3518130ac62f9f78828ecb56f2d9b0e782431d78bc4607692aaf2c5a4b0e00f.css" integrity="sha384-9kWM5+kNZViNeojhV7GErhovw6dtwuZsHerr7IMITvve8mPJrctLg8+6rhYneKKz">
+<link rel="stylesheet" href="/css/site.min.bc844f2c4c6ad457b07cb31f2cb9cf7520b280c52a64933e7d670c673baeb17f.css" integrity="sha384-eGsks/9o1upXCszMAuAsajlsSj+cHlfD3xOYdUCv3itj7vF9V1oO3FCphtY8eCLR">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c09ad97d708a93b954f2d3aec114b0a3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f1d97c42e26b8241feaa092f2ff6e576.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -339,6 +339,10 @@
     <a href="/docs/how-to/grow/watch-keywords/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowwatch-keywords"><span class="">Watch keywords</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowaccept-invitations-li">
     <a href="/docs/how-to/grow/accept-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowaccept-invitations"><span class="">Accept incoming invitations</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowinvite-to-a-linkedin-page-li">
+    <a href="/docs/how-to/grow/invite-to-a-linkedin-page/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowinvite-to-a-linkedin-page"><span class="">Invite connections to follow a LinkedIn Page</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowconnect-on-linkedin-li">
+    <a href="/docs/how-to/grow/connect-on-linkedin/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowconnect-on-linkedin"><span class="">Send LinkedIn connection requests</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowsquatter-sweep-li">
     <a href="/docs/how-to/grow/squatter-sweep/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowsquatter-sweep"><span class="">Sweep stalled GitHub assignments</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowwithdraw-invitations-li">
@@ -753,48 +757,39 @@
   <ul>
     <li><a href="#live-checks">Live checks</a></li>
     <li><a href="#what-blowhorn-does-on-youtube">What Blowhorn does on YouTube</a></li>
+    <li><a href="#what-a-real-run-refuses">What a real run refuses</a></li>
     <li><a href="#the-data-api-consent">The Data API consent</a></li>
     <li><a href="#taking-the-data-api-consent-back">Taking the Data API consent back</a></li>
     <li><a href="#how-long-youtube-figures-are-kept">How long YouTube figures are kept</a></li>
     <li><a href="#what-blowhorn-does-not-do-on-youtube">What Blowhorn does not do on YouTube</a></li>
+    <li><a href="#data-api-uploads">Data API uploads</a></li>
     <li><a href="#data-api-project-quota">Data API project quota</a></li>
-    <li><a href="#when-a-studio-walk-stops-after-the-file-is-attached">When a Studio walk stops after the file is attached</a></li>
+    <li><a href="#held-activities-in-the-run-summary">Held activities in the run summary</a></li>
+    <li><a href="#studio-draft-records-from-an-earlier-version">Studio draft records from an earlier version</a></li>
     <li><a href="#per-profile-daily-ceilings">Per-profile daily ceilings</a></li>
     <li><a href="#limits">Limits</a></li>
     <li><a href="#supported-actions">Supported actions</a></li>
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on YouTube in your own signed-in Google Chrome, through the
-extension. The extension reaches YouTube only once you allow it, one Chrome
-profile at a time. To grant that permission and sign in to your channel in
-the desktop app, open <strong>Profiles</strong>, open the profile, go to its <strong>Browser</strong>
-tab, pick the Google Chrome profile that runs YouTube for it, and choose
-<strong>Turn on YouTube</strong>. The guided setup's list of Google Chrome profiles has
-the same button once Blowhorn is added to that profile. From Terminal:</p>
-<figure class="term term-prompt" data-lang="bash">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">terminal</span>
-    <span class="term-lang" aria-hidden="true">Shell</span>
-    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn chrome open-profile &lt;profile&gt; --sign-in youtube</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-<p>Either way, a Blowhorn page opens in that Chrome profile: choose <strong>Allow
-YouTube</strong>, then <strong>Allow</strong> when Chrome asks, then sign in to YouTube on the
-page it goes on to. Until the permission is granted, a YouTube run is
-refused with nothing sent.</p>
-<p>The button is on one Google Chrome profile only: the one a YouTube run of
-that profile uses, which is the Chrome profile mapped for YouTube, else the
-profile's only one, else its default. When a profile has several Chrome
-profiles and none of those picks one, or the one they pick is no longer
-in Google Chrome (a deleted Chrome profile), no Chrome profile has the
-button.</p>
+</details><!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+<p>Blowhorn works on YouTube.</p>
+<ul>
+<li><strong>Reach:</strong> Data API, with your own consent.</li>
+<li><strong>Signs in with:</strong> Google consent (YouTube Data API) (<code class="code-short">YT_CHANNEL_URL</code>, <code class="code-short">YT_OAUTH_REFRESH_TOKEN</code>, <code class="code-short">YT_OAUTH_SCOPES</code>, <code class="code-short">YT_OAUTH_CLIENT_ID</code>, <code class="code-short">YT_OAUTH_CLIENT_SECRET</code>), kept in your Blowhorn account.</li>
+</ul>
+<!-- END generated opening -->
+<p>The desktop app still offers <strong>Turn on YouTube</strong> on a profile's <strong>Browser</strong>
+tab (and in the guided setup's list of Google Chrome profiles, once
+Blowhorn is added to that profile), and <code>blowhorn chrome open-profile &lt;profile&gt; --sign-in youtube</code> still opens a Blowhorn page in that Chrome profile where you choose <strong>Allow
+YouTube</strong>, then <strong>Allow</strong> when Chrome asks, then sign in to YouTube. That
+lets the extension reach YouTube in that Chrome profile. No YouTube run of
+this version uses that permission, so a run works without it.</p>
+<p>The button is on one Google Chrome profile only: the Chrome profile mapped
+for YouTube, else the profile's only one, else its default. When a profile
+has several Chrome profiles and none of those picks one, or the one they
+pick is no longer in Google Chrome (a deleted Chrome profile), no Chrome
+profile has the button.</p>
 <p>Each says so in plain words (&quot;Choose which Chrome profile to use for
 YouTube&quot;, or &quot;The Chrome profile this person used for YouTube is no longer in
 Chrome. Pick another.&quot;) and offers <strong>Use this Chrome profile</strong>, which chooses it
@@ -806,9 +801,11 @@ on the same tab. When the one they pick has been renamed or signed in to
 another account since it was linked, that Chrome profile reads &quot;This Chrome
 profile changed since it was linked.&quot; and offers <strong>Confirm</strong> instead of the
 button. The desktop app never asks you to run a command.</p>
-<p>A profile can post to YouTube once it has <code class="code-short">YT_CHANNEL_URL</code> in its credential,
-set to the channel's address by ID (<code>https://www.youtube.com/channel/UC...</code>,
-shown at youtube.com/account_advanced). In the desktop app it is the
+<p>A profile's YouTube activities are eligible once it has <code class="code-short">YT_CHANNEL_URL</code> in
+its credential, set to the channel's address by ID
+(<code>https://www.youtube.com/channel/UC...</code>, shown at
+youtube.com/account_advanced). A real run also needs the
+<a href="/docs/reference/platforms/youtube/#the-data-api-consent">Data API consent</a>. In the desktop app it is the
 <strong>Channel address</strong> field on the same <strong>YouTube</strong> row of the profile's
 <strong>Browser</strong> tab. Once it is set, the profile's <strong>Accounts</strong> tab lists YouTube
 by its channel ID, with <strong>Channel set</strong> (nothing checks a YouTube sign-in
@@ -822,70 +819,51 @@ and the field shows why until you replace it.
 <code>blowhorn profile status --json</code> reports the channel as YouTube's account
 (its <code class="code-short">username</code>); YouTube is not a column of the status table and
 <code class="code-short">--check-sessions</code> does not check it.</p>
-<h2 id="live-checks">Live checks</h2><p>Uploads through YouTube Studio, in signed-in Google Chrome, are the
-supported path and the default. One hand-supervised private Studio upload
-has already been run (2026-11-19): the upload page, the hidden
-file input, overwriting the title Studio fills from the file name, three
-presses of Next, and choosing Private so the final button reads Save.
-Unlisted and Public, the Checks page, the made-for-kids radio, and the
-rest of the dialog selectors have not been live-clicked; they are
-modeled.</p>
-<p>Uploads through the YouTube Data API are experimental and have not been
-live-verified. Giving the Data API consent switches uploads, comments,
-replies and likes onto that path; there is no fallback to Studio.
-Without the consent, uploads use Studio. Analytics, comments, replies
-and likes through the Data API have not had a live check either.</p>
+<h2 id="live-checks">Live checks</h2><p>No YouTube path of this version has had a live check. Uploads, comments,
+replies and likes through the Data API are experimental and have not been
+live-verified, and neither have analytics, the consent, its refresh or its
+revocation. A failure on the Data API never falls back to Google Chrome.</p>
 <p>Worked examples for each activity are in
 <a href="/docs/how-to/publish/post-to-youtube/">Post to YouTube</a>.</p>
 <h2 id="what-blowhorn-does-on-youtube">What Blowhorn does on YouTube</h2><ul>
 <li>
-<p><strong>Uploads a video</strong> with <code>blowhorn post --platform youtube</code>. Set the
-activity's <code class="code-short">Video URL</code>, <code class="code-short">Title</code> and <code class="code-short">Message Text</code> (the description).
-Blowhorn walks YouTube Studio's upload dialog: Details, Video elements,
-Checks and Visibility. It answers &quot;made for kids&quot; with No, and stops if
-Studio Checks reports a problem, with nothing published.</p>
-<p>The channel is checked when the upload page shows, once Details opens, and
-again just before the final click; a mismatch stops the activity with
-nothing published.</p>
-<p>Visibility is chosen explicitly and verified before that
-click: Blowhorn selects the row's setting, reads it back, and clicks
-only when the final button reads Save (private or unlisted) or Publish
-(public). If the button does not match, the click is refused. Nothing
-is read after a successful click, so the activity is recorded as
-<em>clicked, outcome not read</em>: check the upload in YouTube Studio.
-Studio's walk does not set a custom thumbnail. When the activity also
-has an <code class="code-short">Image URL</code>, the report says a custom thumbnail is not yet in
-the Studio walk. Set it in YouTube Studio.</p>
+<p><strong>Uploads a video</strong> with <code>blowhorn post --platform youtube</code>, through the
+Data API, when the profile has the <a href="/docs/reference/platforms/youtube/#the-data-api-consent">Data API consent</a>.
+Set the activity's <code class="code-short">Video URL</code>, <code class="code-short">Title</code> and <code class="code-short">Message Text</code> (the
+description). The upload is resumable, under your own OAuth client; see
+<a href="/docs/reference/platforms/youtube/#data-api-uploads">Data API uploads</a>. Without the consent, a real run
+is refused, and a dry run checks the upload, then says the real run
+refuses it and counts it as failed
+(<a href="/docs/reference/platforms/youtube/#what-a-real-run-refuses">What a real run refuses</a>).</p>
 </li>
 <li>
 <p><strong>Visibility</strong> is the activity's <code class="code-short">Visibility</code> setting: <code class="code-short">private</code> (the
-default), <code class="code-short">unlisted</code> or <code class="code-short">public</code>. Any other value is refused. Through
-the Data API, the visibility is read back from YouTube's answer after
-the upload and a different one is reported, not undone; see the Data
-API upload below.</p>
+default), <code class="code-short">unlisted</code> or <code class="code-short">public</code>. Any other value is refused. The
+visibility is sent with the upload, read back from YouTube's answer, and
+a different one is reported, not undone.</p>
 <p><strong>Short</strong> set to <code class="code-short">yes</code> marks a Short; the video must be 3 minutes or less
 and vertical or square (not wider than it is tall). That length and shape
 are measured only once the file is on disk, so a plan-only <code class="code-short">--dry-run</code>
-(which opens no browser) does not catch a Short that is too long or too
-wide. A live run, or a Google Chrome dry fire that downloads the file,
-refuses it before Studio's dialog proceeds (or, on the Data API path,
-before any byte is sent). See <a href="/docs/reference/content-queue/#youtube-settings">YouTube
+does not catch a Short that is too long or too wide. A real run refuses
+it once the file is downloaded, before any byte is sent. See <a href="/docs/reference/content-queue/#youtube-settings">YouTube
 settings</a>.</p>
 </li>
 <li>
-<p><strong>Comments, replies and likes.</strong> <code class="code-short">Comment on</code> set to a video address is a
-comment, and set to a comment's address (its <code class="code-short">&amp;lc=</code> link) is a reply.
-<code class="code-short">Amplify</code> set to a video address with no <code class="code-short">Message Text</code> is a like.
-A comment or reply with an <code class="code-short">@name</code> in it is refused before anything is
-typed. A reply to a reply is refused. If the Like button already reads
-as pressed, Blowhorn leaves it alone and records the like as done.
-That differs from Facebook, where an already-reacted post is left
-unclicked and is not recorded as done.</p>
+<p><strong>Comments, replies and likes</strong>, through the Data API, when the profile
+has the consent. <code class="code-short">Comment on</code> set to a video address is a comment, and
+set to a comment's address (its <code class="code-short">&amp;lc=</code> link) is a reply. <code class="code-short">Amplify</code> set
+to a video address with no <code class="code-short">Message Text</code> is a like. A comment or reply
+with an <code class="code-short">@name</code> in it is refused before anything is sent. A reply to a
+reply is refused. Without the consent, a real run is refused, and a dry
+run checks each comment, reply or like, then says the real run refuses
+it and counts it as failed.</p>
 </li>
 <li>
-<p><strong>Posts on the Posts tab.</strong> <code class="code-short">Community</code> set to <code class="code-short">yes</code> makes the activity a
-post on your channel's Posts tab instead of an upload. Posts run only in
-signed-in Chrome; there is no Data API call for them. A title, a video,
+<p><strong>Previews posts on the Posts tab.</strong> <code class="code-short">Community</code> set to <code class="code-short">yes</code> makes the
+activity a post on your channel's Posts tab instead of an upload. A real
+run is refused, because the Data API has no call for a Posts-tab post;
+a dry run checks the post, then says the real run refuses it and counts
+it as failed. A title, a video,
 <code class="code-short">Comment on</code>, <code class="code-short">Amplify</code> or an <code class="code-short">@</code> tag on a post row is refused by name.
 YouTube states no text length, so none is checked. At most one image
 (<code class="code-short">Image URL</code>) may be attached. That image is the post's picture. It is
@@ -904,17 +882,57 @@ every profile with a YouTube credential and leaves the others out; naming
 How long figures are kept, and what happens when you take the consent back,
 is in <a href="/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are
 kept</a>.</p>
-<p>With that consent in place, uploads, comments, replies and likes go
-through the Data API too, instead of Google Chrome; uploads on that
-path are experimental and have not been live-verified. A failure on
-one path never falls back to the other. Studio remains the supported
-default for uploads when the profile has no Data API consent.</p>
 </li>
 </ul>
+<h2 id="what-a-real-run-refuses">What a real run refuses</h2><p>Before a real <code class="code-short">blowhorn post</code> run, scheduled or started by you, downloads
+a video or sends anything, it reads every pending YouTube activity of every profile in the run. The first
+one that needs the signed-in YouTube page refuses the whole run: it exits 1,
+prints nothing on standard output, and sends nothing, for any activity or
+profile.</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">The pending activity</span></th>
+      <th scope="col" class="table-desc">What the run prints on standard error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key">An upload, from a profile without the Data API consent</span></td>
+      <td class="table-desc"><code>blowhorn: post cannot run this: a real YouTube upload without a consent, which Studio's upload dialog makes</code></td>
+    </tr>
+    <tr>
+      <td><span class="table-key">A comment, reply or like, from a profile without the consent</span></td>
+      <td class="table-desc"><code>blowhorn: post cannot run this: a real YouTube comment, reply or like without a consent, which the watch page makes</code></td>
+    </tr>
+    <tr>
+      <td><span class="table-key">A Posts-tab post, with or without the consent</span></td>
+      <td class="table-desc"><code>blowhorn: post cannot run this: a real YouTube post on the Posts tab, which the signed-in page makes</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>A dry fire of one unsaved YouTube order (<code>post --dry-run --payload-stdin</code>,
+and <strong>Dry fire</strong> in the desktop app's New order) is refused too, with or
+without the consent: <code>post cannot run this: a dry fire on a platform whose walk is not modelled (YouTube's upload dialog)</code>. A plan-only <code class="code-short">--dry-run</code>
+of the saved queue is not refused: it checks each row, then prints, for
+each row a real run refuses, the line it refuses it with and what to do,
+and counts that row as failed. For an upload without the consent:</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">YouTube: a real run refuses this row, and the whole run with it, before anything is sent: a real YouTube upload without a consent, which Studio&#39;s upload dialog makes. Give the profile the YouTube Data API consent first: blowhorn profile auth --platform youtube --profile your-profile</span></span></code></pre></div></div>
+</figure>
 <h2 id="the-data-api-consent">The Data API consent</h2><p>Analytics, and uploads, comments, replies and likes through the Data API,
 read the profile's own OAuth consent from its YouTube credential.
-Uploads through the Data API are experimental and not live-verified;
-Studio is the supported default when this consent is not given:</p>
+Without it, analytics skips the profile and a real upload, comment, reply
+or like is refused. Uploads through the Data API are experimental and not
+live-verified:</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -998,15 +1016,18 @@ again on the next pass.</p>
 profile's stored YouTube figures, as described above. The daily 30-day
 purge stays organization-wide.</p>
 <h2 id="what-blowhorn-does-not-do-on-youtube">What Blowhorn does not do on YouTube</h2><ul>
-<li><strong>A scheduled run never comments, replies, likes or posts on the Posts
-tab.</strong> YouTube treats automated engagement as spam, so those activities
-wait for a run you start yourself.</li>
-<li><strong>No sign-in for you.</strong> You sign in to YouTube by hand. A sign-in page, a
-verification step, a captcha, or YouTube sending the tab off its own site
-(where Blowhorn cannot read the address) stops YouTube for that profile.</li>
+<li><strong>No Google Chrome.</strong> A YouTube run never opens YouTube Studio, the
+Posts tab or a watch page, so it makes no Studio upload and no Posts-tab
+post, and it never falls back to Chrome when the Data API fails.</li>
+<li><strong>A scheduled run never comments, replies or likes.</strong> YouTube treats
+automated engagement as spam, so with the consent those activities wait
+for a run you start yourself. Without the consent, the scheduled run is
+refused whole, as <a href="/docs/reference/platforms/youtube/#what-a-real-run-refuses">What a real run refuses</a>
+says.</li>
 <li><strong>No cards or end screens</strong> on an upload, and no likes on comments.</li>
-<li><strong>One channel per profile</strong>: the one <code class="code-short">YT_CHANNEL_URL</code> names. If Studio
-shows another channel, the activity stops with nothing published.</li>
+<li><strong>One channel per profile</strong>: the one <code class="code-short">YT_CHANNEL_URL</code> names. If the
+consent was given for another channel, the upload is refused with
+nothing sent.</li>
 </ul>
 <p>Every profile has daily ceilings of its own on YouTube: 3 uploads, 2
 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5 subscribes a
@@ -1017,13 +1038,9 @@ past its ceiling waits for the next day. A dry run counts its planned
 rows against those ceilings for the rest of the same run, so it holds
 what the real run would; it does not stamp the activity, so the count
 does not carry into tomorrow.</p>
-<p>Without a Data API consent, a <a href="/docs/reference/post/">dry fire</a> walks Studio's upload
-dialog up to the final button and stops there. Studio keeps the upload as
-private once the file is attached, so delete it in YouTube Studio
-afterward. With a consent, a dry fire goes through the Data API and only
-prints the plan: nothing is sent and no draft is left. A dry run does not
-spend the Data API project's unit budget, because nothing is sent.</p>
-<p>Through the Data API, an upload is experimental and has not been
+<p>A dry run does not spend the Data API project's unit budget, because
+nothing is sent.</p>
+<h2 id="data-api-uploads">Data API uploads</h2><p>An upload through the Data API is experimental and has not been
 live-verified. It is a resumable upload under your own OAuth client. The file
 is sent in chunks (8 MiB by default, in 256 KiB units). A dropped connection
 is resumed on the next run of the same row (same file, channel and metadata)
@@ -1098,31 +1115,64 @@ stays recorded as uploaded. This call has not been live-checked.</p>
 <p>The engine can also edit a video's title, description or visibility, delete
 a video, and add a video to a playlist through the Data API. Blowhorn does
 not yet expose a command or a queue action for those calls.</p>
-<p>Subscribe outreach can open a channel address and click Subscribe once,
-never on a button that already reads Subscribed, and never on the
-profile's own channel. It has no command yet (it belongs beside <code class="code-short">follow</code>).
-A scheduled run would hold it.</p>
-<h2 id="when-a-studio-walk-stops-after-the-file-is-attached">When a Studio walk stops after the file is attached</h2><p>As soon as the file input takes the video, Studio saves the upload as
-private, including during a dry fire through Chrome. If the Google Chrome session is lost
-after that, or the walk stops on Checks or a channel mismatch, the row
-fails and the report tells you the draft is still in YouTube Studio.
-If attaching the file itself fails after the browser may have sent it,
-the report says Studio may have saved a draft; check YouTube Studio.</p>
-<p>When the attach itself succeeded, Blowhorn also records the leftover
-draft for that row on this computer (owner-only, next to the Data API
-upload sessions, and not in your Blowhorn account). A later Studio post
-of the same row is held and the file is not attached again. The run
-summary for that hold says &quot;held (Studio draft to resolve)&quot;. A hold for
-a daily cap still says &quot;held (daily cap)&quot;.</p>
-<p>The one sentence names the draft's title, when it was attached, and the video
-id or Studio address when the walk read one, and it tells you to delete or
-finish the draft in YouTube Studio, then run <code>blowhorn post --resolve-studio-draft</code> for the row. That command clears the record for the
-pending YouTube uploads the post would run. It does not open Chrome, attach a
-file, or mark the activity done. The next post attaches again.</p>
-<p>A Studio post that clicks the final button clears the
-record too. A Data API upload of the row leaves the record where it is
-and still resumes its own session. A plan-only <code class="code-short">--dry-run</code> does not
-download the file, so it cannot see the record.</p>
+<p>Blowhorn does not subscribe to channels: no command or queue action
+sends a subscribe.</p>
+<h2 id="held-activities-in-the-run-summary">Held activities in the run summary</h2><p>A held activity is not sent and stays pending for a later run. The run
+prints why under the activity, <code>Holding Activity N for a later run (&lt;reason&gt;).</code>, and the POST SUMMARY's Status column counts the held
+activities by the same reason, for example <code>1 held (daily cap), 2 held (rate limit)</code>.</p>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Status reads</span></th>
+      <th scope="col" class="table-desc">What held the activity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code class="code-short">held (daily cap)</code></span></td>
+      <td class="table-desc">A per-profile daily ceiling below, or your own <code class="code-short">defaults.caps.youtube</code> cap.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">held (API quota)</code></span></td>
+      <td class="table-desc">The Data API project's quota is spent (<code class="code-short">quotaExceeded</code>), or the run reached the units set in <code>BLOWHORN_YOUTUBE_API_DAILY_UNITS</code>.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">held (rate limit)</code></span></td>
+      <td class="table-desc">YouTube answered too many requests too quickly (<code class="code-short">rateLimitExceeded</code>, <code class="code-short">userRateLimitExceeded</code> or HTTP 429).</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">held (upload limit)</code></span></td>
+      <td class="table-desc">The channel reached the number of videos YouTube lets it upload (<code class="code-short">uploadLimitExceeded</code>), or the run started the uploads set in <code>BLOWHORN_YOUTUBE_API_DAILY_UPLOADS</code>.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">held (upload to resume)</code></span></td>
+      <td class="table-desc">A Data API upload stopped after six failures in a row with no progress (<code>BLOWHORN_YOUTUBE_UPLOAD_MAX_ATTEMPTS</code>). Its session is kept, and the next run of the same row resumes it.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code>held (needs a run you start)</code></span></td>
+      <td class="table-desc">A scheduled run reached a comment, reply or like, which runs only in a run you start yourself.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>A quota, rate-limit or upload-limit answer halts the Data API for the
+rest of the run. Every later Data API activity in that run is held for
+the same reason as the first.</p>
+<h2 id="studio-draft-records-from-an-earlier-version">Studio draft records from an earlier version</h2><p>An earlier version of Blowhorn uploaded through YouTube Studio in Google
+Chrome. When a Studio walk stopped after the file was attached, Studio kept
+the upload as a private draft, and Blowhorn recorded that draft for the row
+on this computer (owner-only, next to the Data API upload sessions, and not
+in your Blowhorn account). This version makes no Studio upload, so it
+records no draft and holds no activity for one.</p>
+<p><code>blowhorn post --resolve-studio-draft</code> still clears such a record, once you
+have deleted or finished the draft in YouTube Studio. It clears the record
+for each pending YouTube upload the post would run. It does not open
+Chrome, upload a file, or mark the activity done. A Data API upload of the
+row leaves the record where it is and still resumes its own session. A
+plan-only <code class="code-short">--dry-run</code> does not download the file, so it cannot see the
+record.</p>
 <h2 id="per-profile-daily-ceilings">Per-profile daily ceilings</h2><p>These are the ceilings the YouTube activities hold at, per profile, per
 day. Each one is Blowhorn's own, and unverified. YouTube publishes no
 per-account daily integer for any of them. The pages checked on
@@ -1244,32 +1294,33 @@ streams as these activities.</p>
       <th scope="col">Limits / notes</th>
     </tr>
   </thead>
-  <tbody><tr>
-        <th scope="row"><a href="#action-post">Post</a></th>
-        <td data-label="What it does">Uploads a video through YouTube Studio in your signed-in browser by default (after YouTube Data API consent, through YouTube&#39;s official API) with its title, description and visibility (private unless you choose unlisted or public), or as a Short. With Community set to yes, it publishes a post on your channel&#39;s Posts tab instead, always in the signed-in browser.</td>
-        <td data-label="Limits / notes">At most 3 uploads and 2 Posts tab posts per profile a day. A Short longer than 3 minutes or wider than it is tall is refused before anything opens. Check each upload in YouTube Studio.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-comment">Comment</a></th>
-        <td data-label="What it does">Comments on the YouTube video you point it at.</td>
-        <td data-label="Limits / notes">At most 10 a day per profile. A comment with an @name in it is refused. A scheduled run never comments; it waits for a run you start.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-reply">Reply</a></th>
-        <td data-label="What it does">Replies to the YouTube comment you point it at, by the comment&#39;s own link.</td>
-        <td data-label="Limits / notes">At most 10 a day per profile. A reply to a reply, or one with an @name in it, is refused. A scheduled run never replies.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-amplify">Amplify</a></th>
-        <td data-label="What it does">Likes a video from each of your profiles.</td>
+  <tbody>
+      <tr>
+        <th scope="row"><a href="#action-post">Publish a post</a></th>
+        <td data-label="What it does">Uploads a video through YouTube&#39;s Data API, with its title, description and visibility (private unless you choose unlisted or public), or as a Short. A Posts-tab post is refused, never sent.</td>
+        <td data-label="Limits / notes">At most 3 uploads per profile a day. A Short longer than 3 minutes or wider than it is tall is refused before anything is sent. A profile without the Data API consent is refused.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-comment">Comment or reply</a></th>
+        <td data-label="What it does">Comments on the YouTube video you point it at, or replies to the YouTube comment you point it at, by the comment&#39;s own link, through YouTube&#39;s Data API.</td>
+        <td data-label="Limits / notes">At most 10 comments and 10 replies a day per profile. A comment or reply with an @name in it is refused, and so is a reply to a reply. A scheduled run never comments or replies; it waits for a run you start.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></th>
+        <td data-label="What it does">Likes a video from each of your profiles, through YouTube&#39;s Data API.</td>
         <td data-label="Limits / notes">At most 20 likes a day per profile. A scheduled run never likes; it waits for a run you start.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-analytics">Analytics</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-analytics">Collect performance statistics</a></th>
         <td data-label="What it does">Reads your channel&#39;s and videos&#39; figures through the YouTube Analytics and Data APIs, with the profile&#39;s own OAuth consent.</td>
         <td data-label="Limits / notes">Read-only. A profile without the consent is skipped. YouTube figures are kept for 30 days.</td>
       </tr>
   </tbody>
 </table>
 </section>
-<h2 id="examples">Examples</h2><section class="action-example" id="action-post" aria-labelledby="action-post-title">
-  <h3 id="action-post-title" class="h3">Post</h3>
+<h2 id="examples">Examples</h2>
+  <section class="action-example" id="action-post" aria-labelledby="action-post-title">
+  <h3 id="action-post-title" class="h3">Publish a post</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-youtube-post">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-youtube-post-tab-app" href="#ex-youtube-post-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1317,10 +1368,11 @@ streams as these activities.</p>
   <div class="tabs-panel" id="ex-youtube-post-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">youtube Post examples</p>
+  <p class="visually-hidden">youtube Publish a post examples</p>
 </div>
-</section><section class="action-example" id="action-comment" aria-labelledby="action-comment-title">
-  <h3 id="action-comment-title" class="h3">Comment</h3>
+</section>
+  <section class="action-example" id="action-comment" aria-labelledby="action-comment-title">
+  <h3 id="action-comment-title" class="h3">Comment or reply</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-youtube-comment">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-youtube-comment-tab-app" href="#ex-youtube-comment-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1356,49 +1408,11 @@ streams as these activities.</p>
   <div class="tabs-panel" id="ex-youtube-comment-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">youtube Comment examples</p>
+  <p class="visually-hidden">youtube Comment or reply examples</p>
 </div>
-</section><section class="action-example" id="action-reply" aria-labelledby="action-reply-title">
-  <h3 id="action-reply-title" class="h3">Reply</h3>
-  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-youtube-reply">
-  <div class="tabs-list">
-    <a class="tabs-tab" id="ex-youtube-reply-tab-app" href="#ex-youtube-reply-app" data-tab="app" data-tab-status="placeholder">App</a>
-    <a class="tabs-tab" id="ex-youtube-reply-tab-cli" href="#ex-youtube-reply-cli" data-tab="cli" data-tab-status="placeholder">CLI</a>
-    <a class="tabs-tab" id="ex-youtube-reply-tab-rest" href="#ex-youtube-reply-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
-    <a class="tabs-tab is-on" id="ex-youtube-reply-tab-mcp" href="#ex-youtube-reply-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
-    <a class="tabs-tab" id="ex-youtube-reply-tab-skill" href="#ex-youtube-reply-skill" data-tab="skill" data-tab-status="available">Skill</a>
-  </div>
-  <div class="tabs-panel" id="ex-youtube-reply-app" data-tab-panel="app" data-tab-index="0">
-    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/youtube/reply.png</code> to fill this pane.</p></div>
-  </div>
-  <div class="tabs-panel" id="ex-youtube-reply-cli" data-tab-panel="cli" data-tab-index="1">
-    <div class="tabs-soon"><p class="ui">Not in the CLI yet</p><p class="caption muted">YouTube replies are not a distinct blowhorn command. Put the address in the activity's Comment on, then run blowhorn post --platform youtube.</p></div>
-  </div>
-  <div class="tabs-panel" id="ex-youtube-reply-rest" data-tab-panel="rest" data-tab-index="2">
-    <div class="tabs-soon"><p class="ui">Coming soon</p><p class="caption muted">The Blowhorn REST API is coming soon. Until then, use the CLI or MCP.</p></div>
-  </div>
-  <div class="tabs-panel" id="ex-youtube-reply-mcp" data-tab-panel="mcp" data-tab-index="3">
-    <p class="caption muted">Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go. <a href="/ai/mcp/">Blowhorn MCP server</a></p><figure class="term" data-lang="text">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">prompt</span>
-    <span class="term-lang" aria-hidden="true">Text</span>
-    <button type="button" class="term-copy" aria-label="Copy prompt to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Dry-run a reply from my personal profile to the comment at https://www.youtube.com/watch?v=abc123&amp;lc=xyz answering their question: the dry run walks every step and sends nothing. Show me what would happen and wait for my go before you confirm.</span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-  </div>
-  <div class="tabs-panel" id="ex-youtube-reply-skill" data-tab-panel="skill" data-tab-index="4">
-    <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
-  </div>
-  <p class="visually-hidden">youtube Reply examples</p>
-</div>
-</section><section class="action-example" id="action-amplify" aria-labelledby="action-amplify-title">
-  <h3 id="action-amplify-title" class="h3">Amplify</h3>
+</section>
+  <section class="action-example" id="action-amplify" aria-labelledby="action-amplify-title">
+  <h3 id="action-amplify-title" class="h3">Amplify a post (repost, quote, like, upvote or react)</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-youtube-amplify">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-youtube-amplify-tab-app" href="#ex-youtube-amplify-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1434,10 +1448,11 @@ streams as these activities.</p>
   <div class="tabs-panel" id="ex-youtube-amplify-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">youtube Amplify examples</p>
+  <p class="visually-hidden">youtube Amplify a post (repost, quote, like, upvote or react) examples</p>
 </div>
-</section><section class="action-example" id="action-analytics" aria-labelledby="action-analytics-title">
-  <h3 id="action-analytics-title" class="h3">Analytics</h3>
+</section>
+  <section class="action-example" id="action-analytics" aria-labelledby="action-analytics-title">
+  <h3 id="action-analytics-title" class="h3">Collect performance statistics</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-youtube-analytics">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-youtube-analytics-tab-app" href="#ex-youtube-analytics-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1485,7 +1500,7 @@ streams as these activities.</p>
   <div class="tabs-panel" id="ex-youtube-analytics-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">youtube Analytics examples</p>
+  <p class="visually-hidden">youtube Collect performance statistics examples</p>
 </div>
 </section>
 
@@ -1495,7 +1510,7 @@ streams as these activities.</p>
 <li><a href="/docs/how-to/publish/post-content/">Preview and publish queued posts</a> - the posting run.</li>
 <li><a href="/docs/reference/content-queue/">Content queue columns and activity states</a> - every column and setting each platform reads.</li>
 <li><a href="/docs/reference/chrome/">Chrome</a> - <code class="code-short">chrome open-profile</code> and the extension.</li>
-<li><a href="/docs/how-to/set-up/platform-accounts/#youtube">Set up your platform accounts</a> - the sign-in and the Data API consent, step by step.</li>
+<li><a href="/docs/how-to/set-up/platform-accounts/#youtube">Set up your platform accounts</a> - the channel ID and the Data API consent, step by step.</li>
 <li><a href="/docs/explanation/your-own-chrome/">Why Blowhorn uses your own browser</a> - browser versus API.</li>
 <li><a href="/docs/explanation/youre-in-control/">You're in control</a> - every safety control in one place.</li>
 </ul>
@@ -1503,7 +1518,7 @@ streams as these activities.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 9, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/platforms/youtube.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1538,12 +1553,15 @@ streams as these activities.</p>
   <ul>
     <li><a href="#live-checks">Live checks</a></li>
     <li><a href="#what-blowhorn-does-on-youtube">What Blowhorn does on YouTube</a></li>
+    <li><a href="#what-a-real-run-refuses">What a real run refuses</a></li>
     <li><a href="#the-data-api-consent">The Data API consent</a></li>
     <li><a href="#taking-the-data-api-consent-back">Taking the Data API consent back</a></li>
     <li><a href="#how-long-youtube-figures-are-kept">How long YouTube figures are kept</a></li>
     <li><a href="#what-blowhorn-does-not-do-on-youtube">What Blowhorn does not do on YouTube</a></li>
+    <li><a href="#data-api-uploads">Data API uploads</a></li>
     <li><a href="#data-api-project-quota">Data API project quota</a></li>
-    <li><a href="#when-a-studio-walk-stops-after-the-file-is-attached">When a Studio walk stops after the file is attached</a></li>
+    <li><a href="#held-activities-in-the-run-summary">Held activities in the run summary</a></li>
+    <li><a href="#studio-draft-records-from-an-earlier-version">Studio draft records from an earlier version</a></li>
     <li><a href="#per-profile-daily-ceilings">Per-profile daily ceilings</a></li>
     <li><a href="#limits">Limits</a></li>
     <li><a href="#supported-actions">Supported actions</a></li>

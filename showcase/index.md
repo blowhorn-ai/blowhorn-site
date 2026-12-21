@@ -36,7 +36,7 @@ From one recruit to a full squad. Install Blowhorn on one computer, then the nex
 - **Where technical teams talk.** Hacker News, Reddit, GitHub and Slack sit in the same queue as LinkedIn, X, Bluesky, YouTube and more.
 
 ## Where it works
-Blowhorn works with LinkedIn, X (Twitter), Reddit, Hacker News, Slack, Bluesky, GitHub, YouTube, Instagram, TikTok, Facebook.
+Blowhorn works with LinkedIn, X, Reddit, Hacker News, Slack, Bluesky, GitHub, YouTube.
 
 ## See the code
 

@@ -33,3 +33,4 @@
 
 - **No ranking at all on your home feed.** "No algorithms or ads to waste your time... receive their posts in chronological order" ([joinmastodon.org](https://joinmastodon.org/)). Post when your people are online, and boosts from real people are the only amplifier.
 
+

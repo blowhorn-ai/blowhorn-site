@@ -4,8 +4,14 @@
 > What Blowhorn can do on Facebook, and how each action behaves there.
 
 
-Blowhorn works on Facebook in your own signed-in Google Chrome,
-and this page lists what it can do there.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Facebook is coming soon. Blowhorn does not run there yet, so what follows is what is planned.
+
+- **Planned reach:** Browser, through the extension.
+- **Planned:** publish a post.
+
+<!-- END generated opening -->
 
 <!-- BEGIN generated limits: cargo xtask capabilities-docs; do not edit -->
 
@@ -23,7 +29,7 @@ The limits Blowhorn knows for Facebook.
 ## Supported actions
 
 
-- **None yet**: This platform isn't available yet.
+- **Publish a post** (coming soon): Planned: publishes a post.
 
 
 ## Related

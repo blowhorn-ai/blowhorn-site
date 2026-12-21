@@ -4,7 +4,14 @@
 > What Blowhorn can do on X (Twitter), and how each action behaves there.
 
 
-Blowhorn works on X in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to X there once, by hand. The credential Blowhorn checks is `X_USERNAME`, kept in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on X.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`X_CHROME_SESSION`, `X_USERNAME`, `X_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts from an activity; a message past 274 characters goes out as a thread.
 If a post asks for media and the upload into the compose form fails, the
@@ -43,12 +50,11 @@ The limits Blowhorn knows for X.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Publishes your message, with an image if you add one. A message longer than 274 characters goes out as a thread. Limits: X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.
-- **[Reply](#action-reply)**: Replies in a conversation when your post is addressed to it. Limits: X publishes 200 replies a day for an account without a checkmark, and no setting in Blowhorn goes past it.
-- **[Amplify](#action-amplify)**: Retweets or quotes a post from each of your profiles.
-- **[Follow](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself, skipping anyone you already follow. Limits: At most 400 follows per profile a day, and 15 in any 15 minutes, counted from that profile's follow log on this computer.
-- **[Analytics](#action-analytics)**: Records your follower and following counts on each run, so you can watch the trend. Limits: Read-only.
+- **[Publish a post](#action-post)**: Publishes your message, with an image if you add one. A message longer than 274 characters goes out as a thread. Limits: X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.
+- **[Comment or reply](#action-comment)**: Replies in a conversation when your post is addressed to it. Limits: X publishes 200 replies a day for an account without a checkmark, and no setting in Blowhorn goes past it.
+- **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Retweets or quotes a post from each of your profiles.
+- **[Follow accounts](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself, skipping anyone you already follow. Limits: At most 400 follows per profile a day, and 15 in any 15 minutes, counted from that profile's follow log on this computer.
+- **[Collect performance statistics](#action-analytics)**: Records your follower and following counts on each run, so you can watch the trend. Limits: Read-only.
 
 
 ## X (Twitter) replies

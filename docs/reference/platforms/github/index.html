@@ -41,7 +41,7 @@
 <link href="/scss/main.min.b7a243cc0763fb7cfb5d0c141b63501fd20661ccce4e6454343a8bfddd2a106c.css" rel="stylesheet" integrity="sha256-t6JDzAdj&#43;3z7XQwUG2NQH9IGYczOTmRUNDqL/d0qEGw=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.b3518130ac62f9f78828ecb56f2d9b0e782431d78bc4607692aaf2c5a4b0e00f.css" integrity="sha384-9kWM5+kNZViNeojhV7GErhovw6dtwuZsHerr7IMITvve8mPJrctLg8+6rhYneKKz">
+<link rel="stylesheet" href="/css/site.min.bc844f2c4c6ad457b07cb31f2cb9cf7520b280c52a64933e7d670c673baeb17f.css" integrity="sha384-eGsks/9o1upXCszMAuAsajlsSj+cHlfD3xOYdUCv3itj7vF9V1oO3FCphtY8eCLR">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c09ad97d708a93b954f2d3aec114b0a3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f1d97c42e26b8241feaa092f2ff6e576.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -339,6 +339,10 @@
     <a href="/docs/how-to/grow/watch-keywords/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowwatch-keywords"><span class="">Watch keywords</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowaccept-invitations-li">
     <a href="/docs/how-to/grow/accept-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowaccept-invitations"><span class="">Accept incoming invitations</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowinvite-to-a-linkedin-page-li">
+    <a href="/docs/how-to/grow/invite-to-a-linkedin-page/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowinvite-to-a-linkedin-page"><span class="">Invite connections to follow a LinkedIn Page</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowconnect-on-linkedin-li">
+    <a href="/docs/how-to/grow/connect-on-linkedin/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowconnect-on-linkedin"><span class="">Send LinkedIn connection requests</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowsquatter-sweep-li">
     <a href="/docs/how-to/grow/squatter-sweep/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowsquatter-sweep"><span class="">Sweep stalled GitHub assignments</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowwithdraw-invitations-li">
@@ -756,7 +760,13 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on GitHub through GitHub's API, never the browser, with the <code class="code-short">GH_TOKEN</code> in your account.</p>
+</details><!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+<p>Blowhorn works on GitHub.</p>
+<ul>
+<li><strong>Reach:</strong> API, never the browser.</li>
+<li><strong>Signs in with:</strong> Pasted GitHub token (<code class="code-short">GH_TOKEN</code>, <code class="code-short">GH_USERNAME</code>), kept in your Blowhorn account.</li>
+</ul>
+<!-- END generated opening -->
 <p>Follows accounts with <code class="code-short">blowhorn follow</code> and lists an audience with
 <code>blowhorn source --platform github --repo</code>. GitHub shows the stargazers and
 watchers lists only to a repository's admins and collaborators; see
@@ -796,40 +806,55 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
       <th scope="col">Limits / notes</th>
     </tr>
   </thead>
-  <tbody><tr>
-        <th scope="row"><a href="#action-react">React</a></th>
+  <tbody>
+      <tr>
+        <th scope="row"><a href="#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></th>
         <td data-label="What it does">Adds the five upbeat reactions (&#43;1, laugh, hooray, heart, rocket) to an issue or pull request from each of your profiles. Running it again adds none of them twice.</td>
         <td data-label="Limits / notes">GitHub doesn&#39;t publish posts; it needs an issue or pull request link.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-star">Star</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-star">Star a repository</a></th>
         <td data-label="What it does">Stars each named repository from every selected profile, over the REST API. A repository already starred is counted apart, never starred twice.</td>
         <td data-label="Limits / notes">GitHub only. Repositories are named on the command line; star cannot be scheduled.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-follow">Follow</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-follow">Follow accounts</a></th>
         <td data-label="What it does">Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target&#39;s followers, never the target itself.</td>
         <td data-label="Limits / notes">None</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-find">Find</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-find">Find posts (find and watch)</a></th>
         <td data-label="What it does">Searches issues and pull requests by query, with repository, type, and state filters.</td>
         <td data-label="Limits / notes">Read-only. Issues and pull requests only, not repositories or code.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-source">List a repository&#39;s audience</a></th>
+        <td data-label="What it does">Lists one audience of one or more repositories, stargazers unless you name another, and stores one row per login.</td>
+        <td data-label="Limits / notes">GitHub shows the stargazers and watchers lists only to a repository&#39;s admins and collaborators.</td>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-squatters">Sweep stale issue assignees</a></th>
+        <td data-label="What it does">Finds issues whose assignee has gone quiet, posts a polite fixed-template nudge, and after a grace period with no reply releases the assignment so someone else can pick the issue up.</td>
+        <td data-label="Limits / notes">Never reassigns to another person and never closes an issue.</td>
       </tr>
   </tbody>
 </table>
 </section>
-<h2 id="examples">Examples</h2><section class="action-example" id="action-react" aria-labelledby="action-react-title">
-  <h3 id="action-react-title" class="h3">React</h3>
-  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-react">
+<h2 id="examples">Examples</h2>
+  <section class="action-example" id="action-amplify" aria-labelledby="action-amplify-title">
+  <h3 id="action-amplify-title" class="h3">Amplify a post (repost, quote, like, upvote or react)</h3>
+  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-amplify">
   <div class="tabs-list">
-    <a class="tabs-tab" id="ex-github-react-tab-app" href="#ex-github-react-app" data-tab="app" data-tab-status="placeholder">App</a>
-    <a class="tabs-tab is-on" id="ex-github-react-tab-cli" href="#ex-github-react-cli" data-tab="cli" data-tab-status="available">CLI</a>
-    <a class="tabs-tab" id="ex-github-react-tab-rest" href="#ex-github-react-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
-    <a class="tabs-tab" id="ex-github-react-tab-mcp" href="#ex-github-react-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
-    <a class="tabs-tab" id="ex-github-react-tab-skill" href="#ex-github-react-skill" data-tab="skill" data-tab-status="available">Skill</a>
+    <a class="tabs-tab" id="ex-github-amplify-tab-app" href="#ex-github-amplify-app" data-tab="app" data-tab-status="placeholder">App</a>
+    <a class="tabs-tab is-on" id="ex-github-amplify-tab-cli" href="#ex-github-amplify-cli" data-tab="cli" data-tab-status="available">CLI</a>
+    <a class="tabs-tab" id="ex-github-amplify-tab-rest" href="#ex-github-amplify-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
+    <a class="tabs-tab" id="ex-github-amplify-tab-mcp" href="#ex-github-amplify-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
+    <a class="tabs-tab" id="ex-github-amplify-tab-skill" href="#ex-github-amplify-skill" data-tab="skill" data-tab-status="available">Skill</a>
   </div>
-  <div class="tabs-panel" id="ex-github-react-app" data-tab-panel="app" data-tab-index="0">
-    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/github/react.png</code> to fill this pane.</p></div>
+  <div class="tabs-panel" id="ex-github-amplify-app" data-tab-panel="app" data-tab-index="0">
+    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/github/amplify.png</code> to fill this pane.</p></div>
   </div>
-  <div class="tabs-panel" id="ex-github-react-cli" data-tab-panel="cli" data-tab-index="1">
+  <div class="tabs-panel" id="ex-github-amplify-cli" data-tab-panel="cli" data-tab-index="1">
     <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -844,10 +869,10 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure><p class="caption"><a href="/docs/reference/cli/post/">CLI reference</a></p>
   </div>
-  <div class="tabs-panel" id="ex-github-react-rest" data-tab-panel="rest" data-tab-index="2">
+  <div class="tabs-panel" id="ex-github-amplify-rest" data-tab-panel="rest" data-tab-index="2">
     <div class="tabs-soon"><p class="ui">Coming soon</p><p class="caption muted">The Blowhorn REST API is coming soon. Until then, use the CLI or MCP.</p></div>
   </div>
-  <div class="tabs-panel" id="ex-github-react-mcp" data-tab-panel="mcp" data-tab-index="3">
+  <div class="tabs-panel" id="ex-github-amplify-mcp" data-tab-panel="mcp" data-tab-index="3">
     <p class="caption muted">Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go. <a href="/ai/mcp/">Blowhorn MCP server</a></p><figure class="term" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -862,13 +887,14 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
   </div>
-  <div class="tabs-panel" id="ex-github-react-skill" data-tab-panel="skill" data-tab-index="4">
+  <div class="tabs-panel" id="ex-github-amplify-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">github React examples</p>
+  <p class="visually-hidden">github Amplify a post (repost, quote, like, upvote or react) examples</p>
 </div>
-</section><section class="action-example" id="action-star" aria-labelledby="action-star-title">
-  <h3 id="action-star-title" class="h3">Star</h3>
+</section>
+  <section class="action-example" id="action-star" aria-labelledby="action-star-title">
+  <h3 id="action-star-title" class="h3">Star a repository</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-star">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-github-star-tab-app" href="#ex-github-star-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -916,10 +942,11 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <div class="tabs-panel" id="ex-github-star-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">github Star examples</p>
+  <p class="visually-hidden">github Star a repository examples</p>
 </div>
-</section><section class="action-example" id="action-follow" aria-labelledby="action-follow-title">
-  <h3 id="action-follow-title" class="h3">Follow</h3>
+</section>
+  <section class="action-example" id="action-follow" aria-labelledby="action-follow-title">
+  <h3 id="action-follow-title" class="h3">Follow accounts</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-follow">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-github-follow-tab-app" href="#ex-github-follow-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -967,10 +994,11 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <div class="tabs-panel" id="ex-github-follow-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">github Follow examples</p>
+  <p class="visually-hidden">github Follow accounts examples</p>
 </div>
-</section><section class="action-example" id="action-find" aria-labelledby="action-find-title">
-  <h3 id="action-find-title" class="h3">Find</h3>
+</section>
+  <section class="action-example" id="action-find" aria-labelledby="action-find-title">
+  <h3 id="action-find-title" class="h3">Find posts (find and watch)</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-find">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-github-find-tab-app" href="#ex-github-find-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -1018,7 +1046,111 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <div class="tabs-panel" id="ex-github-find-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">github Find examples</p>
+  <p class="visually-hidden">github Find posts (find and watch) examples</p>
+</div>
+</section>
+  <section class="action-example" id="action-source" aria-labelledby="action-source-title">
+  <h3 id="action-source-title" class="h3">List a repository&#39;s audience</h3>
+  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-source">
+  <div class="tabs-list">
+    <a class="tabs-tab" id="ex-github-source-tab-app" href="#ex-github-source-app" data-tab="app" data-tab-status="placeholder">App</a>
+    <a class="tabs-tab is-on" id="ex-github-source-tab-cli" href="#ex-github-source-cli" data-tab="cli" data-tab-status="available">CLI</a>
+    <a class="tabs-tab" id="ex-github-source-tab-rest" href="#ex-github-source-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
+    <a class="tabs-tab" id="ex-github-source-tab-mcp" href="#ex-github-source-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
+    <a class="tabs-tab" id="ex-github-source-tab-skill" href="#ex-github-source-skill" data-tab="skill" data-tab-status="available">Skill</a>
+  </div>
+  <div class="tabs-panel" id="ex-github-source-app" data-tab-panel="app" data-tab-index="0">
+    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/github/source.png</code> to fill this pane.</p></div>
+  </div>
+  <div class="tabs-panel" id="ex-github-source-cli" data-tab-panel="cli" data-tab-index="1">
+    <figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn <span class="nb">source</span> --platform github --profile personal --repo acme/widgets --audience stargazers --dry-run</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure><p class="caption"><a href="/docs/reference/cli/source/">CLI reference</a></p>
+  </div>
+  <div class="tabs-panel" id="ex-github-source-rest" data-tab-panel="rest" data-tab-index="2">
+    <div class="tabs-soon"><p class="ui">Coming soon</p><p class="caption muted">The Blowhorn REST API is coming soon. Until then, use the CLI or MCP.</p></div>
+  </div>
+  <div class="tabs-panel" id="ex-github-source-mcp" data-tab-panel="mcp" data-tab-index="3">
+    <p class="caption muted">Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go. <a href="/ai/mcp/">Blowhorn MCP server</a></p><figure class="term" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">prompt</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+    <button type="button" class="term-copy" aria-label="Copy prompt to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Dry-run listing the stargazers of acme/widgets from my personal profile. Show me what would happen and wait for my go before you confirm.</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+  </div>
+  <div class="tabs-panel" id="ex-github-source-skill" data-tab-panel="skill" data-tab-index="4">
+    <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
+  </div>
+  <p class="visually-hidden">github List a repository&#39;s audience examples</p>
+</div>
+</section>
+  <section class="action-example" id="action-squatters" aria-labelledby="action-squatters-title">
+  <h3 id="action-squatters-title" class="h3">Sweep stale issue assignees</h3>
+  <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-github-squatters">
+  <div class="tabs-list">
+    <a class="tabs-tab" id="ex-github-squatters-tab-app" href="#ex-github-squatters-app" data-tab="app" data-tab-status="placeholder">App</a>
+    <a class="tabs-tab is-on" id="ex-github-squatters-tab-cli" href="#ex-github-squatters-cli" data-tab="cli" data-tab-status="available">CLI</a>
+    <a class="tabs-tab" id="ex-github-squatters-tab-rest" href="#ex-github-squatters-rest" data-tab="rest" data-tab-status="placeholder">REST API</a>
+    <a class="tabs-tab" id="ex-github-squatters-tab-mcp" href="#ex-github-squatters-mcp" data-tab="mcp" data-tab-status="available">MCP</a>
+    <a class="tabs-tab" id="ex-github-squatters-tab-skill" href="#ex-github-squatters-skill" data-tab="skill" data-tab-status="available">Skill</a>
+  </div>
+  <div class="tabs-panel" id="ex-github-squatters-app" data-tab-panel="app" data-tab-index="0">
+    <div class="tabs-soon"><p class="ui">Screenshot coming soon</p><p class="caption muted">Drop a PNG at <code>assets/docs/actions/github/squatters.png</code> to fill this pane.</p></div>
+  </div>
+  <div class="tabs-panel" id="ex-github-squatters-cli" data-tab-panel="cli" data-tab-index="1">
+    <figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <span class="term-lang" aria-hidden="true">Shell</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn github squatters --repo owner/name --dry-run</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure><p class="caption"><a href="/docs/reference/cli/github/">CLI reference</a></p>
+  </div>
+  <div class="tabs-panel" id="ex-github-squatters-rest" data-tab-panel="rest" data-tab-index="2">
+    <div class="tabs-soon"><p class="ui">Coming soon</p><p class="caption muted">The Blowhorn REST API is coming soon. Until then, use the CLI or MCP.</p></div>
+  </div>
+  <div class="tabs-panel" id="ex-github-squatters-mcp" data-tab-panel="mcp" data-tab-index="3">
+    <p class="caption muted">Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go. <a href="/ai/mcp/">Blowhorn MCP server</a></p><figure class="term" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">prompt</span>
+    <span class="term-lang" aria-hidden="true">Text</span>
+    <button type="button" class="term-copy" aria-label="Copy prompt to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Dry-run a sweep of stale issue assignees on owner/name and list who would be nudged. Show me what would happen and wait for my go before you confirm.</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+  </div>
+  <div class="tabs-panel" id="ex-github-squatters-skill" data-tab-panel="skill" data-tab-index="4">
+    <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
+  </div>
+  <p class="visually-hidden">github Sweep stale issue assignees examples</p>
 </div>
 </section>
 
@@ -1037,7 +1169,7 @@ written. See <a href="/docs/how-to/grow/squatter-sweep/">Sweep stalled GitHub as
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/platforms/github.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

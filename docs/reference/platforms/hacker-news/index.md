@@ -4,7 +4,14 @@
 > What Blowhorn can do on Hacker News, and how each action behaves there.
 
 
-Blowhorn works on Hacker News in your own Google Chrome, through the Blowhorn extension, signed in with the username and password in your account (`HN_USERNAME` with `HN_PASSWORD`).
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Hacker News.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`HN_CHROME_SESSION`, `HN_USERNAME`, `HN_PASSWORD`); None (Hacker News' public read API) (`HN_USERNAME`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Submits link and text posts and comments from activities. Titles hold 80
 characters; a longer title fails the activity rather than truncating,
@@ -29,9 +36,8 @@ The limits Blowhorn knows for Hacker News.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Submits a link or a text post. Titles hold up to 80 characters; a longer title is refused, never cut short, because a submission can't be edited once it's up. Limits: At most 2 link submissions per profile per UTC day; only link submissions are recorded, so only they count toward the cap. Preview first with --dry-run, because every submission is permanent. Blowhorn never votes.
-- **[Comment](#action-comment)**: Comments on the Hacker News item your post is addressed to, under your name.
+- **[Publish a post](#action-post)**: Submits a link or a text post. Titles hold up to 80 characters; a longer title is refused, never cut short, because a submission can't be edited once it's up. Limits: At most 2 link submissions per profile per UTC day; only link submissions are recorded, so only they count toward the cap. Preview first with --dry-run, because every submission is permanent. Blowhorn never votes.
+- **[Comment or reply](#action-comment)**: Comments on the Hacker News item your post is addressed to, under your name.
 
 
 ## Hacker News submissions and comments

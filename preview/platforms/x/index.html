@@ -24,7 +24,7 @@
     <link rel="icon" href="/assets/brand/logo/blowhorn-favicon-32.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/brand/logo/blowhorn-apple-touch-icon-180.png"><link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.b3518130ac62f9f78828ecb56f2d9b0e782431d78bc4607692aaf2c5a4b0e00f.css" integrity="sha384-9kWM5+kNZViNeojhV7GErhovw6dtwuZsHerr7IMITvve8mPJrctLg8+6rhYneKKz">
+<link rel="stylesheet" href="/css/site.min.bc844f2c4c6ad457b07cb31f2cb9cf7520b280c52a64933e7d670c673baeb17f.css" integrity="sha384-eGsks/9o1upXCszMAuAsajlsSj+cHlfD3xOYdUCv3itj7vF9V1oO3FCphtY8eCLR">
 
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -239,7 +239,7 @@
               <span>Post</span>
             </label>
             <label class="pp-choice ui">
-              <input type="radio" name="pp-type" value="respond" data-pp-choice data-label="Respond" data-action="reply">
+              <input type="radio" name="pp-type" value="respond" data-pp-choice data-label="Respond" data-action="comment">
               <span>Respond</span>
             </label>
             <label class="pp-choice ui">
@@ -271,7 +271,7 @@
           <div class="pp-local-head">
             <h2 id="pp-local-title" class="display">Only on your computer</h2>
             <p class="body-lg">Your login stays home.</p>
-            <p class="pp-reach"><span class="label">Reach</span> <span class="pp-reach-line">Your own signed-in browser, through the Blowhorn extension</span></p>
+            <p class="pp-reach"><span class="label">Reach</span> <span class="pp-reach-line">Browser, through the extension</span></p>
           </div>
 
           <div class="pp-stage">
@@ -389,15 +389,15 @@
             <tbody>
               <tr class="pp-row is-picked" data-action="post" data-pp-row="post">
                 <th scope="row" class="pp-cell-action">
-                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-post">Post</a>
+                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-post">Publish a post</a><span class="pp-type caption">Post</span>
                 </th>
                 <td data-pp-col="does">Publishes your message, with an image if you add one. A message longer than 274 characters goes out as a thread.</td>
                 <td data-pp-col="limits">X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.</td>
                 <td data-pp-col="cli"><code class="pp-cli"><span class="pp-tok">blowhorn</span> <span class="pp-tok">post</span> <span class="pp-tok">--platform</span> <span class="pp-tok">x</span> <span class="pp-tok">--profile</span> <span class="pp-tok">personal</span></code></td>
               </tr>
-              <tr class="pp-row" data-action="reply" data-pp-row="respond">
+              <tr class="pp-row" data-action="comment" data-pp-row="respond">
                 <th scope="row" class="pp-cell-action">
-                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-reply">Reply</a><span class="pp-type caption">Respond</span>
+                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-comment">Comment or reply</a><span class="pp-type caption">Respond</span>
                 </th>
                 <td data-pp-col="does">Replies in a conversation when your post is addressed to it.</td>
                 <td data-pp-col="limits">X publishes 200 replies a day for an account without a checkmark, and no setting in Blowhorn goes past it.</td>
@@ -405,7 +405,7 @@
               </tr>
               <tr class="pp-row" data-action="amplify" data-pp-row="amplify">
                 <th scope="row" class="pp-cell-action">
-                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-amplify">Amplify</a>
+                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a><span class="pp-type caption">Amplify</span>
                 </th>
                 <td data-pp-col="does">Retweets or quotes a post from each of your profiles.</td>
                 <td data-pp-col="limits"><span class="muted">None listed</span></td>
@@ -413,7 +413,7 @@
               </tr>
               <tr class="pp-row" data-action="follow">
                 <th scope="row" class="pp-cell-action">
-                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-follow">Follow</a>
+                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-follow">Follow accounts</a>
                 </th>
                 <td data-pp-col="does">Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target&#39;s followers, never the target itself, skipping anyone you already follow.</td>
                 <td data-pp-col="limits">At most 400 follows per profile a day, and 15 in any 15 minutes, counted from that profile&#39;s follow log on this computer.</td>
@@ -421,7 +421,7 @@
               </tr>
               <tr class="pp-row" data-action="analytics">
                 <th scope="row" class="pp-cell-action">
-                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-analytics">Analytics</a>
+                  <a class="pp-action-name" href="/docs/reference/platforms/x/#action-analytics">Collect performance statistics</a>
                 </th>
                 <td data-pp-col="does">Records your follower and following counts on each run, so you can watch the trend.</td>
                 <td data-pp-col="limits">Read-only.</td>

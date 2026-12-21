@@ -4,7 +4,14 @@
 > What Blowhorn can do on LinkedIn, and how each action behaves there.
 
 
-Blowhorn works on LinkedIn in your own signed-in Google Chrome, through the Blowhorn extension, in the Chrome profile you mapped. Sign in to LinkedIn there once, by hand. The credential Blowhorn checks, kept in your account, is the signed-in Chrome session you confirmed in setup (`LI_CHROME_SESSION`), or `LI_USERNAME` with `LI_PASSWORD`.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on LinkedIn.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`LI_CHROME_SESSION`, `LI_USERNAME`, `LI_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts to the feed from an activity; comments on a post when the activity's "Comment on"
 holds its address; amplifies by reposting.
@@ -20,13 +27,14 @@ No limits are recorded for LinkedIn.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Publishes your message to your LinkedIn feed, to a group, or to a Page you manage, with an image or link preview when you add one.
-- **[Comment](#action-comment)**: Comments on the LinkedIn post you point it at. Anything that isn't a LinkedIn post address stays a normal post.
-- **[Amplify](#action-amplify)**: Reposts a post from each of your profiles. A post you already reposted is never reposted twice.
-- **[Accept](#action-accept)**: Accepts the invitations people sent you, one at a time. An invitation LinkedIn flags with its "Take care when connecting" warning is skipped, never accepted. Limits: At most 20 confirmed acceptances a run, unless you set --limit.
-- **[Withdraw](#action-withdraw)**: Withdraws invitations you sent that have waited 21 days or more, to free room for new ones. Shows a preview until you add --apply. Limits: At most 20 confirmed withdrawals a run, unless you set --limit. LinkedIn blocks re-inviting a withdrawn person for up to three weeks.
-- **[Analytics](#action-analytics)**: Reads your Page's analytics for a date range and saves them, so you can watch the trend. Limits: Read-only.
+- **[Publish a post](#action-post)**: Publishes your message to your LinkedIn feed, to a group, or to a Page you manage, with an image or link preview when you add one.
+- **[Comment or reply](#action-comment)**: Comments on the LinkedIn post you point it at. Anything that isn't a LinkedIn post address stays a normal post.
+- **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Reposts a post from each of your profiles. A post you already reposted is never reposted twice.
+- **[Accept invitations](#action-accept)**: Accepts the invitations people sent you, one at a time. An invitation LinkedIn flags with its "Take care when connecting" warning is skipped, never accepted. Limits: At most 20 confirmed acceptances a run, unless you set --limit.
+- **[Withdraw stale invitations](#action-withdraw)**: Withdraws invitations you sent that have waited 21 days or more, to free room for new ones. Shows a preview until you add --apply. Limits: At most 20 confirmed withdrawals a run, unless you set --limit. LinkedIn blocks re-inviting a withdrawn person for up to three weeks.
+- **[Collect performance statistics](#action-analytics)**: Reads your Page's analytics for a date range and saves them, so you can watch the trend. Limits: Read-only.
+- **[Send connection requests](#action-connect)**: Sends a personal connection request to each person on a roster you keep, newest applicant first, and records each one so nobody is asked twice. Limits: At most --limit people are examined a run. A request that nothing confirms is held and never sent again by any run.
+- **[Invite connections to follow a Page](#action-invite)**: Invites your connections to follow a LinkedIn Page you manage, from the Page's invitation dialog or a Connections.csv export. Shows a preview with --dry-run. Limits: Never attempts more invitations than the Page's monthly invite credits allow.
 
 
 ## LinkedIn comments

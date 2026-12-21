@@ -41,7 +41,7 @@
 <link href="/scss/main.min.b7a243cc0763fb7cfb5d0c141b63501fd20661ccce4e6454343a8bfddd2a106c.css" rel="stylesheet" integrity="sha256-t6JDzAdj&#43;3z7XQwUG2NQH9IGYczOTmRUNDqL/d0qEGw=" crossorigin="anonymous">
 <link rel="preload" href="/assets/brand/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/brand/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.b3518130ac62f9f78828ecb56f2d9b0e782431d78bc4607692aaf2c5a4b0e00f.css" integrity="sha384-9kWM5+kNZViNeojhV7GErhovw6dtwuZsHerr7IMITvve8mPJrctLg8+6rhYneKKz">
+<link rel="stylesheet" href="/css/site.min.bc844f2c4c6ad457b07cb31f2cb9cf7520b280c52a64933e7d670c673baeb17f.css" integrity="sha384-eGsks/9o1upXCszMAuAsajlsSj+cHlfD3xOYdUCv3itj7vF9V1oO3FCphtY8eCLR">
 
     <script src="/js/vendor/jquery.min.fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a.js" defer integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"></script>
     <script src="/js/vendor/lunr.min.d802a4db88ab7be6be90d8c44a31a0f1697db28c254179baa75e704d51723068.js" defer integrity="sha384-ApLttwoVC2SrBrYyz70u4FQ1LIX5gCCI5Qv5iW2N/3HoJKgeYS5JefhQ8bPS7KfI"></script>
@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.c09ad97d708a93b954f2d3aec114b0a3.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.f1d97c42e26b8241feaa092f2ff6e576.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -339,6 +339,10 @@
     <a href="/docs/how-to/grow/watch-keywords/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowwatch-keywords"><span class="">Watch keywords</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowaccept-invitations-li">
     <a href="/docs/how-to/grow/accept-invitations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowaccept-invitations"><span class="">Accept incoming invitations</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowinvite-to-a-linkedin-page-li">
+    <a href="/docs/how-to/grow/invite-to-a-linkedin-page/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowinvite-to-a-linkedin-page"><span class="">Invite connections to follow a LinkedIn Page</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowconnect-on-linkedin-li">
+    <a href="/docs/how-to/grow/connect-on-linkedin/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowconnect-on-linkedin"><span class="">Send LinkedIn connection requests</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowsquatter-sweep-li">
     <a href="/docs/how-to/grow/squatter-sweep/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-togrowsquatter-sweep"><span class="">Sweep stalled GitHub assignments</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-togrowwithdraw-invitations-li">
@@ -757,7 +761,13 @@
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Blowhorn works on Hacker News in your own Google Chrome, through the Blowhorn extension, signed in with the username and password in your account (<code class="code-short">HN_USERNAME</code> with <code class="code-short">HN_PASSWORD</code>).</p>
+</details><!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+<p>Blowhorn works on Hacker News.</p>
+<ul>
+<li><strong>Reach:</strong> Browser, through the extension.</li>
+<li><strong>Signs in with:</strong> Chrome sign-in (<code class="code-short">HN_CHROME_SESSION</code>, <code class="code-short">HN_USERNAME</code>, <code class="code-short">HN_PASSWORD</code>); None (Hacker News' public read API) (<code class="code-short">HN_USERNAME</code>), kept in your Blowhorn account.</li>
+</ul>
+<!-- END generated opening -->
 <p>Submits link and text posts and comments from activities. Titles hold 80
 characters; a longer title fails the activity rather than truncating,
 because a submission cannot be edited after it lands. At most 2 link
@@ -797,20 +807,23 @@ there is nothing to configure and no way to turn it on.</p>
       <th scope="col">Limits / notes</th>
     </tr>
   </thead>
-  <tbody><tr>
-        <th scope="row"><a href="#action-post">Post</a></th>
+  <tbody>
+      <tr>
+        <th scope="row"><a href="#action-post">Publish a post</a></th>
         <td data-label="What it does">Submits a link or a text post. Titles hold up to 80 characters; a longer title is refused, never cut short, because a submission can&#39;t be edited once it&#39;s up.</td>
         <td data-label="Limits / notes">At most 2 link submissions per profile per UTC day; only link submissions are recorded, so only they count toward the cap. Preview first with --dry-run, because every submission is permanent. Blowhorn never votes.</td>
-      </tr><tr>
-        <th scope="row"><a href="#action-comment">Comment</a></th>
+      </tr>
+      <tr>
+        <th scope="row"><a href="#action-comment">Comment or reply</a></th>
         <td data-label="What it does">Comments on the Hacker News item your post is addressed to, under your name.</td>
         <td data-label="Limits / notes">None</td>
       </tr>
   </tbody>
 </table>
 </section>
-<h2 id="examples">Examples</h2><section class="action-example" id="action-post" aria-labelledby="action-post-title">
-  <h3 id="action-post-title" class="h3">Post</h3>
+<h2 id="examples">Examples</h2>
+  <section class="action-example" id="action-post" aria-labelledby="action-post-title">
+  <h3 id="action-post-title" class="h3">Publish a post</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-hacker-news-post">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-hacker-news-post-tab-app" href="#ex-hacker-news-post-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -858,10 +871,11 @@ there is nothing to configure and no way to turn it on.</p>
   <div class="tabs-panel" id="ex-hacker-news-post-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">hacker-news Post examples</p>
+  <p class="visually-hidden">hacker-news Publish a post examples</p>
 </div>
-</section><section class="action-example" id="action-comment" aria-labelledby="action-comment-title">
-  <h3 id="action-comment-title" class="h3">Comment</h3>
+</section>
+  <section class="action-example" id="action-comment" aria-labelledby="action-comment-title">
+  <h3 id="action-comment-title" class="h3">Comment or reply</h3>
   <div class="tabs" data-tabs data-tabs-group="surface" data-tabs-id="ex-hacker-news-comment">
   <div class="tabs-list">
     <a class="tabs-tab" id="ex-hacker-news-comment-tab-app" href="#ex-hacker-news-comment-app" data-tab="app" data-tab-status="placeholder">App</a>
@@ -897,7 +911,7 @@ there is nothing to configure and no way to turn it on.</p>
   <div class="tabs-panel" id="ex-hacker-news-comment-skill" data-tab-panel="skill" data-tab-index="4">
     <p class="caption muted">The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires.</p><p class="caption"><a href="/agents/claude-code/">Set up the skill</a></p>
   </div>
-  <p class="visually-hidden">hacker-news Comment examples</p>
+  <p class="visually-hidden">hacker-news Comment or reply examples</p>
 </div>
 </section>
 
@@ -923,7 +937,7 @@ activity; see <a href="/docs/reference/messages/">Messages and exit codes</a>.</
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026
+  Last modified December 21, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/platforms/hacker-news.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

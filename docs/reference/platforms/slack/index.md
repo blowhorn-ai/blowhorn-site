@@ -4,7 +4,14 @@
 > What Blowhorn can do on Slack, and how each action behaves there.
 
 
-Blowhorn works on Slack through Slack's API, never the browser, and sends as you. It uses a Slack token in your account (`SLACK_USER_TOKEN` or `SLACK_BOT_TOKEN`) or your Slack session, linked through the Blowhorn extension in Google Chrome.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Slack.
+
+- **Reach:** API, never the browser.
+- **Signs in with:** Slack browser session (`SLACK_XOXC_TOKEN`, `SLACK_D_COOKIE`, `SLACK_TEAM_DOMAIN`); Slack user token (`SLACK_USER_TOKEN`); Slack bot token (`SLACK_BOT_TOKEN`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Sends a message as you to a channel, a person, or a thread. One
 profile sends. `blowhorn post --platform slack --message` sends one
@@ -26,10 +33,8 @@ The limits Blowhorn knows for Slack.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Sends a message as you to a channel or to a person, as #channel, @user, a channel ID, or a channel link. Shows a preview until you confirm. Limits: One profile sends per run. A target Blowhorn can't read is refused, never sent somewhere else.
-- **[Reply](#action-reply)**: Replies in a thread when you give it the link to the message.
-- **[React](#action-react)**: Adds an emoji reaction to a message. A reaction already there is left as-is. Take it back with --remove.
+- **[Publish a post](#action-post)**: Sends a message as you to a channel or to a person, as #channel, @user, a channel ID, or a channel link, or replies in a thread when you give it the link to the message. Shows a preview until you confirm. Limits: One profile sends per run. A target Blowhorn can't read is refused, never sent somewhere else.
+- **[React to a message](#action-react)**: Adds an emoji reaction to a message. A reaction already there is left as-is. Take it back with --remove.
 
 
 ## Slack messages

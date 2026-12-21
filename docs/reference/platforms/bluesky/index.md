@@ -4,13 +4,22 @@
 > What Blowhorn can do on Bluesky, and how each action behaves there.
 
 
-Blowhorn works on Bluesky through Bluesky's API, never the browser. It uses `BLUESKY_HANDLE` with `BLUESKY_APP_PASSWORD`, kept in the profile's credential in your account: an app password, not your main password.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Bluesky.
+
+- **Reach:** API, never the browser.
+- **Signs in with:** Bluesky app password (`BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts up to 300 characters per post; longer messages split into
 threads. Reposts for amplify activities. Follows with `blowhorn follow`,
 unfollows one account with `blowhorn unfollow`, searches posts with
-`blowhorn find`. Analytics appends a follower and following trend activity
-per run.
+`blowhorn find`. `blowhorn analytics --platform bluesky` signs in with the
+profile's app password, reads its follower and following counts once and
+records them as one dated reading in your Blowhorn account. Per-post
+figures (likes, reposts, replies) are not collected yet.
 
 Bluesky publishes a limit of 1,666 records an hour and 11,666 a day per
 account, every post, like, repost, reply and follow counted together.
@@ -37,14 +46,13 @@ The limits Blowhorn knows for Bluesky.
 ## Supported actions
 
 
-
-- **[Post](#action-post)**: Publishes your message. A message longer than 300 characters goes out as a thread.
-- **[Reply](#action-reply)**: Replies to the Bluesky post you point it at.
-- **[Amplify](#action-amplify)**: Reposts a post from each of your profiles.
-- **[Follow](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself.
-- **[Unfollow](#action-unfollow)**: Unfollows one account.
-- **[Find](#action-find)**: Searches Bluesky posts for the words you give it.
-- **[Analytics](#action-analytics)**: Records your follower and following counts on each run, so you can watch the trend. Limits: Read-only.
+- **[Publish a post](#action-post)**: Publishes your message. A message longer than 300 characters goes out as a thread.
+- **[Comment or reply](#action-comment)**: Replies to the Bluesky post you point it at.
+- **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Reposts a post from each of your profiles.
+- **[Follow accounts](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself.
+- **[Unfollow accounts](#action-unfollow)**: Unfollows one account.
+- **[Find posts (find and watch)](#action-find)**: Searches Bluesky posts for the words you give it.
+- **[Collect performance statistics](#action-analytics)**: Records your follower and following counts on each run, so you can watch the trend. Limits: Read-only.
 
 
 ## Related
