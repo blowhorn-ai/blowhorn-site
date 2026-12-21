@@ -506,6 +506,10 @@ test-activity-feed:
 test-download:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/download.test.mjs
 
+## Unit tests for the platform-aware onboarding script on /welcome/.
+test-onboarding:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/onboarding.test.mjs
+
 ## Unit tests for the asset catalog search and grid paging (node:test, no extra dependencies).
 test-asset-catalog:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/asset-catalog.test.mjs
@@ -547,7 +551,7 @@ test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
 ## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms stage, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-stage test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
+test-scripts-site: test-internal-worker test-activity-feed test-download test-onboarding test-asset-catalog test-image-lightbox test-platforms-stage test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows.
@@ -832,6 +836,7 @@ clean:
 	test-activity-feed \
 	test-proof-rotation \
 	test-download \
+	test-onboarding \
 	test-image-lightbox \
 	test-resources \
 	test-pagefind-search \

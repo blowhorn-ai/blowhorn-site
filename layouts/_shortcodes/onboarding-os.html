@@ -1,0 +1,10 @@
+{{- $os := .Get 0 -}}
+{{- $hasWindows := isset hugo.Data.download "windows" -}}
+{{- if or (eq $os "mac") (and (eq $os "windows") $hasWindows) -}}
+<div class="onboarding-panel" data-os-panel="{{ $os }}">
+  {{- if $hasWindows -}}
+  <p class="label onboarding-panel-label">{{ if eq $os "windows" }}Windows Preview{{ else }}macOS{{ end }}</p>
+  {{- end -}}
+  {{ .Inner | .Page.RenderString }}
+</div>
+{{- end -}}
