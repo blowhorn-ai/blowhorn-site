@@ -13,7 +13,7 @@ content file is content/en/home-reveille.md (today's homepage, kept as a
 preview). A new home-signal.md or other theme-named page fails this check.
 
 Activity and platform counts in copy must match supported rows in
-data/integrations.json plus actions in data/platforms/<id>.yaml, and each
+the registry (data/routes.json, shipped platforms and actions only), and each
 figure must be wrapped in a data-count-* span. The home page and
 /integrations/ show the action count only and never a coming-soon count. The
 home page links to /integrations/, which holds the platform map. That section
@@ -23,23 +23,15 @@ matching hash, so JS enhancement cannot leave all four panels stacked.
 once (catalog_duplicate_problems, #784): the map's By type panel points at
 the catalog's sections instead of listing them again.
 
-No platform-availability "Coming soon" label may return: the catalog, the
-action matrix, the docs platform pages and the docs all-actions table are
-scanned for it (check_platform_labels), and the showcase page's "Where it
-works" section is scanned too. The built home page (and the Reveille preview)
-is scanned for a returned split as well (check_home_soon_split): no "Coming
-soon" group heading, and no "Coming soon" label on a listed platform or right
-beside one. The home page keeps its out-of-scope "coming soon" copy, so it is
-not scanned with the blanket match the platform pages get. The site's own copy
-is scanned at the source
-as well (check_platform_soon_copy): no sentence in content/en/ outside the
-synced docs, or in data/, may name a platform data/integrations.json lists
-and call it coming soon, and no data or front matter record (a table row,
-an FAQ entry) may name one in one field and say "Coming soon" in another,
-so a compare page's Networks row or an FAQ answer cannot keep one after the
-platform ships. Other "coming soon" copy stays out
-of scope: team invites, the Windows waitlist and /coming-soon/thanks/, the
-REST API and Risk Profile, which name no platform.
+A platform the registry lists as shipped is never called coming soon: its
+docs page carries no "Coming soon" label (check_platform_labels), the
+showcase page's "Where it works" section carries none, the built home page
+(and the Reveille preview) has no Coming soon group heading and no label on
+or beside a shipped platform (check_home_soon_split), and no site copy names
+one and calls it coming soon (check_platform_soon_copy). Unshipped platforms
+do read Coming soon. Other "coming soon" copy stays out of scope: team
+invites, the Windows waitlist, /coming-soon/thanks/, the REST API and Risk
+Profile, which name no platform.
 
 Blowhorn's networks are never counted either (check_countable_network_copy):
 "eight networks" or "seven fronts" in site copy fails, so a new platform
@@ -58,6 +50,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
+
+import registry_data
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -83,15 +77,6 @@ def expected_home_theme():
     themes = json.loads((ROOT / "data/themes.json").read_text(encoding="utf-8"))
     override = front_matter_theme(ROOT / "content/en/_index.md")
     return override or themes["default"]
-
-
-def yaml_action_ids(platform_id: str):
-    yaml_path = ROOT / "data" / "platforms" / f"{platform_id}.yaml"
-    return [
-        line.split("id:", 1)[1].strip()
-        for line in yaml_path.read_text(encoding="utf-8").splitlines()
-        if line.startswith("  - id:")
-    ]
 
 
 def theme_ids():
@@ -168,16 +153,8 @@ def extra_theme_content(root=ROOT):
 
 
 def counts():
-    data = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-    platforms = 0
-    activities = 0
-    for item in data["platforms"]:
-        if item["status"] == "supported":
-            platforms += 1
-            yaml_path = ROOT / "data" / "platforms" / f"{item['id']}.yaml"
-            if yaml_path.is_file():
-                activities += len(yaml_action_ids(item["id"]))
-    return platforms, activities
+    shipped = registry_data.shipped_platforms()
+    return len(shipped), sum(len(registry_data.action_ids(slug)) for slug in shipped)
 
 
 class AttrCollector(HTMLParser):
@@ -262,22 +239,11 @@ def without_example_placeholders(html: str) -> str:
 
 
 def check_platform_labels(build_dir: Path, root: Path) -> list[str]:
-    """Fail if a platform-availability "Coming soon" label returns on a
-    platform surface. Scoped to the pages that list platforms, so the
-    out-of-scope "coming soon" copy (team invites, the Windows waitlist,
-    the REST API, compare pages) does not trip it."""
+    """Fail if a shipped platform's docs page, or the showcase page's "Where
+    it works" section, carries a "Coming soon" label."""
     problems: list[str] = []
-    data = json.loads((root / "data/integrations.json").read_text(encoding="utf-8"))
-    pages = [
-        "integrations/index.html",
-        "integrations/actions/index.html",
-        "docs/index.html",
-        "docs/reference/platforms/index.html",
-        "docs/reference/platforms/actions/index.html",
-    ]
-    for item in data["platforms"]:
-        pages.append(f"docs/reference/platforms/{item['id']}/index.html")
-    for rel in pages:
+    for slug in registry_data.shipped_platforms(root):
+        rel = f"docs/reference/platforms/{slug}/index.html"
         path = build_dir / rel
         if not path.is_file():
             problems.append(f"platform label guard: {rel} was not built")
@@ -306,19 +272,14 @@ BARE_SOON_RE = re.compile(r"\W*coming[ -]soon\W*", re.I)
 
 
 def platform_names(root: Path) -> list[str]:
-    """Every name a listed platform goes by in copy: its YAML or catalog
-    name, and that name without a parenthetical ("X (Twitter)" is also X)."""
-    data = json.loads((root / "data/integrations.json").read_text(encoding="utf-8"))
+    """Every name a shipped platform goes by in copy: its registry name, and
+    that name without a parenthetical."""
     names: set[str] = set()
-    for item in data["platforms"]:
-        name = item.get("name")
-        yaml_path = root / "data" / "platforms" / f"{item['id']}.yaml"
-        if yaml_path.is_file():
-            name = yaml.safe_load(yaml_path.read_text(encoding="utf-8")).get("name") or name
-        if not name:
+    for platform in registry_data.platforms(root).values():
+        if platform["availability"] != "shipped":
             continue
-        names.add(name)
-        names.add(re.sub(r"\s*\(.*?\)", "", name).strip())
+        names.add(platform["name"])
+        names.add(re.sub(r"\s*\(.*?\)", "", platform["name"]).strip())
     return sorted(names)
 
 
@@ -483,11 +444,11 @@ CATALOG_CARD_RE = re.compile(
 )
 
 
-def catalog_duplicate_problems(html: str, categories: list) -> list[str]:
+def catalog_duplicate_problems(html: str, categories: list, platform_ids: list) -> list[str]:
     """Issue #784: /integrations/ shows each category heading ("Your
     browser") and each of its platform cards once. The map's By type panel
     points at the catalog's sections; it must not list them a second time,
-    and data/integrations.json must not list a category or platform twice."""
+    and data/integrations.json must not list a category twice."""
     problems = []
     cleaned = SCRIPT_STYLE_RE.sub("", html)
     headings = [" ".join(plain_text(m.group(2)).split()) for m in HEADING_RE.finditer(cleaned)]
@@ -498,12 +459,12 @@ def catalog_duplicate_problems(html: str, categories: list) -> list[str]:
             problems.append(
                 f"/integrations/index.html has {found} {group['name']!r} headings, want 1"
             )
-        for pid in group["platforms"]:
-            found = cards.count(pid)
-            if found != 1:
-                problems.append(
-                    f"/integrations/index.html has {found} {pid!r} catalog cards, want 1"
-                )
+    for pid in platform_ids:
+        found = cards.count(pid)
+        if found != 1:
+            problems.append(
+                f"/integrations/index.html has {found} {pid!r} catalog cards, want 1"
+            )
     return problems
 
 
@@ -580,14 +541,13 @@ ALL_NETWORK_LISTS_ALLOWED = {
 
 
 def supported_network_names(root: Path) -> list[str]:
-    """The networks Blowhorn acts on: every data/platforms/<id>.yaml, by its
-    name without a parenthetical ("X (Twitter)" is X in copy)."""
-    names = []
-    for path in sorted((root / "data" / "platforms").glob("*.yaml")):
-        name = yaml.safe_load(path.read_text(encoding="utf-8")).get("name")
-        if name:
-            names.append(re.sub(r"\s*\(.*?\)", "", name).strip())
-    return names
+    """The networks Blowhorn acts on: every platform the registry lists as
+    shipped, by its name without a parenthetical."""
+    return sorted(
+        re.sub(r"\s*\(.*?\)", "", p["name"]).strip()
+        for p in registry_data.platforms(root).values()
+        if p["availability"] == "shipped"
+    )
 
 
 def plain_text(text: str) -> str:
@@ -732,7 +692,11 @@ def main(root: Path) -> int:
         if panels != 4:
             problems.append(f"/integrations/index.html has {panels} platform panels, want 4")
         integrations = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-        problems.extend(catalog_duplicate_problems(html, integrations["categories"]))
+        problems.extend(
+            catalog_duplicate_problems(
+                html, integrations["categories"], [p["id"] for p in integrations["platforms"]]
+            )
+        )
         problems.extend(platforms_default_problems())
 
     problems.extend(check_platform_labels(root, ROOT))

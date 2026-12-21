@@ -4,10 +4,17 @@
 > {{ . }}
 {{ end }}
 > {{ .Params.lead }}
-{{ with .Params.matrix }}{{ $acts := $.Params.actions }}
-| Platform |{{ range $acts }} {{ .name }} |{{ end }}
-| --- |{{ range $acts }} --- |{{ end }}
-{{ range . }}{{ $row := . }}| {{ .platform }} |{{ range $acts }}{{ with index $row .key }} {{ .risk }}{{ with .text }}: {{ . }}{{ end }} |{{ else }} none |{{ end }}{{ end }}
+{{ if .Params.matrix }}{{ $fm := partial "field-matrix.html" . }}
+| Platform |{{ range $fm.columns }} {{ .name }} |{{ end }}
+| --- |{{ range $fm.columns }} --- |{{ end }}
+{{ range $fm.rows }}| {{ .platform }} |{{ range .cells }} {{ .label }}{{ with .text }}: {{ . }}{{ end }}{{ range .refs }} [{{ . }}]{{ end }} |{{ end }}
+{{ end }}
+{{ range $grade := slice "safe" "care" "risky" }}- {{ $grade }}: {{ index $fm.grades $grade }}
 {{ end }}{{ end }}
 {{ .RenderShortcodes }}
+{{ if .Params.matrix }}
+## Notes and sources
+
+{{ range (partial "field-matrix.html" .).notes }}{{ .number }}. {{ with .quote }}{{ . }} {{ end }}[{{ .title }}]({{ .url }})
+{{ end }}{{ end }}
 {{ end -}}

@@ -5,7 +5,14 @@ description: "What Blowhorn can do on GitHub, and how each action behaves there.
 weight: 231
 ---
 
-Blowhorn works on GitHub through GitHub's API, never the browser, with the `GH_TOKEN` in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on GitHub.
+
+- **Reach:** API, never the browser.
+- **Signs in with:** Pasted GitHub token (`GH_TOKEN`, `GH_USERNAME`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Follows accounts with `blowhorn follow` and lists an audience with
 `blowhorn source --platform github --repo`. GitHub shows the stargazers and

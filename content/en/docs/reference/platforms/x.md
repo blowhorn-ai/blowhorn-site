@@ -5,7 +5,14 @@ description: "What Blowhorn can do on X (Twitter), and how each action behaves t
 weight: 226
 ---
 
-Blowhorn works on X in your own signed-in Google Chrome, through the Blowhorn extension. Sign in to X there once, by hand. The credential Blowhorn checks is `X_USERNAME`, kept in your account.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on X.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`X_CHROME_SESSION`, `X_USERNAME`, `X_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts from an activity; a message past 274 characters goes out as a thread.
 If a post asks for media and the upload into the compose form fails, the

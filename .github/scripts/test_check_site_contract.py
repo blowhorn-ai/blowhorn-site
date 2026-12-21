@@ -64,11 +64,12 @@ class RedirectCheckTest(unittest.TestCase):
         self.assertIn("main", ids)
         self.assertIn("matrix-title", ids)
         root = Path(__file__).resolve().parents[2]
-        actions = json.loads((root / "data/actions.json").read_text(encoding="utf-8"))
-        for group in actions["groups"]:
+        registry = json.loads((root / "data/routes.json").read_text(encoding="utf-8"))
+        for group in registry["groups"]:
             self.assertIn(f"group-{group['id']}", ids)
-        for action in actions["actions"]:
-            self.assertIn(f"action-{action['id']}", ids)
+        # Reply folded into Comment or reply; links already out there still land.
+        for anchor in ("action-comment", "action-reply"):
+            self.assertIn(anchor, ids)
 
 
 class LlmsContentCheckTest(unittest.TestCase):

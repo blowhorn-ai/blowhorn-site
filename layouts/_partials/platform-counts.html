@@ -1,14 +1,10 @@
-{{- /* Counts derived from data/integrations.json plus
-  hugo.Data.platforms actions. Never hardcode these in copy. A platform
-  with no data/platforms/<id>.yaml lists no actions yet and adds none
-  to the count. */ -}}
+{{- /* Counts of what works today, derived from the registry (registry.html):
+  supported platforms and the actions they take. Coming-soon platforms and
+  planned actions are never counted. Never hardcode these in copy. */ -}}
 {{- $platforms := 0 -}}
 {{- $activities := 0 -}}
-{{- range hugo.Data.integrations.platforms -}}
+{{- range where (partialCached "registry.html" . "registry").platforms "status" "supported" -}}
   {{- $platforms = add $platforms 1 -}}
-  {{- $yaml := index hugo.Data.platforms .id -}}
-  {{- if $yaml -}}
-    {{- $activities = add $activities (len $yaml.actions) -}}
-  {{- end -}}
+  {{- $activities = add $activities (len .resolved) -}}
 {{- end -}}
 {{- return dict "platforms" $platforms "activities" $activities -}}

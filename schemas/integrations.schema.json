@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://blowhorn.ai/schemas/integrations.schema.json",
   "title": "Integrations catalog and platforms section",
-  "description": "data/integrations.json: homepage platforms-section treatments and the map of networks. Name, logo and actions come from data/platforms/<id>.yaml via hugo.Data.platforms; a platform with no YAML keeps its own name and logo in this file. Hyphens never em dashes. GitHub must set posts to false.",
+  "description": "data/integrations.json: homepage platforms-section treatments and the map of networks. Names, availability, reach and actions come from data/routes.json; this file adds each platform's order, logo and example link. Hyphens never em dashes.",
   "type": "object",
   "additionalProperties": false,
   "required": ["headline", "lede", "major", "catalogPath", "matrix", "defaultTreatment", "treatments", "categories", "platforms"],
@@ -115,7 +115,7 @@
       "not": { "pattern": "\u2014" }
     },
     "major": {
-      "description": "Signal home Major card. supporting takes one %s, filled with the first supported platform names from data/platforms, in integrations.json order.",
+      "description": "Signal home Major card. supporting takes one %s, filled with the first supported platform names, in integrations.json order.",
       "type": "object",
       "additionalProperties": false,
       "required": ["headline", "supporting"],
@@ -131,7 +131,7 @@
       }
     },
     "matrix": {
-      "description": "Copy for the action matrix page (path) and the docs all-actions table (docsPath). Rows, columns and cells come from data/actions.json and data/platforms/<id>.yaml; never list actions or platforms here. Status is shown by exception: a listed action is supported and carries no label or check, so exceptions names only none (an empty cell, with this label as screen-reader text).",
+      "description": "Copy for the action matrix page (path) and the docs all-actions table (docsPath). Rows, columns and cells come from the registry (data/routes.json); never list actions or platforms here. Status is shown by exception: a supported action carries no label or check, so exceptions names only soon and none (screen-reader and tooltip text).",
       "type": "object",
       "additionalProperties": false,
       "required": ["path", "docsPath", "label", "headline", "lede", "cta", "docsCta", "catalogCta", "tally", "exceptions"],
@@ -158,9 +158,10 @@
         },
         "exceptions": {
           "type": "array",
-          "minItems": 1,
-          "maxItems": 1,
+          "minItems": 2,
+          "maxItems": 2,
           "items": [
+            { "allOf": [{ "$ref": "#/definitions/matrixStatus" }, { "properties": { "id": { "const": "soon" } } }] },
             { "allOf": [{ "$ref": "#/definitions/matrixStatus" }, { "properties": { "id": { "const": "none" } } }] }
           ]
         }
@@ -171,7 +172,7 @@
       "additionalProperties": false,
       "required": ["id", "label"],
       "properties": {
-        "id": { "type": "string", "enum": ["none"] },
+        "id": { "type": "string", "enum": ["soon", "none"] },
         "label": {
           "type": "string",
           "minLength": 1,
@@ -193,7 +194,7 @@
     "category": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "summary", "platforms"],
+      "required": ["id", "name", "summary"],
       "properties": {
         "id": { "$ref": "#/definitions/id" },
         "name": { "$ref": "#/definitions/copy" },
@@ -202,62 +203,26 @@
           "minLength": 1,
           "maxLength": 200,
           "not": { "pattern": "\u2014" }
-        },
-        "platforms": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": { "$ref": "#/definitions/id" }
         }
       }
     },
     "platform": {
+      "description": "What the site adds to one registry platform (data/routes.json), by its slug: column order, logo and the hero demo's example link. Names, availability, reach and actions are the registry's.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "status", "viaLabel", "posts", "docs"],
+      "required": ["id", "logo"],
       "properties": {
         "id": { "$ref": "#/definitions/id" },
-        "name": { "$ref": "#/definitions/copy" },
-        "status": {
-          "type": "string",
-          "enum": ["supported"]
-        },
-        "viaLabel": { "$ref": "#/definitions/copy" },
-        "posts": {
-          "description": "true when Blowhorn can publish a post or message as you. GitHub is false: reactions on issues only.",
-          "type": "boolean"
-        },
         "logo": {
           "type": "string",
           "pattern": "^assets/platforms/.+"
-        },
-        "docs": {
-          "type": "string",
-          "pattern": "^/docs/reference/platforms/[a-z0-9-]+/$"
         },
         "exampleLink": {
           "type": "string",
           "maxLength": 80,
           "not": { "pattern": "\u2014" }
-        },
-        "demoMeta": {
-          "type": "string",
-          "maxLength": 80,
-          "not": { "pattern": "\u2014" }
         }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": { "id": { "const": "github" } },
-            "required": ["id"]
-          },
-          "then": {
-            "properties": { "posts": { "const": false } },
-            "required": ["posts"]
-          }
-        }
-      ]
+      }
     }
   }
 }

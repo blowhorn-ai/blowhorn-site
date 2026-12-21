@@ -1,0 +1,64 @@
+{{- /* The Field Manual action matrix, from the registry (data/routes.json):
+  a column per action graded on any platform, a row per platform, and the
+  numbered sources the grades cite, in the order the table first cites them.
+  Returns dict: columns (id, name), rows (platform, page, via, cells), grades
+  (dict grade -> meaning), notes (number, title, url, quote). Each cell is
+  dict state ("safe", "care", "risky", "ungraded", "soon" or "none"), label,
+  text, refs (note numbers). */ -}}
+{{- $reg := hugo.Data.routes -}}
+{{- $site := partialCached "registry.html" . "registry" -}}
+{{- $columns := slice -}}
+{{- range $a := $site.actions -}}
+  {{- $graded := false -}}
+  {{- range $reg.platforms }}{{ range .operations }}{{ if and (eq .id $a.id) .risk }}{{ $graded = true }}{{ end }}{{ end }}{{ end -}}
+  {{- if $graded }}{{ $columns = $columns | append $a }}{{ end -}}
+{{- end -}}
+{{- $labels := dict "safe" "Safe" "care" "Use care" "risky" "Risky" "ungraded" "Supported, not graded" "soon" "Coming soon" "none" "Not supported" -}}
+{{- $cited := slice -}}
+{{- $rows := slice -}}
+{{- range $p := $site.platforms -}}
+  {{- $raw := index (where $reg.platforms "slug" $p.id) 0 -}}
+  {{- $cells := slice -}}
+  {{- range $c := $columns -}}
+    {{- $state := "none" -}}{{- $text := "" -}}{{- $refs := slice -}}
+    {{- range where $raw.operations "id" $c.id -}}
+      {{- if ne .status "shipped" -}}
+        {{- $state = "soon" -}}
+      {{- else if .risk -}}
+        {{- $state = .risk.grade -}}
+        {{- $text = .risk.text | default "" -}}
+        {{- range .risk.sources -}}
+          {{- if not (in $cited .) }}{{ $cited = $cited | append . }}{{ end -}}
+          {{- $key := . -}}
+          {{- range $i, $v := $cited }}{{ if eq $v $key }}{{ $refs = $refs | append (add $i 1) }}{{ end }}{{ end -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $state = "ungraded" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $cells = $cells | append (dict "state" $state "label" (index $labels $state) "text" $text "refs" $refs) -}}
+  {{- end -}}
+  {{- $page := "" -}}
+  {{- $slug := $p.id -}}
+  {{- if ne $p.status "supported" }}{{ $slug = "other-feeds" }}{{ end -}}
+  {{- with site.GetPage (printf "/field-manual/%s" $slug) }}{{ $page = .RelPermalink }}{{ end -}}
+  {{- $via := $p.reach -}}
+  {{- if ne $p.status "supported" }}{{ $via = "Coming soon" }}{{ end -}}
+  {{- $rows = $rows | append (dict "platform" $p.name "page" $page "via" $via "cells" $cells) -}}
+{{- end -}}
+{{- with $reg.not_supported -}}
+  {{- $names := slice -}}
+  {{- range . }}{{ $names = $names | append .name }}{{ end -}}
+  {{- $cells := slice -}}
+  {{- range $columns }}{{ $cells = $cells | append (dict "state" "none" "label" (index $labels "none") "text" "" "refs" slice) }}{{ end -}}
+  {{- $page := "" -}}
+  {{- with site.GetPage "/field-manual/other-feeds" }}{{ $page = .RelPermalink }}{{ end -}}
+  {{- $rows = $rows | append (dict "platform" (delimit $names ", ") "page" $page "via" "Not supported by Blowhorn" "cells" $cells) -}}
+{{- end -}}
+{{- $notes := slice -}}
+{{- range $i, $key := $cited -}}
+  {{- $src := index $reg.sources $key -}}
+  {{- if not $src }}{{ errorf "field-matrix: data/routes.json cites source %q but does not list it" $key }}{{ end -}}
+  {{- $notes = $notes | append (dict "number" (add $i 1) "title" $src.title "url" $src.url "quote" ($src.quote | default "")) -}}
+{{- end -}}
+{{- return dict "columns" $columns "rows" $rows "grades" $reg.grades "notes" $notes -}}

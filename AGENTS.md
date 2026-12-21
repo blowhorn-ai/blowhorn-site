@@ -40,20 +40,26 @@ fails those except `content/en/home-reveille.md`). Site default is Reveille
 (today's look: light, dark follows the OS). The public home page sets front
 matter `theme: signal`. Docs, legal, pricing and download stay Reveille.
 `?theme=` swaps the token layer only, not homepage layout. Homepage variants
-live in `layouts/_partials/home/`. Platform counts and the platforms section
-treatments come from `data/integrations.json` plus `data/platforms/*.yaml`;
+live in `layouts/_partials/home/`. Every platform and action fact (names,
+availability, reach, behavior, limits, risk grades) is `data/routes.json`, the
+public projection of the product's routes registry. The docs sync copies it:
+never edit it, never keep a second copy of a fact from it, and change a fact in
+the product's `docs/reference/platforms/routes.json`. `data/integrations.json`
+holds only the site's own per-platform order, logo and example link, and
+templates read both through `layouts/_partials/registry.html` (scripts through
+`.github/scripts/registry_data.py`). Platform counts count shipped platforms only.
 the By role treatment and the "Who it's for" cards list every role in
 `data/roles.json` by weight, and each role's `platforms` decides what it
 highlights, so a new role appears on the home page without another edit.
-The action vocabulary is `data/actions.json`; YAML rows use those ids.
 Examples live in `data/action_examples.json` ([docs/action-examples.md](docs/action-examples.md)).
 Platform docs pages render actions through `{{< supported-actions "id" >}}` (`layouts/_partials/supported-actions.html`); `make check-platform-docs` fails a missing page, a skipped table, or a hand-written action list.
-The central action matrix (`/integrations/actions/`, `layouts/action-matrix.html`) and the docs all-actions table (`{{< all-actions >}}`, `layouts/_partials/action-table.html`) both render from `layouts/_partials/action-matrix.html`: rows are `data/actions.json` (grouped by its `groups`), columns are `data/integrations.json` platforms, page copy is `data/integrations.json` `matrix`. Status is shown by exception: no "Supported" label or check anywhere; a supported cell is a neutral dot, and a platform without the action leaves the cell empty. `make check-action-matrix` fails drift or a dead `#action-<id>` link.
+The central action matrix (`/integrations/actions/`, `layouts/action-matrix.html`) and the docs all-actions table (`{{< all-actions >}}`, `layouts/_partials/action-table.html`) both render from `layouts/_partials/action-matrix.html`: rows are the registry's actions by group, columns are `data/integrations.json` platforms, page copy is `data/integrations.json` `matrix`. Status is shown by exception: no "Supported" label or check anywhere; a supported cell is a neutral dot, and a platform without the action leaves the cell empty. The Field Manual action matrix (`layouts/_partials/field-matrix.html`) renders the same data with the registry's risk grades. `make check-action-matrix` fails a dead `#action-<id>` link.
 Every table on the internal site has a Maximize button (`layouts/_partials/cmp-bar.html`, `assets/js/cmp-table.js`); `make check-internal-tables` proves it on a built internal site ([docs/deploy.md](docs/deploy.md#internal-tables)).
 The Signal hero demo is `data/hero_demo.json`.
+The home platform deck (`layouts/_partials/home/platform-deck.html`, `assets/js/platform-deck.js`) draws each supported platform's card from the registry; never put platform or action facts back into a baked video or image, which the registry cannot update.
 Pricing plans are `data/pricing.yaml` (its header comment is the shape): Blowhorn is free during early access and no paid ladder is adopted, so `tiers` is empty and `/pricing/` shows the one `current_plan` card. Adding tiers there switches the page to tier cards; the page's copy and FAQ (FAQPage JSON-LD) stay in `content/en/pricing/_index.md`. Never put a plan price, plan name, voice count or computer limit on any page until a ladder is adopted; compare pages say "Free during early access".
 The hero activity card renders the live public event feed (`GET <cloud_url>/api/events/feed`, shape EventFeedPage from meshery/schemas v1.3.117) and falls back to the bundled `data/activity_feed.examples.json`, labelled Examples, through `layouts/_partials/activity-feed.html` ([docs/activity-feed.md](docs/activity-feed.md)).
-Platform product pages (`/preview/platforms/<id>/`, noindex, X first) render `data/platform_pages.json` (a shared contract plus one record per platform; actions, limits and the local stage's amplify and follow lines from the platform YAML and `data/action_examples.json`; every other fact quotes a public page, checked verbatim) through `layouts/platform-page.html`. The one primary call to action installs the browser extension (the download page's Web Store link), with no note under it; reviewer text is an annotation (coral, mono, marked), never a caption; the local-action stage is local only and has no composer or form. `make check-platform-pages` builds the page and runs its script ([docs/platform-pages.md](docs/platform-pages.md)).
+Platform product pages (`/preview/platforms/<id>/`, noindex, X first) render `data/platform_pages.json` (a shared contract plus one record per platform; actions, limits and the local stage's amplify and follow lines from the registry projection and `data/action_examples.json`; every other fact quotes a public page, checked verbatim) through `layouts/platform-page.html`. The one primary call to action installs the browser extension (the download page's Web Store link), with no note under it; reviewer text is an annotation (coral, mono, marked), never a caption; the local-action stage is local only and has no composer or form. `make check-platform-pages` builds the page and runs its script ([docs/platform-pages.md](docs/platform-pages.md)).
 Every link to Blowhorn Tells (the free "Am I a Bot?" check) is built by
 `layouts/_partials/tells-link.html` from `data/tells.json`, with UTM tags and a
 placement; never hard-code a Tells URL in a template. `make check-tells` fails a

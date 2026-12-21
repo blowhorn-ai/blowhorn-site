@@ -26,6 +26,7 @@ paths=(
   internal/plans
   internal/research
   internal/features
+  schemas/data
 )
 
 emit() { printf 'should_deploy=%s\nblowhorn_ref=%s\n' "$1" "$2" >> "$out"; }

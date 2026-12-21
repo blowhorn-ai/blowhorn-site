@@ -1876,6 +1876,12 @@ a.status-link:hover { color: var(--teal-bright); text-decoration: none; }
 .docs-page table:not(.coverage) :is(th, td):first-child { width: 1%; }
 .docs-page .table-key { display: block; width: max-content; max-width: var(--table-key-cap); min-width: min-content; }
 .docs-page table:not(.coverage) th:not(.table-desc) { white-space: nowrap; }
+/* An action's name is a phrase ("Amplify a post (repost, quote, like, upvote
+   or react)"), not a key: it wraps, so a phone never scrolls sideways. */
+.docs-page table.supported-actions:not(.coverage) tr > th:first-child { width: 12rem; white-space: normal; }
+@media (max-width: 719px) {
+  .docs-page table.supported-actions:not(.coverage) tr > th:first-child { width: 100%; }
+}
 .table-scroll { overflow-x: auto; max-width: 100%; overscroll-behavior-x: contain; }
 .table-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 /* The edge mask below would clip the focus ring, so a focused table drops it. */
@@ -4203,7 +4209,7 @@ a.agent-tile { padding-right: var(--space-6); }
 .fm-safe .fm-risk { background: var(--teal); color: var(--on-teal); }
 .fm-care .fm-risk { background: var(--yellow); color: var(--on-yellow); }
 .fm-risky .fm-risk { background: var(--coral); color: var(--near-black); }
-.fm-none .fm-risk { box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-muted); font-weight: 500; }
+.fm-ungraded .fm-risk, .fm-soon .fm-risk, .fm-none .fm-risk { box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-muted); font-weight: 500; }
 .fm-legend { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
 .fm-dot { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: var(--radius-pill); margin-right: var(--space-2); vertical-align: -1px; }
 .fm-dot.fm-safe { background: var(--teal-shade); }
@@ -4363,7 +4369,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
 .agent-platform > * + * { margin-top: var(--space-3); }
 
 /* Agent pages: supported actions as one table, a row per platform and action,
-   from data/platforms/*.yaml. */
+   from the registry. */
 .agent-actions-wrap { margin-top: var(--space-6); overflow-x: auto; border-radius: var(--radius-md); }
 .page .agent-actions-table { width: 100%; min-width: 44rem; max-width: none; border-collapse: collapse; }
 .agent-actions-table th, .agent-actions-table td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; }
@@ -4373,7 +4379,7 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
 .agent-actions-name { font-weight: 600; white-space: nowrap; }
 .agent-actions-platform a { display: flex; align-items: center; gap: var(--space-3); font-weight: 600; white-space: nowrap; }
 /* Platform index cards (docs): each card carries its platform's logo, from
-   the same local assets as data/platforms/*.yaml logo. */
+   the same local assets as data/integrations.json logo. */
 a.docs-card.platform-card { padding-left: calc(var(--space-6) + 44px); }
 a.docs-card.platform-card::before {
   content: ""; position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%);
@@ -4996,4 +5002,65 @@ img[role="button"] { cursor: pointer; }
 .copy.is-copy-failed,
 .docs-copy-md[data-state="error"] {
   border-color: var(--copy-failure-text);
+}
+
+/* Platform-aware onboarding (/welcome/). */
+.onboarding-notice {
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.onboarding-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  border: 0;
+}
+.onboarding-switch:not(.is-enhanced) {
+  display: none;
+}
+.onboarding-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 600 14.5px var(--font-sans);
+  cursor: pointer;
+}
+.onboarding-option:has(input:checked) {
+  background: var(--surface);
+  border-color: var(--teal-deep);
+  box-shadow: inset 0 2px 0 var(--teal);
+}
+.onboarding-option:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.onboarding-option input[type="radio"] {
+  margin: 0;
+  accent-color: var(--teal-deep);
+}
+.onboarding-panel + .onboarding-panel {
+  margin-top: var(--space-4);
+}
+.onboarding-panel[hidden],
+[data-os-panel][hidden] {
+  display: none;
+}
+.onboarding-switch.is-enhanced ~ .onboarding-panel .onboarding-panel-label {
+  display: none;
+}
+.onboarding-switch + h2,
+.onboarding-notice + h2 {
+  margin-top: var(--space-6);
 }

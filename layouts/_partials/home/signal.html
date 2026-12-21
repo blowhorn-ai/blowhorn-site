@@ -138,10 +138,9 @@
               {{- $major := hugo.Data.integrations.major -}}
               {{- if not $major }}{{ errorf "signal home: set integrations.major" }}{{ end -}}
               {{- $named := slice -}}
-              {{- range hugo.Data.integrations.platforms }}
+              {{- range (partialCached "registry.html" . "registry").platforms }}
                 {{- if and (eq .status "supported") (lt (len $named) 3) }}
-                  {{- $p := partial "integration-row.html" . }}
-                  {{- $named = $named | append $p.name }}
+                  {{- $named = $named | append .name }}
                 {{- end }}
               {{- end -}}
               {{ partial "bubble.html" (dict "text" $major.headline "class" "h3" "variant" "paper") }}

@@ -69,6 +69,7 @@ from pathlib import Path
 # importable because this file's directory is on sys.path when run).
 from check_naming import CLOUD_RE
 
+ROUTES_PROJECTION = "docs/reference/platforms/routes.json"
 SECTIONS = ("tutorials", "how-to", "reference", "explanation")
 # Product paths that are never published, relative to docs/ (the sync root).
 ALWAYS_EXCLUDED = ("internal", "gtm")
@@ -423,7 +424,18 @@ def convert_page(text, src_dir, product_docs, excluded, published_urls, warnings
     return body, assets
 
 
-def sync(source_dir, docs_dir, ref):
+def sync_routes(source_dir, routes_data, ref, warnings):
+    """Copy the routes registry's public projection, the site's one source of
+    platform and action facts. A ref from before the product published it
+    keeps the site's copy."""
+    source = source_dir / ROUTES_PROJECTION
+    if not source.is_file():
+        warn(f"{ROUTES_PROJECTION} is missing at {ref}; {routes_data} is kept", warnings)
+        return
+    Path(routes_data).write_bytes(source.read_bytes())
+
+
+def sync(source_dir, docs_dir, ref, routes_data=None):
     warnings = []
     source_dir = Path(source_dir)
     docs_dir = Path(docs_dir)
@@ -434,6 +446,8 @@ def sync(source_dir, docs_dir, ref):
               file=sys.stderr)
         return 2
     excluded = read_internal_paths(source_dir, product_docs)
+    if routes_data:
+        sync_routes(source_dir, routes_data, ref, warnings)
 
     pages = {}
     # The docs landing sits at the product docs root, outside the sections.
@@ -523,8 +537,9 @@ def main(argv):
     parser.add_argument("source_dir")
     parser.add_argument("docs_dir")
     parser.add_argument("--ref", required=True)
+    parser.add_argument("--routes-data", help=f"where to copy {ROUTES_PROJECTION}")
     args = parser.parse_args(argv)
-    return sync(args.source_dir, args.docs_dir, args.ref)
+    return sync(args.source_dir, args.docs_dir, args.ref, args.routes_data)
 
 
 if __name__ == "__main__":

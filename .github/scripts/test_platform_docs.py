@@ -4,7 +4,6 @@
 Run with `make test-scripts` (CI runs it too).
 """
 
-import json
 import shutil
 import tempfile
 import unittest
@@ -38,9 +37,10 @@ def write(path: Path, text: str) -> None:
 class PlatformDocsCheckTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        data = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-        write(self.tmp / "data/integrations.json", json.dumps(data))
-        shutil.copytree(ROOT / "data/platforms", self.tmp / "data/platforms")
+        (self.tmp / "data").mkdir()
+        for name in ("integrations.json", "routes.json"):
+            shutil.copy(ROOT / "data" / name, self.tmp / "data" / name)
+        data = check.integrations(self.tmp)
         for item in data["platforms"]:
             page = check.content_page(self.tmp, item["docs"])
             body = SUPPORTED_PAGE.replace("linkedin", item["id"])
@@ -118,7 +118,7 @@ class PlatformDocsCheckTest(unittest.TestCase):
 
     def test_built_html_missing_table_fails(self):
         build = self.tmp / "public"
-        data = json.loads((self.tmp / "data/integrations.json").read_text(encoding="utf-8"))
+        data = check.integrations(self.tmp)
         for item in data["platforms"]:
             write(
                 check.built_page(build, item["docs"]),
@@ -136,9 +136,9 @@ class PlatformDocsCheckTest(unittest.TestCase):
         build = self.tmp / "public"
         cols = headers if headers is not None else check.REQUIRED_HEADERS
         head = "".join(f'<th scope="col">{h}</th>' for h in cols)
-        data = json.loads((self.tmp / "data/integrations.json").read_text(encoding="utf-8"))
+        data = check.integrations(self.tmp)
         for item in data["platforms"]:
-            ids = check.yaml_action_ids(item["id"], self.tmp)
+            ids = check.registry_data.action_ids(item["id"], self.tmp)
             if ids:
                 rows = "".join(
                     f'<tr><th scope="row"><a href="#action-{a}">{a.title()}</a></th>'
@@ -156,9 +156,9 @@ class PlatformDocsCheckTest(unittest.TestCase):
                     after = examples
             else:
                 body = (
-                    '<tr><th scope="row">None listed</th>'
-                    '<td data-label="What it does">Blowhorn lists no actions for this platform.</td>'
-                    '<td data-label="Limits / notes">None</td></tr>'
+                    '<tr><th scope="row">Post</th>'
+                    '<td data-label="What it does">Publish it.</td>'
+                    '<td data-label="Limits / notes">Coming soon</td></tr>'
                 )
                 after = ""
             write(
@@ -258,29 +258,13 @@ class PlatformDocsCheckTest(unittest.TestCase):
         problems = check.check_built(build, self.tmp)
         self.assertTrue(any("'Status' column" in p for p in problems), problems)
 
-    def test_built_html_none_listed_row_passes(self):
+    def test_built_html_planned_action_without_coming_soon_fails(self):
+        """The captain's answer on unshipped platforms: show them as Coming soon."""
         build = self.build_pages()
-        self.assertEqual(check.check_built(build, self.tmp), [])
-
-    def test_built_html_old_coming_soon_row_fails(self):
-        build = self.build_pages()
-        data = json.loads((self.tmp / "data/integrations.json").read_text(encoding="utf-8"))
-        no_yaml = next(i for i in data["platforms"] if not check.yaml_action_ids(i["id"], self.tmp))
-        write(
-            check.built_page(build, no_yaml["docs"]),
-            "<html><body>"
-            f'<section data-supported-actions="{no_yaml["id"]}" aria-label="Supported actions">'
-            '<table class="supported-actions"><thead><tr>'
-            + "".join(f'<th scope="col">{h}</th>' for h in check.REQUIRED_HEADERS)
-            + '</tr></thead><tbody><tr><th scope="row">None yet <span role="img" '
-            'aria-label="Coming soon" title="Coming soon" data-action-status="coming-soon">'
-            '<svg aria-hidden="true"></svg></span></th>'
-            '<td data-label="What it does">This platform isn\'t available yet.</td>'
-            '<td data-label="Limits / notes">None</td></tr></tbody></table></section>'
-            "</body></html>",
-        )
+        planned = check.built_page(build, "/docs/reference/platforms/instagram/")
+        planned.write_text(planned.read_text(encoding="utf-8").replace("Coming soon", "None"), encoding="utf-8")
         problems = check.check_built(build, self.tmp)
-        self.assertTrue(any("missing the None listed row" in p for p in problems), problems)
+        self.assertTrue(any("planned actions Coming soon" in p for p in problems), problems)
 
     def test_built_html_missing_column_fails(self):
         build = self.build_pages(headers=("Action", "What it does"))

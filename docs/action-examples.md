@@ -9,10 +9,9 @@ page. Hyphens, never em dashes.
 
 | File | What it is |
 |---|---|
-| [`data/actions.json`](../data/actions.json) | Action vocabulary: `id`, display `name`, default description. Templates never hand-list action names. |
-| [`data/platforms/<id>.yaml`](../data/platforms/) | Which of those ids this platform supports. Optional `behavior` overrides the default description where the platform differs. Optional `limits`. |
+| [`data/routes.json`](../data/routes.json) | The public projection of the product's routes registry: every action's id, name, description, status and limits per platform. Copied by the docs sync; never edited here. Templates never hand-list action names. |
 | [`data/action_examples.json`](../data/action_examples.json) | One entry per supported platform+action. Each surface is `available` or `placeholder`. |
-| [`schemas/actions.schema.json`](../schemas/actions.schema.json) and [`schemas/action_examples.schema.json`](../schemas/action_examples.schema.json) | `make check-schemas` validates both, then [`.github/scripts/check_action_examples.py`](../.github/scripts/check_action_examples.py) fails if coverage dropped. |
+| [`schemas/action_examples.schema.json`](../schemas/action_examples.schema.json) | `make check-schemas` validates the examples, then [`.github/scripts/check_action_examples.py`](../.github/scripts/check_action_examples.py) fails if coverage dropped. |
 
 Every platform docs page calls `{{< supported-actions "<id>" >}}`. That
 shortcode renders the actions table (Action, What it does, Limits / notes)
@@ -31,11 +30,11 @@ When every surface of an example is `placeholder`, its tabs open on
 
 ## Add or fill an example
 
-1. If the action is new to Blowhorn, append it to `data/actions.json` (id, name,
-   description). Use a hyphenated lowercase id (`post`, `find`).
-2. List that id under `actions:` in `data/platforms/<platform>.yaml`. Set
-   `behavior` only when this platform's "what it does" is not the vocabulary
-   default. Set `limits` when there is a cap or a read-only note.
+1. A new action, or a change to what one does, is made in the product's routes
+   registry and arrives with the docs sync. Nothing about it is typed here.
+2. A `cliRef` links the CLI reference page, or a how-to under
+   `/docs/how-to/grow/` when the reference has no page for the command; the
+   how-to must show the command verbatim.
 3. Add a matching object to `data/action_examples.json`:
 
    ```json
@@ -81,16 +80,12 @@ When every surface of an example is `placeholder`, its tabs open on
 
 ## When a platform ships
 
-A platform with a row in `data/integrations.json` but no YAML lists no
-actions ("None listed"). When the product ships it (the product's
-`engine/blowhorn/catalog.py` moves it to `supported` and its docs page
-lists actions), YouTube's change is the model:
+A platform the registry marks `coming-soon` says so on every page and counts
+nowhere. When the registry marks it shipped and the docs sync brings that in,
+YouTube's change is the model:
 
-1. Add `data/platforms/<id>.yaml` (name, weight, logo, docs, reach,
-   actions), restating the product's `docs/reference/platforms/<id>.md`.
-   Then drop `name` and `logo` from the platform's row in
-   `data/integrations.json` (the YAML owns them; `check_action_matrix.py
-   --source` fails a repeat) and set `posts`, `exampleLink` and `demoMeta`.
+1. Its `data/integrations.json` row holds only `id`, `logo` and `exampleLink`;
+   set the example link.
 2. Add one `data/action_examples.json` entry per action (above).
 3. Copy: never count the networks ("seven networks", "N fronts"); use
    uncountable phrasing ("every network you post on", "more networks than a

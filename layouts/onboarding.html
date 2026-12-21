@@ -1,8 +1,9 @@
 {{- /* Onboarding pages (content/en/welcome.md):
   heading, lead and Markdown body, with Cloud links taken from
-  site.Params.cloud_url through the {{< cloud-url >}} shortcode. */ -}}
+  site.Params.cloud_url through the {{< cloud-url >}} shortcode and optional
+  platform-aware shortcodes enhanced by assets/js/onboarding.js. */ -}}
 {{ define "main" }}
-    <main id="main" class="page">
+    <main id="main" class="page" data-onboarding>
       <div class="wrap">
         <div class="page-head">
           <h1 class="h1">{{ .Params.heading }}</h1>
@@ -13,4 +14,9 @@
         </div>
       </div>
     </main>
+{{- end }}
+
+{{ define "scripts" }}
+    {{- $js := resources.Get "js/onboarding.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
 {{- end }}

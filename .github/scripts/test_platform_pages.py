@@ -114,20 +114,30 @@ class SourceTest(unittest.TestCase):
         self.assertEqual(check.check_source(ROOT), [])
         self.assertEqual(self.problems(), [])
 
-    def test_a_platform_without_yaml_gets_no_page(self):
+    def test_an_unshipped_platform_gets_no_page(self):
         def fn(rec):
             rec["platform"] = "instagram"
-        self.assertNamed(self.mutate(fn), "data/platforms/instagram.yaml is missing")
+        self.assertNamed(self.mutate(fn), "'instagram' is not a shipped registry platform")
+
+    def test_a_planned_registry_action_is_not_one_the_platform_ships(self):
+        """Availability comes from the registry: X's real follow entry, marked
+        planned as the registry marks Instagram's actions, is no longer shipped."""
+        path = self.fx.root / "data/routes.json"
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        x = next(p for p in registry["platforms"] if p["slug"] == "x")
+        next(o for o in x["operations"] if o["id"] == "follow")["status"] = "planned"
+        path.write_text(json.dumps(registry), encoding="utf-8")
+        self.assertNamed(self.problems(), "names 'follow', which 'x' does not ship")
 
     def test_an_activity_must_name_an_action_the_platform_lists(self):
         def fn(rec):
-            rec["activities"][1]["action"] = "comment"
-        self.assertNamed(self.mutate(fn), "names 'comment', which data/platforms/x.yaml does not list")
+            rec["activities"][1]["action"] = "star"
+        self.assertNamed(self.mutate(fn), "names 'star', which 'x' does not ship")
 
     def test_an_activity_must_name_a_vocabulary_action(self):
         def fn(rec):
             rec["activities"][1]["action"] = "retweet"
-        self.assertNamed(self.mutate(fn), "names 'retweet', not in data/actions.json")
+        self.assertNamed(self.mutate(fn), "names 'retweet', not a registry action")
 
     def test_two_activities_cannot_share_an_action(self):
         def fn(rec):
@@ -211,10 +221,10 @@ class SourceTest(unittest.TestCase):
                 fx.edit(str(check.SCRIPT), '    root.classList.add("is-enhanced");', f'    root.classList.add("is-enhanced");\n    {call};')
                 self.assertIn("the local stage is local only", "\n".join(check.check_source(fx.root)))
 
-    def test_a_local_scene_names_an_action_the_yaml_lists(self):
+    def test_a_local_scene_names_an_action_the_platform_ships(self):
         def fn(rec):
-            rec["local"]["scenes"][0]["action"] = "comment"
-        self.assertNamed(self.mutate(fn), "local scene 'amplify' names 'comment', which data/platforms/x.yaml does not list")
+            rec["local"]["scenes"][0]["action"] = "star"
+        self.assertNamed(self.mutate(fn), "local scene 'amplify' names 'star', which 'x' does not ship")
 
     def test_a_local_scene_joins_a_real_yaml_text(self):
         def fn(rec):
@@ -532,10 +542,10 @@ class BuiltTest(unittest.TestCase):
         self.edit_page(build, 'data-pp-scene-panel="follow" aria-labelledby="pp-panel-follow"', 'data-pp-scene-panel="follow" aria-labelledby="pp-panel-follow" hidden')
         self.assertIn("carries hidden in the HTML", self.problems(build))
 
-    def test_the_stage_reads_the_platform_yaml(self):
+    def test_the_stage_reads_the_registry(self):
         build = self.copy()
         self.edit_page(build, "At most 400 follows per profile a day", "At most 500 follows per profile a day")
-        self.assertIn("does not show the YAML's limits for 'follow'", self.problems(build))
+        self.assertIn("does not show the registry's limits for 'follow'", self.problems(build))
 
     def test_a_stage_cutout_that_is_opaque_is_caught(self):
         build = self.copy()
@@ -656,16 +666,16 @@ class BuiltTest(unittest.TestCase):
 
     def test_the_limits_are_the_docs_limits(self):
         """Post and Respond show X's published daily caps in the matrix, the same
-        text as the docs page, because both read data/platforms/x.yaml."""
+        text as the docs page, because both read the registry."""
         preview = " ".join(check.text(check.parse(check.built_file(self.build, ROUTE)).main).split())
         docs = " ".join(check.text(check.parse(check.built_file(self.build, "/docs/reference/platforms/x/")).main).split())
-        limited = {a["id"]: a["limits"] for a in check.yaml_actions(ROOT, "x") if a["limits"]}
-        for action in ("post", "reply", "follow"):
+        limited = {a["id"]: a["limits"] for a in check.shipped_actions(ROOT, "x") if a["limits"]}
+        for action in ("post", "comment", "follow"):
             self.assertIn(action, limited)
             self.assertIn(limited[action], preview)
             self.assertIn(limited[action], docs)
         self.assertIn("50 original posts", limited["post"])
-        self.assertIn("200 replies", limited["reply"])
+        self.assertIn("200 replies", limited["comment"])
 
     def test_scrolling_the_rail_announces_nothing(self):
         fx = Fixture()

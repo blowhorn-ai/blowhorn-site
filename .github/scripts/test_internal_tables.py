@@ -42,15 +42,18 @@ def page(title, body, layout="internal"):
     return f"---\ntitle: {title}\nlayout: {layout}\n---\n\n{body}\n"
 
 
-FEATURE = """      - id: {id}
-        name: {name}
-        summary: One line about it.
-        surfaces: [desktop, cli]
-        status: shipped
-        source: [cli/src/main.rs]
-        docs: [/docs/]
-        field_manual: []
-"""
+def feature(id, name):
+    return {
+        "id": id,
+        "name": name,
+        "summary": "One line about it.",
+        "surfaces": ["desktop", "cli"],
+        "status": "shipped",
+        "source": ["cli/src/main.rs"],
+        "docs": ["/docs/"],
+        "field_manual": [],
+    }
+
 
 # The product repository's files the internal build mounts
 # (config/internal/hugo.toml), each in the shape of the real one.
@@ -69,11 +72,22 @@ PRODUCT = {
         '<tr class="off"><td>Filtered out</td></tr></tbody></table></div></section>',
     ),
     "internal/features/hugo/features/_index.md": page("Features", "{{< internal-features >}}"),
-    "internal/features/features.yaml": "videos: []\nfamilies:\n"
-    + "".join(
-        f"  - id: {id}\n    name: {name}\n    summary: What it covers.\n    features:\n"
-        + FEATURE.format(id=f"{id}-one", name=f"{name} one")
-        for id, name in (("publishing", "Publishing"), ("fleet", "Fleet"))
+    "schemas/data/platform-capabilities.json": json.dumps(
+        {
+            "platform_labels": {"linkedin": "LinkedIn"},
+            "routes": {
+                "platforms": {
+                    "linkedin": {"post": [{"route": "extension", "status": "shipped", "feature": "publishing-one"}]}
+                }
+            },
+            "features": {
+                "videos": [],
+                "families": [
+                    {"id": id, "name": name, "summary": "What it covers.", "features": [feature(f"{id}-one", f"{name} one")]}
+                    for id, name in (("publishing", "Publishing"), ("fleet", "Fleet"))
+                ],
+            },
+        }
     ),
     "internal/quality/hugo/browser-quality/index.md": page(
         "Browser quality",

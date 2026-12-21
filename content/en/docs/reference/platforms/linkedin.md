@@ -5,7 +5,14 @@ description: "What Blowhorn can do on LinkedIn, and how each action behaves ther
 weight: 225
 ---
 
-Blowhorn works on LinkedIn in your own signed-in Google Chrome, through the Blowhorn extension, in the Chrome profile you mapped. Sign in to LinkedIn there once, by hand. The credential Blowhorn checks, kept in your account, is the signed-in Chrome session you confirmed in setup (`LI_CHROME_SESSION`), or `LI_USERNAME` with `LI_PASSWORD`.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on LinkedIn.
+
+- **Reach:** Browser, through the extension.
+- **Signs in with:** Chrome sign-in (`LI_CHROME_SESSION`, `LI_USERNAME`, `LI_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts to the feed from an activity; comments on a post when the activity's "Comment on"
 holds its address; amplifies by reposting.

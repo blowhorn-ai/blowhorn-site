@@ -178,6 +178,62 @@
       }
     },
     {
+      "platform": "linkedin",
+      "action": "connect",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/linkedin/connect.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn connect --profile personal --dry-run",
+          "cliRef": "/docs/how-to/grow/connect-on-linkedin/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Dry-run sending LinkedIn connection requests from my personal profile, at most ten people, and list who would be asked. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
+      "platform": "linkedin",
+      "action": "invite",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/linkedin/invite.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn invite --page my-page --dry-run",
+          "cliRef": "/docs/reference/cli/invite/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Dry-run inviting my LinkedIn connections to follow our Page, examining at most 25, and list who would be invited. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
       "platform": "x",
       "action": "post",
       "surfaces": {
@@ -207,11 +263,11 @@
     },
     {
       "platform": "x",
-      "action": "reply",
+      "action": "comment",
       "surfaces": {
         "app": {
           "status": "placeholder",
-          "screenshot": "assets/docs/actions/x/reply.png"
+          "screenshot": "assets/docs/actions/x/comment.png"
         },
         "cli": {
           "status": "placeholder",
@@ -401,6 +457,62 @@
       }
     },
     {
+      "platform": "reddit",
+      "action": "find",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/reddit/find.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn find --platform reddit --profile personal --query \"service mesh\" --dry-run",
+          "cliRef": "/docs/reference/cli/find/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Rehearse a Reddit search for \"service mesh\" from my personal profile. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
+      "platform": "reddit",
+      "action": "communities",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/reddit/communities.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn communities --platform reddit --profile personal",
+          "cliRef": "/docs/reference/cli/communities/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "List the subreddits my personal Reddit profile belongs to. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
       "platform": "hacker-news",
       "action": "post",
       "surfaces": {
@@ -485,34 +597,6 @@
     },
     {
       "platform": "slack",
-      "action": "reply",
-      "surfaces": {
-        "app": {
-          "status": "placeholder",
-          "screenshot": "assets/docs/actions/slack/reply.png"
-        },
-        "cli": {
-          "status": "available",
-          "command": "blowhorn post --platform slack --target \"https://acme.slack.com/archives/C0123/p1776000000000100\"",
-          "cliRef": "/docs/reference/cli/post/"
-        },
-        "rest": {
-          "status": "placeholder",
-          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
-        },
-        "mcp": {
-          "status": "available",
-          "prompt": "Dry-run a reply in https://acme.slack.com/archives/C0123/p1776000000000100 from my company profile saying the fix shipped in build 482 and the cache was cleared at 14:05 UTC. Show me what would happen and wait for my go before you confirm.",
-          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
-        },
-        "skill": {
-          "status": "available",
-          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
-        }
-      }
-    },
-    {
-      "platform": "slack",
       "action": "react",
       "surfaces": {
         "app": {
@@ -569,11 +653,11 @@
     },
     {
       "platform": "bluesky",
-      "action": "reply",
+      "action": "comment",
       "surfaces": {
         "app": {
           "status": "placeholder",
-          "screenshot": "assets/docs/actions/bluesky/reply.png"
+          "screenshot": "assets/docs/actions/bluesky/comment.png"
         },
         "cli": {
           "status": "available",
@@ -737,11 +821,11 @@
     },
     {
       "platform": "github",
-      "action": "react",
+      "action": "amplify",
       "surfaces": {
         "app": {
           "status": "placeholder",
-          "screenshot": "assets/docs/actions/github/react.png"
+          "screenshot": "assets/docs/actions/github/amplify.png"
         },
         "cli": {
           "status": "available",
@@ -848,6 +932,62 @@
       }
     },
     {
+      "platform": "github",
+      "action": "source",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/github/source.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn source --platform github --profile personal --repo acme/widgets --audience stargazers --dry-run",
+          "cliRef": "/docs/reference/cli/source/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Dry-run listing the stargazers of acme/widgets from my personal profile. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
+      "platform": "github",
+      "action": "squatters",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/github/squatters.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn github squatters --repo owner/name --dry-run",
+          "cliRef": "/docs/reference/cli/github/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Dry-run a sweep of stale issue assignees on owner/name and list who would be nudged. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
       "platform": "youtube",
       "action": "post",
       "surfaces": {
@@ -894,33 +1034,6 @@
         "mcp": {
           "status": "available",
           "prompt": "Dry-run a comment from my personal profile on https://www.youtube.com/watch?v=abc123 thanking them for the walkthrough. Show me what would happen and wait for my go before you confirm.",
-          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
-        },
-        "skill": {
-          "status": "available",
-          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
-        }
-      }
-    },
-    {
-      "platform": "youtube",
-      "action": "reply",
-      "surfaces": {
-        "app": {
-          "status": "placeholder",
-          "screenshot": "assets/docs/actions/youtube/reply.png"
-        },
-        "cli": {
-          "status": "placeholder",
-          "notes": "YouTube replies are not a distinct blowhorn command. Put the address in the activity's Comment on, then run blowhorn post --platform youtube."
-        },
-        "rest": {
-          "status": "placeholder",
-          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
-        },
-        "mcp": {
-          "status": "available",
-          "prompt": "Dry-run a reply from my personal profile to the comment at https://www.youtube.com/watch?v=abc123&lc=xyz answering their question: the dry run walks every step and sends nothing. Show me what would happen and wait for my go before you confirm.",
           "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
         },
         "skill": {

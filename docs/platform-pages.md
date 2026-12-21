@@ -17,7 +17,7 @@ local-action direction, requested by the product owner:
 |---|---|
 | Hero storyboard of a draft, with write, review, track steps | Hero is copy, activity selector, the extension call to action and a decorative orbit (no draft) |
 | Section two: a try-on playground (draft, starters, image picker) | Section two: **Only on your computer**, a stage of three scenes (amplify, follow with a local log, dry fire) |
-| No account of what runs on the computer | Reach line from the platform YAML, a diagram of this computer, the extension and the signed-in sessions |
+| No account of what runs on the computer | Reach line from the registry, a diagram of this computer, the extension and the signed-in sessions |
 
 Figma was not edited, and this page does not claim parity with it. The matrix, rules
 of engagement, Field Manual, setups and Activities sections are unchanged in content.
@@ -38,11 +38,11 @@ Reconcile the frame with this direction before the page leaves preview.
 
 ## What is joined, and what is quoted
 
-Facts that exist in the platform YAML are joined, never retyped:
+Facts that exist in the registry projection (`data/routes.json`) are joined, never retyped:
 
-- the reach line (`reach` in `data/platforms/x.yaml`);
-- the amplify scene's line (the YAML's `behavior` for amplify);
-- the follow scene's line (the YAML's `limits` for follow: 400 a day, 15 in 15
+- the reach line (the platform's `reach`);
+- the amplify scene's line (the registry's `behavior` for amplify);
+- the follow scene's line (the registry's `limits` for follow: 400 a day, 15 in 15
   minutes, counted from that profile's follow log on this computer).
 
 Every other sourced fact quotes a public page verbatim, and the checker fails a
@@ -175,12 +175,12 @@ if any built page names the private product repository or its issue.
 
 ## Add the next platform
 
-1. Confirm the platform is `supported` in `data/integrations.json`, its
-   `data/platforms/<id>.yaml` lists the actions you want as types and as local scenes,
+1. Confirm the platform is `shipped` in `data/routes.json`, it ships the
+   actions you want as types and as local scenes,
    and each has a `data/action_examples.json` entry.
 2. Add a record to `pages` in `data/platform_pages.json`: route, two to four activity
    types bound to listed actions, the local stage (three scenes in the order amplify,
-   follow, dry fire; joins from the YAML; sourced lines quoting public pages), the
+   follow, dry fire; joins from the registry; sourced lines quoting public pages), the
    matrix copy, and sourced rules of engagement, Field Manual facts and setups.
    Leave the contract alone.
 3. Add `content/en/preview-platform-<id>.md` with the front matter above.

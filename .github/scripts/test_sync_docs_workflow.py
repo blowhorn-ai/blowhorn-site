@@ -272,6 +272,8 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             docs = site / "content" / "en" / "docs"
             docs.mkdir(parents=True)
             (docs / "page.md").write_text("synced\n", encoding="utf-8")
+            (site / "data").mkdir()
+            (site / "data" / "routes.json").write_text("{}\n", encoding="utf-8")
             env = dict(
                 base_env,
                 PATH=f"{bin_dir}:{os.environ['PATH']}",

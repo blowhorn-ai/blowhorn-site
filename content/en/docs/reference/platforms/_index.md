@@ -36,13 +36,13 @@ in the how-to guides linked under Related.
 
 {{< major >}}Two hundred seventy-four characters before X wants a thread. I don't make the rules. I thread them.{{< /major >}}
 
-Five platforms drive your own signed-in Google Chrome through the extension:
-LinkedIn, X, Reddit, Hacker News, and YouTube. YouTube needs the
-extension's YouTube permission first, granted with **Turn on YouTube** on a
-profile's **Browser** tab in the desktop app, or with
-`blowhorn chrome open-profile <profile> --sign-in youtube`. Three post through their APIs
-above the browser: Slack, Bluesky, and GitHub. A platform is usable the
-moment its credential exists; see [Who can post as whom](/docs/explanation/eligibility/).
+<!-- BEGIN generated reach: cargo xtask capabilities-docs; do not edit -->
+
+Eight platforms work today. Four drive your own signed-in Google Chrome through the extension: LinkedIn, X, Reddit, and Hacker News. Four work through their APIs above the browser: Slack, Bluesky, GitHub, and YouTube. Instagram, TikTok, and Facebook are coming soon and not generally available yet.
+
+<!-- END generated reach -->
+
+A platform is usable the moment its credential exists; see [Who can post as whom](/docs/explanation/eligibility/).
 
 `blowhorn post --platform` accepts one of: `linkedin`, `x`, `reddit`,
 `hn`, `slack`, `bluesky`, `github`, `youtube`, or `all`. `twitter` reads as `x`
@@ -51,13 +51,15 @@ an issue or pull-request URL and refuses without one.
 
 Each platform has its own page, listing its supported actions and how each one behaves there:
 
+<!-- BEGIN generated platform cards: cargo xtask capabilities-docs; do not edit -->
+
 <div class="grid grid-2 platform-cards">
   <a class="card docs-card platform-card" href="/docs/reference/platforms/linkedin/">
     <span class="h3">LinkedIn</span>
     <span>Browser, through the extension</span>
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/x/">
-    <span class="h3">X (Twitter)</span>
+    <span class="h3">X</span>
     <span>Browser, through the extension</span>
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/reddit/">
@@ -82,21 +84,23 @@ Each platform has its own page, listing its supported actions and how each one b
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/youtube/">
     <span class="h3">YouTube</span>
-    <span>Browser, through the extension</span>
+    <span>Data API, with your own consent</span>
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/instagram/">
     <span class="h3">Instagram</span>
-    <span>Browser, through the extension</span>
+    <span>Coming soon</span>
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/tiktok/">
     <span class="h3">TikTok</span>
-    <span>Browser, through the extension</span>
+    <span>Coming soon</span>
   </a>
   <a class="card docs-card platform-card" href="/docs/reference/platforms/facebook/">
     <span class="h3">Facebook</span>
-    <span>Browser, through the extension</span>
+    <span>Coming soon</span>
   </a>
 </div>
+
+<!-- END generated platform cards -->
 
 ## Limits
 
@@ -114,7 +118,7 @@ attribute -- but never a higher one. See
 
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Post to Hacker News](/docs/how-to/publish/post-to-hacker-news/) - the strictest platform, worked.
-- [Post to YouTube](/docs/how-to/publish/post-to-youtube/) - uploads, Posts-tab posts, comments, replies, likes and analytics, worked.
+- [Post to YouTube](/docs/how-to/publish/post-to-youtube/) - uploads, comments, replies, likes and analytics through the Data API, worked.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.
 - [Messages and exit codes](/docs/reference/messages/) - what a refusal means.
 - [Who can post as whom](/docs/explanation/eligibility/) - why a credential is permission.

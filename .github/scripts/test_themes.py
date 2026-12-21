@@ -62,27 +62,6 @@ def write_tmp(payload):
     return Path(tmp.name)
 
 
-def yaml_action_ids(platform_id):
-    yaml_path = ROOT / "data" / "platforms" / f"{platform_id}.yaml"
-    if not yaml_path.is_file():
-        return []
-    return [
-        line.split("id:", 1)[1].strip()
-        for line in yaml_path.read_text(encoding="utf-8").splitlines()
-        if line.startswith("  - id:")
-    ]
-
-
-def counts_from(payload):
-    platforms = 0
-    activities = 0
-    for item in payload["platforms"]:
-        if item["status"] == "supported":
-            platforms += 1
-            activities += len(yaml_action_ids(item["id"]))
-    return platforms, activities
-
-
 class ThemeSchemaTest(unittest.TestCase):
     def test_checked_in_themes_pass(self):
         result = ajv(ROOT / "schemas/themes.schema.json", ROOT / "data/themes.json")
@@ -119,36 +98,9 @@ class IntegrationsSchemaTest(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_counts_are_derived_from_supported_rows(self):
-        payload = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-        platforms, activities = counts_from(payload)
-        self.assertGreaterEqual(platforms, 1)
-        self.assertGreaterEqual(activities, platforms)
-        github = next(p for p in payload["platforms"] if p["id"] == "github")
-        self.assertFalse(github["posts"])
-        self.assertNotIn("post", yaml_action_ids("github"))
-        ids = {t["id"] for t in payload["treatments"]}
-        self.assertIn("action", ids)
-
-    def test_github_cannot_claim_to_post(self):
-        payload = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-        broken = copy.deepcopy(payload)
-        for item in broken["platforms"]:
-            if item["id"] == "github":
-                item["posts"] = True
-        tmp = write_tmp(broken)
-        try:
-            result = ajv(ROOT / "schemas/integrations.schema.json", tmp)
-            self.assertNotEqual(result.returncode, 0)
-        finally:
-            tmp.unlink(missing_ok=True)
-
-    def test_role_and_category_ids_exist(self):
+    def test_role_platform_ids_exist(self):
         payload = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
         ids = {p["id"] for p in payload["platforms"]}
-        for group in payload["categories"]:
-            for pid in group["platforms"]:
-                self.assertIn(pid, ids, f"{group['id']} names unknown platform {pid}")
         roles = json.loads((ROOT / "data/roles.json").read_text(encoding="utf-8"))["roles"]
         for role in roles:
             for pid in role["platforms"]:
@@ -290,16 +242,8 @@ class PlatformLabelGuardTest(unittest.TestCase):
         self.root = self.tmp / "repo"
         self.build = self.tmp / "public"
         shutil.copytree(ROOT / "data", self.root / "data")
-        self.pages = [
-            "integrations/index.html",
-            "integrations/actions/index.html",
-            "docs/index.html",
-            "docs/reference/platforms/index.html",
-            "docs/reference/platforms/actions/index.html",
-        ]
         data = json.loads((self.root / "data/integrations.json").read_text(encoding="utf-8"))
-        for item in data["platforms"]:
-            self.pages.append(f"docs/reference/platforms/{item['id']}/index.html")
+        self.pages = [f"docs/reference/platforms/{item['id']}/index.html" for item in data["platforms"]]
         for rel in self.pages:
             path = self.build / rel
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -317,13 +261,19 @@ class PlatformLabelGuardTest(unittest.TestCase):
         self.assertEqual(self.problems(), [])
 
     def test_returned_caption_fails(self):
-        page = self.build / "integrations/index.html"
+        page = self.build / "docs/reference/platforms/linkedin/index.html"
         page.write_text(
             '<html><body><span class="caption">Coming soon</span></body></html>',
             encoding="utf-8",
         )
         found = self.problems()
         self.assertTrue(any("Coming soon" in p for p in found), found)
+
+    def test_unshipped_platform_page_may_say_coming_soon(self):
+        """The captain's answer on unshipped platforms: show them as Coming soon."""
+        page = self.build / "docs/reference/platforms/instagram/index.html"
+        page.write_text("<html><body>Coming soon</body></html>", encoding="utf-8")
+        self.assertEqual(self.problems(), [])
 
     def test_example_tab_placeholder_passes(self):
         page = self.build / "docs/reference/platforms/linkedin/index.html"
@@ -395,9 +345,18 @@ class OpenNetworkListsTest(unittest.TestCase):
 
         self.check = check
         self.tmp = Path(tempfile.mkdtemp())
-        (self.tmp / "data/platforms").mkdir(parents=True)
-        for pid, name in self.PLATFORMS.items():
-            self.write(f"data/platforms/{pid}.yaml", f"id: {pid}\nname: {name}\n")
+        (self.tmp / "data").mkdir(parents=True)
+        self.write(
+            "data/routes.json",
+            json.dumps(
+                {
+                    "platforms": [
+                        {"slug": pid, "name": name, "availability": "shipped"}
+                        for pid, name in self.PLATFORMS.items()
+                    ]
+                }
+            ),
+        )
         (self.tmp / "content/en/compare").mkdir(parents=True)
         (self.tmp / "content/en/docs").mkdir(parents=True)
         (self.tmp / "layouts").mkdir()
@@ -416,7 +375,7 @@ class OpenNetworkListsTest(unittest.TestCase):
     def test_checked_in_copy_passes(self):
         self.assertEqual(self.check.check_open_network_lists(ROOT), [])
 
-    def test_names_come_from_the_platform_yaml_without_parentheticals(self):
+    def test_names_come_from_the_registry_without_parentheticals(self):
         self.assertEqual(
             self.check.supported_network_names(self.tmp),
             ["Hacker News", "LinkedIn", "X", "YouTube"],
@@ -541,12 +500,16 @@ class HomeSoonSplitTest(unittest.TestCase):
         self.assertTrue(any("group heading" in p for p in found), found)
 
     def test_sentence_calling_a_platform_coming_soon_fails(self):
-        found = self.problems("<p>Instagram is coming soon.</p>")
+        found = self.problems("<p>Slack is coming soon.</p>")
         self.assertEqual(len(found), 1, found)
         self.assertIn("calls a listed platform coming soon", found[0])
 
+    def test_an_unshipped_platform_reads_coming_soon(self):
+        """The captain's answer on unshipped platforms: show them as Coming soon."""
+        self.assertEqual(self.problems('<h3>Instagram</h3><p class="label">Coming soon</p>'), [])
+
     def test_label_beside_a_platform_fails(self):
-        found = self.problems('<h3>Instagram</h3><p class="label">Coming soon</p>')
+        found = self.problems('<h3>Slack</h3><p class="label">Coming soon</p>')
         self.assertEqual(len(found), 1, found)
         self.assertIn("label beside a listed platform", found[0])
 
@@ -608,10 +571,11 @@ class PlatformSoonCopyTest(unittest.TestCase):
     def test_checked_in_copy_passes(self):
         self.assertEqual(self.check.check_platform_soon_copy(ROOT), [])
 
-    def test_names_come_from_yaml_and_catalog(self):
+    def test_names_are_the_shipped_platforms(self):
         names = self.check.platform_names(ROOT)
-        for name in ("YouTube", "Instagram", "X (Twitter)", "X", "Hacker News"):
+        for name in ("YouTube", "X", "Hacker News"):
             self.assertIn(name, names)
+        self.assertNotIn("Instagram", names)
 
     def test_compare_networks_row_fails(self):
         self.write(
@@ -672,7 +636,7 @@ class PlatformSoonCopyTest(unittest.TestCase):
         faq = self.root / "data/solutions.json"
         faq.write_text(
             faq.read_text(encoding="utf-8").replace(
-                '"solutions"', '"note": "TikTok is Coming soon.", "solutions"', 1
+                '"solutions"', '"note": "Bluesky is Coming soon.", "solutions"', 1
             ),
             encoding="utf-8",
         )
@@ -702,7 +666,12 @@ class IntegrationsCatalogOnceTest(unittest.TestCase):
 
         self.check = check
         payload = json.loads((ROOT / "data/integrations.json").read_text(encoding="utf-8"))
-        self.categories = payload["categories"]
+        self.ids = [p["id"] for p in payload["platforms"]]
+        # The layout derives each category's members; any split will do here.
+        groups = payload["categories"]
+        self.categories = [
+            {**group, "platforms": self.ids[i :: len(groups)]} for i, group in enumerate(groups)
+        ]
 
     def catalog(self, categories):
         """The catalog sections as layouts/integrations.html renders them."""
@@ -745,11 +714,11 @@ class IntegrationsCatalogOnceTest(unittest.TestCase):
 
     def test_index_panel_and_catalog_pass(self):
         html = self.page(self.by_type_index(self.categories), self.catalog(self.categories))
-        self.assertEqual(self.check.catalog_duplicate_problems(html, self.categories), [])
+        self.assertEqual(self.check.catalog_duplicate_problems(html, self.categories, self.ids), [])
 
     def test_repeated_by_type_panel_fails(self):
         html = self.page(self.by_type_repeat(self.categories), self.catalog(self.categories))
-        found = self.check.catalog_duplicate_problems(html, self.categories)
+        found = self.check.catalog_duplicate_problems(html, self.categories, self.ids)
         self.assertIn("/integrations/index.html has 2 'Your browser' headings, want 1", found)
         self.assertEqual(len(found), len(self.categories), found)
 
@@ -757,14 +726,14 @@ class IntegrationsCatalogOnceTest(unittest.TestCase):
         chrome = next(g for g in self.categories if g["id"] == "chrome")
         doubled = self.categories + [chrome]
         html = self.page(self.by_type_index(self.categories), self.catalog(doubled))
-        found = self.check.catalog_duplicate_problems(html, self.categories)
+        found = self.check.catalog_duplicate_problems(html, self.categories, self.ids)
         self.assertIn("/integrations/index.html has 2 'Your browser' headings, want 1", found)
-        self.assertIn("/integrations/index.html has 2 'linkedin' catalog cards, want 1", found)
+        self.assertIn(f"/integrations/index.html has 2 {chrome['platforms'][0]!r} catalog cards, want 1", found)
 
     def test_missing_catalog_section_fails(self):
         rest = [g for g in self.categories if g["id"] != "chrome"]
         html = self.page(self.by_type_index(rest), self.catalog(rest))
-        found = self.check.catalog_duplicate_problems(html, self.categories)
+        found = self.check.catalog_duplicate_problems(html, self.categories, self.ids)
         self.assertIn("/integrations/index.html has 0 'Your browser' headings, want 1", found)
 
     def test_heading_text_in_script_is_ignored(self):
@@ -772,7 +741,7 @@ class IntegrationsCatalogOnceTest(unittest.TestCase):
             "<script>var h='<h2>Your browser</h2>'</script>" + self.by_type_index(self.categories),
             self.catalog(self.categories),
         )
-        self.assertEqual(self.check.catalog_duplicate_problems(html, self.categories), [])
+        self.assertEqual(self.check.catalog_duplicate_problems(html, self.categories, self.ids), [])
 
 
 if __name__ == "__main__":

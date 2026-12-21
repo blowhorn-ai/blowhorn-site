@@ -9,6 +9,8 @@
 .mx-mark { flex: none; display: block; }
 .mx-dot { width: 12px; height: 12px; }
 .mx-dot circle { fill: var(--ink-wordmark); }
+.mx-soon { width: 12px; height: 12px; color: var(--ink-muted); }
+.matrix-legend { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-3); }
 
 /* ---------- Site matrix ---------- */
 .matrix-page .page-head { max-width: 44rem; }
@@ -95,7 +97,7 @@
 }
 
 .matrix-cell { height: 44px; }
-.matrix-cell a {
+.matrix-cell a, .matrix-cell > span[title] {
   display: inline-grid;
   place-items: center;
   width: 36px;

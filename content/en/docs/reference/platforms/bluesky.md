@@ -5,13 +5,22 @@ description: "What Blowhorn can do on Bluesky, and how each action behaves there
 weight: 230
 ---
 
-Blowhorn works on Bluesky through Bluesky's API, never the browser. It uses `BLUESKY_HANDLE` with `BLUESKY_APP_PASSWORD`, kept in the profile's credential in your account: an app password, not your main password.
+<!-- BEGIN generated opening: cargo xtask capabilities-docs; do not edit -->
+
+Blowhorn works on Bluesky.
+
+- **Reach:** API, never the browser.
+- **Signs in with:** Bluesky app password (`BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD`), kept in your Blowhorn account.
+
+<!-- END generated opening -->
 
 Posts up to 300 characters per post; longer messages split into
 threads. Reposts for amplify activities. Follows with `blowhorn follow`,
 unfollows one account with `blowhorn unfollow`, searches posts with
-`blowhorn find`. Analytics appends a follower and following trend activity
-per run.
+`blowhorn find`. `blowhorn analytics --platform bluesky` signs in with the
+profile's app password, reads its follower and following counts once and
+records them as one dated reading in your Blowhorn account. Per-post
+figures (likes, reposts, replies) are not collected yet.
 
 Bluesky publishes a limit of 1,666 records an hour and 11,666 a day per
 account, every post, like, repost, reply and follow counted together.

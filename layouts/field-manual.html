@@ -31,32 +31,27 @@
           {{- end }}
         </header>
 
-        {{- with $p.matrix }}
-        {{- $acts := $p.actions }}
+        {{- if $p.matrix }}
+        {{- $fm := partial "field-matrix.html" . }}
         <section class="fm-section" aria-labelledby="fm-matrix-title">
           <div class="section-head">
-            <h2 id="fm-matrix-title" class="h2">Every action, every platform</h2>
-            <p class="muted">What Blowhorn does on each platform, and how risky each action is by that platform's own rules. Scroll sideways on a phone.</p>
+            <h2 id="fm-matrix-title" class="h2">Every graded action, every platform</h2>
+            <p class="muted">How risky each action is by that platform's own rules. Scroll sideways on a phone. <a href="{{ relURL "integrations/actions/" }}">See every action on every platform</a>.</p>
           </div>
           <div class="compare-scroll card-plain">
             <table class="compare-table fm-matrix">
               <thead>
                 <tr>
                   <th scope="col" class="compare-feature-col">Platform</th>
-                  {{- range $acts }}<th scope="col">{{ .name }}</th>{{ end }}
+                  {{- range $fm.columns }}<th scope="col">{{ .name }}</th>{{ end }}
                 </tr>
               </thead>
               <tbody>
-                {{- range . }}
-                {{- $row := . }}
+                {{- range $fm.rows }}
                 <tr>
-                  <th scope="row" class="compare-feature">{{ if .page }}<a href="{{ (site.GetPage .page).RelPermalink }}">{{ .platform }}</a>{{ else }}{{ .platform }}{{ end }}<span class="caption muted fm-via">{{ .via }}</span></th>
-                  {{- range $acts }}
-                  {{- with index $row .key }}
-                  <td class="fm-cell fm-{{ .risk }}"><span class="fm-risk">{{ index (dict "safe" "Safe" "care" "Use care" "risky" "Risky" "none" "Not supported") .risk }}</span>{{ with .text }}<span class="fm-note">{{ . | $.RenderString }}</span>{{ end }}</td>
-                  {{- else }}
-                  <td class="fm-cell fm-none"><span class="fm-risk">Not supported</span></td>
-                  {{- end }}
+                  <th scope="row" class="compare-feature">{{ if .page }}<a href="{{ .page }}">{{ .platform }}</a>{{ else }}{{ .platform }}{{ end }}<span class="caption muted fm-via">{{ .via }}</span></th>
+                  {{- range .cells }}
+                  <td class="fm-cell fm-{{ .state }}"><span class="fm-risk">{{ .label }}</span>{{ if or .text .refs }}<span class="fm-note">{{ .text }}{{ range .refs }} <a href="#fm-source-{{ . }}">[{{ . }}]</a>{{ end }}</span>{{ end }}</td>
                   {{- end }}
                 </tr>
                 {{- end }}
@@ -64,15 +59,23 @@
             </table>
           </div>
           <ul class="fm-legend caption muted">
-            <li><span class="fm-dot fm-safe" aria-hidden="true"></span>Safe: the platform allows it when a real person means it</li>
-            <li><span class="fm-dot fm-care" aria-hidden="true"></span>Use care: allowed, with limits or wording the platform spells out</li>
-            <li><span class="fm-dot fm-risky" aria-hidden="true"></span>Risky: the platform's rules name it, or something close to it, as a reason to limit reach or restrict an account</li>
+            {{- range $grade := slice "safe" "care" "risky" }}
+            <li><span class="fm-dot fm-{{ $grade }}" aria-hidden="true"></span>{{ index (dict "safe" "Safe" "care" "Use care" "risky" "Risky") $grade }}: {{ index $fm.grades $grade }}</li>
+            {{- end }}
           </ul>
         </section>
         {{- end }}
 
         <div class="prose fm-prose">
           {{ .Content }}
+          {{- if $p.matrix }}
+          <h2 id="notes-and-sources">Notes and sources</h2>
+          <ol>
+            {{- range (partial "field-matrix.html" .).notes }}
+            <li id="fm-source-{{ .number }}">{{ with .quote }}{{ . }} {{ end }}<a href="{{ if hasPrefix .url "/" }}{{ strings.TrimPrefix "/" .url | relURL }}{{ else }}{{ .url }}{{ end }}">{{ .title }}</a></li>
+            {{- end }}
+          </ol>
+          {{- end }}
         </div>
 
         {{- $pages := where $hub.Pages.ByWeight "Permalink" "ne" .Permalink }}

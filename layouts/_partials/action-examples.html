@@ -10,7 +10,8 @@
   {{- if and (eq .platform $platform) (eq .action $action) }}{{ $ex = . }}{{ end -}}
 {{- end -}}
 {{- if not $ex }}{{ errorf "action-examples: no data/action_examples.json entry for %s %s" $platform $action }}{{ end -}}
-{{- $resolved := partial "action-resolve.html" (dict "id" $action) -}}
+{{- $resolved := index (partialCached "registry.html" . "registry").vocab $action -}}
+{{- if not $resolved }}{{ errorf "action-examples: %q is not a registry action" $action }}{{ end -}}
 {{- $labels := dict "app" "App" "cli" "CLI" "rest" "REST API" "mcp" "MCP" "skill" "Skill" -}}
 {{- $panes := slice -}}
 {{- $prefix := printf "ex-%s-%s" $platform $action -}}

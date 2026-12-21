@@ -2,7 +2,7 @@
    its title tooltip and visually hidden label. With it: one shared tooltip
    follows hover and keyboard focus (Escape closes it), and the hovered
    cell's row and column light up. Text comes from the cell's data-tip
-   attributes, rendered from data/actions.json and data/platforms/. */
+   attributes, rendered from the registry (data/routes.json). */
 (function () {
   document.querySelectorAll("[data-action-matrix]").forEach(function (root) {
     var tip = root.querySelector(".matrix-tip");

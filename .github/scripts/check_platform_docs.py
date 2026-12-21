@@ -4,8 +4,9 @@
 Every platform in data/integrations.json must have a docs page
 that calls {{< supported-actions "id" >}} and whose built HTML renders
 table.supported-actions from layouts/_partials/supported-actions.html.
-A platform with no data/platforms/<id>.yaml lists no actions, so its
-table holds one plain "None listed" row and no status icon.
+The actions come from the registry (data/routes.json). A coming-soon
+platform ships none, so its table lists the planned actions, each marked
+Coming soon, with no link or status icon.
 
 Every page under content/en/docs/reference/platforms/ (except the section
 index) must render that table and must not carry a hand-written action
@@ -28,7 +29,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from check_action_examples import yaml_action_ids
+import registry_data
 
 ROOT = Path(__file__).resolve().parents[2]
 SHORTCODE_RE = re.compile(r'\{\{<\s*supported-actions\s+"([^"]+)"\s*>\}\}')
@@ -41,8 +42,7 @@ EM_DASH = "\u2014"
 REQUIRED_HEADERS = ("Action", "What it does", "Limits / notes")
 FORBIDDEN_HEADERS = ("Example",)
 # A listed action is supported: no Supported label and no check mark in the
-# table. A platform with no actions listed yet shows one plain "None listed"
-# row, with no status icon and no label.
+# table.
 SUPPORTED_TEXT_RE = re.compile(r"\bsupported\b", re.I)
 CHECK_MARKS = ("\u2713", "\u2714", "\u2705", "\u2611")
 CHECK_ICON_RE = re.compile(r"(?:check|tick)", re.I)
@@ -123,8 +123,8 @@ class ActionsTableParser(HTMLParser):
 
 def check_action_links(docs: str, html: str, action_ids: list[str] | None) -> list[str]:
     """Problems with the table's columns and its #action-<id> links.
-    action_ids: the platform's YAML action ids in order, or None (no YAML,
-    so no actions listed yet)."""
+    action_ids: the platform's shipped action ids in registry order, or None
+    (none shipped yet)."""
     problems: list[str] = []
     page = ActionsTableParser()
     page.feed(html)
@@ -154,7 +154,7 @@ def check_action_links(docs: str, html: str, action_ids: list[str] | None) -> li
     if action_ids is not None:
         if len(page.rows) != len(action_ids):
             problems.append(
-                f"{docs} table has {len(page.rows)} action rows, want {len(action_ids)} from its YAML"
+                f"{docs} table has {len(page.rows)} action rows, want {len(action_ids)} from the registry"
             )
         for (name, *links), action_id in zip(page.rows, action_ids):
             anchors = [h for h in links if h.startswith(ACTION_ANCHOR_PREFIX)]
@@ -171,7 +171,7 @@ def check_action_links(docs: str, html: str, action_ids: list[str] | None) -> li
 
 
 def integrations(root: Path) -> dict:
-    return json.loads((root / "data" / "integrations.json").read_text(encoding="utf-8"))
+    return {"platforms": registry_data.site_platforms(root)}
 
 
 def content_page(root: Path, docs: str) -> Path:
@@ -317,14 +317,15 @@ def check_built(build_dir: Path, root: Path) -> list[str]:
             problems.append(
                 f"{docs} has {tables} supported-actions tables, want 1"
             )
-        ids = yaml_action_ids(item["id"], root) or None
+        ids = registry_data.action_ids(item["id"], root) or None
+        planned = registry_data.action_ids(item["id"], root, "planned")
         problems.extend(check_action_links(docs, html, ids))
         if EM_DASH in html:
             problems.append(f"{docs} contains an em dash")
         if ids and 'id="examples"' not in html:
             problems.append(f"{docs} lost the Examples heading from the shared table")
-        if not ids and not re.search(r">None listed\s*<", html):
-            problems.append(f"{docs} table is missing the None listed row")
+        if not ids and planned and "Coming soon" not in html:
+            problems.append(f"{docs} does not mark its planned actions Coming soon")
     return problems
 
 

@@ -1,13 +1,13 @@
 {{- $platform := .Get "platform" | default (.Get 0) -}}
 {{- $action := .Get "action" -}}
-{{- $yaml := index hugo.Data.platforms $platform -}}
-{{- $want := cond $action (slice $action) slice -}}
+{{- $reg := partialCached "registry.html" . "registry" -}}
+{{- $want := cond (ne $action nil) (slice $action) slice -}}
 {{- if not $action -}}
-  {{- range $yaml.actions }}{{ $want = $want | append .id }}{{ end -}}
+  {{- with index $reg.byId $platform }}{{ $want = .actionIds }}{{ end -}}
 {{- end -}}
 {{- range $want }}
 {{- $id := . -}}
-{{- $resolved := partial "action-resolve.html" (dict "id" $id) -}}
+{{- $resolved := index $reg.vocab $id -}}
 {{- $ex := false -}}
 {{- range hugo.Data.action_examples.examples -}}
   {{- if and (eq .platform $platform) (eq .action $id) }}{{ $ex = . }}{{ end -}}

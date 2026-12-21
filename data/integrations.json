@@ -18,6 +18,7 @@
     "catalogCta": "All integrations",
     "tally": "%d actions on %d platforms.",
     "exceptions": [
+      { "id": "soon", "label": "Coming soon" },
       { "id": "none", "label": "Not available" }
     ]
   },
@@ -45,125 +46,22 @@
     }
   ],
   "categories": [
-    {
-      "id": "chrome",
-      "name": "Your browser",
-      "summary": "Blowhorn types and clicks in your own signed-in browser.",
-      "platforms": ["linkedin", "x", "reddit", "hacker-news", "youtube", "instagram", "tiktok", "facebook"]
-    },
-    {
-      "id": "api",
-      "name": "Official APIs",
-      "summary": "Posted as you through the platform's own API, from your own computer.",
-      "platforms": ["slack", "bluesky"]
-    },
-    {
-      "id": "rally",
-      "name": "Rally, not posts",
-      "summary": "GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.",
-      "platforms": ["github"]
-    }
+    {"id": "chrome", "name": "Your browser", "summary": "Blowhorn types and clicks in your own signed-in browser."},
+    {"id": "api", "name": "Official APIs", "summary": "Posted as you through the platform's own API, from your own computer."},
+    {"id": "rally", "name": "Rally, not posts", "summary": "GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests."}
   ],
   "platforms": [
-    {
-      "id": "linkedin",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": true,
-      "docs": "/docs/reference/platforms/linkedin/",
-      "exampleLink": "linkedin.com/feed/update/urn:li:activity:...",
-      "demoMeta": "via your browser, as you"
-    },
-    {
-      "id": "x",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": true,
-      "docs": "/docs/reference/platforms/x/",
-      "exampleLink": "x.com/you/status/...",
-      "demoMeta": "via your browser, as you"
-    },
-    {
-      "id": "reddit",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": true,
-      "docs": "/docs/reference/platforms/reddit/",
-      "exampleLink": "reddit.com/r/devops/comments/...",
-      "demoMeta": "via your browser, as you"
-    },
-    {
-      "id": "hacker-news",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": true,
-      "docs": "/docs/reference/platforms/hacker-news/",
-      "exampleLink": "news.ycombinator.com/item?id=...",
-      "demoMeta": "via your browser, as you"
-    },
-    {
-      "id": "slack",
-      "status": "supported",
-      "viaLabel": "Slack API",
-      "posts": true,
-      "docs": "/docs/reference/platforms/slack/",
-      "exampleLink": "community.slack.com/archives/...",
-      "demoMeta": "via the Slack API, as you"
-    },
-    {
-      "id": "bluesky",
-      "status": "supported",
-      "viaLabel": "Bluesky API",
-      "posts": true,
-      "docs": "/docs/reference/platforms/bluesky/",
-      "exampleLink": "bsky.app/profile/you/post/...",
-      "demoMeta": "via the Bluesky API, as you"
-    },
-    {
-      "id": "github",
-      "status": "supported",
-      "viaLabel": "GitHub API",
-      "posts": false,
-      "docs": "/docs/reference/platforms/github/",
-      "exampleLink": "github.com/org/repo/issues/...",
-      "demoMeta": "via the GitHub API, as you"
-    },
-    {
-      "id": "youtube",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": true,
-      "docs": "/docs/reference/platforms/youtube/",
-      "exampleLink": "youtube.com/post/...",
-      "demoMeta": "via your browser, as you"
-    },
-    {
-      "id": "instagram",
-      "name": "Instagram",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": false,
-      "logo": "assets/platforms/instagram-simple-icons.svg",
-      "docs": "/docs/reference/platforms/instagram/"
-    },
-    {
-      "id": "tiktok",
-      "name": "TikTok",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": false,
-      "logo": "assets/platforms/tiktok-simple-icons.svg",
-      "docs": "/docs/reference/platforms/tiktok/"
-    },
-    {
-      "id": "facebook",
-      "name": "Facebook",
-      "status": "supported",
-      "viaLabel": "Your browser",
-      "posts": false,
-      "logo": "assets/platforms/facebook-simple-icons.svg",
-      "docs": "/docs/reference/platforms/facebook/"
-    }
+    {"id": "linkedin", "logo": "assets/platforms/linkedin-in-bug.png", "exampleLink": "linkedin.com/feed/update/urn:li:activity:..."},
+    {"id": "x", "logo": "assets/platforms/x-logo-black.png", "exampleLink": "x.com/you/status/..."},
+    {"id": "reddit", "logo": "assets/platforms/reddit-logo.png", "exampleLink": "reddit.com/r/devops/comments/..."},
+    {"id": "hacker-news", "logo": "assets/platforms/hacker-news-y18.svg", "exampleLink": "news.ycombinator.com/item?id=..."},
+    {"id": "slack", "logo": "assets/platforms/slack-mark.svg", "exampleLink": "community.slack.com/archives/..."},
+    {"id": "bluesky", "logo": "assets/platforms/bluesky-butterfly-blue.svg", "exampleLink": "bsky.app/profile/you/post/..."},
+    {"id": "github", "logo": "assets/platforms/github-invertocat-black.svg", "exampleLink": "github.com/org/repo/issues/..."},
+    {"id": "youtube", "logo": "assets/platforms/youtube-simple-icons.svg", "exampleLink": "youtube.com/post/..."},
+    {"id": "instagram", "logo": "assets/platforms/instagram-simple-icons.svg"},
+    {"id": "tiktok", "logo": "assets/platforms/tiktok-simple-icons.svg"},
+    {"id": "facebook", "logo": "assets/platforms/facebook-simple-icons.svg"}
   ],
   "assistants": {
     "id": "assistants",

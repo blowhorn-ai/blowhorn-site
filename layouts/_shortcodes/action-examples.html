@@ -6,10 +6,9 @@
 {{- if $action -}}
   {{ partial "action-examples.html" (dict "platform" $platform "action" $action) }}
 {{- else -}}
-  {{- $yaml := index hugo.Data.platforms $platform -}}
-  {{- if not $yaml }}{{ errorf "action-examples: no data/platforms/%s.yaml" $platform }}{{ end -}}
-  {{- range $yaml.actions }}
-    {{- $a := partial "action-resolve.html" . -}}
-    {{ partial "action-examples.html" (dict "platform" $platform "action" $a.id) }}
+  {{- $p := index (partialCached "registry.html" . "registry").byId $platform -}}
+  {{- if not $p }}{{ errorf "action-examples: %q is not a registry platform" $platform }}{{ end -}}
+  {{- range $p.resolved }}
+    {{ partial "action-examples.html" (dict "platform" $platform "action" .id) }}
   {{- end -}}
 {{- end -}}
