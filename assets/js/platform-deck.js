@@ -31,7 +31,7 @@
   }
 
   function shouldAutoplay(state) {
-    return !!(state.inView && !state.tabHidden && !state.hovered && !state.held && !state.stopped);
+    return !!(state.inView && !state.tabHidden && !state.hovered && !state.pressed && !state.held && !state.stopped);
   }
 
   if (typeof globalThis !== "undefined") {
@@ -61,7 +61,7 @@
   // True while the coverflow is live; false under reduced motion, when the
   // CSS shows the static grid.
   var active = false;
-  var state = { inView: false, tabHidden: !!document.hidden, hovered: false, held: false, stopped: false };
+  var state = { inView: false, tabHidden: !!document.hidden, hovered: false, pressed: false, held: false, stopped: false };
 
   var PAUSE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   var PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>';
@@ -155,7 +155,8 @@
 
   // Keys, anywhere inside the deck.
   deck.addEventListener("keydown", function (e) {
-    if (!active) return;
+    // Browser shortcuts such as Alt+Left (Back) or Cmd+Left pass through.
+    if (!active || e.altKey || e.ctrlKey || e.metaKey) return;
     var target = null;
     if (e.key === "ArrowRight") target = focus + 1;
     else if (e.key === "ArrowLeft") target = focus - 1;
@@ -188,14 +189,20 @@
     // A new gesture starts clean: a click held back for an earlier drag
     // never eats this one.
     suppressClick = false;
-    stop();
-    drag = { id: e.pointerId, x: e.clientX, dx: 0, moving: false, step: stepPx() };
+    // A press only holds autoplay: it may turn out to be a page scroll,
+    // which the browser takes over with pointercancel. A finished tap or a
+    // horizontal drag stops it.
+    state.pressed = true;
+    schedule();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY || 0, dx: 0, moving: false, step: stepPx() };
   });
   stage.addEventListener("pointermove", function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     drag.dx = e.clientX - drag.x;
-    if (!drag.moving && Math.abs(drag.dx) >= DRAG_THRESHOLD_PX) {
+    var dy = (e.clientY || 0) - drag.y;
+    if (!drag.moving && Math.abs(drag.dx) >= DRAG_THRESHOLD_PX && Math.abs(drag.dx) > Math.abs(dy)) {
       drag.moving = true;
+      stop();
       deck.classList.add("is-dragging");
       try { stage.setPointerCapture(drag.id); } catch (err) {}
     }
@@ -210,6 +217,8 @@
     if (!drag || e.pointerId !== drag.id) return;
     var d = drag;
     clearDrag();
+    state.pressed = false;
+    stop();
     if (d.moving) {
       // The browser follows a drag's pointerup with a click; hold it back.
       suppressClick = true;
@@ -217,10 +226,21 @@
       if (s) go(focus + s, { announce: true });
     }
   });
-  // A cancelled gesture brings no click, so nothing is held back for it.
+  // A cancelled gesture, such as a page scroll, brings no click, so nothing
+  // is held back for it, and autoplay resumes unless the reader stopped it.
   stage.addEventListener("pointercancel", function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     clearDrag();
+    state.pressed = false;
+    schedule();
+  });
+  // A press released outside the deck, with no drag to capture it, ends
+  // there: let autoplay go again.
+  document.addEventListener("pointerup", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    clearDrag();
+    state.pressed = false;
+    schedule();
   });
   stage.addEventListener("click", function (e) {
     if (!active) return;
@@ -286,6 +306,7 @@
       render();
     } else {
       if (drag) clearDrag();
+      state.pressed = false;
       suppressClick = false;
       release();
     }

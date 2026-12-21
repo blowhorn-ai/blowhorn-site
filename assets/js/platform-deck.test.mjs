@@ -98,6 +98,7 @@ function loadPage({ reduce = false } = {}) {
   return {
     api: context.BlowhornPlatformDeck,
     setActiveElement(node) { context.document.activeElement = node; },
+    fireDocument(type, ev = {}) { (docListeners[type] || []).forEach((fn) => fn(ev)); },
     cards, deck, stage, prev, next, pause, status,
     offsets: () => cards.map((c) => Number(c.getAttribute("data-o"))),
     focused: () => cards.findIndex((c) => c.getAttribute("data-o") === "0"),
@@ -127,11 +128,11 @@ test("stepsForDrag ignores a tap and moves one card per step dragged", () => {
   assert.equal(api.stepsForDrag(-420, 200), 2);
 });
 
-test("shouldAutoplay needs the deck in view, the tab visible, no hover, no hold and no interaction", () => {
+test("shouldAutoplay needs the deck in view, the tab visible, no hover, no press, no hold and no interaction", () => {
   const { api } = loadPage({ reduce: true });
-  const base = { inView: true, tabHidden: false, hovered: false, held: false, stopped: false };
+  const base = { inView: true, tabHidden: false, hovered: false, pressed: false, held: false, stopped: false };
   assert.equal(api.shouldAutoplay(base), true);
-  for (const k of ["tabHidden", "hovered", "held", "stopped"]) {
+  for (const k of ["tabHidden", "hovered", "pressed", "held", "stopped"]) {
     assert.equal(api.shouldAutoplay({ ...base, [k]: true }), false, k);
   }
   assert.equal(api.shouldAutoplay({ ...base, inView: false }), false);
@@ -310,4 +311,56 @@ test("turning reduced motion off with focus outside the deck restores the coverf
   page.setReducedMotion(false);
   assert.equal(page.focused(), 0);
   assert.equal(page.pendingTimers(), 1);
+});
+
+test("a page scroll that starts on the deck leaves autoplay running; a tap stops it", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 200, clientY: 400, button: 0 });
+  // Held while pressed, in case this is a tap or a drag.
+  assert.equal(page.pendingTimers(), 0);
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 208, clientY: 340 });
+  page.stage.fire("pointercancel", { pointerId: 1 });
+  assert.equal(page.pendingTimers(), 1);
+  assert.equal(page.pause.getAttribute("aria-pressed"), "false");
+  page.stage.fire("pointerdown", { pointerId: 2, clientX: 200, clientY: 400, button: 0 });
+  page.stage.fire("pointerup", { pointerId: 2 });
+  assert.equal(page.pendingTimers(), 0);
+  assert.equal(page.pause.getAttribute("aria-pressed"), "true");
+});
+
+test("a horizontal drag stops autoplay as soon as it moves the deck", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 400, clientY: 300, button: 0 });
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 380, clientY: 302 });
+  assert.equal(page.pause.getAttribute("aria-pressed"), "true");
+  page.stage.fire("pointercancel", { pointerId: 1 });
+  assert.equal(page.pendingTimers(), 0);
+});
+
+test("a press released outside the deck lets autoplay go again", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 200, clientY: 400, button: 0 });
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 204, clientY: 200 });
+  page.fireDocument("pointerup", { pointerId: 1 });
+  assert.equal(page.pendingTimers(), 1);
+  assert.equal(page.pause.getAttribute("aria-pressed"), "false");
+});
+
+test("browser shortcuts pass through the deck", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  for (const mod of ["altKey", "ctrlKey", "metaKey"]) {
+    let prevented = false;
+    page.deck.fire("keydown", { key: "ArrowLeft", [mod]: true, preventDefault() { prevented = true; } });
+    assert.equal(prevented, false, mod);
+    assert.equal(page.focused(), 0, mod);
+  }
+  assert.equal(page.pendingTimers(), 1);
+  let prevented = false;
+  page.deck.fire("keydown", { key: "ArrowLeft", preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(page.focused(), 7);
 });

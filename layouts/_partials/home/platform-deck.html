@@ -38,7 +38,7 @@
           <header class="plat-deck-head">
             <span class="logo-tile"><img src="{{ $p.logo | relURL }}" alt="" width="26" height="26" draggable="false"></span>
             <div class="plat-deck-title">
-              <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}">{{ $p.name }}</a></h3>
+              <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}" draggable="false">{{ $p.name }}</a></h3>
               <p class="plat-deck-via">{{ $p.viaLabel }}{{ if not $p.posts }} · no posting{{ end }}</p>
             </div>
           </header>
