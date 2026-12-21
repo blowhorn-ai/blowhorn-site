@@ -119,6 +119,16 @@ class SourceTest(unittest.TestCase):
             rec["platform"] = "instagram"
         self.assertNamed(self.mutate(fn), "'instagram' is not a shipped registry platform")
 
+    def test_a_planned_registry_action_is_not_one_the_platform_ships(self):
+        """Availability comes from the registry: X's real follow entry, marked
+        planned as the registry marks Instagram's actions, is no longer shipped."""
+        path = self.fx.root / "data/routes.json"
+        registry = json.loads(path.read_text(encoding="utf-8"))
+        x = next(p for p in registry["platforms"] if p["slug"] == "x")
+        next(o for o in x["operations"] if o["id"] == "follow")["status"] = "planned"
+        path.write_text(json.dumps(registry), encoding="utf-8")
+        self.assertNamed(self.problems(), "names 'follow', which 'x' does not ship")
+
     def test_an_activity_must_name_an_action_the_platform_lists(self):
         def fn(rec):
             rec["activities"][1]["action"] = "star"
