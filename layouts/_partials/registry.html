@@ -33,6 +33,8 @@
   {{- $ids := slice -}}
   {{- $links := slice -}}
   {{- $posts := false -}}
+  {{- $browser := hasPrefix $p.reach "Browser" -}}
+  {{- $routed := false -}}
   {{- range $p.operations -}}
     {{- $a := dict "id" .id "name" .name "group" .group "description" (.behavior | default .summary) "limits" (.limits | default "") "slug" (printf "action-%s" .id) -}}
     {{- if eq .status "shipped" -}}
@@ -41,12 +43,16 @@
       {{- $ids = $ids | append .id -}}
       {{- $links = $links | append (dict "id" .id "name" .name "slug" $a.slug) -}}
       {{- if eq .id "post" }}{{ $posts = true }}{{ end -}}
+      {{- $r := where .routes "default" true | default (first 1 .routes) -}}
+      {{- if $r -}}
+        {{- if not $routed }}{{ $routed = true }}{{ $browser = false }}{{ end -}}
+        {{- if eq (index $r 0).route "browser" }}{{ $browser = true }}{{ end -}}
+      {{- end -}}
     {{- else -}}
       {{- $planned = $planned | append $a -}}
     {{- end -}}
   {{- end -}}
   {{- $status := cond (eq $p.availability "shipped") "supported" "coming-soon" -}}
-  {{- $browser := hasPrefix $p.reach "Browser" -}}
   {{- $via := cond $browser "Your browser" (printf "%s API" $p.name) -}}
   {{- $category := cond $browser "chrome" "api" -}}
   {{- if and (eq $status "supported") (not $posts) }}{{ $category = "rally" }}{{ end -}}
