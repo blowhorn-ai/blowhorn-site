@@ -643,7 +643,8 @@ cloud-auth-smoke-build:
 
 ## Format check, clippy and unit tests for the Cloud auth smoke driver (no network, no secrets). What workflow-checks.yml runs.
 test-cloud-auth-smoke:
-	@if ! command -v cargo >/dev/null 2>&1; then \
+	@case "$$(uname -s)" in Linux|Darwin) ;; *) echo "skip test-cloud-auth-smoke: the driver uses Unix-only APIs (use WSL); workflow-checks.yml runs it"; exit 0 ;; esac; \
+	if ! command -v cargo >/dev/null 2>&1; then \
 	  if [ -n "$(CI)" ]; then echo "test-cloud-auth-smoke: cargo is not on PATH" >&2; exit 1; fi; \
 	  echo "skip test-cloud-auth-smoke: cargo is not on PATH (workflow-checks.yml runs it)"; exit 0; \
 	fi; \
