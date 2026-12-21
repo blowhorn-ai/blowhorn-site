@@ -31,7 +31,7 @@ use std::process::ExitCode;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use reqwest::blocking::Client;
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use crate::cli::{Cli, trailing_json};
 use crate::cloud::{
@@ -282,7 +282,6 @@ fn check_signin(engine: &Path, cloud: &str, email: &str, password: &str) -> Res<
     ));
 
     let token = cli.kept_token()?;
-    let token_id = cli.kept_token_id()?;
     if profile_status(&plain, cloud, &token)? != 200 {
         return fail("Cloud refused the kept Blowhorn API token");
     }
@@ -294,6 +293,9 @@ fn check_signin(engine: &Path, cloud: &str, email: &str, password: &str) -> Res<
     }
     log("ok   auth status sees the sign-in");
 
+    // Read before logout, which may clear it.
+    let predates = std::env::var(PREDATES_FIXES).is_ok_and(|v| v == "1");
+    let token_id = fallback_token_id(&cli, predates)?;
     let (exit, out) = cli.run(&["auth", "logout", "--json"], RUN_TIMEOUT)?;
     if exit != 0 || !is_true(out.get("ok")) {
         return fail(format!(
@@ -304,23 +306,7 @@ fn check_signin(engine: &Path, cloud: &str, email: &str, password: &str) -> Res<
     if cli.dir.join("cloud-token").exists() {
         return fail("auth logout left the token file behind");
     }
-    let mut code = profile_status(&plain, cloud, &token)?;
-    let predates = std::env::var(PREDATES_FIXES).is_ok_and(|v| v == "1");
-    if !matches!(code, 401 | 403) && predates && out.get("revoked") == Some(&Value::Bool(false)) {
-        // Releases up to 1.24.0 send the revoke as `id`, which Cloud ignores.
-        // Say so, and revoke the token the way Cloud reads it so none stays live.
-        let gone = plain
-            .delete(format!("{cloud}/api/identity/tokens"))
-            .query(&[("tokenId", token_id.as_str())])
-            .bearer_auth(&token)
-            .send()?
-            .status()
-            .as_u16();
-        warn(&format!(
-            "this release's auth logout does not revoke its API token (fixed after 1.24.0); revoked it directly (HTTP {gone})"
-        ));
-        code = profile_status(&plain, cloud, &token)?;
-    }
+    let code = after_logout(&plain, cloud, &token, &out, token_id.as_deref())?;
     if !matches!(code, 401 | 403) {
         return fail(format!(
             "Cloud still accepts the API token auth logout revoked (HTTP {code})"
@@ -335,6 +321,46 @@ fn check_signin(engine: &Path, cloud: &str, email: &str, password: &str) -> Res<
     }
     log("ok   auth status reports signed out");
     Ok(())
+}
+
+/// The kept token id, read only for a release up to 1.24.0, whose revoke fallback needs it.
+fn fallback_token_id(cli: &Cli, predates: bool) -> Res<Option<String>> {
+    if predates {
+        cli.kept_token_id().map(Some)
+    } else {
+        Ok(None)
+    }
+}
+
+/// Cloud's answer to `token` after `auth logout` answered `logout`.
+/// `token_id` is set only for a release up to 1.24.0.
+fn after_logout(
+    plain: &Client,
+    cloud: &str,
+    token: &str,
+    logout: &Map<String, Value>,
+    token_id: Option<&str>,
+) -> Res<u16> {
+    let code = profile_status(plain, cloud, token)?;
+    let Some(token_id) = token_id else {
+        return Ok(code);
+    };
+    if matches!(code, 401 | 403) || logout.get("revoked") != Some(&Value::Bool(false)) {
+        return Ok(code);
+    }
+    // Releases up to 1.24.0 send the revoke as `id`, which Cloud ignores.
+    // Say so, and revoke the token the way Cloud reads it so none stays live.
+    let gone = plain
+        .delete(format!("{cloud}/api/identity/tokens"))
+        .query(&[("tokenId", token_id)])
+        .bearer_auth(token)
+        .send()?
+        .status()
+        .as_u16();
+    warn(&format!(
+        "this release's auth logout does not revoke its API token (fixed after 1.24.0); revoked it directly (HTTP {gone})"
+    ));
+    profile_status(plain, cloud, token)
 }
 
 fn check_signup(engine: &Path, cloud: &str, email: &str, password: &str) -> Res<()> {
@@ -540,6 +566,7 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::mock::{Reply, serve};
     use serde_json::json;
 
     fn args(list: &[&str]) -> Result<Parsed, String> {
@@ -665,5 +692,47 @@ mod tests {
             assert!(truthy(Some(&v)), "{v} should be truthy");
         }
         assert!(!truthy(None));
+    }
+
+    #[test]
+    fn only_a_release_up_to_1_24_0_reads_the_token_id() {
+        // A 3.0 engine may write no cloud.yaml at all.
+        let cli = Cli::new(Path::new("/no-engine"), None).unwrap();
+        assert_eq!(fallback_token_id(&cli, false), Ok(None));
+        assert!(fallback_token_id(&cli, true).is_err());
+        std::fs::write(cli.dir.join("cloud.yaml"), "api_token_id: abc\n").unwrap();
+        assert_eq!(fallback_token_id(&cli, true), Ok(Some("abc".into())));
+    }
+
+    #[test]
+    fn sign_in_needs_no_token_id_when_logout_revoked_the_token() {
+        let m = serve(|_| {
+            vec![(
+                "GET",
+                "/api/identity/users/profile".into(),
+                Reply::status(401),
+            )]
+        });
+        let got = after_logout(&plain().unwrap(), &m.base, "t", &Map::new(), None);
+        assert_eq!(got, Ok(401));
+        let seen = m.seen();
+        assert!(seen.iter().all(|r| r.method == "GET"), "{seen:?}");
+    }
+
+    #[test]
+    fn a_release_up_to_1_24_0_is_revoked_with_the_kept_token_id() {
+        let m = serve(|_| {
+            vec![
+                ("GET", "/api/identity/users/profile".into(), Reply::ok("{}")),
+                ("DELETE", "/api/identity/tokens".into(), Reply::status(204)),
+            ]
+        });
+        let logout = json!({"ok": true, "revoked": false});
+        let logout = logout.as_object().unwrap();
+        let got = after_logout(&plain().unwrap(), &m.base, "t", logout, Some("abc"));
+        assert_eq!(got, Ok(200));
+        let revoke = m.seen().into_iter().find(|r| r.method == "DELETE").unwrap();
+        assert_eq!(revoke.target, "/api/identity/tokens?tokenId=abc");
+        assert_eq!(revoke.header("authorization"), Some("Bearer t"));
     }
 }
