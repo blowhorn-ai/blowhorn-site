@@ -1,22 +1,23 @@
-{{- /* The feature index from the blowhorn repository
-  internal/features/features.yaml, mounted at assets/internal/features.yaml by
-  config/internal/hugo.toml. Families come in file order, each with a table of
+{{- /* The feature index: the features section of the blowhorn repository's
+  routes registry, schemas/data/platform-capabilities.json, mounted at
+  assets/internal/platform-capabilities.json by config/internal/hugo.toml.
+  Families come in file order, each with a table of
   its features. Every feature row carries its stable id as the row's anchor, so
   /internal/features/#<id> links straight to it; every family heading is
   #family-<id>. Source paths link to the blowhorn repository, or to
   blowhorn-mcp for a "blowhorn-mcp:<path>" entry. Docs and Field Manual paths
-  link to the public site. Platforms come from the routes registry, mounted at
-  assets/internal/platform-capabilities.json: every platform whose route names
+  link to the public site. Platforms come from the same registry's routes:
+  every platform whose route names
   the feature's id. A feature's video id resolves through the videos
   list, and links to its issue when the entry has one. The table scrolls
   sideways inside its own region, under its Maximize button (cmp-bar.html). */ -}}
-{{- $yaml := resources.Get "internal/features.yaml" -}}
-{{- if not $yaml }}{{ errorf "internal-features: assets/internal/features.yaml is not mounted (run make site-internal)" }}{{ end -}}
-{{- $data := $yaml | transform.Unmarshal -}}
 {{- $capsFile := resources.Get "internal/platform-capabilities.json" -}}
 {{- if not $capsFile }}{{ errorf "internal-features: assets/internal/platform-capabilities.json is not mounted (run make site-internal)" }}{{ end -}}
-{{- $routes := ($capsFile | transform.Unmarshal).routes -}}
-{{- $labelOf := ($capsFile | transform.Unmarshal).platform_labels -}}
+{{- $caps := $capsFile | transform.Unmarshal -}}
+{{- $data := $caps.features -}}
+{{- if not $data }}{{ errorf "internal-features: platform-capabilities.json has no features section" }}{{ end -}}
+{{- $routes := $caps.routes -}}
+{{- $labelOf := $caps.platform_labels -}}
 {{- $onPlatforms := newScratch -}}
 {{- range $platform, $ops := $routes.platforms -}}
   {{- range $ops -}}

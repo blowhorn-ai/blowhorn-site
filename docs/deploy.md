@@ -504,7 +504,8 @@ That file gives each mount with the reason for it, and
   finance, the asset catalog, messaging, features, engineering and the Browser
   quality page;
 - files the pages read, mounted into `assets/`: the comparison CSVs, the
-  break-even report and its build output, `features.yaml`,
+  break-even report and its build output, the routes registry
+  `platform-capabilities.json` (also the feature index),
   `core-messaging.md` and the Browser quality page's per-run records (the
   `.json` files under `internal/quality/browser-results`); the break-even
   model's XLSX mounts beside the finance page as a download;
