@@ -1,0 +1,56 @@
+{{- /* The platforms stage under the home platforms section head, from
+  data/integrations.json stage (schema: schemas/integrations.schema.json
+  definitions.stage). It replaced a pre-rendered video whose action names
+  could not follow the registry: every fact here comes from data/routes.json
+  through registry.html, so a registry change shows up on the next build.
+
+  One card per supported platform, in data/integrations.json order: logo,
+  name, how Blowhorn reaches it (viaLabel) and its shipped actions. Under the
+  cards, a row of platform logos. assets/js/platforms-stage.js turns the row
+  into tabs, shows the row (it is hidden without JavaScript), advances one
+  platform every stage.seconds while about half of the stage is in view, and
+  shows Pause motion. Picking a platform holds the stage on it. Under
+  prefers-reduced-motion nothing advances on its own, but the tabs work.
+  Without JavaScript the first card shows, and the per-platform strip
+  (home/plat-highlight.html) under the stage lists every platform's actions;
+  the script marks the strip row of the card on show (aria-current).
+  Called with the stage. */ -}}
+{{- $stage := . -}}
+{{- $featured := where (partialCached "registry.html" . "registry").platforms "status" "supported" -}}
+{{- $min := 99 -}}{{- $max := 0 -}}{{- $minName := "" -}}{{- $maxName := "" -}}
+{{- range $featured -}}
+  {{- $n := len .resolved -}}
+  {{- if lt $n $min }}{{ $min = $n }}{{ $minName = .name }}{{ end -}}
+  {{- if gt $n $max }}{{ $max = $n }}{{ $maxName = .name }}{{ end -}}
+{{- end -}}
+<figure class="plat-stage-fig" data-plat-stage data-plat-seconds="{{ $stage.seconds }}" aria-labelledby="plat-stage-title">
+  <figcaption class="visually-hidden"><span id="plat-stage-title">{{ $stage.label }}</span>. One card per supported platform shows how Blowhorn reaches it and the actions it takes there. Supported actions differ by platform, from {{ $min }} on {{ $minName }} to {{ $max }} on {{ $maxName }}.</figcaption>
+  <div class="plat-stage">
+    <div class="plat-stage-cards">
+      {{- range $i, $p := $featured }}
+      <section class="plat-stage-card" id="plat-stage-{{ $p.id }}" data-plat-card="{{ $p.id }}" aria-labelledby="plat-stage-name-{{ $p.id }}"{{ if ne $i 0 }} hidden{{ end }}>
+        <div class="plat-stage-head">
+          <span class="logo-tile plat-stage-logo"><img src="{{ $p.logo | relURL }}" alt="" width="40" height="40"></span>
+          <div>
+            <h3 class="plat-stage-name" id="plat-stage-name-{{ $p.id }}">{{ $p.name }}</h3>
+            <p class="plat-stage-via">{{ $p.viaLabel }}</p>
+          </div>
+        </div>
+        <p class="plat-stage-label">Actions</p>
+        <ul class="plat-stage-actions">
+          {{- range $p.resolved }}
+          <li class="plat-stage-action">{{ .name }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+    <div class="plat-stage-rail" data-plat-rail hidden>
+      {{- range $i, $p := $featured }}
+      <button type="button" class="plat-stage-tab" id="plat-stage-tab-{{ $p.id }}" data-plat-tab="{{ $p.id }}" aria-controls="plat-stage-{{ $p.id }}" aria-label="{{ $p.name }}"><span class="logo-tile"><img src="{{ $p.logo | relURL }}" alt="" width="28" height="28"></span></button>
+      {{- end }}
+    </div>
+    <p class="plat-stage-ctl"><button type="button" class="constellation-pause" data-plat-stage-pause aria-pressed="false" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></p>
+  </div>
+  {{- partial "home/plat-highlight.html" (dict "platforms" $featured) }}
+</figure>

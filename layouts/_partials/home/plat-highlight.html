@@ -1,19 +1,17 @@
-{{- /* Per-platform activity highlight for the home platforms clip
-  (blowhorn-site #652). A colour-coded strip under the clip, one row per
-  platform the film features, in film order (the supported
-  platforms, in data/integrations.json order). Each action chip is
-  coloured by its action group from the registry, so a visitor sees at
+{{- /* Per-platform activity highlight for the home platforms stage
+  (blowhorn-site #652). A color-coded strip under the stage, one row per
+  supported platform, in data/integrations.json order, the stage's order. Each action chip is
+  colored by its action group from the registry, so a visitor sees at
   a glance that platforms support different actions: Hacker News posts and
   comments only, GitHub rallies and recons without posting. Server-rendered, so it reads with JavaScript off and under
-  prefers-reduced-motion; with motion, assets/js/platforms-clip.js marks
-  the row the film is on (aria-current). Chip colours are brand tokens (see
+  prefers-reduced-motion; with JavaScript, assets/js/platforms-stage.js marks
+  the row of the card on show (aria-current). Chip colors are brand tokens (see
   assets/css/home-signal.css, plat-highlight). Only supported platforms
-  appear here; the film gives the other supported
-  platforms no card, and this strip follows the film. */ -}}
+  appear here, as on the stage. */ -}}
 {{- $platforms := .platforms -}}
 {{- $groups := (partialCached "registry.html" . "registry").groups -}}
-<div class="plat-highlight">
-  <p class="plat-highlight-legend"><span class="plat-highlight-legend-label">Colour by action type:</span>
+<div class="plat-highlight" data-plat-highlight>
+  <p class="plat-highlight-legend"><span class="plat-highlight-legend-label">Color by action type:</span>
     {{- range $groups }}
     <span class="plat-chip plat-chip-{{ .id }}">{{ .name }}</span>
     {{- end }}

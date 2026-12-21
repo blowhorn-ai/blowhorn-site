@@ -1,13 +1,12 @@
 {{- /* Signal platforms section on the home page: the headline, the platforms
-  clip and one link to /integrations/. The interactive map (by type, by role,
+  stage and one link to /integrations/. The interactive map (by type, by role,
   constellation, by action) lives on /integrations/ now
   (integrations/platform-views.html), so the home page stays light.
 
-  Per-platform activity highlight: data-plat-highlight on the clip figure
-  marks the strip (home/plat-highlight.html) that colours each featured
-  platform's actions by group, synced to the clip by platforms-clip.js.
-  The clip is a pre-rendered video, so the strip is the overlay: it reads
-  actions from the registry and needs no re-edit of the film. */ -}}
+  The platforms stage (home/platforms-stage.html) shows one card per
+  supported platform and the per-platform strip (home/plat-highlight.html),
+  both rendered from the registry, so this section keeps no platform or
+  action fact of its own. */ -}}
 {{- $data := hugo.Data.integrations -}}
 {{- $counts := partial "platform-counts.html" . -}}
       <section id="platforms" class="section platforms-signal" aria-labelledby="platforms-title">
@@ -17,7 +16,7 @@
             <h2 id="platforms-title" class="display">{{ $data.headline }}</h2>
             <p class="body-lg muted">{{ $data.lede }}</p>
           </div>
-          {{- with $data.clip }}{{ partial "home/platforms-clip.html" . }}{{ end }}
+          {{- with $data.stage }}{{ partial "home/platforms-stage.html" . }}{{ end }}
           <p class="plat-count caption muted"><span data-count-activities>{{ $counts.activities }}</span> actions across more platforms than any screen can show.</p>
           <p class="section-body plat-catalog"><a class="button button-secondary" href="{{ (strings.TrimPrefix "/" $data.catalogPath) | relURL }}">See every integration</a>{{ with $data.matrix }} <a class="button button-secondary" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a>{{ end }}</p>
         </div>

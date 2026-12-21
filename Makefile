@@ -514,9 +514,9 @@ test-asset-catalog:
 test-image-lightbox:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/image-lightbox.test.mjs
 
-## Unit tests for the home platforms clip highlight: which segment each time maps to, and that the highlight follows the film.
-test-platforms-clip:
-	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/platforms-clip.test.mjs
+## Unit tests for the home platforms stage: the logo row becomes tabs, the strip row follows the card on show, it advances only in view and with motion allowed, and Pause motion or a pick holds it.
+test-platforms-stage:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/platforms-stage.test.mjs
 
 ## Unit tests for social-proof rotation pausing while the pointer or focus is inside the carousel.
 test-proof-rotation:
@@ -546,8 +546,8 @@ SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildca
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms clip, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-clip test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms stage, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
+test-scripts-site: test-internal-worker test-activity-feed test-download test-asset-catalog test-image-lightbox test-platforms-stage test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows.

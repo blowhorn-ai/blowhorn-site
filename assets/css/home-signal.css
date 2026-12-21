@@ -1018,52 +1018,118 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .constellation-label { display: block; font: 500 14px var(--font-sans); color: var(--ink-muted); margin: var(--space-2) 0; }
 .constellation-ctl { z-index: 1; margin-top: var(--space-4); }
-/* The platforms clip (platforms-clip.html): one framed loop under the section
-   head; its Pause motion reuses the constellation button. */
-.plat-clip { max-width: 960px; margin: var(--space-8) auto var(--space-4); text-align: center; }
-.plat-clip-video {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+/* The platforms stage (platforms-stage.html): one framed panel under the
+   section head. A card for the platform on show sits over a soft teal glow,
+   with the row of platform logos that picks it below. Every fact on it comes
+   from the registry; its Pause motion reuses the constellation button. */
+.plat-stage-fig { max-width: 960px; margin: var(--space-8) auto var(--space-4); text-align: center; }
+.plat-stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  padding: var(--space-12) var(--space-4) var(--space-8);
   border-radius: var(--radius-lg);
   box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--shadow-soft);
-  background: var(--surface-raised);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 55%, var(--surface-tint), transparent 70%),
+    var(--surface-raised);
 }
-/* The stage holds only the clip, so the button centers on the video and not
-   on the whole figure, which also holds the per-platform strip. */
-.plat-clip-stage { position: relative; }
-.plat-clip-ctl {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  margin: 0;
+.plat-stage-cards { display: grid; width: 100%; max-width: 600px; }
+.plat-stage-card {
+  grid-area: 1 / 1;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--shadow-soft);
+  text-align: left;
+  transition: opacity 240ms ease-out, visibility 240ms;
 }
-.plat-clip-ctl .constellation-pause {
+/* Every card keeps its grid cell, so the stage is as tall as the tallest
+   card and nothing under it moves when the card changes. Hidden cards stay
+   out of the accessibility tree (visibility: hidden). */
+.plat-stage-card[hidden] { display: block; visibility: hidden; opacity: 0; }
+.plat-stage-head { display: flex; align-items: center; gap: var(--space-4); }
+html[data-theme="signal"] #platforms .plat-stage-logo { width: 64px; height: 64px; }
+html[data-theme="signal"] #platforms .plat-stage-logo img { width: 36px; height: 36px; transform: none; }
+.plat-stage-name { margin: 0; font: 700 28px/1.15 var(--font-sans); letter-spacing: -0.02em; color: var(--ink); }
+.plat-stage-via { margin: var(--space-1) 0 0; font: 500 15px/1.4 var(--font-sans); color: var(--ink-muted); }
+.plat-stage-label {
+  margin: var(--space-6) 0 var(--space-2);
+  font: 600 11px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.plat-stage-actions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.plat-stage-action {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--surface-tint);
+  color: var(--link);
+  font: 600 14px/1.4 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.plat-stage-rail { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); }
+.plat-stage-rail[hidden] { display: none; }
+.plat-stage-tab {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.plat-stage-tab:hover { opacity: 1; }
+.plat-stage-tab[aria-selected="true"] { opacity: 1; transform: scale(1.1); }
+html[data-theme="signal"] #platforms .plat-stage-tab[aria-selected="true"] .logo-tile {
+  box-shadow: 0 0 0 2px var(--teal), var(--shadow-soft);
+}
+.plat-stage-tab:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.plat-stage-ctl { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; margin: 0; }
+.plat-stage-ctl .constellation-pause {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border-radius: 50%;
-  background: rgba(15, 23, 42, 0.72);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(6px);
 }
-.plat-clip-ctl .constellation-pause[hidden] { display: none; }
+.plat-stage-ctl .constellation-pause[hidden] { display: none; }
+@media (max-width: 640px) {
+  .plat-stage { padding: var(--space-12) var(--space-3) var(--space-6); gap: var(--space-4); }
+  .plat-stage-card { padding: var(--space-4); }
+  .plat-stage-name { font-size: 22px; }
+  html[data-theme="signal"] #platforms .plat-stage-logo { width: 48px; height: 48px; }
+  html[data-theme="signal"] #platforms .plat-stage-logo img { width: 28px; height: 28px; }
+  /* Every logo stays on one row down to 320px: no scaling, smaller tiles. */
+  .plat-stage-rail { gap: var(--space-2); }
+  .plat-stage-tab[aria-selected="true"] { transform: none; }
+  html[data-theme="signal"] #platforms .plat-stage-tab .logo-tile { width: 32px; height: 32px; border-radius: var(--radius-sm); }
+  html[data-theme="signal"] #platforms .plat-stage-tab .logo-tile img { width: 18px; height: 18px; transform: none; }
+}
+@media (max-width: 360px) {
+  .plat-stage-rail { gap: var(--space-1); }
+  html[data-theme="signal"] #platforms .plat-stage-tab .logo-tile { width: 28px; height: 28px; }
+  html[data-theme="signal"] #platforms .plat-stage-tab .logo-tile img { width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plat-stage-card { transition: none; }
+  .plat-stage-tab { transition: none; }
+}
 /* The per-platform activity highlight (home/plat-highlight.html, #652):
-   a colour-coded strip under the clip, one row per platform the film
-   features, in film order. Each action chip is coloured by its action
+   a color-coded strip under the stage, one row per supported platform, in
+   the stage's order. Each action chip is coloured by its action
    group from the registry, so the mix of colours on a row shows at a
    glance what that platform supports. Colours are brand tokens only:
    broadcast is teal, rally is yellow, ranks is charcoal, recon is the
    teal tint; the legend names the four groups. With motion,
-   platforms-clip.js marks the row the film is on (aria-current) with a
-   tint wash; without JavaScript, or under prefers-reduced-motion, every
-   row reads alike. */
+   platforms-stage.js marks the row of the card on show (aria-current)
+   with a tint wash; without JavaScript every row reads alike. */
 .plat-highlight { margin-top: var(--space-4); text-align: left; }
 .plat-highlight-legend { margin: 0 0 var(--space-2); font: 500 13px/1.4 var(--font-sans); color: var(--ink-muted); }
 .plat-highlight-legend-label { margin-right: var(--space-2); }
