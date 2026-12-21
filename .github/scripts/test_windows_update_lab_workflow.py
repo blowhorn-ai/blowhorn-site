@@ -73,7 +73,9 @@ class WindowsUpdateLabWorkflowTest(unittest.TestCase):
     def test_build_step_hands_its_log_dir_under_the_runner_temp(self):
         build = self.steps["Build three installers, signed by a throwaway certificate (output withheld)"]
         seen = []
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"RUNNER_TEMP": tmp}), mock.patch.object(
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(
+            os.environ, {"RUNNER_TEMP": tmp, "GITHUB_OUTPUT": str(Path(tmp, "github-output"))}
+        ), mock.patch.object(
             update_lab_build.sys, "platform", "win32"
         ), mock.patch.object(update_lab_build, "build", lambda *args: seen.append(args) or ["1.0.0", "1.0.1", "1.0.2"]):
             argv = self.expand(argv_after(build["run"], "update_lab_build.py"))
@@ -81,6 +83,8 @@ class WindowsUpdateLabWorkflowTest(unittest.TestCase):
             self.assertEqual(len(seen), 1)
             logs = seen[0][2]
             self.assertEqual(logs, Path(tmp, "update-lab", "logs").resolve())
+            # The lab step reads the three versions from this output line.
+            self.assertEqual(Path(tmp, "github-output").read_text(), "versions=1.0.0 1.0.1 1.0.2\n")
 
     def test_install_step_keeps_the_child_output_in_a_private_log(self):
         install = self.steps["Install the desktop package"]

@@ -517,7 +517,7 @@ class DevToolsClosed(OSError):
 
 
 class DevTools:
-    """One page of the app over its DevTools WebSocket: Runtime.evaluate and nothing else."""
+    """One page of the app over its DevTools WebSocket: Runtime.evaluate and Page.captureScreenshot, nothing else."""
 
     def __init__(self, ws_url, timeout=10):
         match = re.fullmatch(r"ws://127\.0\.0\.1:(\d+)(/.*)", ws_url)
@@ -801,7 +801,9 @@ def update_pass(places, feed, port, installers, older, newer):
     ok &= say(f"only {newer} runs from the install folder", bool(running), ",".join(sorted(running_versions(places.exe))) or "none")
     ok &= survivors(places, "update")
     page = page_with_bridge(port, seconds=30)
-    if page is not None:
+    if page is None:
+        note("no update screenshot: no page opened")
+    else:
         shot("update", page)
         page.close()
     return ok

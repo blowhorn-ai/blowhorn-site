@@ -133,7 +133,7 @@ class DevToolsOutcomeTest(unittest.TestCase):
 
 
     def test_a_page_screenshot_is_the_png_the_page_returned_or_none(self):
-        # The review of issue 5340's lab: the kept screenshots come from the app's own page, not the whole screen.
+        # The kept screenshots come from the app's own page, not the whole screen, where other windows can cover it.
         png = b"\x89PNG\r\n\x1a\n lab picture"
         for answer, expected in (
             ({"id": 1, "result": {"data": base64.b64encode(png).decode()}}, png),
@@ -151,7 +151,7 @@ class DevToolsOutcomeTest(unittest.TestCase):
 
 class ExistingInstallTest(unittest.TestCase):
     """The lab installs into the real per-user folder and its cleanup removes Blowhorn, so it refuses a machine that
-    already has Blowhorn (review of issue 5340's lab)."""
+    already has Blowhorn."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -262,8 +262,8 @@ class BuildWindowsWorkflowTest(unittest.TestCase):
         return subprocess.run(["bash", "-c", step["run"]], cwd=root, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
 
     def test_the_staged_artifact_passes_the_publish_check_it_feeds(self):
-        # Review of issue 5340 item 3: the step only runs on a master release build, so its script runs here and its
-        # artifact goes through publish-dmg/windows.py's own file and manifest checks.
+        # The step only runs on a master release build, so its script runs here and its artifact goes through
+        # publish-dmg/windows.py's own file and manifest checks.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             done = self.run_staging(root, "Blowhorn-3.0.31-x64-setup.exe")
