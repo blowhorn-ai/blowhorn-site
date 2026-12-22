@@ -96,7 +96,9 @@ You can take over at any time, not only when Blowhorn asks, and give back the
 same way. Dragging the Blowhorn tab out of the Blowhorn tab group, into another
 group or into a window of its own, is a take over too: the panel reads **You
 have control** and **Give back** hands the tab back. The tab stays where you
-put it, and Blowhorn carries on in it outside the group. While you have the tab, Blowhorn holds no debugger connection to it,
+put it, and Blowhorn carries on in it outside the group. A group of yours that
+you drag the tab into stays as you made it: Blowhorn never renames, recolors,
+collapses or empties it, even one you titled Blowhorn. While you have the tab, Blowhorn holds no debugger connection to it,
 so Chrome's debugging bar goes away within a few seconds.
 
 ## When you press Cancel on Chrome's debugging bar

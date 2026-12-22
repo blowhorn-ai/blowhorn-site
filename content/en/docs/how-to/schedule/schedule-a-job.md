@@ -121,6 +121,9 @@ blowhorn schedule trigger-now 4
 blowhorn schedule trigger-now 4 --ignore-risk
 ```
 
+If the background service is in the middle of a pass, `trigger-now` waits for
+the pass to end and then runs your activity, so a press is never lost to it.
+
 `trigger-now` names a Risk Profile hold, including while the profile is warming
 up, and does not run until you confirm or pass `--ignore-risk`. A limit the
 platform publishes still applies.

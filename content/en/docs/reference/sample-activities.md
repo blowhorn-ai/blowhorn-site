@@ -41,7 +41,7 @@ LinkedIn pages out, so collect those with a run for one profile: see
 
 | Sample | What it does | When | Needs | Starts |
 |---|---|---|---|---|
-| Morning numbers (`morning-numbers`) | Counts your X and Bluesky followers and following, and your YouTube views, likes and comments, every morning. | every day at 08:00 | X, YouTube, or Bluesky connected | on |
+| Morning numbers (`morning-numbers`) | Counts your X, Bluesky and GitHub followers and following, and your YouTube views, likes and comments, every morning. | every day at 08:00 | X, YouTube, Bluesky, or GitHub connected | on |
 | Weekly report (`weekly-report`) | Writes a weekly record of what went out and where it landed. | every Monday at 08:30 | a connected account on any platform | on |
 | Post your LinkedIn queue (`post-linkedin-queue`) | Posts whatever is waiting in your LinkedIn queue, once. | once at 09:30 | LinkedIn connected | off |
 | Accept invitations (`accept-invitations`) | Accepts the LinkedIn invitations you have received, up to ten a day. | every day at 11:00 | LinkedIn connected | on |

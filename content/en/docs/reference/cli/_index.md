@@ -455,7 +455,7 @@ Command → supported platforms (central mapping):
 | `source` | `github` |
 | `unfollow` | `bluesky` |
 | `comment` | `reddit`, `linkedin`, `bluesky`, `all` |
-| `analytics` | `linkedin`, `x`, `youtube`, `bluesky`, `all` |
+| `analytics` | `linkedin`, `x`, `youtube`, `bluesky`, `github`, `all` |
 | `report` | `all` |
 | `find` | `bluesky`, `github`, `reddit`, `all` |
 | `profile` | `linkedin`, `x`, `reddit`, `slack`, `bluesky`, `all` |

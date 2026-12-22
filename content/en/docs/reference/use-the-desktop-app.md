@@ -68,6 +68,8 @@ From top to bottom, the popover shows:
 - **Three stats:** items that need you, runs in the last seven days, and the
   success share for that week. A dash means no runs or no reading.
 - **New order**, or **New activity** when the Voice in Settings, Language and voice, is Plain. The + button, File > New, the form title and the setup steps all use the same word.
+  Under it, a dashed box reads "or drop a link, image or video here" and takes
+  a drop (see [Drop a link, image or video](#drop-a-link-image-or-video)).
 - **NEXT UP:** the next three due items. **open ›** opens one in Activity, and
   **N more ›** opens the rest in Activity.
 - **RECENTLY DONE:** the three newest posts from the last seven days. **↗**
@@ -102,8 +104,40 @@ Drop something on the popover to start from it:
   platform are offered.
 - **Any other link,** such as a Hacker News item, starts a new order from the
   page's title and summary.
-- **An image or video** starts a new order.
+- **An image or video** starts a new order with the file already in its drop
+  area, as if you had dropped it there. Posting a file with no link is not
+  supported yet, so the order still needs a link.
 - **Anything else** is refused with "Links, images or video only".
+
+The dashed box under **New order** is the drop target: while you drag something
+over the window it turns teal and reads "Stand by to receive", and a file it
+refuses turns the line and words orange. The box keeps its height in every
+state. Its picture, a file sliding toward a pointer with a plus badge, plays
+once each time the window opens and once each time the pointer passes over the
+box. It never loops, and it stays still when macOS or Windows is set to reduce
+motion.
+
+**The window stays up while you drag.** Pressing a file or a picture in another
+app, such as Finder, File Explorer or a browser, normally moves focus there and
+closes the popover. If the mouse button is held when the popover loses focus, Blowhorn
+keeps the window up until you let go: released over the window it stays, and
+released anywhere else it closes. A plain click elsewhere still closes it, once
+you release the button. Blowhorn's own engine reads the button, which asks for no
+permission. If it cannot, the window closes as soon as it loses focus, and the
+log says why.
+
+**On a Mac, a picture on a web page drags like a file.** Opening the popover
+leaves the app you were in at the front, so a picture or a link pressed in Google
+Chrome drags straight onto the box. Blowhorn reads the picture from the drag
+itself, and the new order opens with it in its drop area.
+
+**The window is as tall as what it shows.** It has no fixed height: it grows
+with its content, and scrolls only once it is nearly as tall as your display.
+
+**On a Mac, drag onto the menu-bar icon.** A drag that reaches the icon opens
+the popover without taking focus, and a drop on the icon acts like a drop in the
+window, a picture dragged from a web page included. Windows cannot do this: it sends no drag or drop to a notification-area
+icon, so click the icon first and then drag onto the window.
 
 Respond or Amplify writes an approved item, due now, for each profile you pick.
 **Undo** stays available for 10 seconds.
@@ -277,7 +311,11 @@ one-line summary, and you can press it to change it.
    From the keyboard, the arrow keys move between **Single dispatch** and
    **Radio net**, Space or Return picks one, and focus stays on your pick.
 4. **Landing zone.** Drop or paste images or videos, or choose **LZ clear** for
-   none.
+   none. Once a file has landed, the drop area shrinks to one line so the whole
+   step stays in view at the window's default size; drop more files on it, or
+   choose **Browse the field**, as before. Remove the last file and the drop
+   area grows back. The picture you dropped or linked shows beside the link
+   field.
 5. **When to march.** When the order goes out; see [When to march](#when-to-march).
 
 The **?** beside **Orders that fit** opens the **Field manual** on the order's
@@ -297,7 +335,8 @@ The order keeps your place when you work from the keyboard. **Next** and
 **LZ clear** move you to the first control of the step they open, and
 **Lock it in** leaves you on **When to march**, so Tab carries on from there.
 Removing a file or a radio net reply moves you to the one after it, or to the
-control that adds another. Holding Return down on one of these buttons presses
+control that adds another. A removed file fades and shrinks away, and the files
+after it slide into its place. Holding Return down on one of these buttons presses
 it once, never the control you land on.
 
 The buttons at the bottom:

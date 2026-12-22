@@ -62,13 +62,21 @@ as you, under your name, subject to each destination's own retention.
 A published post is the platform's copy; Blowhorn keeps the link and
 the outcome, not the content's master.
 
-The extension queries tabs only on the supported sites and reads
-cookies there only when the app asks, handing both to the Blowhorn app
-on your computer. Every action Blowhorn takes is executed on one of your computers,
+The extension acts only in the tab it opened on a supported site, and
+reads cookies there only when the app asks, handing them to the Blowhorn
+app on your computer. It also reads the address of each tab, on your
+computer, to set its toolbar icon, hands the address of the tab you
+are on to the app when the side panel or New order offers what fits that
+page, and reads that page's title, selected text and image addresses when
+the side panel offers to save it as a draft;
+[Chrome extension permissions](/docs/reference/extension-permissions/)
+lists every read. Every action Blowhorn takes is executed on one of your computers,
 through your Chrome profile or a platform's API; your account keeps the
 queue and results in sync and does not act for you from a server. The
 one browser session the app keeps in your account is your Slack workspace
-session, saved as that profile's Slack credential.
+session, saved as that profile's Slack credential. It also keeps the
+account number it reads from one cookie on X, Instagram and Facebook, so
+it can tell when a Chrome profile is signed in to a different account.
 
 Platform credentials such as tokens and passwords are a different
 matter: they live in your account, as the

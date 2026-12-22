@@ -220,17 +220,29 @@ refresh or revocation path has been live-checked against Google.
 
 ## How long YouTube figures are kept
 
-No YouTube reading is kept past 30 days, under
+A YouTube reading read with the profile's own consent is kept for up to
+two years (730 days), under
 [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
-III.E.4. A collection deletes expired YouTube readings first, before it
-reads anything. The scheduler also does this on its first real pass of
-each calendar day, across every profile in the organization, so figures
-do not outlive 30 days when nobody collects. A store refusal is tried
-again on the next pass.
+III.E.4.b. That holds only while Blowhorn confirms, at least every 30 days,
+that the consent still works and that each stored video still exists:
 
-Revoking one profile's consent is separate: it deletes only that
-profile's stored YouTube figures, as described above. The daily 30-day
-purge stays organization-wide.
+| What happened | What is deleted |
+|---|---|
+| A reading is older than two years | That reading |
+| A profile has no reading from a confirmed collection in the last 30 days | Every reading of that profile |
+| A stored video has no reading from a confirmed collection in the last 30 days | Every reading of that video |
+| YouTube no longer lists a stored video | Every reading of that video, at once |
+| A reading came from a file you supplied, not from YouTube | That reading, once it is 30 days old |
+| A reading is older than 30 days | Its title and published date; its figures stay |
+| Google revokes the consent, or you take it back | Every reading of that profile, at once |
+
+A collection reads each stored video again once its newest reading is 14 days
+old, whether or not the video is among the last 30 days' top videos, so a
+failed run still leaves time to try again before the 30 days end. A collection
+applies these rules first, before it reads anything. The scheduler also
+applies them on its first real pass of each calendar day, across every profile
+in the organization, so they hold when nobody collects. A store refusal is
+tried again on the next pass.
 
 ## What Blowhorn does not do on YouTube
 

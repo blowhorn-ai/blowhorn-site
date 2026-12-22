@@ -355,8 +355,11 @@ point, quits, runs the installer silently and reopens Blowhorn. If the new
 version does not report that it started within 90 seconds, or the installer
 fails, the previous version's installer runs and reopens that version. Either
 way a failure is shown in the update window when Blowhorn opens, saying whether
-your previous version was restored. Blowhorn then deletes both downloaded
-installers. Your data stays in your Blowhorn account.
+your previous version was restored. That time Blowhorn shows only that window
+and does not also ask you to update: **Retry** there starts the update again,
+and the prompt at launch returns the next time you open Blowhorn. Blowhorn
+then deletes both downloaded installers. Your data stays in your Blowhorn
+account.
 
 Before it quits, Blowhorn waits up to 20 seconds for the update helper to
 report that it started. If it does not, Blowhorn stays open, starts its

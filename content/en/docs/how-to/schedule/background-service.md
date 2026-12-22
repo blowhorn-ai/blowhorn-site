@@ -33,9 +33,12 @@ computer is still here, about once a minute, so the computer shows online there
 between passes. It sends nothing while you are signed out.
 
 When this install is signed in to a Blowhorn account, one pass runs at a time. A
-second `blowhorn schedule tick` or `blowhorn schedule trigger-now` while that
-pass is running stops, and Blowhorn says it is already running on this
-install.
+second `blowhorn schedule tick` while that pass is running stops, and Blowhorn
+says it is already running on this install. A `blowhorn schedule trigger-now`
+(the app's **Run now**) never stops: it says the check is finishing, waits for
+it, then runs its own activity. The pause, quiet-hours and Risk Profile holds
+still apply, and an activity another computer or the pass already took is
+refused by name.
 
 The owner tells you who manages it: the desktop app registered it itself, or
 the command line installed it from a file. When the app owns it, the app's

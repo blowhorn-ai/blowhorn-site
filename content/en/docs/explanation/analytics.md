@@ -13,12 +13,16 @@ LinkedIn tiles count the page: total followers, new followers over 30
 days, impressions, and reactions, each read from the page's own
 analytics export during collection. LinkedIn collects for one profile
 at a time; a run asked for all profiles says so and collects none for
-LinkedIn. X and Bluesky each add one follower and following reading per
+LinkedIn. X, Bluesky and GitHub each add one follower and following reading per
 run instead of tiles: two counts and a date, kept in your Blowhorn
 account so growth reads across runs. X's reading also grows the CSV
 history beside the exports. Bluesky's is read through Bluesky's API with
 the profile's app password, with no browser, and a profile that cannot
-sign in gets no reading rather than a zero one.
+sign in gets no reading rather than a zero one. GitHub's is read through
+GitHub's REST API with the profile's own token, in one request, with no browser;
+the history starts at the first reading, so nothing before it is guessed, and a
+difference between two readings is the net change, never new followers. Stars,
+traffic and downloads are not read.
 
 `blowhorn analytics` collects into `data/analytics/` in the engine's folder
 (`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's
@@ -62,8 +66,8 @@ top post but takes no part in the best time. A post with no reading yet is
 still a post, and has no figures rather than zero ones.
 
 A dry run prints the tile shapes with no values, proving the shape of
-the read without touching a platform. Bluesky page-style tiles do not
-exist: Bluesky gives the follower and following totals, and asking the
+the read without touching a platform. Bluesky and GitHub page-style tiles do not
+exist: each gives the follower and following totals, and asking the
 tiles for more would be inventing numbers the platform never showed.
 Two totals give a net change, never how many followed and how many left.
 

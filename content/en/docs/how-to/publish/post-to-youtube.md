@@ -326,12 +326,14 @@ Analytics are read-only metrics, collected through the profile's own
 Data API consent (your own OAuth client). A profile without a consent is
 skipped. Blowhorn never writes or changes figures on YouTube.
 
-Figures are kept for 30 days, as
+Figures read with the consent are kept for up to two years while Blowhorn
+confirms at least every 30 days that the consent works and each video still
+exists, under
 [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
-III.E.4 require. A collection deletes expired YouTube readings first,
-before it reads anything. The scheduler also does this on its first real
-pass of each calendar day, across every profile in the organization, so
-figures do not outlive 30 days when nobody collects.
+III.E.4.b. A collection applies the keeping rules first, before it reads
+anything. The scheduler also applies them on its first real pass of each
+calendar day, across every profile in the organization, so figures are
+deleted on time when nobody collects.
 
 If you take the consent back, only that profile's stored YouTube
 figures are deleted. Other profiles' figures stay. How to take the

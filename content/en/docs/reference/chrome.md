@@ -696,8 +696,11 @@ the selected tab of its own window can read a real size. `side_tab` stays the
 default.
 
 In every setting a run's end closes Blowhorn's tab and its tab group, whether the
-run finished, failed or was stopped; it waits while you are looking at that tab,
-and never closes your own tabs or the profile's last tab (see
+run finished, failed or was stopped. That includes a tab Blowhorn opened earlier
+and left for a fresh one, because a sign-in took it to another site or it was no
+longer where the setting puts it (a split you closed, say). The close waits while
+you are looking at that tab, and never closes your own tabs or the profile's last
+tab (see
 [Choose where Blowhorn works in Chrome](/docs/how-to/settings/where-blowhorn-works/)).
 
 **Keep that edge showing.** On a Mac, `own_window` reads a real size only

@@ -419,8 +419,8 @@ command or the next run can try the deletion again. Blowhorn never forgets
 the consent first and leaves readings behind. None of the consent, refresh or
 revocation path has been live-checked against Google.
 
-The daily deletion of YouTube figures older than 30 days is separate,
-and runs across the organization; see
+The daily check that deletes YouTube figures no longer allowed to be kept is
+separate, and runs across the organization; see
 [How long YouTube figures are kept](/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept).
 
 ## Instagram

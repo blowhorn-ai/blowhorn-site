@@ -882,6 +882,22 @@
           ]
         },
         {
+          "id": "analytics",
+          "name": "Collect performance statistics",
+          "group": "recon",
+          "summary": "Record reach figures so you can watch the trend.",
+          "status": "shipped",
+          "behavior": "Reads your account's follower and following counts through the GitHub API with the profile's own token, one reading a day, and records them in your Blowhorn account.",
+          "limits": "Read-only. Stars, traffic and downloads are not read yet. A profile with no token is skipped under all.",
+          "routes": [
+            {
+              "route": "api",
+              "credential": "Pasted GitHub token",
+              "default": true
+            }
+          ]
+        },
+        {
           "id": "squatters",
           "name": "Sweep stale issue assignees",
           "group": "ranks",
@@ -983,7 +999,7 @@
           "summary": "Record reach figures so you can watch the trend.",
           "status": "shipped",
           "behavior": "Reads your channel's and videos' figures through the YouTube Analytics and Data APIs, with the profile's own OAuth consent.",
-          "limits": "Read-only. A profile without the consent is skipped. YouTube figures are kept for 30 days.",
+          "limits": "Read-only. A profile without the consent is skipped. YouTube figures are kept for up to two years while the consent holds, and the consent is checked every 30 days.",
           "routes": [
             {
               "route": "api",
