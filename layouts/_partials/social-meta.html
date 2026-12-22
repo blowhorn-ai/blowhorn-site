@@ -51,7 +51,7 @@
 {{- else if and (not $page.Params.seo_title) (not $kind) }}
   {{- $title = printf "%s: %s" $page.Title site.Title -}}
 {{- end }}
-{{- $desc := $page.Description | default $page.Summary | default site.Params.description -}}
+{{- $desc := partial "page-description.html" $page -}}
 {{- if $page.IsHome }}
   {{- $hero := partial "hero-variant.html" . -}}
   {{- $desc = printf "%s %s" $hero.headline ($hero.subhead | default hugo.Data.hero.tagline) -}}

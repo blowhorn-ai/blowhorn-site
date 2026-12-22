@@ -1,0 +1,2 @@
+{{- /* Default description shared by page metadata and social cards. */ -}}
+{{- return (.Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace) | default site.Params.description) -}}

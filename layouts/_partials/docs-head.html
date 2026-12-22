@@ -8,12 +8,12 @@
     {{- partial "theme-head.html" . }}
     {{- $pageTitle := partial "docs-page-title.html" . -}}
     {{- $docTitle := .Params.seo_title | default (printf "%s: %s" $pageTitle site.Title) -}}
-    {{- $docDesc := .Description | default .Summary | default site.Params.description -}}
+    {{- $docDesc := partial "page-description.html" . -}}
     <title>{{ if .Params.seo_title }}{{ .Params.seo_title }}{{ else }}{{ $pageTitle }}: {{ site.Title }}{{ end }}</title>
     {{- if eq (getenv "HUGO_PREVIEW") "true" }}
     <meta name="robots" content="noindex, nofollow">
     {{- end }}
-    {{- with .Description }}
+    {{- with $docDesc }}
     <meta name="description" content="{{ . }}">
     {{- end }}
     <link rel="canonical" href="{{ partial "canonical.html" . }}">

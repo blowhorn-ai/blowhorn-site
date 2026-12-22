@@ -18,6 +18,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 # Published path -> ids that must exist on that page: the section anchors other
 # pages link to, and the sprite symbols and labels the page itself references.
@@ -440,6 +441,44 @@ class IdCollector(HTMLParser):
                 self.ids.add(value)
 
 
+class DescriptionCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.descriptions = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("name") or "").lower() == "description":
+            self.descriptions.append((attrs.get("content") or "").strip())
+
+
+def check_sitemap_descriptions(root: Path, base_url: str = "") -> list:
+    sitemap = root / "sitemap.xml"
+    if not sitemap.is_file():
+        return []  # The file existence check already reports this.
+    try:
+        entries = ElementTree.parse(sitemap).findall("{*}url/{*}loc")
+    except ElementTree.ParseError as exc:
+        return [f"/sitemap.xml is invalid: {exc}"]
+    if not entries:
+        return ["/sitemap.xml has no page URLs"]
+    prefix = unquote(urlsplit(base_url).path).rstrip("/") + "/"
+    failures = []
+    root = root.resolve()
+    for entry in entries:
+        url_path = unquote(urlsplit(entry.text or "").path)
+        rel = url_path.removeprefix(prefix).lstrip("/")
+        page = root / rel if rel.endswith(".html") else root / rel / "index.html"
+        if not page.resolve().is_relative_to(root) or not page.is_file():
+            failures.append(f"/sitemap.xml lists an unpublished page: {url_path}")
+            continue
+        collector = DescriptionCollector()
+        collector.feed(page.read_text(encoding="utf-8"))
+        if len(collector.descriptions) != 1 or not collector.descriptions[0]:
+            failures.append(f"{url_path} needs exactly one nonempty meta description")
+    return failures
+
+
 def main(root: Path) -> int:
     missing = []
     for page, ids in PAGES.items():
@@ -453,6 +492,7 @@ def main(root: Path) -> int:
     missing += check_redirects(root)
     missing += [f"/{name} is not published" for name in FILES if not (root / name).is_file()]
     missing += check_llms_content(root, os.environ.get("BASE_URL", ""))
+    missing += check_sitemap_descriptions(root, os.environ.get("BASE_URL", ""))
     cname = root / "CNAME"
     if cname.is_file() and cname.read_text(encoding="utf-8").strip() != "blowhorn.ai":
         missing.append("/CNAME does not name blowhorn.ai")

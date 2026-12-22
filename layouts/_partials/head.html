@@ -12,7 +12,12 @@
     {{- else if or (eq .Kind "404") .Params.noindex }}
     <meta name="robots" content="noindex">
     {{- end }}
-    {{- with .Description }}
+    {{- /* These layouts supply their own data-backed description when front matter omits it. */ -}}
+    {{- $desc := .Description -}}
+    {{- if not (or (eq .Kind "404") (in (slice "role" "use-case" "solution" "platform-page") .Layout)) -}}
+    {{- $desc = partial "page-description.html" . -}}
+    {{- end -}}
+    {{- with $desc }}
     <meta name="description" content="{{ . }}">
     {{- end }}
     {{- if ne .Kind "404" }}

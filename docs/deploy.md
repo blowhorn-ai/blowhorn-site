@@ -55,6 +55,7 @@ lint and the tests of the scripts that read a workflow file run in
    an obsolete published file requires deliberate cleanup on `gh-pages`.
    If production publishing loses a concurrent `gh-pages` push, rerun `Site`
    on `master`; unlike retention, the production publisher does not retry.
+     Every sitemap page must also render exactly one nonempty meta description.
 
 ### Pull request deployment previews
 

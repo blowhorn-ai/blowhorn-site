@@ -7,7 +7,7 @@ layout: legal
 weight: 10
 aliases:
   - /privacy.html
-lastmod: 2026-12-20
+lastmod: 2026-12-21
 sitemap:
   changefreq: yearly
   priority: 0.3
@@ -108,7 +108,7 @@ The use of information received through the Blowhorn Chrome extension adheres to
 
 Keeping this in your account is what lets you install Blowhorn on any number of computers, your own or your teammates', and run them as one. Every computer works from the same queue, and the computers coordinate through it, so the same post isn't sent from two of them. Your analytics cover every computer. Your content still goes out as long as one of those computers is awake. Your account holds:
 
-- The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures are kept for 30 days, as YouTube's policies require. When you remove the YouTube Data API consent at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), the next YouTube run deletes every YouTube figure kept.
+- The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures follow the rules under [YouTube data](#youtube-data): they are kept for up to two years while your consent is active, and deleted within 7 days after you revoke the consent or ask for them to be deleted.
 - Platform credentials, in your organization's credentials table: GitHub tokens, Hacker News passwords, Slack tokens and workspace sessions, and, for YouTube, the channel's address and the Data API consent you gave Google (your own OAuth client's ID and secret, the refresh token and the access granted). The access token that consent refreshes stays in memory for the run and is never stored. It also holds the LinkedIn, X and Reddit passwords and the Bluesky app passwords a run signs in with. Blowhorn reads these credentials when it checks which profile may act on which platform. Every run signs in with the stored value; for Slack that is the workspace session captured from your Chrome, or a Slack app token you enter.
 - For Instagram, Facebook and TikTok, the credential holds no password, because you sign in to those sites yourself in Chrome. It names the account: your Instagram username, your Facebook profile's address or your TikTok username. If you store them, it also holds an Instagram Business or Creator account's ID and access token, and a Facebook Page's ID and access token.
 - A credential can also name the account it belongs to (a username, a handle, a profile or channel address, or the numeric account ID the extension reads on X, Instagram and Facebook) and, for a sign-in you confirmed in Chrome instead of a password, that Chrome profile's folder.
@@ -122,6 +122,16 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs no GitHub credentials. When a GitHub token is already in the app's environment (`GH_TOKEN` or `GITHUB_TOKEN`), the app sends it with that request, only so GitHub's limit on anonymous requests doesn't apply. Updating downloads the disk image published with the newest release, installs the Blowhorn app from it into `/Applications` and relaunches. When a release has no disk image, the update button opens that release page in your browser and the app downloads nothing itself.
 - A request to your account for your organization's plan features, sent with your account token and your organization's id. The app caches the answer in your Keychain.
 - Link-click counts, when usage data is on, described under [Usage data](#usage-data). The app carries no third-party analytics or crash-reporting library. The usage data and failure reports below are sent by the app itself.
+
+### YouTube data {#youtube-data}
+
+Blowhorn uses YouTube API Services. Its use of information received from those services follows the [Google privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms).
+
+- What it reads, with your consent: your channel's and videos' statistics and analytics, read through the YouTube Data API and the YouTube Analytics API. Blowhorn reads them with read-only access (`youtube.readonly` and `yt-analytics.readonly`) and never writes or changes figures on YouTube.
+- How it keeps them: stored YouTube figures are kept for up to two years while your consent is active, and are shown only in your Blowhorn organization.
+- How often it checks your consent: at least every 30 days, Blowhorn checks with Google that the consent still holds. When Google no longer accepts it, Blowhorn deletes the stored YouTube figures and asks you to give the consent again.
+- How to take the consent back: in Google's security settings, under third-party access, at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), remove Blowhorn's access. You can also take it back in the app with `blowhorn profile auth --platform youtube --revoke`, which deletes the stored figures at once.
+- How deletion works: within 7 days after you revoke the consent, or after you ask us to delete your YouTube figures by writing to security@blowhorn.ai, Blowhorn deletes every stored YouTube figure for that consent.
 
 ### Usage data {#usage-data}
 

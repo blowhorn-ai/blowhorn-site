@@ -16,7 +16,7 @@
   {{- end -}}
 {{- else if eq $id "cli" -}}
   {{- if eq $d.status "available" -}}
-    {{- $card := partial "code-card.html" (dict "code" $d.command "title" "terminal" "lang" "bash" "prompt" true) -}}
+    {{- $card := partial "code-card.html" (dict "code" $d.command "title" "terminal" "lang" "bash" "prompt" true "chip" false) -}}
     {{- $note := "" -}}
     {{- with $d.notes }}{{ $note = printf `<p class="caption muted">%s</p>` . }}{{ end -}}
     {{- $ref := "" -}}
@@ -33,7 +33,7 @@
   {{- end -}}
 {{- else if eq $id "mcp" -}}
   {{- $prompt := $d.prompt | default (printf "Do the %s action on %s as me." $name $platform) -}}
-  {{- $card := partial "code-card.html" (dict "code" $prompt "title" "prompt" "lang" "text" "copy" true) -}}
+  {{- $card := partial "code-card.html" (dict "code" $prompt "title" "prompt" "lang" "text" "copy" true "chip" false) -}}
   {{- if eq $d.status "available" -}}
     {{- $html = printf `<p class="caption muted">%s <a href="%s">Blowhorn MCP server</a></p>%s` ($d.notes | default "Ask an assistant connected to the Blowhorn MCP server.") ((site.GetPage "/ai/mcp").RelPermalink) $card -}}
   {{- else -}}

@@ -13,6 +13,9 @@
     prompt  true to draw a "$" before each command line (not comments,
             blank lines or continuation lines); prompts are never copied
     copy    false to hide the copy button (sample output); default true
+    chip    false to hide the language chip; default true. The chip is also
+            hidden when it would repeat the title. Fences pass true only
+            when they named their own title (render-codeblock.html).
 */ -}}
 {{- $code := .code -}}
 {{- $title := .title | default "" -}}
@@ -28,7 +31,7 @@
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="term-title">{{ $title }}</span>
     {{- /* Keep the lexer label when it adds information, not when the title repeats it. */ -}}
-    {{- if ne (lower (strings.TrimSpace $title)) (lower $label) }}
+    {{- if and (ne .chip false) (ne (lower (strings.TrimSpace $title)) (lower $label)) }}
     <span class="term-lang" aria-hidden="true">{{ $label }}</span>
     {{- end }}
     {{- if $copy }}

@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blowhorn.ai/schemas/docs_readability.schema.json",
+  "title": "Docs readability limits",
+  "description": "data/docs_readability.json: the block and sentence limits .github/scripts/check_docs_readability.py holds the synced docs (content/en/docs) to, and the per-page baseline of over-limit blocks and sentences that already exist. A page may not exceed its baseline entry; a page with no entry is allowed none. The baseline only tightens (the script's --update lowers counts and never raises one or adds a page). Plain text, hyphens never em dashes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["description", "max_block_words", "max_sentence_words", "baseline"],
+  "properties": {
+    "description": { "type": "string", "minLength": 1, "not": { "pattern": "\u2014" } },
+    "max_block_words": { "type": "integer", "minimum": 1 },
+    "max_sentence_words": { "type": "integer", "minimum": 1 },
+    "baseline": {
+      "type": "object",
+      "description": "Path under content/en/docs to its allowed over-limit counts.",
+      "propertyNames": { "pattern": "\\.md$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["blocks", "sentences"],
+        "properties": {
+          "blocks": { "type": "integer", "minimum": 0 },
+          "sentences": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
