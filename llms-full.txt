@@ -3422,7 +3422,7 @@ Each policy shows the date it last changed at the top of its page, and every edi
 --------------------------------------------------------------------------------
 title: "Privacy"
 url: https://blowhorn.ai/legal/privacy/index.md
-date: "2026-12-20"
+date: "2026-12-21"
 description: What the Blowhorn website and the Blowhorn app store, where they store it, and what the app sends.
 --------------------------------------------------------------------------------
 # What Blowhorn stores, and where
@@ -3525,7 +3525,7 @@ The use of information received through the Blowhorn Chrome extension adheres to
 
 Keeping this in your account is what lets you install Blowhorn on any number of computers, your own or your teammates', and run them as one. Every computer works from the same queue, and the computers coordinate through it, so the same post isn't sent from two of them. Your analytics cover every computer. Your content still goes out as long as one of those computers is awake. Your account holds:
 
-- The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures are kept for 30 days, as YouTube's policies require. When you remove the YouTube Data API consent at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), the next YouTube run deletes every YouTube figure kept.
+- The content queue, schedule, profiles, run history and analytics. Every row is scoped to your organization's id. YouTube figures follow the rules under [YouTube data](#youtube-data): they are kept for up to two years while your consent is active, and deleted within 7 days after you revoke the consent or ask for them to be deleted.
 - Platform credentials, in your organization's credentials table: GitHub tokens, Hacker News passwords, Slack tokens and workspace sessions, and, for YouTube, the channel's address and the Data API consent you gave Google (your own OAuth client's ID and secret, the refresh token and the access granted). The access token that consent refreshes stays in memory for the run and is never stored. It also holds the LinkedIn, X and Reddit passwords and the Bluesky app passwords a run signs in with. Blowhorn reads these credentials when it checks which profile may act on which platform. Every run signs in with the stored value; for Slack that is the workspace session captured from your Chrome, or a Slack app token you enter.
 - For Instagram, Facebook and TikTok, the credential holds no password, because you sign in to those sites yourself in Chrome. It names the account: your Instagram username, your Facebook profile's address or your TikTok username. If you store them, it also holds an Instagram Business or Creator account's ID and access token, and a Facebook Page's ID and access token.
 - A credential can also name the account it belongs to (a username, a handle, a profile or channel address, or the numeric account ID the extension reads on X, Instagram and Facebook) and, for a sign-in you confirmed in Chrome instead of a password, that Chrome profile's folder.
@@ -3539,6 +3539,16 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs no GitHub credentials. When a GitHub token is already in the app's environment (`GH_TOKEN` or `GITHUB_TOKEN`), the app sends it with that request, only so GitHub's limit on anonymous requests doesn't apply. Updating downloads the disk image published with the newest release, installs the Blowhorn app from it into `/Applications` and relaunches. When a release has no disk image, the update button opens that release page in your browser and the app downloads nothing itself.
 - A request to your account for your organization's plan features, sent with your account token and your organization's id. The app caches the answer in your Keychain.
 - Link-click counts, when usage data is on, described under [Usage data](#usage-data). The app carries no third-party analytics or crash-reporting library. The usage data and failure reports below are sent by the app itself.
+
+### YouTube data {#youtube-data}
+
+Blowhorn uses YouTube API Services. Its use of information received from those services follows the [Google privacy policy](https://policies.google.com/privacy) and the [YouTube Terms of Service](https://www.youtube.com/t/terms).
+
+- What it reads, with your consent: your channel's and videos' statistics and analytics, read through the YouTube Data API and the YouTube Analytics API. Blowhorn reads them with read-only access (`youtube.readonly` and `yt-analytics.readonly`) and never writes or changes figures on YouTube.
+- How it keeps them: stored YouTube figures are kept for up to two years while your consent is active, and are shown only in your Blowhorn organization.
+- How often it checks your consent: at least every 30 days, Blowhorn checks with Google that the consent still holds. When Google no longer accepts it, Blowhorn deletes the stored YouTube figures and asks you to give the consent again.
+- How to take the consent back: in Google's security settings, under third-party access, at [myaccount.google.com/permissions](https://myaccount.google.com/permissions), remove Blowhorn's access. You can also take it back in the app with `blowhorn profile auth --platform youtube --revoke`, which deletes the stored figures at once.
+- How deletion works: within 7 days after you revoke the consent, or after you ask us to delete your YouTube figures by writing to security@blowhorn.ai, Blowhorn deletes every stored YouTube figure for that consent.
 
 ### Usage data {#usage-data}
 
@@ -3582,12 +3592,12 @@ Open an issue on the [site repository](https://github.com/blowhorn-ai/blowhorn-s
 --------------------------------------------------------------------------------
 title: "Terms"
 url: https://blowhorn.ai/legal/terms/index.md
-date: "2026-11-20"
+date: "2026-12-21"
 description: The terms between you and Layer5, Inc. for the Blowhorn website, the Blowhorn app for macOS and the Blowhorn Chrome extension.
 --------------------------------------------------------------------------------
 # Blowhorn terms of service
 
-> Last updated 20 November 2026. These terms are an agreement between you and Layer5, Inc., which makes Blowhorn and operates this site. Read them together with the [Blowhorn privacy page](/legal/privacy/).
+> Last updated 21 December 2026. These terms are an agreement between you and Layer5, Inc., which makes Blowhorn and operates this site. Read them together with the [Blowhorn privacy page](/legal/privacy/).
 
 
 ## What these terms cover
@@ -3623,11 +3633,15 @@ During early access Blowhorn is free. There are no plans or tiers to choose betw
 
 ## Your accounts
 
-- Blowhorn acts on the third-party platform accounts you configure, such as LinkedIn, X, Reddit, Hacker News, Slack, Bluesky and GitHub. It acts either in your own signed-in Chrome, through the extension, or through the platform's own API with credentials you provide.
+- Blowhorn acts on the third-party platform accounts you configure, such as LinkedIn, X, Reddit, Hacker News, Slack, Bluesky, GitHub and YouTube. It acts either in your own signed-in Chrome, through the extension, or through the platform's own API with credentials you provide.
 - You are responsible for those accounts and for everything published from them. Use only accounts you have the right to use, including any account you run for someone else.
 - You are responsible for following each platform's own terms, rules and limits. Blowhorn gives you the controls; it does not give you permission to break a platform's rules.
 - The platforms are independent of us and are not part of Blowhorn. A platform can change its site or API, restrict a feature, or suspend an account at any time, and that can stop a Blowhorn action from working. We are not responsible for what a platform does to your account.
 - Blowhorn amplifies what you approve: the rows you approve in the queue and the commands you run. A dry run publishes nothing. On Hacker News it submits and comments only; it never votes.
+
+## YouTube API Services
+
+Blowhorn uses YouTube API Services to read your channel's and videos' statistics and analytics, with your consent and read-only access. Your use of YouTube through Blowhorn is subject to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data is covered by the [Google privacy policy](https://policies.google.com/privacy). The [Blowhorn privacy page](/legal/privacy/#youtube-data) says how long Blowhorn keeps those figures, how it checks your consent and how you take the consent back.
 
 ## Your content
 

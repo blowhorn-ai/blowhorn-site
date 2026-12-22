@@ -1,6 +1,6 @@
 # Blowhorn terms of service
 
-> Last updated 20 November 2026. These terms are an agreement between you and Layer5, Inc., which makes Blowhorn and operates this site. Read them together with the [Blowhorn privacy page](/legal/privacy/).
+> Last updated 21 December 2026. These terms are an agreement between you and Layer5, Inc., which makes Blowhorn and operates this site. Read them together with the [Blowhorn privacy page](/legal/privacy/).
 
 
 ## What these terms cover
@@ -36,11 +36,15 @@ During early access Blowhorn is free. There are no plans or tiers to choose betw
 
 ## Your accounts
 
-- Blowhorn acts on the third-party platform accounts you configure, such as LinkedIn, X, Reddit, Hacker News, Slack, Bluesky and GitHub. It acts either in your own signed-in Chrome, through the extension, or through the platform's own API with credentials you provide.
+- Blowhorn acts on the third-party platform accounts you configure, such as LinkedIn, X, Reddit, Hacker News, Slack, Bluesky, GitHub and YouTube. It acts either in your own signed-in Chrome, through the extension, or through the platform's own API with credentials you provide.
 - You are responsible for those accounts and for everything published from them. Use only accounts you have the right to use, including any account you run for someone else.
 - You are responsible for following each platform's own terms, rules and limits. Blowhorn gives you the controls; it does not give you permission to break a platform's rules.
 - The platforms are independent of us and are not part of Blowhorn. A platform can change its site or API, restrict a feature, or suspend an account at any time, and that can stop a Blowhorn action from working. We are not responsible for what a platform does to your account.
 - Blowhorn amplifies what you approve: the rows you approve in the queue and the commands you run. A dry run publishes nothing. On Hacker News it submits and comments only; it never votes.
+
+## YouTube API Services
+
+Blowhorn uses YouTube API Services to read your channel's and videos' statistics and analytics, with your consent and read-only access. Your use of YouTube through Blowhorn is subject to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data is covered by the [Google privacy policy](https://policies.google.com/privacy). The [Blowhorn privacy page](/legal/privacy/#youtube-data) says how long Blowhorn keeps those figures, how it checks your consent and how you take the consent back.
 
 ## Your content
 
