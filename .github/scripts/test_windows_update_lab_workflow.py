@@ -53,8 +53,9 @@ class WindowsUpdateLabWorkflowTest(unittest.TestCase):
         self.assertEqual(set(triggers), {"workflow_dispatch"})
         suite = triggers["workflow_dispatch"]["inputs"]["suite"]
         self.assertEqual(suite["default"], "cargo-test")
-        self.assertEqual(suite["options"], ["cargo-test", "update-lab"])
-        self.assertEqual(self.doc["jobs"]["windows"]["if"], "${{ (inputs.suite || 'cargo-test') == 'cargo-test' }}")
+        self.assertEqual(suite["options"], ["cargo-test", "chrome-start-unit", "update-lab"])
+        self.assertEqual(self.doc["jobs"]["windows"]["if"],
+                         "${{ (inputs.suite || 'cargo-test') == 'cargo-test' || inputs.suite == 'chrome-start-unit' }}")
         self.assertEqual(self.lab["if"], "${{ inputs.suite == 'update-lab' }}")
 
     def test_it_runs_on_the_free_windows_runner_with_no_signing_secret(self):

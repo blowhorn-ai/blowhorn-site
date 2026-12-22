@@ -11,6 +11,7 @@ name: Windows Product CI
 # credential, and only the age ciphertext of a failed suite's log is uploaded.
 #
 # Run: gh workflow run windows-product-ci.yml -R blowhorn-ai/blowhorn-site -f ref=<40-char commit sha>
+# Use suite=chrome-start-unit for the two Chrome launch argument fixtures, without launching Chrome.
 # Read a failed log: make product-ci-log RUN=<run id> SUITE=windows
 #
 # With -f suite=update-lab it runs the Windows update lab instead (the "update-lab" job below): three
@@ -27,12 +28,13 @@ on:
         required: true
         type: string
       suite:
-        description: "cargo-test (the Windows cargo test) or update-lab (the in-app update and rollback lab)"
+        description: "cargo-test (full Windows suite), chrome-start-unit (two launch fixtures), or update-lab"
         required: false
         default: cargo-test
         type: choice
         options:
           - cargo-test
+          - chrome-start-unit
           - update-lab
 
 run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }} ${{ inputs.ref }}
@@ -47,7 +49,7 @@ concurrency:
 jobs:
   windows:
     name: rust (Windows cargo test)
-    if: ${{ (inputs.suite || 'cargo-test') == 'cargo-test' }}
+    if: ${{ (inputs.suite || 'cargo-test') == 'cargo-test' || inputs.suite == 'chrome-start-unit' }}
     runs-on: windows-latest
     timeout-minutes: 60
     defaults:
@@ -81,7 +83,16 @@ jobs:
         run: choco install age.portable -y --no-progress >/dev/null
 
       - name: Windows cargo test (output withheld)
+        if: ${{ (inputs.suite || 'cargo-test') == 'cargo-test' }}
         run: python .github/scripts/product-ci/run.py windows --product product --log "$RUNNER_TEMP/product-ci/windows.log" --encrypted-dir "$RUNNER_TEMP/product-ci-encrypted"
+
+      - name: Windows Chrome launch fixtures (output withheld)
+        if: ${{ inputs.suite == 'chrome-start-unit' }}
+        # The Windows image includes native MinGW GNU Make. Use this step's Git Bash for its recipe.
+        run: |
+          PATH="$(dirname "$(command -v bash)"):$PATH" mingw32-make.exe --no-print-directory \
+            SHELL=bash.exe PRODUCT_CI_WINDOWS_PYTHON=python RUNNER_TEMP="$(cygpath -am "$RUNNER_TEMP")" \
+            product-ci-windows-chrome-start
 
       - name: Upload the encrypted log (failed suite only)
         if: failure()

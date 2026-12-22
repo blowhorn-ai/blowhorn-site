@@ -214,6 +214,16 @@ green run), the DMG verification, the packaged smoke, the upgrade smoke and the 
 verification (`--effort 0`). Signing, notarization and stapling run at every level. Levels 3 and 4 are source checks
 run where the release starts, never here. An absent effort is 2, which is what the job always ran before.
 
+### Checking only the Windows Chrome launch arguments
+
+On the public Windows Product CI workflow, choose `suite=chrome-start-unit` and supply the full product commit SHA:
+
+```bash
+gh workflow run windows-product-ci.yml -R blowhorn-ai/blowhorn-site --ref master -f ref=<product-sha> -f suite=chrome-start-unit
+```
+
+The free Windows runner checks out that exact commit read-only and runs two fixed unit tests: the ordered launch arguments and the environment argument. It requires both tests to report a pass and never opens Chrome. It does not replace the default Windows suite or check an installer. Failed logs use the existing encrypted `windows` artifact. The hosted step calls `product-ci-windows-chrome-start` using the runner image's preinstalled MinGW GNU Make and Git Bash. For a local native checkout, run `make product-ci-windows-chrome-start PRODUCT_DIR=<checkout>`.
+
 ### Reading a failed Product CI log
 
 The Linux gates (`product-ci.yml`, run on its own or by `build-dmg.yml`) print

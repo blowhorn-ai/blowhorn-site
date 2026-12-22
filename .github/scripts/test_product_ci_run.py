@@ -397,6 +397,38 @@ class RunStepsTest(unittest.TestCase):
         self.assertEqual(steps[1].cwd, "engine/rust")
         self.assertEqual(steps[1].counts, "cargo")
 
+    def test_windows_chrome_start_only_selects_the_two_fixed_library_fixtures(self):
+        steps = run.windows_chrome_start_steps()
+        self.assertEqual(steps[0], run.windows_steps()[0])
+        tests = (
+            "launch::tests::a_start_environment_is_spelled_as_open_takes_it",
+            "launch::tests::the_command_line_opens_chrome_in_the_background_and_waits_on_it",
+        )
+        self.assertEqual([step.argv for step in steps[1:]], [
+            ("cargo", "test", "--locked", "-p", "blowhorn-chrome-start", "--lib", test, "--", "--exact")
+            for test in tests
+        ])
+        self.assertEqual([step.required_passes for step in steps[1:]], [(test,) for test in tests])
+        self.assertTrue(all(step.cwd == "engine/rust" and step.counts == "cargo" for step in steps[1:]))
+
+    def test_focused_run_refuses_cargo_success_without_the_required_test(self):
+        test = run.CHROME_START_TESTS[0]
+        code = f"print({SECRET!r}); print('test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out')"
+        status, out = self._run([run.Step("fixture", _py(code), counts="cargo", required_passes=(test,))])
+        self.assertEqual(status, 1)
+        self.assertIn("required fixture did not report a pass", out)
+        self.assertNotIn(test, out)
+        self.assertNotIn(SECRET, out)
+
+    def test_focused_run_accepts_the_exact_pass_without_printing_private_output(self):
+        test = run.CHROME_START_TESTS[0]
+        code = f"print({SECRET!r}); print('test {test} ... ok'); print('test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out')"
+        status, out = self._run([run.Step("fixture", _py(code), counts="cargo", required_passes=(test,))])
+        self.assertEqual(status, 0)
+        self.assertIn("[1 passed]", out)
+        self.assertNotIn(test, out)
+        self.assertNotIn(SECRET, out)
+
     def test_rust_steps_run_make_cli_rust_tests(self):
         steps = run.rust_steps()
         # Oracle: run 49228930974. The product deleted `make engine-playwright-imports` with its
@@ -726,6 +758,40 @@ class ProductCiConcurrencyTest(unittest.TestCase):
         self.assertNotEqual(manual, called)
 
 
+
+
+class WindowsChromeStartWorkflowTest(unittest.TestCase):
+    def test_the_fixed_option_keeps_checkout_and_public_output_boundaries(self):
+        workflow = ROOT / ".github" / "workflows" / "windows-product-ci.yml"
+        data = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)
+        self.assertEqual(list(data["on"]), ["workflow_dispatch"])
+        inputs = data["on"]["workflow_dispatch"]["inputs"]
+        self.assertEqual(set(inputs), {"ref", "suite"})
+        self.assertEqual(inputs["suite"]["default"], "cargo-test")
+        self.assertEqual(inputs["suite"]["options"], ["cargo-test", "chrome-start-unit", "update-lab"])
+        self.assertEqual(data["permissions"], {"contents": "read"})
+        job = data["jobs"]["windows"]
+        self.assertEqual(job["runs-on"], "windows-latest")
+        self.assertNotIn("environment", job)
+        steps = {step["name"]: step for step in job["steps"] if "name" in step}
+        self.assertIn("^[0-9a-f]{40}$", steps["Check the requested commit"]["run"])
+        product = steps["Check out the product commit (read-only)"]["with"]
+        self.assertEqual(product["ref"], "${{ inputs.ref }}")
+        self.assertEqual(product["persist-credentials"], "false")
+        focused = steps["Windows Chrome launch fixtures (output withheld)"]
+        self.assertEqual(focused["if"], "${{ inputs.suite == 'chrome-start-unit' }}")
+        self.assertEqual(job["defaults"]["run"]["shell"], "bash")
+        self.assertIn("mingw32-make.exe --no-print-directory", focused["run"])
+        self.assertIn("SHELL=bash.exe PRODUCT_CI_WINDOWS_PYTHON=python", focused["run"])
+        self.assertIn('RUNNER_TEMP="$(cygpath -am "$RUNNER_TEMP")"', focused["run"])
+        self.assertTrue(focused["run"].rstrip().endswith("product-ci-windows-chrome-start"))
+        self.assertNotIn("${{", focused["run"])
+        broad = steps["Windows cargo test (output withheld)"]
+        self.assertEqual(broad["if"], "${{ (inputs.suite || 'cargo-test') == 'cargo-test' }}")
+        self.assertNotIn("--chrome-start-only", broad["run"])
+        upload = steps["Upload the encrypted log (failed suite only)"]
+        self.assertEqual(upload["if"], "failure()")
+        self.assertTrue(upload["with"]["path"].endswith("/*.age"))
 
 
 class ProductCiRustToolchainTest(unittest.TestCase):
