@@ -22,6 +22,7 @@ import worker, {
   safeHtml,
   pageResponse,
   MAX_BODY_BYTES,
+  MAX_SUPPORT_BODY_BYTES,
   UNSUBSCRIBED_RETENTION_MS,
   CLOUD_EMAIL_CONTRACT,
   confirmationTemplate,
@@ -1434,19 +1435,72 @@ test('submission IDs are validated across JSON and form requests, while legacy s
   } finally { sqlite.close(); }
 });
 
-test('a submission ID does not consume the previous support message byte budget', async () => {
+test('a URL-encoded support submission accepts both text fields at their character limits', async () => {
   const { sqlite, db } = sqliteD1();
   try {
-    const handle = createHandler(db);
-    const body = { reason: 'issue', contact_preference: 'anonymous', message: 'x'.repeat(5000), details: 'y'.repeat(5000) };
-    const size = new URLSearchParams(body).toString().length;
-    assert.ok(size <= MAX_BODY_BYTES);
-    body.source_page = 's'.repeat(MAX_BODY_BYTES - size - '&source_page='.length);
-    assert.equal(new URLSearchParams(body).toString().length, MAX_BODY_BYTES);
-    assert.equal((await handle(formPost('/api/support', { ...body, submission_id: crypto.randomUUID() }))).status, 303);
-    const oversized = await handle(post('/api/support', { message: 'x'.repeat(MAX_BODY_BYTES + 257) }));
-    assert.equal(oversized.status, 413);
+    const forward = recordingForward();
+    const handle = createHandler(db, { forward });
+    const body = {
+      reason: 'issue', contact_preference: 'reply', name: '\u540d'.repeat(100),
+      email: 'a'.repeat(242) + '@example.com', message: '\u969c'.repeat(5000),
+      details: '\u8a3a'.repeat(5000), diagnostics_reference: '\u53c2'.repeat(500),
+      source_page: '/' + '\u754c'.repeat(499), submission_id: crypto.randomUUID(), website: '',
+    };
+    assert.ok(new URLSearchParams(body).toString().length > MAX_BODY_BYTES);
+    const res = await handle(formPost('/api/support', body));
+    assert.equal(res.status, 303);
+    assert.equal(res.headers.get('location'), 'https://blowhorn.ai/support/thanks/');
+    const row = sqlite.prepare('SELECT * FROM support_messages').get();
+    assert.equal(row.message, body.message);
+    assert.equal(row.details, body.details);
+    assert.equal(row.diagnostics_reference, body.diagnostics_reference);
+    assert.equal(row.submission_id, body.submission_id);
+    assert.ok(row.forwarded_at);
+    assert.equal(forward.calls.length, 1);
   } finally { sqlite.close(); }
+});
+
+test('support accepts multiline browser text at the textarea limits after CRLF encoding', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const forward = recordingForward();
+    const handle = createHandler(db, { forward });
+    const message = 'x\n'.repeat(2499) + 'xx';
+    const details = 'y\n'.repeat(2499) + 'yy';
+    const submissionId = crypto.randomUUID();
+    const body = supportBody({ message, details, submission_id: submissionId });
+    const encoded = {
+      ...body, message: message.replace(/\n/g, '\r\n'), details: details.replace(/\n/g, '\r\n'),
+    };
+    assert.equal(message.length, 5000);
+    assert.equal(details.length, 5000);
+    assert.ok(new URLSearchParams(encoded).toString().length > MAX_BODY_BYTES);
+    assert.equal((await handle(formPost('/api/support', encoded))).status, 303);
+    assert.equal((await handle(post('/api/support', body))).status, 200);
+    const row = sqlite.prepare('SELECT * FROM support_messages').get();
+    assert.equal(row.message, message);
+    assert.equal(row.details, details);
+    assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
+    assert.equal(forward.calls.length, 1);
+  } finally { sqlite.close(); }
+});
+
+test('the larger support body limit still rejects overlong fields and oversized requests', async () => {
+  const db = fakeDb();
+  const handle = createHandler(db);
+  const invalidMessage = await handle(formPost('/api/support', supportBody({ message: '\u969c'.repeat(5001) })));
+  assert.equal(invalidMessage.status, 400);
+  const invalidDetails = await handle(formPost('/api/support', supportBody({ details: '\u8a3a'.repeat(5001) })));
+  assert.equal(invalidDetails.status, 400);
+
+  const declaredOversize = await handle(post('/api/support', supportBody(), {
+    'content-length': String(MAX_SUPPORT_BODY_BYTES + 1),
+  }));
+  assert.equal(declaredOversize.status, 413);
+  const oversizedBody = supportBody({ message: 'x'.repeat(MAX_SUPPORT_BODY_BYTES + 1) });
+  assert.equal((await handle(post('/api/support', oversizedBody))).status, 413);
+  assert.equal((await handle(formPost('/api/support', oversizedBody))).status, 413);
+  assert.equal(db.supportRows.length, 0);
 });
 
 test('a failed request-path forward is replayed by the cron with the identical case, proof and payload', async () => {
