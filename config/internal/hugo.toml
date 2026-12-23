@@ -154,6 +154,12 @@ renderSegments = ["internal"]
     [[module.imports.mounts]]
       source = "internal/engineering/hugo/engineering"
       target = "content/internal/engineering"
+    # Standalone engineering boards opt in by living outside the content
+    # tree. Serve these only in the authenticated internal build.
+    [[module.imports.mounts]]
+      source = "internal/engineering/static"
+      target = "static/internal/engineering"
+      files = ["*.html", "**/*.html"]
     # The Browser quality page, beside the generated Quality dashboard under
     # build-release/.
     [[module.imports.mounts]]
