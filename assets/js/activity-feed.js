@@ -538,10 +538,24 @@ export function avatarAllowed(url) {
   return AVATAR_HOST_SET.has(new URL(url.trim()).hostname.toLowerCase());
 }
 
-/* The avatar a card may request, or null for the monogram. */
+/* The avatar a card may request, or null for the monogram. The card
+   draws it at AVATAR_PX, so hosts that size by URL are asked for twice
+   that instead of the full-size original the feed carries: a Google
+   avatar arrived at 1254px for a 64px slot (#1063). Other hosts keep
+   the URL the feed gave. */
 export function avatarFor(item) {
   if (!item || item.example || !item.avatarUrl) return null;
-  return avatarAllowed(item.avatarUrl) ? item.avatarUrl.trim() : null;
+  if (!avatarAllowed(item.avatarUrl)) return null;
+  const url = new URL(item.avatarUrl.trim());
+  const px = AVATAR_PX * 2;
+  if (url.hostname.toLowerCase() === "lh3.googleusercontent.com") {
+    url.pathname = url.pathname.replace(/=[^/]*$/, "") + "=s" + px + "-c";
+  } else if (url.hostname.toLowerCase() === "avatars.githubusercontent.com") {
+    url.searchParams.set("s", String(px));
+  } else {
+    return item.avatarUrl.trim();
+  }
+  return url.toString();
 }
 
 export const HUE_STEPS = 12;

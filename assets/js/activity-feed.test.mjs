@@ -339,6 +339,25 @@ test("avatars load only from allowlisted https hosts and never for examples", ()
   assert.equal(avatarFor({ example: false }), null);
 });
 
+test("avatars from hosts that size by URL are requested at card size", () => {
+  assert.equal(
+    avatarFor({ avatarUrl: "https://lh3.googleusercontent.com/a/photo", example: false }),
+    "https://lh3.googleusercontent.com/a/photo=s128-c",
+  );
+  assert.equal(
+    avatarFor({ avatarUrl: "https://lh3.googleusercontent.com/a/photo=s1254-c", example: false }),
+    "https://lh3.googleusercontent.com/a/photo=s128-c",
+  );
+  assert.equal(
+    avatarFor({ avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4", example: false }),
+    "https://avatars.githubusercontent.com/u/1?v=4&s=128",
+  );
+  assert.equal(
+    avatarFor({ avatarUrl: "https://avatars.githubusercontent.com/u/1?v=4&s=460", example: false }),
+    "https://avatars.githubusercontent.com/u/1?v=4&s=128",
+  );
+});
+
 test("monogram hue and initials are deterministic", () => {
   assert.equal(monogramHue("3999901e-1256-5af3-96c8-df2d7108ef88"), 0x3999901e % 12);
   assert.equal(monogramHue(UID), monogramHue(UID));
