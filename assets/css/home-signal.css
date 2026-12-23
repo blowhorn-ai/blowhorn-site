@@ -1039,7 +1039,20 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .plat-deck {
   --deck-card-w: min(22rem, 84vw);
   --deck-step: calc(var(--deck-card-w) * 0.62);
+  --deck-pad: var(--card-pad);
   margin: var(--space-8) 0 var(--space-4);
+}
+/* Below 820px the fan has no room for the side cards to overlap the front
+   card and still show their logos, so they sit just beside it instead: the
+   front card leaves 3.5rem on each side of the stage (100% here is the
+   stage's width), and a step is half a card plus half a side card (scaled
+   to 0.88) plus a 6px gap (94% here is of the card's own width). */
+@media (max-width: 819px) {
+  .plat-deck {
+    --deck-card-w: min(22rem, calc(100% - 7rem));
+    --deck-step: calc(94% + 6px);
+    --deck-pad: var(--space-4);
+  }
 }
 .plat-deck-stage {
   position: relative;
@@ -1084,13 +1097,26 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   gap: var(--space-4);
   height: 100%;
   box-sizing: border-box;
-  padding: var(--card-pad);
+  padding: var(--deck-pad);
   text-align: left;
   background: var(--surface-raised);
+  container-type: inline-size;
   border-radius: var(--radius-xl);
   box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--glass-shadow);
 }
 .plat-deck-head { display: flex; align-items: center; gap: var(--space-3); }
+/* Each neighbor's logo moves to the edge of its card that shows: with the
+   overlapping fan, the outer edge; below 820px, the edge beside the front
+   card. 100cqw is the face's content width, 100% the logo tile's own, and
+   the tile keeps 4px from the card's edge. */
+.plat-deck-card .plat-deck-head .logo-tile { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.plat-deck-card[data-o="1"] .plat-deck-head .logo-tile { transform: translateX(calc(100cqw + var(--deck-pad) - 4px - 100%)); }
+.plat-deck-card[data-o="-1"] .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
+@media (max-width: 819px) {
+  .plat-deck-card[data-o="1"] .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
+  .plat-deck-card[data-o="-1"] .plat-deck-head .logo-tile { transform: translateX(calc(100cqw + var(--deck-pad) - 4px - 100%)); }
+}
+.plat-deck.is-dragging .plat-deck-head .logo-tile { transition: none; }
 .plat-deck-title { min-width: 0; }
 .plat-deck-name { margin: 0; font: 600 18px/1.3 var(--font-sans); color: var(--ink-wordmark); }
 .plat-deck-name a { color: inherit; text-decoration: none; }
@@ -1128,6 +1154,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   .plat-deck-ctl { display: none; }
   .plat-deck-card:not([data-o="0"]) .plat-deck-via,
   .plat-deck-card:not([data-o="0"]) .plat-deck-groups { opacity: 1; }
+  .plat-deck-card[data-o] .plat-deck-head .logo-tile { transform: none; transition: none; }
 }
 .constellation-pause {
   height: 38px;

@@ -364,3 +364,28 @@ test("browser shortcuts pass through the deck", () => {
   assert.equal(prevented, true);
   assert.equal(page.focused(), 7);
 });
+
+test("a drag that starts on the front card's link moves keyboard focus to the new front card", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  // Press LinkedIn's link (which focuses it) and drag two steps left.
+  page.setActiveElement(page.cards[0].link);
+  page.deck.fire("focusin", { target: page.cards[0].link });
+  page.stage.fire("pointerdown", { pointerId: 1, clientX: 600, clientY: 300, button: 0, target: page.cards[0].link });
+  page.stage.fire("pointermove", { pointerId: 1, clientX: 180, clientY: 302 });
+  page.stage.fire("pointerup", { pointerId: 1 });
+  assert.equal(page.focused(), 2);
+  assert.equal(page.cards[2].link.focused, true);
+  assert.equal(page.cards[2].getAttribute("aria-hidden"), null);
+  assert.equal(page.cards[2].link.getAttribute("tabindex"), null);
+  assert.equal(page.pendingTimers(), 0);
+});
+
+test("browsing with focus outside the cards leaves focus where it is", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  page.setActiveElement(page.next);
+  page.next.fire("click");
+  assert.equal(page.focused(), 1);
+  assert.equal(page.cards[1].link.focused, undefined);
+});

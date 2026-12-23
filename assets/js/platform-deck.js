@@ -127,10 +127,14 @@
   }
 
   function go(next, opts) {
+    // Keyboard focus on a card's link follows the deck: the old card is
+    // about to leave the accessibility tree and the tab order, so focus
+    // moves to the new front card's link instead of staying hidden.
+    var hadFocus = cardWithFocus() !== -1;
     focus = ((next % n) + n) % n;
     render();
     if (opts && opts.announce) announce();
-    if (opts && opts.moveFocus) {
+    if ((opts && opts.moveFocus) || hadFocus) {
       var link = cards[focus].querySelector("a");
       if (link) link.focus({ preventScroll: true });
     }
@@ -179,9 +183,13 @@
   // Drag, and a click on a side card.
   var drag = null;
   var suppressClick = false;
+  // One step is the distance from the front card to its right-hand
+  // neighbor, measured, since the CSS sets the step per screen width.
   function stepPx() {
-    var w = cards[focus].getBoundingClientRect().width;
-    return w * STEP_RATIO;
+    var front = cards[focus].getBoundingClientRect();
+    var side = cards[(focus + 1) % n].getBoundingClientRect();
+    var d = (side.left + side.width / 2) - (front.left + front.width / 2);
+    return d > 0 ? d : front.width * STEP_RATIO;
   }
   stage.addEventListener("pointerdown", function (e) {
     if (!active) return;
