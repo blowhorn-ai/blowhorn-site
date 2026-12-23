@@ -3427,7 +3427,7 @@ description: What the Blowhorn website and the Blowhorn app store, where they st
 --------------------------------------------------------------------------------
 # What Blowhorn stores, and where
 
-> Last updated 21 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+> Last updated 23 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 
 
 ## This website
@@ -3565,23 +3565,26 @@ When you open a link from the app, such as a documentation page or a website, th
 
 ### Failure reports {#failure-reports}
 
-When the app shows a failure, such as a store it cannot reach, it saves a small failure report on your computer, at most one per cause per day. The report helps fix the problem. It is anonymous: it works while signed out, and it carries no account information. Saved reports can be sent to Blowhorn when reporting is available. Until then, they stay on your computer.
+When something fails in Blowhorn, and "Send failure reports" is on, the app sends a small failure report to Blowhorn at once, in the background, with no prompt and nothing shown to you. The report helps fix the problem. It is anonymous: it works while signed out, and it carries no account name, no email address and no post text.
 
+- Which failures send a report: a failure where Blowhorn broke, and a failure where Blowhorn is blocked until you act, such as a sign-in that expired. A refusal Blowhorn makes on purpose, such as a limit you set, sends nothing.
+- Failures in the Chrome extension: the desktop app reports them, never the extension. The extension reports to no server of its own.
+- Repeats: the first time a failure happens, its report is sent at once. After that, one report a day carries how many more times it happened, without their times.
 - What is sent, field by field:
   - `diagnosticId`: an id generated for this one report.
   - `occurredAt`: when the failure happened.
   - `firstSeenAt`: when the failure was first seen.
-  - `count`: how many times the same failure occurred, with repeats on one computer counted together per day.
+  - `count`: how many times the same failure occurred, counted together per day.
   - `client`: the app itself: kind `blowhorn-desktop`, version, buildSha and channel.
   - `os`: the operating system name, version and architecture.
-  - `failure`: where the failure was shown (`surface`: tray, popover, console or service), the cause, the code, the message, and how many ticks were skipped (`ticksSkipped`).
+  - `failure`: where the failure happened (`surface`: tray, popover, console, service, extension or cli), the cause, the code, the message, and how many ticks were skipped (`ticksSkipped`). It can also carry where it failed, from a closed list: the command, platform, driver, route, exit code, extension version and the major version of Chrome.
   - `compat`: `requiresSchema` and `contractVersion`.
-  - `installId` (optional): a random id for this install, never a hardware id. It is left out when unavailable.
+  - `installId` (optional): a random id made for failure reports only, and only while "Send failure reports" is on. It is never a hardware id, never the id of your Blowhorn account or installation, and does not come from signing in. It is left out when unavailable.
 - The failure message is redacted before sending, and is at most 500 characters. Paths, usernames, email addresses, profile names, post text and tokens are removed, and hosts are reduced to "cloud" or "custom".
 - What is never sent: your email address, posts, account names, content, config files, logs and Chrome data.
 - How long reports are kept: Blowhorn keeps failure reports for 90 days.
 - Support follow-up: if you contact support about a failure, you may type in an email address for a follow-up. That address is sent only when you type it in. The automatic report itself contains no email address.
-- Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under "Send failure reports". When off, no report is stored or sent.
+- Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under "Send failure reports". When off, no report is sent, and any report still waiting on your computer is deleted, not sent.
 
 ## Frequently Asked Questions {#questions}
 

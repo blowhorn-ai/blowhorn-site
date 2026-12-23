@@ -216,7 +216,7 @@
         <div class="page-head">
           <p class="label"><a href="/legal/">Trust Center</a> <span aria-hidden="true">/</span> Privacy</p>
           <h1 class="h1">What Blowhorn stores, and where</h1>
-          <p class="body-lg muted">Last updated 21 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the <a href="https://layer5.io/company/legal/privacy/">account privacy policy</a> of Layer5, Inc., which makes Blowhorn.</p>
+          <p class="body-lg muted">Last updated 23 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the <a href="https://layer5.io/company/legal/privacy/">account privacy policy</a> of Layer5, Inc., which makes Blowhorn.</p>
         </div>
 
         <div class="prose">
@@ -326,26 +326,29 @@
 <li>What is never sent: the rest of the link (its path, query and fragment), platform paths and account names, your email address, posts, content, config files, logs and Chrome data.</li>
 <li>Turning it off: usage data is on by default. Turn it off with the usage-data setting, &quot;Share usage data&quot;. When off, no click is counted or sent.</li>
 </ul>
-<h3 id="failure-reports" class="h3">Failure reports</h3><p>When the app shows a failure, such as a store it cannot reach, it saves a small failure report on your computer, at most one per cause per day. The report helps fix the problem. It is anonymous: it works while signed out, and it carries no account information. Saved reports can be sent to Blowhorn when reporting is available. Until then, they stay on your computer.</p>
+<h3 id="failure-reports" class="h3">Failure reports</h3><p>When something fails in Blowhorn, and &quot;Send failure reports&quot; is on, the app sends a small failure report to Blowhorn at once, in the background, with no prompt and nothing shown to you. The report helps fix the problem. It is anonymous: it works while signed out, and it carries no account name, no email address and no post text.</p>
 <ul>
+<li>Which failures send a report: a failure where Blowhorn broke, and a failure where Blowhorn is blocked until you act, such as a sign-in that expired. A refusal Blowhorn makes on purpose, such as a limit you set, sends nothing.</li>
+<li>Failures in the Chrome extension: the desktop app reports them, never the extension. The extension reports to no server of its own.</li>
+<li>Repeats: the first time a failure happens, its report is sent at once. After that, one report a day carries how many more times it happened, without their times.</li>
 <li>What is sent, field by field:
 <ul>
 <li><code class="code-short">diagnosticId</code>: an id generated for this one report.</li>
 <li><code class="code-short">occurredAt</code>: when the failure happened.</li>
 <li><code class="code-short">firstSeenAt</code>: when the failure was first seen.</li>
-<li><code class="code-short">count</code>: how many times the same failure occurred, with repeats on one computer counted together per day.</li>
+<li><code class="code-short">count</code>: how many times the same failure occurred, counted together per day.</li>
 <li><code class="code-short">client</code>: the app itself: kind <code class="code-short">blowhorn-desktop</code>, version, buildSha and channel.</li>
 <li><code class="code-short">os</code>: the operating system name, version and architecture.</li>
-<li><code class="code-short">failure</code>: where the failure was shown (<code class="code-short">surface</code>: tray, popover, console or service), the cause, the code, the message, and how many ticks were skipped (<code class="code-short">ticksSkipped</code>).</li>
+<li><code class="code-short">failure</code>: where the failure happened (<code class="code-short">surface</code>: tray, popover, console, service, extension or cli), the cause, the code, the message, and how many ticks were skipped (<code class="code-short">ticksSkipped</code>). It can also carry where it failed, from a closed list: the command, platform, driver, route, exit code, extension version and the major version of Chrome.</li>
 <li><code class="code-short">compat</code>: <code class="code-short">requiresSchema</code> and <code class="code-short">contractVersion</code>.</li>
-<li><code class="code-short">installId</code> (optional): a random id for this install, never a hardware id. It is left out when unavailable.</li>
+<li><code class="code-short">installId</code> (optional): a random id made for failure reports only, and only while &quot;Send failure reports&quot; is on. It is never a hardware id, never the id of your Blowhorn account or installation, and does not come from signing in. It is left out when unavailable.</li>
 </ul>
 </li>
 <li>The failure message is redacted before sending, and is at most 500 characters. Paths, usernames, email addresses, profile names, post text and tokens are removed, and hosts are reduced to &quot;cloud&quot; or &quot;custom&quot;.</li>
 <li>What is never sent: your email address, posts, account names, content, config files, logs and Chrome data.</li>
 <li>How long reports are kept: Blowhorn keeps failure reports for 90 days.</li>
 <li>Support follow-up: if you contact support about a failure, you may type in an email address for a follow-up. That address is sent only when you type it in. The automatic report itself contains no email address.</li>
-<li>Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under &quot;Send failure reports&quot;. When off, no report is stored or sent.</li>
+<li>Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under &quot;Send failure reports&quot;. When off, no report is sent, and any report still waiting on your computer is deleted, not sent.</li>
 </ul>
 <h2 id="questions" class="h2">Frequently Asked Questions</h2><p>Open an issue on the <a href="https://github.com/blowhorn-ai/blowhorn-site/issues">site repository</a> for anything about this page, or use the contact channels in the account <a href="https://layer5.io/company/legal/privacy/">privacy policy</a>.</p>
 
