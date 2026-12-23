@@ -45,9 +45,10 @@ const SUPPORT_REASONS = {
 };
 const CONTACT_PREFERENCES = ['anonymous', 'reply'];
 export const MAX_BODY_BYTES = 10 * 1024;
-// Allow the UUID field and its encoding overhead without reducing the
-// existing support message budget.
-const MAX_SUPPORT_BODY_BYTES = MAX_BODY_BYTES + 256;
+// The support form allows 5,000 characters in each of two textareas, plus
+// contact and diagnostic fields. URL encoding can use nine bytes per UTF-16
+// code unit. Leave room for all fields, their names, and form encoding overhead.
+export const MAX_SUPPORT_BODY_BYTES = 112 * 1024;
 export const UNSUBSCRIBED_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 
 // Per-case creation proof: 256 bits as 64 lowercase hex, sent to Cloud as
@@ -396,9 +397,11 @@ function validateSupport(fields) {
   if (!anonymous && (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email))) return { error: 'Enter an email address for a response, or choose anonymous.' };
   const caseNumber = crypto.randomUUID();
   const subject = `${SUPPORT_REASONS[reason]} [${caseNumber}]`;
-  const message = typeof fields.message === 'string' ? fields.message.trim() : '';
+  // Native form submissions turn textarea line breaks into CRLF on the wire.
+  // Count and store them as LF so the server uses the textarea's character limit.
+  const message = typeof fields.message === 'string' ? fields.message.replace(/\r\n/g, '\n').trim() : '';
   if (!message || message.length > MAX_MESSAGE) return { error: 'Enter a message (5,000 characters max).' };
-  const details = typeof fields.details === 'string' ? fields.details.trim() : '';
+  const details = typeof fields.details === 'string' ? fields.details.replace(/\r\n/g, '\n').trim() : '';
   if (details.length > MAX_DETAILS) return { error: 'The details are too long (5,000 characters max).' };
   const sourcePage = typeof fields.source_page === 'string' ? fields.source_page.trim().slice(0, MAX_SOURCE_PAGE) : '';
   const diagnosticsReference = typeof fields.diagnostics_reference === 'string' ? fields.diagnostics_reference.trim() : '';

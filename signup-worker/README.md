@@ -110,6 +110,13 @@ the Worker skips the send (`skipped_no_token`) and signups behave as before.
   successful retry; form clients receive the usual 303 redirect. Reusing
   it with different content returns 409. A new submission gets a new ID.
 
+The support route accepts request bodies up to 112 KiB to accommodate the
+URL encoding of multibyte text and all supported fields at their character
+limits. Other routes retain the 10 KiB limit. Message and diagnostic summary
+line breaks sent as CRLF are normalized to LF before character validation,
+matching the browser's textarea limits. Requests exceeding the body limit
+return HTTP 413, and individual fields exceeding their limits return HTTP 400.
+
 The D1 table `support_messages` is the local record (migrations 0003 to
 0006 and 0009). The deploy workflow applies migrations before deploying the Worker.
 0004 adds reason, response preference, diagnostic reference and a unique case

@@ -450,13 +450,13 @@ body.docs { --measure: var(--measure-docs); }
   color: var(--on-teal);
 }
 .button-secondary:hover { background: color-mix(in srgb, var(--mint) 55%, var(--charcoal)); }
-/* Tertiary (Figma Button / Ghost): a full button target with no fill or outline at rest. */
+/* Tertiary Mint wash: link ink on a soft mint surface, without an outline. */
 .button-ghost {
-  background: transparent;
+  background: var(--surface-tint);
   border-color: transparent;
   color: var(--link);
 }
-.button-ghost:is(:hover, :focus-visible) { color: var(--link-hover); background: var(--surface-tint); }
+.button-ghost:is(:hover, :focus-visible) { color: var(--link-hover); }
 .button svg { width: 18px; height: 18px; flex: none; }
 .brand-page .button svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
