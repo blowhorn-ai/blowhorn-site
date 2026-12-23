@@ -7,7 +7,7 @@
 
   Preload the two faces the first paint needs (display headings and body).
   They live behind the fingerprinted CSS bundle, so without a preload the
-  browser only discovers @font-face after that sheet downloads — late enough
+  browser only discovers @font-face after that sheet downloads - late enough
   for font-display: swap to restyle .display headlines (notably
   #platforms-title) and score a layout shift. Same-origin only; crossorigin
   is required for <link rel=preload as=font>. */ -}}
@@ -30,4 +30,21 @@
 {{- end -}}
 {{- $sources = $sources | append (resources.Get "css/cards.css") (resources.Get "css/calm.css") -}}
 {{- $css := $sources | resources.Concat $name | minify | fingerprint }}
+{{- if .IsHome }}
+  {{- /* The home page inlines its bundle instead of linking it. The
+    render-blocking audit on #1071 flagged this one sheet (46.9 KiB
+    transferred on 2026-12-11; the home trims since then brought it to
+    about 38 KiB gzipped, but it is still the only request blocking
+    first paint). Inlining the same minified bundle, in the same
+    cascade order, removes that request without changing any rule.
+    The cost is a larger home HTML document and no separate CSS cache
+    entry; GitHub Pages serves both at max-age=600, so the cache
+    lifetime given up is the same ten minutes the HTML already has.
+    Every other page keeps the fingerprinted link, unchanged.
+    The bundle's url(../assets/...) references are relative to /css/;
+    inline they would resolve against the page, so they are rewritten
+    root-relative here. */ -}}
+<style>{{ replace $css.Content "../assets/" "/assets/" | safeCSS }}</style>
+{{- else }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- end }}
