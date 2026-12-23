@@ -1108,8 +1108,9 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 /* Each neighbor's logo moves to the edge of its card that shows: with the
    overlapping fan, the outer edge; below 820px, the edge beside the front
    card. 100cqw is the face's content width, 100% the logo tile's own, and
-   the tile keeps 4px from the card's edge. */
-.plat-deck-card .plat-deck-head .logo-tile { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+   the tile keeps 4px from the card's edge.
+   The tile sits above the card's faded text, which it can slide over. */
+.plat-deck-card .plat-deck-head .logo-tile { position: relative; z-index: 1; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .plat-deck-card[data-o="1"] .plat-deck-head .logo-tile { transform: translateX(calc(100cqw + var(--deck-pad) - 4px - 100%)); }
 .plat-deck-card[data-o="-1"] .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
 @media (max-width: 819px) {
