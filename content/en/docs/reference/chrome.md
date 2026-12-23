@@ -1372,7 +1372,9 @@ shows it as one note beside the account on Profiles and on the Browser tab
 switching the account on again: a connection made another way never re-enables
 an account a person turned off.
 Omitting `in_use` applies only the attached activities, as
-an older document does. `chrome discover` reports `in_use` on the profile
+an older document does: an attached platform is marked in use and any
+recorded not-in-use skip for it clears, while an unattached row in such
+a document is left as it was recorded. `chrome discover` reports `in_use` on the profile
 and on each platform, so the next confirm screen can start a recorded
 choice unchecked.
 

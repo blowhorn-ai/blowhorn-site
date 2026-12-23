@@ -672,6 +672,8 @@ support dialog opens from any of these:
 - The Debug area's **Support** card, from the account menu.
 - The **Contact support** buttons beside a failed store read, a stopped service or a fleet read error, which fill in a short report for you.
 
+On Windows, **Help > About Blowhorn** opens an About dialog in the app's own design, over whatever the console shows: the Blowhorn mark, the app's version, and its copyright and license. Close it with **Close** or Escape.
+
 The dialog walks these steps:
 
 1. **Write.** Choose a reason (Report a problem, Share feedback, Ask about the product, Pricing or licensing, Get in touch) and write your message. The reply address starts as your account's email when you are signed in; clear it to send anonymously. **Attach diagnostics** starts on for Report a problem and off for every other reason, and your own choice outranks that default.

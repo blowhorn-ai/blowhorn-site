@@ -210,12 +210,16 @@ is the one the command and the service read, and the other way round.
   `linkedin` or `reddit`) and capturing a Slack sign-in (`--platform slack`):
   they open Chrome through the extension, so they wait on the Chrome extension
   below. Capture a Slack sign-in on macOS; the Windows app then uses it.
-- Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
-  Windows engine does not answer says so plainly, points you to
-  `blowhorn --help` for the ones it does, and changes nothing.
+- Posting has run on Windows only against local stand-ins, never a real
+  account: `blowhorn post` and `blowhorn post --dry-run` answer, but nobody has
+  yet sent a real post, or a dry run that signs in, from a Windows computer.
+  Try a dry run first and tell us what you see. A command the Windows engine
+  does not answer says so plainly, points you to `blowhorn --help` for the ones
+  it does, and changes nothing.
 - The background service that runs your schedule when you sign in to Windows:
   the app sets it up the first time it starts and it runs a pass, but the only
-  scheduled command a Windows computer can run so far is `report`. A schedule
+  scheduled commands a Windows computer can run so far are `report` and
+  `post`. A schedule
   row for any other command is left for another computer to run, and
   `blowhorn schedule why` says so. Nobody has yet watched it start at a real
   sign-in.
@@ -251,7 +255,6 @@ is the one the command and the service read, and the other way round.
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
   - collecting analytics
-  - a dry run of a post (`blowhorn post --dry-run`)
 - Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
   Chrome window, is a Mac feature that no Windows preview adds. Settings on
   Windows does not offer it, and `blowhorn chrome spaces-setup` answers

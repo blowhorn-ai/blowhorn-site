@@ -66,7 +66,7 @@ The extension acts only in the tab it opened on a supported site, and
 reads cookies there only when the app asks, handing them to the Blowhorn
 app on your computer. It also reads the address of each tab, on your
 computer, to set its toolbar icon, hands the address of the tab you
-are on to the app when the side panel or New order offers what fits that
+are on to the app when the side panel or New Order / New Activity offers what fits that
 page, and reads that page's title, selected text and image addresses when
 the side panel offers to save it as a draft;
 [Chrome extension permissions](/docs/reference/extension-permissions/)
