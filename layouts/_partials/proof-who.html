@@ -3,7 +3,7 @@
    with the proof-who class. Context: one data/testimonials.json item. */ -}}
 <span class="proof-avatar" aria-hidden="true">
   {{- with .picture }}
-  <img src="{{ . | relURL }}" alt="">
+  <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
   {{- end }}
 </span><span><strong>{{ .name }}</strong><br><span class="caption muted">{{ .role }}, {{ .company }}</span></span>
 {{- /**/ -}}
