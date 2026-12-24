@@ -766,6 +766,15 @@ docs-sync-start-checks:
 docs-sync-merge:
 	.github/scripts/sync-docs-merge.sh "$(SYNC_BRANCH)"
 
+.PHONY: desktop-cut-check-draft desktop-cut-parse-tag
+## Validate TAG as a desktop tag and pass the normalized tag and version to GITHUB_OUTPUT.
+desktop-cut-parse-tag:
+	python3 .github/scripts/release-desktop/parse_release.py --desktop-only --tag "$$TAG" --output "$$GITHUB_OUTPUT"
+
+## Check that SITE_TAG is an existing draft in GITHUB_REPOSITORY, before the paired desktop cut.
+desktop-cut-check-draft:
+	python3 .github/scripts/release-desktop/require_draft.py
+
 # publish-dmg.yml steps. Each reads its inputs from the environment, as the
 # workflow sets them; see the script headers in .github/scripts/publish-dmg/.
 

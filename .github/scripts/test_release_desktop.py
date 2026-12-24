@@ -2,6 +2,7 @@
 """Tests for the draft-release desktop cut: tag schema, maintainer check, attach, dispatch."""
 
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,9 +17,29 @@ import attach_dmg  # noqa: E402
 import dispatch_cut  # noqa: E402
 import parse_release  # noqa: E402
 import require_maintainer  # noqa: E402
+import require_draft  # noqa: E402
 
 REF = "0123456789abcdef0123456789abcdef01234567"
 SHA = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+
+class RequireDraftTest(unittest.TestCase):
+    def check(self, result):
+        with mock.patch.object(require_draft.subprocess, "run", return_value=result) as gh:
+            code = require_draft.main({"SITE_TAG": "v2.15.0", "GITHUB_REPOSITORY": "blowhorn-ai/blowhorn-site"})
+        self.assertEqual(gh.call_args.args[0], ["gh", "release", "view", "v2.15.0", "--repo", "blowhorn-ai/blowhorn-site", "--json", "isDraft", "--jq", ".isDraft"])
+        return code
+
+    def test_accepts_a_draft(self):
+        self.assertEqual(self.check(subprocess.CompletedProcess([], 0, "true\n", "")), 0)
+
+    def test_refuses_a_published_release(self):
+        self.assertEqual(self.check(subprocess.CompletedProcess([], 0, "false\n", "")), 1)
+
+    def test_refuses_missing_or_unreadable_release(self):
+        for error in ["release not found", "permission denied"]:
+            with self.subTest(error=error):
+                self.assertEqual(self.check(subprocess.CompletedProcess([], 1, "", error)), 1)
 
 
 class ParseReleaseTest(unittest.TestCase):
@@ -31,6 +52,14 @@ class ParseReleaseTest(unittest.TestCase):
             {"decision": "accept", "tag": "v2.15.0", "version": "2.15.0"},
         )
         self.assertEqual(parse_release.classify_tag("v2.15.0-beta.1")["version"], "2.15.0-beta.1")
+
+    def test_manual_entry_rejects_non_desktop_or_nonprintable_tags_before_outputs(self):
+        for tag in ["axi-v1.2.3", "windows-v1.2.3" + chr(10), "v1.2.3" + chr(13), "v1.2.3" + chr(9)]:
+            with self.subTest(tag=tag), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "outputs"
+                out.write_text("prior=unchanged\n", encoding="utf-8")
+                self.assertEqual(parse_release.main(["--desktop-only", "--tag", tag, "--output", str(out)]), 1)
+                self.assertEqual(out.read_text(encoding="utf-8"), "prior=unchanged\n")
 
     def test_skips_an_axi_release(self):
         result = parse_release.classify_tag("axi-v1.2.3")
@@ -188,8 +217,11 @@ class AttachDmgTest(unittest.TestCase):
 class WorkflowAuditTest(unittest.TestCase):
     def test_thin_workflow_has_no_write_or_signing_secrets(self):
         text = (ROOT / ".github" / "workflows" / "release-desktop.yml").read_text()
-        self.assertIn("types: [created]", text)
-        self.assertNotIn("types: [published]", text)
+        self.assertIn("workflow_dispatch:", text)
+        self.assertIn("site_tag:", text)
+        self.assertNotIn("\n  release:", text)
+        self.assertIn("run: make desktop-cut-parse-tag", text)
+        self.assertIn("RELEASE_ACTOR: ${{ github.actor }}", text)
         self.assertIn("ref: master", text)
         self.assertIn("dispatch_cut.py", text)
         self.assertNotIn("secrets.BLOWHORN_RELEASE_TOKEN", text)
@@ -200,6 +232,10 @@ class WorkflowAuditTest(unittest.TestCase):
     def test_cut_workflow_runs_on_master_and_scopes_the_write_token(self):
         text = (ROOT / ".github" / "workflows" / "cut-desktop-release.yml").read_text()
         self.assertIn("refs/heads/master", text)
+        self.assertLess(text.index("Require an unpublished site draft"), text.index("Check out the product"))
+        self.assertIn("run: make desktop-cut-check-draft", text)
+        self.assertIn("parse_release.py --desktop-only", text)
+        self.assertIn("`desktop-cut-check-draft`", (ROOT / "README.md").read_text())
         self.assertIn("BLOWHORN_RELEASE_TOKEN", text)
         self.assertIn("uses: ./.github/workflows/build-dmg.yml", text)
         # The called build-dmg job must not be passed the write token.

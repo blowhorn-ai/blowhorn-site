@@ -95,11 +95,13 @@ fails on it with "Could not open Icon.icon", while 26.0.1 through 26.3 and
 image). If an image update drops Xcode 26.3, the step fails naming the setting
 to change; move it to another Xcode from that list.
 
-**Preferred entry:** publish a public GitHub release on this repository whose
-tag is `vX.Y.Z` (optional prerelease suffix, schema:
-`.github/schemas/desktop-release-published.schema.json`). That fires
-`release-desktop.yml`, which only validates the tag and the publisher, then
-dispatches `cut-desktop-release.yml` with `--ref master`. The master run
+**GitHub entry:** Create a draft release on this repository with the desktop
+tag `vX.Y.Z` (or its supported prerelease suffix). Leave it unpublished. In
+Actions, open **Release desktop**, choose **Run workflow** on `master`, and
+enter that draft's tag. Saving a draft does not start GitHub Actions by itself.
+`release-desktop.yml` checks the tag and the caller's write access, then
+starts `cut-desktop-release.yml` on `master`. The cut verifies that the site
+release is still a draft before it touches the product. It then
 bumps and tags `desktop-vX.Y.Z` in the private product repository, calls
 `build-dmg.yml` for Linux gates and the signed DMG, and attaches the image
 to both the private `desktop-vX.Y.Z` release and this public `vX.Y.Z`
@@ -113,13 +115,12 @@ the Windows build or smoke failed, or the artifact does not verify, the cut
 publishes the Mac build only and logs why Windows was left out. The draft is
 published once, so immutable releases stay enabled. A prerelease carries the
 installer too. `cut-desktop-release.yml` does not pin `data/download.json`;
-that stays with `publish-dmg.yml`'s `pin` job or a manual pin. `axi-v*` and `windows-v*` publishes are skipped; any other tag is rejected.
+that stays with `publish-dmg.yml`'s `pin` job or a manual pin. The entry accepts
+only desktop draft tags matching `vX.Y.Z`; it does not subscribe to release events.
 
-The created-release run's `github.ref` is the tag, not `master`, so
-`release-desktop.yml` does not run the signed job and does not see
-`BLOWHORN_RELEASE_TOKEN` or the signing secrets. Those stay on the
-master-pinned `cut-desktop-release.yml` run, which is what
-`macos-dmg-signing`'s master-only policy applies to.
+The entry workflow cannot access the product write token or signing secrets.
+They stay on the master-pinned cut; the signing environment's master-only
+policy applies there.
 `BLOWHORN_RELEASE_TOKEN` is a blowhorn-ai organization secret, selected
 for the `blowhorn` and `blowhorn-site` repositories, and is passed only
 to the steps that push to the private product repository (the product
@@ -128,8 +129,7 @@ checkout and the private release attach).
 `make release` in the product repository can still bump, tag and dispatch
 `build-dmg.yml` from a laptop (the previous default). `make release LOCAL_SIGN=1`
 remains the local sign and notarize fallback. `make release-request VERSION=X.Y.Z`
-creates a draft public `vX.Y.Z` release, which is enough to start
-the preferred path. The cut attaches the signed DMG and the CLI tarball
+creates a draft public `vX.Y.Z` release and dispatches the same entry workflow. The cut attaches the signed DMG and the CLI tarball
 to that draft, publishes it, and stamps the Homebrew cask. The release
 must be created as a draft: a published release is immutable.
 
@@ -314,8 +314,8 @@ Its `runner` input picks the build path for one run. `github-hosted`, the defaul
 - With `--record`, a passing signature check also writes the installer's signer thumbprint, and the staging step puts it in `build-windows-manifest.json` with the version, the product commit and the installer's sha256. `publish-dmg.yml` refuses the artifact unless that thumbprint is the preview certificate's ([What the publish checks](#publishing-the-windows-preview-with-the-release)). `test_build_windows.py` runs the staging step's own script against a stand-in installer and passes its artifact through the publish's file and manifest checks. The in-app update takes only an installer whose signer is the running app's own, so a release signed by any other certificate could never update the installs before it.
 - Build output goes to a log under `RUNNER_TEMP` that is never printed, uploaded or cached. The build job's only artifact is `blowhorn-windows-preview`, the installer, its `.sha256` and `build-windows-manifest.json`, kept 1 day; the smoke job keeps an app screenshot for 3 days.
 - A second job, `smoke-windows`, downloads that artifact on a fresh Windows runner and runs `.github/scripts/build-windows/smoke.py`: a silent install into a throwaway folder, the packaged engine answering `--version`, `config show` and `platforms capabilities --json` with every user folder pointed at throwaway ones, and the uninstaller. It also runs a real signed-out `schedule tick` in the throwaway folders, which must exit with its named cause and leave its heartbeat, and a `report --no-open` with no data, which must write its page, and a real pass against a loopback stand-in Cloud (`tick_stub.py`, 127.0.0.1 only, made-up ids, the contract suite's `{now_minus_...}` time placeholders filled as the suite fills them) with one due `report` row, which must claim it, run it as the engine's own child and release it, and the resident `service run` against the same stand-in, which must run that pass and write its state, and the sign-in task through install, `service stop` (which disables it, so it stays stopped), a status that reads stopped, and uninstall. It checks `blowhorn-axi.exe` and `blowhorn-mcp.exe` beside the engine, `blowhorn-axi --version`, and that blowhorn-axi relays a refusal the installed engine really makes: of a short list of commands blowhorn-axi hands to the engine with `--json` (`REFUSAL_CANDIDATES`, reads and dry runs, macOS-only ones first), the first one the engine itself refuses with the registered code `blowhorn-engine-1028` must fail through blowhorn-axi with that same code, read as that one token. A candidate the Windows engine starts answering moves the check to the next one; the check fails by name only when none is refused any more. Text commands such as `star` cannot serve: blowhorn-axi runs them without `--json`, and the engine writes its code only into a `--json` answer. `.github/scripts/test_build_windows_smoke.py` runs the check against stand-in programs. It puts the engine's folder on the runner's user PATH beside a sentinel entry (as the app does on setup's Continue) and checks that the uninstaller takes the folder off and keeps the sentinel, then removes both. It prints a label and ok or failed per check and never the product's output. It holds no secret. The Chrome lab (`chrome_lab.py`) is its own step on its own install and runs whatever the smoke said (`if: ${{ !cancelled() }}`), so each reports and the job fails if either does; it drives a throwaway Google Chrome over the DevTools pipe and also checks the engine's `chrome status`, `chrome profiles` and `chrome map` against it, once Chrome has listed its Default profile in `Local State` (Chrome writes the file before it lists the profile): status must read Chrome installed, versioned, running and its profiles readable, `profiles` and `map` run against a loopback stand-in Cloud (`ProfilesCloud`, `GET /api/profiles` only, one made-up profile), the pairing page `map` hands off must appear as a `chrome-extension://` target (never printed, it carries a token), and once Chrome stops, status must read it not running. It prints labels, ok or failed, exit codes and the names of processes running from the install folder or named `blowhorn*` only. The installer and the uninstaller write no log, so the lab keeps its own record of those lines, which a failed smoke uploads as `blowhorn-install-record` (3 days).
-- The installer ships on the desktop `vX.Y.Z` release itself, next to the DMG, through `publish-dmg.yml`'s `windows_run_id` ([below](#publishing-the-windows-preview-with-the-release)). Both repositories enforce immutable releases, so it has to be on the draft before that release is published; `gh release upload` to a published release is refused. Through 3.0.4 each installer shipped instead as its own pre-release, tagged `windows-vX.Y.Z` and named "Blowhorn for Windows (preview)" (for example <https://github.com/blowhorn-ai/blowhorn-site/releases/tag/windows-v3.0.4>); those stay as they are, and a new version gets no `windows-v*` release.
-- Never tag a Windows build `vX.Y.Z` or `vX.Y.Z-<suffix>` on its own: any created release whose tag matches the desktop schema starts `release-desktop.yml`, which dispatches a real desktop cut (the old `v0.0.1-preview.N` pre-releases each did). `release-desktop.yml` skips `windows-v*`, as it skips `axi-v*`.
+- The installer ships on the desktop `vX.Y.Z` release itself, next to the DMG, through either the paired site cut or `publish-dmg.yml`'s `windows_run_id` ([below](#publishing-the-windows-preview-with-the-release)). Both repositories enforce immutable releases, so it has to be on the draft before that release is published; `gh release upload` to a published release is refused. Through 3.0.4 each installer shipped instead as its own pre-release, tagged `windows-vX.Y.Z` and named "Blowhorn for Windows (preview)" (for example <https://github.com/blowhorn-ai/blowhorn-site/releases/tag/windows-v3.0.4>); those stay as they are, and a new version gets no `windows-v*` release.
+- Never tag a Windows build `vX.Y.Z` or `vX.Y.Z-<suffix>` on its own: that tag shape is reserved for a paired desktop cut. The **Release desktop** workflow refuses `windows-v*` and `axi-v*`.
 
 ### Building on win11
 

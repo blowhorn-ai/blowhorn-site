@@ -2,8 +2,8 @@
 
 The public desktop tag is vX.Y.Z (optional prerelease suffix). axi-v* releases
 (blowhorn-axi) and windows-v* pre-releases (the Windows preview installer) are
-ignored so those publishes do not fail this workflow or cut a desktop release.
-Any other tag is rejected so a mistyped desktop tag is not silently skipped.
+recognized by the legacy release-event classifier. The manual desktop entry
+accepts only desktop tags and never writes an unvalidated input to outputs.
 """
 
 from __future__ import annotations
@@ -47,6 +47,8 @@ def classify_tag(tag: str) -> dict:
     name = str(tag or "")
     if not name:
         raise ReleaseTagError("tag_name is empty")
+    if any(not char.isprintable() for char in name):
+        raise ReleaseTagError("tag_name must contain only printable characters")
     if any(name.startswith(prefix) for prefix in SKIP_PREFIXES):
         return {
             "decision": "skip",
@@ -75,6 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--event", type=Path, help="path to the GitHub event JSON (release published)")
     parser.add_argument("--tag", help="tag_name to classify, instead of --event")
     parser.add_argument("--output", type=Path, help="optional GitHub Actions output file")
+    parser.add_argument("--desktop-only", action="store_true", help="refuse other product tags")
     args = parser.parse_args(argv)
 
     load_schema_pattern()
@@ -85,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
             result = parse_event(json.loads(args.event.read_text(encoding="utf-8")))
         else:
             parser.error("pass --tag or --event")
+        if args.desktop_only and result["decision"] != "accept":
+            raise ReleaseTagError("This workflow requires a desktop release tag (vX.Y.Z).")
     except ReleaseTagError as error:
         print(str(error), file=sys.stderr)
         return 1

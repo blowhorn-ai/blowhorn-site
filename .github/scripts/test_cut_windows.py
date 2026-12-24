@@ -271,6 +271,11 @@ class CutWorkflowTest(unittest.TestCase):
         self.assertIn("--windows-dir dist/windows", text)
         windows_job = text.split("\n  windows:\n", 1)[1].split("\n  publish:\n", 1)[0]
         self.assertIn("needs: prepare", windows_job)
+        mac_job = text.split("\n  build:\n", 1)[1].split("\n  windows:\n", 1)[0]
+        self.assertIn("needs: prepare", mac_job)
+        for job in (mac_job, windows_job):
+            self.assertIn("ref: ${{ needs.prepare.outputs.ref }}", job)
+            self.assertIn("version: ${{ needs.prepare.outputs.version }}", job)
         self.assertNotIn("BLOWHORN_RELEASE_TOKEN", windows_job)
         self.assertNotIn("secrets: inherit", windows_job)
 
