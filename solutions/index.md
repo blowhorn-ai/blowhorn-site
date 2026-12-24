@@ -29,3 +29,4 @@
 - [Social scheduling: A scheduler that posts as you.](https://blowhorn.ai/solutions/social-scheduling/)
 - [LinkedIn automation: LinkedIn automation with no server logging in as you.](https://blowhorn.ai/solutions/linkedin-automation/)
 - [Multi-profile: Many profiles. A real browser. No disguises.](https://blowhorn.ai/solutions/multi-profile/)
+- [Find &amp; join conversations: Find the threads where people are already asking for what you built. Show up as yourself.](https://blowhorn.ai/solutions/find-conversations/)
