@@ -3,7 +3,8 @@ name: Workflow checks
 # Lints every workflow with actionlint and runs the tests of the check scripts
 # that read a workflow file (WORKFLOW_TESTS in the Makefile), when a change
 # touches a workflow, those scripts, or a file the tests read. It also runs
-# the Cloud auth smoke driver's Rust checks (make test-cloud-auth-smoke). The
+# the Cloud auth smoke driver's Rust checks (make test-cloud-auth-smoke), and
+# fails if a fleet skill copy is committed (make check-skills). The
 # site build and the site's own script tests stay in site.yml and run only on
 # website changes.
 
@@ -15,6 +16,10 @@ on:
       - 'README.md'
       - 'docs/deploy.md'
       - 'config/internal/**'
+      - '.agents/**'
+      - '.claude/**'
+      - '.cursor/**'
+      - 'skills-lock.json'
   push:
     branches:
       - master
@@ -24,6 +29,10 @@ on:
       - 'README.md'
       - 'docs/deploy.md'
       - 'config/internal/**'
+      - '.agents/**'
+      - '.claude/**'
+      - '.cursor/**'
+      - 'skills-lock.json'
   workflow_dispatch:
 
 permissions:
@@ -55,6 +64,9 @@ jobs:
 
       - name: Lint workflows
         run: make workflow-check
+
+      - name: No fleet skill copies committed
+        run: make check-skills
 
       - name: Test the scripts that read a workflow
         run: make test-scripts-workflows

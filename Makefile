@@ -588,6 +588,10 @@ pr-emdash:
 ## Run both pull request guards (docs-sync pairing and em dash).
 pr-guards: pr-docs-sync pr-emdash
 
+## Fail if a fleet skill is committed under .agents/skills, .claude/skills or .cursor/skills (only skills-lock.json third-party skills may be); fleet skills load from koopverse/firstmate.
+check-skills:
+	python3 .github/scripts/check_skills.py .
+
 ## Lint this repo's GitHub Actions workflows with actionlint.
 workflow-check:
 ifeq ($(ACTIONLINT),)
@@ -625,12 +629,13 @@ else
 endif
 
 ## Run every check: site-check, test-scripts and workflow-check.
-check: site-check test-scripts workflow-check
+check: check-skills site-check test-scripts workflow-check
 
 ## Run every CI check in one go: setup-ci, workflow-check, test-scripts and site-check. site.yml runs the site part, workflow-checks.yml the workflow part.
 ci:
 	$(MAKE) setup-ci
 	$(MAKE) workflow-check
+	$(MAKE) check-skills
 	$(MAKE) test-scripts
 	$(MAKE) site-check
 
