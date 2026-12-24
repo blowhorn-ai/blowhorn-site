@@ -1,9 +1,14 @@
 {{- /* Comparison pages as glass tiles. Context: dict "cur" (page to skip, or
   nil) and "group" (only that group, or "" for every page); or "pages", a
   list of /compare/ page paths shown in that order (a solution page's
-  compare list), which fails the build on a path that is not a page. */ -}}
+  compare list), which fails the build on a path that is not a page.
+  Optional "limit" caps the group list: with a "cur" page the tiles are the
+  next siblings after it in weight order, wrapping around, so every page in
+  the group links to a few siblings and inbound links spread across the
+  group instead of always pointing at the same first pages. */ -}}
 {{- $cur := .cur -}}
 {{- $group := .group | default "" -}}
+{{- $limit := .limit | default 0 -}}
 {{- $pages := slice -}}
 {{- with .pages -}}
   {{- range . -}}
@@ -12,9 +17,27 @@
     {{- $pages = $pages | append $pg -}}
   {{- end -}}
 {{- else -}}
+  {{- $groupPages := slice -}}
   {{- range (site.GetPage "/compare").Pages.ByWeight -}}
-    {{- if and (or (not $cur) (ne .RelPermalink $cur.RelPermalink)) (or (eq $group "") (eq .Params.group $group)) -}}
-      {{- $pages = $pages | append . -}}
+    {{- if or (eq $group "") (eq .Params.group $group) -}}
+      {{- $groupPages = $groupPages | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (gt $limit 0) $cur (gt (len $groupPages) 1) -}}
+    {{- $idx := 0 -}}
+    {{- range $i, $pg := $groupPages -}}
+      {{- if eq $pg.RelPermalink $cur.RelPermalink }}{{ $idx = $i }}{{ end -}}
+    {{- end -}}
+    {{- $take := $limit -}}
+    {{- if gt $take (sub (len $groupPages) 1) }}{{ $take = sub (len $groupPages) 1 }}{{ end -}}
+    {{- range $step := seq 1 $take -}}
+      {{- $pages = $pages | append (index $groupPages (mod (add $idx $step) (len $groupPages))) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- range $groupPages -}}
+      {{- if and (or (not $cur) (ne .RelPermalink $cur.RelPermalink)) (or (eq $limit 0) (lt (len $pages) $limit)) -}}
+        {{- $pages = $pages | append . -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

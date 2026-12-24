@@ -5,19 +5,11 @@
     {{- partial "hero-rotation-head.html" . }}
     {{- partial "machines-rotation-head.html" . }}
     {{- /* Open Graph and Twitter tags come from social-meta.html in head.html. */ -}}
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Blowhorn",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "macOS 13 or newer",
-        "url": "https://blowhorn.ai/",
-        "description": {{ $heroDesc | jsonify | safeJS }},
-        "author": { "@type": "Organization", "name": "Blowhorn", "url": "https://blowhorn.ai/" },
-        "downloadUrl": {{ printf "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v%s/Blowhorn-%s-mac-universal.dmg" hugo.Data.download.version hugo.Data.download.version | jsonify | safeJS }}
-      }
-    </script>
+    {{- $softwareOS := slice "macOS 13 or newer" }}
+    {{- with hugo.Data.download.windows }}{{ $softwareOS = $softwareOS | append "64-bit Windows 10 or 11" }}{{ end }}
+    {{- $publisher := dict "@type" "Organization" "name" "Layer5, Inc." }}
+    {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "url" "https://blowhorn.ai/" "description" $heroDesc "author" (dict "@type" "Organization" "name" "Blowhorn" "url" "https://blowhorn.ai/") "publisher" $publisher "downloadUrl" (printf "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v%s/Blowhorn-%s-mac-universal.dmg" hugo.Data.download.version hugo.Data.download.version) }}
+    <script type="application/ld+json">{{ $software | jsonify | safeJS }}</script>
 
     {{- /* The army board CSS belongs to the Reveille home, which is not built. Load it only where that variant would render. */ -}}
     {{- $theme := partial "theme.html" . }}

@@ -65,7 +65,7 @@
   "major": "A comet is spectacular. Then it's gone. Schedules are less romantic and more reliable.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "art": {
     "src": "assets/brand/cast/trench-trooper-base.webp",

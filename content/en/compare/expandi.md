@@ -130,7 +130,7 @@
   "site_url": "https://expandi.io/",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "them": [
     "You run outbound sales and need multi-step LinkedIn and email sequences with branching and A/B tests",

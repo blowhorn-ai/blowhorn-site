@@ -74,6 +74,6 @@
   "major": "Write it like a poet. Then send in the brass section.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

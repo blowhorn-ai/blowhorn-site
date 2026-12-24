@@ -9,7 +9,7 @@ aliases:
 lastmod: 2026-11-20
 sitemap:
   changefreq: monthly
-  priority: 0.5
+  priority: 0.7
 # Group level on purpose: products in a group differ, and every vendor fact
 # behind these lines is sourced in the product repository's
 # docs/gtm/blowhorn-icp-competitive-brief.md (checked 9 Oct 2026).

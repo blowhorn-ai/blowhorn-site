@@ -100,6 +100,6 @@
   "major": "Soup is comforting. Brass is rousing.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

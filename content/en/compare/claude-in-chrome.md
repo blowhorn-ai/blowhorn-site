@@ -74,7 +74,7 @@
   "major": "A brilliant aide-de-camp. Give it a horn and a duty roster.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "art": {
     "src": "assets/brand/cast/keyboard-warrior-base.webp",

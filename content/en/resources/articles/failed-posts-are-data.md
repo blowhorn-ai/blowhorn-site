@@ -7,6 +7,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence", "reading-results"]
 column: "from-the-field"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 A failed post feels like the schedule breaking. It is usually the schedule talking. Every failure lands with a reason on the activity, and that reason is the most useful line in the whole run: it names the cause, and the cause names the fix. The expensive mistake is not the failure. It is retrying before reading.
@@ -44,5 +47,7 @@ If the retry fails with the same reason, stop. The fix was wrong, or the cause i
 A failure you write down once is a lesson; a failure you forget is a weekly surprise. When a post fails, note three things: the reason, the fix you tried, and whether it worked. After a month you have a small map of what actually breaks on your accounts, and the next failure takes minutes to place instead of an afternoon to diagnose. That monthly review habit is the subject of the last brief in this series, measuring a month of posting.
 
 Failed posts are the cheapest feedback a schedule produces. A platform that refuses a post is telling you exactly what it wants, in writing, on the activity. Read it, fix it, retry once, and the failure has paid for itself.
+
+The [review runs guide](/docs/how-to/measure/review-runs/) shows where each failure reason sits on the activity, so the fix starts from the reason instead of a guess.
 
 This is the fifth article in the Product intelligence series. The first four covered reading your results, the scheduling craft, what happens when a platform changes the rules, and pace as a feature. Next: one subscription, five ways in, and getting the same work done from desktop, CLI, extension, MCP and scheduled troops.

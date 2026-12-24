@@ -79,7 +79,7 @@
   "major": "Respect to a worthy rival. Now, who's actually holding the horn?",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "LinkedIn, X and Reddit post from your own browser, not from tokens in someone's cloud",

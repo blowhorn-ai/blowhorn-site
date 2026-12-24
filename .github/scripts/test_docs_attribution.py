@@ -226,6 +226,72 @@ class WithdrawalTests(unittest.TestCase):
         result = harness("consent", {"consent": "granted", "session": self.FIRST, "choose": "denied"})
         self.assertEqual(result["consent"], "denied")
         self.assertNotIn(CONFIG["storage_key"], result["session"])
+        self.assertEqual(result["gtag"][-1], ["consent", "update", {"analytics_storage": "denied"}])
+        self.assertEqual(result["reloads"], 1)
+
+    def test_withdrawing_in_another_tab_revokes_consent_and_reloads(self):
+        result = harness("consent", {
+            "consent": "granted", "session": self.FIRST,
+            "changes": [{"key": CONFIG["consent_key"], "value": "denied"}],
+        })
+        self.assertEqual(result["consent"], "denied")
+        self.assertNotIn(CONFIG["storage_key"], result["session"])
+        self.assertEqual(result["gtag"][-1], ["consent", "update", {"analytics_storage": "denied"}])
+        self.assertEqual(result["reloads"], 1)
+
+    def test_declined_page_load_discards_stale_attribution(self):
+        result = harness("consent", {"consent": "denied", "session": self.FIRST})
+        self.assertNotIn(CONFIG["storage_key"], result["session"])
+        self.assertEqual(result["tagLoads"], [])
+        self.assertEqual(result["reloads"], 0)
+
+    def test_cross_tab_grant_loads_analytics_and_starts_attribution(self):
+        result = harness("consent", {
+            "consent": "denied",
+            "changes": [{"key": CONFIG["consent_key"], "value": "granted"}],
+        })
+        self.assertEqual(result["consent"], "granted")
+        self.assertEqual(len(result["tagLoads"]), 1)
+        self.assertEqual(result["dispatched"], [{"type": CONFIG["consent_event"], "detail": "granted"}])
+        self.assertEqual(result["reloads"], 0)
+
+    def test_queued_grant_does_not_override_a_later_withdrawal(self):
+        result = harness("consent", {
+            "consent": "denied",
+            "changes": [{"key": CONFIG["consent_key"], "value": "granted", "storedValue": "denied"}],
+        })
+        self.assertEqual(result["consent"], "denied")
+        self.assertEqual(result["tagLoads"], [])
+        self.assertEqual(result["gtag"], [])
+        self.assertEqual(result["dispatched"], [])
+
+    def test_cleared_consent_revokes_analytics(self):
+        for change in [{"key": CONFIG["consent_key"], "value": None}, {"key": None, "value": None}]:
+            with self.subTest(change=change):
+                result = harness("consent", {"consent": "granted", "session": self.FIRST, "changes": [change]})
+                self.assertIsNone(result["consent"])
+                self.assertNotIn(CONFIG["storage_key"], result["session"])
+                self.assertEqual(result["reloads"], 1)
+
+    def test_unrelated_storage_changes_leave_consent_alone(self):
+        result = harness("consent", {
+            "consent": "granted", "session": self.FIRST,
+            "changes": [{"key": "other", "value": "denied"},
+                        {"area": "session", "key": CONFIG["consent_key"], "value": "denied"}],
+        })
+        self.assertEqual(result["consent"], "granted")
+        self.assertEqual(json.loads(result["session"][CONFIG["storage_key"]]), self.FIRST)
+        self.assertEqual(result["gtag"][-1], ["consent", "update", {"analytics_storage": "granted"}])
+        self.assertEqual(result["reloads"], 0)
+
+    def test_restored_page_reconciles_a_missed_withdrawal(self):
+        result = harness("consent", {
+            "consent": "granted", "session": self.FIRST,
+            "changes": [{"key": CONFIG["consent_key"], "value": "denied", "persisted": True}],
+        })
+        self.assertNotIn(CONFIG["storage_key"], result["session"])
+        self.assertEqual(result["gtag"][-1], ["consent", "update", {"analytics_storage": "denied"}])
+        self.assertEqual(result["reloads"], 1)
 
     def test_consent_event_fires_only_on_grant(self):
         granted = harness("consent", {"consent": None, "choose": "granted"})

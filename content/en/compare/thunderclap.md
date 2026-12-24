@@ -63,6 +63,6 @@
   "major": "Thunderclap had the right instinct and the wrong drill. March in step, but speak in your own voice.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

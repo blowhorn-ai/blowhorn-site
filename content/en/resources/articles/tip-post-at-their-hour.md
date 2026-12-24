@@ -12,8 +12,13 @@ video:
   webm: "assets/video/tips/tip-post-at-their-hour.webm"
   poster: "assets/video/tips/tip-post-at-their-hour-poster.webp"
   duration: "0:20"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 The moment you write a post is the moment it is convenient for you. Your audience reads on their own schedule: the morning commute, the lunch scroll, the evening wind-down. A post fired at your convenience lands in an empty room.
 
 Pick the troop's posting times from the readers' day, not the writer's, and keep a genuine quiet period overnight. Then change one troop's hour and watch its results for a cycle before moving the others. Timing experiments are cheap and the differences are usually not subtle.
+
+The [scheduling craft](/resources/articles/the-scheduling-craft/) covers spacing and queues once the hour is right.

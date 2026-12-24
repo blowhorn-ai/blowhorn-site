@@ -78,6 +78,6 @@
   "major": "Disguises are for spies. Recruits wear their own names.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

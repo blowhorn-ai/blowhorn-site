@@ -69,6 +69,6 @@
   "major": "Applause you traded for isn't applause. It's a receipt.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

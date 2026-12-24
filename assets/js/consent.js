@@ -2,7 +2,8 @@
 // layouts/_partials/analytics.html). The head has already queued
 // consent 'default' (everything denied), 'js' and 'config'. This script asks
 // once, remembers the answer in localStorage, and loads gtag.js only after
-// the reader accepts. No third-party library.
+// the reader accepts. A change in another tab applies the same choice here.
+// No third-party library.
 //
 // The automatic notice dismisses itself on the reader's first scroll or
 // after six seconds on screen, whichever comes first, sinking back down the
@@ -50,9 +51,13 @@
     document.dispatchEvent(new CustomEvent('blowhorn:consent', { detail: 'granted' }));
   }
 
+  function clearAttribution() {
+    try { sessionStorage.removeItem(ATTRIBUTION); } catch (e) { /* private mode */ }
+  }
+
   function deny() {
     window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    try { sessionStorage.removeItem(ATTRIBUTION); } catch (e) { /* private mode */ }
+    clearAttribution();
   }
 
   function reducedMotion() {
@@ -114,21 +119,46 @@
     if (!from) armAutoDismiss();
   }
 
-  function choose(value) {
-    var was = stored();
-    remember(value);
-    if (value === 'granted') grant();
-    else {
+  function applyConsent(value) {
+    if (value === 'granted') {
+      if (!loaded) grant();
+    } else {
       deny();
       // gtag.js can't be unloaded; a reload drops it after a withdrawal.
-      if (was === 'granted' && loaded) { window.location.reload(); return; }
+      // The stored choice may already have changed in another tab.
+      if (loaded) { window.location.reload(); return; }
     }
-    hide();
+    if (value) hide();
+  }
+
+  function choose(value) {
+    remember(value);
+    applyConsent(value);
   }
 
   if (typeof window.gtag !== 'function') return;
 
   if (stored() === 'granted') grant();
+  else clearAttribution();
+
+  // localStorage is shared across tabs, but the loaded tag and session
+  // attribution belong to this page. Revoke them in every open tab too.
+  window.addEventListener('storage', function (event) {
+    if (event.key !== KEY && event.key !== null) return;
+    try { if (event.storageArea !== localStorage) return; } catch (e) { return; }
+    // A queued grant must not load analytics after a later withdrawal.
+    if (event.newValue === 'granted' && stored() !== 'granted') return;
+    applyConsent(event.newValue);
+  });
+
+  // Reconcile pages restored from the back-forward cache that were frozen
+  // when the choice changed.
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    var value = stored();
+    if (value || loaded) applyConsent(value);
+    else clearAttribution();
+  });
 
   if (notice) {
     notice.addEventListener('click', function (event) {

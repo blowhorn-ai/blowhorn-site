@@ -104,7 +104,7 @@
   ],
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "A solo voice or small team pays a fraction of the cost",

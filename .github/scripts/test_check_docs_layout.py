@@ -236,6 +236,10 @@ class CheckDocsLayoutTest(unittest.TestCase):
         cmd = layout.chrome_command("chrome", "/tmp/profile", "http://127.0.0.1:1/h")
         self.assertIn("--disable-gpu-vsync", cmd)
         self.assertIn("--disable-frame-rate-limit", cmd)
+        # Sequential iframe loads are same-origin navigations; without
+        # reduced motion they opt into cross-document view transitions
+        # and headless Chrome never completes them for the harness.
+        self.assertIn("--force-prefers-reduced-motion", cmd)
         self.assertEqual(cmd[-1], "http://127.0.0.1:1/h")
 
     def test_a_harness_that_never_reports_fails_after_the_stall_limit(self) -> None:

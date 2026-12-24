@@ -7,5 +7,5 @@ layout: resources
 outputs: ["HTML", "md", "resourcesfeed"]
 sitemap:
   changefreq: weekly
-  priority: 0.6
+  priority: 0.7
 ---

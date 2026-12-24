@@ -128,7 +128,7 @@
   "site_url": "https://dripify.io/",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "them": [
     "Your sales team runs drip sequences on LinkedIn and email",

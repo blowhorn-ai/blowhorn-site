@@ -21,7 +21,6 @@
       "maxLength": 400,
       "not": { "pattern": "\u2014" }
     },
-    "stage": { "$ref": "#/definitions/stage" },
     "major": { "$ref": "#/definitions/major" },
     "catalogPath": {
       "type": "string",
@@ -98,16 +97,6 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
           "maxLength": 40
         }
-      }
-    },
-    "stage": {
-      "description": "Optional platforms stage under the platforms section head (layouts/_partials/home/platforms-stage.html, assets/js/platforms-stage.js): one card per supported platform with its reach and actions, all from data/routes.json, and a row of platform logos that picks the card. It advances one platform every seconds while in view, has Pause motion and stays still under prefers-reduced-motion. Holds no platform or action fact.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["label", "seconds"],
-      "properties": {
-        "label": { "description": "Short accessible name. Hyphens never em dashes.", "type": "string", "minLength": 1, "maxLength": 80, "not": { "pattern": "\u2014" } },
-        "seconds": { "description": "How long each platform's card shows before the stage advances.", "type": "number", "minimum": 1.5, "maximum": 10 }
       }
     },
     "id": {

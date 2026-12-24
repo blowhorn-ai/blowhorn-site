@@ -4,21 +4,20 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 - Add durable project-specific notes here as they are discovered through real work.
 
-## Worktrees, design, and writing
+## Design, skills, and writing
 
-- Git worktree management: use Treehouse - https://github.com/kunchenguid/treehouse - for every Git worktree. Do not hand-roll git worktree commands or use another worktree tool unless Treehouse cannot do the job, and then say why.
-- Design source of truth: Blowhorn Figma project - https://www.figma.com/design/mM9B4Zv9ON3pIyh3IvB4Il/Blowhorn - check the design there before changing layout, copy, or brand. For this site, DESIGN.md still governs layout and copy changes.
-- UX audits: load the `ux-audit` skill (`.agents/skills/ux-audit/`) before reviewing or merging a change to `layouts/`, `assets/css/site.css` or a page's data file, and for any page or layout audit.
-- Brand review: load the `brand-identity-review` skill (`.agents/skills/brand-identity-review/`) once at final review for changes to brand pages, marketing copy, logos, mascots or visual tokens; skip unrelated changes.
+- Design source of truth: Blowhorn Figma project - https://www.figma.com/design/mM9B4Zv9ON3pIyh3IvB4Il/Blowhorn - check the design there before changing layout, copy, or brand. For this site, [DESIGN.md](DESIGN.md) governs every layout and copy change: follow its whitespace tokens, concision rules and PR checklist.
+- Agent skills: every skill the fleet writes has one canonical copy, in [koopverse/firstmate](https://github.com/koopverse/firstmate) `fleet/skills/`, and loads from `~/.agents/skills/` on every fleet machine. Never commit a copy here; `make check-skills` fails if one appears. The only skills committed under `.agents/skills/` are the third-party ones pinned in `skills-lock.json` (`chrome-devtools-axi`, `gh-axi`, `lavish`, `quota-axi`).
+- UX audits: load the `blowhorn-site-ux-audit` skill before reviewing or merging a change to `layouts/`, `assets/css/site.css` or a page's data file, and for any page or layout audit.
+- Brand review: load the `brand-identity-review` skill once at final review for changes to brand pages, marketing copy, logos, mascots or visual tokens; skip unrelated changes.
 - Writing: use American English spelling everywhere, including site copy, documentation, code comments, commits, pull requests, and review notes. Do not use British English spelling.
 - Writing: never use an em dash. Use a hyphen instead, and replace any em dash found in this repo with a hyphen.
 - No AI attribution: commits, pull requests, issues and comments never credit an AI tool or vendor - no co-author or sign-off trailers naming one, no "generated with" footers, no robot-emoji lines, no session links, and no AI identity as commit author or committer. Commit as yourself with `git commit -s`. This is enforced for Claude Code sessions, local and cloud, by `.claude/hooks/no-ai-attribution.sh` and the `attribution` keys in `.claude/settings.json`. The hook checks only that text, never file contents: pages such as `content/en/compare/claude-in-chrome.md` may mention and link to any vendor.
 
 ## Website, documentation, and feature updates
 
-- Website and documentation updates: make them to the best of your ability, run `make check`, push, open the PR and merge it immediately, without waiting for review. Never run them through No Mistakes (Lee, 6 Nov 2026).
 - Docs copy readability (block and sentence limits, the baseline ratchet, how to write a docs page): [docs/docs-readability.md](docs/docs-readability.md).
-- Code that is not the website (the `signup-worker/` and `internal-worker/` Workers, `.github/scripts/`, workflows, the Makefile): update its tests and its internal and external documentation, then run the change through No Mistakes at a maximum of three turns.
+- Code that is not the website (the `signup-worker/` and `internal-worker/` Workers, `.github/scripts/`, workflows, the Makefile): update its tests and its internal and external documentation. How each kind of change lands is in [Worktrees and landing a change](#worktrees-and-landing-a-change).
 
 ## Building the site locally
 
@@ -57,7 +56,7 @@ Platform docs pages render actions through `{{< supported-actions "id" >}}` (`la
 The central action matrix (`/integrations/actions/`, `layouts/action-matrix.html`) and the docs all-actions table (`{{< all-actions >}}`, `layouts/_partials/action-table.html`) both render from `layouts/_partials/action-matrix.html`: rows are the registry's actions by group, columns are `data/integrations.json` platforms, page copy is `data/integrations.json` `matrix`. Status is shown by exception: no "Supported" label or check anywhere; a supported cell is a neutral dot, and a platform without the action leaves the cell empty. The Field Manual action matrix (`layouts/_partials/field-matrix.html`) renders the same data with the registry's risk grades. `make check-action-matrix` fails a dead `#action-<id>` link.
 Every table on the internal site has a Maximize button (`layouts/_partials/cmp-bar.html`, `assets/js/cmp-table.js`); `make check-internal-tables` proves it on a built internal site ([docs/deploy.md](docs/deploy.md#internal-tables)).
 The Signal hero demo is `data/hero_demo.json`.
-The home platforms stage (`layouts/_partials/home/platforms-stage.html`, `assets/js/platforms-stage.js`) draws each supported platform's card from the registry; never put platform or action facts back into a baked video or image, which the registry cannot update.
+The home platform deck (`layouts/_partials/home/platform-deck.html`, `assets/js/platform-deck.js`) draws each supported platform's card from the registry; never put platform or action facts back into a baked video or image, which the registry cannot update.
 Pricing plans are `data/pricing.yaml` (its header comment is the shape): Blowhorn is free during early access and no paid ladder is adopted, so `tiers` is empty and `/pricing/` shows the one `current_plan` card. Adding tiers there switches the page to tier cards; the page's copy and FAQ (FAQPage JSON-LD) stay in `content/en/pricing/_index.md`. Never put a plan price, plan name, voice count or computer limit on any page until a ladder is adopted; compare pages say "Free during early access".
 The hero activity card renders the live public event feed (`GET <cloud_url>/api/events/feed`, shape EventFeedPage from meshery/schemas v1.3.117) and falls back to the bundled `data/activity_feed.examples.json`, labelled Examples, through `layouts/_partials/activity-feed.html` ([docs/activity-feed.md](docs/activity-feed.md)).
 Platform product pages (`/preview/platforms/<id>/`, noindex, X first) render `data/platform_pages.json` (a shared contract plus one record per platform; actions, limits and the local stage's amplify and follow lines from the registry projection and `data/action_examples.json`; every other fact quotes a public page, checked verbatim) through `layouts/platform-page.html`. The one primary call to action installs the browser extension (the download page's Web Store link), with no note under it; reviewer text is an annotation (coral, mono, marked), never a caption; the local-action stage is local only and has no composer or form. `make check-platform-pages` builds the page and runs its script ([docs/platform-pages.md](docs/platform-pages.md)).
@@ -221,7 +220,8 @@ are an inline "On this page" disclosure (DESIGN.md "Docs navigation on narrow sc
   second clone.
 - **Website and documentation changes skip no-mistakes.** Layouts, content, styles, data
   files and their schemas, and these docs: commit in the worktree, run `make check`, push the
-  branch, open the pull request with `gh-axi pr create` and merge it immediately. A pull request that also
+  branch, open the pull request with `gh-axi pr create` and merge it immediately, without
+  waiting for review (Lee, 6 Nov 2026). A pull request that also
   touches code outside the website follows the next rule.
 - **Other code lands through no-mistakes, at most three runs per pull request.** Commit in
   the worktree, then run `no-mistakes axi run --intent "<goal>"` (a clone without a
@@ -241,7 +241,3 @@ Keep this file for knowledge useful to almost every future agent session in this
 Do not repeat what the codebase already shows; point to the authoritative file or command instead.
 Prefer rewriting or pruning existing entries over appending new ones.
 When updating this file, preserve this bar for all agents and keep entries concise.
-
-## Design rules
-
-Before any layout or copy change, follow [DESIGN.md](DESIGN.md) (whitespace tokens, concision rules and the PR checklist).

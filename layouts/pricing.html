@@ -20,7 +20,7 @@
     {{- if and (not $tiers) (not $plan) }}{{ errorf "data/pricing.yaml: tiers is empty, so current_plan is required" }}{{ end -}}
     {{- if not $pricing.limits }}{{ errorf "data/pricing.yaml: limits is required" }}{{ end -}}
     {{- $download := "download/" | relURL }}
-    <main id="main" class="page pricing-page">
+    <main id="main" class="page pricing-page" data-reveal>
       <div class="wrap">
         <header class="pricing-hero">
           <p class="label">Pricing</p>
@@ -160,4 +160,8 @@
         </section>
       </div>
     </main>
+{{ end }}
+
+{{ define "scripts" }}
+    {{- partial "section-reveal-script.html" . }}
 {{ end }}

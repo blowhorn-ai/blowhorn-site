@@ -552,6 +552,167 @@
           "page": "/docs/how-to/schedule/pause"
         }
       ]
+    },
+    {
+      "slug": "find-conversations",
+      "name": "Find & join conversations",
+      "title": "Blowhorn to find and join conversations",
+      "weight": 60,
+      "headline": "Find the threads where people are already asking for what you built. Show up as yourself.",
+      "lead": "Blowhorn watches Reddit, Bluesky and GitHub for your keywords and lists only what is new. You reply on Reddit as yourself, from your own signed-in browser, and can preview each reply with a dry run first.",
+      "description": "Find the Reddit, Bluesky and GitHub threads where people ask for what you built, then reply on Reddit as yourself, from your own browser. Watching is read-only.",
+      "art": {
+        "src": "assets/brand/cast/sleeper-cell-bot-radar.webp",
+        "alt": "Sleeper Cell, a black sheep in a watch cap and teal monocle, aiming a scanner with green sonar rings at a red outlined figure"
+      },
+      "pains": [
+        {
+          "t": "Found it a week late",
+          "b": "Someone asked for exactly what you built. You spotted the thread after the answers were already in."
+        },
+        {
+          "t": "Searching three sites by hand",
+          "b": "Reddit, Bluesky and GitHub each have their own search box. You rerun the same words and lose track of what you already read."
+        },
+        {
+          "t": "Tools that post as someone else",
+          "b": "Replies from rented accounts look helpful until a reader checks the profile. Then the thread remembers."
+        }
+      ],
+      "gets": [
+        {
+          "t": "Keyword watches",
+          "b": "Add your words and Blowhorn searches Bluesky, GitHub and Reddit, once or on a schedule. Each run is read-only."
+        },
+        {
+          "t": "Only what is new",
+          "b": "Each run lists only the threads it has not found before. Snoozed threads return after a week."
+        },
+        {
+          "t": "One Findings list",
+          "b": "New, Snoozed, Handled and Ignored in one place. Mark a thread and it leaves New."
+        },
+        {
+          "t": "Replies from your browser",
+          "b": "Reddit replies go out from your own signed-in browser, as you. A dry run previews them first."
+        }
+      ],
+      "loop": {
+        "title": "From keyword to reply, in four steps",
+        "lead": "Set the keywords once. Blowhorn keeps watching, lists only what is new, and waits for you to pick the threads worth a reply.",
+        "steps": [
+          {
+            "t": "Watch keywords",
+            "b": "Your words, searched on Reddit, Bluesky and GitHub. Reddit needs Reddit reading turned on and the Read Reddit permission."
+          },
+          {
+            "t": "See only what is new",
+            "b": "Each run adds the new threads to Findings. Nothing is posted."
+          },
+          {
+            "t": "Pick the threads",
+            "b": "Open the threads that matter and mark the rest Ignored or Snoozed. Only the threads worth it get a reply."
+          },
+          {
+            "t": "Reply as yourself",
+            "b": "On Reddit, your reply goes out from your own signed-in browser, as you. A dry run previews it without posting."
+          }
+        ]
+      },
+      "examples": {
+        "title": "Threads like these, caught while they are fresh",
+        "lead": "Illustrative Reddit threads written for this page. They are not real posts.",
+        "items": [
+          {
+            "audience": "Founder",
+            "thread": "Anyone know a lightweight tool for small teams that tracks tasks without a full suite?",
+            "late": "You spot it a week later. The top answers are in and the thread has gone quiet.",
+            "fresh": "Your next watch run lists it while the thread is still open. You reply with a real answer and mention your product only where it fits."
+          },
+          {
+            "audience": "DevRel or open-source maintainer",
+            "thread": "Has anyone got a working example of retries on flaky webhooks? The docs skip it.",
+            "late": "You find it a week later, after the top answer has gone stale and the thread has moved on.",
+            "fresh": "Your next watch run lists it while the thread is open. You reply with a working example and link the docs page."
+          },
+          {
+            "audience": "Agency or consultant",
+            "thread": "We need someone to set up social listening for a small agency. Who would you suggest?",
+            "late": "By the time you see it, the lead has booked someone else.",
+            "fresh": "Your next watch run lists it while the thread is still open. You reply as yourself with what you would do, and your name is the one on it."
+          }
+        ]
+      },
+      "discovery": {
+        "title": "Helpful answers keep working",
+        "body": [
+          "A helpful reply in a real thread can keep getting found in search results and AI answers long after an ad budget has stopped.",
+          "Blowhorn helps you find the threads and reply as yourself. It can't promise where a thread ranks or how far a reply reaches."
+        ]
+      },
+      "contrast": {
+        "title": "Real accounts, not rented ones",
+        "lead": "Some tools sell engagement instead: rented aged accounts, auto-upvotes and staged comment threads. Blowhorn takes a different path.",
+        "points": [
+          {
+            "t": "Your own accounts",
+            "b": "Blowhorn works through the accounts you already sign in to, on your computers. Nothing is rented."
+          },
+          {
+            "t": "Your own voice",
+            "b": "Every reply goes out under your own name, as you."
+          },
+          {
+            "t": "Your own browser",
+            "b": "Reddit replies go out from your own signed-in browser, at a human pace."
+          },
+          {
+            "t": "Several platforms, no rationing",
+            "b": "Reddit, Bluesky and GitHub watched from one list. No credits. No rationing."
+          }
+        ]
+      },
+      "major": "Eyes on the thread, soldier. Speak up as yourself.",
+      "compare": [
+        "/compare/podawaa",
+        "/compare/lempod"
+      ],
+      "faq": [
+        {
+          "q": "Does finding threads post anything?",
+          "a": "No. Watching and finding are read-only. Nothing is posted, voted on or followed until you choose to reply."
+        },
+        {
+          "q": "Does it search Reddit?",
+          "a": "Yes, once you turn on Reddit reading in Settings and your account holds the Read Reddit permission. Bluesky and GitHub need no Reddit setting."
+        },
+        {
+          "q": "Who can watch keywords?",
+          "a": "Anyone whose organization gives them the Watch Keywords permission. Without it, a watch searches nothing and says so."
+        },
+        {
+          "q": "Will I get an alert when a new thread shows up?",
+          "a": "No. Blowhorn does not send alerts. New threads wait in Findings, and that list does not refresh on its own: press Refresh to read the findings again."
+        },
+        {
+          "q": "Can I preview a reply first?",
+          "a": "Yes. A dry run shows what a Reddit reply would post and posts nothing."
+        }
+      ],
+      "related": [
+        {
+          "label": "Watch keywords",
+          "page": "/docs/how-to/grow/watch-keywords/"
+        },
+        {
+          "label": "Find posts on Reddit",
+          "page": "/docs/how-to/grow/find-on-reddit/"
+        },
+        {
+          "label": "Findings reference",
+          "page": "/docs/reference/cli/findings/"
+        }
+      ]
     }
   ]
 }

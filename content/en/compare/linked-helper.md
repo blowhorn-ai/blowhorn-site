@@ -101,6 +101,6 @@
   "major": "A helper is handy. A whole regiment is handier.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

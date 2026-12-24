@@ -114,6 +114,14 @@ a.resource-type-card:focus-visible {
   border-color: var(--ink-muted);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .tag-chip { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+  .category-tab { transition: color 150ms ease, border-color 150ms ease; }
+  .video-card-play .play-disc { transition: transform 150ms ease; }
+  .video-card-body h3 a, .article-card-title a, .tag-row-title { transition: color 150ms ease; }
+  .video-card-tags a { transition: color 150ms ease, border-color 150ms ease; }
+}
+
 .tag-chip[aria-pressed="true"] {
   background: var(--teal);
   border-color: var(--teal);

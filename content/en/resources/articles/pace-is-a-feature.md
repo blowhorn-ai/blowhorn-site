@@ -7,6 +7,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence", "scheduling"]
 column: "boot-camp"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 The fastest schedule is rarely the safest one. A platform does not judge your posts one at a time; it judges the shape of your activity, and a shape that no person could produce - instant, simultaneous, unchecked - reads as automation whatever the content says. Pace is how you keep a busy schedule inside a human shape. Three dials control it, and they work as risk controls, not as speed limits imposed for their own sake.
@@ -38,5 +41,7 @@ The three dials work together, so set them together:
 3. If it posts clean, change one dial at a time, not all three at once. If it fails or slows down, slow the pace first; never answer a limit by retrying faster.
 
 That trade is the whole argument. A run that finishes a little later but posts clean beats a fast run that trips a limit, and an account that survives a platform change beats a schedule that saved ten minutes. Pace does not disguise a spammy volume as honest work - it keeps an honest volume looking like the person behind it.
+
+The [scheduling explanation](/docs/explanation/scheduling/) covers how spacing, timing and approval fit together before a troop ever runs.
 
 This is the fourth article in the Product intelligence series. The first three covered reading your results, the scheduling craft, and what happens when a platform changes the rules. Next: failed posts are data, and how to read a failure reason instead of retrying blindly.

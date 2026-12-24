@@ -470,6 +470,14 @@ def chrome_command(chrome: str, profile: str, url: str) -> list[str]:
         # frames come from a timer, on any machine.
         "--disable-gpu-vsync",
         "--disable-frame-rate-limit",
+        # The harness loads each page into the same iframe in sequence, so
+        # every load after the first is a same-origin navigation. Site CSS
+        # opts those navigations into cross-document view transitions
+        # (inside prefers-reduced-motion: no-preference), and headless
+        # Chrome never completes such a navigation for the harness, which
+        # then stalls. Force reduced motion so layout measurement runs
+        # with transitions off, the way reduced-motion readers navigate.
+        "--force-prefers-reduced-motion",
         "--no-first-run",
         "--no-default-browser-check",
         "--hide-scrollbars",

@@ -1,9 +1,10 @@
-{{- /* One footer for every page, reduced to three rows: the logo (linked
-  home), tagline and social links beside the newsletter, one link row (Docs,
-  Pricing, Brand, Trust Center and Status), and a legal bar with the copyright
-  and a short trademark note. The header carries every other destination, so
-  the footer repeats none of them. The 404 page keeps only the legal bar, with
-  the Status link. Cookie preferences live on the Trust Center page. */ -}}
+{{- /* One footer for every page: the logo (linked home), tagline and social
+  links beside the newsletter, grouped link columns (Product, Compare,
+  Resources, Docs) so the pages that matter most - pricing, download, demo,
+  the comparisons - get an intentional internal link from every page, and a
+  legal bar with the copyright and a short trademark note. The 404 page keeps
+  only the legal bar, with the Status link. Cookie preferences live on the
+  Trust Center page. */ -}}
 {{- $status := `<a class="status-link" href="https://layer5.statuspage.io" target="_blank" rel="noreferrer">Status <span class="pulse-icon" aria-hidden="true"></span></a>` -}}
 <footer class="site-footer">
       <div class="wrap">
@@ -31,14 +32,43 @@
             </div>
           </div>
           <nav class="footer-links" aria-label="Footer">
-            <ul>
-              <li><a href="{{ (site.GetPage "/docs").RelPermalink }}">Docs</a></li>
-              <li><a href="{{ (site.GetPage "/support").RelPermalink }}">Support</a></li>
-              <li><a href="{{ "pricing/" | relURL }}">Pricing</a></li>
-              <li><a href="{{ (site.GetPage "/brand").RelPermalink }}">Brand</a></li>
-              <li><a href="{{ "legal/" | relURL }}">Trust Center</a></li>
-              <li>{{ $status | safeHTML }}</li>
-            </ul>
+            <div class="footer-col">
+              <h2 class="footer-col-title">Product</h2>
+              <ul>
+                <li><a href="{{ "pricing/" | relURL }}">Pricing</a></li>
+                <li><a href="{{ "download/" | relURL }}">Download</a></li>
+                <li><a href="{{ "demo/" | relURL }}">Demo</a></li>
+                <li><a href="{{ "integrations/" | relURL }}">Integrations</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h2 class="footer-col-title">Compare</h2>
+              <ul>
+                <li><a href="{{ "compare/" | relURL }}">All comparisons</a></li>
+                <li><a href="{{ "compare/buffer/" | relURL }}">Blowhorn vs Buffer</a></li>
+                <li><a href="{{ "compare/hootsuite/" | relURL }}">Blowhorn vs Hootsuite</a></li>
+                <li><a href="{{ "compare/sprout-social/" | relURL }}">Blowhorn vs Sprout Social</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h2 class="footer-col-title">Resources</h2>
+              <ul>
+                <li><a href="{{ "resources/" | relURL }}">Resources</a></li>
+                <li><a href="{{ "resources/articles/" | relURL }}">Articles</a></li>
+                <li><a href="{{ "field-manual/" | relURL }}">Field Manual</a></li>
+                <li><a href="{{ "agents/" | relURL }}">Agents</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h2 class="footer-col-title">Docs</h2>
+              <ul>
+                <li><a href="{{ (site.GetPage "/docs").RelPermalink }}">Docs</a></li>
+                <li><a href="{{ (site.GetPage "/support").RelPermalink }}">Support</a></li>
+                <li><a href="{{ (site.GetPage "/brand").RelPermalink }}">Brand</a></li>
+                <li><a href="{{ "legal/" | relURL }}">Trust Center</a></li>
+                <li>{{ $status | safeHTML }}</li>
+              </ul>
+            </div>
           </nav>
         </div>
         {{- end }}

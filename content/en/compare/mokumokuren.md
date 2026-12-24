@@ -70,7 +70,7 @@
   "major": "A kindred spirit. Different bugle call.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "LinkedIn, Reddit, Hacker News, GitHub and Slack",

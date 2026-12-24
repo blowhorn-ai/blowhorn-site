@@ -17,9 +17,9 @@
        "session": sessionStorage, "localWrites": keys written to localStorage }
    Usage: node docs_attribution_harness.js consent '<json scenario>'
      Runs assets/js/consent.js. scenario: { "consent": null | "granted" | "denied",
-       "session": {...}, "choose": "granted" | "denied" }
-     Prints: { "session": sessionStorage, "consent": the stored choice,
-       "dispatched": document events fired, "gtag": gtag calls } */
+       "session": {...}, "choose": "granted" | "denied",
+       "changes": [{"key": "blowhorn-consent", "value": "denied"}] }
+     Prints the stored state, document events, gtag calls, tag loads and reloads. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -60,6 +60,7 @@ function storage(initial, writes) {
   return {
     getItem: (k) => (m.has(k) ? m.get(k) : null),
     setItem: (k, v) => { if (writes) writes.push(k); m.set(k, String(v)); },
+    removeItem: (k) => m.delete(k),
     set: (k, v) => m.set(k, v), // the harness's own write, not recorded
     dump: () => Object.fromEntries(m),
   };
@@ -154,6 +155,7 @@ function page(s) {
 
 function consent(s) {
   const listeners = {};
+  const windowListeners = {};
   const notice = {
     hidden: true,
     // consent.js dismisses with the is-leaving class (assets/css/site.css,
@@ -171,17 +173,20 @@ function consent(s) {
   };
   const dispatched = [];
   const gtagCalls = [];
+  const tagLoads = [];
+  let reloads = 0;
   const document = {
     currentScript: { getAttribute: () => "G-TEST" },
     readyState: "complete",
-    head: { appendChild() {} },
+    head: { appendChild: (script) => tagLoads.push(script.src) },
     createElement: () => ({}),
     getElementById: (id) => (id === "consent" ? notice : null),
     addEventListener() {},
     dispatchEvent: (ev) => { dispatched.push({ type: ev.type, detail: ev.detail }); },
   };
-  const window = { gtag: function () { gtagCalls.push(Array.from(arguments)); }, location: { reload() {} },
-    addEventListener() {}, removeEventListener() {} };
+  const window = { gtag: function () { gtagCalls.push(Array.from(arguments)); }, location: { reload() { reloads++; } },
+    addEventListener: (type, fn) => { (windowListeners[type] = windowListeners[type] || []).push(fn); },
+    removeEventListener() {} };
   class CustomEvent { constructor(type, init) { this.type = type; this.detail = init && init.detail; } }
   // consent.js arms a six-second auto-dismiss timer, so the context needs
   // the browser's timers too.
@@ -191,7 +196,25 @@ function consent(s) {
     const button = { getAttribute: () => s.choose };
     (listeners.click || []).forEach((fn) => fn({ target: { closest: () => button } }));
   }
-  return { session: Object.fromEntries(m), consent: local.getItem("blowhorn-consent"), dispatched, gtag: gtagCalls };
+  for (const change of s.changes || []) {
+    const area = change.area === "session" ? sessionStorage : local;
+    const storedValue = "storedValue" in change ? change.storedValue : change.value;
+    if (change.key === null) {
+      area.removeItem("blowhorn-consent");
+    } else if (storedValue === null) {
+      area.removeItem(change.key);
+    } else {
+      area.setItem(change.key, storedValue);
+    }
+    if (change.persisted) {
+      (windowListeners.pageshow || []).forEach((fn) => fn({ persisted: true }));
+    } else {
+      (windowListeners.storage || []).forEach((fn) => fn({
+        key: change.key, newValue: change.value, storageArea: area,
+      }));
+    }
+  }
+  return { session: Object.fromEntries(m), consent: local.getItem("blowhorn-consent"), dispatched, gtag: gtagCalls, tagLoads, reloads };
 }
 
 const [mode, arg] = process.argv.slice(2);

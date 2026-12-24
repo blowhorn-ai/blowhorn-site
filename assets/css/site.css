@@ -237,6 +237,29 @@ a:focus-visible,
 a:active { text-decoration: none; }
 a { color: var(--link); }
 a:where(:hover, :focus-visible) { color: var(--link-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 150ms ease; }
+  .mm-trigger, .mm-top { transition: color 150ms ease, background-color 150ms ease; }
+  .mm-link { transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
+  .mm-link-title, .mm-card-title, .mm-group-title a { transition: color 150ms ease; }
+}
+
+/* Cross-document view transitions (blowhorn#5072, final step): same-origin
+   page loads cross-fade instead of cutting, and the sticky header is named
+   so it holds still while the page under it changes. Opt-in lives here, in
+   the sheet every marketing and docs page loads, so both documents in a
+   navigation carry it. Only for readers who allow motion: under
+   prefers-reduced-motion, and in browsers without cross-document view
+   transitions, navigation is exactly as before. Opacity and a 4px rise
+   only, over 180ms - continuity, not a show. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out 180ms ease both; }
+  ::view-transition-new(root) { animation: page-in 180ms ease both; }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(4px); } }
+}
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -1695,8 +1718,8 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 /* home-skip:end */
 /* ---------- Footer ----------
    A glass panel: a top band (the logo and tagline left, the newsletter right),
-   one row of links, then the legal bar. The panel is a glass surface (see "Liquid
-   glass" below). */
+   grouped link columns, then the legal bar. The panel is a glass surface (see
+   "Liquid glass" below). */
 .site-footer {
   padding-block: var(--space-12) var(--space-8);
   color: var(--ink-muted);
@@ -1744,14 +1767,29 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
 .footer-social a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-md); }
 .footer-social img { width: 20px; height: 20px; object-fit: contain; }
 .footer-news .newsletter { margin-top: 0; max-width: none; }
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-6);
+}
+.footer-col-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
 .footer-links ul {
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-6);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
 .footer-links a {
   font-size: 14px;
@@ -1759,9 +1797,12 @@ html[data-hero-art="fan"] .platforms-fan { display: none; }
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-links a { transition: color 150ms ease; }
 }
 .footer-links a:hover { color: var(--link); }
+.footer-links a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-md); }
 .footer-bottom {
   margin-top: var(--space-6);
   padding-inline: var(--space-2);
@@ -4404,6 +4445,16 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    Shared layout (layouts/_partials/cast-page.html) reuses these classes.
    Locked-6 cast art keeps its black ground: a rounded frame, no recolouring. */
 .role-art { margin: 0; }
+/* Solution-only sections (solution-loop, solution-examples, solution-discovery):
+   the flow is an ordered list, so reset its list styling and space the step
+   numbers, example threads and paragraphs with the shared tokens. */
+.solution-loop-steps { list-style: none; padding: 0; margin: 0; }
+.solution-loop-steps .step-num { margin-bottom: var(--space-3); }
+.solution-examples .solution-thread { margin: 0 0 var(--space-3); }
+.solution-loop > .body-lg + .grid,
+.solution-examples > .body-lg + .grid,
+.solution-contrast > .body-lg + .grid { margin-top: var(--grid-gap); }
+.solution-discovery .body-lg + .body-lg { margin-top: var(--intro-gap); }
 .role-art img,
 .role-card img {
   display: block;

@@ -7,6 +7,9 @@ date: 2026-11-24
 author: "Blowhorn team"
 tags: ["platform-rules"]
 column: "desk-of-the-general"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Free pages and commercial bot products do not publish one shared checklist. They publish different readings of the same browser. The notes below use one set of signal groups so those readings can sit in one matrix. Every figure is the figure on the page that stated it. The pages were fetched on November 24, 2026.

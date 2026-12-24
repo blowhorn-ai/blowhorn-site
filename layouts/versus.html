@@ -23,7 +23,7 @@
         {{- errorf "versus: %s names platform %q, which is not in the registry" $.File.Path $id -}}
       {{- end -}}
     {{- end -}}
-    <main id="main" class="page agent-page versus-page">
+    <main id="main" class="page agent-page versus-page" data-reveal>
       <div class="wrap">
         <header class="agent-hero glass">
           <div class="agent-hero-copy">
@@ -205,8 +205,8 @@
 
         <section class="agent-section" aria-labelledby="more-title">
           <div class="section-head"><h2 id="more-title" class="h2">More comparisons</h2></div>
-          {{ partial "versus-grid.html" (dict "cur" . "group" $p.group) }}
-          <p class="ui versus-all"><a href="{{ (site.GetPage "/compare").RelPermalink }}#versus-title">Every comparison</a></p>
+          {{ partial "versus-grid.html" (dict "cur" . "group" $p.group "limit" 4) }}
+          <p class="ui versus-all"><a href="{{ (site.GetPage "/compare").RelPermalink }}#versus-title">Every comparison</a> &middot; <a href="{{ "pricing/" | relURL }}">Pricing</a> &middot; {{ partial "download-button.html" (dict "kind" "text") }}</p>
         </section>
       </div>
     </main>
@@ -216,6 +216,7 @@
 {{- end }}
 
 {{ define "scripts" }}
+    {{- partial "section-reveal-script.html" . }}
     {{- if .Params.video }}
     {{- partial "filter-script.html" "js/resources.js" }}
     {{- end }}

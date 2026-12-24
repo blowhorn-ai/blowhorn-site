@@ -6,6 +6,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence"]
 column: "desk-of-the-general"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Blowhorn is free during early access, and paid plans are not set yet. What follows is written for the paid plans as planned, so read it as the shape of the deal to come. The shape is simple, and the General has read it twice, which is once more than necessary.
@@ -99,3 +102,5 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 **A lapsed plan is never a brick.** If a plan lapses, the queue, history, analytics, and every read-only command keep working. The account drops to Free limits, and nothing gets deleted.
 
 That is the whole trick. The meter is voices. Everything else is ground you already own, so use all of it.
+
+Until a paid ladder is adopted, the [pricing page](/pricing/) is the current word on what is free during early access.

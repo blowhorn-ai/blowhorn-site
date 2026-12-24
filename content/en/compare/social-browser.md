@@ -78,6 +78,6 @@
   "major": "Many browsers, many faces. I prefer one face, many friends.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

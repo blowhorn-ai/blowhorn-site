@@ -6,6 +6,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence", "platform-rules"]
 column: "desk-of-the-general"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 On the night of Sunday, September 20, 2026, Amazon cut off Meta's Muse agent, twelve days after it launched. Shoppers who sent Muse to Amazon.com met a notice: continued access by an unauthorized AI agent violates Amazon's Conditions of Use. The block is still in force, and Amazon has never said how it detects Muse. That silence is the interesting part. What a platform can see about an agent, and what it cannot, decides where the line falls for everyone building with agents.

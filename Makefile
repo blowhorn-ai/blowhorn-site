@@ -533,9 +533,9 @@ test-asset-catalog:
 test-image-lightbox:
 	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/image-lightbox.test.mjs
 
-## Unit tests for the home platforms stage: the logo row becomes tabs, the strip row follows the card on show, it advances only in view and with motion allowed, and Pause motion or a pick holds it.
-test-platforms-stage:
-	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/platforms-stage.test.mjs
+## Unit tests for the home platform deck: card offsets as the deck loops, drag steps, and when autoplay may run.
+test-platform-deck:
+	node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test assets/js/platform-deck.test.mjs
 
 ## Unit tests for social-proof rotation pausing while the pointer or focus is inside the carousel.
 test-proof-rotation:
@@ -565,8 +565,8 @@ SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildca
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platforms stage, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
-test-scripts-site: test-internal-worker test-activity-feed test-download test-onboarding test-asset-catalog test-image-lightbox test-platforms-stage test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platform deck, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
+test-scripts-site: test-internal-worker test-activity-feed test-download test-onboarding test-asset-catalog test-image-lightbox test-platform-deck test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
 ## Every check-script test: test-scripts-site, then test-scripts-workflows and the Cloud auth smoke driver's checks.
@@ -587,6 +587,10 @@ pr-emdash:
 
 ## Run both pull request guards (docs-sync pairing and em dash).
 pr-guards: pr-docs-sync pr-emdash
+
+## Fail if a fleet skill is committed under .agents/skills, .claude/skills or .cursor/skills (only skills-lock.json third-party skills may be); fleet skills load from koopverse/firstmate.
+check-skills:
+	python3 .github/scripts/check_skills.py .
 
 ## Lint this repo's GitHub Actions workflows with actionlint.
 workflow-check:
@@ -625,12 +629,13 @@ else
 endif
 
 ## Run every check: site-check, test-scripts and workflow-check.
-check: site-check test-scripts workflow-check
+check: check-skills site-check test-scripts workflow-check
 
 ## Run every CI check in one go: setup-ci, workflow-check, test-scripts and site-check. site.yml runs the site part, workflow-checks.yml the workflow part.
 ci:
 	$(MAKE) setup-ci
 	$(MAKE) workflow-check
+	$(MAKE) check-skills
 	$(MAKE) test-scripts
 	$(MAKE) site-check
 

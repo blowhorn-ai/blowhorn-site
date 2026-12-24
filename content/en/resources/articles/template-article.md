@@ -38,6 +38,9 @@ column: "boot-camp"
 #   webm: "assets/video/tips/<slug>.webm"
 #   poster: "assets/video/tips/<slug>-poster.webp"
 #   duration: "0:20"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Write the article here, in Markdown. Short paragraphs, headings at

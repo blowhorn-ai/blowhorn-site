@@ -1,0 +1,6 @@
+{{- /* The section-reveal script tag (assets/js/section-reveal.js), for the
+  pages whose main carries data-reveal: pricing, compare, versus and
+  solutions. Plain script, no bundle: it uses IntersectionObserver and
+  the Web Animations API only. */ -}}
+{{- $reveal := resources.Get "js/section-reveal.js" | minify | fingerprint }}
+<script src="{{ $reveal.RelPermalink }}" defer></script>

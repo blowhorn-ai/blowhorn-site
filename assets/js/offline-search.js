@@ -1,13 +1,15 @@
 /* Offline search for the /docs/ section.
  *
  * From Docsy v0.14.3 assets/js/offline-search.js (Apache-2.0), itself
- * adapted from code by Matt Walters. Two changes from upstream:
+ * adapted from code by Matt Walters. Three changes from upstream:
  * - the attribution comment no longer names a blog URL, because a shipped
  *   script may not reference another host (see the privacy page);
  * - results render in an inline box under the search field instead of a
  *   Bootstrap popover, because Bootstrap's JavaScript is not shipped
- *   (same reason). The index, the query, and the result entries are
- *   unchanged; loading and building the index waits for search use.
+ *   (same reason);
+ * - loading and building the index waits for first use of the search
+ *   field instead of running on page load. The index, the query, and the
+ *   result entries are unchanged.
  */
 
 (function ($) {

@@ -105,6 +105,6 @@
   "major": "Programs need managers. A horn needs a breath.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

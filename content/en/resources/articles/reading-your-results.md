@@ -6,6 +6,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence", "reading-results"]
 column: "from-the-field"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 A finished activity tells a simple story on the surface: the post went out. Underneath, the numbers on that activity are the feedback loop for everything you schedule next. Reading them well takes five minutes a week, and it beats any amount of guessing about what your audience wants.
@@ -40,5 +43,7 @@ Work like this instead:
 ## What "good" looks like
 
 Good is not a number, it is a trend you can explain. A steady success rate you trust, posting times that land when you planned them, and failures you can name the cause of before you open the activity. When all three hold, your posting runs itself, and your five minutes a week goes back to the content, which is where it belonged all along.
+
+The [analytics guide](/docs/how-to/measure/analytics/) is where those numbers live, troop by troop.
 
 Next in this series: the scheduling craft - spacing, timing and queues, and how the pros avoid bursty, spammy-looking patterns.

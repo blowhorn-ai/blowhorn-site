@@ -73,6 +73,6 @@
   "major": "You can buy a crowd. You can't buy a cheer.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

@@ -4,7 +4,7 @@
   (role | use-case | solution) selects labelPrefix through role-list.html. */ -}}
 {{- $page := .page -}}
 {{- $groups := .groups | default (slice (dict "section" $page "kind" .kind "title" .pickTitle "id" "pick-title")) -}}
-    <main id="main" class="page agent-page role-page">
+    <main id="main" class="page agent-page role-page"{{ if .reveal }} data-reveal{{ end }}>
       <div class="wrap">
         <header class="agent-hero agent-hero-index glass">
           <div class="agent-hero-copy">

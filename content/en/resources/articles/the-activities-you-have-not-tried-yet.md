@@ -7,6 +7,9 @@ date: 2026-12-19
 author: "Blowhorn team"
 tags: ["in-product-intelligence", "activities"]
 column: "from-the-field"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Most Blowhorn queues do one thing: post. That is a good start and a narrow one. The catalogue holds 35 activities across LinkedIn, X, Reddit and Hacker News. Slack, Bluesky, GitHub and YouTube carry the rest, and a menu is a poor way to meet them. Read the catalogue by outcome instead - what you are trying to make happen - and the activities you have not tried yet sort themselves.
@@ -36,5 +39,7 @@ Analytics actions on LinkedIn, X, Bluesky and YouTube close the loop the first a
 ## Pick one outcome, add one activity
 
 Do not adopt the whole catalogue at once. Pick the outcome your current troops serve worst - joining conversations, lending weight, housekeeping, measuring - and add one activity that serves it, on approval, for a week. Watch it land the way the failed-posts article describes: read the reason if it fails, fix the cause, retry once. One new activity a week is how a queue grows from a posting tool into a presence.
+
+The full catalogue is on the [integrations page](/integrations/), activity by activity and platform by platform.
 
 This is the seventh article in the Product intelligence series. The first six covered reading your results, the scheduling craft, what happens when a platform changes the rules, pace as a feature, failed posts as data, and getting the most from one subscription with five ways in. Next, the last article: measuring a month of posting, and the thirty-minute review that turns all of it into one change.

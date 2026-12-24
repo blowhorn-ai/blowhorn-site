@@ -104,7 +104,7 @@
   ],
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "No per-channel math: three profiles on four platforms is twelve Buffer channels",

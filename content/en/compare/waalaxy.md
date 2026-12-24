@@ -70,6 +70,6 @@
   "major": "Launching invites into orbit is fun. Getting a reply back to base is the mission.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

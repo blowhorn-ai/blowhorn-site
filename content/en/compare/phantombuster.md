@@ -75,7 +75,7 @@
   "major": "Phantoms work in the dark. I prefer a horn you can hear.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "Your LinkedIn session cookie is never copied to a vendor",

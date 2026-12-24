@@ -80,7 +80,7 @@
  "site_url": "https://sproutsocial.com/",
  "sitemap": {
   "changefreq": "monthly",
-  "priority": 0.5
+  "priority": 0.6
  },
  "them": [
   "Reporting, a smart inbox and social listening are the heart of your job",

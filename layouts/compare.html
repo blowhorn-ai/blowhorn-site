@@ -4,7 +4,7 @@
   the blowhorn repository's docs/gtm/blowhorn-icp-competitive-brief.md. */ -}}
 {{ define "main" }}
     {{- $groups := .Params.groups -}}
-    <main id="main" class="page compare-page">
+    <main id="main" class="page compare-page" data-reveal>
       <div class="wrap">
         <header class="compare-hero">
           <p class="label">Compare</p>
@@ -85,4 +85,8 @@
         </section>
       </div>
     </main>
+{{ end }}
+
+{{ define "scripts" }}
+    {{- partial "section-reveal-script.html" . }}
 {{ end }}

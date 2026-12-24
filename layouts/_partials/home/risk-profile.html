@@ -26,17 +26,29 @@
       </p>
     </div>
 
+    {{- /* One FAQ source: the rendered details and the FAQPage JSON-LD
+      below both read this slice, so the structured data cannot drift
+      from the visible answers. "a" is the plain-text answer for
+      JSON-LD; "aHtml" is the same answer with inline code markup. */ -}}
+    {{- $faq := slice
+      (dict "q" "Can I set a different Risk Profile per platform or profile?"
+            "a" "Yes. You can configure a default Risk Profile globally, override it per profile, or set it per platform in Posture or via blowhorn risk set."
+            "aHtml" "Yes. You can configure a default Risk Profile globally, override it per profile, or set it per platform in Posture or via <code>blowhorn risk set</code>.")
+      (dict "q" "What happens if a run hits a Risk Profile cap or quiet hours?"
+            "a" "Blowhorn holds the activity safely in the queue instead of forcing it, or you can override a single run with --ignore-risk."
+            "aHtml" "Blowhorn holds the activity safely in the queue instead of forcing it, or you can override a single run with <code>--ignore-risk</code>.") }}
     <div class="risk-profile-faq">
       <h3>Risk Profile FAQ</h3>
+      {{- range $faq }}
       <details>
-        <summary>Can I set a different Risk Profile per platform or profile?</summary>
-        <p>Yes. You can configure a default Risk Profile globally, override it per profile, or set it per platform in Posture or via <code>blowhorn risk set</code>.</p>
+        <summary>{{ .q }}</summary>
+        <p>{{ .aHtml | safeHTML }}</p>
       </details>
-      <details>
-        <summary>What happens if a run hits a Risk Profile cap or quiet hours?</summary>
-        <p>Blowhorn holds the activity safely in the queue instead of forcing it, or you can override a single run with <code>--ignore-risk</code>.</p>
-      </details>
+      {{- end }}
     </div>
+    {{- $faqEntities := slice }}
+    {{- range $faq }}{{ $faqEntities = $faqEntities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end }}
+    <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $faqEntities | jsonify | safeJS }}</script>
   </div>
 </section>
 <script>

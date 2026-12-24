@@ -1,0 +1,8 @@
+{{- /* Resources to product links (blowhorn #5072, step 4): one quiet
+       line under an article or video pointing at the product pages the
+       audit found carried by chrome only. Download goes through the
+       download-button partial, per the install-CTA guard. */ -}}
+<section class="video-related" aria-labelledby="product-links-title">
+  <h2 id="product-links-title">Put it to work</h2>
+  <p class="ui"><a href="{{ "integrations/" | relURL }}">Integrations</a> &middot; <a href="{{ (site.GetPage "/compare").RelPermalink }}">Every comparison</a> &middot; <a href="{{ "pricing/" | relURL }}">Pricing</a> &middot; {{ partial "download-button.html" (dict "kind" "text") }}</p>
+</section>

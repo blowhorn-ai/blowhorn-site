@@ -1,5 +1,9 @@
 {{- /* /solutions/: the hub for every cast page, grouped as the Solutions menu
   is (by role, by use case, by category). */ -}}
 {{ define "main" }}
-    {{- partial "cast-index.html" (dict "page" . "titleId" "solutions-title" "groups" (partial "solution-groups.html" .)) }}
+    {{- partial "cast-index.html" (dict "page" . "titleId" "solutions-title" "reveal" true "groups" (partial "solution-groups.html" .)) }}
 {{- end }}
+
+{{ define "scripts" }}
+    {{- partial "section-reveal-script.html" . }}
+{{ end }}

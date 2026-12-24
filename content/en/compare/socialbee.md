@@ -70,7 +70,7 @@
   "major": "Bees are busy. Horns are loud. Pick your instrument.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "wins": [
     "Amplify one post across many profiles",

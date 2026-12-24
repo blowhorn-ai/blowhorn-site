@@ -6,6 +6,9 @@ author: "Blowhorn team"
 layout: article
 tags: ["in-product-intelligence", "scheduling"]
 column: "boot-camp"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Nobody gets flagged for one post. Accounts get into trouble for patterns: twenty posts in four minutes, the same link five times in an hour, activity at 3 a.m. from an account that has slept for a year. Scheduling is the craft of keeping your activity shaped like a person, even when a computer is doing the typing.
@@ -38,5 +41,7 @@ A long queue feels productive and ages badly. Links break, announcements go stal
 ## A pre-flight check that takes one minute
 
 Before a troop's first run, look at the whole day the way a platform would: total posts, biggest burst, longest gap, quiet hours. If that day looks like a person with something to say, ship it. If it looks like a script, it is one, and spacing is the fix.
+
+When a day reads like a script, the [pause guide](/docs/how-to/schedule/pause/) is the fastest way to stop the shape before it posts.
 
 This is the second article in the Product intelligence series. The first covered reading your results; the next takes up what happens when a platform changes the rules mid-schedule.

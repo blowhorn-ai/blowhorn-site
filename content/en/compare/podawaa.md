@@ -69,6 +69,6 @@
   "major": "Engagement on autopilot flies nowhere in particular.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

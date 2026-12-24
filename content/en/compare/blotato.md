@@ -80,7 +80,7 @@
   "major": "More content is easy. More conversation is the hard part.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   },
   "art": {
     "src": "assets/brand/cast/mouse-marine-base.webp",

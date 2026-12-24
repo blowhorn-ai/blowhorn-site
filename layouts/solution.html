@@ -11,5 +11,6 @@
 
 {{ define "scripts" }}
     {{- $proof := resources.Get "js/proof-rotation.js" | minify | fingerprint }}
+    {{- partial "section-reveal-script.html" . }}
     <script src="{{ $proof.RelPermalink }}" defer></script>
 {{- end }}

@@ -105,6 +105,6 @@
   "major": "Minimum headcount for a parade? I'll march with whoever shows up.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.5
+    "priority": 0.6
   }
 }

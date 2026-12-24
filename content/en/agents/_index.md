@@ -22,6 +22,6 @@
   "major": "Your agent ships code at 3 AM. Your launch post ships never. That ends today.",
   "sitemap": {
     "changefreq": "monthly",
-    "priority": 0.6
+    "priority": 0.7
   }
 }

@@ -70,7 +70,7 @@
       {{- $softwareOS = $softwareOS | append $windowsMinimum }}
       {{- $softwareDownloads = $softwareDownloads | append (printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $version $version) }}
     {{- end }}
-    {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "downloadUrl" $softwareDownloads "softwareVersion" $version "url" .Permalink }}
+    {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "downloadUrl" $softwareDownloads "softwareVersion" $version "url" .Permalink "publisher" (dict "@type" "Organization" "name" "Layer5, Inc.") }}
     <script type="application/ld+json">{{ $software | jsonify | safeJS }}</script>
     {{- $extension := "https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf" }}
     {{- $axiDocs := "docs/reference/cli/blowhorn-axi/" | relURL }}

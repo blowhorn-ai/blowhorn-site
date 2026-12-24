@@ -12,6 +12,9 @@ video:
   webm: "assets/video/tips/tip-capture-from-any-page.webm"
   poster: "assets/video/tips/tip-capture-from-any-page-poster.webp"
   duration: "0:28"
+sitemap:
+  changefreq: monthly
+  priority: 0.5
 ---
 
 Most posts start with something you read. Copying the link, the title and the line that caught your eye into a new post takes three trips between windows, and each trip is a chance to paste the wrong thing.

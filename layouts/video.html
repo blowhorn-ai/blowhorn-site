@@ -48,6 +48,7 @@
           {{- range $i, $v := first 3 . }}{{ partial "video-card.html" (dict "page" $v "i" $i "deal" $deal) }}{{ end -}}
         </ul>
         {{- end }}
+        {{ partial "product-links.html" . }}
       </div>
     </main>
     {{ partial "video-dialog.html" . }}
