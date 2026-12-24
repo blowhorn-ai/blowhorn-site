@@ -41,7 +41,7 @@ The Crowhorn: a megaphone that is also a rooster. Use the horizontal lockup unle
 - Teal Bright: #00D3A9, rgb(0, 211, 169). Highlights. Links and focus on dark grounds.
 - Teal Deep: #00756A, rgb(0, 117, 106). Text-safe teal on light grounds: links and focus.
 - Yellow: #EBC017, rgb(235, 192, 23). The accent. Keep it under a tenth of any layout. Never text on light.
-- Coral: #EE5A44, rgb(238, 90, 68). The rooster&#39;s comb and wattle. In UI, the not good / danger status color.
+- Coral: #EE5A44, rgb(238, 90, 68). The rooster&#39;s comb and wattle. In UI, the not good / danger color and the base of the red range.
 - Cream: #FFF6E0, rgb(255, 246, 224). Warm grounds for badges and Major Blowhorn.
 
 ### Illustration
@@ -54,6 +54,20 @@ The Crowhorn: a megaphone that is also a rooster. Use the horizontal lockup unle
 - Khaki: #C9995A, rgb(201, 153, 90). The campaign hat.
 - Khaki Shade: #97683A, rgb(151, 104, 58). The hat&#39;s shadow side.
 - Leather: #5B361F, rgb(91, 54, 31). The hat band.
+
+### Red range
+
+- Red 50: #FEF2F0, rgb(254, 242, 240). Danger tint on light grounds.
+- Red 100: #FEE2DD, rgb(254, 226, 221). A stronger tint on light grounds.
+- Red 200: #FFC6BC, rgb(255, 198, 188). The border of a light tint.
+- Red 300: #FFA192, rgb(255, 161, 146). Text on a dark tint.
+- Red 400: #FF7A63, rgb(255, 122, 99). Danger text and icons on dark grounds.
+- Red 500: #EE5A44, rgb(238, 90, 68). Coral, the base: dots, marks and fills under near black text.
+- Red 600: #D84734, rgb(216, 71, 52). Icons and borders on light grounds. Not for small text.
+- Red 700: #B93A27, rgb(185, 58, 39). Danger text on light grounds; solid fills under white text.
+- Red 800: #A03222, rgb(160, 50, 34). Hover on a Red 700 fill.
+- Red 900: #732318, rgb(115, 35, 24). The border of a dark tint.
+- Red 950: #40140D, rgb(64, 20, 13). Danger tint on dark grounds.
 
 ## Type
 
