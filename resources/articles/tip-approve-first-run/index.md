@@ -7,3 +7,5 @@ A new troop is a bundle of untested decisions: the target list, the wording, the
 
 Run on approval until a full cycle has posted exactly the way you pictured it. Then turn approval off and let the troop work. If you later change the list or the wording in a big way, that is a new troop in every way that matters: put approval back on for a run.
 
+The [approval guide](/docs/how-to/publish/approve-ai-app-posts/) walks through approving a post before it goes out.
+

@@ -31,5 +31,7 @@ Analytics actions on LinkedIn, X, Bluesky and YouTube close the loop the first a
 
 Do not adopt the whole catalogue at once. Pick the outcome your current troops serve worst - joining conversations, lending weight, housekeeping, measuring - and add one activity that serves it, on approval, for a week. Watch it land the way the failed-posts article describes: read the reason if it fails, fix the cause, retry once. One new activity a week is how a queue grows from a posting tool into a presence.
 
+The full catalogue is on the [integrations page](/integrations/), activity by activity and platform by platform.
+
 This is the seventh article in the Product intelligence series. The first six covered reading your results, the scheduling craft, what happens when a platform changes the rules, pace as a feature, failed posts as data, and getting the most from one subscription with five ways in. Next, the last article: measuring a month of posting, and the thirty-minute review that turns all of it into one change.
 

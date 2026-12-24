@@ -39,5 +39,7 @@ A failure you write down once is a lesson; a failure you forget is a weekly surp
 
 Failed posts are the cheapest feedback a schedule produces. A platform that refuses a post is telling you exactly what it wants, in writing, on the activity. Read it, fix it, retry once, and the failure has paid for itself.
 
+The [review runs guide](/docs/how-to/measure/review-runs/) shows where each failure reason sits on the activity, so the fix starts from the reason instead of a guess.
+
 This is the fifth article in the Product intelligence series. The first four covered reading your results, the scheduling craft, what happens when a platform changes the rules, and pace as a feature. Next: one subscription, five ways in, and getting the same work done from desktop, CLI, extension, MCP and scheduled troops.
 

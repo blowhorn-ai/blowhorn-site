@@ -31,5 +31,7 @@ Blowhorn posts from your own browser, signed in as you, so it lives under the sa
 
 A rule change is not an attack on your schedule; it is the platform repricing attention. The accounts that come through changes cleanly are the ones whose activity already looked human - spaced, varied, and modest in volume - because they have the least to change when the rules move. The scheduling craft article in this series covers building that shape in the first place.
 
+The [reliability and anti-bot design notes](/docs/explanation/reliability-and-anti-bot-design/) explain why a human-shaped schedule absorbs a rule change better than a fast one.
+
 This is the third article in the Product intelligence series. Next: pace as a feature, and why the dials that slow you down are risk controls, not bureaucracy.
 

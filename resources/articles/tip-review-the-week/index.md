@@ -7,3 +7,5 @@ Judging a schedule by one post is like judging a diet by one meal. Set a five-mi
 
 Write down the one change you will make, and only one. Next week&#39;s review starts by checking whether it worked. That small loop, repeated, is the entire method behind the Product intelligence series.
 
+[Reading your results](/resources/articles/reading-your-results/) names the three patterns that matter in that weekly scan.
+

@@ -36,5 +36,7 @@ Work like this instead:
 
 Good is not a number, it is a trend you can explain. A steady success rate you trust, posting times that land when you planned them, and failures you can name the cause of before you open the activity. When all three hold, your posting runs itself, and your five minutes a week goes back to the content, which is where it belonged all along.
 
+The [analytics guide](/docs/how-to/measure/analytics/) is where those numbers live, troop by troop.
+
 Next in this series: the scheduling craft - spacing, timing and queues, and how the pros avoid bursty, spammy-looking patterns.
 

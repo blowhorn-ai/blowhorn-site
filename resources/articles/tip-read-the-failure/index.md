@@ -7,3 +7,5 @@ A failed post is a message, not just a mark. &#34;Target gone&#34; means fix the
 
 Make it a habit: no retry until the reason has been read and the cause fixed. A queue will repeat a mistake at scale if you let it, and a platform watching the same failure arrive five times draws its own conclusions.
 
+[Failed posts are data](/resources/articles/failed-posts-are-data/) goes deeper: each reason, and the fix that follows from it.
+

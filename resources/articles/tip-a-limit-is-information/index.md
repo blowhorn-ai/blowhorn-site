@@ -7,3 +7,5 @@ A limit reached is a platform telling you, precisely, where its boundary sits to
 
 What never helps is pushing: retrying at the same pace converts a soft limit into a hard one, and hard limits come with longer memories. Accounts rarely get in trouble for the post that hit the limit. They get in trouble for the twenty that followed it.
 
+The longer version is [pace is a feature](/resources/articles/pace-is-a-feature/): the three dials that keep a schedule looking human.
+

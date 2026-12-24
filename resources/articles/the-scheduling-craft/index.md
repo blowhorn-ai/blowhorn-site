@@ -34,5 +34,7 @@ A long queue feels productive and ages badly. Links break, announcements go stal
 
 Before a troop&#39;s first run, look at the whole day the way a platform would: total posts, biggest burst, longest gap, quiet hours. If that day looks like a person with something to say, ship it. If it looks like a script, it is one, and spacing is the fix.
 
+When a day reads like a script, the [pause guide](/docs/how-to/schedule/pause/) is the fastest way to stop the shape before it posts.
+
 This is the second article in the Product intelligence series. The first covered reading your results; the next takes up what happens when a platform changes the rules mid-schedule.
 

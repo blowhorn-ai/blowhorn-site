@@ -7,3 +7,5 @@ When a run looks spammy, the content is usually innocent and the shape is guilty
 
 Check the combined picture too. Two troops with sensible spacing can still stack into a burst if they fire at the same time; stagger their starts by half an hour and the day reads as one person posting, which is the point.
 
+[The scheduling craft](/resources/articles/the-scheduling-craft/) is the longer read on spacing, timing and queues.
+

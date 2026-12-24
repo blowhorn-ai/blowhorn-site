@@ -33,5 +33,7 @@ The three dials work together, so set them together:
 
 That trade is the whole argument. A run that finishes a little later but posts clean beats a fast run that trips a limit, and an account that survives a platform change beats a schedule that saved ten minutes. Pace does not disguise a spammy volume as honest work - it keeps an honest volume looking like the person behind it.
 
+The [scheduling explanation](/docs/explanation/scheduling/) covers how spacing, timing and approval fit together before a troop ever runs.
+
 This is the fourth article in the Product intelligence series. The first three covered reading your results, the scheduling craft, and what happens when a platform changes the rules. Next: failed posts are data, and how to read a failure reason instead of retrying blindly.
 

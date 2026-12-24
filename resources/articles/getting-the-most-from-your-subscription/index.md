@@ -95,3 +95,5 @@ One thing is metered: **voices**. A voice is one name a reader sees as the autho
 
 That is the whole trick. The meter is voices. Everything else is ground you already own, so use all of it.
 
+Until a paid ladder is adopted, the [pricing page](/pricing/) is the current word on what is free during early access.
+
