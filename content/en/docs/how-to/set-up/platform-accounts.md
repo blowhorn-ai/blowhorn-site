@@ -116,6 +116,9 @@ blowhorn chrome discover                              # records the sign-in as a
 ```
 
 Each keeps a persistent Chrome session. Refresh it with `profile auth`.
+An account discovery recorded before any credential was stored for it is
+still an account `profile auth` signs in to, and discovering again keeps
+that same account rather than recording a new one each time.
 Under the default extension launch mode this is a sign-in by hand: a session
 that is already signed in is confirmed as it stands; otherwise the sign-in
 page opens, nothing is typed, and you finish signing in.

@@ -10,7 +10,7 @@ weight: 244
 Facebook is coming soon. Blowhorn does not run there yet, so what follows is what is planned.
 
 - **Planned reach:** Browser, through the extension.
-- **Planned:** publish a post.
+- **Planned:** publish a post, comment or reply, and amplify a post (repost, quote, like, upvote or react).
 
 <!-- END generated opening -->
 

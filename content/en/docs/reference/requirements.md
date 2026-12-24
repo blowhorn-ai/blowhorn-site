@@ -269,7 +269,7 @@ What each public command needs:
 | `store` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
 | `uninstall` | - | - | yes | yes | yes | - | rust | no | hidden | - | yes |
-| `upgrade` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `upgrade` | - | - | - | - | - | - | rust | no | destructive | - | yes |
 | `watch` | >=142, branded | >=3.0.30 | - | yes | yes | yes | rust | no | write | yes | yes |
 | `withdraw` | >=142, branded | >=3.0.30 | yes | yes | yes | - | rust | no | destructive | yes | yes |
 

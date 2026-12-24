@@ -237,7 +237,11 @@ is the one the command and the service read, and the other way round.
   page in the profiles you chose (`blowhorn chrome extension-enable`). They are
   tested on a throwaway Chrome, not yet on your own signed-in Chrome. On
   Windows the app registers the Chrome native host itself when setup reaches
-  Getting ready, so setup no longer needs `blowhorn setup`. If a step stops,
+  Getting ready, so setup no longer needs `blowhorn setup`. The wizard's
+  install-in-every-profile step (`chrome extension-install --all-profiles`,
+  and `--external` for the ask-in-each-profile route) writes your own user's
+  Chrome registry entries there; it has not yet been run against a real
+  Windows Chrome. If a step stops,
   **Copy details for support** copies the command that failed, the Blowhorn
   version, the exit code and the reason; it leaves out tokens, email addresses
   and your user folder's name.
@@ -250,8 +254,6 @@ is the one the command and the service read, and the other way round.
 - From the app on Windows, these are not available yet:
 
   - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
-  - installing the extension in every Chrome profile
-    (`chrome extension-install --all-profiles`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
   - collecting analytics

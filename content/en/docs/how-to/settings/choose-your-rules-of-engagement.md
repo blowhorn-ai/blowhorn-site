@@ -16,7 +16,10 @@ Blowhorn pushes on a platform. There are three:
 
 The names are the military's weapons-control states, from most to least
 restrictive; the plain words beside each say what it does, so you never
-need the military meaning to choose well. One choice sets pace, pointer
+need the military meaning to choose well. With **Voice** set to Plain in
+Settings, the app says **Safety rules** for the setting, **Cautious**,
+**Standard** and **Brisk** for the three, and **Safety** for the Posture
+screen. One choice sets pace, pointer
 movement, caps, spacing, quiet hours, outreach, the pause after a
 sign-in challenge, retries and how much runs at once, together. The
 headline is ownership-first - "Your pace. Your risk. Your call." The

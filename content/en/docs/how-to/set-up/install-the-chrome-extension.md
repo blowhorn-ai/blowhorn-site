@@ -214,6 +214,14 @@ with the file, its exact content, and the one `sudo` command that writes
 that file. Write that file, then run the plain install as yourself for the
 host.
 
+On Windows both routes are registry entries under your own user, so no
+administrator is asked: **Every profile** writes the extension into
+`HKEY_CURRENT_USER\Software\Policies\Google\Chrome\ExtensionInstallForcelist`,
+and **Ask in each profile** writes `update_url` under
+`HKEY_CURRENT_USER\Software\Google\Chrome\Extensions\<extension id>`.
+Switching route removes the other route's entry for this extension and
+leaves every other entry in place.
+
 ## See which route is on disk
 
 ```bash

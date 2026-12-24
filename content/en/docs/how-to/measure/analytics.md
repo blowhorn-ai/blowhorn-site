@@ -76,8 +76,8 @@ the account is the wrong one
 ([the account check](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts)). YouTube reads the 30 days ending yesterday, and a run that
 covers every platform leaves out a profile with no YouTube, Bluesky or GitHub credential. Each
 run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube,
-Bluesky or GitHub figures it read. A scheduled Collect analytics order reads GitHub only
-when it runs on every platform; GitHub alone is not yet offered to schedule. In the
+Bluesky or GitHub figures it read. A scheduled Collect analytics order may run on GitHub
+alone or on every platform. In the
 app, Performance collects on demand with Collect now, in Details, and
 draws the period you pick.
 

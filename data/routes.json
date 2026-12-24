@@ -614,6 +614,36 @@
           ]
         },
         {
+          "id": "comment",
+          "name": "Comment or reply",
+          "group": "broadcast",
+          "summary": "Comment on an existing post, or reply in a conversation or thread.",
+          "status": "shipped",
+          "behavior": "Replies in a thread when you give it the link to the message. Shows a preview until you confirm.",
+          "limits": "One profile sends per run. A target Blowhorn can't read is refused, never sent somewhere else.",
+          "risk": {
+            "grade": "care",
+            "text": "Each workspace sets its own rules. Hypothesis: one message per channel."
+          },
+          "routes": [
+            {
+              "route": "api",
+              "credential": "Slack browser session",
+              "default": true
+            },
+            {
+              "route": "api",
+              "credential": "Slack user token",
+              "default": false
+            },
+            {
+              "route": "api",
+              "credential": "Slack bot token",
+              "default": false
+            }
+          ]
+        },
+        {
           "id": "react",
           "name": "React to a message",
           "group": "rally",
@@ -1077,6 +1107,22 @@
           "summary": "Publish a message as you.",
           "status": "planned",
           "behavior": "Planned: publishes a post."
+        },
+        {
+          "id": "comment",
+          "name": "Comment or reply",
+          "group": "broadcast",
+          "summary": "Comment on an existing post, or reply in a conversation or thread.",
+          "status": "planned",
+          "behavior": "Planned: comments on a post, or replies to a comment."
+        },
+        {
+          "id": "amplify",
+          "name": "Amplify a post (repost, quote, like, upvote or react)",
+          "group": "rally",
+          "summary": "Repost, quote, upvote, like or react to existing content from each of your profiles.",
+          "status": "planned",
+          "behavior": "Planned: shares a post, and likes or reacts to it."
         }
       ]
     }

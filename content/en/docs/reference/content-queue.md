@@ -32,8 +32,11 @@ columns beside them are preserved on write.
 | Comment on | Address to comment on instead of publishing: a LinkedIn, Reddit, or Bluesky post or comment address with a Message Text | `post` and `comment` |
 
 An activity can also carry media assets (`mediaAssetIds`): files uploaded
-to your account, by an AI app or another client, instead of a link. When it
-does, the assets win: see [Media assets on a post](#media-assets-on-a-post).
+to your account, by `blowhorn media upload` (see [`media`](/docs/reference/cli/media/)), an AI app or another client,
+instead of a link. When it does, the assets win: see [Media assets on a post](#media-assets-on-a-post).
+`content save` takes the ids in its payload, `{"mediaAssetIds": ["<asset id>"]}`: up to 20
+distinct ids, an empty list clears them, and an update that leaves the key out keeps the
+stored list.
 
 An activity with "Comment on" set can only ever be a comment. An activity with an
 "Amplify" GitHub target can only ever be reactions. Timestamps in

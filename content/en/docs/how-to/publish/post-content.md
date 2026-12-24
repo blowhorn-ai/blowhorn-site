@@ -93,9 +93,52 @@ file to the post. Three things are worth knowing when such a post fails:
   [Messages and exit codes](/docs/reference/messages/) for the sentence each
   refusal prints.
 
+To post a file with no link, upload it to your Google Drive first and name the
+asset it returns:
+
+```bash
+blowhorn media upload ~/Pictures/launch-day.jpg
+blowhorn content save --payload '{"Platform":"LinkedIn","Profile":"your-profile","Message Text":"Launch day.","mediaAssetIds":["<asset id>"]}'
+```
+
+To use a file that is already in Google Drive, pick it instead of uploading it:
+
+```bash
+blowhorn media import
+```
+
+This opens Google's file picker in your browser and waits for you to choose
+(10 minutes by default; `--wait SECONDS` changes it, `--my-drive-only` leaves
+out shared drives, and `--no-browser` prints the picker address instead of
+opening it). It answers one ready asset id per file, to use in `mediaAssetIds`
+as above. If some files cannot be taken, they are listed under `failed` and the
+command still succeeds as long as one file imported.
+
+`blowhorn media quota` lists the file types, sizes and Google Drive connections an
+upload may use. Blowhorn sends the file exactly as you give it, so a photo or video
+keeps any location data it carries. See [`media`](/docs/reference/cli/media/).
+
+Blowhorn checks an item's files three times before they post, and keeps them until
+they do:
+
+- **When you save it.** `content save` refuses an item whose file is not ready,
+  has expired, was rejected, does not exist, is a type or size the platform does
+  not take, or is more files than one post takes. Nothing is saved, and the refusal
+  names the file and a code such as `media_asset_expired` (the codes are in
+  [the content queue reference](/docs/reference/content-queue/)).
+- **24 hours and 15 minutes before `Promote On`.** The background service checks
+  again. A file that has since expired or been removed fails that item alone: the
+  run record gets a failed `media check` line naming the activity and the code, and
+  the item stays in the queue. Each window is reported once.
+- **Retention.** The service extends the files of an item that has not posted yet
+  before they lapse, to a day past `Promote On` or as far as your organization
+  keeps a file, so a post scheduled months ahead still has its file. It reads each
+  file at most once an hour and extends it once, however many items name it.
+
+An item that has already posted is not checked again.
+
 In New order, a file you drop still needs its link pasted below the landing
-zone: Blowhorn posts media from a link, so a dropped file with no link is
-refused when you deploy.
+zone: a dropped file with no link is refused when you deploy.
 
 ## Related
 
