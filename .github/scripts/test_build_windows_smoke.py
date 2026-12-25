@@ -21,6 +21,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "build-windows"))
 import smoke  # noqa: E402
@@ -52,7 +53,7 @@ if me == "blowhorn.exe":
     sys.exit(0)
 engine = Path(sys.argv[0]).with_name("blowhorn.exe")
 text = os.environ.get("STAND_AXI") == "text"
-done = subprocess.run([str(engine), *args] + ([] if text else ["--json"]), capture_output=True, text=True)
+done = subprocess.run([sys.executable, str(engine), *args] + ([] if text else ["--json"]), capture_output=True, text=True)
 if done.returncode == 0:
     print("result:\n  ok: true")
     sys.exit(0)
@@ -79,7 +80,14 @@ class AxiRefusesWithCodeTest(unittest.TestCase):
         if crash:
             env["STAND_CRASH"] = "1"
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        real_run = smoke.subprocess.run
+
+        def run_stand_in(argv, *args, **kwargs):
+            if os.name == "nt" and argv and Path(argv[0]).parent == self.dir:
+                argv = [sys.executable, *argv]
+            return real_run(argv, *args, **kwargs)
+
+        with contextlib.redirect_stdout(out), mock.patch.object(smoke.subprocess, "run", side_effect=run_stand_in):
             ok = smoke.axi_refuses_with_code(self.dir / "blowhorn.exe", env, self.dir)
         return ok, out.getvalue().strip()
 

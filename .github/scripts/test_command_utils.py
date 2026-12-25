@@ -53,6 +53,40 @@ class CommandUtilsTest(unittest.TestCase):
                 self.assertEqual(posix_parts[0], str(pinned_hugo.SASS))
                 self.assertEqual(posix_parts[1], str(pinned_hugo.BIN))
 
+    def test_script_command_selects_interpreter_on_windows(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            py_script = root / "tool.sh"
+            py_script.write_text("#!/usr/bin/env python3\nprint('hi')\n", encoding="utf-8")
+            sh_script = root / "run.sh"
+            sh_script.write_text("#!/usr/bin/env bash\necho hi\n", encoding="utf-8")
+            with mock.patch("command_utils.os.name", "nt"), mock.patch(
+                "command_utils.resolve_command", return_value="bash.exe"
+            ):
+                self.assertEqual(command_utils.script_command(py_script)[0], command_utils.sys.executable)
+                self.assertEqual(command_utils.script_command(sh_script), ["bash.exe", str(sh_script)])
+            with mock.patch("command_utils.os.name", "posix"):
+                self.assertEqual(command_utils.script_command(str(py_script)), [str(py_script)])
+                self.assertEqual(command_utils.script_command(str(sh_script)), [str(sh_script)])
+
+    def test_write_python_stub_creates_cmd_wrapper_on_windows(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with mock.patch("command_utils.os.name", "nt"):
+                stub = command_utils.write_python_stub(root, "fake-gh", "#!/usr/bin/env python3\nprint('ok')\n")
+                self.assertEqual(stub, root / "fake-gh.cmd")
+                self.assertTrue((root / "fake-gh.py").is_file())
+                self.assertIn("fake-gh.py", stub.read_text(encoding="ascii"))
+                with mock.patch("command_utils.resolve_command", return_value=str(stub)):
+                    self.assertEqual(
+                        command_utils.command_argv("fake-gh", "api", "a?x=1&y=2"),
+                        [command_utils.sys.executable, str(root / "fake-gh.py"), "api", "a?x=1&y=2"],
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

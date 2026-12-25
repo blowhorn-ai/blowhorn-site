@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from command_utils import script_command
+
 HERE = Path(__file__).resolve().parent
 import sys
 
@@ -199,7 +201,7 @@ class StampCaskTest(unittest.TestCase):
             self.calls.append((list(args), cwd, env))
             if args[0].endswith("xtask.sh"):
                 import subprocess
-                result = subprocess.run(args, cwd=cwd, check=False)
+                result = subprocess.run(script_command(args[0]) + list(args[1:]), cwd=cwd, check=False)
                 if result.returncode != 0:
                     raise stamp_cask.StampError("bumper failed")
             return ""

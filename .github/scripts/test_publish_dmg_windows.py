@@ -22,6 +22,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from command_utils import write_python_stub
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "publish-dmg"))
 import windows  # noqa: E402
@@ -259,9 +261,7 @@ class FetchTest(unittest.TestCase):
         self.state.mkdir()
         bindir = self.root / "bin"
         bindir.mkdir()
-        stub = bindir / "gh"
-        stub.write_text(STUB_GH)
-        stub.chmod(stub.stat().st_mode | stat.S_IEXEC)
+        write_python_stub(bindir, "gh", STUB_GH)
         self.work = self.root / "work"
         self.work.mkdir()
         (self.state / "run.json").write_text(json.dumps(good_run()))

@@ -19,6 +19,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from command_utils import script_command
+
 SCRIPTS = Path(__file__).with_name("publish-npm")
 REPO_URL = "git+https://github.com/blowhorn-ai/blowhorn-site.git"
 
@@ -95,7 +97,7 @@ class PublishNpmTest(unittest.TestCase):
             tar.addfile(info, io.BytesIO(data))
 
     def run_script(self, name, **env):
-        return subprocess.run([str(SCRIPTS / name)], cwd=self.work, env={**self.env, **env},
+        return subprocess.run(script_command(SCRIPTS / name), cwd=self.work, env={**self.env, **env},
                               capture_output=True, text=True, timeout=60)
 
     def calls_of(self, tool):
@@ -173,7 +175,7 @@ class PublishNpmTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("blowhorn-axi-0.1.0.tgz: OK", result.stdout)
         self.assertIn("package/package.json", result.stdout)
-        self.assertIn(f"{digest}  blowhorn-axi-0.1.0.tgz", result.stdout)
+        self.assertRegex(result.stdout, rf"{digest} [ *]blowhorn-axi-0\.1\.0\.tgz")
         self.assertEqual(self.calls_of("npm"), ["npm view blowhorn-axi@0.1.0 version"])
 
     def test_a_sha256_mismatch_fails(self):

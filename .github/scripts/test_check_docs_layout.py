@@ -26,6 +26,7 @@ from unittest import mock
 from pathlib import Path
 
 import check_docs_layout as layout
+from command_utils import write_python_stub
 
 HEADER = '<header class="site-header"><div class="wrap" style="{wrap}">Blowhorn</div></header>'
 
@@ -202,6 +203,7 @@ class CheckDocsLayoutTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("CHROME_BIN", err)
 
+    @unittest.skipUnless(hasattr(os, "killpg"), "os.killpg is POSIX-only")
     def test_stop_chrome_signals_the_whole_process_group(self) -> None:
         # Helpers left writing into the profile raced the temporary
         # directory cleanup ("Directory not empty") in CI, so stopping
@@ -217,17 +219,35 @@ class CheckDocsLayoutTest(unittest.TestCase):
             [mock.call(4242, signal.SIGTERM), mock.call(4242, signal.SIGKILL)],
         )
 
+    def test_stop_chrome_terminates_without_killpg(self) -> None:
+        # On Windows (no os.killpg), stop_chrome must fall back to terminate()
+        # and escalate to kill() if terminate() times out.
+        proc = mock.Mock(pid=4242)
+        proc.poll.return_value = None
+        proc.wait.side_effect = [subprocess.TimeoutExpired("chrome", 20), 0]
+        real_hasattr = hasattr
+
+        def no_killpg(obj, name):
+            if obj is layout.os and name == "killpg":
+                return False
+            return real_hasattr(obj, name)
+
+        with mock.patch.object(layout, "hasattr", side_effect=no_killpg, create=True):
+            layout.stop_chrome(proc)
+        if hasattr(signal, "SIGKILL"):
+            proc.terminate.assert_called_once_with()
+            proc.kill.assert_called_once_with()
+        else:
+            self.assertEqual(proc.terminate.call_count, 2)
+
     def fake_chrome(self, mode: str, slow_steps: int = 0) -> str:
-        script = self.site / f"fake-chrome-{mode}"
-        script.write_text(
+        body = (
             FAKE_CHROME.replace("__MODE__", repr(mode))
             .replace("__SLOW_STEPS__", str(slow_steps))
             .replace("__PROGRESS__", repr(layout.PROGRESS_PATH))
-            .replace("__RESULT__", repr(layout.RESULT_PATH)),
-            encoding="utf-8",
+            .replace("__RESULT__", repr(layout.RESULT_PATH))
         )
-        script.chmod(0o755)
-        return str(script)
+        return str(write_python_stub(self.site, f"fake-chrome-{mode}", body))
 
     def test_chrome_frames_do_not_wait_on_a_display(self) -> None:
         # On a Mac with no active display, headless Chrome's
