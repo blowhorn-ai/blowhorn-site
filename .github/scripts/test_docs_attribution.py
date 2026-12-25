@@ -22,6 +22,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from command_utils import resolve_command
+
 ROOT = Path(__file__).resolve().parents[2]
 HARNESS = ROOT / ".github/scripts/docs_attribution_harness.js"
 DEFS = ROOT / "schemas/defs/docs-event.schema.json"
@@ -414,7 +416,7 @@ class PayloadSchemaTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp)
         wrapper = tmp / "wrapper.schema.json"
         wrapper.write_text(json.dumps({"$ref": f"{DEFS_ID}#/definitions/{event}"}), encoding="utf-8")
-        cmd = ["npx", "--yes", f"ajv-cli@{ajv_cli_version()}", "validate", "--strict=false",
+        cmd = [resolve_command("npx"), "--yes", f"ajv-cli@{ajv_cli_version()}", "validate", "--strict=false",
                "-s", str(wrapper), "-r", str(DEFS)]
         for i, payload in enumerate(files):
             path = tmp / f"{event}-{i}.json"

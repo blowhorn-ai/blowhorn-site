@@ -20,12 +20,16 @@ SASS = ROOT / "tools" / "sass"
 
 def hugo_binary():
     """The pinned hugo, else a system one, else None."""
-    pinned = BIN / "hugo"
-    return str(pinned) if pinned.is_file() else shutil.which("hugo")
+    return shutil.which("hugo", path=str(BIN)) or shutil.which("hugo")
 
 
 def run_hugo(args):
     """Run hugo with args and PATH as `npm run _hugo` sets it, capturing text output."""
     env = dict(os.environ)
-    env["PATH"] = os.pathsep.join(filter(None, (str(SASS), str(BIN), env.get("PATH"))))
+    if os.name == "nt":
+        # tools/sass/sass is an extensionless POSIX shell wrapper; Windows needs node_modules/.bin/sass.cmd.
+        prefix = (str(BIN),)
+    else:
+        prefix = (str(SASS), str(BIN))
+    env["PATH"] = os.pathsep.join(filter(None, (*prefix, env.get("PATH"))))
     return subprocess.run([hugo_binary(), *args], capture_output=True, text=True, check=False, env=env)

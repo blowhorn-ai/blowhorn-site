@@ -16,6 +16,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from command_utils import resolve_command
+
 ROOT = Path(__file__).resolve().parents[2]
 REFS = ["-r", str(ROOT / "schemas/defs/cast-page.schema.json")]
 AJV_VERSION_RE = re.compile(r"^AJV_CLI_VERSION\s*\??=\s*(\S+)\s*$")
@@ -34,7 +36,7 @@ def ajv_cli_version():
 
 def ajv(schema, data_path):
     cmd = [
-        "npx",
+        resolve_command("npx"),
         "--yes",
         f"ajv-cli@{ajv_cli_version()}",
         "validate",
