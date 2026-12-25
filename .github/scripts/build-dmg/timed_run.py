@@ -288,7 +288,10 @@ def resolve_program(cmd: list[str]) -> list[str]:
     if os.name != "nt" or not cmd:
         return cmd
     found = shutil.which(cmd[0])
-    return [found, *cmd[1:]] if found else cmd
+    target = found or cmd[0]
+    if target.lower().endswith(".sh"):
+        return [shutil.which("bash") or "bash", target, *cmd[1:]]
+    return [target, *cmd[1:]]
 
 
 def kill_tree(proc: subprocess.Popen) -> None:

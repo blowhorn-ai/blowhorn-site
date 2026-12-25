@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -126,6 +127,7 @@ esac
 """
 
 
+@unittest.skipUnless(shutil.which("jq"), "release.sh requires jq")
 class ReleaseShTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

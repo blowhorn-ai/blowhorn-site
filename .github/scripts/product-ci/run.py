@@ -45,6 +45,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "encrypted-log"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from command_utils import command_argv  # noqa: E402
 import encrypted_log  # noqa: E402
 
 ANSI =re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
@@ -374,7 +376,8 @@ def run_steps(steps: list[Step], product: Path, log: Path, out=sys.stdout, *,
             sink.flush()
             before = sink.tell()
             try:
-                status = subprocess.run(step.argv, cwd=product / step.cwd, env=env, stdin=subprocess.DEVNULL,
+                argv = command_argv(step.argv[0], *step.argv[1:], path=env.get("PATH"))
+                status = subprocess.run(argv, cwd=product / step.cwd, env=env, stdin=subprocess.DEVNULL,
                                         stdout=sink, stderr=subprocess.STDOUT, timeout=step.timeout_s).returncode
                 verdict = "ok" if status == 0 else f"failed (exit {status})"
             except subprocess.TimeoutExpired:

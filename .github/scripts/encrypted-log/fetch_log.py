@@ -31,6 +31,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from command_utils import command_argv  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from encrypted_log import KINDS, Kind  # noqa: E402
 
@@ -77,7 +80,7 @@ def fetch(kind: Kind, name: str, run: str, key: Path, *, attempt: str = "", repo
         download = out_dir / "download"
         pattern = f"{kind.prefix}-{name}-log-attempt{attempt or '*'}"
         try:
-            done = subprocess.run(("gh", "run", "download", run, "-R", repo, "-p", pattern, "-D", str(download)),
+            done = subprocess.run(command_argv("gh", "run", "download", run, "-R", repo, "-p", pattern, "-D", str(download)),
                                   stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                   timeout=DOWNLOAD_TIMEOUT_S)
         except subprocess.TimeoutExpired:
@@ -98,7 +101,7 @@ def fetch(kind: Kind, name: str, run: str, key: Path, *, attempt: str = "", repo
             raise Failed(f"The artifact holds no {kind.ciphertext(name)}.")
         plaintext = out_dir / f"{kind.prefix}-{name}-run{run}-attempt{latest}.log"
         try:
-            done = subprocess.run(("age", "--decrypt", "--identity", str(key), "--output", str(plaintext),
+            done = subprocess.run(command_argv("age", "--decrypt", "--identity", str(key), "--output", str(plaintext),
                                    str(ciphertext)), stdin=subprocess.DEVNULL, capture_output=True, text=True,
                                   timeout=DECRYPT_TIMEOUT_S)
         except subprocess.TimeoutExpired:
