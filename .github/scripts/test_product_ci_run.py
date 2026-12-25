@@ -14,11 +14,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-
-from command_utils import write_python_stub
 from unittest import mock
 
 import yaml
+
+from command_utils import write_python_stub
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
