@@ -146,12 +146,12 @@ export function d1Db(db) {
         .bind(at, id)
         .run();
     },
-    async recordSupportForwardFailure(id, status, nextAt) {
+    async recordSupportForwardFailure(id, status, nextAt, countFailure = true) {
       await db
         .prepare(
-          'UPDATE support_messages SET forward_attempts = forward_attempts + 1, forward_last_status = ?1, next_forward_at = ?2 WHERE id = ?3 AND forwarded_at IS NULL',
+          'UPDATE support_messages SET forward_attempts = forward_attempts + ?4, forward_last_status = ?1, next_forward_at = ?2 WHERE id = ?3 AND forwarded_at IS NULL',
         )
-        .bind(status, nextAt, id)
+        .bind(status, nextAt, id, countFailure ? 1 : 0)
         .run();
     },
     async listSupportRetries({ now, createdBefore, maxAttempts, limit }) {
@@ -448,7 +448,7 @@ export function supportCaseBody(row) {
 }
 
 // Returns { attempted, ok, status }. status is the HTTP status, or 0 when
-// the call threw (network error, timeout).
+// the call threw (network error, timeout). A 429 also carries its Retry-After header.
 async function forwardSupport(forward, row) {
   if (!forward || !forward.url || !forward.clientKey) return { attempted: false, ok: false, status: 0 };
   try {
@@ -466,7 +466,10 @@ async function forwardSupport(forward, row) {
     // 201 created the case; 200 is the identical-payload replay. Both mean
     // the case durably exists. A 409 (same caseId, different payload) or
     // any other status leaves the row unforwarded.
-    return { attempted: true, ok: res.status === 201 || res.status === 200, status: res.status };
+    return {
+      attempted: true, ok: res.status === 201 || res.status === 200, status: res.status,
+      ...(res.status === 429 ? { retryAfter: res.headers.get('retry-after') } : {}),
+    };
   } catch {
     return { attempted: true, ok: false, status: 0 };
   }
@@ -492,13 +495,54 @@ export function supportRetryDelayMs(attempts) {
   return Math.min(SUPPORT_RETRY_BASE_MS * 2 ** (n - 1), SUPPORT_RETRY_MAX_DELAY_MS);
 }
 
-async function recordFailure(db, row, status, nowMs) {
+// Support accepts delay-seconds and the three HTTP-date formats. Avoid the
+// general Date.parse fallback here: ISO timestamps and local times aren't HTTP dates.
+function parseSupportRetryAfter(value, nowMs) {
+  const text = value?.trim() ?? '';
+  if (/^\d+$/.test(text)) return Number(text);
+  const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const days = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+  const imf = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat), (\d{2}) ([A-Z][a-z]{2}) (\d{4}) (\d{2}):(\d{2}):(\d{2}) GMT$/.exec(text);
+  const rfc850 = /^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday), (\d{2})-([A-Z][a-z]{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2}) GMT$/.exec(text);
+  const asctime = /^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) ([A-Z][a-z]{2}) ( \d|\d{2}) (\d{2}):(\d{2}):(\d{2}) (\d{4})$/.exec(text);
+  const parts = imf ?? rfc850 ?? (asctime && [null, asctime[1], asctime[3], asctime[2], asctime[7], ...asctime.slice(4, 7)]);
+  if (!parts) return null;
+  const [, weekday, day, month, year, hour, minute, second] = parts;
+  const monthIndex = months.indexOf(month);
+  if (monthIndex < 0 || +hour > 23 || +minute > 59 || +second > 60) return null;
+  const date = new Date(0);
+  let fullYear = Number(year);
+  if (rfc850) {
+    const horizon = new Date(nowMs);
+    horizon.setUTCFullYear(horizon.getUTCFullYear() + 50);
+    fullYear += Math.floor(horizon.getUTCFullYear() / 100) * 100;
+    date.setUTCFullYear(fullYear, monthIndex, +day);
+    date.setUTCHours(+hour, +minute, Math.min(+second, 59));
+    if (date > horizon) fullYear -= 100;
+  }
+  date.setUTCFullYear(fullYear, monthIndex, +day);
+  date.setUTCHours(+hour, +minute, Math.min(+second, 59));
+  if (date.getUTCMonth() !== monthIndex || date.getUTCDate() !== +day || days[date.getUTCDay()] !== weekday.slice(0, 3)) return null;
+  const duration = +date + (+second === 60 ? 1000 : 0) - nowMs;
+  return Math.max(0, Math.ceil(duration / 1000));
+}
+
+async function recordFailure(db, row, result, nowMs) {
+  const { status, retryAfter } = result;
+  if (status === 429) {
+    const seconds = parseSupportRetryAfter(retryAfter, nowMs);
+    const until = nowMs + (seconds === null ? SUPPORT_RETRY_BASE_MS : seconds * 1000);
+    // D1 compares fixed-width ISO strings. Invalid or out-of-range dates use the normal cron interval.
+    const nextAt = Number.isFinite(until) && until < Date.UTC(10000, 0, 1) ? until : nowMs + SUPPORT_RETRY_BASE_MS;
+    await db.recordSupportForwardFailure(row.id, status, new Date(nextAt).toISOString(), false);
+    return;
+  }
   const attempts = (row.forward_attempts || 0) + 1;
   await db.recordSupportForwardFailure(row.id, status, new Date(nowMs + supportRetryDelayMs(attempts)).toISOString());
 }
 
-export async function retryUnforwardedSupport(db, forward, nowMs) {
-  const summary = { selected: 0, forwarded: 0, failed: 0 };
+export async function retryUnforwardedSupport(db, forward, nowMs, clock = () => nowMs) {
+  const summary = { selected: 0, forwarded: 0, failed: 0, deferred: 0 };
   if (!forward || !forward.url || !forward.clientKey) return summary;
   const rows = await db.listSupportRetries({
     now: new Date(nowMs).toISOString(),
@@ -508,19 +552,23 @@ export async function retryUnforwardedSupport(db, forward, nowMs) {
   });
   summary.selected = rows.length;
   for (const row of rows) {
+    let rateLimited = false;
     try {
       const result = await forwardSupport(forward, row);
+      rateLimited = result.status === 429;
       if (result.ok) {
         await db.markSupportForwarded(row.id, new Date(nowMs).toISOString());
         summary.forwarded += 1;
       } else {
-        await recordFailure(db, row, result.status, nowMs);
-        summary.failed += 1;
+        await recordFailure(db, row, result, rateLimited ? clock() : nowMs);
+        if (rateLimited) summary.deferred += 1;
+        else summary.failed += 1;
       }
     } catch {
       // A D1 write failed; the next run picks the row up again.
       summary.failed += 1;
     }
+    if (rateLimited) break;
   }
   return summary;
 }
@@ -880,7 +928,7 @@ export function createHandler(db, options = {}) {
       if (forwarded.attempted && supportId !== null) {
         try {
           if (forwarded.ok) await db.markSupportForwarded(supportId);
-          else await recordFailure(db, { id: supportId, forward_attempts: 0 }, forwarded.status, Date.now());
+          else await recordFailure(db, { id: supportId, forward_attempts: 0 }, forwarded, Date.now());
         } catch {
           // The row stands either way; only the replay bookkeeping is lost.
         }
@@ -965,7 +1013,7 @@ export function createScheduledHandler(db, clock = () => Date.now(), options = {
     // The retry runs even when pruning failed, and a retry failure never
     // hides a prune failure.
     try {
-      await retryUnforwardedSupport(db, forward, timestamp);
+      await retryUnforwardedSupport(db, forward, timestamp, clock);
     } catch (err) {
       console.error('support retry failed', err && err.message);
     }

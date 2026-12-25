@@ -92,10 +92,10 @@ function fakeDb() {
       const row = this.supportRows.find((r) => r.id === id);
       if (row) row.forwarded_at = '2026-11-20T00:00:00.000Z';
     },
-    async recordSupportForwardFailure(id, status, nextAt) {
+    async recordSupportForwardFailure(id, status, nextAt, countFailure = true) {
       const row = this.supportRows.find((r) => r.id === id);
       if (row) {
-        row.forward_attempts = (row.forward_attempts || 0) + 1;
+        if (countFailure) row.forward_attempts = (row.forward_attempts || 0) + 1;
         row.forward_last_status = status;
         row.next_forward_at = nextAt;
       }
@@ -1297,7 +1297,7 @@ function getRow(sqlite, id) {
   return { ...sqlite.prepare('SELECT * FROM support_messages WHERE id = ?').get(id) };
 }
 
-function recordingForward(statusFor = () => 201) {
+function recordingForward(statusFor = () => 201, headers = {}) {
   const calls = [];
   return {
     calls,
@@ -1308,7 +1308,7 @@ function recordingForward(statusFor = () => 201) {
       calls.push({ url, headers: init.headers, rawBody: init.body, body });
       const status = statusFor(body, calls.length);
       if (status instanceof Error) throw status;
-      return { ok: status >= 200 && status < 300, status };
+      return new Response(null, { status, headers });
     },
   };
 }
@@ -1406,7 +1406,7 @@ test('a lost response after Cloud accepts a keyed submission is retried with the
     assert.deepEqual(replay, first);
     assert.equal(forward.calls.length, 1);
     const retry = await retryUnforwardedSupport(db, forward, Date.parse(stored.next_forward_at) + 1);
-    assert.deepEqual(retry, { selected: 1, forwarded: 1, failed: 0 });
+    assert.deepEqual(retry, { selected: 1, forwarded: 1, failed: 0, deferred: 0 });
     assert.equal(forward.calls[1].rawBody, forward.calls[0].rawBody);
     assert.equal(forward.calls[1].headers['x-support-creation-proof'], forward.calls[0].headers['x-support-creation-proof']);
     assert.equal(sqlite.prepare('SELECT count(*) AS count FROM support_messages').get().count, 1);
@@ -1539,7 +1539,7 @@ test('pre-contract rows without a case number or proof are never sent or modifie
   const before = [getRow(sqlite, noCase), getRow(sqlite, noProof)];
   const forward = recordingForward();
   const summary = await retryUnforwardedSupport(db, forward, NOW);
-  assert.deepEqual(summary, { selected: 0, forwarded: 0, failed: 0 });
+  assert.deepEqual(summary, { selected: 0, forwarded: 0, failed: 0, deferred: 0 });
   assert.equal(forward.calls.length, 0);
   assert.deepEqual([getRow(sqlite, noCase), getRow(sqlite, noProof)], before);
   sqlite.close();
@@ -1565,7 +1565,7 @@ test('forwarded_at is set only on 201 or 200; failures back off and count attemp
   const statuses = { 1: 201, 2: 200, 3: 500 };
   const forward = recordingForward((body, n) => statuses[n] ?? new TypeError('network down'));
   const summary = await retryUnforwardedSupport(db, forward, NOW);
-  assert.deepEqual(summary, { selected: 4, forwarded: 2, failed: 2 });
+  assert.deepEqual(summary, { selected: 4, forwarded: 2, failed: 2, deferred: 0 });
   assert.equal(getRow(sqlite, created).forwarded_at, new Date(NOW).toISOString());
   assert.equal(getRow(sqlite, replayed).forwarded_at, new Date(NOW).toISOString());
   const err = getRow(sqlite, serverError);
@@ -1578,6 +1578,63 @@ test('forwarded_at is set only on 201 or 200; failures back off and count attemp
   assert.equal(threw.forward_attempts, 1);
   assert.equal(threw.forward_last_status, 0, 'a thrown fetch records status 0');
   sqlite.close();
+});
+
+test('the first forward keeps a rate-limited case pending without counting a failure', async () => {
+  const { sqlite, db } = sqliteD1();
+  try {
+    const after = new Date(Math.ceil(Date.now() / 1000) * 1000 + 60 * 60 * 1000);
+    const forward = recordingForward(() => 429, { 'retry-after': after.toUTCString() });
+    const response = await createHandler(db, { forward })(post('/api/support', supportBody()));
+    assert.equal(response.status, 200);
+    const row = sqlite.prepare('SELECT * FROM support_messages').get();
+    assert.equal(row.forwarded_at, null);
+    assert.equal(row.forward_attempts, 0);
+    assert.equal(row.forward_last_status, 429);
+    // Whole-second rounding never makes the worker retry before the HTTP date.
+    assert.ok(Date.parse(row.next_forward_at) >= +after && Date.parse(row.next_forward_at) < +after + 1000);
+    assert.equal(forward.calls.length, 1);
+  } finally { sqlite.close(); }
+});
+
+test('a 429 defers the affected case without consuming a retry and stops that batch', async () => {
+  const cases = [
+    ['1800', 1_800_000],
+    ['Wed, 25 Nov 2026 03:30:02 GMT', 1_800_000],
+    ['Wednesday, 25-Nov-26 03:30:02 GMT', 1_800_000],
+    ['Wed Nov 25 03:30:02 2026', 1_800_000],
+    ['Tue Dec  1 03:00:02 2026', 6 * 24 * 60 * 60 * 1000],
+    [null, SUPPORT_RETRY_BASE_MS],
+    ['later', SUPPORT_RETRY_BASE_MS],
+    ['2026-11-25T03:30:02.000Z', SUPPORT_RETRY_BASE_MS],
+    ['Tue, 31 Nov 2026 03:30:02 GMT', SUPPORT_RETRY_BASE_MS],
+    ['9'.repeat(400), SUPPORT_RETRY_BASE_MS],
+  ];
+  for (const [header, waitMs] of cases) {
+    const { sqlite, db } = sqliteD1();
+    try {
+      const id = insertRow(sqlite, { forward_attempts: SUPPORT_RETRY_MAX_ATTEMPTS - 1 });
+      const next = insertRow(sqlite);
+      const nextBefore = getRow(sqlite, next);
+      const answeredAt = NOW + 2000;
+      const forward = recordingForward(() => 429, header === null ? {} : { 'retry-after': header });
+      const summary = await retryUnforwardedSupport(db, forward, NOW, () => answeredAt);
+      assert.deepEqual(summary, { selected: 2, forwarded: 0, failed: 0, deferred: 1 });
+      assert.equal(forward.calls.length, 1);
+      assert.deepEqual(getRow(sqlite, next), nextBefore);
+      const deferred = getRow(sqlite, id);
+      assert.equal(deferred.forward_attempts, SUPPORT_RETRY_MAX_ATTEMPTS - 1);
+      assert.equal(deferred.forward_last_status, 429);
+      assert.equal(deferred.next_forward_at, new Date(answeredAt + waitMs).toISOString());
+      const early = recordingForward();
+      await retryUnforwardedSupport(db, early, answeredAt + waitMs - 1);
+      assert.deepEqual(early.calls.map((call) => call.body.caseId), [nextBefore.case_number]);
+      const due = recordingForward();
+      await retryUnforwardedSupport(db, due, answeredAt + waitMs);
+      assert.deepEqual(due.calls.map((call) => call.body.caseId), [deferred.case_number]);
+      assert.ok(getRow(sqlite, id).forwarded_at);
+    } finally { sqlite.close(); }
+  }
 });
 
 test('a row is not retried before its backoff elapses, then is retried once due', async () => {
