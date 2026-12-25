@@ -6,6 +6,10 @@ import sys
 from pathlib import Path
 
 
+def _is_windows() -> bool:
+    return os.name == "nt"
+
+
 def resolve_command(name: str, *, path: str | None = None) -> str:
     """Resolve *name* via shutil.which so Windows .cmd/.bat wrappers work with subprocess.run."""
     return shutil.which(name, path=path) or name
@@ -20,7 +24,7 @@ def command_argv(name: str, *args: str, path: str | None = None) -> list[str]:
     sys.executable on the .py file directly so arguments pass verbatim.
     """
     resolved = resolve_command(name, path=path)
-    if os.name == "nt" and resolved.lower().endswith(".cmd"):
+    if _is_windows() and resolved.lower().endswith(".cmd"):
         sibling_py = Path(resolved).with_suffix(".py")
         if sibling_py.is_file():
             return [sys.executable, str(sibling_py), *args]
@@ -34,7 +38,7 @@ def script_command(path: str | Path) -> list[str]:
     On Windows, inspects the shebang line and prepends sys.executable for
     Python scripts or bash for shell scripts.
     """
-    if os.name != "nt":
+    if not _is_windows():
         return [str(path)]
     script = Path(path)
     try:
@@ -61,7 +65,7 @@ def write_python_stub(directory: Path, name: str, body: str) -> Path:
     On Windows, writes *directory / f"{name}.py"* plus a *directory / f"{name}.cmd"*
     wrapper so the stub can be invoked both by direct path and via PATH lookup.
     """
-    if os.name != "nt":
+    if not _is_windows():
         stub = directory / name
         stub.write_text(body, encoding="utf-8")
         stub.chmod(0o755)

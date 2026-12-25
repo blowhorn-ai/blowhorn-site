@@ -62,12 +62,12 @@ class CommandUtilsTest(unittest.TestCase):
             py_script.write_text("#!/usr/bin/env python3\nprint('hi')\n", encoding="utf-8")
             sh_script = root / "run.sh"
             sh_script.write_text("#!/usr/bin/env bash\necho hi\n", encoding="utf-8")
-            with mock.patch("command_utils.os.name", "nt"), mock.patch(
+            with mock.patch("command_utils._is_windows", return_value=True), mock.patch(
                 "command_utils.resolve_command", return_value="bash.exe"
             ):
                 self.assertEqual(command_utils.script_command(py_script)[0], command_utils.sys.executable)
                 self.assertEqual(command_utils.script_command(sh_script), ["bash.exe", str(sh_script)])
-            with mock.patch("command_utils.os.name", "posix"):
+            with mock.patch("command_utils._is_windows", return_value=False):
                 self.assertEqual(command_utils.script_command(str(py_script)), [str(py_script)])
                 self.assertEqual(command_utils.script_command(str(sh_script)), [str(sh_script)])
 
@@ -76,7 +76,7 @@ class CommandUtilsTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            with mock.patch("command_utils.os.name", "nt"):
+            with mock.patch("command_utils._is_windows", return_value=True):
                 stub = command_utils.write_python_stub(root, "fake-gh", "#!/usr/bin/env python3\nprint('ok')\n")
                 self.assertEqual(stub, root / "fake-gh.cmd")
                 self.assertTrue((root / "fake-gh.py").is_file())
