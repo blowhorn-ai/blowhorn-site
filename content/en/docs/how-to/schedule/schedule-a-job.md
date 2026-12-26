@@ -121,6 +121,9 @@ blowhorn schedule trigger-now 4
 blowhorn schedule trigger-now 4 --ignore-risk
 ```
 
+If the background service is in the middle of a pass, `trigger-now` waits for
+the pass to end and then runs your activity, so a press is never lost to it.
+
 `trigger-now` names a Risk Profile hold, including while the profile is warming
 up, and does not run until you confirm or pass `--ignore-risk`. A limit the
 platform publishes still applies.
@@ -151,6 +154,48 @@ it again, and a payload that sets `Status` itself decides the status instead.
 ```bash
 blowhorn schedule save --activity 4 --payload '{"Run At": "2026-10-20 09:00:00"}'
 ```
+
+## Start an activity now
+
+To run an activity at once instead of waiting for a pass, start it:
+
+```bash
+blowhorn schedule start post --profile work --platform linkedin
+```
+
+The command names the activity (`post`, `connect`, `follow`, and the rest of
+[what a job can run](#what-a-job-can-run)) and takes the rest of the row as a
+`--payload`, as `schedule save` does. It saves the activity so it shows in your
+history like any other, then starts it right away. With the background service
+running, the service starts it and the command answers as soon as the job is
+running; the job's outcome is recorded when it ends. Without the service, the
+command runs the activity itself and ends when it does.
+
+If this computer already runs an activity for the same platform and profile,
+or as many activities as its limit allows, the start waits in line: the answer
+says its place, and the activity starts the moment that one ends. A start for
+another platform or profile does not wait for it, and a scheduled activity for
+the same platform and profile waits for the start's job and runs on the next
+scheduler pass. A pause (this computer, all computers or the activity), a stop,
+quiet hours or a Risk Profile hold refuses the start with its reason, as it
+would a scheduled run, and a start has no override. A start also needs a recent
+scheduler pass on this computer: right after the service starts, wait a minute
+and try again if it says the run history is not warm yet.
+
+In the app, **Now** in New order (for an action such as Follow) and **Do it now**
+in an activity's details start the activity this way. A line for it appears
+at once, reading **Starting** with the computer's name. It changes to **Next in
+line** with its place and the reason it waits when the computer is busy, then to
+**Running**, and ends as **Done**, **Didn't finish** or **Didn't start** (with the
+reason). The line follows the background service, so it changes the moment the
+service does, and **Dismiss** removes a line that has ended. A start that had to
+wait also sends a system notification when it begins or is held; a start that
+began at once does not. **Do it anyway**, for an activity held by a pause or
+a Risk Profile hold, still runs through the pass, because a start has no override.
+
+`--dry-run` checks that the activity can be saved and says what a start would
+do, and saves and runs nothing. It does not tell you whether a pause or limit
+would hold the start; a real start does.
 
 ## What a job can run
 

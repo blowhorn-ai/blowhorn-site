@@ -210,12 +210,16 @@ is the one the command and the service read, and the other way round.
   `linkedin` or `reddit`) and capturing a Slack sign-in (`--platform slack`):
   they open Chrome through the extension, so they wait on the Chrome extension
   below. Capture a Slack sign-in on macOS; the Windows app then uses it.
-- Posting to X, LinkedIn, Reddit, Hacker News and Bluesky. A command the
-  Windows engine does not answer says so plainly, points you to
-  `blowhorn --help` for the ones it does, and changes nothing.
+- Posting has run on Windows only against local stand-ins, never a real
+  account: `blowhorn post` and `blowhorn post --dry-run` answer, but nobody has
+  yet sent a real post, or a dry run that signs in, from a Windows computer.
+  Try a dry run first and tell us what you see. A command the Windows engine
+  does not answer says so plainly, points you to `blowhorn --help` for the ones
+  it does, and changes nothing.
 - The background service that runs your schedule when you sign in to Windows:
   the app sets it up the first time it starts and it runs a pass, but the only
-  scheduled command a Windows computer can run so far is `report`. A schedule
+  scheduled commands a Windows computer can run so far are `report` and
+  `post`. A schedule
   row for any other command is left for another computer to run, and
   `blowhorn schedule why` says so. Nobody has yet watched it start at a real
   sign-in.
@@ -233,7 +237,11 @@ is the one the command and the service read, and the other way round.
   page in the profiles you chose (`blowhorn chrome extension-enable`). They are
   tested on a throwaway Chrome, not yet on your own signed-in Chrome. On
   Windows the app registers the Chrome native host itself when setup reaches
-  Getting ready, so setup no longer needs `blowhorn setup`. If a step stops,
+  Getting ready, so setup no longer needs `blowhorn setup`. The wizard's
+  install-in-every-profile step (`chrome extension-install --all-profiles`,
+  and `--external` for the ask-in-each-profile route) writes your own user's
+  Chrome registry entries there; it has not yet been run against a real
+  Windows Chrome. If a step stops,
   **Copy details for support** copies the command that failed, the Blowhorn
   version, the exit code and the reason; it leaves out tokens, email addresses
   and your user folder's name.
@@ -246,12 +254,9 @@ is the one the command and the service read, and the other way round.
 - From the app on Windows, these are not available yet:
 
   - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
-  - installing the extension in every Chrome profile
-    (`chrome extension-install --all-profiles`)
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
   - collecting analytics
-  - a dry run of a post (`blowhorn post --dry-run`)
 - Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
   Chrome window, is a Mac feature that no Windows preview adds. Settings on
   Windows does not offer it, and `blowhorn chrome spaces-setup` answers
@@ -355,8 +360,11 @@ point, quits, runs the installer silently and reopens Blowhorn. If the new
 version does not report that it started within 90 seconds, or the installer
 fails, the previous version's installer runs and reopens that version. Either
 way a failure is shown in the update window when Blowhorn opens, saying whether
-your previous version was restored. Blowhorn then deletes both downloaded
-installers. Your data stays in your Blowhorn account.
+your previous version was restored. That time Blowhorn shows only that window
+and does not also ask you to update: **Retry** there starts the update again,
+and the prompt at launch returns the next time you open Blowhorn. Blowhorn
+then deletes both downloaded installers. Your data stays in your Blowhorn
+account.
 
 Before it quits, Blowhorn waits up to 20 seconds for the update helper to
 report that it started. If it does not, Blowhorn stays open, starts its

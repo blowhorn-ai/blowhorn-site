@@ -209,7 +209,7 @@ What each public command needs:
 | `invite` | >=142, branded | >=3.0.30 | yes | yes | yes | - | rust | no | write | yes | yes |
 | `org members` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `platforms capabilities` | - | - | - | - | - | - | rust | yes | ro | - | yes |
-| `post` | >=142, branded | >=3.0.30 | yes | yes | yes | yes | rust | no | write | yes | yes |
+| `post` | >=142, branded | >=3.0.30 | yes | yes | yes | yes | rust | yes | write | yes | yes |
 | `profile accounts` | - | - | - | yes | yes | - | rust | yes | destructive | - | yes |
 | `profile auth` | >=142, branded | >=3.0.30 | yes | yes | yes | yes | rust | yes | destructive | - | yes |
 | `profile create` | - | - | - | yes | yes | - | rust | yes | write | - | yes |
@@ -269,7 +269,7 @@ What each public command needs:
 | `store` | - | - | - | - | yes | - | rust | yes | ro | - | yes |
 | `unfollow` | - | - | - | yes | yes | yes | rust | no | destructive | - | - |
 | `uninstall` | - | - | yes | yes | yes | - | rust | no | hidden | - | yes |
-| `upgrade` | - | - | - | - | - | - | rust | yes | destructive | - | yes |
+| `upgrade` | - | - | - | - | - | - | rust | no | destructive | - | yes |
 | `watch` | >=142, branded | >=3.0.30 | - | yes | yes | yes | rust | no | write | yes | yes |
 | `withdraw` | >=142, branded | >=3.0.30 | yes | yes | yes | - | rust | no | destructive | yes | yes |
 

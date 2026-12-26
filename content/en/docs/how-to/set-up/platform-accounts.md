@@ -116,6 +116,9 @@ blowhorn chrome discover                              # records the sign-in as a
 ```
 
 Each keeps a persistent Chrome session. Refresh it with `profile auth`.
+An account discovery recorded before any credential was stored for it is
+still an account `profile auth` signs in to, and discovering again keeps
+that same account rather than recording a new one each time.
 Under the default extension launch mode this is a sign-in by hand: a session
 that is already signed in is confirmed as it stands; otherwise the sign-in
 page opens, nothing is typed, and you finish signing in.
@@ -222,6 +225,36 @@ The check reports the login the token signs in as and its scopes. A
 classic token needs `user:follow` to follow and `repo` to react; a
 fine-grained token needs read and write on Followers to follow, and on
 Issues (and Pull requests for PR targets) to react.
+
+### Which access each GitHub figure needs
+
+Blowhorn collects GitHub figures for a profile in three groups. Blowhorn is
+adding most of them; until each one ships, it reads only the follower and
+following counts.
+
+- **Counts for a person or a public repository.** Followers, following,
+  public repositories, contributions per day, sponsors, a repository's stars,
+  forks, watchers, open issues and pull requests, commits, contributors,
+  community health, release downloads, and reactions on Blowhorn's comments.
+  Any token reads these for public repositories. A classic token needs no
+  scope for them.
+- **Traffic on a repository you can push to.** Views, clones, unique
+  visitors, top referrers and popular pages. GitHub shows these only to
+  someone with push access to the repository, and keeps them for 14 days, so
+  Blowhorn collects them every day. A classic token needs `public_repo`; a
+  fine-grained token needs Administration read on the repository.
+- **Who starred or watches a repository.** GitHub shows those names only to
+  admins, so Blowhorn reads the counts instead.
+
+Private repositories stay behind `--private-repos`, which asks for the `repo`
+scope, as they do today.
+
+Some organizations do not approve the Blowhorn GitHub app. Blowhorn reads
+their repositories with your app connection first, then, where GitHub refuses
+the app, with a personal access token you store as the profile's GitHub
+credential. The setup names, for each organization, which token reads it.
+Each reading records which token read it. Blowhorn stores a pasted token as
+`GH_TOKEN` today; a separate key for it is planned.
 
 ## Hacker News
 
@@ -419,8 +452,8 @@ command or the next run can try the deletion again. Blowhorn never forgets
 the consent first and leaves readings behind. None of the consent, refresh or
 revocation path has been live-checked against Google.
 
-The daily deletion of YouTube figures older than 30 days is separate,
-and runs across the organization; see
+The daily check that deletes YouTube figures no longer allowed to be kept is
+separate, and runs across the organization; see
 [How long YouTube figures are kept](/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept).
 
 ## Instagram

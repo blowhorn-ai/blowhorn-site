@@ -68,6 +68,8 @@ From top to bottom, the popover shows:
 - **Three stats:** items that need you, runs in the last seven days, and the
   success share for that week. A dash means no runs or no reading.
 - **New order**, or **New activity** when the Voice in Settings, Language and voice, is Plain. The + button, File > New, the form title and the setup steps all use the same word.
+  Under it, a dashed box reads "or drop a link, image or video here" and takes
+  a drop (see [Drop a link, image or video](#drop-a-link-image-or-video)).
 - **NEXT UP:** the next three due items. **open ›** opens one in Activity, and
   **N more ›** opens the rest in Activity.
 - **RECENTLY DONE:** the three newest posts from the last seven days. **↗**
@@ -102,8 +104,41 @@ Drop something on the popover to start from it:
   platform are offered.
 - **Any other link,** such as a Hacker News item, starts a new order from the
   page's title and summary.
-- **An image or video** starts a new order.
+- **An image or video** starts a new order with the file already in its drop
+  area, as if you had dropped it there. The file uploads to your Google Drive
+  and posts as itself, with no link; see the **Landing zone** step under
+  [New order](#new-order).
 - **Anything else** is refused with "Links, images or video only".
+
+The dashed box under **New order** is the drop target: while you drag something
+over the window it turns teal and reads "Stand by to receive", and a file it
+refuses turns the line and words orange. The box keeps its height in every
+state. Its picture, a file sliding toward a pointer with a plus badge, plays
+once each time the window opens and once each time the pointer passes over the
+box. It never loops, and it stays still when macOS or Windows is set to reduce
+motion.
+
+**The window stays up while you drag.** Pressing a file or a picture in another
+app, such as Finder, File Explorer or a browser, normally moves focus there and
+closes the popover. If the mouse button is held when the popover loses focus, Blowhorn
+keeps the window up until you let go: released over the window it stays, and
+released anywhere else it closes. A plain click elsewhere still closes it, once
+you release the button. Blowhorn's own engine reads the button, which asks for no
+permission. If it cannot, the window closes as soon as it loses focus, and the
+log says why.
+
+**On a Mac, a picture on a web page drags like a file.** Opening the popover
+leaves the app you were in at the front, so a picture or a link pressed in Google
+Chrome drags straight onto the box. Blowhorn reads the picture from the drag
+itself, and the new order opens with it in its drop area.
+
+**The window is as tall as what it shows.** It has no fixed height: it grows
+with its content, and scrolls only once it is nearly as tall as your display.
+
+**On a Mac, drag onto the menu-bar icon.** A drag that reaches the icon opens
+the popover without taking focus, and a drop on the icon acts like a drop in the
+window, a picture dragged from a web page included. Windows cannot do this: it sends no drag or drop to a notification-area
+icon, so click the icon first and then drag onto the window.
 
 Respond or Amplify writes an approved item, due now, for each profile you pick.
 **Undo** stays available for 10 seconds.
@@ -277,7 +312,37 @@ one-line summary, and you can press it to change it.
    From the keyboard, the arrow keys move between **Single dispatch** and
    **Radio net**, Space or Return picks one, and focus stays on your pick.
 4. **Landing zone.** Drop or paste images or videos, or choose **LZ clear** for
-   none.
+   none. Once a file has landed, the drop area shrinks to one line so the whole
+   step stays in view at the window's default size; drop more files on it, or
+   choose **Browse the field**, as before. Remove the last file and the drop
+   area grows back. The picture you dropped or linked shows beside the link
+   field.
+
+   A dropped photo or video needs no link. It uploads to your Google Drive
+   through your Blowhorn account, one file at a time, and each file carries a
+   status: **Waiting**, **Uploading**, **Ready** or **Failed**. A failed
+   file says why and offers **Try again**. **Deploy** and **Hold in reserve**
+   stay off until every file is **Ready**, and the footer says what is
+   missing. Files post in the order you dropped them. A platform that takes
+   one photo or video per post, such as Reddit, posts the first.
+
+   To use a file already in Google Drive, choose **Pick from Drive** beside
+   **Browse the field**. Blowhorn opens Google's file picker in your browser;
+   choose one or more photos or videos from My Drive or a shared drive, and
+   they come back as **Ready** files with no upload. While the picker is open
+   the button reads **Waiting for the picker...** and **Deploy** stays off;
+   close the picker or finish choosing to go on. A file Blowhorn cannot take is
+   listed with the reason and the rest still land. The picker needs a connected
+   Google Drive; if none is connected, or it needs a sign-in again, the same
+   line that connects it says so.
+
+   If no Google Drive is connected, the files wait and **Connect Google Drive**
+   opens Google's page in your browser; come back to the window and the files
+   upload. If Google needs you to sign in again, the button reads **Reconnect
+   Google Drive**. With more than one Drive connected, **Upload to** asks which,
+   and the next order starts with the one you used last. A file with a link
+   typed beside it posts the file, not the link. A link alone still posts
+   as before. Manage your Drives under Settings, Connections.
 5. **When to march.** When the order goes out; see [When to march](#when-to-march).
 
 The **?** beside **Orders that fit** opens the **Field manual** on the order's
@@ -297,7 +362,8 @@ The order keeps your place when you work from the keyboard. **Next** and
 **LZ clear** move you to the first control of the step they open, and
 **Lock it in** leaves you on **When to march**, so Tab carries on from there.
 Removing a file or a radio net reply moves you to the one after it, or to the
-control that adds another. Holding Return down on one of these buttons presses
+control that adds another. A removed file fades and shrinks away, and the files
+after it slide into its place. Holding Return down on one of these buttons presses
 it once, never the control you land on.
 
 The buttons at the bottom:
@@ -307,7 +373,12 @@ The buttons at the bottom:
   [approval before publishing](/docs/reference/configuration/#approval-before-publishing),
   the button reads **Send for approval**.
   An action, such as **Watch keywords** or **Follow**, posts nothing, so its
-  button reads **Run now** and the line beside it says when it runs.
+  button reads **Run now** and the line beside it says when it runs. With
+  **Now** chosen, the action starts at once, and the result shows a line for
+  each one: **Starting** on your computer, **Next in line** when the computer is
+  busy with another activity for the same profile, then **Running** and **Done**.
+  Each one is still recorded in your schedule. See
+  [Start an activity now](/docs/how-to/schedule/schedule-a-job/#start-an-activity-now).
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -417,8 +488,12 @@ are dashed because they are estimates.
   <figcaption>Profiles, one row per profile. A gold dot marks something that needs you. Shown with demo data.</figcaption>
 </figure>
 
-Profiles lists every profile and the state of its accounts. Click a profile to
-open it. It has three tabs:
+Profiles lists every profile and the state of its accounts: one column for its
+Chrome profile, then one per platform, from LinkedIn to GitHub and then
+YouTube. Point at a dot to read its state. A YouTube account is its channel,
+which no check reads, so the YouTube dot says only whether a channel is set:
+**Channel set**, **Needs channel ID** when the saved address is a handle that
+runs refuse, or **Not set up**. Click a profile to open it. It has three tabs:
 
 - **Accounts:** each connected account. One that needs you reads **Reconnect**.
 - **Browser:** the Google Chrome profiles on this computer. Turn each one on or
@@ -591,9 +666,13 @@ Settings edits the same `.blowhorn.yaml` file the command line reads. See
 
 ### Language and voice
 
-**Language** is English (United States) for now. **Voice** sets the app's
-wording: **Military** is Blowhorn's own voice ("In effect", "On hold"), and
-**Plain** drops the motif ("Active", "Paused"). The change shows at once.
+**Language** picks English (US) or English (UK), or System to follow your
+computer. **Voice** sets the app's wording: **Military** is Blowhorn's own
+voice and the default ("New order", "Dry fire", "Rules of engagement",
+"Posture"), and **Plain** says the same things in everyday words ("New
+activity", "Dry run", "Safety rules", "Safety"). Both voices say On duty, Off
+duty and Take leave. Major Blowhorn and his cast stay in both. The change
+shows at once.
 
 ### Major Blowhorn
 
@@ -632,6 +711,8 @@ support dialog opens from any of these:
 - **Settings > General > Support**, the **Contact support** row.
 - The Debug area's **Support** card, from the account menu.
 - The **Contact support** buttons beside a failed store read, a stopped service or a fleet read error, which fill in a short report for you.
+
+On Windows, **Help > About Blowhorn** opens an About dialog in the app's own design, over whatever the console shows: the Blowhorn mark, the app's version, and its copyright and license. Close it with **Close** or Escape.
 
 The dialog walks these steps:
 

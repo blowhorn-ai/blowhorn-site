@@ -131,6 +131,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
+| [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: import, quota, upload. |
 | [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
 | [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
@@ -138,7 +139,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn profile`](/docs/reference/cli/profile/) | blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify. |
 | [`blowhorn report`](/docs/reference/cli/report/) | Write analytics_report.html into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). |
 | [`blowhorn risk`](/docs/reference/cli/risk/) | blowhorn risk: grid, set, show. |
-| [`blowhorn schedule`](/docs/reference/cli/schedule/) | blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, status, tick, trigger-now, validate, why. |
+| [`blowhorn schedule`](/docs/reference/cli/schedule/) | blowhorn schedule: bootstrap, delete, destinations, duty, fleet, get, hold, list, pause, release, resume, save, start, status, tick, trigger-now, validate, why. |
 | [`blowhorn service`](/docs/reference/cli/service/) | blowhorn service: adopt, cancel, install, restart, run, start, status, stop, test, uninstall, update. |
 | [`blowhorn setup`](/docs/reference/cli/setup/) | Set up Blowhorn on this computer, safely and repeatably. |
 | [`blowhorn slack`](/docs/reference/cli/slack/) | blowhorn slack: delete, edit, profiles, react, send, whoami. |
@@ -455,7 +456,7 @@ Command → supported platforms (central mapping):
 | `source` | `github` |
 | `unfollow` | `bluesky` |
 | `comment` | `reddit`, `linkedin`, `bluesky`, `all` |
-| `analytics` | `linkedin`, `x`, `youtube`, `bluesky`, `all` |
+| `analytics` | `linkedin`, `x`, `youtube`, `bluesky`, `github`, `all` |
 | `report` | `all` |
 | `find` | `bluesky`, `github`, `reddit`, `all` |
 | `profile` | `linkedin`, `x`, `reddit`, `slack`, `bluesky`, `all` |

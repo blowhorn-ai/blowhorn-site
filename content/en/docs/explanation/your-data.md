@@ -62,13 +62,21 @@ as you, under your name, subject to each destination's own retention.
 A published post is the platform's copy; Blowhorn keeps the link and
 the outcome, not the content's master.
 
-The extension queries tabs only on the supported sites and reads
-cookies there only when the app asks, handing both to the Blowhorn app
-on your computer. Every action Blowhorn takes is executed on one of your computers,
+The extension acts only in the tab it opened on a supported site, and
+reads cookies there only when the app asks, handing them to the Blowhorn
+app on your computer. It also reads the address of each tab, on your
+computer, to set its toolbar icon, hands the address of the tab you
+are on to the app when the side panel or New Order / New Activity offers what fits that
+page, and reads that page's title, selected text and image addresses when
+the side panel offers to save it as a draft;
+[Chrome extension permissions](/docs/reference/extension-permissions/)
+lists every read. Every action Blowhorn takes is executed on one of your computers,
 through your Chrome profile or a platform's API; your account keeps the
 queue and results in sync and does not act for you from a server. The
 one browser session the app keeps in your account is your Slack workspace
-session, saved as that profile's Slack credential.
+session, saved as that profile's Slack credential. It also keeps the
+account number it reads from one cookie on X, Instagram and Facebook, so
+it can tell when a Chrome profile is signed in to a different account.
 
 Platform credentials such as tokens and passwords are a different
 matter: they live in your account, as the
@@ -88,10 +96,12 @@ code are enough to diagnose with.
 When the app or the engine hits a failure you can see - a tray
 warning, a popover or console outage line, a setup connection check
 that fails - it queues a failure report on your computer, once per
-failure cause per day. Nothing leaves your computer until Blowhorn offers a place to send it to; until then the queue is local
-only, and `blowhorn diagnostics show` prints exactly what would be
-sent. A sent report is anonymous: it carries no account name, no
-email, and no post text.
+failure cause per day, and, while **Send failure reports** is on, sends
+it to Blowhorn at once, in the background. Nothing is shown when it
+leaves, and the failure you were looking at never waits on it.
+`blowhorn diagnostics show` prints the reports kept on your computer: the ones still queued and the ones already sent or set aside. A sent
+report is anonymous: it carries no account name, no email, and no post
+text.
 
 A report carries exactly these fields:
 
@@ -114,15 +124,29 @@ It never carries a config file, a log, browser data, a platform account name, a 
 name, a path, a token, or an email. Host names in the message are reduced to "cloud" or
 "custom" before anything is queued.
 
-Cloud keeps a sent report for 90 days, then deletes it. A report you
-queue is cleared from your computer once Cloud accepts it; one Cloud
-refuses stays queued and is retried with a growing delay, at most a
-day apart.
+Cloud keeps a sent report for 90 days, then deletes it. A report stays
+in your computer's failure queue after Cloud accepts it, marked sent, so
+a support package you choose to send lists it; the sender never posts
+the same report twice. If Cloud cannot be reached or answers with an
+error, the report stays queued and is tried again with a growing delay
+(an hour, doubling, at most a day apart), and again at the next failure,
+the next time the app starts and on each pass of the background service.
+The sender sets aside, and never retries, a report Cloud refuses as
+malformed or too large, a report Cloud keeps refusing after a few tries,
+and a report older than the 90 days Cloud keeps one; one such report never
+holds back a newer one. Only failure reports go this way: a support
+request is sent only when you submit it.
 
 You can turn reports off: Settings has a "Send failure reports" switch
 in the Privacy card, beside Usage sharing,
 and `blowhorn config set defaults.diagnostics.enabled false` does the
-same from the command line. Off means nothing is queued or sent.
+same from the command line; they are one setting, and off wins. Off means
+nothing is queued or sent, and the reports still waiting to be sent are
+deleted (reports Cloud already took are not affected, and are removed
+there after 90 days). If the setting cannot be read, for example because
+your settings file has a typo, nothing is sent and nothing is deleted until
+it can. A build without a Blowhorn client key, such as one
+you built from source, sends nothing.
 
 The contact support dialog, at a failure line, sends a separate
 message only when you submit it: a category, your message, and your

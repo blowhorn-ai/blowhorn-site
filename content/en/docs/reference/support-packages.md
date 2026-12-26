@@ -127,8 +127,10 @@ blowhorn diagnostics case-send --state-file ./support-review/case.json \
 The prepared request then holds no `packageSha256`, and the answer prints no `sha256`. `case-send`
 creates the case, uploads nothing, and prints the case id. `--file` and `--approve-sha256` come
 together or not at all, and a checksum offered for a case that has no package is refused. The
-case reaches the team as pending, like any case whose private issue is still being filed. The app
-version is not part of a package-less case, because no package carries it.
+case reaches the team as pending, like any case whose private issue is still being filed. Every
+prepared request, with or without a package, carries `appVersion`, the version the app reports, so
+the team sees which build sent a case that has no package; a version that cannot be read is left
+out and the case is still sent.
 
 ## Send only after approval
 

@@ -3,9 +3,6 @@ title: "Blowhorn docs"
 linkTitle: "Docs"
 description: "Tutorials, how-to guides, reference, and explanation for the Blowhorn app for macOS."
 layout: "landing"
-sitemap:
-  changefreq: weekly
-  priority: 0.7
 cascade:
   type: "docs"
 ---

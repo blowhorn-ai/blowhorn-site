@@ -51,8 +51,11 @@ what would change without saving anything.
 
 Failure reports are a separate setting, **Send failure reports**, in the same
 Privacy card in Settings, described under
-[Failure reports](/docs/explanation/your-data/#failure-reports). Turning
-one off leaves the other as it is.
+[Failure reports](/docs/explanation/your-data/#failure-reports). While it is
+on, a report is sent to Blowhorn in the background when something fails, with
+nothing shown. Turning it off sends nothing more and deletes any report still
+waiting to be sent. The same choice is `blowhorn config set
+defaults.diagnostics.enabled false`. Turning one off leaves the other as it is.
 
 ## Related
 

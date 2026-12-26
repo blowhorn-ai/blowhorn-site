@@ -692,12 +692,18 @@ Either way nothing takes focus, your selected tab stays selected, and focus
 emulation is on as the extension mode says. The window is never minimized,
 placed off screen or opened as a popup. On a Mac a background tab reads its
 window's outer size as 0 x 0 (a Chrome behavior), which a page can notice;
-the selected tab of its own window can read a real size. `side_tab` stays the
-default.
+the selected tab of its own window can read a real size. Chrome draws no frames
+for a background tab and hands it pointer moves and scrolls only at a frame, so
+while Blowhorn moves the pointer or scrolls there, the extension asks Chrome for a
+screencast of the tab, which makes it draw; nothing is selected or shown, and the
+frames are not kept. `side_tab` stays the default.
 
 In every setting a run's end closes Blowhorn's tab and its tab group, whether the
-run finished, failed or was stopped; it waits while you are looking at that tab,
-and never closes your own tabs or the profile's last tab (see
+run finished, failed or was stopped. That includes a tab Blowhorn opened earlier
+and left for a fresh one, because a sign-in took it to another site or it was no
+longer where the setting puts it (a split you closed, say). The close waits while
+you are looking at that tab, and never closes your own tabs or the profile's last
+tab (see
 [Choose where Blowhorn works in Chrome](/docs/how-to/settings/where-blowhorn-works/)).
 
 **Keep that edge showing.** On a Mac, `own_window` reads a real size only
@@ -1369,7 +1375,9 @@ shows it as one note beside the account on Profiles and on the Browser tab
 switching the account on again: a connection made another way never re-enables
 an account a person turned off.
 Omitting `in_use` applies only the attached activities, as
-an older document does. `chrome discover` reports `in_use` on the profile
+an older document does: an attached platform is marked in use and any
+recorded not-in-use skip for it clears, while an unattached row in such
+a document is left as it was recorded. `chrome discover` reports `in_use` on the profile
 and on each platform, so the next confirm screen can start a recorded
 choice unchecked.
 

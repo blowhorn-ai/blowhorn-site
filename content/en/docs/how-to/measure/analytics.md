@@ -1,24 +1,30 @@
 ---
 title: "Collect and read your analytics"
-description: "Collect LinkedIn, X, Bluesky and YouTube follower numbers, read the history, one activity's result and the HTML report."
+description: "Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers, read the history, one activity's result and the HTML report."
 weight: 160
 aliases: [/docs/how-to/collect-analytics/]
 ---
 
 
-Collect follower numbers from LinkedIn, X, Bluesky and YouTube, then read them back as
+Collect follower numbers from LinkedIn, X, Bluesky, GitHub and YouTube, then read them back as
 dated series in the app or the command line.
 
-Blowhorn collects LinkedIn pages, X profiles, Bluesky accounts and YouTube
+Blowhorn collects LinkedIn pages, X profiles, Bluesky and GitHub accounts and YouTube
 channels. Bluesky is read through its API with the profile's own app password,
-the one `follow` and `comment` use, so it needs no browser. YouTube analytics are read-only
+the one `follow` and `comment` use, so it needs no browser. GitHub is read through
+its REST API with the profile's own `GH_TOKEN`, the one `follow` and `star` use, in
+one request that needs no extra scope and no browser. YouTube analytics are read-only
 metrics: Blowhorn never writes or changes figures on YouTube. They are
-read through each profile's own OAuth consent. Figures are kept for 30
-days, and a daily organization-wide purge deletes YouTube readings older
-than that, under
+read through each profile's own OAuth consent. Figures read with that
+consent are kept for up to two years, so a year can be compared with the one
+before it, while Blowhorn can confirm the consent still works and each video
+still exists at least every 30 days. A video that no longer exists loses its
+readings, and a profile whose consent cannot be confirmed within 30 days loses
+all of its readings. Titles and published dates are kept for 30 days. This
+follows
 [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies)
-III.E.4. Taking one profile's consent back deletes only that profile's
-stored YouTube figures; other profiles' figures stay. See
+III.E.4. Taking one profile's consent back deletes that profile's stored
+YouTube figures at once; other profiles' figures stay. See
 [YouTube](/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept).
 
 ## Before you collect YouTube
@@ -53,20 +59,25 @@ See
 blowhorn analytics --platform linkedin --profile ada --lookback 30
 blowhorn analytics --platform x --profile all
 blowhorn analytics --platform bluesky --profile ada
+blowhorn analytics --platform github --profile ada
 blowhorn analytics --platform youtube --profile ada
 ```
 
-LinkedIn exports honor `--lookback`; X and Bluesky append a follower and
-following trend row per profile; a Bluesky profile whose app password does not
+LinkedIn exports honor `--lookback`; X, Bluesky and GitHub append a follower and
+following trend row per profile, one a day for each (a second run on the same
+day replaces that day's reading); a GitHub profile with no token, or whose token
+signs in as another account than the one the profile records, gets a failed row
+and no reading in the same way; a Bluesky profile whose app password does not
 sign in, or signs in as another account than the one the profile records, gets
 a failed row and no reading, and the other profiles are still read. That row's
 status is a few words, such as `login failed` or `error: wrong account`; the
 line above the summary gives the reason in full, and names both accounts when
 the account is the wrong one
 ([the account check](/docs/how-to/set-up/platform-accounts/#blowhorn-checks-who-is-signed-in-before-it-acts)). YouTube reads the 30 days ending yesterday, and a run that
-covers every platform leaves out a profile with no YouTube or Bluesky credential. Each
-run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube
-or Bluesky figures it read. In the
+covers every platform leaves out a profile with no YouTube, Bluesky or GitHub credential. Each
+run prints a receipt of the LinkedIn and X rows it collected, and a summary of the YouTube,
+Bluesky or GitHub figures it read. A scheduled Collect analytics order may run on GitHub
+alone or on every platform. In the
 app, Performance collects on demand with Collect now, in Details, and
 draws the period you pick.
 
@@ -181,7 +192,7 @@ blowhorn analytics history --since 30d
 blowhorn analytics history --subject ada --json
 ```
 
-`history` renders every LinkedIn page and every X and Bluesky profile as one dated series
+`history` renders every LinkedIn page and every X, Bluesky and GitHub profile as one dated series
 from your account, whichever computer collected it. `--since` takes days, weeks,
 months, years or `all`, and filters which points print, never what the 30-day
 figures compute from. When the history cannot be read (no organization is
@@ -189,8 +200,8 @@ selected, say), the table says why instead of showing an empty history.
 
 Treat the 30-day net, growth rate and unfollowed figures as derived, not
 measured: the output labels them so. LinkedIn measures new followers, so only
-LinkedIn pages carry an unfollowed figure. X and Bluesky measure nothing but the
-total, so an X or Bluesky profile has a net change and no unfollowed figure at all.
+LinkedIn pages carry an unfollowed figure. X, Bluesky and GitHub measure nothing but the
+total, so an X, Bluesky or GitHub profile has a net change and no unfollowed figure at all.
 
 A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like

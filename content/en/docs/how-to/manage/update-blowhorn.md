@@ -82,7 +82,9 @@ step is named as it happens:
    its next one, so the service is never left off while that pass runs.
 
    If the update cannot relaunch, the current version stays open and
-   registers the service again. If Blowhorn asks what to do about work in
+   registers the service again. If the new version does not start, your
+   previous version is put back and says so
+   ([If an update fails](#if-an-update-fails)). If Blowhorn asks what to do about work in
    progress before it closes and you choose **Stay open**, the new version
    stays installed and opens the next time you start Blowhorn, or when you
    press **update** again.
@@ -140,6 +142,21 @@ hand. The release page opens only when you choose it.
 If the new version is installed but Blowhorn could not reopen itself, it
 says so and offers no release page. Quit Blowhorn and open it again to
 start the new version.
+
+On Windows the installer runs after Blowhorn closes, so a failure there is
+shown the next time Blowhorn opens, saying whether your previous version was
+restored. That time Blowhorn does not also ask whether to update: **Retry**
+in the same window starts the update again, and **Close** leaves your
+current version as it is. The next time you open Blowhorn it asks as usual
+([Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/)).
+
+A Mac update whose new version does not start is shown the same way. If the
+new version has not started within 90 seconds of the relaunch, Blowhorn puts
+your previous version back and opens it. That version shows the same window,
+saying that your previous version was restored, and does not also ask whether
+to update that time.
+If your previous version cannot be put back, Blowhorn keeps the new version
+where it was and opens it again, so you always have a Blowhorn to open.
 
 ### If an older Mac install reports a missing Python file
 
