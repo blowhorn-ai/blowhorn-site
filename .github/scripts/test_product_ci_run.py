@@ -18,6 +18,8 @@ from unittest import mock
 
 import yaml
 
+from command_utils import write_python_stub
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SPEC = importlib.util.spec_from_file_location("product_ci_run", HERE / "product-ci" / "run.py")
@@ -450,8 +452,7 @@ def _fake_age(directory: Path, behaviour: str) -> Path:
     fail:    exits 1 after writing a partial file
     """
     directory.mkdir(parents=True, exist_ok=True)
-    script = directory / "age"
-    script.write_text(f"""#!{sys.executable}
+    body = f"""#!{sys.executable}
 import json, sys
 from pathlib import Path
 args = sys.argv[1:]
@@ -470,9 +471,8 @@ elif behaviour == "prefix":
 else:
     output.write_bytes(b"age-encryption.org/v1\\n")
     sys.exit(1)
-""")
-    script.chmod(0o755)
-    return script
+"""
+    return write_python_stub(directory, "age", body)
 
 
 def _every_file(directory: Path) -> list[Path]:
@@ -618,9 +618,8 @@ class FetchLogTest(unittest.TestCase):
         self.key = root / "key.txt"
         self.workdir = root / "work"
         self.workdir.mkdir()
-        gh = self.bin / "gh"
         # A downloaded run with attempts 1 and 2: each artifact in its own directory, as gh does for -p.
-        gh.write_text(f"""#!{sys.executable}
+        write_python_stub(self.bin, "gh", f"""#!{sys.executable}
 import sys
 from pathlib import Path
 args = sys.argv[1:]
@@ -631,15 +630,12 @@ for attempt in (1, 2):
     folder.mkdir(parents=True)
     (folder / "rust.log.age").write_text(f"CIPHER attempt {{attempt}} hunter2")
 """)
-        gh.chmod(0o755)
-        age = self.bin / "age"
-        age.write_text(f"""#!{sys.executable}
+        write_python_stub(self.bin, "age", f"""#!{sys.executable}
 import sys
 from pathlib import Path
 args = sys.argv[1:]
 Path(args[args.index("--output") + 1]).write_text(Path(args[-1]).read_text().replace("CIPHER", "PLAIN"))
 """)
-        age.chmod(0o755)
         self.env = mock.patch.dict(os.environ, {"PATH": os.pathsep.join([str(self.bin), "/usr/bin", "/bin"])})
         self.env.start()
 
@@ -689,13 +685,15 @@ class MakeTargetTest(unittest.TestCase):
             (product / "desktop").mkdir(parents=True)
             fake_bin = Path(tmp) / "bin"
             fake_bin.mkdir()
-            pnpm = fake_bin / "pnpm"
-            pnpm.write_text(f"#!/bin/sh\necho {SECRET!r}\n[ \"$1\" = test ] && echo '      Tests  5 passed (5)'\nexit 0\n")
-            pnpm.chmod(0o755)
+            write_python_stub(
+                fake_bin,
+                "pnpm",
+                f"#!{sys.executable}\nimport sys\nprint({SECRET!r})\nif len(sys.argv) > 1 and sys.argv[1] == 'test':\n    print('      Tests  5 passed (5)')\n",
+            )
             log = Path(tmp) / "desktop.log"
             # fake pnpm first, then the host PATH (empty entries dropped: they mean "current dir").
             path = os.pathsep.join(p for p in (str(fake_bin), *host_path.split(os.pathsep)) if p)
-            env = {"PATH": path, "HOME": tmp}
+            env = {**({k: v for k, v in os.environ.items() if k.upper() in ("SYSTEMROOT", "COMSPEC", "PATHEXT", "TEMP", "TMP")}), "PATH": path, "HOME": tmp}
             done = subprocess.run([make_bin, "-s", "product-ci", "SUITE=desktop", f"PRODUCT_DIR={product}",
                                    f"PRODUCT_CI_LOG={log}"], cwd=ROOT, env=env, capture_output=True, text=True,
                                   timeout=60)

@@ -56,8 +56,9 @@ class SyncDocsWorkflowTest(unittest.TestCase):
 
     def test_trigger_script_dispatches_site_checks(self):
         self.assertTrue(SCRIPT.is_file())
-        mode = os.stat(SCRIPT).st_mode
-        self.assertTrue(mode & stat.S_IXUSR, "script must be executable")
+        if os.name != "nt":
+            mode = os.stat(SCRIPT).st_mode
+            self.assertTrue(mode & stat.S_IXUSR, "script must be executable")
         text = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("gh workflow run site.yml --ref", text)
 
@@ -90,8 +91,9 @@ class SyncDocsWorkflowTest(unittest.TestCase):
 
     def test_merge_script_waits_for_checks_then_merges_and_deploys(self):
         self.assertTrue(MERGE_SCRIPT.is_file())
-        mode = os.stat(MERGE_SCRIPT).st_mode
-        self.assertTrue(mode & stat.S_IXUSR, "script must be executable")
+        if os.name != "nt":
+            mode = os.stat(MERGE_SCRIPT).st_mode
+            self.assertTrue(mode & stat.S_IXUSR, "script must be executable")
         text = MERGE_SCRIPT.read_text(encoding="utf-8")
         # The dispatched site run is the only gate: the script must wait
         # for that check by name (an instant check like DCO registering
