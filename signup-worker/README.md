@@ -178,6 +178,11 @@ the cron trigger (every 15 minutes) retries it:
   neither and are never touched.
 - Each run sends at most 5 rows, oldest first, and skips rows younger than
   two minutes so it never races the request still forwarding them.
+- A Cloud `429` keeps the case pending without counting as a failed attempt.
+  The case is eligible again after `Retry-After` (seconds or HTTP date), or
+  15 minutes if no usable delay was returned. A `429` stops the current cron
+  batch without changing the rows it has not sent. This is a per-case delay,
+  not a change to the website or Cloud rate limits.
 - After failed attempt n (the request path's own try counts as the first)
   the next try waits 15 minutes times 2^(n-1), capped at 24 hours. After 10
   failures the row is left for investigation. A 409 means Cloud holds a
