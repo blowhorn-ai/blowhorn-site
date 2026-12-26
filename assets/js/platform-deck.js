@@ -150,6 +150,9 @@
     if (state.held || state.stopped) {
       state.held = false;
       state.stopped = false;
+      // An explicit Play wins over the current hover; the next
+      // pointerenter pauses again.
+      state.hovered = false;
     } else {
       state.held = true;
     }

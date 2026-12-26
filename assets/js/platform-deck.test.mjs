@@ -185,6 +185,33 @@ test("the first interaction stops autoplay for good, until Play motion", () => {
   assert.equal(page.pendingTimers(), 1);
 });
 
+test("Play motion starts autoplay with the pointer still over the deck; the next hover pauses it", () => {
+  const page = loadPage();
+  page.scrollIntoView();
+  page.deck.fire("pointerenter", { pointerType: "mouse" });
+  page.next.fire("click");
+  page.pause.fire("click");
+  assert.equal(page.pendingTimers(), 1);
+  page.runTimers();
+  assert.equal(page.focused(), 2);
+  page.deck.fire("pointerleave");
+  page.deck.fire("pointerenter", { pointerType: "mouse" });
+  assert.equal(page.pendingTimers(), 0);
+});
+
+test("keyboard focus on a card or a control stops autoplay until Play motion", () => {
+  for (const pick of [(page) => page.cards[0].link, (page) => page.prev, (page) => page.next]) {
+    const page = loadPage();
+    page.scrollIntoView();
+    page.deck.fire("focusin", { target: pick(page) });
+    page.deck.fire("focusout");
+    assert.equal(page.pendingTimers(), 0);
+    assert.equal(page.pause.getAttribute("aria-label"), "Play motion");
+    page.pause.fire("click");
+    assert.equal(page.pendingTimers(), 1);
+  }
+});
+
 test("arrow keys browse and wrap; a key from inside a card moves focus to the new card", () => {
   const page = loadPage();
   page.deck.fire("keydown", { key: "ArrowLeft", target: page.cards[0].link });
