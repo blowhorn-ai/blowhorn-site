@@ -583,7 +583,7 @@ SITE_TESTS ?= $(filter-out $(WORKFLOW_TESTS),$(sort $(basename $(notdir $(wildca
 test-scripts-workflows:
 	PYTHONPATH=.github/scripts python3 -m unittest $(WORKFLOW_TESTS)
 
-## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, download page, asset catalog, image lightbox, platform deck, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
+## The site's own tests: the other check-script tests in .github/scripts/, then the hero activity feed, hero demo, download page, asset catalog, image lightbox, platform deck, internal worker, support, win11 packaging-split, resources, pagefind search and proof-rotation tests. What site.yml runs.
 test-scripts-site: test-internal-worker test-activity-feed test-download test-home-signal test-onboarding test-asset-catalog test-image-lightbox test-platform-deck test-proof-rotation test-support test-build-windows test-resources test-pagefind-search
 	PYTHONPATH=.github/scripts python3 -m unittest $(SITE_TESTS)
 
@@ -913,6 +913,7 @@ clean:
 	site-internal-verify \
 	test-internal-worker \
 	test-activity-feed \
+	test-home-signal \
 	test-proof-rotation \
 	test-download \
 	test-onboarding \
