@@ -121,14 +121,15 @@ class Model:
         rows = []
         for key in sorted(keys, key=order):
             file, about = self.info(key)
-            name = code(key[1].replace("::", "::\u200b").replace("_", "_\u200b"))
+            # Plain text with break points: a code span never wraps, and pushed the results off screen.
+            name = md(key[1]).replace("::", "::\u200b").replace("\\_", "\\_\u200b")
             if file:
                 name = f"[{name}]({REPO}/blob/master/{file})"
-            rows.append([name, prose(about)] + [self.cell(key, p) for p, _ in PLATFORMS])
+            rows.append([name] + [self.cell(key, p) for p, _ in PLATFORMS] + [prose(about)])
         return rows
 
 
-CASE_HEAD = ["Case", "What it tests"] + [label for _, label in PLATFORMS]
+CASE_HEAD = ["Case"] + [label for _, label in PLATFORMS] + ["What it tests"]
 
 
 def summary(run: dict | None) -> str:
