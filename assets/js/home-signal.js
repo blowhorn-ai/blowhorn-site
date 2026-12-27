@@ -25,7 +25,17 @@
     if (t) t.textContent = text;
   }
 
+  // One run at a time: the pending steps of each demo, cancelled before the next run sets any state.
+  var pending = new WeakMap();
+  function cancelTimers(root) {
+    (pending.get(root) || []).forEach(function (id) {
+      window.clearTimeout(id);
+    });
+    pending.set(root, []);
+  }
+
   function runDelivery(root, steps) {
+    cancelTimers(root);
     var cards = root.querySelectorAll("[data-demo-card]:not([hidden])");
     var summary = root.querySelector("[data-demo-summary]");
     var i;
@@ -46,13 +56,13 @@
     setPill(summary, "is-pending", steps[1]);
     Array.prototype.forEach.call(cards, function (card, idx) {
       var pill = card.querySelector("[data-status]");
-      window.setTimeout(function () {
+      pending.get(root).push(window.setTimeout(function () {
         setPill(pill, "is-pending", steps[1]);
-      }, 400 + idx * 520);
-      window.setTimeout(function () {
+      }, 400 + idx * 520));
+      pending.get(root).push(window.setTimeout(function () {
         setPill(pill, null, steps[2]);
         if (idx === cards.length - 1) setPill(summary, null, steps[2]);
-      }, 1000 + idx * 520);
+      }, 1000 + idx * 520));
     });
   }
 
@@ -97,7 +107,10 @@
       });
     }
     root.querySelectorAll("[data-demo-net]").forEach(function (box) {
-      box.addEventListener("change", syncNets);
+      box.addEventListener("change", function () {
+        syncNets();
+        runDelivery(root, steps);
+      });
     });
     if (form) {
       form.addEventListener("submit", function (ev) {
