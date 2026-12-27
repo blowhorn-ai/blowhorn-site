@@ -733,10 +733,12 @@ cloud-auth-smoke:
 PRODUCT_DIR ?= product
 PRODUCT_CI_LOG ?= $(or $(RUNNER_TEMP),/tmp)/product-ci/$(SUITE).log
 PRODUCT_CI_ENCRYPTED_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-encrypted
+## Every suite run records its per-case results here for the quality dashboard.
+PRODUCT_CI_RESULTS_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-results
 product-ci:
 	@test -n "$(SUITE)" || (echo "usage: make product-ci SUITE=desktop|rust PRODUCT_DIR=<checkout>"; exit 1)
 	python3 .github/scripts/product-ci/run.py $(SUITE) --product "$(PRODUCT_DIR)" --log "$(PRODUCT_CI_LOG)" \
-		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)" $(if $(PRODUCT_CI_RESULTS_DIR),--results-dir "$(PRODUCT_CI_RESULTS_DIR)")
+		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)" --results-dir "$(PRODUCT_CI_RESULTS_DIR)"
 
 ## Run the fixed Windows Chrome launch fixtures, locally or in windows-product-ci.yml.
 PRODUCT_CI_WINDOWS_PYTHON ?= python3

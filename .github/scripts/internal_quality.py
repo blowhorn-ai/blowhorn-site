@@ -17,9 +17,11 @@ import re
 import shutil
 from collections import defaultdict
 from fnmatch import fnmatch
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PLATFORMS = (("macos", "Mac"), ("windows", "Windows"), ("linux", "Linux"))
+STALE_HOURS = 48  # product-ci/collect.py redeploys when a platform crosses it
 HISTORY = 12
 MARK = {"pass": "✅", "fail": "❌", "ignored": "⏭️"}
 BASE = "/internal/engineering/build-release/quality-dashboard/"
@@ -141,12 +143,17 @@ def summary(run: dict | None) -> str:
             f"{counts.get('ignored', 0)} ignored")
 
 
-def build(results: Path, product: Path, out: Path, assets: Path) -> int:
+def build(results: Path, product: Path, out: Path, assets: Path, now: datetime | None = None) -> int:
     runs, catalog, gate, problems = load(results)
     model = Model(runs, catalog)
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    latest = {p: next((r for r in reversed(runs) if r["platform"] == p), None) for p, _ in PLATFORMS}
+    def newest(platform: str, suite: str) -> dict | None:
+        return next((r for r in reversed(runs)
+                     if r["platform"] == platform and r.get("suite", "cargo-test") == suite), None)
+
+    latest = {p: newest(p, "cargo-test") for p, _ in PLATFORMS}
+    desktop = {p: newest(p, "desktop-tests") for p, _ in PLATFORMS}
 
     # ---- overview: the three platforms side by side -------------------------
     head = [""] + [label for _, label in PLATFORMS]
@@ -154,12 +161,20 @@ def build(results: Path, product: Path, out: Path, assets: Path) -> int:
     rows.append(["When"] + [when(latest[p]["at"]) if latest[p] else "-" for p, _ in PLATFORMS])
     rows.append(["Commit"] + [f"[`{latest[p]['commit'][:10]}`]({REPO}/commit/{latest[p]['commit']})" if latest[p] else "-" for p, _ in PLATFORMS])
     rows.append(["CI run"] + [f"[open]({latest[p]['url']})" if latest[p] and latest[p].get("url") else "-" for p, _ in PLATFORMS])
+    rows.append(["Desktop app tests"] + [f"{summary(desktop[p])}, {when(desktop[p]['at'])}" if desktop[p] else "Not recorded"
+                                         for p, _ in PLATFORMS])
     rows.append(["Runs recorded"] + [f"[{sum(r['platform'] == p for r in runs)}]({BASE}runs/{p}/)" for p, _ in PLATFORMS])
     body = table(head, rows)
     silent = [label for p, label in PLATFORMS if latest[p] and latest[p]["result"] == "did-not-run"]
     if silent:
         body = (f"**⚠️ The newest {' and '.join(silent)} run did not build or stopped before the tests. "
                 "Nothing was tested there in that run.**\n\n" + body)
+
+    limit = ((now or datetime.now(timezone.utc)) - timedelta(hours=STALE_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old = [f"{label} {name} ({when(run['at'])})" for p, label in PLATFORMS
+           for name, run in (("engine", latest[p]), ("desktop app", desktop[p])) if run and run["at"] < limit]
+    if old:
+        body = f"**⚠️ Stale: no newer run than {STALE_HOURS} hours for {'; '.join(old)}.**\n\n" + body
 
     failing = [k for k, h in model.history.items() if any(v[-1][1] == "fail" for v in h.values())]
     body += f"\n## Failing now ({len(failing)})\n\n"
@@ -198,8 +213,10 @@ def build(results: Path, product: Path, out: Path, assets: Path) -> int:
              table(["When", "Platform", "Result", "Commit", "Cases run", "Failed cases"], history))
     body += f"\n## Merge-gate suites (last {HISTORY} runs per platform, newest right)\n\n" + table(["Suite"] + head[1:], rows)
     body += f"\n## Registries\n\n- [Features and their tests](/internal/features/) (Tests column)\n- [Actions and their tests]({BASE}actions/)\n"
-    body += ("\n## Recording\n\nEvery Windows and Linux Product CI run records each case. Mac shows merge-gate suite history; "
-             "per-case Mac recording is not built yet. Windows covers only the crates the Windows build ships, and no desktop app tests.\n")
+    body += ("\n## Recording\n\nEvery Windows and Linux Product CI run records each case, the Linux desktop app's included, "
+             "and both start on their own for a new product tip. A maintainer's machine files new results every 30 minutes. "
+             "Mac shows merge-gate suite history; per-case Mac recording is not built yet. Windows covers only the crates "
+             "the Windows build ships, and no desktop app tests.\n")
     if problems:
         body += "\n## Data problems\n\n" + "".join(f"- {code(p)} could not be read.\n" for p in problems)
     page(out / "_index.md", "Quality dashboard", "Test results on Mac, Windows and Linux, down to each case.", body, weight=1)

@@ -589,7 +589,8 @@ class ProductCiEncryptedLogWorkflowTest(unittest.TestCase):
                 uploads = [step for step in steps if "upload-artifact" in str(step.get("uses", ""))]
                 # The rust job also keeps every case's outcome, as age ciphertext and nothing else.
                 results = [step for step in uploads if step["with"]["name"].startswith(f"product-ci-{job_id}-results-")]
-                self.assertEqual(len(results), 1 if job_id == "rust" else 0)
+                self.assertEqual(len(results), 1, "every suite records its cases for the quality dashboard")
+                self.assertIn("PRODUCT_CI_RESULTS_DIR=", suite["run"])
                 for step in results:
                     self.assertEqual(step["with"]["path"], "${{ runner.temp }}/product-ci-results/*.age")
                 uploads = [step for step in uploads if step not in results]
@@ -785,6 +786,33 @@ class CaseResultsTest(unittest.TestCase):
         body = run.results.document("error[E0425]: cannot find value", platform="windows", suite="cargo-test",
                                     commit="a" * 40, status=101, url="", scope=[])
         self.assertEqual((body["result"], body["cases"]), ("did-not-run", []))
+
+
+class DesktopCaseResultsTest(unittest.TestCase):
+    REPORT = json.dumps({"testResults": [
+        {"name": "/home/runner/work/x/product/desktop/tests/a.test.ts", "status": "failed", "assertionResults": [
+            {"fullName": "a passes", "status": "passed"}, {"fullName": "a fails", "status": "failed"},
+            {"fullName": "a waits", "status": "todo"}]},
+        {"name": "D:\\a\\product\\desktop\\tests\\b.test.ts", "status": "failed", "assertionResults": []}]})
+
+    def document(self, report, status):
+        return run.results.document(report, platform="linux", suite="desktop-tests", commit="a" * 40,
+                                    status=status, url="", scope=["desktop"])
+
+    def test_every_case_is_recorded_under_its_file(self):
+        body = self.document(self.REPORT, 1)
+        self.assertEqual(body["counts"], {"passed": 1, "failed": 2, "ignored": 1})
+        self.assertEqual(body["result"], "failed")
+        self.assertEqual(body["failed"], ["desktop:tests/a.test.ts::a fails",
+                                          "desktop:tests/b.test.ts::the test file did not load"])
+
+    def test_a_run_that_stopped_before_the_tests_says_so(self):
+        self.assertEqual(self.document("", 1)["result"], "did-not-run")
+
+    def test_the_test_step_asks_for_the_json_report_only_when_recording(self):
+        step = lambda report: next(s for s in run.desktop_steps(report=report) if s.label == "test")
+        self.assertEqual(step(None).argv, ("pnpm", "test"))
+        self.assertIn("--outputFile.json=r.json", step(Path("r.json")).argv)
 
 
 class WindowsChromeStartWorkflowTest(unittest.TestCase):

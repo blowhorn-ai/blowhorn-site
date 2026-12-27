@@ -2,11 +2,16 @@
 
 import gzip
 import json
+import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 import internal_quality
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "product-ci"))
+import collect  # noqa: E402
 
 
 def pack(path: Path, value) -> None:
@@ -15,7 +20,7 @@ def pack(path: Path, value) -> None:
 
 
 class DashboardTest(unittest.TestCase):
-    def build(self, runs):
+    def build(self, runs, now=datetime(2026, 12, 3, tzinfo=timezone.utc)):
         tmp = Path(tempfile.mkdtemp())
         results, product = tmp / "results", tmp / "product"
         (product / "schemas/data").mkdir(parents=True)
@@ -26,7 +31,7 @@ class DashboardTest(unittest.TestCase):
             pack(results / "runs" / f"{number}.json.gz", run)
         pack(results / "catalog.json.gz", {"suites": {}, "about": {
             "core::auth::tests::signs_in": ["engine/rust/core/src/auth.rs", "A good password signs in."]}})
-        internal_quality.build(results, product, tmp / "out", tmp / "assets/test-map.json")
+        internal_quality.build(results, product, tmp / "out", tmp / "assets/test-map.json", now)
         return tmp
 
     def run_doc(self, at, outcome):
@@ -39,6 +44,27 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("A good password signs in.", page)
         self.assertIn("❌✅", page)
         self.assertEqual(json.loads((tmp / "assets/test-map.json").read_text())["sign-in"]["cases"], 1)
+
+    def test_an_old_run_is_flagged_stale_and_a_fresh_one_is_not(self):
+        runs = [self.run_doc("2026-12-02T00:00:00Z", "pass")]
+        self.assertNotIn("Stale", (self.build(runs) / "out/_index.md").read_text("utf-8"))
+        later = self.build(runs, datetime(2026, 12, 9, tzinfo=timezone.utc))
+        self.assertIn("Stale: no newer run than 48 hours for Windows engine", (later / "out/_index.md").read_text("utf-8"))
+
+    def test_the_collector_redeploys_at_the_age_the_page_flags(self):
+        self.assertEqual(collect.STALE_HOURS, internal_quality.STALE_HOURS)
+        tmp = self.build([])
+        pack(tmp / "results/runs/2026-12/a.json.gz", self.run_doc("2026-12-02T00:00:00Z", "pass"))
+        self.assertEqual(collect.stale(tmp / "results", datetime(2026, 12, 3, tzinfo=timezone.utc)), [])
+        self.assertEqual(collect.stale(tmp / "results", datetime(2026, 12, 9, tzinfo=timezone.utc)), ["windows cargo-test"])
+
+    def test_a_desktop_run_does_not_replace_the_engine_run(self):
+        desktop = {**self.run_doc("2026-12-02T12:00:00Z", "pass"), "suite": "desktop-tests", "counts": {"passed": 7},
+                   "cases": []}
+        page = (self.build([self.run_doc("2026-12-02T00:00:00Z", "pass"), desktop]) / "out/_index.md").read_text("utf-8")
+        self.assertIn("**Latest recorded run** |", page)
+        self.assertIn("Desktop app tests", page)
+        self.assertLess(page.index("1 passed"), page.index("7 passed"))
 
     def test_no_recorded_run_is_said_not_failed(self):
         tmp = self.build([])

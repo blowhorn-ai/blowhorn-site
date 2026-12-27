@@ -184,13 +184,14 @@ def windows_chrome_start_steps() -> list[Step]:
     ]
 
 
-def desktop_steps(pnpm: str = "pnpm") -> list[Step]:
+def desktop_steps(pnpm: str = "pnpm", report: Path | None = None) -> list[Step]:
     """The desktop job of the product's own ci.yml: install, typecheck, lint, test, build."""
     return [
         Step("install", (pnpm, "install", "--frozen-lockfile"), cwd="desktop", timeout_s=600),
         Step("typecheck", (pnpm, "typecheck"), cwd="desktop", timeout_s=600),
         Step("lint", (pnpm, "lint"), cwd="desktop", timeout_s=600),
-        Step("test", (pnpm, "test"), cwd="desktop", timeout_s=900, counts="vitest"),
+        Step("test", (pnpm, "test", *(("--reporter=default", "--reporter=json", f"--outputFile.json={report}")
+                                       if report else ())), cwd="desktop", timeout_s=900, counts="vitest"),
         Step("build", (pnpm, "build"), cwd="desktop", timeout_s=600),
     ]
 
@@ -420,7 +421,7 @@ def run_steps(steps: list[Step], product: Path, log: Path, out=sys.stdout, *,
 
 
 def encrypt_results(log: Path, status: int, encrypted_dir: Path, env: dict[str, str], out=sys.stdout,
-                    suite: str = "windows") -> bool:
+                    suite: str = "windows", report: Path | None = None) -> bool:
     """Write the run's per-case results as age ciphertext: <encrypted_dir>/<suite>-results.json.age.
 
     Reporting only: a problem here is said in one fixed line and never changes the suite's status.
@@ -431,14 +432,15 @@ def encrypt_results(log: Path, status: int, encrypted_dir: Path, env: dict[str, 
         return False
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     run_id = os.environ.get("GITHUB_RUN_ID", "")
+    source = report if suite == "desktop" else log
     body = results.document(
-        log.read_text("utf-8", "replace"),
+        source.read_text("utf-8", "replace") if source and source.is_file() else "",
         platform="windows" if suite == "windows" else "linux",
-        suite="cargo-test",
+        suite="desktop-tests" if suite == "desktop" else "cargo-test",
         commit=os.environ.get("PRODUCT_REF", ""),
         status=status,
         url=f"https://github.com/{repo}/actions/runs/{run_id}" if repo and run_id else "",
-        scope=list(WINDOWS_CRATES) if suite == "windows" else ["workspace"],
+        scope={"windows": list(WINDOWS_CRATES), "desktop": ["desktop"]}.get(suite, ["workspace"]),
     )
     encrypted_dir.mkdir(parents=True, exist_ok=True)
     target = encrypted_dir / f"{suite}-results.json.age"
@@ -461,19 +463,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--encrypted-dir", type=Path,
                         help="on a failure, write the log's age ciphertext here (the workflow uploads it)")
     parser.add_argument("--results-dir", type=Path,
-                        help="windows, rust: write the run's per-case results here as age ciphertext, pass or fail")
+                        help="every suite: write the run's per-case results here as age ciphertext, pass or fail")
     args = parser.parse_args(argv)
     if args.chrome_start_only and args.suite != "windows":
         parser.error("--chrome-start-only is only valid with the windows suite")
+    report = None
+    if args.results_dir is not None and args.suite == "desktop":
+        # vitest's own JSON report: private, beside the log, never uploaded as it is.
+        report = args.log.resolve().parent / "desktop-vitest.json"
+        report.unlink(missing_ok=True)
     if args.suite == "desktop":
-        steps = desktop_steps()
+        steps = desktop_steps(report=report)
     elif args.suite == "windows":
         steps = windows_chrome_start_steps() if args.chrome_start_only else windows_steps()
     else:
         steps = rust_steps()
     status = run_steps(steps, args.product, args.log, suite=args.suite, encrypted_dir=args.encrypted_dir)
-    if args.results_dir is not None and args.suite in ("windows", "rust") and not args.chrome_start_only:
-        encrypt_results(args.log, status, args.results_dir, dict(os.environ), suite=args.suite)
+    if args.results_dir is not None and not args.chrome_start_only:
+        try:
+            encrypt_results(args.log, status, args.results_dir, dict(os.environ), suite=args.suite, report=report)
+        except Exception:  # noqa: BLE001 - reporting never changes the suite's status
+            print("case results: not recorded (could not build the document)", flush=True)
     return status
 
 

@@ -132,7 +132,19 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends age >/dev/null
 
       - name: Desktop checks (output withheld)
-        run: make product-ci SUITE=desktop PRODUCT_DIR=product PRODUCT_CI_LOG="$RUNNER_TEMP/product-ci/desktop.log" PRODUCT_CI_ENCRYPTED_DIR="$RUNNER_TEMP/product-ci-encrypted"
+        env:
+          PRODUCT_REF: ${{ inputs.ref }}
+        run: make product-ci SUITE=desktop PRODUCT_DIR=product PRODUCT_CI_LOG="$RUNNER_TEMP/product-ci/desktop.log" PRODUCT_CI_ENCRYPTED_DIR="$RUNNER_TEMP/product-ci-encrypted" PRODUCT_CI_RESULTS_DIR="$RUNNER_TEMP/product-ci-results"
+
+      # Age ciphertext only: every test case and its outcome, filed by `make product-ci-results`.
+      - name: Upload the encrypted case results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: product-ci-desktop-results-attempt${{ github.run_attempt }}
+          path: ${{ runner.temp }}/product-ci-results/*.age
+          retention-days: 90
+          if-no-files-found: ignore
 
       # The age ciphertext of the failed suite's log, nothing else (run.py).
       - name: Upload the encrypted log (failed suite only)

@@ -6,7 +6,8 @@ name: Product CI on the product tip
 # Without this nothing ran the gates until the cut did, in series. Public
 # repository, hosted runners, no cost. Rules and limits are in
 # .github/scripts/product-ci-tip/dispatch_tip.py; pins in
-# .github/scripts/test_product_ci_tip.py.
+# .github/scripts/test_product_ci_tip.py. It starts Windows Product CI for the
+# same tip too, so the internal quality dashboard stays current.
 
 on:
   schedule:

@@ -18,11 +18,13 @@ import subprocess
 import tempfile
 import textwrap
 import tomllib
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SITE = "blowhorn-ai/blowhorn-site"
 BRANCH = "test-results"
-ARTIFACTS = re.compile(r"^product-ci-(windows|rust)-results-attempt\d+$")
+STALE_HOURS = 48  # internal_quality.py flags the same age on the page
+ARTIFACTS = re.compile(r"^product-ci-(windows|rust|desktop)-results-attempt\d+$")
 
 
 def run(*argv: str, cwd: Path | None = None, data: bytes | None = None) -> bytes:
@@ -93,6 +95,17 @@ def gate_rows(product: Path, ref: str) -> list[dict]:
     return rows
 
 
+def stale(data: Path, now: datetime) -> list[str]:
+    """The recorded platform and suite pairs whose newest run is older than STALE_HOURS."""
+    newest: dict = {}
+    for file in data.glob("runs/*/*.json.gz"):
+        run_ = json.loads(gzip.decompress(file.read_bytes()))
+        key = f"{run_['platform']} {run_.get('suite', 'cargo-test')}"
+        newest[key] = max(newest.get(key, ""), run_["at"])
+    limit = (now - timedelta(hours=STALE_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return sorted(key for key, at in newest.items() if at < limit)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--product", required=True, type=Path, help="a product clone")
@@ -131,12 +144,14 @@ def main(argv: list[str] | None = None) -> int:
             body = json.loads(run("age", "--decrypt", "--identity", str(args.key), str(cipher)))
         if not re.fullmatch(r"[0-9a-f]{40}", body["commit"]):
             raise SystemExit("collect: a result document names no commit")
+        desktop = body.get("suite") == "desktop-tests"
         index = index or test_index(args.product)
         for target, case, _ in body["cases"]:
-            if found := locate(index, target, case):
+            found = ["desktop/" + target.removeprefix("desktop:"), ""] if desktop else locate(index, target, case)
+            if found:
                 catalog["about"][f"{target}::{case}"] = found
         stamp = body["at"].replace("-", "").replace(":", "")
-        pack(args.data / "runs" / body["at"][:7] / f"{stamp}-{body['platform']}-{body['commit'][:10]}.json.gz", body)
+        pack(args.data / "runs" / body["at"][:7] / f"{stamp}-{body['platform']}{'-desktop' if desktop else ''}-{body['commit'][:10]}.json.gz", body)
         seen.add(ident)
         added += 1
 
@@ -144,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
     catalog["suites"] = {n: {k: s.get(k, [] if k != "about" else "") for k in ("about", "commands", "sources")}
                          for n, s in suites.items()}
     changed = bool(added)
+    old = stale(args.data, datetime.now(timezone.utc))
+    for key in old:
+        print(f"collect: STALE {key}: no run recorded in {STALE_HOURS} hours")
+    changed |= pack(args.data / "stale.json.gz", old)  # a change redeploys, so the page shows the flag
     changed |= pack(catalog_file, catalog)
     changed |= pack(args.data / "gate.json.gz", gate_rows(args.product, "origin/master"))
     if changed:

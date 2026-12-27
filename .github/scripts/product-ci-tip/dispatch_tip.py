@@ -6,7 +6,8 @@ Product CI run already names the cut's parent commit (reuse_linux_gates.py).
 Nothing started that run before the cut, so every cut paid for the gates in
 series. This runs on a schedule, reads the private product's master tip with
 the read-only source token and dispatches product-ci.yml for it, so by the time
-someone cuts, the run is done or under way.
+someone cuts, the run is done or under way. It dispatches windows-product-ci.yml for the
+same tip by the same rules (at most one active), for the quality dashboard.
 
 It dispatches only when all of these hold, and otherwise says why it did not:
 
@@ -37,6 +38,10 @@ WORKFLOW_FILE = "product-ci.yml"
 TITLE_PREFIX = "Product CI "
 SETTLE_MINUTES = 10
 MAX_ACTIVE = 2
+# Windows Product CI, so the quality dashboard's Windows results follow the tip too. One at a time.
+WINDOWS_WORKFLOW_FILE = "windows-product-ci.yml"
+WINDOWS_TITLE_PREFIX = "Windows Product CI cargo-test "
+WINDOWS_MAX_ACTIVE = 1
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -70,14 +75,15 @@ def parse_time(stamp: str) -> datetime.datetime:
     return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
 
 
-def decide(tip: str, committed_at: str, runs: list, now: datetime.datetime):
+def decide(tip: str, committed_at: str, runs: list, now: datetime.datetime,
+           prefix: str = TITLE_PREFIX, max_active: int = MAX_ACTIVE):
     """Return (dispatch, reason). `runs` are Product CI workflow runs on master."""
     if not SHA_RE.match(tip):
         return False, "product tip is not a full commit SHA"
     age = now - parse_time(committed_at)
     if age < datetime.timedelta(minutes=SETTLE_MINUTES):
         return False, f"tip {tip[:12]} is under {SETTLE_MINUTES} minutes old; waiting for the merges to settle"
-    title = f"{TITLE_PREFIX}{tip}"
+    title = f"{prefix}{tip}"
     for run in runs:
         if run.get("display_title") != title:
             continue
@@ -87,9 +93,9 @@ def decide(tip: str, committed_at: str, runs: list, now: datetime.datetime):
             return False, f"tip {tip[:12]} already has Product CI run {run.get('id')} ({run.get('conclusion')})"
     active = [
         run for run in runs
-        if str(run.get("display_title", "")).startswith(TITLE_PREFIX) and run.get("status") in ("queued", "in_progress", "waiting", "pending")
+        if str(run.get("display_title", "")).startswith(prefix) and run.get("status") in ("queued", "in_progress", "waiting", "pending")
     ]
-    if len(active) >= MAX_ACTIVE:
+    if len(active) >= max_active:
         return False, f"{len(active)} Product CI runs are already active"
     return True, f"tip {tip[:12]} has no Product CI run"
 
@@ -103,22 +109,31 @@ def main() -> int:
         committed_at = ((commit.get("commit") or {}).get("committer") or {}).get("date") or ""
         if not committed_at:
             raise Skip("product tip has no commit date")
-        runs = call(
-            f"https://api.github.com/repos/{SITE_REPO}/actions/workflows/{WORKFLOW_FILE}/runs"
-            "?event=workflow_dispatch&branch=master&per_page=100",
-            site_token,
-        ).get("workflow_runs") or []
-        dispatch, reason = decide(tip, committed_at, runs, datetime.datetime.now(datetime.timezone.utc))
-        print(f"product-ci-tip: {'dispatch' if dispatch else 'skip'} ({reason})")
-        if dispatch:
-            call(
-                f"https://api.github.com/repos/{SITE_REPO}/actions/workflows/{WORKFLOW_FILE}/dispatches",
-                site_token,
-                {"ref": "master", "inputs": {"ref": tip}},
-            )
-            print(f"product-ci-tip: dispatched {WORKFLOW_FILE} for {tip[:12]}")
     except Skip as why:
         print(f"product-ci-tip: skip ({why})")
+        return 0
+    for workflow, prefix, max_active in (
+        (WORKFLOW_FILE, TITLE_PREFIX, MAX_ACTIVE),
+        (WINDOWS_WORKFLOW_FILE, WINDOWS_TITLE_PREFIX, WINDOWS_MAX_ACTIVE),
+    ):
+        try:  # one workflow's failure never holds back the other
+            runs = call(
+                f"https://api.github.com/repos/{SITE_REPO}/actions/workflows/{workflow}/runs"
+                "?event=workflow_dispatch&branch=master&per_page=100",
+                site_token,
+            ).get("workflow_runs") or []
+            dispatch, reason = decide(tip, committed_at, runs, datetime.datetime.now(datetime.timezone.utc),
+                                      prefix, max_active)
+            print(f"product-ci-tip: {workflow}: {'dispatch' if dispatch else 'skip'} ({reason})")
+            if dispatch:
+                call(
+                    f"https://api.github.com/repos/{SITE_REPO}/actions/workflows/{workflow}/dispatches",
+                    site_token,
+                    {"ref": "master", "inputs": {"ref": tip}},
+                )
+                print(f"product-ci-tip: dispatched {workflow} for {tip[:12]}")
+        except Skip as why:
+            print(f"product-ci-tip: {workflow}: skip ({why})")
     return 0
 
 

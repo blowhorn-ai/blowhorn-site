@@ -50,6 +50,20 @@ class DecideTest(unittest.TestCase):
         self.assertIn("already active", reason)
 
 
+class WindowsTest(unittest.TestCase):
+    def decide(self, runs):
+        return dispatch_tip.decide(TIP, OLD, runs, NOW, dispatch_tip.WINDOWS_TITLE_PREFIX, dispatch_tip.WINDOWS_MAX_ACTIVE)
+
+    def test_the_windows_suite_follows_the_tip_one_run_at_a_time(self):
+        self.assertTrue(self.decide([run()])[0])  # a Linux run does not count
+        busy = {"id": 4, "display_title": "Windows Product CI cargo-test " + "b" * 40, "status": "queued"}
+        self.assertFalse(self.decide([busy])[0])
+
+    def test_the_run_name_it_looks_for_is_the_workflow_s(self):
+        text = (ROOT / ".github" / "workflows" / "windows-product-ci.yml").read_text()
+        self.assertIn("run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }} ${{ inputs.ref }}", text)
+
+
 class WorkflowTest(unittest.TestCase):
     def setUp(self):
         self.text = (ROOT / ".github" / "workflows" / "product-ci-tip.yml").read_text()
