@@ -2,15 +2,17 @@
 """Stage the Windows preview installer for a draft-release desktop cut, or say why it is left out.
 
 cut-desktop-release.yml's publish job, after it downloads the blowhorn-windows-preview
-artifact that build-windows.yml staged in the same run (called through workflow_call,
+artifact of the build-windows.yml run this cut dispatched (release-desktop/run_windows.py,
 in parallel with build-dmg.yml). The cut publishes the public draft once, so the
 installer has to be on the draft before that, and a Windows failure must never hold
 back the Mac release. So this script never fails the job: it writes windows=true only
 when every check below holds, and otherwise writes windows=false with the reason in
 the log, and the cut publishes the Mac build only.
 
-- the called build-windows job concluded success (WINDOWS_RESULT);
-- this run's latest attempt has exactly one "Windows build" and one "Windows smoke"
+- the cut's windows job concluded success (WINDOWS_RESULT);
+- WINDOWS_RUN_ID is a successful dispatched build-windows.yml run on master, named for
+  this version and PRODUCT_REF (publish-dmg/windows.py's check_run);
+- that run's latest attempt has exactly one "Windows build" and one "Windows smoke"
   job, both concluded success (a skipped smoke is not a verified installer);
 - the product commit the cut prepared and built (PRODUCT_REF) is the commit
   desktop-v<version> (or refs/releases/desktop-v<version>) points at, the rule
@@ -27,8 +29,8 @@ both publish paths accept the same installer. On success it stages dist/windows/
 with the installer, its .sha256 and Blowhorn-Preview.cer.
 
 Env: WINDOWS_RESULT (needs.windows.result), PRODUCT_REF, VERSION (X.Y.Z),
-ARTIFACT_DIR (where the artifact was downloaded; may be missing), GH_TOKEN
-(actions: read), GITHUB_REPOSITORY, GITHUB_RUN_ID, PRODUCT_TOKEN (read-only product
+ARTIFACT_DIR (where the artifact was downloaded; may be missing), WINDOWS_RUN_ID,
+GH_TOKEN (actions: read), GITHUB_REPOSITORY, PRODUCT_TOKEN (read-only product
 source token, sent only to api.github.com), GITHUB_OUTPUT.
 """
 
@@ -70,7 +72,7 @@ def check_jobs(jobs: dict) -> None:
             raise Omit(f"'{name}' concluded {found[0].get('conclusion')!r}, expected 'success'")
 
 
-def stage(env: dict, lookup=None, list_jobs=None) -> dict:
+def stage(env: dict, lookup=None, list_jobs=None, read_run=None) -> dict:
     result = env.get("WINDOWS_RESULT", "").strip()
     if result != "success":
         raise Omit(f"the Windows preview build concluded {result or 'unknown'!r}")
@@ -79,9 +81,9 @@ def stage(env: dict, lookup=None, list_jobs=None) -> dict:
         raise Omit(f"VERSION must be X.Y.Z, got {version!r}")
     ref = env.get("PRODUCT_REF", "").strip()
     repo = env.get("GITHUB_REPOSITORY", "")
-    run_id = env.get("GITHUB_RUN_ID", "")
-    if not repo or not run_id:
-        raise Omit("GITHUB_REPOSITORY and GITHUB_RUN_ID are required")
+    run_id = env.get("WINDOWS_RUN_ID", "")
+    if not repo or not windows.RUN_ID.fullmatch(run_id):
+        raise Omit("GITHUB_REPOSITORY and a numeric WINDOWS_RUN_ID are required")
     token = env.get("PRODUCT_TOKEN", "")
     if not token:
         raise Omit("PRODUCT_TOKEN (DMG_SOURCE_TOKEN) is missing, so the product tag cannot be checked")
@@ -91,6 +93,13 @@ def stage(env: dict, lookup=None, list_jobs=None) -> dict:
     if OUT.exists():
         raise Omit(f"{OUT} already exists")
 
+    try:
+        run = (read_run or default_read_run)(repo, run_id)
+        built = windows.check_run(run, repo, version)
+    except windows.WindowsError as error:
+        raise Omit(str(error)) from None
+    if built != ref:
+        raise Omit(f"run {run_id} built product commit {built}, not the cut's {ref}")
     jobs = (list_jobs or default_list_jobs)(repo, run_id)
     check_jobs(jobs)
     try:
@@ -114,6 +123,10 @@ def stage(env: dict, lookup=None, list_jobs=None) -> dict:
     size = exe.stat().st_size
     print(f"windows: staged {exe.name} ({size} bytes, sha256 {digest}), its .sha256 and {windows.CERT.name}, built from {tag} ({ref})")
     return {"windows": "true", "windows_installer": exe.name, "windows_sha256": digest}
+
+
+def default_read_run(repo: str, run_id: str) -> dict:
+    return windows.gh_json("api", f"repos/{repo}/actions/runs/{run_id}")
 
 
 def default_list_jobs(repo: str, run_id: str) -> dict:

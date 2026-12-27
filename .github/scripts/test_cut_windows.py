@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the Windows preview installer on a draft-release desktop cut.
 
-cut-desktop-release.yml calls build-windows.yml next to build-dmg.yml and
+cut-desktop-release.yml runs build-windows.yml as its own run next to build-dmg.yml and
 attaches the installer to the public draft only when it verifies. A Windows
 failure must leave the Mac release alone: stage_cut_windows.py then reports
 windows=false instead of failing. attach_dmg.py uploads the staged installer,
@@ -26,6 +26,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE / "release-desktop"))
 sys.path.insert(0, str(HERE / "publish-dmg"))
 import attach_dmg  # noqa: E402
+import run_windows  # noqa: E402
 import stage_cut_windows as stage  # noqa: E402
 import windows  # noqa: E402
 
@@ -77,7 +78,7 @@ class StageTest(unittest.TestCase):
             "VERSION": "3.0.5",
             "ARTIFACT_DIR": str(self.artifact),
             "GITHUB_REPOSITORY": "blowhorn-ai/blowhorn-site",
-            "GITHUB_RUN_ID": "1",
+            "WINDOWS_RUN_ID": "7",
             "PRODUCT_TOKEN": "read-only",
             "GITHUB_OUTPUT": str(self.output),
         }
@@ -94,10 +95,17 @@ class StageTest(unittest.TestCase):
         manifest = {"version": "3.0.5", "ref": REF, "installer": EXE, "sha256": digest, "signer_thumbprint": signer}
         (self.artifact / windows.MANIFEST).write_text(json.dumps(manifest))
 
-    def run_main(self, job_list=None, tag_sha=REF):
+    def dispatched(self, **change) -> dict:
+        repo = {"full_name": "blowhorn-ai/blowhorn-site"}
+        return {"path": windows.WORKFLOW_PATH, "event": "workflow_dispatch", "head_branch": windows.BRANCH,
+                "status": "completed", "conclusion": "success", "repository": repo, "head_repository": repo,
+                "display_title": f"Build Windows preview 3.0.5 {REF}", **change}
+
+    def run_main(self, job_list=None, tag_sha=REF, run=None):
         listed = jobs() if job_list is None else job_list
         with mock.patch.dict(os.environ, self.env, clear=True), \
-             mock.patch.object(stage, "default_list_jobs", lambda repo, run: listed), \
+             mock.patch.object(stage, "default_read_run", lambda repo, run_id: run or self.dispatched()), \
+             mock.patch.object(stage, "default_list_jobs", lambda repo, run_id: listed), \
              mock.patch.object(stage, "peel", lambda token, name: tag_sha if name == "tags/desktop-v3.0.5" else None):
             code = stage.main()
         return code, self.output.read_text()
@@ -111,6 +119,14 @@ class StageTest(unittest.TestCase):
         self.assertIn("windows=true", out)
         self.assertEqual(self.staged(), sorted([EXE, f"{EXE}.sha256", "Blowhorn-Preview.cer"]))
         self.assertEqual((self.dir / "dist" / "windows" / "Blowhorn-Preview.cer").read_bytes(), CERT)
+
+    def test_a_run_that_built_another_commit_or_failed_is_left_out(self):
+        for change in ({"display_title": f"Build Windows preview 3.0.5 {OTHER}"}, {"conclusion": "failure"},
+                       {"event": "push"}):
+            with self.subTest(change=change):
+                self.output.write_text("")
+                code, out = self.run_main(run=self.dispatched(**change))
+                self.assertEqual((code, out), (0, "windows=false\n"))
 
     def test_bare_job_names_are_accepted_too(self):
         code, out = self.run_main(jobs(prefix=""))
@@ -262,10 +278,47 @@ class AttachWindowsTest(unittest.TestCase):
         self.assertNotIn(("release", "edit", "v3.0.5", "--repo", "blowhorn-ai/blowhorn-site", "--draft=false"), self.calls)
 
 
+class RunWindowsTest(unittest.TestCase):
+    TITLE = f"Build Windows preview 3.0.5 {REF}"
+
+    def run_it(self, conclusion="success", appears=True):
+        calls, output = [], Path(tempfile.mkdtemp()) / "out"
+
+        def gh(*args):
+            calls.append(args)
+            if args[:2] == ("run", "list"):
+                old = [{"databaseId": 5, "displayTitle": self.TITLE}]
+                dispatched = any(c[:2] == ("workflow", "run") for c in calls)
+                return json.dumps(old + ([{"databaseId": 9, "displayTitle": self.TITLE}] if dispatched and appears else []))
+            if args[:2] == ("run", "view"):
+                return json.dumps({"status": "completed", "conclusion": conclusion})
+            return ""
+
+        env = {"PRODUCT_REF": REF, "VERSION": "3.0.5", "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": str(output)}
+        with mock.patch.object(run_windows, "gh", gh):
+            try:
+                return run_windows.run(env, sleep=lambda _: None), calls, output
+            except run_windows.CutWindowsError as error:
+                return error, calls, output
+
+    def test_dispatches_master_with_only_the_pin_and_takes_the_new_run(self):
+        result, calls, output = self.run_it()
+        self.assertEqual(result, "9")
+        self.assertEqual(output.read_text(), "run_id=9\n")
+        dispatch = [c for c in calls if c[:2] == ("workflow", "run")]
+        self.assertEqual(dispatch, [("workflow", "run", "build-windows.yml", "--repo", "o/r", "--ref", "master",
+                                     "-f", f"ref={REF}", "-f", "version=3.0.5")])
+
+    def test_a_failed_or_missing_run_fails_the_job(self):
+        self.assertIsInstance(self.run_it(conclusion="failure")[0], run_windows.CutWindowsError)
+        self.assertIsInstance(self.run_it(appears=False)[0], run_windows.CutWindowsError)
+
+
 class CutWorkflowTest(unittest.TestCase):
     def test_cut_builds_windows_in_parallel_and_publishes_mac_when_it_fails(self):
         text = (ROOT / ".github" / "workflows" / "cut-desktop-release.yml").read_text()
-        self.assertIn("uses: ./.github/workflows/build-windows.yml", text)
+        self.assertNotIn("uses: ./.github/workflows/build-windows.yml", text)
+        self.assertIn("run-id: ${{ needs.windows.outputs.run_id }}", text)
         self.assertIn("needs: [prepare, build, windows]", text)
         self.assertIn("needs.build.result == 'success'", text)
         self.assertIn("--windows-dir dist/windows", text)
@@ -273,9 +326,15 @@ class CutWorkflowTest(unittest.TestCase):
         self.assertIn("needs: prepare", windows_job)
         mac_job = text.split("\n  build:\n", 1)[1].split("\n  windows:\n", 1)[0]
         self.assertIn("needs: prepare", mac_job)
-        for job in (mac_job, windows_job):
-            self.assertIn("ref: ${{ needs.prepare.outputs.ref }}", job)
-            self.assertIn("version: ${{ needs.prepare.outputs.version }}", job)
+        # Both builds get the one commit and version prepare pinned.
+        self.assertIn("ref: ${{ needs.prepare.outputs.ref }}", mac_job)
+        self.assertIn("version: ${{ needs.prepare.outputs.version }}", mac_job)
+        self.assertIn("PRODUCT_REF: ${{ needs.prepare.outputs.ref }}", windows_job)
+        self.assertIn("VERSION: ${{ needs.prepare.outputs.version }}", windows_job)
+        self.assertIn("release-desktop/run_windows.py", windows_job)
+        # The dispatched run reads its own signing environment; the cut hands it no secret.
+        self.assertNotIn("secrets.", windows_job)
+        self.assertIn("actions: write", windows_job)
         self.assertNotIn("BLOWHORN_RELEASE_TOKEN", windows_job)
         self.assertNotIn("secrets: inherit", windows_job)
 

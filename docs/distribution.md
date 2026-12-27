@@ -105,8 +105,11 @@ release is still a draft before it touches the product. It then
 bumps and tags `desktop-vX.Y.Z` in the private product repository, calls
 `build-dmg.yml` for Linux gates and the signed DMG, and attaches the image
 to both the private `desktop-vX.Y.Z` release and this public `vX.Y.Z`
-release. In parallel with `build-dmg.yml` it calls `build-windows.yml` for
-the same tagged commit, on the GitHub-hosted path. The publish job attaches
+release. In parallel with `build-dmg.yml` it starts `build-windows.yml`, as
+its own run, for the same tagged commit, on the GitHub-hosted path, and waits
+for it. A dispatched run reads the `windows-preview-signing` secrets itself,
+so the cut passes and inherits none. Cancelling the cut does not cancel that
+run. The publish job attaches
 the Windows preview installer, its `.sha256` and `Blowhorn-Preview.cer` to
 the public draft only when that build and its smoke succeeded and the
 artifact verifies (same file, checksum and signer checks as
