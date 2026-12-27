@@ -822,7 +822,7 @@ class WindowsChromeStartWorkflowTest(unittest.TestCase):
 
 
 class ProductCiRustToolchainTest(unittest.TestCase):
-    """The rust job installs whatever product/engine/rust/rust-toolchain.toml pins.
+    """Each job installs whatever product/engine/rust/rust-toolchain.toml pins.
 
     The version must not be copied into this public repo: when the product
     raises the pin, this workflow has to follow without a second edit.
@@ -836,6 +836,16 @@ class ProductCiRustToolchainTest(unittest.TestCase):
         self.assertNotIn("default-toolchain 1.85", text)
         self.assertNotRegex(text, r"default-toolchain [0-9]")
         self.assertNotRegex(text, r"name: rust \([0-9]")
+
+    def test_every_job_installs_the_toolchain_before_its_suite(self):
+        # The desktop tests compile the analysis kernel to WebAssembly before
+        # the first test runs, so that job needs the toolchain as well.
+        for name, job in _product_ci_jobs().items():
+            runs = [step.get("run", "") for step in job["steps"]]
+            install = next((i for i, run in enumerate(runs) if "rustup toolchain install" in run), None)
+            suite = next(i for i, run in enumerate(runs) if "make product-ci" in run)
+            self.assertIsNotNone(install, name)
+            self.assertLess(install, suite, name)
 
 
 def _product_ci_jobs():

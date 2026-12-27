@@ -110,6 +110,20 @@ jobs:
         with:
           node-version: 22
 
+      # The desktop tests and the build compile the product's analysis kernel to
+      # WebAssembly first, with the toolchain (and wasm32 target) the product
+      # pins. Same command as the rust job below.
+      - name: Install the product's pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.cargo/bin:$PATH"
+          test -f product/engine/rust/rust-toolchain.toml
+          cd product/engine/rust && timeout 600 rustup toolchain install
+
       # Encrypts a failed suite's log for the artifact below. Optional: without
       # it run.py says so and nothing is uploaded.
       - name: Install age
