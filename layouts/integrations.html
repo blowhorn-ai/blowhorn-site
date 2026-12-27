@@ -23,9 +23,17 @@
         </header>
         {{- partial "integrations/platform-views.html" . }}
         <div class="integrations-catalog" data-action-filter>
-        <nav id="action-filter" class="action-filter" aria-label="Filter by action">
-          <p class="label">By action</p>
-          <div class="action-filter-picks">
+        <nav id="action-filter" class="action-filter" data-action-nav aria-label="Filter by action">
+          <div class="action-filter-head">
+            <p class="label">By action</p>
+            <button type="button" class="action-filter-toggle" data-action-toggle aria-expanded="false" aria-controls="action-filter-picks">
+              <span class="action-filter-toggle-text">
+                <span class="action-filter-toggle-label">Filter:</span>
+                <span class="action-filter-current" data-action-current>All</span>
+              </span>
+            </button>
+          </div>
+          <div id="action-filter-picks" class="action-filter-picks" data-action-picks>
             <a class="plat-action is-on" href="#integrations-title" data-action-chip="">All</a>
             {{- range $actions }}
             <a class="plat-action" href="#{{ .slug }}" data-action-chip="{{ .id }}">{{ .name }}</a>

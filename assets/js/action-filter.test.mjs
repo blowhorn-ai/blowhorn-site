@@ -24,7 +24,7 @@ function makeClassList(initial = []) {
   };
 }
 
-function makeEl(tag, attrs = {}, initialClasses = []) {
+function makeEl(tag, attrs = {}, initialClasses = [], textContent = "") {
   const listeners = {};
   const attrMap = { ...attrs };
   return {
@@ -32,10 +32,12 @@ function makeEl(tag, attrs = {}, initialClasses = []) {
     hidden: false,
     id: attrMap.id || "",
     attrs: attrMap,
+    textContent,
     classList: makeClassList(initialClasses),
     children: [],
     listeners,
     scrolled: 0,
+    focused: 0,
     addEventListener(type, fn) {
       if (!listeners[type]) listeners[type] = [];
       listeners[type].push(fn);
@@ -58,6 +60,9 @@ function makeEl(tag, attrs = {}, initialClasses = []) {
     scrollIntoView() {
       this.scrolled += 1;
     },
+    focus() {
+      this.focused += 1;
+    },
     contains(other) {
       return this === other || this.children.includes(other);
     },
@@ -65,11 +70,17 @@ function makeEl(tag, attrs = {}, initialClasses = []) {
 }
 
 function createEnv(initialHash = "", search = "") {
-  const chipAll = makeEl("a", { "data-action-chip": "", href: "#integrations-title" }, ["is-on"]);
-  const chipPost = makeEl("a", { "data-action-chip": "post", href: "#action-post" });
-  const chipComment = makeEl("a", { "data-action-chip": "comment", href: "#action-comment" });
-  const chipStar = makeEl("a", { "data-action-chip": "star", href: "#action-star" });
+  const chipAll = makeEl("a", { "data-action-chip": "", href: "#integrations-title" }, ["is-on"], "All");
+  const chipPost = makeEl("a", { "data-action-chip": "post", href: "#action-post" }, [], "Publish a post");
+  const chipComment = makeEl("a", { "data-action-chip": "comment", href: "#action-comment" }, [], "Comment or reply");
+  const chipStar = makeEl("a", { "data-action-chip": "star", href: "#action-star" }, [], "Star a repository");
   const chips = [chipAll, chipPost, chipComment, chipStar];
+
+  const currentEl = makeEl("span", { "data-action-current": "" }, [], "All");
+  const toggleBtn = makeEl("button", { "data-action-toggle": "", "aria-expanded": "false", "aria-controls": "action-filter-picks" });
+  toggleBtn.children = [currentEl];
+  const filterNav = makeEl("nav", { id: "action-filter", "data-action-nav": "" }, ["action-filter"]);
+  filterNav.children = [toggleBtn, ...chips];
 
   const cardAlpha = makeEl("li", { "data-action-card": "", "data-actions": "post comment" });
   const cardBeta = makeEl("li", { "data-action-card": "", "data-actions": "comment" });
@@ -96,7 +107,7 @@ function createEnv(initialHash = "", search = "") {
 
   const groupPost = makeEl("section", { "data-action-group": "post" });
   const root = makeEl("div", { "data-action-filter": "" });
-  root.children = [...chips, catBrowser, catDev, groupPost];
+  root.children = [filterNav, ...chips, catBrowser, catDev, groupPost];
   root.querySelectorAll = (sel) => {
     if (sel === "[data-action-chip]") return chips;
     if (sel === "[data-action-card]") return cards;
@@ -106,12 +117,17 @@ function createEnv(initialHash = "", search = "") {
   };
   root.querySelector = (sel) => {
     if (sel === "[data-action-card]") return cards[0];
+    if (sel === "[data-action-nav]") return filterNav;
+    if (sel === "[data-action-toggle]") return toggleBtn;
+    if (sel === "[data-action-current]") return currentEl;
     return null;
   };
   root.contains = (node) => node === catBrowser || node === catDev || cards.includes(node);
 
   const catLink = makeEl("a", { href: "#cat-browser" });
+  const outsideEl = makeEl("div");
   const windowListeners = {};
+  const docListeners = {};
   const replaceCalls = [];
   let cardDealCalls = 0;
 
@@ -148,12 +164,24 @@ function createEnv(initialHash = "", search = "") {
       if (id === "cat-dev") return catDev;
       return null;
     },
+    addEventListener(type, fn) {
+      if (!docListeners[type]) docListeners[type] = [];
+      docListeners[type].push(fn);
+    },
+    dispatch(type, ev = {}) {
+      (docListeners[type] || []).forEach((fn) => fn(ev));
+    },
   };
 
   vm.runInNewContext(source, { window: windowObj, document: documentObj, history: windowObj.history });
 
   return {
     root,
+    filterNav,
+    toggleBtn,
+    currentEl,
+    outsideEl,
+    documentObj,
     chips: { all: chipAll, post: chipPost, comment: chipComment, star: chipStar },
     cards: { alpha: cardAlpha, beta: cardBeta, gamma: cardGamma },
     sections: { browser: catBrowser, dev: catDev },
@@ -337,4 +365,66 @@ test("navigation from action to #action-filter to category and back/forward stay
   env.windowObj.dispatchHash("#cat-dev");
   assert.equal(env.chips.all.getAttribute("aria-current"), "true");
   assert.equal(env.sections.dev.scrolled, 2);
+});
+
+test("compact filter toggle updates aria-expanded, syncs label, and collapses on chip selection", () => {
+  const env = createEnv("#action-post");
+  assert.equal(env.currentEl.textContent, "Publish a post");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+
+  // Open filter panel via toggle
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  assert.equal(env.filterNav.classList.contains("is-open"), true);
+
+  // Selecting a chip via pointer closes panel without forcing focus jump
+  env.chips.star.dispatch("click", { detail: 1, preventDefault() {} });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.currentEl.textContent, "Star a repository");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
+  assert.equal(env.toggleBtn.focused, 0);
+
+  // Reopen and select All via keyboard (detail === 0): collapses and returns focus to toggle
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.chips.all.dispatch("click", { detail: 0, preventDefault() {} });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.currentEl.textContent, "All");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), false);
+  assert.equal(env.toggleBtn.focused, 1);
+});
+
+test("Escape and outside clicks close the open filter panel", () => {
+  const env = createEnv("");
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+
+  // Escape closes and returns focus to toggle
+  let prevented = false;
+  env.filterNav.dispatch("keydown", { key: "Escape", preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.toggleBtn.focused, 1);
+
+  // Reopen; clicking inside nav keeps it open, clicking outside closes it
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.documentObj.dispatch("click", { target: env.chips.post });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.documentObj.dispatch("click", { target: env.outsideEl });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+
+  // Reopen; hashchange closes it and syncs label
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.windowObj.dispatchHash("#action-comment");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.currentEl.textContent, "Comment or reply");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
 });
