@@ -1,7 +1,7 @@
 name: Release desktop
 
 # Start a cut against an existing draft. GitHub Actions does not fire release
-# created/edited/deleted workflows for drafts, and a published release is immutable.
+# created/edited/deleted workflows for drafts, and the cut never adds to a published release.
 # This dispatcher has no product write or signing secrets. It starts the paired
 # Mac and Windows cut on master, using the same entry for the UI and make.
 on:

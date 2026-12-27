@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Fetch and verify the Windows preview build for the public vX.Y.Z release.
 
-publish-dmg.yml step `make dmg-windows`. Public releases are immutable, so the
-Windows installer must be on the draft before it is published; this step stages
+publish-dmg.yml step `make dmg-windows`. This publish path wants the
+Windows installer on the draft before it is published (attach-windows.yml
+adds a late one); this step stages
 it next to the DMG and release.sh uploads it with the DMG.
 
 Without WINDOWS_RUN_ID it writes windows=false and stages nothing: a release

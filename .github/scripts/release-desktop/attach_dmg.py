@@ -2,7 +2,7 @@
 
 The private product release (desktop-vVERSION) is uploaded with
 BLOWHORN_RELEASE_TOKEN and then published. The public site release
-(vVERSION) must still be a draft: public releases are immutable, so the
+(vVERSION) must still be a draft: the cut never adds to a published release, so the
 DMG, SHA256SUMS.txt, CLI tarball and its .sha256 are attached to that
 draft and only then is it published with `gh release edit --draft=false`.
 Secret values are never printed. The manifest is checked against the same

@@ -2,7 +2,7 @@
 """Stage the CLI tarball that a signed build-dmg.yml run already cut.
 
 publish-dmg.yml step `make dmg-cli`, after the DMG is downloaded. Public
-releases are immutable, so the CLI tarball must be on the draft before it is
+releases carry their CLI tarball from the start, so the CLI tarball must be on the draft before it is
 published; with DMG_RUN_ID, release.sh attaches the tarball and its .sha256 in
 the same `gh release create`, and a release run from any system publishes
 without a Mac.

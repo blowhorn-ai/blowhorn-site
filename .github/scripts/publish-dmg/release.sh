@@ -12,7 +12,7 @@
 # `gh release edit --draft=false`. A prerelease publishes without waiting for
 # a tarball. When DRAFT is true, the release stays a draft. If the tarball
 # never arrives, this fails and leaves the draft unpublished, so the tag
-# never becomes an immutable published release without those assets.
+# is never published without those assets.
 #
 # When dmg-cli staged dist/cli/ (publish-dmg's dmg_run_id), the CLI tarball and
 # its .sha256 come from the signed build-dmg.yml run: they are attached in the
@@ -99,8 +99,8 @@ else
 fi
 gh release create "$VERSION" "${flags[@]}" dist/*.dmg dist/SHA256SUMS.txt ${windows[@]+"${windows[@]}"} ${cli[@]+"${cli[@]}"}
 
-# Immutable releases take no upload once published, so a Windows or CLI file whose
-# digest on the draft differs from the staged one must never be published.
+# A Windows or CLI file whose digest on the draft differs from the staged one
+# must never be published.
 if [[ ${#windows[@]} -gt 0 || ${#cli[@]} -gt 0 ]]; then
   assets="$(gh release view "$VERSION" --json assets)"
   for file in ${windows[@]+"${windows[@]}"} ${cli[@]+"${cli[@]}"}; do
@@ -108,7 +108,7 @@ if [[ ${#windows[@]} -gt 0 || ${#cli[@]} -gt 0 ]]; then
     want="sha256:$(sha256_of "$file") $(wc -c <"$file" | tr -d ' ')"
     got="$(jq -r --arg name "$name" '[.assets[] | select(.name == $name)] | if length == 1 then "\(.[0].digest // "none") \(.[0].size)" else "missing" end' <<<"$assets")"
     if [[ "$got" != "$want" ]]; then
-      echo "::error::draft ${VERSION} holds ${name} as '${got}', expected '${want}'; leaving it a draft so it is not published immutable with a bad asset"
+      echo "::error::draft ${VERSION} holds ${name} as '${got}', expected '${want}'; leaving it a draft so it is not published with a bad asset"
       exit 1
     fi
     label=windows; [[ "$file" == dist/cli/* ]] && label=cli
@@ -172,7 +172,7 @@ draft_has_cli_tarball() {
 waited=0
 until draft_has_cli_tarball; do
   if [[ "$waited" -ge "$WAIT" ]]; then
-    echo "::error::draft ${VERSION} has no ${tarball} (and ${shafile}) after ${WAIT}s; leaving it a draft so it is not published immutable without the CLI assets. Re-send the publish with dmg_run_id (a build-dmg.yml run of this version, kept 1 day; re-run build-dmg.yml in developer-id mode if it has expired) to attach the signed build's tarball, or upload both files to the draft from the product repo with tools/scripts/release/publish-cli-formula.sh."
+    echo "::error::draft ${VERSION} has no ${tarball} (and ${shafile}) after ${WAIT}s; leaving it a draft so it is not published without the CLI assets. Re-send the publish with dmg_run_id (a build-dmg.yml run of this version, kept 1 day; re-run build-dmg.yml in developer-id mode if it has expired) to attach the signed build's tarball, or upload both files to the draft from the product repo with tools/scripts/release/publish-cli-formula.sh."
     exit 1
   fi
   echo "waiting for ${tarball} on draft ${VERSION} (${waited}s of ${WAIT}s)"

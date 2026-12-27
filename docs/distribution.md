@@ -309,7 +309,8 @@ gh workflow run attach-windows.yml -f version=vX.Y.Z -f windows_run_id=<run id>
 
 It runs the publish path's checks on that `build-windows.yml` run, uploads the
 installer, its `.sha256` and `Blowhorn-Preview.cer`, replaces the "no preview
-build" line in the notes and pins the download page. It never replaces an
+build" line in the notes, and lists it on the download page only when that
+page already pins this version. It never replaces an
 asset, and it refuses a draft or an immutable release, so releases published
 while immutable releases were on cannot take it. The run's artifact is kept
 one day.

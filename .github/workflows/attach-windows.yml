@@ -3,8 +3,8 @@ name: Attach a late Windows preview
 # A Windows preview build that finishes after vX.Y.Z is already public:
 # verify that build-windows.yml run with the publish path's own checks
 # (publish-dmg/windows.py), add its installer, .sha256 and
-# Blowhorn-Preview.cer to the release, and pin the download page. Nothing else
-# on the release changes (publish-dmg/attach_windows.py). The release must not
+# Blowhorn-Preview.cer to the release, and list it on the download page when
+# that page already pins this version. Nothing else on the release changes (publish-dmg/attach_windows.py). The release must not
 # be immutable. See docs/distribution.md.
 
 on:
@@ -101,6 +101,13 @@ jobs:
           DRAFT: "false"
           PRERELEASE: "false"
         run: |
+          # Only the Windows card of the version already pinned: a late attach
+          # never moves the Mac download.
+          pinned="v$(jq -r .version data/download.json)"
+          if [ "$pinned" != "$VERSION" ]; then
+            echo "data/download.json pins $pinned, not $VERSION; unchanged"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           make dmg-pin-download
