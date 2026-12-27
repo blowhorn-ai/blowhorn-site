@@ -394,7 +394,7 @@ class RunStepsTest(unittest.TestCase):
         steps = run.windows_steps()
         self.assertEqual([step.label for step in steps], ["rust toolchain", "cargo test"])
         self.assertEqual(steps[0].argv, ("rustup", "toolchain", "install"))
-        self.assertEqual(steps[1].argv[:3], ("cargo", "test", "-p"))
+        self.assertEqual(steps[1].argv[:4], ("cargo", "test", "--no-fail-fast", "-p"))
         self.assertIn("blowhorn-winservice", steps[1].argv)
         self.assertEqual(steps[1].cwd, "engine/rust")
         self.assertEqual(steps[1].counts, "cargo")
@@ -756,6 +756,29 @@ class ProductCiConcurrencyTest(unittest.TestCase):
         self.assertNotEqual(manual, called)
 
 
+
+
+class CaseResultsTest(unittest.TestCase):
+    LOG = (
+        "     Running unittests src/lib.rs (target\\debug\\deps\\blowhorn_cdp-0a1b2c.exe)\n"
+        "test timer::tests::fires ... ok\n"
+        "test live_chrome::types ... FAILED\n"
+        "test walk::slow ... ignored, needs Chrome\n"
+        "test result: FAILED. 1 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out\n"
+    )
+
+    def test_every_case_is_recorded_with_its_target_and_outcome(self):
+        body = run.results.document(self.LOG, platform="windows", suite="cargo-test", commit="a" * 40,
+                                    status=101, url="", scope=["blowhorn-cdp"])
+        self.assertEqual(body["result"], "failed")
+        self.assertEqual(body["counts"], {"passed": 1, "failed": 1, "ignored": 1})
+        self.assertEqual(body["cases"][1], ["blowhorn_cdp", "live_chrome::types", "fail"])
+        self.assertEqual(body["failed"], ["blowhorn_cdp::live_chrome::types"])
+
+    def test_a_build_that_never_reached_a_test_is_not_a_test_failure(self):
+        body = run.results.document("error[E0425]: cannot find value", platform="windows", suite="cargo-test",
+                                    commit="a" * 40, status=101, url="", scope=[])
+        self.assertEqual((body["result"], body["cases"]), ("did-not-run", []))
 
 
 class WindowsChromeStartWorkflowTest(unittest.TestCase):

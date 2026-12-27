@@ -36,8 +36,10 @@ locally in the product checkout (`make tests`).
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -48,6 +50,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "encrypted-log"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from command_utils import command_argv  # noqa: E402
 import encrypted_log  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import results  # noqa: E402
 
 ANSI =re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 PYTEST_SUMMARY = re.compile(r"^=*\s*(.*?) in \d+(?:\.\d+)?s(?: \(\d+:\d\d:\d\d\))?\s*=*\s*$")
@@ -147,7 +152,7 @@ def windows_steps() -> list[Step]:
         Step("rust toolchain", ("rustup", "toolchain", "install"), cwd="engine/rust", timeout_s=900),
         Step(
             "cargo test",
-            ("cargo", "test", *[arg for crate in WINDOWS_CRATES for arg in ("-p", crate)]),
+            ("cargo", "test", "--no-fail-fast", *[arg for crate in WINDOWS_CRATES for arg in ("-p", crate)]),
             cwd="engine/rust",
             timeout_s=2400,
             counts="cargo",
@@ -414,6 +419,38 @@ def run_steps(steps: list[Step], product: Path, log: Path, out=sys.stdout, *,
     return 0
 
 
+def encrypt_results(log: Path, status: int, encrypted_dir: Path, env: dict[str, str], out=sys.stdout) -> bool:
+    """Write the run's per-case results as age ciphertext: <encrypted_dir>/windows-results.json.age.
+
+    Reporting only: a problem here is said in one fixed line and never changes the suite's status.
+    """
+    age = shutil.which("age", path=env.get("PATH"))
+    if age is None or encrypted_log.upload_dir_refusal(encrypted_dir, (log.parent,)):
+        print("case results: not recorded (encryption unavailable)", file=out, flush=True)
+        return False
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    body = results.document(
+        log.read_text("utf-8", "replace"),
+        platform="windows",
+        suite="cargo-test",
+        commit=os.environ.get("PRODUCT_REF", ""),
+        status=status,
+        url=f"https://github.com/{repo}/actions/runs/{run_id}" if repo and run_id else "",
+        scope=list(WINDOWS_CRATES),
+    )
+    encrypted_dir.mkdir(parents=True, exist_ok=True)
+    target = encrypted_dir / "windows-results.json.age"
+    done = subprocess.run([age, "--recipient", encrypted_log.LOG_RECIPIENT, "--output", str(target)],
+                          input=json.dumps(body).encode(), capture_output=True, timeout=120)
+    if done.returncode != 0:
+        target.unlink(missing_ok=True)
+        print("case results: not recorded (encryption failed)", file=out, flush=True)
+        return False
+    print(f"case results: recorded {len(body['cases'])} cases", file=out, flush=True)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("suite", choices=("desktop", "rust", "windows"))
@@ -422,6 +459,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--log", required=True, type=Path, help="private log file, never printed")
     parser.add_argument("--encrypted-dir", type=Path,
                         help="on a failure, write the log's age ciphertext here (the workflow uploads it)")
+    parser.add_argument("--results-dir", type=Path,
+                        help="windows: write the run's per-case results here as age ciphertext, pass or fail")
     args = parser.parse_args(argv)
     if args.chrome_start_only and args.suite != "windows":
         parser.error("--chrome-start-only is only valid with the windows suite")
@@ -431,7 +470,10 @@ def main(argv: list[str] | None = None) -> int:
         steps = windows_chrome_start_steps() if args.chrome_start_only else windows_steps()
     else:
         steps = rust_steps()
-    return run_steps(steps, args.product, args.log, suite=args.suite, encrypted_dir=args.encrypted_dir)
+    status = run_steps(steps, args.product, args.log, suite=args.suite, encrypted_dir=args.encrypted_dir)
+    if args.results_dir is not None and args.suite == "windows" and not args.chrome_start_only:
+        encrypt_results(args.log, status, args.results_dir, dict(os.environ))
+    return status
 
 
 if __name__ == "__main__":
