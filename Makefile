@@ -792,6 +792,12 @@ docs-sync-start-checks:
 docs-sync-merge:
 	.github/scripts/sync-docs-merge.sh "$(SYNC_BRANCH)"
 
+## File new test results into the product's test-results branch (needs gh, age and the CI log key):
+## make product-ci-results PRODUCT_CLONE=<dir> RESULTS_WORKTREE=<dir> [DEPLOY=1]
+.PHONY: product-ci-results
+product-ci-results:
+	python3 .github/scripts/product-ci/collect.py --product "$(PRODUCT_CLONE)" --data "$(RESULTS_WORKTREE)" $(if $(DEPLOY),--deploy)
+
 .PHONY: desktop-cut-check-draft desktop-cut-parse-tag
 ## Validate TAG as a desktop tag and pass the normalized tag and version to GITHUB_OUTPUT.
 desktop-cut-parse-tag:
@@ -982,9 +988,3 @@ clean:
 	docs-sync-start-checks \
 	docs-sync-merge \
 	clean
-
-## File new test results into the product's test-results branch (needs gh, age and the CI log key):
-## make product-ci-results PRODUCT_CLONE=<dir> RESULTS_WORKTREE=<dir> [DEPLOY=1]
-.PHONY: product-ci-results
-product-ci-results:
-	python3 .github/scripts/product-ci/collect.py --product "$(PRODUCT_CLONE)" --data "$(RESULTS_WORKTREE)" $(if $(DEPLOY),--deploy)
