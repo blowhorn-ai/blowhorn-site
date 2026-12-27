@@ -39,6 +39,7 @@ def workflow_paths(text: str) -> list[str]:
         step["with"]
         for step in steps
         if step.get("with", {}).get("repository") == "blowhorn-ai/blowhorn"
+        and step["with"].get("ref") != "test-results"
     ]
     if len(checkouts) != 1:
         raise AssertionError(f"internal-site.yml has {len(checkouts)} blowhorn checkouts, expected 1")

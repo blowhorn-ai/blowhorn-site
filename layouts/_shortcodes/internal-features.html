@@ -41,6 +41,8 @@
     {{- if eq .status "shipped" }}{{ $shipped = add $shipped 1 }}{{ else if eq .status "beta" }}{{ $beta = add $beta 1 }}{{ else if eq .status "coming-soon" }}{{ $soon = add $soon 1 }}{{ end -}}
   {{- end -}}
 {{- end -}}
+{{- $testMap := dict -}}
+{{- with resources.Get "internal/test-map.json" }}{{ $testMap = . | transform.Unmarshal }}{{ end -}}
 {{- $labels := dict "shipped" "Shipped" "beta" "Beta" "coming-soon" "Coming soon" -}}
 <style>
 .prose:has(> .feat-block) { max-width: none; }
@@ -92,7 +94,7 @@
 <div data-cmp-block>
 {{ partial "cmp-bar.html" (printf "the %s features table" .name) }}
 <div class="compare-scroll feat-scroll" data-cmp-region role="region" aria-label="{{ .name }} features" tabindex="0"><table class="feat-table">
-<thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Where</th><th scope="col">Platforms</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Docs</th><th scope="col">Field Manual</th><th scope="col">Video</th></tr></thead>
+<thead><tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Where</th><th scope="col">Platforms</th><th scope="col">Status</th><th scope="col">Source</th><th scope="col">Docs</th><th scope="col">Field Manual</th><th scope="col">Video</th><th scope="col">Tests</th></tr></thead>
 <tbody>
 {{- range .features }}
 <tr id="{{ .id }}">
@@ -132,6 +134,7 @@
   {{- if .issue }}<a href="https://github.com/blowhorn-ai/blowhorn/issues/{{ .issue }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end -}}
 {{- end }}{{ end -}}
 </td>
+<td>{{ with index $testMap .id }}<a href="{{ .url }}">{{ .cases }} cases, {{ .suites }} suites</a>{{ else }}<span class="feat-muted">None</span>{{ end }}</td>
 </tr>
 {{- end }}
 </tbody></table></div>

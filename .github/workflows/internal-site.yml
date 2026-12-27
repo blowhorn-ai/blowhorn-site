@@ -132,6 +132,18 @@ jobs:
             internal/features
             schemas/data
 
+      # The recorded test results (data only), for the quality dashboard. Absent
+      # or unreadable, the pages say there is no data; the site still deploys.
+      - name: Check out the recorded test results (read-only deploy key)
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: blowhorn-ai/blowhorn
+          ref: test-results
+          ssh-key: ${{ secrets.BLOWHORN_INTERNAL_READ_KEY }}
+          persist-credentials: false
+          path: .internal-src/results
+
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
@@ -154,6 +166,7 @@ jobs:
           fi
           test -f public-internal/internal/index.html || { echo "::error::The internal build produced no /internal/ index."; exit 1; }
           test -f public-internal/internal/finance/report/index.html || { echo "::error::The internal build produced no finance report."; exit 1; }
+          test -f public-internal/internal/engineering/build-release/quality-dashboard/index.html || { echo "::error::The internal build produced no quality dashboard."; exit 1; }
           test -f public-internal/internal/engineering/index.html || { echo "::error::The internal build produced no engineering index."; exit 1; }
           pages="$(find public-internal -name '*.html' | wc -l | tr -d ' ')"
           echo "Built $pages HTML pages."

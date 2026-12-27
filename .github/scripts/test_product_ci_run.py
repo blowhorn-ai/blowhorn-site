@@ -587,6 +587,12 @@ class ProductCiEncryptedLogWorkflowTest(unittest.TestCase):
                 self.assertTrue(install.get("timeout-minutes"))
                 self.assertLess(names.index("Install age"), steps.index(suite))
                 uploads = [step for step in steps if "upload-artifact" in str(step.get("uses", ""))]
+                # The rust job also keeps every case's outcome, as age ciphertext and nothing else.
+                results = [step for step in uploads if step["with"]["name"].startswith(f"product-ci-{job_id}-results-")]
+                self.assertEqual(len(results), 1 if job_id == "rust" else 0)
+                for step in results:
+                    self.assertEqual(step["with"]["path"], "${{ runner.temp }}/product-ci-results/*.age")
+                uploads = [step for step in uploads if step not in results]
                 self.assertEqual(len(uploads), 1)
                 upload = uploads[0]
                 self.assertEqual(steps.index(upload), len(steps) - 1)

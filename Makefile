@@ -271,6 +271,8 @@ site-build: check-go check-deps
 
 ## Build the internal site (only /internal/, mounted from the blowhorn clone at BLOWHORN_DIR, default ../blowhorn) into public-internal/. Pass BASE_URL=... to set the base URL.
 site-internal-build: check-go check-deps check-blowhorn
+	python3 .github/scripts/internal_quality.py --results "$(or $(QUALITY_RESULTS_DIR),$(BLOWHORN_ABS)/../results)" \
+		--product "$(BLOWHORN_ABS)" --out .generated/quality-dashboard --assets .generated/quality-assets/internal/test-map.json
 	set -e; \
 	if [ -n "$(BASE_URL)" ]; then \
 		base_url="$(BASE_URL)"; \
@@ -733,7 +735,7 @@ PRODUCT_CI_ENCRYPTED_DIR ?= $(or $(RUNNER_TEMP),/tmp)/product-ci-encrypted
 product-ci:
 	@test -n "$(SUITE)" || (echo "usage: make product-ci SUITE=desktop|rust PRODUCT_DIR=<checkout>"; exit 1)
 	python3 .github/scripts/product-ci/run.py $(SUITE) --product "$(PRODUCT_DIR)" --log "$(PRODUCT_CI_LOG)" \
-		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)"
+		--encrypted-dir "$(PRODUCT_CI_ENCRYPTED_DIR)" $(if $(PRODUCT_CI_RESULTS_DIR),--results-dir "$(PRODUCT_CI_RESULTS_DIR)")
 
 ## Run the fixed Windows Chrome launch fixtures, locally or in windows-product-ci.yml.
 PRODUCT_CI_WINDOWS_PYTHON ?= python3
@@ -980,3 +982,9 @@ clean:
 	docs-sync-start-checks \
 	docs-sync-merge \
 	clean
+
+## File new test results into the product's test-results branch (needs gh, age and the CI log key):
+## make product-ci-results PRODUCT_CLONE=<dir> RESULTS_WORKTREE=<dir> [DEPLOY=1]
+.PHONY: product-ci-results
+product-ci-results:
+	python3 .github/scripts/product-ci/collect.py --product "$(PRODUCT_CLONE)" --data "$(RESULTS_WORKTREE)" $(if $(DEPLOY),--deploy)
