@@ -34,6 +34,14 @@ def code(text: str) -> str:
     return "`" + str(text).replace("`", "'").replace("|", "\\|") + "`"
 
 
+def prose(text: str) -> str:
+    """A doc comment's sentence: balanced backticks stay code, everything else is literal."""
+    parts = " ".join(str(text).split()).split("`")
+    if len(parts) % 2 == 0:
+        return md(text)
+    return "".join(code(p) if i % 2 else re.sub(r"([\\*_{}\[\]<>|#~])", r"\\\1", p) for i, p in enumerate(parts))
+
+
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "unknown"
 
@@ -113,10 +121,10 @@ class Model:
         rows = []
         for key in sorted(keys, key=order):
             file, about = self.info(key)
-            name = code(key[1])
+            name = code(key[1].replace("::", "::\u200b").replace("_", "_\u200b"))
             if file:
                 name = f"[{name}]({REPO}/blob/master/{file})"
-            rows.append([name, md(about)] + [self.cell(key, p) for p, _ in PLATFORMS])
+            rows.append([name, prose(about)] + [self.cell(key, p) for p, _ in PLATFORMS])
         return rows
 
 

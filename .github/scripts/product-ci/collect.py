@@ -16,6 +16,7 @@ import json
 import re
 import subprocess
 import tempfile
+import textwrap
 import tomllib
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def test_index(product: Path) -> dict:
             for after in lines[i + 1:i + 8]:
                 if match := re.match(r"\s*(?:pub )?(?:async )?fn (\w+)", after):
                     index.setdefault(match.group(1), []).append(
-                        (crate, str(file.relative_to(product)), " ".join(doc)[:400]))
+                        (crate, str(file.relative_to(product)), textwrap.shorten(" ".join(doc), 400, placeholder=" ...")))
                     break
     return index
 
