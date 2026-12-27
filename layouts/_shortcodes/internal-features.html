@@ -134,7 +134,7 @@
   {{- if .issue }}<a href="https://github.com/blowhorn-ai/blowhorn/issues/{{ .issue }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end -}}
 {{- end }}{{ end -}}
 </td>
-<td>{{ with index $testMap .id }}<a href="{{ .url }}">{{ .cases }} cases, {{ .suites }} suites</a>{{ else }}<span class="feat-muted">None</span>{{ end }}</td>
+<td>{{ with index $testMap .id }}<a href="{{ .url }}">{{ .cases }} case{{ if ne (int .cases) 1 }}s{{ end }}, {{ .suites }} suite{{ if ne (int .suites) 1 }}s{{ end }}</a>{{ else }}<span class="feat-muted">None</span>{{ end }}</td>
 </tr>
 {{- end }}
 </tbody></table></div>
