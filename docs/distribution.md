@@ -113,7 +113,7 @@ artifact verifies (same file, checksum and signer checks as
 `publish-dmg.yml`, plus the product tag check on the prepared commit). If
 the Windows build or smoke failed, or the artifact does not verify, the cut
 publishes the Mac build only and logs why Windows was left out. The draft is
-published once, so immutable releases stay enabled. A prerelease carries the
+published once. A prerelease carries the
 installer too. `cut-desktop-release.yml` does not pin `data/download.json`;
 that stays with `publish-dmg.yml`'s `pin` job or a manual pin. The entry accepts
 only desktop draft tags matching `vX.Y.Z`; it does not subscribe to release events.
@@ -131,7 +131,7 @@ checkout and the private release attach).
 remains the local sign and notarize fallback. `make release-request VERSION=X.Y.Z`
 creates a draft public `vX.Y.Z` release and dispatches the same entry workflow. The cut attaches the signed DMG and the CLI tarball
 to that draft, publishes it, and stamps the Homebrew cask. The release
-must be created as a draft: a published release is immutable.
+must be created as a draft: the cut never adds to a published release.
 
 **Triggers for `build-dmg.yml`:** `workflow_dispatch`, `repository_dispatch`
 with event type `build-dmg`, and `workflow_call` from
@@ -297,6 +297,22 @@ A key holder reads it the same way:
 ```bash
 make build-dmg-log RUN=<run id> JOB=adhoc   # or JOB=signed; KEY=<identity file>, ATTEMPT=<n>
 ```
+
+## Attaching a late Windows build
+
+A Windows build that finishes after `vX.Y.Z` is public goes on with
+**Attach a late Windows preview** (`attach-windows.yml`, `master` only):
+
+```sh
+gh workflow run attach-windows.yml -f version=vX.Y.Z -f windows_run_id=<run id>
+```
+
+It runs the publish path's checks on that `build-windows.yml` run, uploads the
+installer, its `.sha256` and `Blowhorn-Preview.cer`, replaces the "no preview
+build" line in the notes and pins the download page. It never replaces an
+asset, and it refuses a draft or an immutable release, so releases published
+while immutable releases were on cannot take it. The run's artifact is kept
+one day.
 
 ## Building the Windows preview installer
 
