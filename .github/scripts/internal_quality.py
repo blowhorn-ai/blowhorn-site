@@ -97,9 +97,13 @@ class Model:
         self.suites = catalog.get("suites", {})
         # (target, case) -> platform -> [(at, outcome)], oldest first
         self.history: dict = defaultdict(lambda: defaultdict(list))
+        # (target, case) -> platform -> newest outcome on master; a branch run never makes a case "failing now"
+        self.current: dict = defaultdict(dict)
         for run in runs:
             for target, name, outcome in run.get("cases", []):
                 self.history[(target, name)][run["platform"]].append((run["at"], outcome))
+                if run.get("on_master", True):
+                    self.current[(target, name)][run["platform"]] = outcome
 
     def info(self, key: tuple[str, str]) -> tuple[str, str]:
         """(source file, what it tests)."""
@@ -163,6 +167,10 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     rows.append(["CI run"] + [f"[open]({latest[p]['url']})" if latest[p] and latest[p].get("url") else "-" for p, _ in PLATFORMS])
     rows.append(["Desktop app tests"] + [f"{summary(desktop[p])}, {when(desktop[p]['at'])}" if desktop[p] else "Not recorded"
                                          for p, _ in PLATFORMS])
+    gate_run = {p: newest(p, "gate") for p, _ in PLATFORMS}
+    rows.append(["Latest merge-gate run (only the suites that change needed)"] + [
+        f"{summary(gate_run[p])}, {when(gate_run[p]['at'])}{'' if gate_run[p].get('on_master') else ', on a branch'}"
+        if gate_run[p] else "Not recorded" for p, _ in PLATFORMS])
     rows.append(["Runs recorded"] + [f"[{sum(r['platform'] == p for r in runs)}]({BASE}runs/{p}/)" for p, _ in PLATFORMS])
     body = table(head, rows)
     silent = [label for p, label in PLATFORMS if latest[p] and latest[p]["result"] == "did-not-run"]
@@ -176,7 +184,7 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     if old:
         body = f"**⚠️ Stale: no newer run than {STALE_HOURS} hours for {'; '.join(old)}.**\n\n" + body
 
-    failing = [k for k, h in model.history.items() if any(v[-1][1] == "fail" for v in h.values())]
+    failing = [k for k, v in model.current.items() if "fail" in v.values()]
     body += f"\n## Failing now ({len(failing)})\n\n"
     body += table(CASE_HEAD, model.case_rows(failing)) if failing else ("No recorded case is failing in its latest run.\n" if model.history else "No cases recorded yet.\n")
 
@@ -185,9 +193,10 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     for target in targets:
         row = [f"[{code(target)}]({BASE}targets/{slug(target)}/)"]
         for p, _ in PLATFORMS:
-            last = [h[p][-1][1] for k, h in model.history.items() if k[0] == target and h.get(p)]
+            last = [v[p] for k, v in model.current.items() if k[0] == target and p in v]
             if not last:
-                row.append("Not recorded")
+                branch = any(k[0] == target and h.get(p) for k, h in model.history.items())
+                row.append("Branch runs only" if branch else "Not recorded")
                 continue
             failed = last.count("fail")
             row.append(f"{'❌' if failed else '✅'} {last.count('pass')} passed" + (f", {failed} failed" if failed else ""))
@@ -215,8 +224,9 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     body += f"\n## Registries\n\n- [Features and their tests](/internal/features/) (Tests column)\n- [Actions and their tests]({BASE}actions/)\n"
     body += ("\n## Recording\n\nEvery Windows and Linux Product CI run records each case, the Linux desktop app's included, "
              "and both start on their own for a new product tip. A maintainer's machine files new results every 30 minutes. "
-             "Mac shows merge-gate suite history; per-case Mac recording is not built yet. Windows covers only the crates "
-             "the Windows build ships, and no desktop app tests.\n")
+             "A recording merge-gate run (`make tests-suites-run RECORD=1`) on any machine, Macs included, adds its cases too. "
+             "Branch runs show in case history but never under Failing now. Bare `make` or `cargo test` runs are not recorded. "
+             "Windows covers only the crates the Windows build ships, and no desktop app tests.\n")
     if problems:
         body += "\n## Data problems\n\n" + "".join(f"- {code(p)} could not be read.\n" for p in problems)
     page(out / "_index.md", "Quality dashboard", "Test results on Mac, Windows and Linux, down to each case.", body, weight=1)
@@ -230,7 +240,7 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
 
     page(out / "runs" / "_index.md", "Run history", "Every recorded run.", "Open a platform from the dashboard.\n")
     for p, label in PLATFORMS:
-        rows = [[when(r["at"]), code(r["commit"][:10]), md(r.get("suite", "")), summary(r),
+        rows = [[when(r["at"]), code(r["commit"][:10]), md(r.get("suite", "") + ("" if r.get("on_master", True) else " (branch)")), summary(r),
                  md(", ".join(r.get("failed", [])[:30])), f"[open]({r['url']})" if r.get("url") else "-"]
                 for r in reversed(runs) if r["platform"] == p]
         page(out / "runs" / p / "index.md", f"{label} runs", f"Every recorded {label} run.",

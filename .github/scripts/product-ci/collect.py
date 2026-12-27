@@ -80,6 +80,17 @@ def locate(index: dict, target: str, name: str):
     return [found[0][1], found[0][2]] if len(found) == 1 else None
 
 
+def describe(catalog: dict, index: dict, body: dict) -> None:
+    """Note each case's source file and what it tests."""
+    for target, case, _ in body["cases"]:
+        if target.startswith("desktop:"):
+            found = ["desktop/" + target.removeprefix("desktop:"), ""]
+        else:
+            found = locate(index, target, case)
+        if found:
+            catalog["about"][f"{target}::{case}"] = found
+
+
 def gate_rows(product: Path, ref: str) -> list[dict]:
     names = run("git", "ls-tree", "-r", "--name-only", ref, "internal/quality/gate-results",
                 "internal/quality/gate-results.jsonl", cwd=product).decode().split()
@@ -100,6 +111,8 @@ def stale(data: Path, now: datetime) -> list[str]:
     newest: dict = {}
     for file in data.glob("runs/*/*.json.gz"):
         run_ = json.loads(gzip.decompress(file.read_bytes()))
+        if run_.get("suite") == "gate":  # runs only what a change needs, so its age says nothing
+            continue
         key = f"{run_['platform']} {run_.get('suite', 'cargo-test')}"
         newest[key] = max(newest.get(key, ""), run_["at"])
     limit = (now - timedelta(hours=STALE_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -124,7 +137,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             run("git", "worktree", "add", "-q", "--orphan", "-b", args.branch, str(args.data), cwd=args.product)
     elif run("git", "ls-remote", "--heads", "origin", args.branch, cwd=args.product).strip():
-        run("git", "pull", "-q", "--ff-only", "origin", args.branch, cwd=args.data)
+        # Recording gate runs push here too. The worktree is disposable: anything unpushed is collected again.
+        run("git", "fetch", "-q", "origin", args.branch, cwd=args.data)
+        run("git", "reset", "-q", "--hard", "FETCH_HEAD", cwd=args.data)
 
     seen_file = args.data / "artifacts.txt"
     seen = set(seen_file.read_text().split()) if seen_file.exists() else set()
@@ -146,13 +161,19 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("collect: a result document names no commit")
         desktop = body.get("suite") == "desktop-tests"
         index = index or test_index(args.product)
-        for target, case, _ in body["cases"]:
-            found = ["desktop/" + target.removeprefix("desktop:"), ""] if desktop else locate(index, target, case)
-            if found:
-                catalog["about"][f"{target}::{case}"] = found
+        describe(catalog, index, body)
         stamp = body["at"].replace("-", "").replace(":", "")
         pack(args.data / "runs" / body["at"][:7] / f"{stamp}-{body['platform']}{'-desktop' if desktop else ''}-{body['commit'][:10]}.json.gz", body)
         seen.add(ident)
+        added += 1
+
+    # Recording gate runs (product `xtask suites run --record`) arrive on the branch already filed.
+    for file in sorted(args.data.glob("runs/*/*-gate-*.json.gz")):
+        if file.name in seen:
+            continue
+        index = index or test_index(args.product)
+        describe(catalog, index, json.loads(gzip.decompress(file.read_bytes())))
+        seen.add(file.name)
         added += 1
 
     suites = tomllib.loads(run("git", "show", "origin/master:tests/suites.toml", cwd=args.product).decode())["suite"]

@@ -66,6 +66,17 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("Desktop app tests", page)
         self.assertLess(page.index("1 passed"), page.index("7 passed"))
 
+    def test_a_branch_gate_run_shows_but_never_fails_the_dashboard(self):
+        branch = {**self.run_doc("2026-12-02T00:00:00Z", "fail"), "platform": "macos", "suite": "gate", "on_master": False}
+        tmp = self.build([branch])
+        overview = (tmp / "out/_index.md").read_text("utf-8")
+        self.assertIn("Failing now (0)", overview)
+        self.assertIn("on a branch", overview)
+        self.assertIn("Branch runs only", overview)
+        self.assertIn("❌", (tmp / "out/targets/core/index.md").read_text("utf-8"))
+        pack(tmp / "results/runs/2026-12/x-macos-gate-a.json.gz", branch)
+        self.assertEqual(collect.stale(tmp / "results", datetime(2026, 12, 9, tzinfo=timezone.utc)), [])
+
     def test_no_recorded_run_is_said_not_failed(self):
         tmp = self.build([])
         self.assertIn("No run recorded", (tmp / "out/_index.md").read_text("utf-8"))
