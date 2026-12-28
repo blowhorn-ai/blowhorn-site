@@ -36,6 +36,10 @@ The limits Blowhorn knows for Reddit.
 
 ## Reddit posts and comments
 
+A title over 300 characters fails its activity before Chrome opens, with the
+error code `blowhorn-engine-1057`. The title is the Title column, or the first
+line of the message when that column is empty.
+
 Posting needs the subreddit in "Destination" or, for an upvote, in
 "Amplify". Commenting needs a Reddit address in "Comment on" plus a
 "Message Text". Both `post` and `comment` act on comment activities; an activity

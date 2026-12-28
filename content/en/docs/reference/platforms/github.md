@@ -10,13 +10,16 @@ weight: 231
 Blowhorn works on GitHub.
 
 - **Reach:** API, never the browser.
-- **Signs in with:** Pasted GitHub token (`GH_TOKEN`, `GH_USERNAME`), kept in your Blowhorn account.
+- **Signs in with:** Pasted GitHub token (`GH_TOKEN`, `GH_USERNAME`); Personal access token beside the app (for organizations that refuse the app) (`GH_PERSONAL_ACCESS_TOKEN`), kept in your Blowhorn account.
 
 <!-- END generated opening -->
 
 Connect it with `blowhorn profile auth --platform github` (a one-time code you
 enter on github.com, nothing to paste) or paste a token; a connected token
-renews itself and a pasted one is never renewed. See
+renews itself and a pasted one is never renewed. A personal access token
+kept beside the app's connection (`GH_PERSONAL_ACCESS_TOKEN`) reads the
+organizations that refuse the app, and reads everything for a profile with no
+app connection; it never follows, stars or reacts. See
 [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/#github).
 
 Follows accounts with `blowhorn follow` and lists an audience with

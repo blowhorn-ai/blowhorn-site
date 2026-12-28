@@ -45,7 +45,10 @@ day-to-day change as a derived figure.
 
 GitHub is read through its REST API with the profile's own `GH_TOKEN`, the one
 `follow` and `star` use, in one request that needs no extra scope and no
-browser.
+browser. A profile with no app connection is read with its
+`GH_PERSONAL_ACCESS_TOKEN` instead, and the summary's **Read with** column says
+which token read each profile
+([the token's setup](/docs/how-to/set-up/platform-accounts/#keep-a-personal-access-token-for-organizations-that-refuse-the-app)).
 
 YouTube analytics are read-only metrics: Blowhorn never writes or changes
 figures on YouTube. They are read through each profile's own OAuth consent.

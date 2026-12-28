@@ -45,7 +45,10 @@ Exit codes:
 | [`blowhorn-axi config path`](#blowhorn-axi-config-path) | Print the effective path of the global config file. |
 | [`blowhorn-axi config set`](#blowhorn-axi-config-set) | Set a dotted key in the global config file, keeping its comments, key order and unknown keys. |
 | [`blowhorn-axi config show`](#blowhorn-axi-config-show) | Report every option .blowhorn.yaml honours. |
+| [`blowhorn-axi org invitations`](#blowhorn-axi-org-invitations) | List the open invitations to your organization on Blowhorn, the soonest to expire first, each with its id, who it is for and its accept link. |
+| [`blowhorn-axi org invite`](#blowhorn-axi-org-invite) | Invite people to your organization on Blowhorn by email address. |
 | [`blowhorn-axi org members`](#blowhorn-axi-org-members) | List the members of your organization on Blowhorn, with the ids profile create and profile update take as `--user`Id. |
+| [`blowhorn-axi org uninvite`](#blowhorn-axi-org-uninvite) | Delete one invitation to your organization on Blowhorn, named by its id as org invitations lists it. |
 | [`blowhorn-axi risk grid`](#blowhorn-axi-risk-grid) | Show the Risk Profile of every profile on every platform at once, and where each choice comes from. |
 | [`blowhorn-axi risk set`](#blowhorn-axi-risk-set) | Choose a Risk Profile: cautious, standard (the built-in default) or brisk; default clears the choice. |
 | [`blowhorn-axi risk show`](#blowhorn-axi-risk-show) | Show the Risk Profile in effect for each platform: the one chosen, the level and the source that chose it, and what the preset sets. |
@@ -913,6 +916,68 @@ Output: text.
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 | `3` | The shared store could not be reached |
 
+## blowhorn-axi org invitations
+
+List the open invitations to your organization on Blowhorn, the soonest to expire first, each with its id, who it is for and its accept link.
+
+```text
+blowhorn-axi org invitations [-h] [--profile PROFILE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi org invitations
+blowhorn-axi org invitations --profile work
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The open invitations were listed |
+| `1` | The invitations could not be listed, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi org invite
+
+Invite people to your organization on Blowhorn by email address. Blowhorn emails each address a link, and whoever accepts becomes a member of the whole organization. The email does not show `--message`. Needs `--confirm`; without it what you typed is only checked. Never repeat an invite whose outcome is unknown before reading org invitations.
+
+```text
+blowhorn-axi org invite [-h] [--email EMAIL] [--message MESSAGE] [--expires-in-days EXPIRES_IN_DAYS] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--email` | string, repeatable |  | The full email address of a person to invite, the one they sign in to Blowhorn with. Repeat it for each person |
+| `--message` | string |  | A message kept with the invitation (up to 5000 characters). The email does not show it |
+| `--expires-in-days` | integer |  | Days the invitation stays open (1 to 90; 14 when left out) |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually invite them; without it nothing is sent |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi org invite --email ana@example.com --expires-in-days 7
+blowhorn-axi org invite --email ana@example.com --expires-in-days 7 --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The invitation was made, or it was previewed |
+| `1` | The invitation was refused or failed. A lost answer or a timeout after `--confirm` leaves the outcome unknown |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
 ## blowhorn-axi org members
 
 List the members of your organization on Blowhorn, with the ids profile create and profile update take as `--user`Id.
@@ -939,6 +1004,37 @@ Output: text.
 | --- | --- |
 | `0` | The members were listed |
 | `1` | The members could not be listed, or blowhorn refused the request |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi org uninvite
+
+Delete one invitation to your organization on Blowhorn, named by its id as org invitations lists it. Its link stops working for every address on it; somebody who has already accepted stays a member. Needs `--confirm`; without it nothing is deleted.
+
+```text
+blowhorn-axi org uninvite [-h] [--invitation-id INVITATION_ID] [--profile PROFILE] [--confirm] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--invitation-id` | string |  | The invitation's id, as org invitations lists it |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--confirm` | boolean | `false` | Actually delete the invitation; without it nothing is deleted |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi org uninvite --invitation-id 7c9e6679-7425-40de-944b-e07fc1f90ae7
+blowhorn-axi org uninvite --invitation-id 7c9e6679-7425-40de-944b-e07fc1f90ae7 --confirm
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The invitation was deleted, or the delete was previewed |
+| `1` | The delete was refused or failed. A lost answer or a timeout after `--confirm` leaves the outcome unknown |
 | `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
 | `3` | The shared store could not be reached |
 

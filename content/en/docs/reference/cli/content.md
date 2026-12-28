@@ -1,7 +1,7 @@
 ---
 title: "blowhorn content"
 linkTitle: "content"
-description: "blowhorn content: approve, delete, get, list, posts, save."
+description: "blowhorn content: approve, delete, get, list, posts, preview, save."
 weight: 110
 ---
 
@@ -16,6 +16,7 @@ The `blowhorn content` commands. Each one's `--help` prints the same text.
 | [`content get`](#blowhorn-content-get) | Print one post by number. |
 | [`content list`](#blowhorn-content-list) | List the content queue's activities with their state and, for each, the profiles a post run would select it for right now ('Pending for' -- the same selection `blowhorn post --check-queue` prints,... |
 | [`content posts`](#blowhorn-content-posts) | List the posts as one list: every post in the content queue with its own schedule inline (its `Promote On`, or not scheduled), then the schedule's jobs as rows of their own, labelled by their command. |
+| [`content preview`](#blowhorn-content-preview) | Compute offline Renditions for one unsaved content item across its destinations, calling each posting module's own split and unfurl rules with no network and no browser. |
 | [`content save`](#blowhorn-content-save) | Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. |
 
 ## blowhorn content approve
@@ -181,6 +182,40 @@ blowhorn content posts --limit 50 --json
 ```
 
 Output: json with `--json`, text otherwise.
+
+## blowhorn content preview
+
+Compute offline Renditions for one unsaved content item across its destinations, calling each posting module's own split and unfurl rules with no network and no browser.
+
+```text
+blowhorn content preview [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--payload-stdin` | boolean | `false` | Read the unsaved content item JSON payload from stdin, matching the shape sent to post `--dry-run` `--payload-stdin`. |
+| `--json` | boolean | `false` | Emit the renditions as JSON with a stable shape, for a script or the desktop app. |
+| `--platform` | string |  | Platform context; ignored by content preview because the payload on stdin names the destination platforms |
+| `--headless` | boolean | `false` | Accepted as a global flag; content preview is pure and offline and never opens a browser |
+| `--chrome-launch` | string |  | Accepted as a global flag; content preview is pure and offline and never opens a browser |
+| `--headed` | boolean | `false` | Accepted as a global flag; content preview is pure and offline and never opens a browser |
+| `--dry-run` | boolean | `false` | Accepted as a global flag; content preview is always pure and offline |
+| `--pace` | string |  | Accepted as a global flag; content preview does no paced work |
+| `--risk-profile` | string |  | Accepted as a global flag; content preview does no gated work |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--verbose`.
+
+Examples:
+
+```bash
+echo '{"Platform":"x","Message Text":"Hello world"}' | blowhorn content preview --payload-stdin --json
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success. |
+| `1` | The command failed; with `--json`, stdout is a Problem (`ok: false`, `error`). |
+| `2` | Usage error: an unknown flag or a bad argument (Click). |
 
 ## blowhorn content save
 

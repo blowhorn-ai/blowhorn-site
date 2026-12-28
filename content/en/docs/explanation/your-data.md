@@ -118,6 +118,22 @@ next scheduled pass or failure report (the app need not be open).
 Nothing is shown when it leaves, and the failure you were looking at
 never waits on it.
 
+Failures in the Chrome extension and in terminal or MCP commands go the
+same way. A report from a terminal or MCP command, or from a step the
+extension took, names where it happened (the extension or the command line)
+and carries only a short description of the context: the command's name,
+the platform's name, the exit code, whether the extension or Chrome's
+debugging connection drove it, the extension's version and Chrome's major
+version. A step the extension could not complete (an element not found, a
+timeout, a click something covered, a page that did not load) is reported
+as that kind of failure and never with the selector, the address or the
+page's text. States only the extension can see (the app is not installed,
+the link to it dropped during a run, Chrome refused the debugger, or the
+extension raised an error) are handed to the app as one reason from a fixed
+list, with the extension's version and Chrome's major version; the app
+reports them through the same switch, and the extension itself never
+contacts a server.
+
 The app reports the failures the engine cannot see for itself, through
 the same switch and the same queue:
 
@@ -148,7 +164,9 @@ A report carries exactly these fields:
 - the app (its kind, version, build and channel)
 - your operating system (name, version and architecture)
 - the failure (its surface, its cause name, its code, a redacted
-  one-sentence message, and how many scheduler ticks it skipped)
+  one-sentence message, how many scheduler ticks it skipped, and, from
+  the extension and the command line, a context of the command's name, a
+  platform's name, an exit code, and the extension's and Chrome's versions)
 - the schema contract versions this build speaks
 - a report id for your computer: a random id Blowhorn makes the first
   time it queues a report, used for failure reports only, so repeats from

@@ -125,7 +125,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn communities`](/docs/reference/cli/communities/) | List the subreddits a profile's Reddit account has joined, as kept on this computer. |
 | [`blowhorn config`](/docs/reference/cli/config/) | blowhorn config: get, path, set, show. |
 | [`blowhorn connect`](/docs/reference/cli/connect/) | Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th... |
-| [`blowhorn content`](/docs/reference/cli/content/) | blowhorn content: approve, delete, get, list, posts, save. |
+| [`blowhorn content`](/docs/reference/cli/content/) | blowhorn content: approve, delete, get, list, posts, preview, save. |
 | [`blowhorn desktop`](/docs/reference/cli/desktop/) | blowhorn desktop: activity-kinds, build, install, start, status, update-channel. |
 | [`blowhorn diagnostics`](/docs/reference/cli/diagnostics/) | blowhorn diagnostics: bundle, bundle-preview, case-prepare, case-send. |
 | [`blowhorn find`](/docs/reference/cli/find/) | Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
@@ -135,7 +135,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
 | [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: import, quota, upload. |
 | [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
-| [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
+| [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: invitations, invite, members, uninvite. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
 | [`blowhorn profile`](/docs/reference/cli/profile/) | blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify. |
@@ -420,7 +420,7 @@ Nested values keep TOON's own shapes: a map is an indented record, a list of val
   (`blowhorn-axi profile accounts work`), not both, and prints `mapped[N]{...}` and `available[N]{...}`
   with the plain `profile accounts --json` keys as columns (`mapped[0]:` when nothing is mapped)
 - `config` (`get`, `path`, `set`, `show`)
-- `org members`
+- `org` (`invitations`, `invite`, `members`, `uninvite`)
 - `risk` (`grid`, `set`, `show`)
 - `store`
 
@@ -622,6 +622,8 @@ blowhorn profile status --check-sessions      # read-only session probes, record
 blowhorn profile status --profile your-profile --check-platform github  # one platform only: your-profile's GH_TOKEN in the store against GitHub, no browser
 blowhorn profile status --chrome              # adds the chrome profile each one is mapped to here
 blowhorn org members                          # the people a profile can represent
+blowhorn org invite ana@example.com --dry-run # check a team invitation; without --dry-run it is sent
+blowhorn org invitations                      # the open ones, each with its accept link
 echo '{"name": "new-profile", "userId": "<member id>"}' | blowhorn profile create --payload-stdin  # leave userId out for a brand
 echo '{"name": "new-profile", "description": "what it posts"}' | blowhorn profile update new-profile --payload-stdin
 blowhorn profile set your-profile GH_TOKEN=ghp_yourtoken  # stored in your account, never in a file

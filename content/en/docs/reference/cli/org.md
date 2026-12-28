@@ -1,7 +1,7 @@
 ---
 title: "blowhorn org"
 linkTitle: "org"
-description: "blowhorn org: members."
+description: "blowhorn org: invitations, invite, members, uninvite."
 weight: 120
 ---
 
@@ -11,7 +11,75 @@ The `blowhorn org` commands. Each one's `--help` prints the same text.
 
 | Command | What it does |
 | --- | --- |
+| [`org invitations`](#blowhorn-org-invitations) | List the open invitations to your organization on Blowhorn, the soonest to expire first. |
+| [`org invite`](#blowhorn-org-invite) | Invite people to your organization on Blowhorn by email address. |
 | [`org members`](#blowhorn-org-members) | List the members of your organization on Blowhorn. |
+| [`org uninvite`](#blowhorn-org-uninvite) | Delete one invitation to your organization on Blowhorn, named by its id. |
+
+## blowhorn org invitations
+
+List the open invitations to your organization on Blowhorn, the soonest to expire first. Open means somebody can still accept it: it is on, it has not expired and it is not used up. Each one shows its id, who it is for, when it expires, how many people have accepted it and its accept link. Blowhorn invites named people only, so an invitation made elsewhere that admits a whole email domain, or anybody holding the link, is marked as such.
+
+```text
+blowhorn org invitations [OPTIONS]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn org`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn org invitations` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn org invitations` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn org invitations
+blowhorn org invitations --json
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn org invite
+
+Invite people to your organization on Blowhorn by email address. One invitation covers every address named, and Blowhorn emails each one a link. Whoever accepts becomes a member of the whole organization. The email does not show `--message`, so the command prints the accept link for you to send with it. An address list is required, and a whole domain (@example.com) is refused. The invitation is sent once: when no answer can be read, the outcome is unknown, and org invitations shows whether it was made. Inviting needs the Manage Invitations permission. `--dry-run` checks what you typed and sends nothing. To invite people to follow a LinkedIn page, use blowhorn invite instead.
+
+```text
+blowhorn org invite [OPTIONS] EMAIL...
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `EMAIL ...` | yes | The full email address of each person to invite, the one they sign in to Blowhorn with |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--message` | string |  | A message kept with the invitation (up to 5000 characters). The email does not show it |
+| `--expires-in-days` | integer | `14` | Days the invitation stays open (1 to 90) |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn org`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn org invite` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn org invite` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn org invite ana@example.com --message "We launch on Tuesday"
+blowhorn org invite ana@example.com bo@example.com --dry-run
+```
+
+Output: json with `--json`, text otherwise.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success. |
+| `1` | The command failed, or nobody can tell whether the invitation was made (`code` is `blowhorn-engine-1056`); with `--json`, stdout is a Problem (`ok: false`, `error`). |
+| `2` | Usage error: an unknown flag or a bad argument (Click). |
+| `3` | The store is unavailable (`EXIT_STORE_UNAVAILABLE`); with `--json`, stdout is a Problem. |
 
 ## blowhorn org members
 
@@ -38,3 +106,40 @@ blowhorn org members --json
 ```
 
 Output: json with `--json`, text otherwise.
+
+## blowhorn org uninvite
+
+Delete one invitation to your organization on Blowhorn, named by its id. Its link stops working for every address on it. Somebody who has already accepted stays a member. Deleting needs the Manage Invitations permission. `--dry-run` checks the id's form and deletes nothing. To withdraw a LinkedIn connection request, use blowhorn withdraw instead.
+
+```text
+blowhorn org uninvite [OPTIONS] ID
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `ID` | yes | The invitation's id, as org invitations prints it |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Accepted and ignored by `blowhorn org`: this command never acts on a platform, so `--platform` has no effect here -- including a value inherited from `BLOWHORN_PLATFORM` or defaults.platform in .blowhorn.yaml |
+| `--pace` | string |  | Accepted by `blowhorn org uninvite` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn org uninvite` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn org uninvite 7c9e6679-7425-40de-944b-e07fc1f90ae7
+blowhorn org uninvite 7c9e6679-7425-40de-944b-e07fc1f90ae7 --dry-run
+```
+
+Output: json with `--json`, text otherwise.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Success. |
+| `1` | The command failed, or nobody can tell whether the invitation was deleted (`code` is `blowhorn-engine-1056`); with `--json`, stdout is a Problem (`ok: false`, `error`). |
+| `2` | Usage error: an unknown flag or a bad argument (Click). |
+| `3` | The store is unavailable (`EXIT_STORE_UNAVAILABLE`); with `--json`, stdout is a Problem. |

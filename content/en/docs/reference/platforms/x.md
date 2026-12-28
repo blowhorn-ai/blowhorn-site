@@ -14,8 +14,8 @@ Blowhorn works on X.
 
 <!-- END generated opening -->
 
-Posts from an activity; a message past 274 characters goes out as a
-thread. If a post asks for media and the upload into the compose form
+Posts from an activity; a message past 280 as X counts it (a link is 23, an
+emoji or a Japanese character 2) goes out as a thread. If a post asks for media and the upload into the compose form
 fails, the post is not sent: nothing is clicked, the row stays pending,
 and the next run can retry it with its media. A media download failure
 behaves the same way.
@@ -45,8 +45,8 @@ The limits Blowhorn knows for X.
 
 | Limit | Value |
 |---|---|
-| Post | 274 (x-weighted) |
-| Reply | 274 (x-weighted) |
+| Post | 280 (x-weighted) |
+| Reply | 280 (x-weighted) |
 | Image | 5000000 bytes |
 | Video | 512000000 bytes |
 | Outreach per day | 400 |

@@ -53,7 +53,8 @@ it is not, clear `Date Promoted` only when you have looked and want a retry.
 The full procedure is [Settle something Blowhorn could not
 confirm](/docs/how-to/troubleshoot/clicked-not-confirmed/).
 
-Long posts split into a thread at 274 characters, at sentence and paragraph
+Long posts split into a thread at 280 as X counts it (a link is 23, an emoji or
+a Japanese character 2), at sentence and paragraph
 breaks, with media on the first post only.
 
 ## Related
