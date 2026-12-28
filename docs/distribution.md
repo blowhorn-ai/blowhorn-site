@@ -316,7 +316,11 @@ build" line in the notes, and lists it on the download page only when that
 page already pins this version. It never replaces an
 asset, and it refuses a draft or an immutable release, so releases published
 while immutable releases were on cannot take it. The run's artifact is kept
-one day.
+one day. If GitHub lists a just-uploaded asset before computing its digest,
+the attach step re-reads the release until the digest appears instead of
+refusing it as a different file, and its log says whether the notes were
+updated, already listed Windows, or had no "no preview build" line to
+replace.
 
 ## Building the Windows preview installer
 

@@ -27,12 +27,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 VERSION = re.compile(r"v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)")
 STAGED = Path("dist/windows")
 CERTIFICATE = "Blowhorn-Preview.cer"
 NO_WINDOWS = "- Windows: no preview build in this release."
+DIGEST_RETRIES = 5
+DIGEST_DELAY_SECONDS = 2
 
 
 class AttachError(Exception):
@@ -60,16 +63,25 @@ def read_release(tag: str, repo: str) -> dict:
     return release
 
 
-def missing_files(release: dict, files: list[Path]) -> list[Path]:
-    """The staged files the release does not hold yet; a different file under one of the names refuses."""
+def classify_files(release: dict, files: list[Path]) -> tuple[list[Path], list[Path]]:
+    """(missing, digest-pending) staged files; a different file under one of the names refuses.
+
+    GitHub can list a just-uploaded asset before it computes the digest. A
+    held asset with no digest yet and the staged size is pending, not
+    different; the caller re-reads the release until the digest appears.
+    """
     held = {asset["name"]: (asset.get("digest"), asset.get("size")) for asset in release.get("assets", [])}
-    missing = []
+    missing, pending = [], []
     for file in files:
         if file.name not in held:
             missing.append(file)
-        elif held[file.name] != fingerprint(file):
+        elif held[file.name] == fingerprint(file):
+            continue
+        elif held[file.name][0] is None and held[file.name][1] == fingerprint(file)[1]:
+            pending.append(file)
+        else:
             raise AttachError(f"release already holds a different {file.name}; refusing to replace it")
-    return missing
+    return missing, pending
 
 
 def windows_notes(body: str, repo: str, tag: str, installer: str) -> str:
@@ -100,13 +112,21 @@ def attach(env: dict) -> None:
     mac = f"Blowhorn-{bare}-mac-universal.dmg"
     if mac not in {asset["name"] for asset in release.get("assets", [])}:
         raise AttachError(f"release {tag} has no {mac}; it is not this version's desktop release")
-    missing = missing_files(release, files)
+    missing, _pending = classify_files(release, files)
     if missing:
         gh("release", "upload", tag, *[str(file) for file in missing], "--repo", repo)
 
-    release = read_release(tag, repo)
-    if missing_files(release, files):
-        raise AttachError(f"release {tag} still lacks a Windows file after the upload")
+    for attempt in range(DIGEST_RETRIES + 1):
+        release = read_release(tag, repo)
+        missing, pending = classify_files(release, files)
+        if not missing and not pending:
+            break
+        if missing:
+            raise AttachError(f"release {tag} still lacks a Windows file after the upload")
+        if attempt == DIGEST_RETRIES:
+            names = ", ".join(file.name for file in pending)
+            raise AttachError(f"release {tag} holds {names} with the staged size but no digest yet; rerun to verify")
+        time.sleep(DIGEST_DELAY_SECONDS)
     print(f"windows-attach: {tag} holds {', '.join(file.name for file in files)} with the staged digests")
 
     body = release.get("body") or ""
@@ -117,6 +137,10 @@ def attach(env: dict) -> None:
             path.write_text(notes, encoding="utf-8")
             gh("release", "edit", tag, "--repo", repo, "--notes-file", str(path))
         print("windows-attach: the notes now list the Windows preview")
+    elif installer in body:
+        print("windows-attach: the notes already list the Windows preview; unchanged")
+    else:
+        print("windows-attach: no \"no preview build\" line in the notes and no Windows installer listed; notes unchanged")
 
 
 def main() -> int:
