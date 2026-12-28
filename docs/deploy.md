@@ -54,8 +54,12 @@ lint and the tests of the scripts that read a workflow file run in
    `.nojekyll`. The publisher replaces the production tree with the validated
    build, including redirects and hidden files, while preserving `pr-preview/`.
    Obsolete production files are removed in the same commit as the new build.
+   The latest production commit records the deployed source SHA, even when
+   the rendered files match. A rerun for an older source logs a skip.
    If a concurrent `gh-pages` push wins, the publisher retries from the latest
-   branch tip up to five attempts. A failed publish fails the workflow.
+   branch tip and repeats the source check, up to five attempts. A failed
+   publish fails the workflow. For runs from before the source check was
+   added, dispatch a fresh Site run on `master` to pick up the guard.
      Every sitemap page must also render exactly one nonempty meta description.
 
 ### Pull request deployment previews

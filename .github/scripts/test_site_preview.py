@@ -236,13 +236,81 @@ class RetentionIntegrationTests(unittest.TestCase):
         (public / "legacy/index.html").write_text("redirect")
         return public
 
+    def master_sources(self, remote, count=2):
+        source_repo = self.root / "source"
+        self.git("init", "-b", "master", str(source_repo))
+        self.git("--git-dir", str(remote), "config", "uploadpack.allowFilter", "true")
+        sources = []
+        for number in range(1, count + 1):
+            (source_repo / "version.txt").write_text(str(number))
+            self.git("-C", str(source_repo), "add", "version.txt")
+            self.commit(source_repo, f"Build {number}", number)
+            sources.append(self.git("-C", str(source_repo), "rev-parse", "HEAD"))
+        self.git("-C", str(source_repo), "push", str(remote), "master")
+        return sources
+
+    def test_publish_skips_older_source_after_preview_push(self):
+        older, newer = self.master_sources(self.remote)
+        public = self.production_build()
+        site_publish.publish(public, str(self.remote), older)
+        (public / "new-doc.html").write_text("new docs")
+        site_publish.publish(public, str(self.remote), newer)
+        self.git("-C", str(self.seed), "pull", "--ff-only", "origin", "gh-pages")
+        (self.seed / "pr-preview/pr-8/index.html").write_text("updated preview")
+        self.git("-C", str(self.seed), "add", ".")
+        self.commit(self.seed, "Update preview", 9)
+        self.git("-C", str(self.seed), "push", "origin", "HEAD:gh-pages")
+        tip = self.git("--git-dir", str(self.remote), "rev-parse", "gh-pages")
+
+        (public / "new-doc.html").unlink()
+        (public / "index.html").write_text("old production")
+        site_publish.publish(public, str(self.remote), older)
+
+        self.assertEqual(self.git("--git-dir", str(self.remote), "rev-parse", "gh-pages"), tip)
+        self.assertEqual(self.git("--git-dir", str(self.remote), "show", "gh-pages:new-doc.html"), "new docs")
+
+    def test_publish_retry_skips_source_if_newer_build_won_push(self):
+        older, newer = self.master_sources(self.remote)
+        old_public = self.production_build()
+        new_public = self.root / "new-public"
+        new_public.mkdir()
+        (new_public / "index.html").write_text("newer release")
+        run = subprocess.run
+        raced = False
+
+        def competing_push(args, **kwargs):
+            nonlocal raced
+            if not raced and args[:2] == ["git", "-C"] and args[3:4] == ["push"]:
+                raced = True
+                site_publish.publish(new_public, str(self.remote), newer)
+            return run(args, **kwargs)
+
+        with patch.object(site_publish.subprocess, "run", side_effect=competing_push), patch.object(site_publish.time, "sleep"):
+            site_publish.publish(old_public, str(self.remote), older)
+
+        self.assertTrue(raced)
+        self.assertEqual(self.git("--git-dir", str(self.remote), "show", "gh-pages:index.html"), "newer release")
+        self.assertEqual(self.git("--git-dir", str(self.remote), "show", "gh-pages:pr-preview/pr-8/index.html"), "8")
+
+    def test_publish_advances_source_when_build_output_matches(self):
+        oldest, middle, newest = self.master_sources(self.remote, count=3)
+        public = self.production_build()
+        site_publish.publish(public, str(self.remote), oldest)
+        site_publish.publish(public, str(self.remote), newest)
+
+        (public / "index.html").write_text("intermediate release")
+        site_publish.publish(public, str(self.remote), middle)
+
+        self.assertEqual(self.git("--git-dir", str(self.remote), "show", "gh-pages:index.html"), "new production")
+
     def test_publish_replaces_production_and_preserves_previews(self):
+        source, = self.master_sources(self.remote, count=1)
         (self.seed / "obsolete.html").write_text("old")
         self.git("-C", str(self.seed), "add", ".")
         self.commit(self.seed, "Obsolete production", 9)
         self.git("-C", str(self.seed), "push", "origin", "HEAD:gh-pages")
         public = self.production_build()
-        site_publish.publish(public, str(self.remote), "new-source")
+        site_publish.publish(public, str(self.remote), source)
         files = self.git("--git-dir", str(self.remote), "ls-tree", "-r", "--name-only", "gh-pages").splitlines()
         self.assertEqual(set(files), {"index.html", "CNAME", ".nojekyll", ".well-known/security.txt",
                                       "legacy/index.html"} | {f"pr-preview/pr-{n}/index.html" for n in range(1, 9)})
@@ -251,16 +319,18 @@ class RetentionIntegrationTests(unittest.TestCase):
                             ("pr-preview/pr-8/index.html", "8")):
             self.assertEqual(self.git("--git-dir", str(self.remote), "show", f"gh-pages:{name}"), value)
         tip = self.git("--git-dir", str(self.remote), "rev-parse", "gh-pages")
-        site_publish.publish(public, str(self.remote), "new-source")
+        site_publish.publish(public, str(self.remote), source)
         self.assertEqual(self.git("--git-dir", str(self.remote), "rev-parse", "gh-pages"), tip)
 
     def test_publish_creates_pages_branch(self):
         remote = self.root / "empty.git"
         self.git("init", "--bare", str(remote))
-        site_publish.publish(self.production_build(), str(remote), "first-source")
+        source, = self.master_sources(remote, count=1)
+        site_publish.publish(self.production_build(), str(remote), source)
         self.assertEqual(self.git("--git-dir", str(remote), "show", "gh-pages:index.html"), "new production")
 
     def test_publish_retries_without_losing_concurrent_preview_changes(self):
+        source, = self.master_sources(self.remote, count=1)
         run = subprocess.run
         raced = False
 
@@ -278,7 +348,7 @@ class RetentionIntegrationTests(unittest.TestCase):
             return run(args, **kwargs)
 
         with patch.object(site_publish.subprocess, "run", side_effect=competing_push), patch.object(site_publish.time, "sleep"):
-            site_publish.publish(self.production_build(), str(self.remote), "new-source")
+            site_publish.publish(self.production_build(), str(self.remote), source)
         self.assertTrue(raced)
         files = self.git("--git-dir", str(self.remote), "ls-tree", "-r", "--name-only", "gh-pages").splitlines()
         self.assertNotIn("pr-preview/pr-1/index.html", files)
