@@ -71,5 +71,6 @@ By group, because products within a group differ. Checked against vendor pages i
 - [Blowhorn vs Thunderclap.com](https://blowhorn.ai/compare/thunderclap-com/)
 - [Blowhorn vs Lempod](https://blowhorn.ai/compare/lempod/)
 - [Blowhorn vs Podawaa](https://blowhorn.ai/compare/podawaa/)
+- [Blowhorn vs Reddix](https://blowhorn.ai/compare/reddix/)
 - [Blowhorn vs native scheduling](https://blowhorn.ai/compare/native-scheduling/)
 - [Blowhorn vs Sendible](https://blowhorn.ai/compare/sendible/)
