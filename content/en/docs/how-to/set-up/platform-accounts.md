@@ -47,14 +47,14 @@ when the profile records no account for the platform yet. To fix each:
   new account, unmap the old one with
   `blowhorn profile accounts <profile> --unmap <id>`, sign in as the new
   account, and run `blowhorn profile status --check-sessions`, which records it.
-- **The signed-in page names no username.** Blowhorn asks the platform's own
-  account endpoint (Reddit and LinkedIn) for it in the same session. If that
-  gives no name either, the run stops as "account not confirmed" rather than
-  "wrong account", and the stop message names the reads that came back empty
-  (for LinkedIn, a feed card that named no single member and an `/in/me/`
-  address that did not land on a member's page). If the two reads name
-  different accounts, the run also stops as "account not confirmed", since
-  neither read can be trusted over the other. Run
+- **The signed-in page names no username.** On Reddit, Blowhorn reads the name
+  only from the page's own account markup and opens no account address. On
+  LinkedIn, it asks the platform's own account address (`/in/me/`) for it in the
+  same session. If there is still no name, the run stops as "account not
+  confirmed" rather than "wrong account", and the stop message says what came
+  back empty (for LinkedIn, a feed card that named no single member and an
+  `/in/me/` address that did not land on a member's page). A Reddit page whose
+  own readings name different accounts stops the same way. Run
   `blowhorn profile status --check-sessions` and try again.
 - **Nobody was signed in, and the sign-in did not take.** Sign in by hand in
   the profile's mapped Chrome profile (below), then run the activity again.
