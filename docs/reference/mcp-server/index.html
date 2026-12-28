@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.39d581f1cb46d4b45c1fad05a86d35dd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.182c2430b9b7af89e285963db85d10b8.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -855,7 +855,6 @@
     <li><a href="#the-hosted-gateway">The hosted gateway</a>
       <ul>
         <li><a href="#what-each-tool-does">What each tool does</a></li>
-        <li><a href="#coming-in-the-next-cloud-release">Coming in the next Cloud release</a></li>
         <li><a href="#inputs-and-outputs">Inputs and outputs</a></li>
         <li><a href="#scopes">Scopes</a></li>
         <li><a href="#permissions">Permissions</a></li>
@@ -1705,13 +1704,11 @@ Blowhorn desktop app has no screen for creating one.
 <a href="/docs/how-to/set-up/connect-mcp-client/#arcade">Arcade</a> registers this URL
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.</p>
-<p>Cloud 1.0.416 and later serve 37 tools through the gateway: 27 reads
-and ten writes. Earlier Cloud releases served fewer: 23 at 1.0.415, 15
-at 1.0.412 through 1.0.414, and 14 at 1.0.405 through 1.0.411. The next
-Cloud release adds more reads; they are listed under
-<a href="/docs/reference/mcp-server/#coming-in-the-next-cloud-release">Coming in the next Cloud release</a>
-and are not available before it. <code class="code-short">tools/list</code> shows the set your
-connection has today. The server also serves the resource
+<p>Cloud 1.0.429 and later serve 47 tools through the gateway: 37 reads
+and ten writes. Earlier Cloud releases served fewer: 45 at 1.0.418
+through 1.0.428, 37 at 1.0.416 and 1.0.417, 23 at 1.0.415, 15 at 1.0.412
+through 1.0.414, and 14 at 1.0.405 through 1.0.411. <code class="code-short">tools/list</code> shows
+the set your connection has today. The server also serves the resource
 <code class="code-short">cloud://account/context</code> (who you are, your organizations, your plan
 and the desktop app's last check-in, in one read; it needs
 <code class="code-short">account:read</code>) and two prompts, <code class="code-short">draft-posts</code> and <code class="code-short">weekly-results</code>. It
@@ -1904,6 +1901,69 @@ where you stand.</p>
       <td class="table-desc">Stops, or releases the stop on, all of the organization's scheduled work. Running work ends at its next safe point and is not finished later</td>
     </tr>
     <tr>
+      <td><span class="table-key"><code class="code-short">getActivityResult</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Shows what happened to one content item: whether it went out, its link, and how it was received and the follower change around it, where measured</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listActivityMetrics</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists how each post was received (impressions, clicks, reactions and more), one reading per export day</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listContentMetrics</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists daily content figures of the organization's pages</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listFollowerMetrics</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists daily new-follower figures of the organization's pages</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listFollowerHistory</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists follower totals over time for the organization's profiles and pages</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listFollowerDemographics</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">analytics:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists who follows the organization's pages, by location, job function, seniority, industry or company size</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listRuns</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">events:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists the run records your computers wrote: each action run or scheduler tick, with its status, counts and error</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">getRunSummary</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">events:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Summarizes the run records your computers wrote as counts, in total and grouped by command, profile, platform, host, source or kind</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">listRunKinds</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">events:read</code></td>
+      <td>Yes</td>
+      <td class="table-desc">Lists the distinct kinds of run your computers have recorded, to offer as filters for the run history</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><code class="code-short">getEvents</code></span></td>
       <td>Read</td>
       <td><code class="code-short">events:read</code></td>
@@ -2008,6 +2068,13 @@ where you stand.</p>
       <td>No</td>
       <td class="table-desc">Lists the features the organization's plan includes</td>
     </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">getEntitlementSummary</code></span></td>
+      <td>Read</td>
+      <td><code class="code-short">account:read</code></td>
+      <td>No</td>
+      <td class="table-desc">Shows what the organization's plan allows and how much of it is in use, including whether writes by someone without the approval permission wait for approval, and the daily item limit with how much of it the organization used today</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -2030,84 +2097,6 @@ of request it makes and never written by hand. Every tool has
 false and <code class="code-short">idempotentHint</code> true. A Write has <code class="code-short">readOnlyHint</code> false and
 <code class="code-short">destructiveHint</code> false, and a Sensitive write <code class="code-short">destructiveHint</code> true;
 a write's <code class="code-short">idempotentHint</code> differs by tool.</p>
-<h3 id="coming-in-the-next-cloud-release">Coming in the next Cloud release</h3><p>Cloud 1.0.418, the next release, adds eight reads: results, run records
-and a plan summary. They are not available before that release: a
-connection today does not list them, and a client must never call a
-tool its <code class="code-short">tools/list</code> does not show. The analytics reads need a new
-scope, <code class="code-short">analytics:read</code> (&quot;Read your analytics, such as follower history
-and how your posts were received&quot; on the consent screen).</p>
-
-<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
-<table>
-  <thead>
-    <tr>
-      <th scope="col"><span class="table-key">Tool</span></th>
-      <th scope="col">Classification</th>
-      <th scope="col">Scope</th>
-      <th scope="col">Plan-gated</th>
-      <th scope="col" class="table-desc">What it does</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><span class="table-key"><code class="code-short">getActivityResult</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Shows what happened to one content item: whether it went out, its link, and how it was received and the follower change around it, where measured</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listActivityMetrics</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists how each post was received (impressions, clicks, reactions and more), one reading per export day</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listContentMetrics</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists daily content figures of the organization's pages</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listFollowerMetrics</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists daily new-follower figures of the organization's pages</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listFollowerHistory</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists follower totals over time for the organization's profiles and pages</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listFollowerDemographics</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">analytics:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists who follows the organization's pages, by location, job function, seniority, industry or company size</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">listRuns</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">events:read</code></td>
-      <td>Yes</td>
-      <td class="table-desc">Lists the run records your computers wrote: each action run or scheduler tick, with its status, counts and error</td>
-    </tr>
-    <tr>
-      <td><span class="table-key"><code class="code-short">getEntitlementSummary</code></span></td>
-      <td>Read</td>
-      <td><code class="code-short">account:read</code></td>
-      <td>No</td>
-      <td class="table-desc">Shows what the organization's plan allows and how much of it is in use, including whether writes by someone without the approval permission wait for approval, and the daily item limit with how much of it the organization used today</td>
-    </tr>
-  </tbody>
-</table>
-</div>
 <h3 id="inputs-and-outputs">Inputs and outputs</h3><p><code class="code-short">tools/list</code> is the source of truth for the inputs: it serves each
 tool's full <code class="code-short">inputSchema</code> (JSON Schema), with its title, description and
 annotations. The table names the main arguments. Every tool also takes
@@ -3035,7 +3024,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 21, 2026
+  Last modified December 28, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -3097,7 +3086,6 @@ environment the server's subprocesses inherit.</p>
     <li><a href="#the-hosted-gateway">The hosted gateway</a>
       <ul>
         <li><a href="#what-each-tool-does">What each tool does</a></li>
-        <li><a href="#coming-in-the-next-cloud-release">Coming in the next Cloud release</a></li>
         <li><a href="#inputs-and-outputs">Inputs and outputs</a></li>
         <li><a href="#scopes">Scopes</a></li>
         <li><a href="#permissions">Permissions</a></li>

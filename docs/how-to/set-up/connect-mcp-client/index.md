@@ -8,7 +8,7 @@ Connect an MCP client to Blowhorn's hosted MCP server at
 `https://mcp.blowhorn.ai`. `https://mcp.blowhorn.ai/mcp` still works for
 setups saved before December 2026, with its own metadata at
 `https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp`. The
-server is Streamable HTTP. Cloud 1.0.416 and later serve 37 tools: 27
+server is Streamable HTTP. Cloud 1.0.429 and later serve 47 tools: 37
 reads and ten writes.
 
 The reads show your queue, uploads, profiles and
@@ -287,7 +287,7 @@ Blowhorn's local server on your Mac. It connects to the hosted server
 at `https://mcp.blowhorn.ai`. No token or header is needed for the
 add step: you sign in with OAuth.
 
-The hosted server has the 37 tools described at the top of this page,
+The hosted server has the 47 tools described at the top of this page,
 so your bot can read your queue, a post, your profiles, your activity,
 your connections, where your social accounts are signed in, your
 schedules and what waits for approval. It can
@@ -325,7 +325,7 @@ server reference](/docs/reference/mcp-server/).
    > Which Blowhorn tools do you have? Then list my Blowhorn
    > connections.
 
-   The bot should list the 37 tools above and answer from
+   The bot should list the 47 tools above and answer from
    `getConnections`. Where a tool needs an organization, it is passed
    as the `organizationId` argument.
 
@@ -366,7 +366,7 @@ MCP.
 5. Save, then complete the Blowhorn OAuth sign-in.
 6. Pick the tools in an MCP Gateway.
 
-The tools are the 37 tools described at the top of this page.
+The tools are the 47 tools described at the top of this page.
 This is a connection in your Arcade account. Blowhorn is not listed in
 Arcade's public catalog.
 
@@ -543,7 +543,7 @@ before you ask for one.
   not include what the tool needs, and nothing was done. An
   Organization Admin or Organization Owner can change the plan; see
   [When your plan does not include a tool](/docs/reference/mcp-server/#when-your-plan-does-not-include-a-tool).
-- **The tool list is not the 37 tools.** A different set of tools
+- **The tool list is not the 47 tools.** A different set of tools
   means the client is pointed at a different server: set the URL to
   `https://mcp.blowhorn.ai` and remove any command that starts a local
   process. The same tools with one more or one fewer means the hosted

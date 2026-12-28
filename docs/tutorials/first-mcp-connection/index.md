@@ -54,8 +54,8 @@ In a new chat, ask:
 
 > Which Blowhorn tools do you have?
 
-Cloud 1.0.416 and later serve 37 tools, so you should see 37 tools:
-27 reads, such as `listContentItems`, `getProfiles`, `listSchedules`
+Cloud 1.0.429 and later serve 47 tools, so you should see 47 tools:
+37 reads, such as `listContentItems`, `getProfiles`, `listSchedules`
 and `listRequests`, and ten writes, such as `insertContentItem` and
 `createSchedule`. The [MCP server
 reference](/docs/reference/mcp-server/#the-hosted-gateway) lists every

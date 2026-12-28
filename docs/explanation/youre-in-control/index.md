@@ -191,8 +191,8 @@ applies to it like any other command. A confirmed call can do whatever
 that account can, approving a draft included, so confirm only what you
 have read.
 
-The hosted server at `https://mcp.blowhorn.ai` is different. It serves 37
-tools at Cloud 1.0.416 and later, 27 reads and ten writes. Its writes
+The hosted server at `https://mcp.blowhorn.ai` is different. It serves 47
+tools at Cloud 1.0.429 and later, 37 reads and ten writes. Its writes
 (four save, change or retract content, two upload media, and four
 create or change schedules or pause or stop an organization's scheduled
 work) have no dry run. Each tool needs its own scope, which you grant

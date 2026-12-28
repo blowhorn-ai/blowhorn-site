@@ -5,8 +5,8 @@
 
 
 An AI assistant that connects to Blowhorn over MCP gets no powers of
-its own. The hosted server at `https://mcp.blowhorn.ai` serves 37 tools
-at Cloud 1.0.416 and later: 27 reads and ten writes. The reads show
+its own. The hosted server at `https://mcp.blowhorn.ai` serves 47 tools
+at Cloud 1.0.429 and later: 37 reads and ten writes. The reads show
 your queue, profiles, connections, schedules, approval requests and
 activity. The writes add or change content in your queue, create or
 change schedules, pause or stop an organization's scheduled work, or

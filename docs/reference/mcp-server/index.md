@@ -667,13 +667,11 @@ Blowhorn desktop app has no screen for creating one.
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.
 
-Cloud 1.0.416 and later serve 37 tools through the gateway: 27 reads
-and ten writes. Earlier Cloud releases served fewer: 23 at 1.0.415, 15
-at 1.0.412 through 1.0.414, and 14 at 1.0.405 through 1.0.411. The next
-Cloud release adds more reads; they are listed under
-[Coming in the next Cloud release](#coming-in-the-next-cloud-release)
-and are not available before it. `tools/list` shows the set your
-connection has today. The server also serves the resource
+Cloud 1.0.429 and later serve 47 tools through the gateway: 37 reads
+and ten writes. Earlier Cloud releases served fewer: 45 at 1.0.418
+through 1.0.428, 37 at 1.0.416 and 1.0.417, 23 at 1.0.415, 15 at 1.0.412
+through 1.0.414, and 14 at 1.0.405 through 1.0.411. `tools/list` shows
+the set your connection has today. The server also serves the resource
 `cloud://account/context` (who you are, your organizations, your plan
 and the desktop app's last check-in, in one read; it needs
 `account:read`) and two prompts, `draft-posts` and `weekly-results`. It
@@ -727,6 +725,15 @@ where you stand.
 | `getOrgScheduleStop` | Read | `schedule:read` | No | Returns whether all of the organization's scheduled work is stopped, and why |
 | `updateOrgSchedulePause` | Write | `controls:write` | No | Pauses or resumes all of the organization's scheduled work. A run in progress finishes |
 | `updateOrgScheduleStop` | Sensitive write | `controls:write` | No | Stops, or releases the stop on, all of the organization's scheduled work. Running work ends at its next safe point and is not finished later |
+| `getActivityResult` | Read | `analytics:read` | Yes | Shows what happened to one content item: whether it went out, its link, and how it was received and the follower change around it, where measured |
+| `listActivityMetrics` | Read | `analytics:read` | Yes | Lists how each post was received (impressions, clicks, reactions and more), one reading per export day |
+| `listContentMetrics` | Read | `analytics:read` | Yes | Lists daily content figures of the organization's pages |
+| `listFollowerMetrics` | Read | `analytics:read` | Yes | Lists daily new-follower figures of the organization's pages |
+| `listFollowerHistory` | Read | `analytics:read` | Yes | Lists follower totals over time for the organization's profiles and pages |
+| `listFollowerDemographics` | Read | `analytics:read` | Yes | Lists who follows the organization's pages, by location, job function, seniority, industry or company size |
+| `listRuns` | Read | `events:read` | Yes | Lists the run records your computers wrote: each action run or scheduler tick, with its status, counts and error |
+| `getRunSummary` | Read | `events:read` | Yes | Summarizes the run records your computers wrote as counts, in total and grouped by command, profile, platform, host, source or kind |
+| `listRunKinds` | Read | `events:read` | Yes | Lists the distinct kinds of run your computers have recorded, to offer as filters for the run history |
 | `getEvents` | Read | `events:read` | No | Lists your activity events |
 | `getProfiles` | Read | `profiles:read` | No | Lists the publishing profiles you can see. `name` finds a profile by its name |
 | `getProfileById` | Read | `profiles:read` | No | Returns one publishing profile |
@@ -742,6 +749,7 @@ where you stand.
 | `getUser` | Read | `account:read` | No | Returns who you are, and the organizations and roles you have |
 | `getOrgs` | Read | `account:read` | No | Lists the organizations you belong to. Pass one `id` as `organizationId` |
 | `getFeaturesByOrganization` | Read | `account:read` | No | Lists the features the organization's plan includes |
+| `getEntitlementSummary` | Read | `account:read` | No | Shows what the organization's plan allows and how much of it is in use, including whether writes by someone without the approval permission wait for approval, and the daily item limit with how much of it the organization used today |
 
 Every tool call, read or write, is recorded as an event in your Blowhorn
 activity, which `getEvents` lists: the tool, the outcome and the
@@ -764,26 +772,6 @@ of request it makes and never written by hand. Every tool has
 false and `idempotentHint` true. A Write has `readOnlyHint` false and
 `destructiveHint` false, and a Sensitive write `destructiveHint` true;
 a write's `idempotentHint` differs by tool.
-
-### Coming in the next Cloud release
-
-Cloud 1.0.418, the next release, adds eight reads: results, run records
-and a plan summary. They are not available before that release: a
-connection today does not list them, and a client must never call a
-tool its `tools/list` does not show. The analytics reads need a new
-scope, `analytics:read` ("Read your analytics, such as follower history
-and how your posts were received" on the consent screen).
-
-| Tool | Classification | Scope | Plan-gated | What it does |
-|------|----------------|-------|------------|--------------|
-| `getActivityResult` | Read | `analytics:read` | Yes | Shows what happened to one content item: whether it went out, its link, and how it was received and the follower change around it, where measured |
-| `listActivityMetrics` | Read | `analytics:read` | Yes | Lists how each post was received (impressions, clicks, reactions and more), one reading per export day |
-| `listContentMetrics` | Read | `analytics:read` | Yes | Lists daily content figures of the organization's pages |
-| `listFollowerMetrics` | Read | `analytics:read` | Yes | Lists daily new-follower figures of the organization's pages |
-| `listFollowerHistory` | Read | `analytics:read` | Yes | Lists follower totals over time for the organization's profiles and pages |
-| `listFollowerDemographics` | Read | `analytics:read` | Yes | Lists who follows the organization's pages, by location, job function, seniority, industry or company size |
-| `listRuns` | Read | `events:read` | Yes | Lists the run records your computers wrote: each action run or scheduler tick, with its status, counts and error |
-| `getEntitlementSummary` | Read | `account:read` | No | Shows what the organization's plan allows and how much of it is in use, including whether writes by someone without the approval permission wait for approval, and the daily item limit with how much of it the organization used today |
 
 ### Inputs and outputs
 

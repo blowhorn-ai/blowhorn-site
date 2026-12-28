@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.39d581f1cb46d4b45c1fad05a86d35dd.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.182c2430b9b7af89e285963db85d10b8.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -865,7 +865,7 @@
 <code class="code-short">https://mcp.blowhorn.ai</code>. <code>https://mcp.blowhorn.ai/mcp</code> still works for
 setups saved before December 2026, with its own metadata at
 <code>https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp</code>. The
-server is Streamable HTTP. Cloud 1.0.416 and later serve 37 tools: 27
+server is Streamable HTTP. Cloud 1.0.429 and later serve 47 tools: 37
 reads and ten writes.</p>
 <p>The reads show your queue, uploads, profiles and
 workspaces, connections and computers, schedules, approval requests,
@@ -1181,7 +1181,7 @@ custom MCP server. Grok Bot runs in the cloud, so it cannot start
 Blowhorn's local server on your Mac. It connects to the hosted server
 at <code class="code-short">https://mcp.blowhorn.ai</code>. No token or header is needed for the
 add step: you sign in with OAuth.</p>
-<p>The hosted server has the 37 tools described at the top of this page,
+<p>The hosted server has the 47 tools described at the top of this page,
 so your bot can read your queue, a post, your profiles, your activity,
 your connections, where your social accounts are signed in, your
 schedules and what waits for approval. It can
@@ -1225,7 +1225,7 @@ in, or create a new Blowhorn account there. Approve access.</p>
 <p>Which Blowhorn tools do you have? Then list my Blowhorn
 connections.</p>
 </blockquote>
-<p>The bot should list the 37 tools above and answer from
+<p>The bot should list the 47 tools above and answer from
 <code class="code-short">getConnections</code>. Where a tool needs an organization, it is passed
 as the <code class="code-short">organizationId</code> argument.</p>
 </li>
@@ -1262,7 +1262,7 @@ as Arcade's Atlassian remote MCP guide.</li>
 <li>Save, then complete the Blowhorn OAuth sign-in.</li>
 <li>Pick the tools in an MCP Gateway.</li>
 </ol>
-<p>The tools are the 37 tools described at the top of this page.
+<p>The tools are the 47 tools described at the top of this page.
 This is a connection in your Arcade account. Blowhorn is not listed in
 Arcade's public catalog.</p>
 <p><a href="https://docs.arcade.dev/en/operate/governance/remote-mcp-servers">Arcade Remote MCP docs</a>.</p>
@@ -1447,7 +1447,7 @@ client and add it again.</li>
 not include what the tool needs, and nothing was done. An
 Organization Admin or Organization Owner can change the plan; see
 <a href="/docs/reference/mcp-server/#when-your-plan-does-not-include-a-tool">When your plan does not include a tool</a>.</li>
-<li><strong>The tool list is not the 37 tools.</strong> A different set of tools
+<li><strong>The tool list is not the 47 tools.</strong> A different set of tools
 means the client is pointed at a different server: set the URL to
 <code class="code-short">https://mcp.blowhorn.ai</code> and remove any command that starts a local
 process. The same tools with one more or one fewer means the hosted
@@ -1473,7 +1473,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 28, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/connect-mcp-client.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
