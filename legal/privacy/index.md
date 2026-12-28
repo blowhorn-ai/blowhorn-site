@@ -1,6 +1,6 @@
 # What Blowhorn stores, and where
 
-> Last updated 23 December 2026. This page covers this website, the Blowhorn app and its Chrome extension. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+> Last updated 28 December 2026. This page covers this website, the Blowhorn app and its Chrome extension, AI apps that connect to Blowhorn through the hosted MCP server, and Google Drive connections used for media attachments. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 
 
 ## This website
@@ -158,6 +158,40 @@ When something fails in Blowhorn, and "Send failure reports" is on, the app send
 - How long reports are kept: Blowhorn keeps failure reports for 90 days.
 - Support follow-up: if you contact support about a failure, you may type in an email address for a follow-up. That address is sent only when you type it in. The automatic report itself contains no email address.
 - Turning it off: failure reports are on by default. Turn them off in Settings, in the Privacy card, under "Send failure reports". When off, no report is sent, and any report still waiting on your computer is deleted, not sent.
+
+## AI apps connecting to Blowhorn {#ai-apps}
+
+You can connect an AI app, such as Claude or another assistant that works with the Model Context Protocol (MCP), to your Blowhorn account, so it can read and prepare your Blowhorn work on your behalf. The connection is one you start: Blowhorn gives an AI app no access until you sign in to your Blowhorn account and allow it, or until you give that app a Blowhorn API token.
+
+- Where it connects: AI apps connect to the hosted MCP server at `mcp.blowhorn.ai`, described [below](#hosted-mcp).
+- How it signs in: with OAuth 2.1. Your Blowhorn account shows a consent page that names the app and lists the access it asks for, one box per kind of access, all ticked at first. You can untick access you do not want to grant, and the app gets only what you leave ticked. An app can instead send a Blowhorn API token that you create on the Tokens page of your Blowhorn account and give to the app yourself.
+- What the app can do: within the access you granted, the hosted tools read your account, profiles, connections, queue, schedules, approval requests, activity and uploaded media, and they can add or change queued items, schedules and uploads. No hosted tool publishes a post, approves a held post, makes a purchase, sends a message, shares or deletes. A post an AI app queues still goes out only from your own computer, on your schedule.
+- What the app receives: the answer to each tool it calls, which can include the content of your queued posts and details of your account and organization. Blowhorn does not control what the AI app or its provider then does with what it receives. That provider's own terms and privacy policy apply to its handling.
+- What your Blowhorn account records: each tool call is recorded as an activity event in your organization's activity. The event names the tool, the outcome, how long the call took and the request id, and it includes the arguments the app sent, with the value under any key named like a secret (such as a token, password, secret, cookie or credential) replaced by `[redacted]`. A call to an unknown tool, or one with invalid arguments, records only the names of the arguments.
+- Ending access: delete an API token from the Tokens page of your Blowhorn account to stop that token. Removing the connector in the AI app stops that app from using the connection it holds. To ask about access an AI app was given through OAuth, write to security@blowhorn.ai.
+
+### The hosted MCP server {#hosted-mcp}
+
+`mcp.blowhorn.ai` is the public address AI apps use to reach your Blowhorn account over MCP. Layer5 runs it on Cloudflare. It forwards each MCP request to your Blowhorn account service (`cloud.blowhorn.ai`) and returns that service's answer. Your Blowhorn account service checks the OAuth token or API token and decides what each call may do.
+
+- What passes through: the MCP request and its answer, including the arguments an app sends and the results it gets back. The hosted server sends the request on as the bytes it received and streams the answer back. It does not keep a copy of either.
+- Tokens: the hosted server does not check, exchange or store a token. To apply a rate limit per caller, it uses a hash of the token, never the token itself. The rate limit per caller address uses the caller's IP address.
+- Logs: the hosted server's logs hold only its own operational lines, such as a failed forward or a rate limit. They hold no request body, no answer and no credential. Cloudflare's per-request invocation logs are turned off for it.
+
+## Google Drive media attachments {#google-drive}
+
+You can connect one or more Google Drive accounts to your Blowhorn account, so a post can carry an image or video with no link. A connection belongs to you, not to a profile. Google's answer goes to your Blowhorn account: Blowhorn on your computer never sees a Google password or token.
+
+- Access you grant: Blowhorn asks Google for `drive.file`, `openid` and `email`, and a caller cannot ask for wider access. `drive.file` lets Blowhorn open only the files you pick in Google's file picker and the files Blowhorn itself creates or copies in your Drive. It does not grant access to the rest of your Google Drive. `openid` and `email` identify the Google account, and the connection is listed by that account's email address.
+- What your Blowhorn account keeps: the Google refresh token and access token, the scopes Google granted and when the access token expires, encrypted, and the Google account id and email address on the connection. An identity token from Google is not stored.
+- Uploads: an image or video you upload goes straight to your own Google Drive. Its bytes never pass through your Blowhorn account service.
+- Imports: when you pick files already in your Drive with Google's file picker, your Blowhorn account copies each chosen file inside your Drive, so a later edit or removal of the original never changes the post.
+- Where files are kept: in your own My Drive, in `Blowhorn/activity/<content item id>/` when the file is for a content item, or in `Blowhorn/` when it is not. Your Blowhorn account keeps a record of each file, such as its name, type, size, checksum, status and Drive file id, but not the file's bytes.
+- When a file is read back: to show or post a file, your Blowhorn account service reads it from your Drive through a signed address that is valid for 15 minutes, and passes the bytes on. It does not store them.
+- Location data: a file is kept exactly as you supplied it, so any location data in it stays.
+- How long a file can be used: by default 30 days after it is ready, and at most 90 days. The files of a queued item that has not posted yet are extended before they lapse, to a day past its scheduled time or as far as your organization keeps a file.
+- After that: when a file's time ends, or when you delete its record in Blowhorn, the file stays in your Google Drive, and you can remove it there yourself. An upload that fails its check against the size, type or checksum you declared is moved to your Drive's trash, because Blowhorn created that file and it never became usable.
+- Disconnecting: disconnecting a Google Drive connection removes the connection and its stored tokens from your Blowhorn account. When it is the last connection that holds that Google account, your Blowhorn account also asks Google to revoke Blowhorn's access. You can also remove Blowhorn's access yourself in your Google account, at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). Deleting your Blowhorn account disconnects every Google Drive connection it holds.
 
 ## Frequently Asked Questions {#questions}
 
