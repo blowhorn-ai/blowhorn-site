@@ -1,7 +1,7 @@
 /* Offline search for the /docs/ section.
  *
  * From Docsy v0.14.3 assets/js/offline-search.js (Apache-2.0), itself
- * adapted from code by Matt Walters. Three changes from upstream:
+ * adapted from code by Matt Walters. Four changes from upstream:
  * - the attribution comment no longer names a blog URL, because a shipped
  *   script may not reference another host (see the privacy page);
  * - results render in an inline box under the search field instead of a
@@ -9,7 +9,9 @@
  *   (same reason);
  * - loading and building the index waits for first use of the search
  *   field instead of running on page load. The index, the query, and the
- *   result entries are unchanged.
+ *   result entries are unchanged;
+ * - results render on input, not on change: change fires as the field loses
+ *   focus, which would replace a result while it is being clicked.
  */
 
 (function ($) {
@@ -43,11 +45,6 @@
       searchTimer = setTimeout(() => {
         render($target);
       }, 150);
-    });
-
-    $searchInput.on('change', (event) => {
-      clearTimeout(searchTimer);
-      render($(event.target));
     });
 
     // Dismiss results on Escape or click outside, and focus on '/'.
@@ -254,7 +251,9 @@
     $searchInput.on('focus', (event) => {
       ensureIndex();
       const $target = $(event.target);
-      if ($target.val()) render($target);
+      // Open results stay as they are: rebuilding them here could replace the
+      // result being clicked when the window regains focus.
+      if ($target.val() && !$('.td-offline-search-results').length) render($target);
     });
   });
 })(jQuery);

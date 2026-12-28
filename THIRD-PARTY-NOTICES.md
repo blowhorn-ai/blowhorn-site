@@ -80,8 +80,9 @@ Copyright (c) 2014 - 2022 Knut Sveidqvist
 `assets/js/offline-search.js`. The index, the query, and the result entries
 are unchanged; the attribution comment no longer names a blog URL (same
 reason as above), results render in an inline box instead of a Bootstrap
-popover, because Bootstrap's JavaScript is not shipped, and the index loads
-and builds on first use of the search field instead of on page load.
+popover, because Bootstrap's JavaScript is not shipped, the index loads
+and builds on first use of the search field instead of on page load, and
+results render on `input` instead of `change`.
 
 `assets/json/offline-search-index.json` is Docsy v0.18.1's
 `theme/assets/json/offline-search-index.json`, unmodified. It shadows the

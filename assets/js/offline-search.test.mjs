@@ -8,6 +8,7 @@ const source = readFileSync(new URL('./offline-search.js', import.meta.url), 'ut
 function harness(value = '') {
   let requests = 0;
   let builds = 0;
+  let open = false;
   let complete;
   let fail;
   const statuses = [];
@@ -28,6 +29,7 @@ function harness(value = '') {
     if (target === doc) return { ready: (fn) => fn(), on() {} };
     if (target === win) return { scrollTop: () => 0 };
     if (target === field || target === '.td-search input') return input;
+    if (target === '.td-offline-search-results') return { ...chain, length: open ? 1 : 0 };
     return chain;
   };
   $.ajax = () => { requests += 1; return new Promise((resolve, reject) => { complete = resolve; fail = reject; }); };
@@ -38,6 +40,8 @@ function harness(value = '') {
     setTimeout: (fn) => fn(), clearTimeout() {} });
   return {
     send: (type, next = value) => { value = next; handlers[type]({ target: field }); },
+    handles: (type) => type in handlers,
+    setOpen: (value) => { open = value; },
     counts: () => [requests, builds], queries, statuses, errors,
     resolve: async () => { complete([]); await new Promise(setImmediate); },
     reject: async (error) => { fail(error); await new Promise(setImmediate); },
@@ -54,8 +58,29 @@ test('loads once on use and queries the latest input after a pending load', asyn
   await search.resolve();
   assert.deepEqual(search.counts(), [1, 1]);
   assert.deepEqual(search.queries, ['second']);
-  search.send('change', 'third');
+  search.send('input', 'third');
   assert.deepEqual(search.queries, ['second', 'third']);
+});
+
+test('leaving the field does not render again, so a pressed result still gets its click', () => {
+  // A browser fires change when an edited field loses focus, between the
+  // mousedown and the mouseup on a result. Rendering then replaces the link.
+  const search = harness();
+  assert.equal(search.handles('input'), true);
+  assert.equal(search.handles('change'), false);
+});
+
+test('focus returning to the field keeps results that are already open', async () => {
+  const search = harness();
+  search.send('input', 'first');
+  await search.resolve();
+  assert.deepEqual(search.queries, ['first']);
+  search.setOpen(true);
+  search.send('focus');
+  assert.deepEqual(search.queries, ['first']);
+  search.setOpen(false);
+  search.send('focus');
+  assert.deepEqual(search.queries, ['first', 'first']);
 });
 
 test('a restored value is rendered after the first focus', async () => {
