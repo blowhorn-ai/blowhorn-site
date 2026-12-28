@@ -273,7 +273,8 @@ site-build: check-go check-deps
 ## Build the internal site (only /internal/, mounted from the blowhorn clone at BLOWHORN_DIR, default ../blowhorn) into public-internal/. Pass BASE_URL=... to set the base URL.
 site-internal-build: check-go check-deps check-blowhorn
 	python3 .github/scripts/internal_quality.py --results "$(or $(QUALITY_RESULTS_DIR),$(BLOWHORN_ABS)/../results)" \
-		--product "$(BLOWHORN_ABS)" --out .generated/quality-dashboard --assets .generated/quality-assets/internal/test-map.json
+		--product "$(BLOWHORN_ABS)" --out .generated/quality-dashboard --assets .generated/quality-assets/internal/test-map.json \
+		--history .generated/quality-history
 	set -e; \
 	if [ -n "$(BASE_URL)" ]; then \
 		base_url="$(BASE_URL)"; \

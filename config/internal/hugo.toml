@@ -59,6 +59,10 @@ renderSegments = ["internal"]
   [[module.mounts]]
     source = ".generated/quality-dashboard"
     target = "content/internal/engineering/build-release/quality-dashboard"
+  # Per-target case history the dashboard's history page reads.
+  [[module.mounts]]
+    source = ".generated/quality-history"
+    target = "static/internal/quality-history"
   [[module.mounts]]
     source = ".generated/quality-assets/internal"
     target = "assets/internal"

@@ -1,0 +1,58 @@
+{{- /* One test case's every recorded run, from the per-target JSON that
+  .github/scripts/internal_quality.py writes to static/internal/quality-history/.
+  The case is named in the query: ?t=<target slug>&c=<case name>. Every value
+  is set with textContent, never parsed as HTML. */ -}}
+<div id="case-history" data-base="{{ "internal/quality-history/" | relURL }}"><p>Loading.</p></div>
+<script>
+(async () => {
+  const root = document.getElementById('case-history');
+  const add = (parent, tag, text) => {
+    const node = parent.appendChild(document.createElement(tag));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const link = (parent, href, text) => { add(parent, 'a', text).href = href; };
+  const query = new URLSearchParams(location.search);
+  const target = query.get('t') || '';
+  const name = query.get('c') || '';
+  let data;
+  try {
+    if (!/^[a-z0-9-]+$/.test(target)) throw new Error('no target');
+    const response = await fetch(`${root.dataset.base}${target}.json`);
+    if (!response.ok) throw new Error(response.status);
+    data = await response.json();
+  } catch (error) {
+    root.textContent = 'Open a result on the quality dashboard to see its history.';
+    return;
+  }
+  const found = Object.hasOwn(data.cases, name) ? data.cases[name] : null;
+  root.textContent = '';
+  if (!found) { add(root, 'p', 'No recorded run has this case.'); return; }
+  add(root, 'h2', name).style.overflowWrap = 'anywhere';
+  add(root, 'p', found.about);
+  if (found.file) link(add(root, 'p'), `${data.repo}/blob/master/${found.file}`, found.file);
+  const table = add(add(root, 'div'), 'table');
+  table.parentNode.className = 'table-responsive';
+  table.className = 'table table-striped';
+  const head = add(add(table, 'thead'), 'tr');
+  for (const label of ['When', 'Platform', 'Result', 'Commit', 'Recorded by']) add(head, 'th', label);
+  const body = add(table, 'tbody');
+  const words = { pass: '\u2705 Passed', fail: '\u274c Failed', ignored: '\u23ed\ufe0f Ignored' };
+  const rows = found.results.map(([index, outcome]) => [data.runs[index], outcome]);
+  rows.sort((a, b) => b[0][0].localeCompare(a[0][0]));
+  const workflow = new RegExp(data.run_url);
+  for (const [[at, platform, suite, commit, url, full, onMaster], outcome] of rows) {
+    const row = add(body, 'tr');
+    add(row, 'td', `${at.slice(0, 10)} ${at.slice(11, 16)} UTC`).style.whiteSpace = 'nowrap';
+    add(row, 'td', platform);
+    const result = add(row, 'td');
+    if (workflow.test(url)) link(result, url, words[outcome] || outcome);
+    else result.textContent = words[outcome] || outcome;
+    const cell = add(row, 'td');
+    if (/^[0-9a-f]{40}$/.test(full)) link(cell, `${data.repo}/commit/${full}`, commit);
+    else add(cell, 'code', commit);
+    if (!onMaster) cell.append(' (branch)');
+    add(row, 'td', url ? suite : `${suite}, no workflow run`);
+  }
+})();
+</script>

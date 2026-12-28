@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import re
 import shutil
@@ -19,13 +20,17 @@ from collections import defaultdict
 from fnmatch import fnmatch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 PLATFORMS = (("macos", "Mac"), ("windows", "Windows"), ("linux", "Linux"))
 STALE_HOURS = 48  # product-ci/collect.py redeploys when a platform crosses it
-HISTORY = 12
+WINDOW = 10  # trailing runs summarised beside the latest result
 MARK = {"pass": "✅", "fail": "❌", "ignored": "⏭️"}
 BASE = "/internal/engineering/build-release/quality-dashboard/"
 REPO = "https://github.com/blowhorn-ai/blowhorn"
+# The one workflow link a recorded run may carry: a run of the repository whose runners record results.
+# The history page reads the same pattern, so it must stay valid in Python and JavaScript.
+RUN_URL = r"^https://github\.com/blowhorn-ai/blowhorn-site/actions/runs/[0-9]+$"
 
 
 def md(text: str) -> str:
@@ -44,6 +49,54 @@ def prose(text: str) -> str:
     return "".join(code(p) if i % 2 else re.sub(r"([\\*_{}\[\]<>|#~])", r"\\\1", p) for i, p in enumerate(parts))
 
 
+def day(at: str) -> str:
+    return datetime.strptime(at[:10], "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
+
+
+def trend(seen: list[tuple[str, str]], since: int = 0) -> str:
+    """The latest result, the passes among the last WINDOW records, and how long it has held. Oldest first.
+
+    ``since`` is where the current streak may start: a case that a full run left out starts over.
+    """
+    latest = seen[-1][1]
+    held = []
+    for at, outcome in reversed(seen[since:]):
+        if outcome != latest:
+            break
+        held.append(at)
+    window = [o for _, o in seen[-WINDOW:]]
+    ignored = window.count("ignored")
+    counted = f"{window.count('pass')}/{len(window)}" + (f", {ignored} ignored" if ignored else "")
+    word = {"pass": "healthy", "fail": "failing"}.get(latest, latest)
+    span = f"since {day(held[-1])} ({len(held)} run{'s' * (len(held) != 1)})"
+    return f"{MARK[latest]} {counted} \u00b7 {word} {span}"
+
+
+def run_url(run: dict) -> str:
+    """The run's workflow link if it is one the allowlist accepts, else nothing."""
+    url = run.get("url")
+    return url if isinstance(url, str) and re.fullmatch(RUN_URL[1:-1], url) else ""
+
+
+def full_sha(commit: str, pushed: dict, run: dict | None = None) -> str:
+    """The commit's full SHA when GitHub is known to have it, else nothing (a dead or wrong link)."""
+    full = pushed.get(commit, "")
+    if not full and run and (run_url(run) or isinstance(run.get("master_seq"), int)):
+        full = commit
+    ok = isinstance(full, str) and re.fullmatch(r"[0-9a-f]{40}", full) and full.startswith(commit)
+    return full if ok else ""
+
+
+def shown(commit: str) -> str:
+    """A recorded commit id as safe text: a ledger value is not trusted as Markdown."""
+    return re.sub(r"[^0-9A-Za-z._-]", "", str(commit))[:10] or "unknown"
+
+
+def commit_link(commit: str, pushed: dict, run: dict | None = None) -> str:
+    full = full_sha(commit, pushed, run)
+    return f"[{code(shown(commit))}]({REPO}/commit/{full})" if full else code(shown(commit))
+
+
 def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "unknown"
 
@@ -60,10 +113,10 @@ def table(head: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def page(path: Path, title: str, description: str, body: str, weight: int = 10) -> None:
+def page(path: Path, title: str, description: str, body: str, weight: int = 10, **extra) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     front = json.dumps({"title": title, "linkTitle": title, "description": description,
-                        "weight": weight, "layout": "internal", "edit_link": False}, indent=1)
+                        "weight": weight, "layout": "internal", "edit_link": False, **extra}, indent=1)
     path.write_text(f"{front}\n\n> **Internal only.** A view, never a gate.\n\n{body}", "utf-8")
 
 
@@ -106,6 +159,10 @@ def expires(run: dict, names: set) -> bool:
 class Model:
     def __init__(self, runs: list[dict], catalog: dict):
         self.runs = runs
+        # (target, case) -> platform -> [(at, outcome)] on master only, oldest first
+        self.master_history: dict = defaultdict(lambda: defaultdict(list))
+        # (target, case) -> platform -> index in master_history where the current streak may start
+        self.streak_from: dict = defaultdict(dict)
         self.about = catalog.get("about", {})
         self.suites = catalog.get("suites", {})
         # (target, case) -> platform -> [(at, outcome)], oldest first
@@ -124,6 +181,7 @@ class Model:
                 names.add((target, name))
                 self.history[(target, name)][platform].append((run["at"], outcome))
                 if master:
+                    self.master_history[(target, name)][platform].append((run["at"], outcome))
                     self.current[(target, name)][platform] = outcome
                     self.on_master.add((target, platform))
                     source[((target, name), platform)] = (suite, run["at"], run.get("master_seq"))
@@ -136,8 +194,14 @@ class Model:
                     # A source with no position cannot be ordered, so its verdict stays.
                     if by and by[0] == suite and by[1] < run["at"] and by[2] is not None and by[2] <= run["master_seq"]:
                         self.current[key].pop(platform, None)
+                        self.streak_from[key][platform] = len(self.master_history[key][platform])
                         del source[(key, platform)]
             reported[(platform, suite)] |= names
+        # target -> the name of its page and history file; two targets with one slug get a hash each
+        targets = {t for t, _ in self.history}
+        slugs = [slug(t) for t in targets]
+        self.target_ids = {t: slug(t) if slugs.count(slug(t)) == 1 else
+                           f"{slug(t)}-{hashlib.sha256(t.encode()).hexdigest()[:8]}" for t in targets}
 
     def info(self, key: tuple[str, str]) -> tuple[str, str]:
         """(source file, what it tests)."""
@@ -148,14 +212,17 @@ class Model:
         return entry[0], entry[1] or sentence
 
     def cell(self, key, platform: str) -> str:
-        seen = self.history[key].get(platform)
-        if not seen:
+        if not self.history[key].get(platform):
             return "-"
-        return "".join(MARK[o] for _, o in seen[-HISTORY:])
+        if platform in self.current.get(key, {}):
+            text = trend(self.master_history[key][platform], self.streak_from.get(key, {}).get(platform, 0))
+        else:
+            text = "No longer run" if self.master_history[key].get(platform) else "Branch runs only"
+        return f"[{text}]({BASE}history/?t={self.target_ids[key[0]]}&c={quote(key[1], safe='')})"
 
     def case_rows(self, keys) -> list[list[str]]:
         def order(key):
-            failing = any(h and h[-1][1] == "fail" for h in self.history[key].values())
+            failing = "fail" in self.current.get(key, {}).values()
             return (not failing, key)
 
         rows = []
@@ -181,9 +248,42 @@ def summary(run: dict | None) -> str:
             f"{counts.get('ignored', 0)} ignored")
 
 
-def build(results: Path, product: Path, out: Path, assets: Path, now: datetime | None = None) -> int:
+def write_history(model: Model, pushed: set, out: Path) -> None:
+    """One JSON file per test target, read by the case history page (too many cases for a page each)."""
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    labels = dict(PLATFORMS)
+    targets: dict = defaultdict(lambda: {"repo": REPO, "run_url": RUN_URL, "runs": [], "cases": {}, "index": {}})
+    for number, run in enumerate(model.runs):
+        row = [run["at"], labels[run["platform"]], run.get("suite", "cargo-test"), shown(run["commit"]),
+               run_url(run), full_sha(run["commit"], pushed, run), run.get("on_master", True)]
+        for target, name, outcome in run.get("cases", []):
+            data = targets[model.target_ids[target]]
+            if number not in data["index"]:
+                data["index"][number] = len(data["runs"])
+                data["runs"].append(row)
+            case = data["cases"].get(name)
+            if case is None:
+                file, about = model.info((target, name))
+                case = data["cases"][name] = {"about": about, "file": file, "results": []}
+            case["results"].append([data["index"][number], outcome])
+    for ident, data in targets.items():
+        del data["index"]
+        (out / f"{ident}.json").write_text(json.dumps(data, separators=(",", ":")), "utf-8")
+
+
+def build(results: Path, product: Path, out: Path, assets: Path, now: datetime | None = None,
+          history_dir: Path | None = None) -> int:
     runs, catalog, gate, problems = load(results)
     model = Model(runs, catalog)
+    try:
+        pushed = json.loads(gzip.decompress((results / "pushed.json.gz").read_bytes()))
+        assert isinstance(pushed, dict)
+    except FileNotFoundError:
+        pushed = {}
+    except Exception:  # noqa: BLE001
+        pushed = {}
+        problems.append("pushed.json.gz")
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     def newest(platform: str, suite: str) -> dict | None:
@@ -197,8 +297,8 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     head = [""] + [label for _, label in PLATFORMS]
     rows = [["**Latest recorded run**"] + [summary(latest[p]) for p, _ in PLATFORMS]]
     rows.append(["When"] + [when(latest[p]["at"]) if latest[p] else "-" for p, _ in PLATFORMS])
-    rows.append(["Commit"] + [f"[`{latest[p]['commit'][:10]}`]({REPO}/commit/{latest[p]['commit']})" if latest[p] else "-" for p, _ in PLATFORMS])
-    rows.append(["CI run"] + [f"[open]({latest[p]['url']})" if latest[p] and latest[p].get("url") else "-" for p, _ in PLATFORMS])
+    rows.append(["Commit"] + [commit_link(latest[p]["commit"], pushed, latest[p]) if latest[p] else "-" for p, _ in PLATFORMS])
+    rows.append(["CI run"] + [f"[open]({run_url(latest[p])})" if latest[p] and run_url(latest[p]) else "-" for p, _ in PLATFORMS])
     rows.append(["Desktop app tests"] + [f"{summary(desktop[p])}, {when(desktop[p]['at'])}" if desktop[p] else "Not recorded"
                                          for p, _ in PLATFORMS])
     gate_run = {p: newest(p, "gate") for p, _ in PLATFORMS}
@@ -225,7 +325,7 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     targets = sorted({t for t, _ in model.history})
     rows = []
     for target in targets:
-        row = [f"[{code(target)}]({BASE}targets/{slug(target)}/)"]
+        row = [f"[{code(target)}]({BASE}targets/{model.target_ids[target]}/)"]
         for p, _ in PLATFORMS:
             last = [v[p] for k, v in model.current.items() if k[0] == target and p in v]
             if not last:
@@ -247,15 +347,26 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
         cells = [f"[{code(name)}]({BASE}suites/{slug(name)}/)"]
         for p, _ in PLATFORMS:
             seen = by_suite[name].get(p, [])
-            cells.append(f"{''.join('✅' if r['ok'] else '❌' for r in seen[-HISTORY:])} {seen[-1]['at'][:10]}" if seen else "No data")
+            cells.append(f"[{trend([(r['at'], 'pass' if r['ok'] else 'fail') for r in seen])}]({BASE}suites/{slug(name)}/)"
+                         if seen else "No data")
         rows.append(cells)
         history = [[when(r["at"]), dict(PLATFORMS).get(r["os"], r["os"]), "✅ green" if r["ok"] else "❌ red",
-                    code(r["commit"]), str(r.get("ran", "")), md(", ".join(r.get("cases", [])))]
+                    commit_link(r["commit"], pushed), str(r.get("ran", "")), md(", ".join(r.get("cases", [])))]
                    for r in sorted((r for v in by_suite[name].values() for r in v), key=lambda r: r["at"], reverse=True)]
         about = catalog.get("suites", {}).get(name, {}).get("about", "")
+        latest_rows = []
+        for p, label in PLATFORMS:
+            seen = by_suite[name].get(p, [])
+            latest_rows.append([label, trend([(r["at"], "pass" if r["ok"] else "fail") for r in seen]),
+                                when(seen[-1]["at"]), commit_link(seen[-1]["commit"], pushed)]
+                               if seen else [label, "No data", "-", "-"])
         page(out / "suites" / slug(name) / "index.md", f"Suite {name}", about or f"History of the {name} suite.",
-             table(["When", "Platform", "Result", "Commit", "Cases run", "Failed cases"], history))
-    body += f"\n## Merge-gate suites (last {HISTORY} runs per platform, newest right)\n\n" + table(["Suite"] + head[1:], rows)
+             table(["Platform", f"Latest, passes in the last {WINDOW}, and how long", "When", "Commit"], latest_rows)
+             + "\n## History\n\nSuite results come from the suite ledger, which records no GitHub workflow run, "
+             "so there is none to link. A commit without a link is not on GitHub.\n\n"
+             + table(["When", "Platform", "Result", "Commit", "Cases run", "Failed cases"], history))
+    body += (f"\n## Merge-gate suites\n\nLatest result, passes out of the last {WINDOW} runs, and how long it has held. "
+             "Open one for every run.\n\n" + table(["Suite"] + head[1:], rows))
     body += f"\n## Registries\n\n- [Features and their tests](/internal/features/) (Tests column)\n- [Actions and their tests]({BASE}actions/)\n"
     body += ("\n## Recording\n\nEvery Windows and Linux Product CI run records each case, the Linux desktop app's included, "
              "and both start on their own for a new product tip. A maintainer's machine files new results every 30 minutes. "
@@ -271,16 +382,21 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
     page(out / "targets" / "_index.md", "Test targets", "Cases by test target.", "Open a target from the dashboard.\n")
     for target in targets:
         keys = [k for k in model.history if k[0] == target]
-        page(out / "targets" / slug(target) / "index.md", f"Target {target}", f"Every case in {target}, failing first.",
-             f"Last {HISTORY} runs per platform, newest right. ✅ pass, ❌ fail, ⏭️ ignored.\n\n" + table(CASE_HEAD, model.case_rows(keys)))
+        page(out / "targets" / model.target_ids[target] / "index.md", f"Target {target}", f"Every case in {target}, failing first.",
+             f"Latest result on master, passes out of the last {WINDOW} records (ignored ones counted apart), "
+             "and how long it has held. Open a result for that case's every run.\n\n" + table(CASE_HEAD, model.case_rows(keys)))
 
     page(out / "runs" / "_index.md", "Run history", "Every recorded run.", "Open a platform from the dashboard.\n")
     for p, label in PLATFORMS:
-        rows = [[when(r["at"]), code(r["commit"][:10]), md(r.get("suite", "") + ("" if r.get("on_master", True) else " (branch)")), summary(r),
-                 md(", ".join(r.get("failed", [])[:30])), f"[open]({r['url']})" if r.get("url") else "-"]
+        rows = [[when(r["at"]), commit_link(r["commit"], pushed, r), md(r.get("suite", "") + ("" if r.get("on_master", True) else " (branch)")), summary(r),
+                 md(", ".join(r.get("failed", [])[:30])), f"[open]({run_url(r)})" if run_url(r) else "-"]
                 for r in reversed(runs) if r["platform"] == p]
         page(out / "runs" / p / "index.md", f"{label} runs", f"Every recorded {label} run.",
              table(["When", "Commit", "Suite", "Result", "Failed cases", "CI run"], rows))
+
+    page(out / "history" / "_index.md", "Test case history", "Every recorded run of one test case.",
+         "{{< internal-case-history >}}\n", toc_hide=True)
+    write_history(model, pushed, history_dir or assets.parent / "history")
 
     # ---- registries ----------------------------------------------------------
     files: dict = defaultdict(list)
@@ -346,10 +462,10 @@ def build(results: Path, product: Path, out: Path, assets: Path, now: datetime |
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for name in ("results", "product", "out", "assets"):
+    for name in ("results", "product", "out", "assets", "history"):
         parser.add_argument(f"--{name}", required=True, type=Path)
     args = parser.parse_args(argv)
-    return build(args.results, args.product, args.out, args.assets)
+    return build(args.results, args.product, args.out, args.assets, history_dir=args.history)
 
 
 if __name__ == "__main__":
