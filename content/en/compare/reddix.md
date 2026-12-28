@@ -32,7 +32,7 @@
   "loses": [
     "Reddix is hands-off end to end: it writes, posts and votes for you",
     "Reddix sends real-time mention alerts. Blowhorn's Findings are checked by opening them",
-    "Reddix works with no computer of yours awake. Blowhorn needs a Mac that is awake"
+    "Reddix works with no computer of yours awake. Blowhorn needs a computer that is awake"
   ],
   "price_them": "Credit-based; no public price list",
   "price_src": "https://www.reddix.io/",
@@ -75,7 +75,7 @@
     {
       "f": "Where it acts",
       "t": "Reddix's service; no computer of yours needed",
-      "b": "Your own signed-in browser, on a Mac that stays awake"
+      "b": "Your own signed-in browser, on a computer that stays awake"
     },
     {
       "f": "Price",
