@@ -218,20 +218,35 @@
           <p class="body-lg muted">The Blowhorn browser extension works together with the Blowhorn app on your computer. Follow the steps for your operating system to install the app and set up your browser.</p>
         </div>
         <div class="prose">
-          <p class="onboarding-notice" data-os-notice>Blowhorn's desktop app supports macOS 13 or newer. See <a href="/docs/reference/requirements/">system requirements</a>.</p>
-<h2 id="download-the-app">1. Download the Blowhorn app</h2><div class="onboarding-panel" data-os-panel="mac"><p><a href="/download/">Download</a> the disk image, open it, and drag Blowhorn to Applications.</p>
+          <p class="onboarding-notice" data-os-notice>Blowhorn's desktop app supports macOS 13 or newer and 64-bit Windows 10 or 11 (Preview). See <a href="/docs/reference/requirements/">system requirements</a> or choose your operating system below.</p>
+<fieldset class="onboarding-switch" data-os-switch-controls>
+  <legend class="visually-hidden">Operating system</legend>
+  <label class="onboarding-option">
+    <input type="radio" name="onboarding-os" value="mac" data-os-radio="mac" checked>
+    <span>macOS</span>
+  </label>
+  <label class="onboarding-option">
+    <input type="radio" name="onboarding-os" value="windows" data-os-radio="windows">
+    <span>Windows <span class="download-badge">Preview</span></span>
+  </label>
+</fieldset>
+<h2 id="download-the-app">1. Download the Blowhorn app</h2><div class="onboarding-panel" data-os-panel="mac"><p class="label onboarding-panel-label">macOS</p><p><a href="/download/">Download</a> the disk image, open it, and drag Blowhorn to Applications.</p>
 
 </div>
+<div class="onboarding-panel" data-os-panel="windows"><p class="label onboarding-panel-label">Windows Preview</p><p>Download the Windows Preview installer from the <a href="/download/#windows">download page</a> and follow the <a href="/docs/how-to/set-up/install-on-windows-preview/">Windows preview install guide</a> to install and verify it.</p>
 
+</div>
 <h2 id="sign-in">2. Sign in to your account</h2><p>Open Blowhorn and choose <strong>Sign in</strong>. Your browser opens <a href="https://cloud.blowhorn.ai">your account</a>, where you can create one or log in, and then returns you to the app.</p>
-<div class="onboarding-panel" data-os-panel="mac"><p>From a terminal, <code>blowhorn auth login</code> does the same.</p>
+<div class="onboarding-panel" data-os-panel="mac"><p class="label onboarding-panel-label">macOS</p><p>From a terminal, <code>blowhorn auth login</code> does the same.</p>
 
 </div>
-<h2 id="connect-chrome">3. Connect your browser profiles</h2><div class="onboarding-panel" data-os-panel="mac"><p>On first muster the app lists the browser profiles it found and asks before it connects any of them. It writes one small file your browser reads for each profile you choose. It does not open your browser or change its settings. You can run <code>blowhorn setup</code> at any time to check or repeat this step.</p>
+<h2 id="connect-chrome">3. Connect your browser profiles</h2><div class="onboarding-panel" data-os-panel="mac"><p class="label onboarding-panel-label">macOS</p><p>On first muster the app lists the browser profiles it found and asks before it connects any of them. It writes one small file your browser reads for each profile you choose. It does not open your browser or change its settings. You can run <code>blowhorn setup</code> at any time to check or repeat this step.</p>
 <p>When the extension's icon shows connected, you are ready.</p>
 
 </div>
+<div class="onboarding-panel" data-os-panel="windows"><p class="label onboarding-panel-label">Windows Preview</p><p>During Windows Preview setup, the app registers the browser connection automatically when it reaches <strong>Getting ready</strong> (<code>blowhorn setup</code> is not supported on Windows). A live connection and page action through the browser extension have not yet been verified on Windows - see <a href="/docs/how-to/troubleshoot/extension-connection/#windows-preview">Windows extension troubleshooting</a> for current status and checks.</p>
 
+</div>
 <p>If your account does not have Blowhorn yet, the app sends you straight to <a href="https://cloud.blowhorn.ai">your account</a> to start the beta.</p>
 
         </div>
