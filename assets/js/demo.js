@@ -37,6 +37,7 @@
   var resetButton = document.querySelector("[data-demo-reset]");
   var summary = document.querySelector("[data-demo-summary]");
   var form = document.querySelector("[data-demo-form]");
+  var formStatus = form ? form.querySelector("[data-demo-form-status]") : null;
   var pickName = document.querySelector("[data-demo-pick-name]");
   var pickLine = document.querySelector("[data-demo-pick-line]");
   var pickBubble = document.getElementById("demo-major-pick");
@@ -47,6 +48,9 @@
   var queue = [];
   var timers = [];
   var running = false;
+  var completed = false;
+  var runId = 0;
+  var lastFormation = selectedFormation();
 
   function reducedMotion() {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -149,6 +153,7 @@
         var remove = document.createElement("button");
         remove.type = "button";
         remove.textContent = "Remove";
+        remove.disabled = running;
         remove.setAttribute("data-demo-remove", keyOf(item.platform, item.text));
         li.appendChild(remove);
       } else {
@@ -164,6 +169,13 @@
     if (cell) cell.textContent = text;
   }
 
+  function setTabsLocked(locked) {
+    tabsRoot.querySelectorAll("[data-tab]").forEach(function (tab) {
+      if (locked) tab.setAttribute("aria-disabled", "true");
+      else tab.removeAttribute("aria-disabled");
+    });
+  }
+
   function setAddingDisabled(disabled) {
     document.querySelectorAll("[data-demo-add]").forEach(function (button) {
       if (queue.some(function (q) {
@@ -175,6 +187,16 @@
       var controls = form.querySelectorAll("textarea, select, button");
       controls.forEach(function (control) { control.disabled = disabled; });
     }
+    board.querySelectorAll("[data-demo-remove]").forEach(function (button) {
+      button.disabled = disabled;
+    });
+    setTabsLocked(disabled);
+  }
+
+  function setFormStatus(message) {
+    if (!formStatus) return;
+    formStatus.textContent = message || "";
+    formStatus.hidden = !message;
   }
 
   function addToQueue(platform, text) {
@@ -182,12 +204,15 @@
     var item = { platform: platform, text: text };
     var key = keyOf(platform, text);
     if (queue.some(function (q) { return keyOf(q.platform, q.text) === key; })) return;
+    completed = false;
+    setFormStatus("");
     queue.push(item);
     var button = sampleButton(key);
     if (button) {
       button.disabled = true;
       button.textContent = "Added to queue";
     }
+    if (summary) summary.textContent = "";
     setMajor(queueBubble, queueLine(queue.length));
     setMajor(launchBubble, LAUNCH_READY);
     renderBoard();
@@ -195,12 +220,14 @@
 
   function removeFromQueue(key) {
     if (running) return;
+    completed = false;
     queue = queue.filter(function (q) { return keyOf(q.platform, q.text) !== key; });
     var button = sampleButton(key);
     if (button) {
       button.disabled = false;
       button.textContent = "Add to queue";
     }
+    if (summary) summary.textContent = "";
     setMajor(queueBubble, queue.length ? QUEUE_PULLED : QUEUE_EMPTY);
     setMajor(launchBubble, queue.length ? LAUNCH_READY : LAUNCH_WAITING);
     renderBoard();
@@ -218,8 +245,13 @@
       if (summary) summary.textContent = "Add at least one post to your queue first.";
       return;
     }
+    clearTimers();
+    var myRun = ++runId;
+    var launchedFormation = selectedFormation();
+    completed = false;
     running = true;
     runButton.disabled = true;
+    renderBoard();
     setAddingDisabled(true);
     setMajor(launchBubble, LAUNCH_START);
     if (summary) summary.textContent = "";
@@ -228,16 +260,20 @@
     for (var i = 0; i < rows; i++) {
       (function (index) {
         timers.push(window.setTimeout(function () {
+          if (myRun !== runId || !running) return;
           setStatus(index, "Posting…");
         }, index * step));
         timers.push(window.setTimeout(function () {
+          if (myRun !== runId || !running) return;
           setStatus(index, "Posted ✓");
           setMajor(launchBubble, launchLine(index));
         }, index * step + Math.floor(step / 2)));
       })(i);
     }
     timers.push(window.setTimeout(function () {
+      if (myRun !== runId || !running) return;
       running = false;
+      completed = true;
       runButton.disabled = false;
       setAddingDisabled(false);
       setMajor(launchBubble, LAUNCH_DONE);
@@ -247,15 +283,17 @@
       if (summary) {
         summary.textContent = "Posted " + queue.length + (queue.length === 1 ? " post" : " posts") +
           " across " + nPlatforms + (nPlatforms === 1 ? " platform" : " platforms") +
-          " as " + formationName(selectedFormation()) +
+          " as " + formationName(launchedFormation) +
           ". This was a simulation: nothing was sent, and nothing left your browser.";
       }
     }, rows * step));
   }
 
   function resetDemo() {
+    runId += 1;
     clearTimers();
     running = false;
+    completed = false;
     runButton.disabled = false;
     queue = [];
     document.querySelectorAll("[data-demo-add]").forEach(function (button) {
@@ -267,19 +305,44 @@
       var controls = form.querySelectorAll("textarea, select, button");
       controls.forEach(function (control) { control.disabled = false; });
     }
+    setTabsLocked(false);
+    setFormStatus("");
     if (summary) summary.textContent = "";
     setMajor(queueBubble, QUEUE_EMPTY);
     setMajor(launchBubble, LAUNCH_WAITING);
-    syncFormation();
+    syncFormation(true);
     renderBoard();
   }
 
-  function syncFormation() {
+  function syncFormation(force) {
     var id = selectedFormation();
+    if (!force && id === lastFormation) return;
+    lastFormation = id;
     if (pickName) pickName.textContent = formationName(id);
     if (pickLine) pickLine.textContent = formationHeadline(id);
     setMajor(pickBubble, FORMATION_LINES[id] || FORMATION_LINES.muster);
-    if (queue.length && !running) renderBoard();
+    if (completed) {
+      completed = false;
+      if (summary) summary.textContent = "";
+      setMajor(launchBubble, queue.length ? LAUNCH_READY : LAUNCH_WAITING);
+      renderBoard();
+    } else if (queue.length && !running) {
+      renderBoard();
+    }
+  }
+
+  function blockTabInteraction(event) {
+    if (!running) return;
+    var tab = event.target && event.target.closest ? event.target.closest("[data-tab]") : null;
+    if (!tab) return;
+    if (event.type === "keydown") {
+      var k = event.key;
+      if (k !== "Enter" && k !== " " && k !== "ArrowLeft" && k !== "ArrowRight" && k !== "ArrowUp" && k !== "ArrowDown" && k !== "Home" && k !== "End") {
+        return;
+      }
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
   }
 
   document.querySelectorAll("[data-demo-add]").forEach(function (button) {
@@ -294,14 +357,22 @@
   });
 
   if (form) {
+    var customInput = document.getElementById("demo-custom-text");
+    if (customInput) {
+      customInput.addEventListener("input", function () {
+        if (customInput.value.trim()) setFormStatus("");
+      });
+    }
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (running) return;
       var text = document.getElementById("demo-custom-text");
       var platform = document.getElementById("demo-custom-platform");
       if (!text || !platform) return;
       var value = text.value.trim();
       if (!value) {
-        if (summary) summary.textContent = "Write the post first, then add it to the queue.";
+        setFormStatus("Write the post first, then add it to the queue.");
+        text.focus();
         return;
       }
       addToQueue(platform.value, value);
@@ -313,14 +384,17 @@
   runButton.addEventListener("click", runSimulation);
   resetButton.addEventListener("click", resetDemo);
 
+  tabsRoot.addEventListener("click", blockTabInteraction, true);
+  tabsRoot.addEventListener("keydown", blockTabInteraction, true);
+
   if (window.MutationObserver) {
-    var observer = new MutationObserver(function () { syncFormation(); });
+    var observer = new MutationObserver(function () { syncFormation(false); });
     observer.observe(tabsRoot, { attributes: true, subtree: true, attributeFilter: ["class", "aria-selected"] });
   }
   tabsRoot.addEventListener("click", function () {
-    window.setTimeout(syncFormation, 0);
+    window.setTimeout(function () { syncFormation(false); }, 0);
   });
 
-  syncFormation();
+  syncFormation(true);
   renderBoard();
 })();

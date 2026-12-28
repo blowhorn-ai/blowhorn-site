@@ -5045,6 +5045,16 @@ img[role="button"] { cursor: pointer; }
 .demo-form textarea:focus-visible,
 .demo-form select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .demo-form-actions { margin: 0; }
+.demo-page .tabs-tab[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.demo-page .tabs-tab[aria-disabled="true"]:not(.is-on):hover {
+  color: var(--ink-muted);
+}
+.demo-page .tabs-tab[aria-disabled="true"].is-on {
+  opacity: 1;
+}
 
 /* Pagefind Cmd/Ctrl+K search modal (#922, #942) */
 .pagefind-modal[hidden] { display: none; }
