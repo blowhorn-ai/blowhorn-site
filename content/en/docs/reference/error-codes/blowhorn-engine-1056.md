@@ -9,7 +9,7 @@ weight: 7800
 
 Blowhorn could not read whether the change was made. (**ErrOutcomeUnknown**, severity: warning)
 
-The change was sent to your Blowhorn account once, and no answer came back that Blowhorn could read. It may have been made and it may not. Blowhorn does not send it again on a guess, because doing it twice can matter: a second invitation emails the same people again.
+The change was sent to your Blowhorn account once, and no answer came back that Blowhorn could read. It may have been made and it may not. Blowhorn does not send it again on a guess, because doing it twice can matter.
 
 ## Probable causes and remediations
 
