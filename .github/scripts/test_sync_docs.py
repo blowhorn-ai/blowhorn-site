@@ -99,6 +99,14 @@ class SyncDocsTest(unittest.TestCase):
         self.assertIn("A post, an accepted invitation.", mcp)
         self.assertIn("`follow`, `post`", mcp)
 
+    def test_an_error_text_example_of_a_hidden_command_is_cut(self):
+        tree = product({"reference/notes.md": (
+            "---\ntitle: Notes\n---\n\nDoing it twice can matter: a second "
+            "invitation emails the same people again.\n")})
+        result, site = self.run_sync(tree)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Doing it twice can matter.", site["reference/notes.md"])
+
     def test_a_reworded_hidden_command_fails_the_sync(self):
         tree = product({"reference/notes.md": "---\ntitle: Notes\n---\n\nUse the org_uninvite tool.\n"})
         result, _ = self.run_sync(tree)
