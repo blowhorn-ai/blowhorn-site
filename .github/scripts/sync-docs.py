@@ -44,6 +44,9 @@ Per-page conversions (the product docs themselves are never edited):
   html-validate rejects) get an explicit {#anchor} pinning a valid one.
 - Pages carrying draft: true stay drafts, so Hugo leaves them
   unpublished until the product ungates them.
+- Hidden commands (HIDDEN_PATTERNS) are dropped from every page,
+  and their own pages (HIDDEN_PAGES) are published as drafts. A published page
+  or JSON file that still mentions one fails the sync.
 
 Mirror bookkeeping: site _index.md landing pages with no product
 counterpart are kept byte-identical (and reported, since every landing now
@@ -380,7 +383,62 @@ def rename_cloud(text):
     return "\n".join(lines), count
 
 
+# Commands left off the published site for now. The reference pages are generated
+# from the CLI schema (and regenerated before every sync), so they are filtered
+# here. Delete this block, and the check that uses it, to publish them.
+HIDDEN_PAGES = ("how-to/set-up/invite-your-team.md",)
+_INVITE_VERB = r"org (?:invitations|invite|uninvite)"
+HIDDEN_PATTERNS = (
+    (re.compile(r"^## blowhorn(?:-axi)? " + _INVITE_VERB + r"\n.*?(?=^## |\Z)", re.M | re.S), ""),
+    (re.compile(r"^\| \[`(?:blowhorn(?:-axi)? )?" + _INVITE_VERB + r"`\].*\n", re.M), ""),
+    (re.compile(r"^blowhorn(?:-axi)? " + _INVITE_VERB + r"\b.*\n", re.M), ""),
+    (re.compile(r"blowhorn org: invitations, invite, members, uninvite\."), "blowhorn org: members."),
+    (re.compile(r"^- `org` \(`invitations`, `invite`, `members`, `uninvite`\)", re.M), "- `org` (`members`)"),
+    (re.compile(r" For an invitation, run `blowhorn org invitations`:[^\n\"]*"), ""),
+    (re.compile(r"an invitation to\s+your organization,\s+"), ""),
+    (re.compile(r"`org_(?:invitations|invite|uninvite)`,[ \t]*"), ""),
+)
+
+
+# Any other wording about them fails the sync, so a rephrased product page is
+# noticed instead of published.
+HIDDEN_MENTION = re.compile(
+    r"\borg[ _](?:invitations|invite|uninvite)\b"
+    r"|\bblowhorn-org-(?:invitations|invite|uninvite)\b"
+    r"|\binvitations?\s+to\s+your\s+organization\b", re.I)
+
+
+def hide_commands(text, src_label):
+    """Drop hidden commands from a page; keep their own page whole, as a draft."""
+    if src_label.endswith(HIDDEN_PAGES):
+        front, body = split_front_matter(text)
+        if front is None:
+            return "---\ndraft: true\n---\n\n" + text
+        front = re.sub(r"^draft:.*\n?", "", front, flags=re.M).strip("\n")
+        return f"---\ndraft: true\n{front}\n---\n{body}"
+    for pattern, replacement in HIDDEN_PATTERNS:
+        text = pattern.sub(replacement, text)
+    return text
+
+
+def hidden_mentions(docs_dir):
+    """Published pages and JSON that still mention a hidden command."""
+    found = []
+    for path in sorted(docs_dir.rglob("*")):
+        if path.suffix not in (".md", ".json") or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".md":
+            front, _ = split_front_matter(text)
+            if front is not None and re.search(r"^draft:\s*true\s*$", front, re.M):
+                continue
+        found.extend(f"{path.relative_to(docs_dir).as_posix()}: {match.group(0)!r}"
+                     for match in HIDDEN_MENTION.finditer(text))
+    return found
+
+
 def convert_page(text, src_dir, product_docs, excluded, published_urls, warnings, src_label):
+    text = hide_commands(text, src_label)
     front, body = split_front_matter(text)
     if front is None:
         front, body = "", text
@@ -503,6 +561,8 @@ def sync(source_dir, docs_dir, ref, routes_data=None):
         synced += 1
         for asset_rel in assets:
             data = (product_docs / asset_rel).read_bytes()
+            if asset_rel.endswith(".json"):
+                data = hide_commands(data.decode("utf-8"), asset_rel).encode("utf-8")
             asset_dest = docs_dir / asset_rel
             asset_dest.parent.mkdir(parents=True, exist_ok=True)
             if not asset_dest.is_file() or asset_dest.read_bytes() != data:
@@ -525,6 +585,13 @@ def sync(source_dir, docs_dir, ref, routes_data=None):
         for path in sorted(docs_dir.rglob("*"), reverse=True):
             if path.is_dir() and path != docs_dir and not any(path.iterdir()):
                 path.rmdir()
+
+    mentions = hidden_mentions(docs_dir)
+    if mentions:
+        for mention in mentions:
+            print(f"sync-docs: hidden command still published: {mention}",
+                  file=sys.stderr)
+        return 1
 
     print(f"sync-docs: synced {synced} page(s) from {ref} "
           f"(+{assets_copied} asset(s)); kept {kept} site landing(s); "

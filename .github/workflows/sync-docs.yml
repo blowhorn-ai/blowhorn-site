@@ -119,6 +119,8 @@ jobs:
         run: make docs-sync-base SYNC_BRANCH="$SYNC_BRANCH"
 
       - name: Sync docs
+        # bash sets pipefail, so a failed sync is not hidden by tee.
+        shell: bash
         run: make docs-sync REF="$SYNC_REF" 2>&1 | tee /tmp/sync.log
 
       - name: Open or update the sync pull request
