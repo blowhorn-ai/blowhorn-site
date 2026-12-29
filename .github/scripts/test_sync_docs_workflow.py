@@ -51,6 +51,15 @@ class SyncDocsWorkflowTest(unittest.TestCase):
         self.assertIn("make docs-sync-start-checks", text)
         self.assertNotIn("gh workflow run", text)
 
+    def test_a_failed_sync_fails_its_step(self):
+        # Without shell: bash the runner omits pipefail and tee's exit wins.
+        steps = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
+        piped = [step for job in steps.values() for step in job["steps"]
+                 if "make docs-sync " in step.get("run", "") and "|" in step["run"]]
+        self.assertTrue(piped)
+        for step in piped:
+            self.assertEqual(step.get("shell"), "bash", step.get("name"))
+
     def test_sync_skips_the_trigger_without_changes(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("changed=false", text)
