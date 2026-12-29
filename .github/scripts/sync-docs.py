@@ -396,6 +396,7 @@ HIDDEN_PATTERNS = (
     (re.compile(r"^- `org` \(`invitations`, `invite`, `members`, `uninvite`\)", re.M), "- `org` (`members`)"),
     (re.compile(r" For an invitation, run `blowhorn org invitations`:[^\n\"]*"), ""),
     (re.compile(r"an invitation to\s+your organization,\s+"), ""),
+    (re.compile(r": a second invitation emails the same people again"), ""),
     (re.compile(r"`org_(?:invitations|invite|uninvite)`,[ \t]*"), ""),
 )
 
@@ -405,7 +406,8 @@ HIDDEN_PATTERNS = (
 HIDDEN_MENTION = re.compile(
     r"\borg[ _](?:invitations|invite|uninvite)\b"
     r"|\bblowhorn-org-(?:invitations|invite|uninvite)\b"
-    r"|\binvitations?\s+to\s+your\s+organization\b", re.I)
+    r"|\binvitations?\s+to\s+your\s+organization\b"
+    r"|\binvitations?\s+emails?\b", re.I)
 
 
 def hide_commands(text, src_label):
