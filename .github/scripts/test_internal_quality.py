@@ -316,6 +316,13 @@ class InboxTest(unittest.TestCase):
         self.collect()
         self.assertIs(self.read(path)["on_master"], False)
 
+    def test_the_data_branch_readme_names_both_ways_gate_runs_arrive(self):
+        self.leave("one", self.document())
+        self.collect()
+        readme = self.git(self.origin, "show", "test-results:README.md")
+        self.assertIn("product-ci/collect.py", readme)
+        self.assertIn("test-results-inbox/", readme)
+
     def test_a_branch_left_behind_after_its_file_was_filed_is_deleted(self):
         self.leave("one", self.document())
         sha = self.git(self.origin, "rev-parse", "test-results-inbox/one")

@@ -6,6 +6,13 @@ downloads each new results artifact from this repository's runs, decrypts it,
 adds what each case tests (read from the product sources), summarizes the merge
 gate's ledger, commits to the data branch (never to master) and pushes. With
 --deploy it then starts the internal site build. Prints counts only.
+
+Recording gate runs (product `xtask suites run --record`) reach the data branch
+two ways: a push straight to it, or, from a computer whose origin takes no push
+to it, one branch per run, ``test-results-inbox/<run>``, holding one file at the
+path it takes on the data branch. Each pass copies every inbox file that reads
+as a gate run onto the data branch and deletes its inbox branch only after the
+data branch push succeeds; a branch holding anything else is kept and named.
 """
 
 from __future__ import annotations
@@ -35,6 +42,9 @@ PLATFORMS = ("macos", "windows", "linux")  # internal_quality.py's, which a test
 OUTCOMES = {"pass": "passed", "fail": "failed", "ignored": "ignored"}
 STALE_HOURS = 48  # internal_quality.py flags the same age on the page
 ARTIFACTS = re.compile(r"^product-ci-(windows|rust|desktop)-results-attempt\d+$")
+README = ("Recorded test results for the internal quality dashboard (#4592). Data only; written by "
+          "blowhorn-site's product-ci/collect.py and by recording gate runs, directly or through "
+          "test-results-inbox/* branches the collector folds in. Never merged into master.\n")
 
 
 def run(*argv: str, cwd: Path | None = None, data: bytes | None = None) -> bytes:
@@ -398,9 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     changed |= pack(args.data / "pushed.json.gz", pushed_commits(args.data))
     if changed:
         seen_file.write_text("".join(f"{i}\n" for i in sorted(seen)))
-        (args.data / "README.md").write_text(
-            "Recorded test results for the internal quality dashboard (#4592). Data only; written by "
-            "blowhorn-site's product-ci/collect.py. Never merged into master.\n")
+        (args.data / "README.md").write_text(README)
         run("git", "add", "-A", cwd=args.data)
         run("git", "commit", "-q", "-s", "-m", f"data: {added} test runs recorded [skip ci]", cwd=args.data)
         run("git", "push", "-q", "origin", f"HEAD:{args.branch}", cwd=args.data)

@@ -7,6 +7,20 @@ files the results on the product repository's `test-results` branch, and
 `.github/scripts/internal_quality.py` builds the pages from that branch at each
 internal build. It is a view, never a gate.
 
+## How gate runs arrive
+
+A recording gate run (`make tests-gate` in the product) reaches `test-results`
+in one of two ways. A computer that may push to the branch files its run there
+directly. Any other computer pushes a branch of its own,
+`test-results-inbox/<run>`, with one file at the path the run takes on
+`test-results`.
+
+On each pass the collector copies every inbox file that reads as a gate run onto
+`test-results`, filed as history (not on master). It deletes the inbox branch
+only after that push succeeds, so a failed push loses nothing and the next pass
+tries again. A branch holding anything else stays and is named in the
+collector's output.
+
 ## What a result cell says
 
 A cell such as `✅ 9/10 · healthy since Dec 22 (5 runs)` has three parts.
