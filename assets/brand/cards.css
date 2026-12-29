@@ -223,11 +223,17 @@ a.docs-card,
     0 1px 0 0 var(--glass-rim, rgba(255, 255, 255, 0.65)),
     0 8px 24px -18px rgba(30, 33, 23, 0.35);
 }
-/* Glass drops its blur where the page asks for less transparency or more contrast. */
+/* Glass drops its blur and the header becomes solid when less transparency or more contrast is requested. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .card-glass,
   .glass,
-  .site-header { --card-blur: none; }
+  .site-header {
+    --card-blur: none;
+  }
+
+  .site-header {
+    --card-bg: var(--glass-fill-solid, var(--surface));
+  }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .card-glass,
