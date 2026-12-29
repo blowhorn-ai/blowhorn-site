@@ -28,7 +28,7 @@ A comment on a thread is a `Comment on` activity, and an upvote is an
 
 ## Bluesky: post and thread
 
-Put the text in `Message Text`. Past 300 characters the post splits into a
+Put the text in `Message Text`. Past 300 characters or 3,000 UTF-8 bytes the post splits into a
 thread at word boundaries:
 
 ```bash

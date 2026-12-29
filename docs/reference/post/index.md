@@ -86,9 +86,36 @@ column, and refuses without one.
 ### Long posts become threads
 
 On X and Bluesky, a message too long for one post goes out as a thread
-instead of being cut: past 274 characters on X, and past 300 on Bluesky.
-On X each cut falls at the best break it finds: a paragraph, a line, the end
-of a sentence, then a word. A thread is never split inside a tag.
+instead of being cut. Each platform counts as it does itself: X counts 280,
+with a link as 23 whatever its length and an emoji or a Chinese, Japanese or
+Korean character as 2; Bluesky counts 300 graphemes, the characters a person
+sees, and also caps each post at 3,000 UTF-8 bytes. On X each cut falls at the
+best break it finds: a paragraph, a line, the end of a sentence, then a word. A
+thread is never split inside a tag.
+
+### Posts over a limit fail before Chrome opens
+
+Before `post` opens Chrome, it checks every pending activity against the
+limits recorded for its platform (`blowhorn platforms capabilities` lists
+them). An activity over a limit fails on its own with a note that gives the
+count and the limit and carries the error code
+[blowhorn-engine-1057](/docs/reference/error-codes/blowhorn-engine-1057/). Nothing is cut to
+fit, and the rest of the queue goes on. When every activity is refused,
+Chrome does not open.
+
+- **Text and title.** A post's text, and the title on Hacker News, Reddit and
+  YouTube, must fit. A reply or comment over its limit fails. A post to X or
+  Bluesky is split into a thread instead of failing for its length; a Bluesky
+  post fails only when a single character as Bluesky counts it is over 3,000
+  UTF-8 bytes.
+- **Uploaded files.** An activity naming more files than its platform takes,
+  or a file it cannot post, fails the same way.
+- **Only recorded limits count.** A limit the registry holds no value for, such
+  as LinkedIn's, is never enforced. A limit past its review date is still
+  enforced, and the note says it is overdue for a re-check.
+- **Everywhere.** The same check runs for a dry run, a scheduled job, the Dry
+  fire (`--payload-stdin`) and `--message` to Slack. `--check-queue` lists the
+  pending activities that would fail. `--ignore-risk` does not skip it.
 
 ### Tags
 

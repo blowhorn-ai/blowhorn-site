@@ -13,8 +13,8 @@ Blowhorn works on X.
 
 <!-- END generated opening -->
 
-Posts from an activity; a message past 274 characters goes out as a
-thread. If a post asks for media and the upload into the compose form
+Posts from an activity; a message past 280 as X counts it (a link is 23, an
+emoji or a Japanese character 2) goes out as a thread. If a post asks for media and the upload into the compose form
 fails, the post is not sent: nothing is clicked, the row stays pending,
 and the next run can retry it with its media. A media download failure
 behaves the same way.
@@ -44,8 +44,8 @@ The limits Blowhorn knows for X.
 
 | Limit | Value |
 |---|---|
-| Post | 274 (x-weighted) |
-| Reply | 274 (x-weighted) |
+| Post | 280 (x-weighted) |
+| Reply | 280 (x-weighted) |
 | Image | 5000000 bytes |
 | Video | 512000000 bytes |
 | Outreach per day | 400 |
@@ -57,7 +57,7 @@ The limits Blowhorn knows for X.
 ## Supported actions
 
 
-- **[Publish a post](#action-post)**: Publishes your message, with an image if you add one. A message longer than 274 characters goes out as a thread. Limits: X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.
+- **[Publish a post](#action-post)**: Publishes your message, with an image if you add one. A message longer than 280 as X counts it goes out as a thread. Limits: X publishes 50 original posts a day for an account without a checkmark, and no setting in Blowhorn goes past it.
 - **[Comment or reply](#action-comment)**: Replies in a conversation when your post is addressed to it. Limits: X publishes 200 replies a day for an account without a checkmark, and no setting in Blowhorn goes past it.
 - **[Amplify a post (repost, quote, like, upvote or react)](#action-amplify)**: Retweets or quotes a post from each of your profiles.
 - **[Follow accounts](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself, skipping anyone you already follow. Limits: At most 400 follows per profile a day, and 15 in any 15 minutes, counted from that profile's follow log on this computer.

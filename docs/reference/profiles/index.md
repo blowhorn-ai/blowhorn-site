@@ -128,7 +128,7 @@ Chrome, and follower counts grant nothing.
 | Hacker News | `HN_USERNAME`, and `HN_PASSWORD` or `HN_CHROME_SESSION` |
 | Slack | `SLACK_USER_TOKEN`, `SLACK_BOT_TOKEN`, or a captured workspace session |
 | Bluesky | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` |
-| GitHub | `GH_TOKEN` (a pasted token, or the one `profile auth --platform github` stores with `GH_REFRESH_TOKEN`, `GH_TOKEN_EXPIRES_AT` and `GH_REFRESH_TOKEN_EXPIRES_AT` so it renews itself) |
+| GitHub | `GH_TOKEN` (a pasted token, or the one `profile auth --platform github` stores with `GH_REFRESH_TOKEN`, `GH_TOKEN_EXPIRES_AT` and `GH_REFRESH_TOKEN_EXPIRES_AT` so it renews itself), or `GH_PERSONAL_ACCESS_TOKEN`, a personal access token that only reads (for organizations that refuse the Blowhorn app) |
 | YouTube | `YT_CHANNEL_URL`, the channel's address by ID (the `YT_OAUTH_*` keys beside it for analytics and the experimental Data API write path) |
 | Instagram | `IG_USERNAME` for your signed-in Chrome, or `IG_USER_ID` and `IG_ACCESS_TOKEN` for a Business or Creator account through the Graph API |
 

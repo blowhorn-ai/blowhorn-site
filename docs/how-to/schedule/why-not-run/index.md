@@ -27,7 +27,7 @@ studio did not run activity 7 because laptop:9912 claimed it at 2026-08-31 06:02
 ```
 
 Read it top to bottom: state (in effect or on hold), valid, paused (naming the scope and how to lift
-it), due, claimed, this computer, last run. The closing sentence is the answer;
+it), quiet hours, plan, due, claimed, this computer, last run. The closing sentence is the answer;
 quote it in a bug report with `--json` for the same answer scripts can read.
 
 ## What the common answers mean
@@ -39,6 +39,14 @@ quote it in a bug report with `--json` for the same answer scripts can read.
   hours inherited from the cautious Risk Profile while a profile or computer
   warms up (22:00-07:00, named as coming from your cautious risk profile). The
   activity stays due and runs when the window ends.
+- **Plan.** With plan checks on (`BLOWHORN_ENTITLEMENT=required`), your plan does
+  not include scheduling, or was not read in the last 72 hours. The activity
+  stays due, nothing is deleted or sent, and it runs once the plan allows it.
+  No flag lifts it, and `blowhorn schedule trigger-now` exits 1 naming it. A
+  post held for a day or more waits for you: `trigger-now` runs it. On a plan
+  without scheduling, **Run now** in the app sends that one activity once; see
+  [Send a post on a plan without scheduling](/docs/how-to/publish/send-on-the-free-plan/).
+  `schedule list` shows these under "Held (plan)".
 - **Claimed by another computer.** A claim is a lease, not a lock: the holder
   renews it while the job runs, and a dead computer stops
   renewing, so its activities return to the pool when the lease lapses. `schedule

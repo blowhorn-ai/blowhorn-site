@@ -298,8 +298,7 @@ Every tool carries the standard MCP hints, and they follow from
 
 `destructiveHint` tells a client whether a changing tool can take
 something away. False means the tool only adds new things, such as a
-post, a comment, a follow, a star, a Slack message, an accepted
-invitation, a new record or a reaction. Blowhorn's own bookkeeping on
+post, a comment, a follow, a star, a Slack message, an accepted invitation, a new record or a reaction. Blowhorn's own bookkeeping on
 the record it just acted on, such as marking a content item as posted,
 does not count as changing what exists.
 

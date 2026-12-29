@@ -2371,6 +2371,431 @@
         }
       ],
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1055/"
+    },
+    {
+      "code": "blowhorn-engine-1056",
+      "numericCode": "1056",
+      "moniker": "ErrOutcomeUnknown",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "warning",
+      "shortDescription": "Blowhorn could not read whether the change was made.",
+      "longDescription": "The change was sent to your Blowhorn account once, and no answer came back that Blowhorn could read. It may have been made and it may not. Blowhorn does not send it again on a guess, because doing it twice can matter.",
+      "probableCauses": [
+        {
+          "id": "answer-lost",
+          "description": "The connection dropped or timed out after the change was sent, or your account answered with a fault.",
+          "remediations": [
+            {
+              "id": "look-before-repeating",
+              "description": "Look at what your account holds before you do it again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1056/"
+    },
+    {
+      "code": "blowhorn-engine-1057",
+      "numericCode": "1057",
+      "moniker": "ErrPostOverLimit",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "A post is over the limit its platform allows, so Blowhorn did not send it.",
+      "longDescription": "Blowhorn checks each post's text and title against the limits recorded for its platform before it opens Chrome. A post over a limit fails on its own, with the count and the limit in its note, and is never cut to fit. The rest of the queue goes on, and when every post is over a limit Chrome does not open. A post to a platform that threads, such as X or Bluesky, is split instead of refused, so only a reply or comment over the limit fails there.",
+      "probableCauses": [
+        {
+          "id": "text-too-long",
+          "description": "The post's text or title is longer than the platform counts as allowed. X counts a link as 23 and an emoji or Japanese character as 2.",
+          "remediations": [
+            {
+              "id": "shorten-the-post",
+              "description": "Shorten the text or title in your content queue, then run the post again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1057/"
+    },
+    {
+      "code": "blowhorn-engine-1058",
+      "numericCode": "1058",
+      "moniker": "ErrPlatformDrift",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "A platform changed its page layout or post-submit URL, so Blowhorn could not complete or verify the step.",
+      "longDescription": "Blowhorn could not match a platform selector ladder or verify the expected landing page after an action because the platform's markup or URL structure changed. When diagnostics are enabled, Blowhorn captures a scrubbed DOM snapshot and ladder trace so the selector can be updated.",
+      "probableCauses": [
+        {
+          "id": "platform-ui-changed",
+          "description": "The social platform updated its HTML markup, ARIA labels, or post-submit navigation URL.",
+          "remediations": [
+            {
+              "id": "update-blowhorn",
+              "description": "Check the platform directly to confirm whether the action went through, and update Blowhorn when a fix ships."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1058/"
+    },
+    {
+      "code": "blowhorn-extension-1000",
+      "numericCode": "1000",
+      "moniker": "ErrNativeHostMissing",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn app's helper for Chrome is not installed.",
+      "longDescription": "Chrome could not find the native messaging host the Blowhorn extension talks through, so the extension has nothing to hand its work to.",
+      "probableCauses": [
+        {
+          "id": "host-not-installed",
+          "description": "The app was never installed on this computer, was moved or removed, or Chrome was started before the app's helper was written.",
+          "remediations": [
+            {
+              "id": "open-app",
+              "description": "Open the Blowhorn app once so it installs its helper, then reload the extension."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1000/"
+    },
+    {
+      "code": "blowhorn-extension-1001",
+      "numericCode": "1001",
+      "moniker": "ErrNativeHostFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn app's helper for Chrome did not start.",
+      "longDescription": "Chrome found the native messaging host but it exited before it answered, so the extension could not reach the app.",
+      "probableCauses": [
+        {
+          "id": "host-exited",
+          "description": "A launcher an older install left, or a helper binary that is gone, still stands in Chrome's list.",
+          "remediations": [
+            {
+              "id": "update-app",
+              "description": "Open the Blowhorn app and let it repair its Chrome helper, then reload the extension."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1001/"
+    },
+    {
+      "code": "blowhorn-extension-1002",
+      "numericCode": "1002",
+      "moniker": "ErrBridgeDisconnectedMidRun",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The link to the Blowhorn app dropped during a run.",
+      "longDescription": "The extension lost its connection to the native messaging host while a run was at work, so the run could not go on.",
+      "probableCauses": [
+        {
+          "id": "host-went-away",
+          "description": "The app quit or restarted, the helper crashed, or Chrome stopped the helper.",
+          "remediations": [
+            {
+              "id": "reopen-app",
+              "description": "Open the Blowhorn app and run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1002/"
+    },
+    {
+      "code": "blowhorn-extension-1003",
+      "numericCode": "1003",
+      "moniker": "ErrAppOutdatedForExtension",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "warning",
+      "shortDescription": "The Blowhorn app is older than this Chrome extension needs.",
+      "longDescription": "The app's helper answered with a protocol older than the extension's floor, so the extension refuses to run until the app is updated.",
+      "probableCauses": [
+        {
+          "id": "app-behind",
+          "description": "Chrome updated the extension before the app was updated.",
+          "remediations": [
+            {
+              "id": "update-app",
+              "description": "Update the Blowhorn app, then reopen Chrome."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1003/"
+    },
+    {
+      "code": "blowhorn-extension-1004",
+      "numericCode": "1004",
+      "moniker": "ErrDebuggerRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "Chrome refused the extension's request to drive the page.",
+      "longDescription": "The extension asked Chrome to attach its debugger to the tab so it could click and type, and Chrome refused.",
+      "probableCauses": [
+        {
+          "id": "debugger-in-use",
+          "description": "Another tool, such as Chrome's developer tools, already holds the tab, or a managed Chrome policy blocks the debugger.",
+          "remediations": [
+            {
+              "id": "close-devtools",
+              "description": "Close other tools attached to that tab, then run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1004/"
+    },
+    {
+      "code": "blowhorn-extension-1005",
+      "numericCode": "1005",
+      "moniker": "ErrWorkerError",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn extension's background script hit an unexpected error.",
+      "longDescription": "The extension's background script raised an error nothing handled, so the step it was doing was lost.",
+      "probableCauses": [
+        {
+          "id": "extension-bug",
+          "description": "A bug in the extension, or a Chrome change it did not expect.",
+          "remediations": [
+            {
+              "id": "update-extension",
+              "description": "Update the Blowhorn extension, then run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1005/"
+    },
+    {
+      "code": "blowhorn-extension-1006",
+      "numericCode": "1006",
+      "moniker": "ErrContentScriptError",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn extension hit an unexpected error in a page.",
+      "longDescription": "A script the extension runs inside a page raised an error nothing handled, so the page step it was doing was lost.",
+      "probableCauses": [
+        {
+          "id": "page-script-bug",
+          "description": "A bug in the extension, or a page layout the extension did not expect.",
+          "remediations": [
+            {
+              "id": "update-extension",
+              "description": "Update the Blowhorn extension, then run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1006/"
+    },
+    {
+      "code": "blowhorn-extension-1007",
+      "numericCode": "1007",
+      "moniker": "ErrStepNoMatch",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The extension found nothing to act on for a step.",
+      "longDescription": "The extension looked for the element a step names and found none on the page, so it did not act.",
+      "probableCauses": [
+        {
+          "id": "page-changed",
+          "description": "The site changed its page, or the page had not finished loading.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Run the activity again later; if it keeps failing, the site probably changed."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1007/"
+    },
+    {
+      "code": "blowhorn-extension-1008",
+      "numericCode": "1008",
+      "moniker": "ErrStepTimedOut",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "A step in Chrome took too long.",
+      "longDescription": "The extension did not finish a step within its time limit, so the run ended it.",
+      "probableCauses": [
+        {
+          "id": "page-slow",
+          "description": "The page or the computer was slow, or Chrome held the tab in the background.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Run the activity again; keep Chrome open."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1008/"
+    },
+    {
+      "code": "blowhorn-extension-1009",
+      "numericCode": "1009",
+      "moniker": "ErrStepIntercepted",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "Something covered the element a step meant to click.",
+      "longDescription": "The element the step aimed at was covered by another element, or moved before the click, so nothing was pressed.",
+      "probableCauses": [
+        {
+          "id": "page-covered",
+          "description": "A dialog, banner or an animation covered or moved the element.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Run the activity again; close any dialog the site opened."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1009/"
+    },
+    {
+      "code": "blowhorn-extension-1010",
+      "numericCode": "1010",
+      "moniker": "ErrStepInputFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "Chrome did not take the typing or the key press.",
+      "longDescription": "The extension sent input to the page and the page did not show it arrived, or the field would not take focus, so the step stopped.",
+      "probableCauses": [
+        {
+          "id": "input-not-taken",
+          "description": "The tab was hidden, the field was not editable, or the page reset the field.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Run the activity again with the Chrome window open."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1010/"
+    },
+    {
+      "code": "blowhorn-extension-1011",
+      "numericCode": "1011",
+      "moniker": "ErrPageFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "The extension could not read or reach the page.",
+      "longDescription": "The page was not ready, had no window, or raised its own error while the extension used it, so the step stopped.",
+      "probableCauses": [
+        {
+          "id": "page-unavailable",
+          "description": "The tab closed or crashed, or no Chrome window was open.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Open a Chrome window and run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1011/"
+    },
+    {
+      "code": "blowhorn-extension-1012",
+      "numericCode": "1012",
+      "moniker": "ErrDownloadFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "error",
+      "shortDescription": "A download the extension waited for did not arrive.",
+      "longDescription": "The extension waited for a file to download and Chrome reported it missing, blocked or unreadable.",
+      "probableCauses": [
+        {
+          "id": "download-blocked",
+          "description": "The site refused the download, or Chrome blocked it.",
+          "remediations": [
+            {
+              "id": "retry-later",
+              "description": "Run the activity again; check Chrome's download settings."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1012/"
+    },
+    {
+      "code": "blowhorn-extension-1013",
+      "numericCode": "1013",
+      "moniker": "ErrSiteNotAllowed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-extension"
+      },
+      "severity": "warning",
+      "shortDescription": "The extension is not allowed on this site yet.",
+      "longDescription": "The run needs the extension to act on a site Chrome has not been given access to.",
+      "probableCauses": [
+        {
+          "id": "site-not-granted",
+          "description": "The person has not allowed the extension on the site.",
+          "remediations": [
+            {
+              "id": "grant-access",
+              "description": "Allow the extension on the site in the Blowhorn side panel, then run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1013/"
     }
   ]
 }

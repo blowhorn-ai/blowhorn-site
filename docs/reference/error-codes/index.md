@@ -94,4 +94,26 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1053](/docs/reference/error-codes/blowhorn-engine-1053/) | ErrLocalApiNotFound | error | The local API serves no operation at this path. |
 | [blowhorn-engine-1054](/docs/reference/error-codes/blowhorn-engine-1054/) | ErrLocalApiMethodNotAllowed | error | The local API answers only POST. |
 | [blowhorn-engine-1055](/docs/reference/error-codes/blowhorn-engine-1055/) | ErrLocalApiInternal | error | The local API failed inside. |
+| [blowhorn-engine-1056](/docs/reference/error-codes/blowhorn-engine-1056/) | ErrOutcomeUnknown | warning | Blowhorn could not read whether the change was made. |
+| [blowhorn-engine-1057](/docs/reference/error-codes/blowhorn-engine-1057/) | ErrPostOverLimit | error | A post is over the limit its platform allows, so Blowhorn did not send it. |
+| [blowhorn-engine-1058](/docs/reference/error-codes/blowhorn-engine-1058/) | ErrPlatformDrift | error | A platform changed its page layout or post-submit URL, so Blowhorn could not complete or verify the step. |
+
+## blowhorn-extension
+
+| Code | Name | Severity | What happened |
+|---|---|---|---|
+| [blowhorn-extension-1000](/docs/reference/error-codes/blowhorn-extension-1000/) | ErrNativeHostMissing | error | The Blowhorn app's helper for Chrome is not installed. |
+| [blowhorn-extension-1001](/docs/reference/error-codes/blowhorn-extension-1001/) | ErrNativeHostFailed | error | The Blowhorn app's helper for Chrome did not start. |
+| [blowhorn-extension-1002](/docs/reference/error-codes/blowhorn-extension-1002/) | ErrBridgeDisconnectedMidRun | error | The link to the Blowhorn app dropped during a run. |
+| [blowhorn-extension-1003](/docs/reference/error-codes/blowhorn-extension-1003/) | ErrAppOutdatedForExtension | warning | The Blowhorn app is older than this Chrome extension needs. |
+| [blowhorn-extension-1004](/docs/reference/error-codes/blowhorn-extension-1004/) | ErrDebuggerRefused | error | Chrome refused the extension's request to drive the page. |
+| [blowhorn-extension-1005](/docs/reference/error-codes/blowhorn-extension-1005/) | ErrWorkerError | error | The Blowhorn extension's background script hit an unexpected error. |
+| [blowhorn-extension-1006](/docs/reference/error-codes/blowhorn-extension-1006/) | ErrContentScriptError | error | The Blowhorn extension hit an unexpected error in a page. |
+| [blowhorn-extension-1007](/docs/reference/error-codes/blowhorn-extension-1007/) | ErrStepNoMatch | error | The extension found nothing to act on for a step. |
+| [blowhorn-extension-1008](/docs/reference/error-codes/blowhorn-extension-1008/) | ErrStepTimedOut | error | A step in Chrome took too long. |
+| [blowhorn-extension-1009](/docs/reference/error-codes/blowhorn-extension-1009/) | ErrStepIntercepted | error | Something covered the element a step meant to click. |
+| [blowhorn-extension-1010](/docs/reference/error-codes/blowhorn-extension-1010/) | ErrStepInputFailed | error | Chrome did not take the typing or the key press. |
+| [blowhorn-extension-1011](/docs/reference/error-codes/blowhorn-extension-1011/) | ErrPageFailed | error | The extension could not read or reach the page. |
+| [blowhorn-extension-1012](/docs/reference/error-codes/blowhorn-extension-1012/) | ErrDownloadFailed | error | A download the extension waited for did not arrive. |
+| [blowhorn-extension-1013](/docs/reference/error-codes/blowhorn-extension-1013/) | ErrSiteNotAllowed | warning | The extension is not allowed on this site yet. |
 

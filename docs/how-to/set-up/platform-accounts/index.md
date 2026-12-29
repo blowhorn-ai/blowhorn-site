@@ -47,14 +47,14 @@ when the profile records no account for the platform yet. To fix each:
   new account, unmap the old one with
   `blowhorn profile accounts <profile> --unmap <id>`, sign in as the new
   account, and run `blowhorn profile status --check-sessions`, which records it.
-- **The signed-in page names no username.** Blowhorn asks the platform's own
-  account endpoint (Reddit and LinkedIn) for it in the same session. If that
-  gives no name either, the run stops as "account not confirmed" rather than
-  "wrong account", and the stop message names the reads that came back empty
-  (for LinkedIn, a feed card that named no single member and an `/in/me/`
-  address that did not land on a member's page). If the two reads name
-  different accounts, the run also stops as "account not confirmed", since
-  neither read can be trusted over the other. Run
+- **The signed-in page names no username.** On Reddit, Blowhorn reads the name
+  only from the page's own account markup and opens no account address. On
+  LinkedIn, it asks the platform's own account address (`/in/me/`) for it in the
+  same session. If there is still no name, the run stops as "account not
+  confirmed" rather than "wrong account", and the stop message says what came
+  back empty (for LinkedIn, a feed card that named no single member and an
+  `/in/me/` address that did not land on a member's page). A Reddit page whose
+  own readings name different accounts stops the same way. Run
   `blowhorn profile status --check-sessions` and try again.
 - **Nobody was signed in, and the sign-in did not take.** Sign in by hand in
   the profile's mapped Chrome profile (below), then run the activity again.
@@ -282,16 +282,21 @@ you remove it at <https://github.com/settings/applications>.
 
 ### Paste a token instead
 
-Store a personal access token as the profile's `GH_TOKEN`. It lands in the
-profile's GitHub credential in your account:
+In the app, the GitHub row's **Sign in** or **Change token** panel checks a pasted token against GitHub, then
+stores it as the profile's read-only personal access token, `GH_PERSONAL_ACCESS_TOKEN`; **Remove token**
+on the row deletes it alone. It lands in the
+profile's GitHub credential in your account and never replaces a connection you made with a code. From the
+command line:
 
 ```bash
-blowhorn profile set ada GH_TOKEN=<token>
+blowhorn profile set ada GH_PERSONAL_ACCESS_TOKEN=<token>
 ```
 
-A token you paste is never renewed. On a profile you connected with a code,
-pasting a token replaces that connection: Blowhorn drops its refresh token and
-dates, so the pasted token stays in force.
+Blowhorn reads your figures with it where an organization has not approved the app, and never
+follows or reacts with it, and a profile holding only this token is never chosen to follow, star or react. A token you paste is never renewed. To use a token as the profile's
+main GitHub token instead, store it as `GH_TOKEN`: it replaces a connection you made with a code
+(Blowhorn drops its refresh token and dates), so the pasted token stays in force, and the
+summary's **Read with** column calls it a pasted token.
 
 Then validate it without following or reacting to anything:
 
@@ -327,12 +332,63 @@ following counts.
 Private repositories stay behind `--private-repos`, which asks for the `repo`
 scope, as they do today.
 
-Some organizations do not approve the Blowhorn GitHub app. Blowhorn reads
-their repositories with your app connection first, then, where GitHub refuses
-the app, with a personal access token you store as the profile's GitHub
-credential. The setup names, for each organization, which token reads it.
-Each reading records which token read it. Blowhorn stores a pasted token as
-`GH_TOKEN` today; a separate key for it is planned.
+### Keep a personal access token for organizations that refuse the app
+
+Some organizations do not approve the Blowhorn GitHub app. Keep a personal
+access token beside the app's connection and Blowhorn reads those
+organizations with it. In the desktop app, open the profile and paste the
+token in the **Personal access token** field under Connect GitHub. From the
+command line:
+
+```bash
+blowhorn profile set ada GH_PERSONAL_ACCESS_TOKEN=<token>
+```
+
+The token is stored under its own key in the profile's GitHub credential, so
+connecting or disconnecting the app never changes it, and pasting `GH_TOKEN`
+never replaces it. Remove it on its own with a blank value:
+
+```bash
+blowhorn profile set ada GH_PERSONAL_ACCESS_TOKEN=
+```
+
+Blowhorn chooses the token for each read:
+
+1. The app's token reads first.
+2. The personal access token reads a repository or organization only when
+   GitHub's answer to the app proves the app is refused there. That
+   means the organization requires single sign-on the app's token lacks, its OAuth app
+   access policy has not approved the app, or the app's token lacks the scope
+   the endpoint needs. A rate limit or a missing repository is not such proof.
+   Later reads of that organization go straight to the token for the rest of
+   the run.
+3. The personal access token reads everything when the profile has no app
+   connection.
+
+A read that falls back is still only a read. Follow, star, post and every other
+write use the app's token, and a profile with only a personal access token
+sends none of them.
+
+Both tokens must sign in as the account the profile records. A token for
+another account is stopped by the same check as the app's, and the profile
+reads nothing. `blowhorn analytics --platform github` shows which token read
+each profile in its summary's **Read with** column.
+
+Setup names, for each organization the account belongs to, whether the app or
+the token reads it. Run it after storing the token:
+
+```bash
+blowhorn profile status --profile ada --check-platform github
+```
+
+The token needs:
+
+- **Classic token:** `public_repo`, or `repo` for private repositories.
+- **Fine-grained token:** Metadata read, and Administration read on a
+  repository for its traffic.
+
+Blowhorn stores the token sealed in your Blowhorn account, like every other
+credential, and never prints it.
 
 ## Hacker News
 

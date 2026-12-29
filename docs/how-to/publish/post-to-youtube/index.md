@@ -115,7 +115,8 @@ YouTube: a real run refuses this row, and the whole run with it, before anything
 ```
 
 The title may be at most 100 characters and the description at most
-5,000. A longer value is refused before the file is fetched, not
+5,000 characters and 5,000 UTF-8 bytes (a Chinese or Japanese character
+takes 3 bytes). A longer value is refused before the file is fetched, not
 shortened. `<` and `>` are refused in both. Before any byte is sent, the
 run reads the channel the consent was given for, and refuses the
 activity, with nothing sent, when it is not the channel `YT_CHANNEL_URL`
