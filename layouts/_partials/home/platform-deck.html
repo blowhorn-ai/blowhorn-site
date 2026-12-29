@@ -9,13 +9,11 @@
   Layout is decided by CSS at first paint, never by the script, so the deck
   mounts with no layout shift (assets/css/home-signal.css, Platform deck):
   - With motion, a coverflow fan: the focused card in the middle, its
-    neighbors beside it showing their logos. Each card's place is its
-    data-o offset from the focused card (0 is focused, -1 and 1 beside it,
-    beyond 2 out of view). A side card shows its logo at whichever edge is
-    in view: each edge has its own tile and the two cross-fade, so no logo
-    travels across a moving card (#1350, make check-platform-deck). The server
-    renders LinkedIn in focus and assets/js/platform-deck.js only moves the
-    offsets. It browses by
+    neighbors beside it. Each card's place is its data-o offset from the
+    focused card (0 is focused, -1 and 1 beside it, beyond 2 out of view). A
+    card's logo stays left of the platform's name and never changes sides
+    (#1350, make check-platform-deck). The server renders LinkedIn in focus
+    and assets/js/platform-deck.js only moves the offsets. It browses by
     autoplay, drag, a click on a side card, the arrow keys and the buttons,
     and autoplay stops on the first interaction.
     The server renders every card readable and reachable; the script hides
@@ -44,8 +42,6 @@
               <h3 class="plat-deck-name"><a href="{{ $p.docs | relURL }}" draggable="false">{{ $p.name }}</a></h3>
               <p class="plat-deck-via">{{ $p.viaLabel }}{{ if not $p.posts }} · no posting{{ end }}</p>
             </div>
-            {{- /* The same logo at the card's far edge, shown instead of the first when that edge is the one in view. */}}
-            <span class="logo-tile plat-deck-logo-end"><img src="{{ $p.logo | relURL }}" alt="" width="26" height="26" draggable="false"></span>
           </header>
           <dl class="plat-deck-groups">
             {{- range $g := $reg.groups }}

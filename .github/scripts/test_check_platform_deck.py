@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """check_platform_deck.py: runs the real check in headless Chrome against small
-home pages: a deck whose logos cross-fade in place, and decks that break each
-rule, one the way the home page did before issue #1350 (one logo sliding
-across the card).
+home pages: a deck whose logos stay beside their names, and decks that break
+each rule, two of them the ways the home page did in issue #1350 (a logo that
+slides to the other side, and a second logo there).
 
 The tests that open a page need Google Chrome or Chromium. CI's runner has it;
 without it they fail under CI and are skipped, with the reason, elsewhere. Run
@@ -36,9 +36,8 @@ body { margin: 0; }
 [data-o="-1"] { transform: translateX(-100px); }
 .plat-deck-face { position: relative; height: 100%%; }
 .logo-tile { position: absolute; top: 0; left: 4px; width: 20px; height: 20px; transition: transform 0.5s linear, opacity 0.2s linear; }
-.end { left: auto; right: 4px; opacity: 0; }
-[data-o="1"] .logo-tile { opacity: 0; }
-[data-o="1"] .end { opacity: 1; }
+.end { left: auto; right: 4px; display: none; }
+.plat-deck-name { position: absolute; top: 0; left: 28px; margin: 0; font: 12px sans-serif; }
 %s
 </style></head><body><div data-plat-deck>
 <div data-plat-deck-stage>%s</div>
@@ -56,7 +55,7 @@ document.querySelector("[data-plat-deck-prev]").onclick = () => go(-1);
 """
 CARDS = "".join(
     f'<div data-plat-deck-card data-plat="{name}" data-o="{o}"><div class="plat-deck-face">'
-    '<span class="logo-tile"></span><span class="logo-tile end"></span></div></div>'
+    '<span class="logo-tile"></span><h3 class="plat-deck-name">Name</h3><span class="logo-tile end"></span></div></div>'
     for name, o in (("one", 0), ("two", 1), ("three", -1))
 )
 
@@ -85,22 +84,22 @@ class PlatformDeckTest(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn(message, out)
 
-    def test_logos_that_cross_fade_in_place_pass(self):
+    def test_logos_that_stay_beside_their_names_pass(self):
         code, out = run_check(PAGE % ("", CARDS))
         self.assertEqual(code, 0, out)
 
-    def test_a_logo_that_slides_across_its_card_fails(self):
+    def test_a_logo_that_changes_sides_fails(self):
         self.broken(
-            '.end { display: none; } [data-o="1"] .logo-tile { opacity: 1; transform: translateX(72px); }',
-            "logo travels 72px across its card",
+            '[data-o="1"] .logo-tile { transform: translateX(72px); }',
+            "logo is not left of its name",
         )
 
     def test_a_logo_outside_its_card_fails(self):
         self.broken('[data-o="-1"] .logo-tile { transform: translateX(-12px); }', "logo leaves its card")
 
     def test_a_card_with_two_logos_or_none_fails(self):
-        self.broken('[data-o="1"] .logo-tile { opacity: 1; }', "card at rest shows 2 logos")
-        self.broken(".logo-tile.end { display: none; }", "card at rest shows 0 logos")
+        self.broken('[data-o="1"] .end { display: block; }', "card shows 2 logos")
+        self.broken('[data-o="1"] .logo-tile { opacity: 0; }', "card shows 0 logos")
 
     def test_a_card_outside_the_stage_fails(self):
         self.broken('[data-o="1"] { transform: translateX(120px); }', "card at rest reaches outside the stage")

@@ -8,12 +8,11 @@ freezes the transitions at SAMPLES points and reads the geometry the browser
 computed. It fails when, at any point (issue #1350):
 
 - a logo that shows reaches outside its own card;
-- a logo moves across its card by more than its own width: a card shows its
-  logo at one edge or the other, and cross-fades between the two, so a logo
-  never travels over the platform's name;
+- a card in view shows no logo, or more than one;
+- a logo is not left of its platform's name: it never changes sides;
 
-or when, once a step has settled, a card in view shows no logo or two, or,
-from FAN_BREAKPOINT up, a card in view reaches outside the stage.
+or when, once a step has settled and from FAN_BREAKPOINT up, a card in view
+reaches outside the stage.
 
 Chrome is found and run as check_docs_layout.py does it, but with motion on:
 under reduced motion the deck is a static grid.
@@ -75,35 +74,27 @@ function measureDeck(win, doc, width) {
     if (!moves.length) throw new Error(`"${way}" started no transition at ${width}px`);
     moves.forEach((m) => m.pause());
     const end = Math.max(...moves.map((m) => m.effect.getComputedTiming().endTime));
-    const spans = new Map();
     for (let i = 0; i < SAMPLES; i++) {
       moves.forEach((m) => { m.currentTime = (end * i) / (SAMPLES - 1); });
       for (const card of cards) {
         const name = card.dataset.plat;
         const face = card.querySelector(".plat-deck-face").getBoundingClientRect();
-        for (const tile of visibleLogos(win, card)) {
+        if (Number(win.getComputedStyle(card).opacity) < SEEN) continue;
+        const logos = visibleLogos(win, card);
+        if (logos.length !== 1) problems.add(`the ${name} card shows ${logos.length} logos on "${way}"`);
+        const title = card.querySelector(".plat-deck-name").getBoundingClientRect();
+        for (const tile of logos) {
           const box = tile.getBoundingClientRect();
           const out = Math.max(face.left - box.left, box.right - face.right, face.top - box.top, box.bottom - face.bottom);
           if (out > SLACK) problems.add(`the ${name} logo leaves its card on "${way}"`);
-          // Its place in the card's own pixels, so the card's scale is not
-          // counted as movement.
-          const at = ((box.left - face.left) / face.width) * card.offsetWidth;
-          const span = spans.get(tile) || { name, low: at, high: at, size: tile.offsetWidth };
-          span.low = Math.min(span.low, at);
-          span.high = Math.max(span.high, at);
-          spans.set(tile, span);
+          if (box.right - title.left > SLACK) problems.add(`the ${name} logo is not left of its name on "${way}"`);
         }
       }
-    }
-    for (const { name, low, high, size } of spans.values()) {
-      if (high - low > size) problems.add(`the ${name} logo travels ${Math.round(high - low)}px across its card on "${way}"`);
     }
     moves.forEach((m) => m.finish());
     const edge = stage.getBoundingClientRect();
     for (const card of cards) {
       if (Number(win.getComputedStyle(card).opacity) < SEEN) continue;
-      const shown = visibleLogos(win, card).length;
-      if (shown !== 1) problems.add(`the ${card.dataset.plat} card at rest shows ${shown} logos`);
       const box = card.getBoundingClientRect();
       if (width >= __FAN__ && Math.max(edge.left - box.left, box.right - edge.right) > SLACK) {
         problems.add(`the ${card.dataset.plat} card at rest reaches outside the stage`);
@@ -167,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(problems), file=sys.stderr)
         print(f"check-platform-deck: {len(problems)} problem(s) on the home page's platform deck", file=sys.stderr)
         return 1
-    print(f"check-platform-deck: every logo stays in place on its card at {', '.join(str(w) for w, _ in VIEWPORTS)}px")
+    print(f"check-platform-deck: every logo stays on its card, left of the name, at {', '.join(str(w) for w, _ in VIEWPORTS)}px")
     return 0
 
 

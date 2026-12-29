@@ -1130,23 +1130,15 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   border-radius: var(--radius-xl);
   box-shadow: 0 0 0 var(--stroke-hairline) var(--line), var(--glass-shadow);
 }
-.plat-deck-head { position: relative; display: flex; align-items: center; gap: var(--space-3); }
-/* A side card shows its logo at the edge of the card that is in view: with
-   the overlapping fan, the outer edge; below 820px, the edge beside the front
-   card. Each edge has a tile of its own and the two cross-fade, so a logo
-   never travels across its card while the card itself moves (#1350). The
-   first tile only shifts between its place in the header and 4px from the
-   card's edge; the end tile never moves. Both sit above the card's text. */
-.plat-deck-card { --logo-shift: 0px; --logo-end: 0; }
-.plat-deck-card:not([data-o="0"]) { --logo-shift: calc(4px - var(--deck-pad)); }
-@media (min-width: 820px) {
-  .plat-deck-card:not([data-o="0"]):not([data-o^="-"]) { --logo-end: 1; }
-}
+.plat-deck-head { display: flex; align-items: center; gap: var(--space-3); }
+/* A card's logo stays in the header, left of the platform's name, wherever the
+   card is: it never changes sides (#1350). Below 820px only a sliver of the
+   next card is in view, so there its logo shifts to 4px from the card's edge
+   to show whole. */
+.plat-deck-card .plat-deck-head .logo-tile { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @media (max-width: 819px) {
-  .plat-deck-card[data-o^="-"] { --logo-end: 1; }
+  .plat-deck-card:not([data-o="0"]):not([data-o^="-"]) .plat-deck-head .logo-tile { transform: translateX(calc(4px - var(--deck-pad))); }
 }
-.plat-deck-card .plat-deck-head .logo-tile { position: relative; z-index: 1; opacity: calc(1 - var(--logo-end)); transform: translateX(var(--logo-shift)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease; }
-.plat-deck-card .plat-deck-head .plat-deck-logo-end { position: absolute; inset: 0 calc(4px - var(--deck-pad)) 0 auto; margin-block: auto; opacity: var(--logo-end); transform: none; }
 .plat-deck.is-dragging .plat-deck-head .logo-tile { transition: none; }
 .plat-deck-title { min-width: 0; }
 .plat-deck-name { margin: 0; font: 600 18px/1.3 var(--font-sans); color: var(--ink-wordmark); }
@@ -1185,8 +1177,7 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   .plat-deck-ctl { display: none; }
   .plat-deck-card:not([data-o="0"]) .plat-deck-via,
   .plat-deck-card:not([data-o="0"]) .plat-deck-groups { opacity: 1; }
-  .plat-deck-card[data-o] .plat-deck-head .logo-tile { opacity: 1; transform: none; transition: none; }
-  .plat-deck-card[data-o] .plat-deck-head .plat-deck-logo-end { display: none; }
+  .plat-deck-card[data-o][data-plat] .plat-deck-head .logo-tile { transform: none; transition: none; }
 }
 .constellation-pause {
   height: 38px;

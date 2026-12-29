@@ -471,7 +471,7 @@ check-install-cta: site-build
 check-docs-layout: site-build
 	python3 .github/scripts/check_docs_layout.py $(BUILD_DIR)
 
-## Production build, then step the home page's platform deck in headless Chrome from 320 to 1440px and fail if a logo leaves its card or travels across it mid-transition, a card in view shows no logo or two, or a card reaches outside the stage (issue #1350). Needs Google Chrome or Chromium (CHROME_BIN to pick one).
+## Production build, then step the home page's platform deck in headless Chrome from 320 to 1440px and fail if a logo leaves its card or the left of its platform name at any point of a transition, a card in view shows no logo or two, or a card reaches outside the stage (issue #1350). Needs Google Chrome or Chromium (CHROME_BIN to pick one).
 check-platform-deck: site-build
 	python3 .github/scripts/check_platform_deck.py $(BUILD_DIR)
 
