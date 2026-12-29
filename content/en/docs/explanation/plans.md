@@ -45,7 +45,9 @@ held: it is not run, it stays due, and nothing is deleted or sent.
 `blowhorn schedule list` shows it as held (plan) and `blowhorn schedule why`
 says why in one sentence. Dry-run schedules are never held. No flag lifts a
 plan hold, and `schedule trigger-now` on a held activity exits 1 and names it;
-renewing the plan, or letting Blowhorn read it again, lifts it. After a renewal
+renewing the plan, or letting Blowhorn read it again, lifts it.
+
+After a renewal
 a once-only post that was held and came due up to a day before the plan
 returned goes out. One that came due longer before waits for you: it is held
 as "late after a lapse", and `schedule trigger-now` runs it when it still
@@ -54,10 +56,13 @@ late for another reason, such as a computer that was off, is not held by the pla
 
 ## What a plan without scheduling sends
 
-A plan without scheduling sends only on your press: with plan checks on, a real send from the command line, a
+A plan without scheduling sends only on your press. With plan
+checks on, a real send from the command line, a
 script or an AI app through the MCP server waits, unsent and unchanged, until you press **Run now** in the app,
 which runs that one activity once in the foreground. A command you type in a terminal does not count as the
-press, and neither does `schedule trigger-now` typed there. Dry runs never wait, and a plan whose last
+press, and neither does `schedule trigger-now` typed there.
+
+Dry runs never wait, and a plan whose last
 reading is older than 72 hours waits the same way, since Blowhorn cannot tell the plan includes scheduling.
 The press never needs the plan: it is yours. The mark that says so is set by the app on the one run your click
 starts, and by nothing else. See [Send a post on a plan without scheduling](/docs/how-to/publish/send-on-the-free-plan/).

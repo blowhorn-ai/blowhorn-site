@@ -120,18 +120,20 @@ never waits on it.
 
 Failures in the Chrome extension and in terminal or MCP commands go the
 same way. A report from a terminal or MCP command, or from a step the
-extension took, names where it happened (the extension or the command line)
-and carries only a short description of the context: the command's name,
+extension took, names where it happened (the extension or the command line). It
+carries only a short description of the context: the command's name,
 the platform's name, the exit code, whether the extension or Chrome's
 debugging connection drove it, the extension's version and Chrome's major
 version. A step the extension could not complete (an element not found, a
 timeout, a click something covered, a page that did not load) is reported
 as that kind of failure and never with the selector, the address or the
-page's text. States only the extension can see (the app is not installed,
+page's text.
+
+States only the extension can see (the app is not installed,
 the link to it dropped during a run, Chrome refused the debugger, or the
 extension raised an error) are handed to the app as one reason from a fixed
-list, with the extension's version and Chrome's major version; the app
-reports them through the same switch, and the extension itself never
+list. The extension's version and Chrome's major version go with it. The app
+reports these states through the same switch, and the extension itself never
 contacts a server.
 
 The app reports the failures the engine cannot see for itself, through
@@ -195,9 +197,11 @@ a newer one. Failure reports go this way on their own. A support request you wri
 only when you submit it.
 
 While Send failure reports is on, Blowhorn can also send a platform-drift
-capture when a Reddit post cannot find the title field, the body editor or
+capture. It does that when a Reddit post cannot find the title field, the body editor or
 the Post button, when Reddit does not land on the post page after Post is
-clicked, or when the posted title is not read back. The capture is a support
+clicked, or when the posted title is not read back.
+
+The capture is a support
 case marked platform-drift. It includes the command, the platform, the
 selector ladder, the site and the path pattern of each page address, the
 HTTP status, and the Blowhorn, extension, Chrome and operating system

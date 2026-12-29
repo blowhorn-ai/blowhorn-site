@@ -356,8 +356,8 @@ Blowhorn chooses the token for each read:
 
 1. The app's token reads first.
 2. The personal access token reads a repository or organization only when
-   GitHub's answer to the app proves the app is refused there: the
-   organization requires single sign-on the app's token lacks, its OAuth app
+   GitHub's answer to the app proves the app is refused there. That
+   means the organization requires single sign-on the app's token lacks, its OAuth app
    access policy has not approved the app, or the app's token lacks the scope
    the endpoint needs. A rate limit or a missing repository is not such proof.
    Later reads of that organization go straight to the token for the rest of

@@ -18,7 +18,9 @@ Posts hold 300 characters as Bluesky counts them (an emoji is one);
 longer messages split into threads. A reply or comment over 300 fails before
 any browser opens, because it cannot be split. Reposts for amplify activities. Follows with `blowhorn follow`,
 unfollows one account with `blowhorn unfollow`, searches posts with
-`blowhorn find`. `blowhorn analytics --platform bluesky` signs in with the
+`blowhorn find`.
+
+`blowhorn analytics --platform bluesky` signs in with the
 profile's app password, reads its follower and following counts once and
 records them as one dated reading in your Blowhorn account. The same run reads
 each sent post's likes, replies, reposts, quotes and bookmarks (and views, which

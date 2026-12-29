@@ -487,7 +487,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn schedule trigger-now
 
-Force a specific scheduled action to run immediately. While `blowhorn schedule pause` is in effect the activity is not run and the command exits 1, unless `--ignore-pause` is passed. A Risk Profile hold, including while a profile is warming up, also keeps it from running unless you confirm at the prompt or pass `--ignore-risk`. A limit the platform publishes still applies. When `BLOWHORN_ENTITLEMENT`=required and the organization's plan does not include scheduling, or was not read in the last 72 hours, the activity is held for its plan and the command exits 1 naming the hold; no flag lifts it. One exception is a once-only post that waits for you because it came due more than a day before the plan returned: this command sends it. The other is the press in the Blowhorn app (Run now), which sends that one activity once; a command typed in a terminal is never that press. Browser visibility comes from the job: its own headless=/headed= params, then the environment, then Settings. With `--payload-stdin` and `--dry-run` it rehearses a routine nobody has saved instead: the routine's values arrive on stdin, as the editor builds them, and no activity number is given.
+Force a specific scheduled action to run immediately. While `blowhorn schedule pause` is in effect the activity is not run and the command exits 1, unless `--ignore-pause` is passed. A Risk Profile hold, including while a profile is warming up, also keeps it from running unless you confirm at the prompt or pass `--ignore-risk`. A limit the platform publishes still applies. When `BLOWHORN_ENTITLEMENT`=required and the organization's plan does not include scheduling, or was not read in the last 72 hours, the activity is held for its plan and the command exits 1 naming the hold; no flag lifts it.
+
+One exception is a once-only post that waits for you because it came due more than a day before the plan returned: this command sends it. The other is the press in the Blowhorn app (Run now), which sends that one activity once; a command typed in a terminal is never that press. Browser visibility comes from the job: its own headless=/headed= params, then the environment, then Settings. With `--payload-stdin` and `--dry-run` it rehearses a routine nobody has saved instead: the routine's values arrive on stdin, as the editor builds them, and no activity number is given.
 
 ```text
 blowhorn schedule trigger-now [OPTIONS] [activity]
@@ -550,7 +552,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn schedule why
 
-Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it: whether the activity is in effect or on hold, and valid, whether anything is pausing it (the activity itself, this machine, or every machine), whether its quiet hours hold it, whether the organization's plan holds it (`BLOWHORN_ENTITLEMENT`=required: no scheduling in the plan, or no plan read in the last 72 hours; a plan rung), whether it is due, whether another machine holds the claim and when that lease expires, whether this machine can reach the store and when it last ticked, and what the run history says happened the last time it ran. Reads only -- it claims nothing, runs nothing and changes nothing, so it is safe against an activity that is mid-flight.
+Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it: whether the activity is in effect or on hold, and valid, whether anything is pausing it (the activity itself, this machine, or every machine), whether its quiet hours hold it, whether the organization's plan holds it (`BLOWHORN_ENTITLEMENT`=required: no scheduling in the plan, or no plan read in the last 72 hours; a plan rung), whether it is due, whether another machine holds the claim and when that lease expires, whether this machine can reach the store and when it last ticked, and what the run history says happened the last time it ran.
+
+Reads only -- it claims nothing, runs nothing and changes nothing, so it is safe against an activity that is mid-flight.
 
 ```text
 blowhorn schedule why [OPTIONS] activity

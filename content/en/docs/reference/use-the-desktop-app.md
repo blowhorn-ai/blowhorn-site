@@ -228,7 +228,9 @@ calendar and the routine's details. In the details, the state pill, **Resume**,
 **Delete**, the next-run chip and **Do it now** each answer under themselves.
 In New order, **Hold in reserve** says the drafts are held in a gray line under
 it, and a refusal shows in red there; an unconnected platform's tile, the
-extension buttons and **Deploy** do the same. **Add** in the sample chooser,
+extension buttons and **Deploy** do the same.
+
+**Add** in the sample chooser,
 Findings' **Mark**, Approvals' decisions, the Content buttons and the setup
 wizard's buttons answer under themselves too. A change that saves by itself and
 is refused says **Not saved** under the field you changed. A toast remains only
