@@ -71,7 +71,7 @@ class SyncDocsTest(unittest.TestCase):
                             encoding="utf-8")
             return result, site
 
-    def test_unannounced_invites_stay_off_published_pages(self):
+    def test_hidden_commands_stay_off_published_pages(self):
         org = (
             "---\ntitle: org\ndescription: \"blowhorn org: invitations, invite, members, uninvite.\"\n---\n\n"
             "| [`org invite`](#blowhorn-org-invite) | Invite people. |\n"
@@ -80,7 +80,10 @@ class SyncDocsTest(unittest.TestCase):
         )
         tree = product({
             "reference/cli/org.md": org,
-            "how-to/set-up/invite-your-team.md": "---\ntitle: Invite your team\n---\n\nSoon.\n",
+            "how-to/set-up/invite-your-team.md": "---\ntitle: Invite your team\ndraft: false\n---\n\n```sh\nblowhorn org invite a@example.com\n```\n",
+            "reference/mcp-server.md": (
+                "---\ntitle: MCP\n---\n\nA post, an invitation to\nyour organization, an accepted "
+                "invitation.\n\n`follow`, `org_invite`, `post`\n"),
         })
         result, site = self.run_sync(tree)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -89,6 +92,18 @@ class SyncDocsTest(unittest.TestCase):
         self.assertIn("## blowhorn org members", page)
         self.assertIn("Shown.", page)
         self.assertIn("draft: true", site["how-to/set-up/invite-your-team.md"])
+        own = site["how-to/set-up/invite-your-team.md"]
+        self.assertNotIn("draft: false", own)
+        self.assertIn("blowhorn org invite a@example.com", own)
+        mcp = site["reference/mcp-server.md"]
+        self.assertIn("A post, an accepted invitation.", mcp)
+        self.assertIn("`follow`, `post`", mcp)
+
+    def test_a_reworded_hidden_command_fails_the_sync(self):
+        tree = product({"reference/notes.md": "---\ntitle: Notes\n---\n\nUse the org_uninvite tool.\n"})
+        result, _ = self.run_sync(tree)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("reference/notes.md", result.stderr)
 
     def assert_synced(self, tree, docs_seed=None):
         result, site = self.run_sync(tree, docs_seed=docs_seed)
