@@ -44,6 +44,8 @@ Per-page conversions (the product docs themselves are never edited):
   html-validate rejects) get an explicit {#anchor} pinning a valid one.
 - Pages carrying draft: true stay drafts, so Hugo leaves them
   unpublished until the product ungates them.
+- Unannounced commands (UNANNOUNCED_PATTERNS) are dropped from every page,
+  and their own pages (UNANNOUNCED_PAGES) are published as drafts.
 
 Mirror bookkeeping: site _index.md landing pages with no product
 counterpart are kept byte-identical (and reported, since every landing now
@@ -380,7 +382,35 @@ def rename_cloud(text):
     return "\n".join(lines), count
 
 
+# Team invites ship in the CLI but are not announced: the site must not present
+# them as live until Lee says so. The product's reference pages are generated
+# from the CLI schema (and regenerated before every sync), so they are filtered
+# here. Delete this block to publish them.
+UNANNOUNCED_PAGES = ("how-to/set-up/invite-your-team.md",)
+_INVITE_VERB = r"org (?:invitations|invite|uninvite)"
+UNANNOUNCED_PATTERNS = (
+    (re.compile(r"^## blowhorn(?:-axi)? " + _INVITE_VERB + r"\n.*?(?=^## |\Z)", re.M | re.S), ""),
+    (re.compile(r"^\| \[`(?:blowhorn(?:-axi)? )?" + _INVITE_VERB + r"`\].*\n", re.M), ""),
+    (re.compile(r"^blowhorn(?:-axi)? " + _INVITE_VERB + r"\b.*\n", re.M), ""),
+    (re.compile(r"blowhorn org: invitations, invite, members, uninvite\."), "blowhorn org: members."),
+    (re.compile(r"^- `org` \(`invitations`, `invite`, `members`, `uninvite`\)", re.M), "- `org` (`members`)"),
+    (re.compile(r" For an invitation, run `blowhorn org invitations`:[^\n\"]*"), ""),
+)
+
+
+def hide_unannounced(text, src_label):
+    """Drop unannounced commands from a page and keep their own page a draft."""
+    for pattern, replacement in UNANNOUNCED_PATTERNS:
+        text = pattern.sub(replacement, text)
+    if src_label.endswith(UNANNOUNCED_PAGES) and text.startswith("---\n"):
+        front, _ = split_front_matter(text)
+        if front is not None and not re.search(r"^draft:", front, re.M):
+            text = "---\ndraft: true\n" + text[4:]
+    return text
+
+
 def convert_page(text, src_dir, product_docs, excluded, published_urls, warnings, src_label):
+    text = hide_unannounced(text, src_label)
     front, body = split_front_matter(text)
     if front is None:
         front, body = "", text
@@ -503,6 +533,8 @@ def sync(source_dir, docs_dir, ref, routes_data=None):
         synced += 1
         for asset_rel in assets:
             data = (product_docs / asset_rel).read_bytes()
+            if asset_rel.endswith(".json"):
+                data = hide_unannounced(data.decode("utf-8"), asset_rel).encode("utf-8")
             asset_dest = docs_dir / asset_rel
             asset_dest.parent.mkdir(parents=True, exist_ok=True)
             if not asset_dest.is_file() or asset_dest.read_bytes() != data:

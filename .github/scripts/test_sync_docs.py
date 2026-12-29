@@ -71,6 +71,25 @@ class SyncDocsTest(unittest.TestCase):
                             encoding="utf-8")
             return result, site
 
+    def test_unannounced_invites_stay_off_published_pages(self):
+        org = (
+            "---\ntitle: org\ndescription: \"blowhorn org: invitations, invite, members, uninvite.\"\n---\n\n"
+            "| [`org invite`](#blowhorn-org-invite) | Invite people. |\n"
+            "| [`org members`](#blowhorn-org-members) | List members. |\n\n"
+            "## blowhorn org invite\n\nSecret.\n\n## blowhorn org members\n\nShown.\n"
+        )
+        tree = product({
+            "reference/cli/org.md": org,
+            "how-to/set-up/invite-your-team.md": "---\ntitle: Invite your team\n---\n\nSoon.\n",
+        })
+        result, site = self.run_sync(tree)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = site["reference/cli/org.md"]
+        self.assertNotIn("invit", page.lower())
+        self.assertIn("## blowhorn org members", page)
+        self.assertIn("Shown.", page)
+        self.assertIn("draft: true", site["how-to/set-up/invite-your-team.md"])
+
     def assert_synced(self, tree, docs_seed=None):
         result, site = self.run_sync(tree, docs_seed=docs_seed)
         self.assertEqual(result.returncode, 0, result.stderr)
