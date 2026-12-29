@@ -453,7 +453,7 @@ check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
-site-check: check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo
+site-check: check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo
 
 ## Production build, then fail if any built page or script links to /releases/latest/download (an axi release can hold Latest; build download URLs from data/download.json).
 check-download-links: site-build
@@ -470,6 +470,10 @@ check-install-cta: site-build
 ## Production build, then open every docs page in headless Chrome at real screen sizes from 1440x900 to 320x568 and fail if a page scrolls sideways, code in a table cell wraps, a table is narrower than the content column, a key (first) column is wider than its widest cell, a paragraph has no measure, or (at 1440px) the content column is under 800px or out of line with the header (DESIGN.md "Tables and wide content"); also if the article title starts below the top half of the first screen, the docs nav is open on load or has no "Docs menu" button below 992px, the inline "On this page" is missing below 1280px, or below 992px the opened menu is too tall, hides the current page or does not close on Escape (DESIGN.md "Docs navigation on narrow screens"). Also fail if a legal page scrolls sideways or splits a short inline command (DESIGN.md "Docs reading"). Needs Google Chrome or Chromium (CHROME_BIN to pick one).
 check-docs-layout: site-build
 	python3 .github/scripts/check_docs_layout.py $(BUILD_DIR)
+
+## Production build, then step the home page's platform deck in headless Chrome from 320 to 1440px and fail if a logo leaves its card or travels across it mid-transition, a card in view shows no logo or two, or a card reaches outside the stage (issue #1350). Needs Google Chrome or Chromium (CHROME_BIN to pick one).
+check-platform-deck: site-build
+	python3 .github/scripts/check_platform_deck.py $(BUILD_DIR)
 
 ## Production build, then fail if the Brand page links a kit zip the build does not publish, or states its size wrong.
 check-brand-kits: site-build
@@ -905,6 +909,7 @@ clean:
 
 .PHONY: \
 	check-schemas \
+	check-platform-deck \
 	check-brand-kits \
 	check-naming \
 	check-download-links \

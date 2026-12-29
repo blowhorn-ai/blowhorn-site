@@ -465,7 +465,7 @@ class Run:
         )
 
 
-def chrome_command(chrome: str, profile: str, url: str) -> list[str]:
+def chrome_command(chrome: str, profile: str, url: str, reduced_motion: bool = True) -> list[str]:
     cmd = [
         chrome,
         "--headless=new",
@@ -484,7 +484,9 @@ def chrome_command(chrome: str, profile: str, url: str) -> list[str]:
         # Chrome never completes such a navigation for the harness, which
         # then stalls. Force reduced motion so layout measurement runs
         # with transitions off, the way reduced-motion readers navigate.
-        "--force-prefers-reduced-motion",
+        # A harness that measures motion turns this off, and loads each page
+        # into an iframe of its own.
+        *(["--force-prefers-reduced-motion"] if reduced_motion else []),
         "--no-first-run",
         "--no-default-browser-check",
         "--hide-scrollbars",
@@ -526,7 +528,9 @@ def stop_chrome(proc: subprocess.Popen) -> None:
             continue
 
 
-def measure(build_dir: Path, pages: list[str], chrome: str, harness: bytes | None = None) -> list[dict]:
+def measure(
+    build_dir: Path, pages: list[str], chrome: str, harness: bytes | None = None, reduced_motion: bool = True
+) -> list[dict]:
     """Run a harness page (this check's own, unless another is given) over the
     built pages in Chrome and return the results it posts."""
     run = Run()
@@ -545,7 +549,7 @@ def measure(build_dir: Path, pages: list[str], chrome: str, harness: bytes | Non
                 # stderr goes to a file, never a pipe nobody reads: a chatty
                 # Chrome would otherwise block on a full pipe buffer.
                 proc = subprocess.Popen(
-                    chrome_command(chrome, profile, url),
+                    chrome_command(chrome, profile, url, reduced_motion),
                     stdout=subprocess.DEVNULL,
                     stderr=log,
                     start_new_session=hasattr(os, "killpg"),
