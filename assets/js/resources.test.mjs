@@ -497,3 +497,63 @@ test("clicking the video dialog backdrop closes it while inner clicks keep it op
   closeBtn.click();
   assert.equal(closeCount, 2);
 });
+
+function createPagedEnvironment() {
+  const card = (tags, offPage) => {
+    const el = createMockElement("article", { "data-tags": tags, "data-search": tags });
+    if (offPage) {
+      el.attrs["data-off-page"] = "";
+      el.hidden = true;
+    }
+    return el;
+  };
+  const cards = [card("agents", false), card("agents", false), card("scheduling", true)];
+  const chip = createMockElement("button", { "data-tag-chip": "scheduling" });
+  const search = createMockElement("input");
+  const status = createMockElement("p");
+  const pager = createMockElement("nav");
+  const grid = createMockElement("div", { "data-collection-noun": "articles" });
+  grid.querySelectorAll = () => cards;
+  const found = {
+    "[data-collection-grid]": grid,
+    "[data-collection-search]": search,
+    "[data-collection-status]": status,
+    "[data-collection-pager]": pager,
+  };
+  const document = {
+    querySelector: (selector) => found[selector] || null,
+    querySelectorAll: (selector) => (selector === "[data-tag-chip]" ? [chip] : []),
+  };
+  vm.runInNewContext(source, {
+    document,
+    window: { blowhornCardDeal() {} },
+    location: { hash: "", pathname: "/resources/articles/" },
+    history: {},
+  });
+  return { cards, chip, search, status, pager };
+}
+
+const visibility = (cards) => cards.map((c) => !c.hidden);
+
+test("paginated list: a tag filter finds cards from other pages and hides the pager", () => {
+  const { cards, chip, status, pager } = createPagedEnvironment();
+  assert.deepEqual(visibility(cards), [true, true, false]);
+  assert.equal(status.textContent, "");
+
+  chip.click();
+  assert.deepEqual(visibility(cards), [false, false, true]);
+  assert.equal(status.textContent, "1 of 3 articles shown");
+  assert.equal(pager.hidden, true);
+
+  chip.click();
+  assert.deepEqual(visibility(cards), [true, true, false]);
+  assert.equal(status.textContent, "");
+  assert.equal(pager.hidden, false);
+});
+
+test("paginated list: search covers other pages", () => {
+  const { cards, search } = createPagedEnvironment();
+  search.value = "scheduling";
+  search.listeners.input.forEach((fn) => fn());
+  assert.deepEqual(visibility(cards), [false, false, true]);
+});

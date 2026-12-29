@@ -31,17 +31,32 @@
       <p class="collection-status" data-collection-status role="status"></p>
     </div>
 
-    {{- $paginator := .Paginate (.Pages.ByDate.Reverse) 9 }}
+    {{- /* Every article is in the grid so a filter can search all of them. Those
+      on other pages start hidden. The deal lists this page's cards first, so the
+      unfiltered page keeps its variants. */ -}}
+    {{- $all := .Pages.ByDate.Reverse }}
+    {{- $paginator := .Paginate $all 9 }}
     {{- $lead := eq $paginator.PageNumber 1 }}
-    {{- $deal := partial "card-deal.html" (dict "n" (len $paginator.Pages) "grid" "stack" "deal" (partial "article-deal.html" (dict "pages" $paginator.Pages "featured" $lead))) }}
+    {{- $rest := complement $paginator.Pages $all }}
+    {{- $dealt := $paginator.Pages | append $rest }}
+    {{- $deal := partial "card-deal.html" (dict "n" (len $dealt) "grid" "stack" "deal" (partial "article-deal.html" (dict "pages" $dealt "featured" $lead))) }}
     {{- /* A filter re-deals only the regular cards, so paper stays on the lead. */}}
     {{- $refill := cond $lead (after 1 $deal) $deal }}
     <div class="articles-list" data-collection-grid data-collection-noun="articles" data-card-deal="{{ delimit $refill " " }}">
-      {{- range $i, $v := $paginator.Pages }}{{ partial "article-card.html" (dict "page" $v "i" $i "deal" $deal "featured" (and $lead (eq $i 0))) }}{{ end }}
+      {{- $onPage := 0 }}{{ $offPage := len $paginator.Pages }}
+      {{- range $v := $all }}
+        {{- if in $paginator.Pages $v }}
+          {{- partial "article-card.html" (dict "page" $v "i" $onPage "deal" $deal "featured" (and $lead (eq $onPage 0))) }}
+          {{- $onPage = add $onPage 1 }}
+        {{- else }}
+          {{- partial "article-card.html" (dict "page" $v "i" $offPage "deal" $deal "offPage" true) }}
+          {{- $offPage = add $offPage 1 }}
+        {{- end }}
+      {{- end }}
     </div>
 
     {{- if gt $paginator.TotalPages 1 }}
-    <nav class="pager" aria-label="Articles pages">
+    <nav class="pager" aria-label="Articles pages" data-collection-pager>
       {{- if $paginator.HasPrev }}<a class="pager-link" href="{{ $paginator.Prev.URL }}">Newer</a>{{ end }}
       <span class="pager-status">Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
       {{- if $paginator.HasNext }}<a class="pager-link" href="{{ $paginator.Next.URL }}">Older</a>{{ end }}

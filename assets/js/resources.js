@@ -94,6 +94,12 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll("[data-tag-chip]"));
   var search = document.querySelector("[data-collection-search]");
   var status = document.querySelector("[data-collection-status]");
+  var pager = document.querySelector("[data-collection-pager]");
+  // A paginated list also holds the cards of its other pages, marked
+  // data-off-page: only a filter or search shows those.
+  var onPageCount = cards.filter(function (card) {
+    return card.getAttribute("data-off-page") === null;
+  }).length;
   var activeCategory = "all";
   var activeTags = {};
   var query = "";
@@ -106,6 +112,7 @@
 
   var apply = function () {
     var shown = 0;
+    var filtering = activeCategory !== "all" || Object.keys(activeTags).length > 0 || query !== "";
     cards.forEach(function (card) {
       var inCategory = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
       var cardTags = (card.getAttribute("data-tags") || "").split(" ");
@@ -113,15 +120,18 @@
         return cardTags.indexOf(t) !== -1;
       });
       var inQuery = !query || normalizeSearch(card.getAttribute("data-search")).indexOf(query) !== -1;
-      var visible = inCategory && inTags && inQuery;
+      var onPage = card.getAttribute("data-off-page") === null;
+      var visible = inCategory && inTags && inQuery && (filtering || onPage);
       card.hidden = !visible;
       if (visible) shown += 1;
     });
     // Hidden cards leave gaps in the deal; hand it out again to the visible ones (card-deal.js).
     window.blowhornCardDeal(grid);
     if (status) {
-      status.textContent = shown === cards.length ? "" : shown + " of " + cards.length + " " + (grid.getAttribute("data-collection-noun") || "items") + " shown";
+      var total = filtering ? cards.length : onPageCount;
+      status.textContent = shown === total ? "" : shown + " of " + cards.length + " " + (grid.getAttribute("data-collection-noun") || "items") + " shown";
     }
+    if (pager) pager.hidden = filtering;
   };
 
   tabs.forEach(function (tab) {
