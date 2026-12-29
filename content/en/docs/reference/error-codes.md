@@ -96,6 +96,7 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1055](/docs/reference/error-codes/blowhorn-engine-1055/) | ErrLocalApiInternal | error | The local API failed inside. |
 | [blowhorn-engine-1056](/docs/reference/error-codes/blowhorn-engine-1056/) | ErrOutcomeUnknown | warning | Blowhorn could not read whether the change was made. |
 | [blowhorn-engine-1057](/docs/reference/error-codes/blowhorn-engine-1057/) | ErrPostOverLimit | error | A post is over the limit its platform allows, so Blowhorn did not send it. |
+| [blowhorn-engine-1058](/docs/reference/error-codes/blowhorn-engine-1058/) | ErrPlatformDrift | error | A platform changed its page layout or post-submit URL, so Blowhorn could not complete or verify the step. |
 
 ## blowhorn-extension
 

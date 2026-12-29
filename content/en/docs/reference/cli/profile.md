@@ -1,7 +1,7 @@
 ---
 title: "blowhorn profile"
 linkTitle: "profile"
-description: "blowhorn profile: accounts, auth, create, current, delete, get, list, set, status, switch, update, verify."
+description: "blowhorn profile: accounts, auth, create, current, delete, get, list, plan set, set, status, switch, update, verify."
 weight: 123
 ---
 
@@ -18,6 +18,7 @@ The `blowhorn profile` commands. Each one's `--help` prints the same text.
 | [`profile delete`](#blowhorn-profile-delete) | Delete a profile in your organization, named by its name or its id: Blowhorn asks |
 | [`profile get`](#blowhorn-profile-get) | Print one profile as your Blowhorn account holds it: its id, description and the |
 | [`profile list`](#blowhorn-profile-list) | List the profiles your organization holds in your Blowhorn account: each profile's name, description, and the person it represents (none for a brand). |
+| [`profile plan set`](#blowhorn-profile-plan-set) | Set or clear (auto) the local plan override of one profile on one tiered platform, kept on this computer only. |
 | [`profile set`](#blowhorn-profile-set) | Store KEY=VALUE pairs on a profile: its platform credentials and its run settings. |
 | [`profile status`](#blowhorn-profile-status) | Report what each profile in your organization is set up for: the platforms it holds |
 | [`profile switch`](#blowhorn-profile-switch) | Set a profile as the default profile in global config. |
@@ -284,6 +285,38 @@ Examples:
 ```bash
 blowhorn profile list
 blowhorn profile list --json
+```
+
+Output: json with `--json`, text otherwise.
+
+## blowhorn profile plan set
+
+Set or clear (auto) the local plan override of one profile on one tiered platform, kept on this computer only.
+
+```text
+blowhorn profile plan set [OPTIONS] profile platform tier
+```
+
+| Argument | Required | Description |
+| --- | --- | --- |
+| `profile` | yes | The one profile whose local plan override is set (a single profile name, not a list or all) |
+| `platform` | yes | Tiered platform (x, reddit or linkedin) |
+| `tier` | yes | Plan id to apply locally, or auto to clear the override |
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--json` | boolean | `false` | Emit machine-readable JSON output |
+| `--platform` | string |  | Platform scope for `blowhorn profile`. One of: bluesky, linkedin, reddit, slack, x, youtube, all (`all` means every platform listed here) |
+| `--pace` | string |  | Accepted by `blowhorn profile plan set` because `--pace` is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
+| `--risk-profile` | string |  | Accepted by `blowhorn profile plan set` because `--risk-profile` is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
+
+Also takes the [shared flags](/docs/reference/cli/shared-flags/): `--config`, `--log-dir`, `--profile`, `--exclude`, `--headless`, `--chrome-launch`, `--headed`, `--dry-run`, `--verbose`.
+
+Examples:
+
+```bash
+blowhorn profile plan set sarah x paid
+blowhorn profile plan set sarah reddit auto
 ```
 
 Output: json with `--json`, text otherwise.

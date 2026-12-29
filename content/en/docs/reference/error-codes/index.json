@@ -2423,6 +2423,31 @@
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1057/"
     },
     {
+      "code": "blowhorn-engine-1058",
+      "numericCode": "1058",
+      "moniker": "ErrPlatformDrift",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "A platform changed its page layout or post-submit URL, so Blowhorn could not complete or verify the step.",
+      "longDescription": "Blowhorn could not match a platform selector ladder or verify the expected landing page after an action because the platform's markup or URL structure changed. When diagnostics are enabled, Blowhorn captures a scrubbed DOM snapshot and ladder trace so the selector can be updated.",
+      "probableCauses": [
+        {
+          "id": "platform-ui-changed",
+          "description": "The social platform updated its HTML markup, ARIA labels, or post-submit navigation URL.",
+          "remediations": [
+            {
+              "id": "update-blowhorn",
+              "description": "Check the platform directly to confirm whether the action went through, and update Blowhorn when a fix ships."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1058/"
+    },
+    {
       "code": "blowhorn-extension-1000",
       "numericCode": "1000",
       "moniker": "ErrNativeHostMissing",

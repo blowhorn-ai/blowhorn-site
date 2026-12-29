@@ -89,8 +89,9 @@ On X and Bluesky, a message too long for one post goes out as a thread
 instead of being cut. Each platform counts as it does itself: X counts 280,
 with a link as 23 whatever its length and an emoji or a Chinese, Japanese or
 Korean character as 2; Bluesky counts 300 graphemes, the characters a person
-sees. On X each cut falls at the best break it finds: a paragraph, a line, the
-end of a sentence, then a word. A thread is never split inside a tag.
+sees, and also caps each post at 3,000 UTF-8 bytes. On X each cut falls at the
+best break it finds: a paragraph, a line, the end of a sentence, then a word. A
+thread is never split inside a tag.
 
 ### Posts over a limit fail before Chrome opens
 
@@ -104,7 +105,9 @@ Chrome does not open.
 
 - **Text and title.** A post's text, and the title on Hacker News, Reddit and
   YouTube, must fit. A reply or comment over its limit fails. A post to X or
-  Bluesky never fails for its text, because it is split into a thread.
+  Bluesky is split into a thread instead of failing for its length; a Bluesky
+  post fails only when a single character as Bluesky counts it is over 3,000
+  UTF-8 bytes.
 - **Uploaded files.** An activity naming more files than its platform takes,
   or a file it cannot post, fails the same way.
 - **Only recorded limits count.** A limit the registry holds no value for, such

@@ -40,8 +40,11 @@ The limits Blowhorn knows for Bluesky.
 | Limit | Value |
 |---|---|
 | Post | 300 (graphemes) |
+| Post, byte cap | 3000 (utf8-bytes) |
 | Reply | 300 (graphemes) |
+| Reply, byte cap | 3000 (utf8-bytes) |
 | Comment | 300 (graphemes) |
+| Comment, byte cap | 3000 (utf8-bytes) |
 | Image | 1000000 bytes |
 | Posts, Reactions, Comments, Shares, Outreach per hour | 1666 |
 | Posts, Reactions, Comments, Shares, Outreach per day | 11666 |

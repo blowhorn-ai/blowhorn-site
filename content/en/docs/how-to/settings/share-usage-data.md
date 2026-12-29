@@ -62,8 +62,9 @@ Failure reports are a separate setting, **Send failure reports**, in the same
 Privacy card in Settings, described under
 [Failure reports](/docs/explanation/your-data/#failure-reports). While it is
 on, a report is sent to Blowhorn in the background when something fails, with
-nothing shown. Turning it off sends nothing more and deletes any report still
-waiting to be sent. The same choice is `blowhorn config set
+nothing shown. A failed Reddit post can also send a scrubbed copy of the page,
+where names and text you typed can remain. Turning it off sends nothing more and
+deletes any report or page copy still waiting to be sent. The same choice is `blowhorn config set
 defaults.diagnostics.enabled false`. Turning one off leaves the other as it is.
 
 ## Related

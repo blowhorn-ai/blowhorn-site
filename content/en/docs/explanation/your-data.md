@@ -191,8 +191,23 @@ starts and on each pass of the background service. The sender sets
 aside, and never retries, a report Cloud refuses as malformed or too
 large, a report Cloud keeps refusing after a few tries, and a report
 older than the 90 days Cloud keeps one; one such report never holds back
-a newer one. Only failure reports go this way: a support request is sent
+a newer one. Failure reports go this way on their own. A support request you write is sent
 only when you submit it.
+
+While Send failure reports is on, Blowhorn can also send a platform-drift
+capture when a Reddit post cannot find the title field, the body editor or
+the Post button, when Reddit does not land on the post page after Post is
+clicked, or when the posted title is not read back. The capture is a support
+case marked platform-drift. It includes the command, the platform, the
+selector ladder, the site and the path pattern of each page address, the
+HTTP status, and the Blowhorn, extension, Chrome and operating system
+versions, plus a scrubbed copy of the page. In that copy, known email, token
+and cookie patterns are removed, the values set on input fields are blanked,
+and link addresses lose their query strings and are reduced to a path
+pattern. Other page text and
+attributes, including names, addresses and short text you typed, can remain.
+The same switch turns these captures off. At most five are queued per day,
+and the same fingerprint is not queued again within 24 hours.
 
 You can turn reports off: Settings has a "Send failure reports" switch
 in the Privacy card, beside Usage sharing,

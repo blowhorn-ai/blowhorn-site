@@ -486,6 +486,7 @@ The limits Blowhorn knows for YouTube.
 | Limit | Value |
 |---|---|
 | Description | 5000 |
+| Description, byte cap | 5000 (utf8-bytes) |
 | Title | 100 |
 | Video | 256000000000 bytes |
 | Short length | 180 s |
