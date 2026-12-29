@@ -298,8 +298,7 @@ Every tool carries the standard MCP hints, and they follow from
 
 `destructiveHint` tells a client whether a changing tool can take
 something away. False means the tool only adds new things, such as a
-post, a comment, a follow, a star, a Slack message, an invitation to
-your organization, an accepted invitation, a new record or a reaction. Blowhorn's own bookkeeping on
+post, a comment, a follow, a star, a Slack message, an accepted invitation, a new record or a reaction. Blowhorn's own bookkeeping on
 the record it just acted on, such as marking a content item as posted,
 does not count as changing what exists.
 
@@ -315,7 +314,7 @@ The additive tools are `accept`, `analytics`, `diagnostics_bundle`,
 `chrome_create_profile`, `chrome_extension_enable`, `chrome_open`,
 `chrome_open_profile`, `chrome_remember`, `chrome_spaces_setup`,
 `comment`, `diagnostics_opened`, `diagnostics_support`, `find`,
-`follow`, `org_invite`, `post`, `profile_create`, `slack_react`, `slack_send`, `star`
+`follow`, `post`, `profile_create`, `slack_react`, `slack_send`, `star`
 and `storage_connect` (it only prints your Blowhorn account's Google
 Drive page, which you open), and the page-invitation tool described in
 the next paragraph. Every other changing tool is destructive.

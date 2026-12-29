@@ -135,7 +135,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
 | [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: import, quota, upload. |
 | [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
-| [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: invitations, invite, members, uninvite. |
+| [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
 | [`blowhorn profile`](/docs/reference/cli/profile/) | blowhorn profile: accounts, auth, create, current, delete, get, list, plan set, set, status, switch, update, verify. |
@@ -420,7 +420,7 @@ Nested values keep TOON's own shapes: a map is an indented record, a list of val
   (`blowhorn-axi profile accounts work`), not both, and prints `mapped[N]{...}` and `available[N]{...}`
   with the plain `profile accounts --json` keys as columns (`mapped[0]:` when nothing is mapped)
 - `config` (`get`, `path`, `set`, `show`)
-- `org` (`invitations`, `invite`, `members`, `uninvite`)
+- `org` (`members`)
 - `risk` (`grid`, `set`, `show`)
 - `store`
 
@@ -622,8 +622,6 @@ blowhorn profile status --check-sessions      # read-only session probes, record
 blowhorn profile status --profile your-profile --check-platform github  # one platform only: your-profile's GH_TOKEN in the store against GitHub, no browser
 blowhorn profile status --chrome              # adds the chrome profile each one is mapped to here
 blowhorn org members                          # the people a profile can represent
-blowhorn org invite ana@example.com --dry-run # check a team invitation; without --dry-run it is sent
-blowhorn org invitations                      # the open ones, each with its accept link
 echo '{"name": "new-profile", "userId": "<member id>"}' | blowhorn profile create --payload-stdin  # leave userId out for a brand
 echo '{"name": "new-profile", "description": "what it posts"}' | blowhorn profile update new-profile --payload-stdin
 blowhorn profile set your-profile GH_TOKEN=ghp_yourtoken  # stored in your account, never in a file

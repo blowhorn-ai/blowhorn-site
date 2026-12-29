@@ -15,4 +15,4 @@ The change was sent to your Blowhorn account once, and no answer came back that 
 
 ### The connection dropped or timed out after the change was sent, or your account answered with a fault.
 
-- Look at what your account holds before you do it again. For an invitation, run `blowhorn org invitations`: if it is listed it was made, and if it is not you can invite again.
+- Look at what your account holds before you do it again.
