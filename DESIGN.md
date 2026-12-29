@@ -149,7 +149,7 @@ Whitespace separates ideas. A title never touches its content, and sections neve
 | `--grid-gap` | 24px | 32px | Card grid gutters |
 | `--stack-gap` | 16px | 16px | Stacked items (FAQ, lists) |
 | `--card-pad` | 28px | 36px | Card padding |
-| `--text-measure` | 64ch | 64ch | Paragraph line length (running text only; see Tables and wide content; 48ch in a docs column, see Docs reading) |
+| `--text-measure` | 64ch | 64ch | Paragraph line length (running text only; see Tables and wide content; the full column in a docs column, see Docs reading) |
 
 Rules:
 
@@ -174,7 +174,7 @@ Docs pages are read for minutes at a time, so they are calmer than the marketing
 | Inline code | text color | text color on `--glass-fill-solid` (10.5:1) |
 
 - **Type.** Paragraphs, list items, definitions and quotes are 17/28. Paragraphs sit 20px apart and list items 12px apart. The page lead, tables, cards, the inline contents and the page footer keep their own type. The body face stays Instrument Sans.
-- **Measure.** `--text-measure` is 48ch in a docs column, about 65 characters a line in Instrument Sans (`ch` is the width of "0", wider than the average letter).
+- **Measure.** `--text-measure` is 100% in a docs column (`.docs-page`, which the internal pages share): running text fills the content column up to the contents rail, about 850px at 1440px, and leaves no empty strip beside it.
 - **Inline code.** 0.875em in running text. A token of 24 characters or fewer never splits, here and on the legal pages (`layouts/_partials/code-short.html` marks it `code-short`); a longer one wraps. `make check-docs-layout` measures it on the legal pages.
 - **Ground.** No drifting glow behind docs in dark: a plain, still `--surface`.
 - **No pure white.** Docsy's dark text and code colors follow `--ink`.
@@ -184,7 +184,7 @@ Docs pages are read for minutes at a time, so they are calmer than the marketing
 The measure bounds running text, not the column. Source: "Data tables" and "Line length" in `assets/css/site.css`, `layouts/_markup/render-table.html`.
 
 - **Docs frame.** Docs pages (`body.docs`) frame the header, the docs shell and the footer in `--measure-docs` (1440px) instead of `--measure` (1120px): the shell is three columns (sidebar, content, contents rail), so at 1440px the content column is about 850px, not 530px. Header, sidebar and footer share one left edge.
-- **Fluid prose.** A docs column is `.prose.prose-fluid`: it takes its whole grid track. Paragraphs, lists, quotes, headings and the section index keep `--text-measure`; tables, code cards, figures and card grids use the full column. Use `.prose-fluid` for any other column that mixes prose with wide content; never cap a whole column at the paragraph measure.
+- **Fluid prose.** A docs column is `.prose.prose-fluid`: it takes its whole grid track. Paragraphs, lists, quotes, headings and the section index keep `--text-measure` (the full column on docs pages, see Docs reading); tables, code cards, figures and card grids use the full column. Use `.prose-fluid` for any other column that mixes prose with wide content; never cap a whole column at the paragraph measure.
 - **Data tables.** Every Markdown table renders inside `.table-scroll` (a keyboard-focusable group) with one look: 14/20 type, semibold header in `--ink-wordmark`, a hairline under each row, first column flush with the text. Docs tables span the column. In a three-plus-column docs table each description column (one after the key whose cells average 40 characters or more, else the one with the most text; tagged `table-desc` by the render hook, wherever it sits) keeps a 12rem floor (about 26 characters a line; two of them still fit beside a tool name at 1440px), so a table that must scroll never collapses it to a word a line.
 - **The key column fits its content.** A docs table's first column (the tool, flag or field each row is about) is as wide as its widest cell and no wider; the table's spare width goes to the columns after it. A prose key wraps at `--table-key-cap` (14rem), so it cannot dominate a narrow screen; an identifier never wraps, so a key column is never narrower than its longest identifier, and an identifier key is never cut or spilled to meet the cap (below 640px the whole table scrolls, key included). Column headers are short labels and stay on one line; a description header may wrap. The render hook puts each key in a `.table-key` block (as wide as its content, capped, never under its longest unbreakable run).
 - **Identifiers never split.** Code in a docs table cell does not wrap; a table too wide for its column scrolls inside its wrapper. Code in other tables (the field manual's commands) breaks only at its spaces. Inline code and running text use `overflow-wrap: break-word`, never `anywhere`: they break inside a token only when it cannot fit on a line of its own, and they never shrink a table or flex column's minimum width. One exception: the internal Browser quality page's Every run table (`internal-browser-quality "runs"`, class `browser-runs`) must fit its 1440px column without scrolling, so it lists suites, versions and failing tests one per line and lets a suite or failing test name break after an underscore when its column is narrower than the name.

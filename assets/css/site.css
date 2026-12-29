@@ -412,8 +412,8 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 /* home-skip:end */
 
 /* ---------- Docs reading (DESIGN.md, "Docs reading") ----------
-   Long reading on docs pages: softer ink in dark, 17/28 prose, a 48ch
-   measure and inline code at the text's own brightness. */
+   Long reading on docs pages: softer ink in dark, 17/28 prose, running
+   text as wide as its column and inline code at the text's own brightness. */
 body.docs {
   --ink-prose: #1E2117;
   --ink-nav: #3C494F;
@@ -430,7 +430,7 @@ body.docs {
   }
 }
 .docs-page {
-  --text-measure: 48ch;
+  --text-measure: 100%;
   color: var(--ink-prose);
 }
 /* Running text only: tables, cards, the inline contents and the page footer
