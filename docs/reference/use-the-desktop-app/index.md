@@ -361,16 +361,20 @@ one-line summary, and you can press it to change it.
    as before. Manage your Drives under Settings, Connections.
 5. **When to march.** When the order goes out; see [When to march](#when-to-march).
 
-The **?** beside **Orders that fit** opens the **Field manual** on the order's
-left: each kind of order in plain words, and what it does on each platform you
-picked. The order moves over so both show whole. The **Manifest**, the summary
-on the order's right, tucks away while the manual is open if the window has no
-room for all three. Press Esc, or the **?** again, to close the manual.
+The **?** beside **Orders that fit** opens the **Mockup** panel on the order's
+left: what the activity will look like once it runs, the post first, then the
+reply, then engagement, with one tab for each platform you picked. It reads
+your order as you type. Media whose type was not checked is never drawn as a
+picture; the panel says so. The panel opens the first time you pick a
+platform, and after that it stays as you left it. The order moves over so both
+show whole. The **Manifest**, the summary on the order's right, tucks away
+while the panel is open if the window has no room for all three. Press Esc, or
+the **?** again, to close the panel.
 
-The manual always shows at its full width, so the **?** is offered only where
-the window has room for the whole manual beside the order: about 890 pixels
+The panel always shows at its full width, so the **?** is offered only where
+the window has room for the whole panel beside the order: about 970 pixels
 wide in English, and wider in a language with longer words. Narrowing the
-window past that closes the manual and takes the **?** away until the window is
+window past that closes the panel and takes the **?** away until the window is
 wide enough again. There, the info button on each kind of order still says what
 that order does.
 
@@ -526,6 +530,11 @@ which no check reads, so the YouTube dot says only whether a channel is set:
 runs refuse, or **Not set up**. Click a profile to open it. It has four tabs:
 
 - **Accounts:** each connected account. One that needs you reads **Reconnect**.
+  Pressing it shows **Reconnecting** and disables the button until the sign-in
+  ends (at most about ten minutes), brings the browser tab to the front, then
+  says in a toast that the account is connected again or why it was not and
+  what to do next. Hacker News has no Reconnect sign-in: sign in to it in the
+  profile's Chrome profile and use **Discover** on the Browser tab.
 - **Browser:** the Google Chrome profiles on this computer. Turn each one on or
   off for Blowhorn, sign in to accounts, and set up YouTube: its channel
   address, your own Google OAuth client (**Client ID** and **Client

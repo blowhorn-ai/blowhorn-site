@@ -187,7 +187,9 @@ yourself.
 ## If you installed with Homebrew
 
 The app does not update a command line installed with Homebrew. Run
-`brew upgrade blowhorn`, then `blowhorn setup`
+`brew update`, then `brew upgrade blowhorn`. The Chrome extension keeps
+connecting to the new version without running `blowhorn setup` again, unless
+you upgrade from a release older than 3.0.30
 ([Install the command line with Homebrew](/docs/how-to/set-up/install-with-homebrew/#upgrade)).
 
 ## Related

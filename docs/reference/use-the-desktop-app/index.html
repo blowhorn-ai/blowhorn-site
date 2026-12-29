@@ -241,7 +241,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.ccb9f9fbb294a724f1562baa7f11644d.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.bcd46fa5c8c4c8129b4438c9e421e798.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1214,15 +1214,19 @@ as before. Manage your Drives under Settings, Connections.</p>
 <p><strong>When to march.</strong> When the order goes out; see <a href="/docs/reference/use-the-desktop-app/#when-to-march">When to march</a>.</p>
 </li>
 </ol>
-<p>The <strong>?</strong> beside <strong>Orders that fit</strong> opens the <strong>Field manual</strong> on the order's
-left: each kind of order in plain words, and what it does on each platform you
-picked. The order moves over so both show whole. The <strong>Manifest</strong>, the summary
-on the order's right, tucks away while the manual is open if the window has no
-room for all three. Press Esc, or the <strong>?</strong> again, to close the manual.</p>
-<p>The manual always shows at its full width, so the <strong>?</strong> is offered only where
-the window has room for the whole manual beside the order: about 890 pixels
+<p>The <strong>?</strong> beside <strong>Orders that fit</strong> opens the <strong>Mockup</strong> panel on the order's
+left: what the activity will look like once it runs, the post first, then the
+reply, then engagement, with one tab for each platform you picked. It reads
+your order as you type. Media whose type was not checked is never drawn as a
+picture; the panel says so. The panel opens the first time you pick a
+platform, and after that it stays as you left it. The order moves over so both
+show whole. The <strong>Manifest</strong>, the summary on the order's right, tucks away
+while the panel is open if the window has no room for all three. Press Esc, or
+the <strong>?</strong> again, to close the panel.</p>
+<p>The panel always shows at its full width, so the <strong>?</strong> is offered only where
+the window has room for the whole panel beside the order: about 970 pixels
 wide in English, and wider in a language with longer words. Narrowing the
-window past that closes the manual and takes the <strong>?</strong> away until the window is
+window past that closes the panel and takes the <strong>?</strong> away until the window is
 wide enough again. There, the info button on each kind of order still says what
 that order does.</p>
 <p>The order keeps your place when you work from the keyboard. <strong>Next</strong> and
@@ -1366,7 +1370,12 @@ which no check reads, so the YouTube dot says only whether a channel is set:
 <strong>Channel set</strong>, <strong>Needs channel ID</strong> when the saved address is a handle that
 runs refuse, or <strong>Not set up</strong>. Click a profile to open it. It has four tabs:</p>
 <ul>
-<li><strong>Accounts:</strong> each connected account. One that needs you reads <strong>Reconnect</strong>.</li>
+<li><strong>Accounts:</strong> each connected account. One that needs you reads <strong>Reconnect</strong>.
+Pressing it shows <strong>Reconnecting</strong> and disables the button until the sign-in
+ends (at most about ten minutes), brings the browser tab to the front, then
+says in a toast that the account is connected again or why it was not and
+what to do next. Hacker News has no Reconnect sign-in: sign in to it in the
+profile's Chrome profile and use <strong>Discover</strong> on the Browser tab.</li>
 <li><strong>Browser:</strong> the Google Chrome profiles on this computer. Turn each one on or
 off for Blowhorn, sign in to accounts, and set up YouTube: its channel
 address, your own Google OAuth client (<strong>Client ID</strong> and <strong>Client
