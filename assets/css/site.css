@@ -4720,18 +4720,9 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   .tells-docs-card-link a:hover svg { transform: translateX(2px); }
 }
 /* home-skip:end */
-/* Home band (layouts/_partials/home/tells.html) and the callout
-   (layouts/_partials/tells-callout.html). */
-.tells-panel {
-  display: grid;
-  gap: var(--grid-gap);
-  align-items: center;
-  padding: var(--card-pad);
-  border-radius: var(--radius-xl);
-}
-.tells-art,
+/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
+/* The Tells callout (layouts/_partials/tells-callout.html). */
 .tells-callout-art { margin: 0; }
-.tells-art img,
 .tells-callout-art img {
   display: block;
   width: 100%;
@@ -4740,18 +4731,7 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   border-radius: var(--radius-lg);
   background: var(--near-black);
 }
-.tells-art { order: -1; }
 .tells-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.tells-agents { margin-top: var(--stack-gap); max-width: var(--text-measure); }
-.tells-agents a { white-space: nowrap; }
-@media (max-width: 479px) {
-  .tells-panel .tells-actions .button { flex: 1 1 100%; }
-}
-@media (min-width: 900px) {
-  .tells-panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); padding: var(--space-12); }
-  .tells-art { order: 0; }
-}
-/* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-callout { display: grid; gap: var(--grid-gap); align-items: center; border-radius: var(--radius-xl); }
 .tells-callout-art { max-width: 20rem; }
 .tells-callout-copy > * + * { margin-top: var(--intro-gap); }
@@ -4793,28 +4773,6 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
   .tells-thanks .button { flex: none; }
 }
 /* home-skip:end */
-
-/* Signal home: AI sections (layouts/_partials/home/ai-agents.html, ai-content.html). */
-.ai-agent-cards, .ai-content-offers { list-style: none; padding: 0; }
-/* The Major's quote: his portrait beside his bubble, the same round
-   head-and-shoulders crop of the cast art as .major-hero-quote on
-   /major/ (keep the two in sync). */
-.ai-agents-major { display: flex; align-items: center; gap: var(--space-4); max-width: 40rem; }
-.ai-agents-major-art {
-  flex: none; position: relative; overflow: hidden;
-  width: 72px; height: 72px;
-  border-radius: var(--radius-pill);
-  background: var(--cream);
-}
-.ai-agents-major-art img { position: absolute; top: 2%; left: -150%; width: 400%; max-width: none; height: auto; }
-.ai-agents-major-copy { min-width: 0; }
-.ai-agents-major .bubble { margin: 0; }
-.ai-agents-major .label { margin: var(--space-2) 0 0; color: var(--ink-muted); }
-.ai-agents-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.ai-content-price { color: var(--ink); }
-.ai-agent-cards .cli-flag { white-space: nowrap; }
-/* Each card leads with its way in's interface art (as on the Product menu). */
-.ai-agent-cards .iface-art { margin-bottom: var(--space-4); }
 
 /* Signup form honeypot: off-screen, not display:none, so naive bots still
    fill it while sighted visitors never see it. The Worker answers such

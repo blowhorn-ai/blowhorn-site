@@ -31,23 +31,25 @@ Twitter and JSON-LD descriptions (the tagline stands in when it does not).
 to rotate every variant. Variants not listed never rotate, but still render after the
 rotating ones, so `?hero=<id>` reaches them for review (`?hero=<n>` counts rotating heroes only).
 
-Production rotates 25 heroes, one per UTC day, in priority order (Lee, 18 November
-2026). He asked for the most compelling variants first, for a layman marketer: a
-concrete pain in plain words, a clear outcome, a privacy angle where the claim is
-honest, and readable copy. Only claims the capability dump supports. No Instagram,
-TikTok or Windows claims. With 25 ids a given hero comes back every 25 days.
+Production shows one hero, `copy-paste` (Lee, 29 December 2026). The section under
+the hero, "Sound familiar?" ([home-pains.md](home-pains.md)), answers the pain that
+headline names, and most of the other heroes broke that handoff: an agency line or an
+AI line above a section about tab chaos. It is also the default and fallback
+(no-JavaScript, crawlers and social previews). Every other hero stays in the file and
+stays reachable at `?hero=<id>` for review.
 
-`copy-paste` is the default and fallback (no-JavaScript, crawlers and social
-previews). Tab chaos is the broadest pain, the headline is plain, and the outcome
-is concrete: one post, many profiles, as you, from your own browser. That is
-clearly stronger for a first-time marketer than the previous default,
-`scripted-ai-ready`, which leads with the AI hybrid rule.
+To rotate again, list more ids in `rotation.ids`. Pick heroes that name a pain the
+section below takes up. The order below is the one production used from 18 November
+to 29 December 2026, one hero per UTC day: a concrete pain in plain words, a clear
+outcome, a privacy angle where the claim is honest, and readable copy, most
+compelling first for a layman marketer. Only claims the capability dump supports. No
+Instagram, TikTok or Windows claims.
 
-The first three are the issue #254 top picks (promoted 2026-11-13, reordered
-2026-11-18), one per pain. They carry a plain-words subhead and a self-identification
-line in the data file, neither rendered in the hero (the tagline still shows). The
-default variant's subhead still feeds the meta, Open Graph, Twitter and JSON-LD
-descriptions, so `content/en/_index.md`'s `description` follows `copy-paste`.
+The first three are the issue #254 top picks, one per pain. They carry a plain-words
+subhead and a self-identification line in the data file, neither rendered in the hero
+(the tagline still shows). The default variant's subhead still feeds the meta, Open
+Graph, Twitter and JSON-LD descriptions, so `content/en/_index.md`'s `description`
+follows `copy-paste`.
 
 | # | id | Headline | Why this place |
 | --- | --- | --- | --- |
@@ -55,7 +57,7 @@ descriptions, so `content/en/_index.md`'s `description` follows `copy-paste`.
 | 2 | `password-cookie-2fa` | Other tools want your password. And your cookie. And your 2FA secret. | Custody: sharpest privacy angle, sessions stay on your computer. |
 | 3 | `nine-likes` | Your launch post deserves better than nine likes and a Slack pity-react. | Flat launch: first-hour amplification without pinging the team. |
 
-The rest of the rotation keeps every previously approved hero, sorted by the same
+The rest of that order holds every previously approved hero, sorted by the same
 bar. Close cousins of the top three come next, then pricing, identity, fleet and
 control, then narrower agency and team lines, then the AI hybrid set (Yi,
 2026-10-20) plus `r2-ai-orders`. The 17 round 2 heroes (Blowhorn Marketing,

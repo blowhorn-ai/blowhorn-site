@@ -1,6 +1,6 @@
 # Activity feed
 
-The Signal home shows an activity card in the Distributed teams section: who did something (avatar or monogram, name, platform, how long ago), the one-line result, the logo of each network it went to stacked on the avatar, and round Previous / Next arrows. The Reveille home still places the same card in the hero. It asks the Blowhorn account service for the public event feed and shows what comes back while it is fresh. When the feed is empty, the request fails or the payload is invalid, it rotates a bundled example collection instead, labelled "Examples". The card is never blank, and the first bundled example is in the HTML so the card reads with no JavaScript.
+The Signal home shows an activity card in the Distributed teams part of How it works: who did something (avatar or monogram, name, platform, how long ago), the one-line result, the logo of each network it went to stacked on the avatar, and round Previous / Next arrows. The Reveille home still places the same card in the hero. It asks the Blowhorn account service for the public event feed and shows what comes back while it is fresh. When the feed is empty, the request fails or the payload is invalid, it rotates a bundled example collection instead, labelled "Examples". The card is never blank, and the first bundled example is in the HTML so the card reads with no JavaScript.
 
 Public copy on the card says the fallback lines are examples. It does not name a cloud service, a price, or a browser.
 
@@ -28,7 +28,7 @@ The feed is `GET <cloud_url>/api/events/feed` on the account service (`params.cl
 | `schemas/activity_feed.examples.schema.json` | Local schema for the bundled file only: `{ example: true, data }`, each item a `$ref` to `EventFeedItem`. |
 | `data/activity_feed.examples.json` | The collection baked into the home page. The envelope's `example: true` marks every item an example. |
 | `layouts/_partials/activity-feed.html` | Static card (first example, Examples label), the `data-feed-url` attribute built from `params.cloud_url`, and a `script type="application/json"` block holding the examples. Loads the script fingerprinted and deferred, only where the card is rendered. |
-| `layouts/_partials/home/own-connection.html`, `home/reveille.html` | Signal home places the card in the Distributed teams section (`#teams`). Reveille still places it in the hero. |
+| `layouts/_partials/home/own-connection.html`, `home/reveille.html` | Signal home places the card in the Distributed teams part (`#teams`) of How it works. Reveille still places it in the hero. |
 | `assets/js/activity-feed.js` | Validation (a JS mirror of `EventFeedItem`, run on every live payload), the transport, rotation and `createFeedSource`. |
 | `assets/css/site.css`, `assets/css/home-signal.css` | Card layout, under "Activity card" in `site.css`, and the Distributed teams placement in `home-signal.css`. A card-local palette (`--af-*` custom properties) that deliberately breaks from the site tokens, with a dark set under `prefers-color-scheme: dark` (the site's `data-theme` picks a token layer, not light or dark). |
 

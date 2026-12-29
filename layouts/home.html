@@ -23,7 +23,6 @@
       {{ partial "home/reveille.html" . }}
     {{- else -}}
       {{ partial "home/signal.html" . }}
-    {{- partial "home/risk-profile.html" . }}
     {{- end -}}
     {{- if or (eq hugo.Environment "development") (eq hugo.Environment "dev") }}
     {{- partial "hero-switch.html" . }}
@@ -41,8 +40,6 @@
     <script src="{{ $signal.RelPermalink }}" defer></script>
     {{- $slider := resources.Get "js/posture-preview.js" | minify | fingerprint }}
     <script src="{{ $slider.RelPermalink }}" defer></script>
-    {{- $aiCards := resources.Get "js/ai-cards.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
-    <script src="{{ $aiCards.RelPermalink }}" defer></script>
     {{- $reveal := resources.Get "js/home-reveal.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
     <script src="{{ $reveal.RelPermalink }}" defer></script>
     {{- end -}}

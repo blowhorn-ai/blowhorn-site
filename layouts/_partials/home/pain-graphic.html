@@ -1,0 +1,30 @@
+{{- /* One side of a pain's graphic in the home page's "Sound familiar?"
+  section (home/pains.html). Call with dict "pain" (an entry of
+  data/pains.json pains) and "side": "before" or "after". Both sides are the
+  same small panel with the same caption and row labels; only each row's
+  value and its mark differ: a coral cross on the pain side, a teal check
+  on the relief side, so the two read as one picture, changed. Color is
+  paired with shape. Decorative: the row's own text says what the graphic
+  shows. Styles: "Pain graphic" in assets/css/home-signal.css. */ -}}
+{{- $p := .pain -}}
+{{- $side := .side -}}
+{{- if not (in (slice "before" "after") $side) }}{{ errorf "home/pain-graphic.html: unknown side %q" $side }}{{ end -}}
+<span class="pain-art pain-art-{{ $side }}" aria-hidden="true">
+  <span class="pain-panel">
+    <span class="pain-panel-cap">{{ $p.caption }}</span>
+    {{- range $p.rows }}
+    <span class="pain-panel-row">
+      <span class="pain-panel-label">{{ .label }}</span>
+      <span class="pain-panel-value">{{ index . $side }}
+        <svg class="pain-mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/>
+        {{- if eq $side "before" -}}
+        <path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--pain-mark-ink)" stroke-width="1.6" stroke-linecap="round"/>
+        {{- else -}}
+        <path d="M4.6 8.3l2.3 2.3 4.5-4.9" fill="none" stroke="var(--pain-mark-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        {{- end -}}
+        </svg>
+      </span>
+    </span>
+    {{- end }}
+  </span>
+</span>

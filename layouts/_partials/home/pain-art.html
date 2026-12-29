@@ -1,11 +1,8 @@
-{{- /* Art for one pain in the home page's "Sound familiar?" stage
-  (home/pains.html). Call with dict "id" (a pain's id in data/pains.json)
-  and "side": "before" (the pain, drawn as a tired generic tool),
-  "after" (the relief) or "icon" (the dock tile's glyph). Where Blowhorn has
-  a real surface for the relief, the after side is the shared interface art
-  (interface-art.html), never a second drawing of it. Decorative: the row's
-  own text says everything the art shows. Styles: "Pain art" in
-  assets/css/home-signal.css. A pain with no art here fails the build. */ -}}
+{{- /* The dock tile's glyph for one pain in the home page's "Sound
+  familiar?" stage (home/pains.html). Call with dict "id" (a pain's id in
+  data/pains.json) and "side" "icon". The pain's before and after graphic is
+  not drawn here: it is the pain's own rows in data/pains.json, rendered by
+  home/pain-graphic.html. A pain with no icon here fails the build. */ -}}
 {{- $id := .id -}}
 {{- $side := .side -}}
 {{- if eq $side "icon" -}}
@@ -24,86 +21,6 @@
 {{- errorf "home/pain-art.html: no icon for pain %q; draw one here" $id -}}
 {{- end -}}
 </svg>
-{{- else if eq $side "before" -}}
-<span class="pain-art pain-art-before" aria-hidden="true">
-{{- if eq $id "tabs" -}}
-  <span class="ia-panel pa">
-    <span class="pa-tabs"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-    <span class="pa-body">
-      <span class="pa-cap">Tab 2 of 7 · sign in again</span>
-      <span class="pa-box"><span class="ia-line w75"></span><span class="ia-line w60"></span><span class="ia-line w45"></span></span>
-      <span class="pa-foot"><span class="pa-btn">Paste</span><span class="pa-note">1 of 7 posted</span></span>
-    </span>
-  </span>
-{{- else if eq $id "crickets" -}}
-  <span class="ia-panel pa">
-    <span class="pa-body">
-      <span class="pa-who"><i class="pa-face"></i><span class="ia-line w45"></span><span class="pa-note">1 hour ago</span></span>
-      <span class="pa-box"><span class="ia-line w75"></span><span class="ia-line w60"></span></span>
-      <span class="pa-foot"><span class="pa-stat"><b>9</b> likes</span><span class="pa-stat"><b>0</b> reposts</span><span class="pa-stat"><b>1</b> pity-react</span></span>
-    </span>
-  </span>
-{{- else if eq $id "custody" -}}
-  <span class="ia-panel pa">
-    <span class="pa-body">
-      <span class="pa-cap">Connect your account</span>
-      <span class="pa-field"><em>Password</em><i>••••••••</i></span>
-      <span class="pa-field"><em>Session cookie</em><i>••••••••••••</i></span>
-      <span class="pa-field"><em>2FA secret</em><i>••••••</i></span>
-      <span class="pa-foot"><span class="pa-btn">Hand them over</span></span>
-    </span>
-  </span>
-{{- else if eq $id "ban" -}}
-  <span class="ia-panel pa">
-    <span class="pa-body">
-      <span class="pa-alert"><i></i>Unusual activity detected</span>
-      <span class="pa-box"><span class="ia-line w75"></span><span class="ia-line w50"></span></span>
-      <span class="pa-foot"><span class="pa-pill">Account restricted</span></span>
-    </span>
-  </span>
-{{- else if eq $id "seats" -}}
-  <span class="ia-panel pa">
-    <span class="pa-body">
-      <span class="pa-cap">Your quote</span>
-      <span class="pa-line"><em>Seat minimum</em><b>100</b></span>
-      <span class="pa-line"><em>Your team</em><b>4</b></span>
-      <span class="pa-foot"><span class="pa-btn">Talk to sales</span></span>
-    </span>
-  </span>
-{{- else -}}
-{{- errorf "home/pain-art.html: no before art for pain %q; draw it here" $id -}}
-{{- end -}}
-</span>
-{{- else if eq $side "after" -}}
-<span class="pain-art pain-art-after" aria-hidden="true">
-{{- if eq $id "tabs" -}}
-  {{- partial "interface-art.html" "desktop" -}}
-{{- else if eq $id "crickets" -}}
-  <span class="ia-panel pa pa-wave">
-    <span class="pa-body">
-      <span class="pa-wave-row"><i class="pa-face">DE</i><b>Designer</b><span>reposted</span><time>9:30</time></span>
-      <span class="pa-wave-row"><i class="pa-face">EN</i><b>Engineer</b><span>quoted</span><time>9:31</time></span>
-      <span class="pa-wave-row"><i class="pa-face">MK</i><b>Marketer</b><span>reposted</span><time>9:33</time></span>
-      <span class="pa-wave-row"><i class="pa-face">MA</i><b>Maintainer</b><span>reacted</span><time>9:34</time></span>
-      <span class="pa-note">Example data</span>
-    </span>
-  </span>
-{{- else if eq $id "custody" -}}
-  {{- partial "interface-art.html" "extension" -}}
-{{- else if eq $id "ban" -}}
-  {{- partial "interface-art.html" "cli" -}}
-{{- else if eq $id "seats" -}}
-  <span class="ia-panel pa pa-ticket">
-    <span class="pa-body">
-      <span class="pa-cap">Early access</span>
-      <span class="pa-free">Free</span>
-      <span class="pa-note">No charge per activity</span>
-    </span>
-  </span>
-{{- else -}}
-{{- errorf "home/pain-art.html: no after art for pain %q; draw it here" $id -}}
-{{- end -}}
-</span>
 {{- else -}}
 {{- errorf "home/pain-art.html: unknown side %q" $side -}}
 {{- end -}}

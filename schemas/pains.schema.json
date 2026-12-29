@@ -22,13 +22,30 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "pain", "feels", "relief", "how", "link"],
+        "required": ["id", "pain", "feels", "relief", "how", "caption", "rows", "link"],
         "properties": {
-          "id": { "description": "Also names the pain's art: layouts/_partials/home/pain-art.html draws its dock icon and both pictures, and the build fails for an id it does not know.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "id": { "description": "Also names the pain's dock icon in layouts/_partials/home/pain-art.html; the build fails for an id it does not know.", "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
           "pain": { "description": "The pain, named in a few words.", "$ref": "#/definitions/short" },
           "feels": { "description": "The pain in the visitor's own words, second person. About 30 words or fewer.", "$ref": "#/definitions/text" },
           "relief": { "description": "What changes, in a few words.", "$ref": "#/definitions/short" },
           "how": { "description": "What Blowhorn does about it. Only what a public page already says. About 30 words or fewer.", "$ref": "#/definitions/text" },
+          "caption": { "description": "Names the pain's graphic, the same on both sides.", "$ref": "#/definitions/short" },
+          "rows": {
+            "description": "The pain's graphic: one small panel drawn twice, once per side, with the same rows. Each row's value is marked coral on the pain side and teal on the relief side, so the two read as one picture, changed. The after value states only what the row's how line or a public page already says.",
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "before", "after"],
+              "properties": {
+                "label": { "$ref": "#/definitions/short" },
+                "before": { "$ref": "#/definitions/short" },
+                "after": { "$ref": "#/definitions/short" }
+              }
+            }
+          },
           "link": {
             "type": "object",
             "additionalProperties": false,

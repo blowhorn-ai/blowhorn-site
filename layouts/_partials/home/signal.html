@@ -1,6 +1,10 @@
 {{- /* Signal homepage. Token layer is html[data-theme="signal"]. Copy counts
   come from data/integrations.json via platform-counts.html. Hero variants
-  still come from data/hero.json. */ -}}
+  still come from data/hero.json. The page stays short on purpose: pain,
+  proof, product, trust, price, download. Before adding a section, fold it
+  into one of these or give it its own page (DESIGN.md "Home page length").
+  A section that leaves keeps its old anchor through anchor_redirects in
+  content/en/_index.md. */ -}}
     {{- $rot := partial "hero-rotation.html" . -}}
     {{- $mrot := partial "machines-rotation.html" . -}}
     <main id="main" class="home-signal">
@@ -38,9 +42,9 @@
 
       {{ partial "home/pains.html" . }}
 
-      {{ partial "home/signal-platforms.html" . }}
+      {{- partial "social-proof.html" (dict "slot" "grid") }}
 
-      {{- partial "social-proof.html" (dict "slot" "interlude") }}
+      {{ partial "home/signal-platforms.html" . }}
 
       <section id="how" class="section" aria-labelledby="how-title">
         <div class="wrap">
@@ -59,14 +63,11 @@
             {{ partial "home/machines/one-thunder.html" . }}
             {{ partial "home/machines/call-to-arms.html" . }}
           </div>
+          {{ partial "home/own-connection.html" . }}
         </div>
       </section>
 
-      {{ partial "home/own-connection.html" . }}
-
       {{ partial "home/ways-in.html" . }}
-
-      {{ partial "home/ai-agents.html" . }}
 
       <section id="sound-wave" class="section" aria-labelledby="sound-wave-title">
         <div class="wrap wave-grid">
@@ -113,47 +114,8 @@
             </li>
             {{- end }}
           </ul>
-          <p class="usecases">
-            <span class="label">Use cases</span>
-            {{- range hugo.Data.use_cases.use_cases }}
-            <a href="{{ printf "use-cases/%s/" .slug | relURL }}">{{ .name }}</a>
-            {{- end }}
-          </p>
-          <p class="usecases">
-            <span class="label">Solutions</span>
-            {{- range sort hugo.Data.solutions.solutions "weight" }}
-            <a href="{{ printf "solutions/%s/" .slug | relURL }}">{{ .name }}</a>
-            {{- end }}
-            <a href="{{ "solutions/" | relURL }}">All solutions</a>
-          </p>
         </div>
       </section>
-
-      <section class="section" aria-label="Major Blowhorn">
-        <div class="wrap">
-          <div class="major-card card-paper">
-            <figure class="major-figure">
-              {{- /* Eager, matching Reveille: native loading=lazy is skipped by Playwright full-page screenshots, which never scroll this card into view, so Chromium never fetches the webp and only the yellow disc paints. */ -}}
-              <img src="{{ "assets/brand/mascot/locked-6/major-6-hat-left.webp" | relURL }}" alt="Major Blowhorn, a teal rooster in a drill sergeant's campaign hat, pointing and shouting into his bullhorn" width="657" height="560">
-            </figure>
-            <div class="major-copy">
-              {{- $major := hugo.Data.integrations.major -}}
-              {{- if not $major }}{{ errorf "signal home: set integrations.major" }}{{ end -}}
-              {{- $named := slice -}}
-              {{- range (partialCached "registry.html" . "registry").platforms }}
-                {{- if and (eq .status "supported") (lt (len $named) 3) }}
-                  {{- $named = $named | append .name }}
-                {{- end }}
-              {{- end -}}
-              {{ partial "bubble.html" (dict "text" $major.headline "class" "h3" "variant" "paper") }}
-              <p class="label">Major Blowhorn</p>
-              <p>{{ printf $major.supporting (delimit $named ", ") }} <a href="{{ (site.GetPage "/major").RelPermalink }}">Meet the Major</a></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {{- partial "social-proof.html" (dict "slot" "grid") }}
 
       <section id="trust" class="section" aria-labelledby="trust-title">
         <div class="wrap">
@@ -182,12 +144,10 @@
             </li>
           </ul>
           <p class="section-body"><a class="button button-secondary" href="{{ "trust-center/" | relURL }}">Visit the Trust Center</a></p>
+          {{ partial "home/tells.html" . }}
         </div>
       </section>
 
-      {{- partial "home/tells.html" . }}
-
-      {{ partial "home/ai-content.html" . }}
       <section id="pricing" class="section" aria-labelledby="pricing-title">
         <div class="wrap">
           <div class="pricing-signal card card-field">
@@ -210,8 +170,17 @@
 
       <section id="download" class="section cta-signal" aria-labelledby="download-title">
         <div class="wrap cta-inner">
-          {{- partial "social-proof.html" (dict "slot" "closing") }}
-          <img class="download-cta-icon" src="{{ "assets/brand/logo/blowhorn-app-icon.svg" | relURL }}" alt="" width="64" height="64" loading="lazy">
+          {{- /* The Major signs off: his line (data/integrations.json major)
+            echoes the first pain at the top of the page. */}}
+          {{- $major := hugo.Data.integrations.major }}
+          {{- if not $major }}{{ errorf "signal home: set integrations.major" }}{{ end }}
+          <div class="cta-major">
+            <span class="cta-major-art" aria-hidden="true"><img src="{{ "assets/brand/cast/major-6-hat-left-horn.webp" | relURL }}" alt="" width="960" height="540" loading="lazy"></span>
+            <div>
+              {{ partial "bubble.html" (dict "text" $major.headline "class" "h3" "variant" "paper" "tail" "left" "lead" "Major Blowhorn says: ") }}
+              <p class="label"><a href="{{ (site.GetPage "/major").RelPermalink }}">Major Blowhorn</a></p>
+            </div>
+          </div>
           <div class="section-head section-head-center">
             <p class="label">Download</p>
             <h2 id="download-title" class="display">Own your voice. Command your agents.</h2>

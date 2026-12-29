@@ -2,20 +2,24 @@
   headline names. Each row is one pain in the visitor's own words, beside
   what Blowhorn does about it and a link to the part of the site that proves
   it, so the sections below read as answers. Copy is data/pains.json
-  (schemas/pains.schema.json); each side's picture is home/pain-art.html.
+  (schemas/pains.schema.json). Each side carries the pain's graphic
+  (home/pain-graphic.html): one panel drawn twice, with what is marked
+  coral on the pain side marked teal on the relief side. Both stay in view.
   See docs/home-pains.md.
 
   Layout is decided by CSS, never by the script, like the platform deck:
   - As served (and with scripting off, or under prefers-reduced-motion), a
-    list of every pain: one card each, the pain and its picture beside the
-    relief and its picture. The side labels show once above the list on
+    list of every pain: one card each, the pain and its graphic beside the
+    relief and its graphic. The side labels show once above the list on
     wide screens and in every row on narrow ones.
   - With motion, assets/js/pains.js turns the list into a stage (data-live):
-    one pain at a time, its picture changing from the pain to the relief,
-    picked from a dock of tiles under it. It plays through the pains while
-    the stage is in view and stops for good on the first pick, until the
-    reader presses Play. The script only moves is-on and the dock's state;
-    every row stays in the page, and the rows it hides are inert. */ -}}
+    one pain at a time, in the same two-sided layout. The pain side shows
+    first, then the relief side arrives beside it and its marks turn teal
+    one by one. A dock of tiles under the stage picks the pain. It plays
+    through the pains while the stage is in view and stops for good on the
+    first pick, until the reader presses Play. The script only moves is-on
+    and the dock's state; every row stays in the page, and the rows it
+    hides are inert. */ -}}
 {{- $d := hugo.Data.pains -}}
 {{- if not $d }}{{ errorf "home/pains.html: data/pains.json is missing" }}{{ end -}}
 <section id="{{ $d.id }}" class="section" aria-labelledby="{{ $d.id }}-title">
@@ -38,7 +42,7 @@
         {{- end }}
         <li class="pain-row card {{ partial "card-variant.html" (dict "i" $i "grid" "stack" "n" $n) }}{{ if eq $i 0 }} is-on{{ end }}" id="pain-{{ $p.id }}" data-pain-row>
           <div class="pain-before">
-            {{ partial "home/pain-art.html" (dict "id" $p.id "side" "before") }}
+            {{ partial "home/pain-graphic.html" (dict "pain" $p "side" "before") }}
             <div class="pain-copy">
               <p class="label pain-side-label">{{ $d.before_label }}</p>
               <h3 class="h3">{{ $p.pain }}</h3>
@@ -46,7 +50,7 @@
             </div>
           </div>
           <div class="pain-after">
-            {{ partial "home/pain-art.html" (dict "id" $p.id "side" "after") }}
+            {{ partial "home/pain-graphic.html" (dict "pain" $p "side" "after") }}
             <div class="pain-copy">
               <p class="label pain-side-label">{{ $d.after_label }}</p>
               <p class="h3">{{ $p.relief }}</p>

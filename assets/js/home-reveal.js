@@ -6,8 +6,7 @@
 // with js.Build). Readers who ask for less motion, or without the script,
 // see every section as drawn. The hidden start is set here, never in CSS.
 // Nothing already on screen is hidden. A hash jump or focus inside a
-// hidden section shows it at once, with no animation. .iface-art is left
-// to ai-cards.js.
+// hidden section shows it at once, with no animation.
 import { animate } from 'motion/mini';
 import { inView, stagger } from 'motion';
 

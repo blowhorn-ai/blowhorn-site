@@ -32,7 +32,7 @@ Build a link with the partial; never hard-code a Tells URL in a template:
 | Placement | Where | Template |
 | --- | --- | --- |
 | `nav` | Resources menu entry (label) | `header.html` |
-| `home` | Band after Trust on the Signal home page (Sleeper Cell art) | `home/tells.html` |
+| `home` | Line that closes Trust on the Signal home page | `home/tells.html` |
 | `compare` | Callout before the FAQ on every `/compare/<slug>/` page, and the FAQ links that point at Tells | `tells-callout.html` in `versus.html` |
 | `ai`, `agents` | Callout after the first section of `/ai/` and `/agents/` | `tells-callout.html` in `ai.html`, `agents.html` |
 | `thanks` | Card after the install steps on `/download/thanks/` | `download-thanks.html` |
@@ -47,7 +47,7 @@ carry `docs-rail-card` plus `docs-rail-card-toc` or `-end`, and those rules in
 takes the same classes. Its link takes readers to the support page.
 
 The alternate home layout (`/home-reveille/`) does not render
-`signal.html` and carries no band. Prose links in the docs (synced from the
+`signal.html` and carries no Tells line. Prose links in the docs (synced from the
 product repository), the Field Manual, the Trust Center and the role and
 solution FAQs stay untagged on purpose; `check_tells.py` ignores links without
 UTM parameters.

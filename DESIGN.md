@@ -352,9 +352,19 @@ The miniature product UI in the Product menu and the homepage "Ways in" section 
 - Platform marks are the app's monoline marks (`interface-art-mark.html`), not filled brand logos. App labels say "activity", never "post".
 - The menu's narrow rows draw the art at 92px; a container query in the same CSS keeps each piece legible there. Check both widths, light and dark.
 
+## Home page length
+
+The Signal home page answers one visitor's questions in order: is this my problem, does it work for people like me, what does it do, can I trust it, what does it cost, how do I get it. Ten sections follow the hero. Keep it there:
+
+- A new topic goes into a section that already answers its question, or onto its own page with a link from one. It does not get a new home section.
+- Four customer quotes, chosen because they speak to the pains above them. The rest rotate on the role and solution pages.
+- The Solutions menu lists use cases and solutions, so the home page does not.
+- One thing is said once: AI agents are covered by "Ways in" and `/ai/`, distributed teams by the close of "How it works" and `/solutions/distributed-teams/`, risk by Trust.
+- A section that leaves keeps its old anchor working through `anchor_redirects` in `content/en/_index.md`.
+
 ## Scroll reveals
 
-On the Signal home page, each `section.section` below the hero settles in once as it scrolls into view. `assets/js/home-reveal.js` (Motion, bundled the same way as `assets/js/ai-cards.js`) fades the eyebrow, the headline and the lede in a short stagger, about 0.08s apart, then the body a beat later. Each piece moves from opacity 0 and a 20px rise to rest in about 0.65s, ease `0.2, 0.7, 0.2, 1`. Transform and opacity only. The script does not animate `.iface-art`; `ai-cards.js` owns that.
+On the Signal home page, each `section.section` below the hero settles in once as it scrolls into view. `assets/js/home-reveal.js` (Motion, bundled with `js.Build` in `layouts/home.html`) fades the eyebrow, the headline and the lede in a short stagger, about 0.08s apart, then the body a beat later. Each piece moves from opacity 0 and a 20px rise to rest in about 0.65s, ease `0.2, 0.7, 0.2, 1`. Transform and opacity only.
 
 Pricing, compare, versus and solutions sections settle the same way through `assets/js/section-reveal.js`, a plain script (IntersectionObserver and the Web Animations API, no Motion bundle on marketing pages) loaded only where the page's `main` carries `data-reveal`. The section head staggers, then the body a beat later, on the same timing.
 
@@ -387,7 +397,7 @@ Paper, mint and command keep their colors in dark mode so a voice looks the same
 - Do pick the variant by who is talking, and use the same variant for the same voice on every page.
 - Do keep command to one per section.
 - Don't mix variants within one list, put links or buttons inside a bubble, or use teal (#00B39F) as a fill under white text (2.6:1).
-- Current assignments: Major's intros and asides (/major/ hero, the home Major card, /brand/, the 404) are `paper`; the home "Fall in, profiles" rally and the army demo's yells are `command`; the agent pages' Try saying prompts are `mint`; the /major/ Greatest hits list is neutral.
+- Current assignments: Major's intros and asides (/major/ hero, the home sign-off above Download, /brand/, the 404) are `paper`; the home "Fall in, profiles" rally and the army demo's yells are `command`; the agent pages' Try saying prompts are `mint`; the /major/ Greatest hits list is neutral.
 - The storybook variant is retired: its only page, the /home-alt/ preview, was deleted with the flat storybook art.
 
 

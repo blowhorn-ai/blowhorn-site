@@ -8,36 +8,43 @@ before any feature. The sections below it then read as answers.
   [`schemas/pains.schema.json`](../schemas/pains.schema.json) by `make check-schemas`.
 - Layout: [`layouts/_partials/home/pains.html`](../layouts/_partials/home/pains.html),
   called from `layouts/_partials/home/signal.html`.
-- Pictures: [`layouts/_partials/home/pain-art.html`](../layouts/_partials/home/pain-art.html)
-  draws each pain's dock icon and both of its pictures, by the pain's `id`.
+- Graphic: [`layouts/_partials/home/pain-graphic.html`](../layouts/_partials/home/pain-graphic.html)
+  draws a pain's `rows` as one panel, once per side. The dock icons are
+  [`pain-art.html`](../layouts/_partials/home/pain-art.html), by the pain's `id`.
 - Script: [`assets/js/pains.js`](../assets/js/pains.js), in the home page bundle
   (`make test-pains`).
-- Styles: "Sound familiar?", "Pain art" and the stage in `assets/css/home-signal.css`.
+- Styles: "Sound familiar?", "Pain graphic" and the stage in `assets/css/home-signal.css`.
 
 ## The stage
 
-With motion allowed, the script turns the list into a stage: one pain at a time, a
-floating picture of the pain that changes into a picture of the relief as the relief's
-words arrive, over a soft glow that turns from warm to teal. A dock of tiles under the
-stage picks the pain. It plays through the pains while the stage is in view and nobody
-is pointing at it or focused in it, and the first pick stops it for good, until the
-reader presses Play motion.
+With motion allowed, the script turns the list into a stage: one pain at a time, the
+pain and its graphic on the left, the relief and the same graphic on the right. The
+pain side shows first; then the relief side arrives beside it and its marks turn teal
+one by one. Both sides stay in view. A dock of tiles under the stage picks the pain. It
+plays through the pains while the stage is in view and nobody is pointing at it or
+focused in it, and the first pick stops it for good, until the reader presses Play
+motion.
 
 As served, with scripting off, or under `prefers-reduced-motion`, the section is a list
-of every pain, each with both pictures and both texts, and no dock. Layout is decided by
+of every pain, each with both graphics and both texts, and no dock. Layout is decided by
 CSS: the script only sets `data-live` on the stage, `is-on` on the pain shown and
 `inert` on the rest, so every row stays in the page. Every row shares one grid cell, so
 the stage is as tall as its tallest pain and nothing below it moves.
 
-## A picture
+## The graphic
 
-- The pain side is a tired, generic tool: muted ink, coral where it hurts. Never a real
-  competitor's interface or name.
-- The relief side is the shared interface art (`interface-art.html`) wherever Blowhorn
-  has a real surface for it, never a second drawing of that surface. Anything else is
-  marked as an example ("Example data").
-- Pictures are decorative (`aria-hidden`): the row's text says everything they show.
-- A new pain needs its three drawings in `pain-art.html`; the build fails without them.
+Each pain has one graphic, drawn twice: a small panel with a `caption` and three `rows`.
+The two sides share the caption and every row's `label`; only the value and its mark
+change, from `before` (coral, a cross) to `after` (teal, a check). A reader who sees
+only the graphic sees what was wrong and that the same thing is now right.
+
+- Keep the two sides the same picture. Never give one side a row, a caption or a drawing
+  the other lacks.
+- `before` is the visitor's day or a generic tool, never a real competitor's name.
+- `after` states only what the row's `how` or a public page already says.
+- Color is paired with shape (cross, check), and the graphic is decorative
+  (`aria-hidden`): the row's text says everything it shows.
+- A new pain also needs a dock icon in `pain-art.html`; the build fails without it.
 
 ## A row
 
@@ -49,6 +56,7 @@ Each row is one pain and its relief, side by side (stacked on narrow screens):
 | `feels` | The pain in the visitor's own words, second person. A scene, not a claim about a competitor. |
 | `relief` | What changes, in a few words. |
 | `how` | What Blowhorn does about it. |
+| `caption`, `rows` | The pain's graphic: see [The graphic](#the-graphic). |
 | `link` | Where the proof is: an on-page anchor (`#trust`) or a site path. A path that is not a page fails the build. |
 
 `before_label` and `after_label` name the two sides. They show once above the list from

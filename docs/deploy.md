@@ -965,3 +965,21 @@ policy, the login methods and the Worker's allow list together. Extra people
 change through the `INTERNAL_ACCESS_EXTRA_EMAILS` secret, not the repository.
 Do not edit the policy or login methods in the Cloudflare dashboard: the next
 deploy resets them, and a mismatch fails verification.
+
+## Home page search identity
+
+Searches for "Blowhorn" and "blowhorn ai" must resolve to blowhorn.ai, so the home page tells
+search engines what it is (issue #1433):
+
+- The `<title>` and `og:title` read "Blowhorn: social media console, not a bot": the brand
+  first, then the category keywords. The title lives in `content/en/_index.md` and
+  `params.og.home_title` in `hugo.toml`; change both together.
+- `layouts/_partials/home-head.html` emits one JSON-LD `@graph` with an Organization (name,
+  url, logo, `sameAs`) and a WebSite whose publisher is that Organization. `sameAs` is built
+  from `data/social_links.json`, the same list the footer renders, so adding a profile there
+  updates both. Do not add a profile to the footer that Blowhorn does not own.
+- `make check-home-seo` (in `site-check`) fails the build when the title loses the category or
+  the graph drifts from `data/social_links.json`.
+
+After a deploy, request indexing for `https://blowhorn.ai/` in Google Search Console and Bing
+Webmaster Tools; ranking itself is not something this repo can assert.

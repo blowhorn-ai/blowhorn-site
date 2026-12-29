@@ -1283,19 +1283,6 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
    is the full-bleed art, so the cue chip overlays the art's corner
    instead of the generic first-child padding making room beside it. */
 .signal-roles a.card-link > .role-art { padding-right: 0; }
-.usecases { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-8); }
-.usecases .label { margin: 0 var(--space-2) 0 0; }
-.usecases + .usecases { margin-top: var(--space-3); }
-.usecases a {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  padding: 8px 16px;
-  color: var(--ink-wordmark);
-  font-weight: 500;
-  font-size: 14px;
-}
-.usecases a:hover { border-color: var(--teal); color: var(--link); }
-
 .pricing-signal { display: grid; gap: var(--space-8); padding: var(--space-12); }
 @media (min-width: 900px) {
   .pricing-signal { grid-template-columns: 1.2fr 1fr auto; align-items: center; }
@@ -1315,6 +1302,17 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 
 .cta-signal { text-align: center; padding-bottom: var(--space-16); }
 .cta-inner { display: flex; flex-direction: column; align-items: center; }
+/* The Major's sign-off: his portrait beside his bubble, the same round
+   crop of the cast art as .major-hero-quote on /major/ (keep in sync). */
+.cta-major { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8); }
+.cta-major-art {
+  flex: none; position: relative; overflow: hidden;
+  width: 72px; height: 72px; border-radius: var(--radius-pill); background: var(--cream);
+}
+.cta-major-art img { position: absolute; top: 2%; left: -150%; width: 400%; max-width: none; height: auto; }
+.cta-major .bubble { margin: 0; }
+.cta-major .label { margin: var(--space-2) 0 0; }
+.trust-tells { margin-top: var(--space-6); }
 .cta-signal .section-head { margin-inline: auto; }
 .cta-signal .section-head .label { margin-inline: auto; }
 
@@ -1573,134 +1571,18 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 @keyframes posture-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @media (max-width: 599px) { .posture { padding: var(--space-6) var(--space-4); } }
 
-/* Distributed teams (#teams): the activity card sits beside the intro on
-   wide screens (intro two thirds, card one third of the wrap) and under the
-   intro on phones. It is not wrapped in another card, so its hairline does
-   not stack on a second border. Grid gap is the only space between the
-   head, the card, the points and the CTA. */
-.home-signal #teams .teams-layout {
-  display: grid;
-  gap: var(--space-8);
-}
-.home-signal #teams .activity-feed-slot { min-width: 0; }
-.home-signal #teams .activity-feed { margin-top: 0; width: 100%; }
-.home-signal #teams .teams-layout > .section-body { margin-top: 0; }
+/* Distributed teams (#teams), inside #how: the activity card sits beside the
+   copy on wide screens (copy two thirds, card one third) and under it on
+   phones. The card is not wrapped in another one, so its hairline does not
+   stack on a second border. */
+.home-signal .teams-layout { display: grid; gap: var(--space-8); }
+.home-signal .teams-copy > * + * { margin-top: var(--space-4); }
+.home-signal .teams-layout .activity-feed { margin-top: 0; width: 100%; }
 @media (min-width: 960px) {
-  .home-signal #teams .teams-layout {
+  .home-signal .teams-layout {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: var(--space-12);
-    row-gap: var(--space-8);
-    align-items: start;
+    column-gap: var(--space-12); align-items: center;
   }
-  .home-signal #teams .section-head { grid-column: 1; grid-row: 1; }
-  .home-signal #teams .activity-feed-slot {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .home-signal #teams .teams-layout > .grid,
-  .home-signal #teams .teams-layout > .section-body {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Risk Profile section (#risk-profile): centered container, preset slider card,
-   and FAQ accordion styled with Signal homepage tokens. */
-.risk-profile-section {
-  padding: var(--space-16) 0;
-  border-top: var(--stroke-hairline) solid var(--line);
-}
-.risk-profile-section .container {
-  width: min(100% - 2 * var(--space-6), 52rem);
-  margin-inline: auto;
-  display: grid;
-  gap: var(--space-6);
-}
-.risk-profile-section h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
-  line-height: 1.2;
-  color: var(--ink-wordmark);
-}
-.risk-profile-lead {
-  margin: calc(-1 * var(--space-3)) 0 0;
-  color: var(--ink-muted);
-  max-width: 58ch;
-  line-height: 1.55;
-}
-.risk-profile-slider-wrap {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-}
-.risk-profile-label {
-  font: 500 0.95rem/1.4 var(--font-sans);
-  color: var(--ink-muted);
-}
-.risk-profile-label strong {
-  color: var(--teal-bright);
-  font-weight: 700;
-}
-#risk-profile-range {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--teal);
-  cursor: pointer;
-}
-#risk-profile-range:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
-  border-radius: var(--radius-pill);
-}
-.risk-profile-ticks {
-  display: flex;
-  justify-content: space-between;
-  font: 500 0.85rem/1.3 var(--font-mono);
-  color: var(--ink-muted);
-}
-.risk-profile-summary {
-  margin: 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-  color: var(--ink);
-  line-height: 1.55;
-}
-.risk-profile-faq {
-  display: grid;
-  gap: var(--space-3);
-}
-.risk-profile-faq h3 {
-  margin: 0 0 var(--space-1);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--ink-wordmark);
-}
-.risk-profile-faq details {
-  padding: var(--space-4) var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-}
-.risk-profile-faq summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--ink-wordmark);
-}
-.risk-profile-faq details p {
-  margin: var(--space-3) 0 0;
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-.risk-profile-faq details code {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  padding: 0.1em 0.4em;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--teal-bright);
 }
 
 .posture-preview:not([hidden]) {
@@ -1786,27 +1668,40 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 @keyframes posture-readout-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* "Sound familiar?" (layouts/_partials/home/pains.html, data/pains.json).
-   As served: a list, one card per pain, the pain and its picture beside
-   the relief and its picture on a tinted panel. Sides stack on narrow
-   screens and each carries its label; from 900px they sit side by side
-   under one pair of column labels, and the per-row labels stay for screen
-   readers only. The marks pair color with shape: a coral ring for the
-   pain, a filled teal dot for the relief.
+   As served: a list, one card per pain. Each side carries the pain's
+   graphic over its words: the pain on the card's own ground, the relief on
+   a tinted panel. Sides stack on narrow screens and each carries its
+   label; from 900px they sit side by side under one pair of column
+   labels, and the per-row labels stay for screen readers only. Marks pair
+   color with shape: a coral ring or cross for the pain, a teal dot or
+   check for the relief.
    With motion, assets/js/pains.js sets data-live and the list becomes a
    stage: every row shares one grid cell, so the stage is as tall as its
    tallest pain and nothing moves when the pain changes. The row shown
-   (is-on) plays once: the pain's picture, then the relief's in its place
-   as the relief's words arrive. A dock of tiles under the stage picks the
-   pain. Opacity, transform and filter only. */
-.pain-stage { --pain-warn: var(--coral-shade); --pain-beat: 2s; --pain-dwell: 7s; }
+   (is-on) plays once: the pain side, then the relief side beside it, its
+   marks turning teal one by one. Both sides stay. A dock of tiles under
+   the stage picks the pain. Opacity and transform only. */
+.pain-stage {
+  --pain-warn: var(--coral-shade); --pain-good: var(--teal-deep);
+  --pain-mark-ink: var(--white);
+  --pain-beat: 1.1s; --pain-dwell: 7s;
+}
 @media (prefers-color-scheme: dark) {
-  .pain-stage { --pain-warn: color-mix(in srgb, var(--coral) 72%, var(--white)); }
+  .pain-stage {
+    --pain-warn: color-mix(in srgb, var(--coral) 72%, var(--white));
+    --pain-good: var(--teal-bright);
+    --pain-mark-ink: var(--near-black);
+  }
 }
 .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--stack-gap); }
 .pain-columns { display: none; }
 .pain-row.card { display: grid; gap: var(--space-6); padding: var(--space-6); }
 .pain-row.card > * + * { margin-top: 0; }
-.pain-before, .pain-after { min-width: 0; display: grid; gap: var(--space-6); align-content: start; }
+.pain-before, .pain-after {
+  min-width: 0; display: grid; gap: var(--space-6); align-content: start;
+  padding: var(--space-6); border-radius: var(--radius-md);
+}
+.pain-after { background: var(--surface-tint); }
 .pain-copy > * + * { margin-top: var(--space-2); }
 .pain-row.card .h3 { margin-top: var(--space-2); display: flex; align-items: baseline; gap: var(--space-3); }
 .pain-row.card .h3::before {
@@ -1816,61 +1711,56 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 }
 .pain-row.card .pain-after .h3::before { border-color: var(--teal); background: var(--teal); }
 .pain-row.card p:not(.h3):not(.label) { max-width: var(--text-measure); }
-.pain-after {
-  padding: var(--space-6);
-  border-radius: var(--radius-md);
-  background: var(--surface-tint);
-}
 .pain-after p:not(.h3):not(.label) { color: var(--ink); }
+@media (max-width: 899px) {
+  .pain-before { padding: 0 0 var(--space-2); }
+}
 @media (min-width: 900px) {
-  .pain-columns, .pain-row.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--grid-gap); }
-  .pain-columns { margin: 0 0 var(--space-4); padding: 0 var(--space-6); }
-  .pain-columns .label + .label { padding-left: var(--space-6); }
+  .pain-columns, .pain-row.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+  .pain-columns { margin: 0 0 var(--space-4); padding: 0 var(--space-12); }
+  .pain-columns .label + .label { padding-left: var(--space-2); }
   .pain-row.card { align-items: stretch; }
-  .pain-before { padding: var(--space-6) 0; }
-  .pain-stage:not([data-live]) .pain-side-label {
+  .pain-row .pain-side-label {
     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-  .pain-stage:not([data-live]) .pain-side-label + .h3 { margin-top: 0; }
+  .pain-row.card .pain-side-label + .h3 { margin-top: 0; }
 }
 
-/* Pain art (layouts/_partials/home/pain-art.html): the same hairline
-   panels and micro-type as the interface art. The pain side is a tired
-   generic tool, in muted ink with coral where it hurts. */
-.pain-art { display: block; position: relative; width: min(100%, 264px); }
-.pain-art > * { display: block; }
-.pa-body { display: grid; gap: 6px; padding: 10px; }
-.pa-cap, .pa-note { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.06em; color: var(--ink-muted); white-space: nowrap; }
-.pa-cap { text-transform: uppercase; font-weight: 700; }
-.pa-box { display: grid; gap: 4px; padding: 7px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-raised); }
-.pa-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pa-btn { padding: 2px 8px; border-radius: var(--radius-sm); background: var(--ink-muted); color: var(--surface); font: 600 8px var(--font-sans); white-space: nowrap; }
-.pa-tabs { display: flex; gap: 2px; padding: 5px 6px 0; background: var(--surface-raised); border-bottom: 1px solid var(--line); }
-.pa-tabs i { flex: 1; height: 10px; border-radius: 4px 4px 0 0; background: var(--line); }
-.pa-tabs i.on { background: var(--glass-fill-solid); box-shadow: inset 0 1px 0 var(--pain-warn); }
-.pa-who { display: flex; align-items: center; gap: 6px; }
-.pa-who .ia-line { flex: 1; }
-.pa-face { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--line-strong); opacity: 0.6; font-style: normal; }
-.pa-stat { font-size: 8px; color: var(--ink-muted); white-space: nowrap; }
-.pa-stat b { color: var(--pain-warn); }
-.pa-field { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 6px; }
-.pa-field em { font: 500 7px var(--font-mono); font-style: normal; color: var(--ink-muted); white-space: nowrap; }
-.pa-field i { padding: 1px 6px; border: 1px solid var(--pain-warn); border-radius: var(--radius-sm); color: var(--pain-warn); font-style: normal; font-size: 7px; letter-spacing: 1px; overflow: hidden; white-space: nowrap; }
-.pa-alert { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 9px; color: var(--pain-warn); }
-.pa-alert i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
-.pa-pill { padding: 2px 8px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--pain-warn); font: 700 7px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
-.pa-line { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-.pa-line em { font-style: normal; font-size: 8px; color: var(--ink-muted); }
-.pa-line b { font-size: 11px; color: var(--ink); }
-.pa-line:first-of-type b { color: var(--pain-warn); }
-.pa-wave-row { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 8px; color: var(--ink-muted); }
-.pa-wave-row b { color: var(--ink); }
-.pa-wave-row time { font: 500 7px var(--font-mono); }
-.pa-wave .pa-face { display: inline-grid; place-items: center; opacity: 1; background: var(--surface-tint); color: var(--ink); font: 600 6px var(--font-sans); }
-.pa-ticket { background: var(--surface-tint); }
-.pa-ticket .pa-body { justify-items: center; padding: 18px 10px; }
-.pa-free { font: 800 34px/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink-wordmark); }
+/* Pain graphic (layouts/_partials/home/pain-graphic.html): one small panel
+   drawn on both sides with the same caption and row labels. Only each
+   row's value and mark differ: coral with a cross on the pain side, teal
+   with a check on the relief side. */
+.pain-art { display: block; position: relative; }
+.pain-panel {
+  display: grid; gap: var(--space-1);
+  padding: var(--space-4); border-radius: var(--radius-md);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--glass-shadow);
+}
+.pain-panel-cap {
+  padding-bottom: var(--space-2);
+  font: 500 11px/16px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.pain-panel-row {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-2) 0; border-top: 1px solid var(--line);
+  font-size: 14px; line-height: 20px;
+}
+.pain-panel-label { color: var(--ink-muted); }
+.pain-panel-value {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-weight: 600; text-align: right;
+}
+.pain-mark { flex: none; }
+.pain-art-before .pain-panel-value { color: var(--pain-warn); }
+.pain-art-before .pain-mark { color: var(--coral); }
+.pain-art-after .pain-panel-value { color: var(--ink); }
+.pain-art-after .pain-mark { color: var(--teal); }
+@media (prefers-color-scheme: light) {
+  .pain-art-before .pain-mark { color: var(--coral-shade); }
+  .pain-art-after .pain-mark { color: var(--teal-deep); }
+}
 
 /* The dock: one tile per pain, under the stage. */
 .pain-dock { display: flex; align-items: center; justify-content: center; gap: var(--space-2); position: relative; z-index: 1; margin-top: calc(-1 * var(--space-6)); }
@@ -1903,58 +1793,52 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 .pain-stage[data-live] .pain-columns { display: none; }
 .pain-stage[data-live] .pain-row.card {
   grid-area: 1 / 1; visibility: hidden; opacity: 0;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "art" "before" "after";
-  gap: var(--space-6); padding: var(--space-6) var(--space-6) var(--space-12);
-  align-content: start;
+  padding-bottom: var(--space-12); align-content: start;
+  isolation: isolate; overflow: clip;
 }
 .pain-stage[data-live] .pain-row.card.is-on { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
-.pain-stage[data-live] .pain-before,
-.pain-stage[data-live] .pain-after { display: contents; }
-.pain-stage[data-live] .pain-before .pain-copy { grid-area: before; }
-.pain-stage[data-live] .pain-after .pain-copy {
-  grid-area: after; padding: var(--space-6);
-  border-radius: var(--radius-md); background: var(--surface-tint);
+.pain-stage[data-live] .pain-row .pain-side-label {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
 }
-.pain-stage[data-live] .pain-art { grid-area: art; place-self: center; margin: var(--space-8) 0; }
+.pain-stage[data-live] .pain-row.card .pain-side-label + .h3 { margin-top: var(--space-2); }
+/* A soft glow behind each graphic: warm for the pain, teal for the relief. */
 .pain-stage[data-live] .pain-art::before {
-  content: ""; position: absolute; z-index: -1; inset: -45% -30%;
+  content: ""; position: absolute; z-index: -1; inset: -30% -12%;
   border-radius: 50%; filter: blur(28px);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--pain-glow) 55%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pain-glow) 45%, transparent), transparent);
 }
-.pain-stage[data-live] .pain-row.card { isolation: isolate; overflow: clip; }
 .pain-stage[data-live] .pain-art-before { --pain-glow: color-mix(in srgb, var(--coral) 55%, var(--yellow)); }
 .pain-stage[data-live] .pain-art-after { --pain-glow: var(--teal-bright); }
-.pain-stage[data-live] .pain-art > * { box-shadow: var(--glass-shadow-lift); border-radius: var(--radius-md); }
-.pain-stage[data-live] .is-on .pain-art-before { animation: pain-leave 0.7s var(--pain-beat) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.pain-stage[data-live] .is-on .pain-art-after { animation: pain-arrive 0.8s calc(var(--pain-beat) + 0.3s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.pain-stage[data-live] .is-on .pain-after .pain-copy { animation: pain-settle 0.6s calc(var(--pain-beat) + 0.3s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.pain-stage[data-live] .is-on .pa-wave-row { animation: pain-settle 0.45s calc(var(--pain-beat) + 0.5s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.pain-stage[data-live] .is-on .pa-wave-row:nth-child(2) { animation-delay: calc(var(--pain-beat) + 0.75s); }
-.pain-stage[data-live] .is-on .pa-wave-row:nth-child(3) { animation-delay: calc(var(--pain-beat) + 1s); }
-.pain-stage[data-live] .is-on .pa-wave-row:nth-child(4) { animation-delay: calc(var(--pain-beat) + 1.25s); }
+.pain-stage[data-live] .is-on .pain-before { animation: pain-settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.pain-stage[data-live] .is-on .pain-after { animation: pain-arrive 0.7s var(--pain-beat) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.pain-stage[data-live] .is-on .pain-art-after .pain-mark { animation: pain-pop 0.45s calc(var(--pain-beat) + 0.6s) cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.pain-stage[data-live] .is-on .pain-art-after .pain-panel-row:nth-child(3) .pain-mark { animation-delay: calc(var(--pain-beat) + 0.85s); }
+.pain-stage[data-live] .is-on .pain-art-after .pain-panel-row:nth-child(4) .pain-mark { animation-delay: calc(var(--pain-beat) + 1.1s); }
 @media (min-width: 900px) {
-  .pain-stage[data-live] .pain-row.card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "before art" "after art";
-    grid-template-rows: auto 1fr;
-    gap: var(--space-6) var(--grid-gap); padding: var(--card-pad);
+  .pain-stage[data-live] .pain-row.card { padding: var(--space-6) var(--space-6) var(--space-12); }
+  /* The arrow between the two sides: the same picture, changed. */
+  .pain-stage[data-live] .pain-after { position: relative; }
+  .pain-stage[data-live] .pain-after::before {
+    content: "\2192"; position: absolute; z-index: 2;
+    left: calc(-1 * var(--space-2) - var(--space-4)); top: var(--space-12);
+    display: grid; place-items: center; width: var(--space-8); height: var(--space-8);
+    border-radius: 50%; background: var(--surface); color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line), var(--glass-shadow);
+    font: 600 16px/1 var(--font-sans);
   }
-  .pain-stage[data-live] .pain-before .pain-copy { padding: var(--space-4) var(--space-6) 0; }
-  .pain-stage[data-live] .pain-after .pain-copy { align-self: start; }
-  .pain-stage[data-live] .pain-art { margin: 0; scale: 1.35; }
-  .pain-dock { width: 50%; margin-left: 50%; }
-}
-@keyframes pain-leave {
-  from { opacity: 1; transform: none; filter: none; }
-  to { opacity: 0; transform: translateY(-12px) scale(0.94); filter: blur(6px); }
+  .pain-dock { width: auto; margin-left: 0; }
 }
 @keyframes pain-arrive {
-  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  from { opacity: 0; transform: translateX(-16px) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pain-settle {
   from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pain-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; transform: scale(1.25); }
   to { opacity: 1; transform: none; }
 }
 @keyframes pain-progress {
@@ -1964,8 +1848,8 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
 
 /* Issue #1249: Max Potential First Input Delay. The longest main-thread task
    on the home page is a Layout and Style pass with no script in it, because
-   every section is laid out on first paint. Sections from the proof
-   interlude down start below the first screen, so the browser skips their
+   every section is laid out on first paint. Sections from
+   #users down start below the first screen, so the browser skips their
    rendering until they near the viewport (content-visibility: auto). The
    hero, #pains and #platforms stay out: they are on or next to the first
    screen at load. The
@@ -1977,49 +1861,31 @@ html[data-theme="signal"] #platforms .logo-tile img[src*="github-invertocat-blac
   content-visibility: auto;
   contain-intrinsic-block-size: auto var(--cv-h, 800px);
 }
-.home-signal > .proof-interlude { --cv-h: 272px; }
-.home-signal > #how { --cv-h: 800px; }
-.home-signal > #teams { --cv-h: 657px; }
-.home-signal > #ways-in { --cv-h: 982px; }
-.home-signal > #agents { --cv-h: 1466px; }
+.home-signal > #how { --cv-h: 1154px; }
+.home-signal > #ways-in { --cv-h: 1086px; }
 .home-signal > #sound-wave { --cv-h: 384px; }
-.home-signal > #roles { --cv-h: 1564px; }
-.home-signal > [aria-label="Major Blowhorn"] { --cv-h: 366px; }
-.home-signal > #users { --cv-h: 1668px; }
-.home-signal > #trust { --cv-h: 1673px; }
-.home-signal > #tells { --cv-h: 478px; }
-.home-signal > #ai-content { --cv-h: 604px; }
-.home-signal > #pricing { --cv-h: 506px; }
-.home-signal > #download { --cv-h: 734px; }
+.home-signal > #roles { --cv-h: 1382px; }
+.home-signal > #users { --cv-h: 854px; }
+.home-signal > #trust { --cv-h: 1496px; }
+.home-signal > #pricing { --cv-h: 598px; }
+.home-signal > #download { --cv-h: 502px; }
 @media (max-width: 1023px) {
-  .home-signal > .proof-interlude { --cv-h: 203px; }
-  .home-signal > #how { --cv-h: 1272px; }
-  .home-signal > #teams { --cv-h: 873px; }
-  .home-signal > #ways-in { --cv-h: 1294px; }
-  .home-signal > #agents { --cv-h: 1719px; }
+  .home-signal > #how { --cv-h: 1788px; }
+  .home-signal > #ways-in { --cv-h: 1382px; }
   .home-signal > #sound-wave { --cv-h: 654px; }
-  .home-signal > #roles { --cv-h: 1924px; }
-  .home-signal > [aria-label="Major Blowhorn"] { --cv-h: 329px; }
-  .home-signal > #users { --cv-h: 2144px; }
-  .home-signal > #trust { --cv-h: 1897px; }
-  .home-signal > #tells { --cv-h: 802px; }
-  .home-signal > #ai-content { --cv-h: 551px; }
-  .home-signal > #pricing { --cv-h: 688px; }
-  .home-signal > #download { --cv-h: 777px; }
+  .home-signal > #roles { --cv-h: 1688px; }
+  .home-signal > #users { --cv-h: 1118px; }
+  .home-signal > #trust { --cv-h: 1720px; }
+  .home-signal > #pricing { --cv-h: 758px; }
+  .home-signal > #download { --cv-h: 460px; }
 }
 @media (max-width: 767px) {
-  .home-signal > .proof-interlude { --cv-h: 373px; }
-  .home-signal > #how { --cv-h: 1302px; }
-  .home-signal > #teams { --cv-h: 871px; }
-  .home-signal > #ways-in { --cv-h: 2394px; }
-  .home-signal > #agents { --cv-h: 2974px; }
+  .home-signal > #how { --cv-h: 1929px; }
+  .home-signal > #ways-in { --cv-h: 2482px; }
   .home-signal > #sound-wave { --cv-h: 784px; }
-  .home-signal > #roles { --cv-h: 3261px; }
-  .home-signal > [aria-label="Major Blowhorn"] { --cv-h: 616px; }
-  .home-signal > #users { --cv-h: 3574px; }
-  .home-signal > #trust { --cv-h: 2621px; }
-  .home-signal > #tells { --cv-h: 727px; }
-  .home-signal > #ai-content { --cv-h: 860px; }
-  .home-signal > #pricing { --cv-h: 962px; }
-  .home-signal > #download { --cv-h: 1088px; }
+  .home-signal > #roles { --cv-h: 2809px; }
+  .home-signal > #users { --cv-h: 1492px; }
+  .home-signal > #trust { --cv-h: 2253px; }
+  .home-signal > #pricing { --cv-h: 1052px; }
+  .home-signal > #download { --cv-h: 488px; }
 }
