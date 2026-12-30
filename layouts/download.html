@@ -68,14 +68,14 @@
     {{- $windowsRelease := printf "%s/releases/tag/v%s" $repo $windowsVersion }}
     {{- $windowsGuide := "docs/how-to/set-up/install-on-windows-preview/" | relURL }}
     {{- $windowsMinimum := "64-bit Windows 10 or 11" }}
-    {{- $softwareOS := slice "macOS 13 or newer" }}
-    {{- $softwareDownloads := slice $dmg }}
+    {{- /* One entry per system: the Windows installer can be an older version than the Mac app. */ -}}
+    {{- $app := dict "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "url" .Permalink "publisher" (dict "@type" "Organization" "name" "Layer5, Inc.") }}
+    {{- $software := slice (merge $app (dict "operatingSystem" "macOS 13 or newer" "downloadUrl" $dmg "softwareVersion" $version)) }}
     {{- with $windows }}
-      {{- $softwareOS = $softwareOS | append $windowsMinimum }}
-      {{- $softwareDownloads = $softwareDownloads | append (printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $windowsVersion $windowsVersion) }}
+      {{- $exe := printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $windowsVersion $windowsVersion }}
+      {{- $software = $software | append (merge $app (dict "operatingSystem" $windowsMinimum "downloadUrl" $exe "softwareVersion" $windowsVersion)) }}
     {{- end }}
-    {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "downloadUrl" $softwareDownloads "softwareVersion" $version "url" .Permalink "publisher" (dict "@type" "Organization" "name" "Layer5, Inc.") }}
-    <script type="application/ld+json">{{ $software | jsonify | safeJS }}</script>
+    <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $software | jsonify | safeJS }}</script>
     {{- $extension := "https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf" }}
     {{- $axiDocs := "docs/reference/cli/blowhorn-axi/" | relURL }}
     <main id="main" class="page download-page">

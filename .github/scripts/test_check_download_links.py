@@ -11,6 +11,9 @@ PINNED = "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v1.27.3
 INSTALLER = "https://github.com/blowhorn-ai/blowhorn-site/releases/download/v1.27.3/Blowhorn-1.27.3-x64-setup.exe"
 WITH_WINDOWS = {"version": "1.27.3", "windows": {"sha256": "a" * 64, "size": 145991768}}
 MAC_ONLY = {"version": "1.27.3"}
+# The pinned release has no installer yet, so the page keeps the older one.
+WITH_OLDER_WINDOWS = {"version": "1.27.3", "windows": {"version": "1.27.2", "sha256": "a" * 64, "size": 145991768}}
+OLDER_INSTALLER = INSTALLER.replace("1.27.3", "1.27.2")
 
 
 class CheckDownloadLinksTest(unittest.TestCase):
@@ -59,6 +62,14 @@ class CheckDownloadLinksTest(unittest.TestCase):
     def test_an_installer_on_another_version_fails(self):
         other = INSTALLER.replace("1.27.3", "1.27.2")
         self.assertEqual(self.run_on({"download/index.html": f'<a href="{other}">Download</a>'}, WITH_WINDOWS), 1)
+
+    def test_the_older_installer_named_by_windows_version_and_its_sha256_pass(self):
+        page = f'<a href="{OLDER_INSTALLER}">Download</a> <a href="{OLDER_INSTALLER}.sha256">SHA-256</a>'
+        self.assertEqual(self.run_on({"download/index.html": page}, WITH_OLDER_WINDOWS), 0)
+
+    def test_the_pinned_version_installer_fails_when_windows_version_is_older(self):
+        for url in (INSTALLER, f"{INSTALLER}.sha256"):
+            self.assertEqual(self.run_on({"download/index.html": f'<a href="{url}">Download</a>'}, WITH_OLDER_WINDOWS), 1, url)
 
     def test_an_installer_on_a_windows_pre_release_tag_fails(self):
         tagged = INSTALLER.replace("/v1.27.3/", "/windows-v1.27.3/")

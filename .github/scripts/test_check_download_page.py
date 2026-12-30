@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """check_download_page.py accepts the page in both Windows states and rejects a broken one."""
 
+import contextlib
+import io
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import check_download_page as check
 
 VERSION = "3.0.4"
+OLDER = "3.0.3"
 EXE = check.installer_url(VERSION)
 RELEASE_NOTES = f"https://github.com/{check.REPO}/releases/tag/v{VERSION}"
 MAC_CHECKSUM = f"https://github.com/{check.REPO}/releases/download/v{VERSION}/SHA256SUMS.txt"
@@ -75,6 +81,13 @@ def page(state="soon", hero=None, mac=MAC, tools=TOOLS, **drop):
     return f"<main>{hero}{mac}{windows}{tools}</main>"
 
 
+def older_windows_page():
+    """The preview page while the pinned release has no installer: its Windows parts link the OLDER release."""
+    card = '<div class="download-card download-card-windows">'
+    before, windows = page("preview", hero=HERO.format(windows=HERO_WINDOWS.replace(VERSION, OLDER))).split(card, 1)
+    return before + card + windows.replace(VERSION, OLDER)
+
+
 class CheckDownloadPageTest(unittest.TestCase):
     def test_each_state_passes_with_its_own_wording(self):
         self.assertEqual(check.problems(page("soon"), False, VERSION), [])
@@ -100,6 +113,30 @@ class CheckDownloadPageTest(unittest.TestCase):
 
     def test_wrong_wording_fails(self):
         self.assertTrue(check.problems(page("soon").replace("Notify me when available", "Notify me"), False, VERSION))
+
+    def test_an_older_windows_version_applies_to_the_windows_parts_only(self):
+        self.assertEqual(check.problems(older_windows_page(), True, VERSION, OLDER), [])
+        # Without windows.version, both Windows parts must link the pinned release.
+        found = check.problems(older_windows_page(), True, VERSION)
+        self.assertIn(f"step 1's Windows Download must be {EXE}", found)
+        self.assertIn("the Windows card must link to the pinned release notes", found)
+        self.assertIn("the Windows card must link to the pinned installer SHA-256", found)
+
+    def test_the_pinned_installer_fails_when_windows_version_is_older(self):
+        found = check.problems(page("preview"), True, VERSION, OLDER)
+        self.assertIn(f"step 1's Windows Download must be {check.installer_url(OLDER)}", found)
+        self.assertIn("the Windows card must link to the pinned installer SHA-256", found)
+
+    def test_main_reads_windows_version_from_the_data_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            built = Path(tmp) / "download" / "index.html"
+            built.parent.mkdir()
+            built.write_text(older_windows_page(), encoding="utf-8")
+            data = Path(tmp) / "download.json"
+            for windows, expected in (({"version": OLDER}, 0), ({"sha256": "a" * 64}, 1)):
+                data.write_text(json.dumps({"version": VERSION, "windows": windows}), encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(check.main(["check", tmp, str(data)]), expected, windows)
 
     def test_step_one_offers_windows_only_with_the_preview_recorded(self):
         soon_with_windows = page("soon", hero=HERO.format(windows=HERO_WINDOWS))

@@ -68,13 +68,14 @@ Pages hosts only the marketing site and small static files.
   outage or rate limit only leaves those details out, never a dead link.
 
   The Windows card on `/download/` links
-  `https://github.com/blowhorn-ai/blowhorn-site/releases/download/v<version>/Blowhorn-<version>-x64-setup.exe`
+  `https://github.com/blowhorn-ai/blowhorn-site/releases/download/v<windows version>/Blowhorn-<windows version>-x64-setup.exe`
   only when `data/download.json` has its optional `windows` field (`sha256` and
   `size`, `schemas/download.schema.json`); so does the hero's first setup step,
   which offers that installer to a Windows visitor. The `pin` job writes that field from the
   published release itself, only when it carries the installer with a digest and
   its `.sha256`. A newer release with no installer yet keeps the previous record,
-  with `windows.version` naming the release the page links. With no record at all,
+  with `windows.version` naming the release the page links. `<windows version>` is
+  that `windows.version`, or the pinned `version` when it is not set. With no record at all,
   the card shows "coming soon" and the hero keeps the Mac step.
   `check_download_links.py` fails a built page that links any other installer URL.
   A hand pin of a release that carries the installer must copy the asset's digest
