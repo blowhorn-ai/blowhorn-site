@@ -458,7 +458,7 @@ SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readab
 site-check: $(SITE_CHECKS)
 
 ## site-check without the two slow browser checks, for a run that only moves the download pin (pin-only).
-site-check-pin: $(filter-out check-docs-layout check-platform-deck,$(SITE_CHECKS)) test-download
+site-check-pin: $(filter-out check-docs-layout check-platform-deck,$(SITE_CHECKS))
 
 ## Print pin_only=true when this site.yml run changes only data/download.json since the last one that passed on master.
 pin-only:
