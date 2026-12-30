@@ -57,7 +57,7 @@ policies:
 
 ## See what sites can see {#tells}
 
-Curious what websites can read about your browser? [Blowhorn Tells](https://tells.blowhorn.ai/) is our free "Am I a Bot?" check. It shows the bot-detection and fingerprint signals a site can see, in plain words. The site keeps no copy, and its own page says exactly which outside services see your IP address.
+Curious what websites can read about your browser? [Blowhorn Tells](https://tells.blowhorn.ai/) is our free "Am I a Bot?" check. It shows the bot-detection and fingerprint signals a site can see, in plain words. Tells keeps a redacted copy of reports by default. [Open Tells with report collection off](https://tells.blowhorn.ai/?collect=off) to opt out before the check runs. See the [Tells privacy details](https://github.com/blowhorn-ai/tells#privacy) for what it retains and which outside services see your IP address.
 
 {{< cookie-preferences >}}
 
