@@ -56,19 +56,23 @@
 {{ define "main" }}
     {{- $version := hugo.Data.download.version }}
     {{- $windows := hugo.Data.download.windows }}
+    {{- /* The installer's release: an older one while the pinned release has none yet. */ -}}
+    {{- $windowsVersion := $version }}
+    {{- with $windows }}{{ with .version }}{{ $windowsVersion = . }}{{ end }}{{ end }}
     {{- $repo := "https://github.com/blowhorn-ai/blowhorn-site" }}
     {{- $thanks := "download/thanks/" | relURL }}
     {{- $dmgName := printf "Blowhorn-%s-mac-universal.dmg" $version }}
     {{- $dmg := printf "%s/releases/download/v%s/%s" $repo $version $dmgName }}
     {{- $sums := printf "%s/releases/download/v%s/SHA256SUMS.txt" $repo $version }}
     {{- $release := printf "%s/releases/tag/v%s" $repo $version }}
+    {{- $windowsRelease := printf "%s/releases/tag/v%s" $repo $windowsVersion }}
     {{- $windowsGuide := "docs/how-to/set-up/install-on-windows-preview/" | relURL }}
     {{- $windowsMinimum := "64-bit Windows 10 or 11" }}
     {{- $softwareOS := slice "macOS 13 or newer" }}
     {{- $softwareDownloads := slice $dmg }}
     {{- with $windows }}
       {{- $softwareOS = $softwareOS | append $windowsMinimum }}
-      {{- $softwareDownloads = $softwareDownloads | append (printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $version $version) }}
+      {{- $softwareDownloads = $softwareDownloads | append (printf "%s/releases/download/v%s/Blowhorn-%s-x64-setup.exe" $repo $windowsVersion $windowsVersion) }}
     {{- end }}
     {{- $software := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" "Blowhorn" "applicationCategory" "BusinessApplication" "operatingSystem" $softwareOS "downloadUrl" $softwareDownloads "softwareVersion" $version "url" .Permalink "publisher" (dict "@type" "Organization" "name" "Layer5, Inc.") }}
     <script type="application/ld+json">{{ $software | jsonify | safeJS }}</script>
@@ -97,8 +101,8 @@
                 </div>
               </div>
               {{- with $windows }}
-              {{- $exeName := printf "Blowhorn-%s-x64-setup.exe" $version }}
-              {{- $exe := printf "%s/releases/download/v%s/%s" $repo $version $exeName }}
+              {{- $exeName := printf "Blowhorn-%s-x64-setup.exe" $windowsVersion }}
+              {{- $exe := printf "%s/releases/download/v%s/%s" $repo $windowsVersion $exeName }}
               <div class="download-step-os" data-os="windows" hidden>
                 {{ partial "download-card-icon.html" (dict "class" "download-step-icon" "badge" "assets/platforms/windows.svg") }}
                 <div class="download-step-copy">
@@ -140,7 +144,7 @@
             <p class="muted">The app runs your activities on your own computer. Every file comes with a checksum to verify it.</p>
           </div>
           <div class="download-grid section-body">
-            <article id="download-status" class="card {{ partial "card-variant.html" (dict "i" 0 "cols" (slice 1 2) "n" 2 "deal" (slice "card-paper" "card-stamp")) }} download-card download-card-mac" data-repo="blowhorn-ai/blowhorn-site" data-asset="Blowhorn-mac.dmg" data-version="{{ $version }}" aria-labelledby="mac-title">
+            <article id="download-status" class="card {{ partial "card-variant.html" (dict "i" 0 "cols" (slice 1 2) "n" 2 "deal" (slice "card-paper" "card-stamp")) }} download-card download-card-mac" data-repo="blowhorn-ai/blowhorn-site" data-asset="Blowhorn-mac.dmg" data-version="{{ $version }}" data-windows-version="{{ $windowsVersion }}" aria-labelledby="mac-title">
               <div class="download-card-head">
                 {{ partial "download-card-icon.html" (dict "class" "download-icon" "badge" "assets/platforms/apple.svg") }}
                 <div>
@@ -162,15 +166,15 @@
               </div>
             </article>
             {{- with $windows }}
-            {{- $exeName := printf "Blowhorn-%s-x64-setup.exe" $version }}
-            {{- $exe := printf "%s/releases/download/v%s/%s" $repo $version $exeName }}
+            {{- $exeName := printf "Blowhorn-%s-x64-setup.exe" $windowsVersion }}
+            {{- $exe := printf "%s/releases/download/v%s/%s" $repo $windowsVersion $exeName }}
             <article id="windows" class="card {{ partial "card-variant.html" (dict "i" 1 "cols" (slice 1 2) "n" 2 "deal" (slice "card-paper" "card-stamp")) }} download-card download-card-windows" aria-labelledby="windows-title">
               <div class="download-card-head">
                 {{ partial "download-card-icon.html" (dict "class" "download-icon" "badge" "assets/platforms/windows.svg") }}
                 <div>
                   <h3 id="windows-title" class="h3">Blowhorn for Windows <span class="download-badge">Preview</span></h3>
                   <ul class="download-facts caption">
-                    <li>Version {{ $version }}</li>
+                    <li>Version {{ $windowsVersion }}</li>
                     <li data-release="windows-date" hidden></li>
                   </ul>
                 </div>
@@ -183,7 +187,7 @@
                 </div>
                 {{ partial "download-button.html" (dict "kind" "secondary" "href" $exe) }}
               </div>
-              <p class="meta caption"><span><a href="{{ $release }}">Release notes</a></span><span><a href="{{ $windowsGuide }}">Install guide</a></span><span><a href="{{ $exe }}.sha256">SHA-256</a></span></p>
+              <p class="meta caption"><span><a href="{{ $windowsRelease }}">Release notes</a></span><span><a href="{{ $windowsGuide }}">Install guide</a></span><span><a href="{{ $exe }}.sha256">SHA-256</a></span></p>
               <div class="download-card-foot">
                 {{ partial "windows-notify.html" (dict
                   "toggle" "Notify me of the full release"

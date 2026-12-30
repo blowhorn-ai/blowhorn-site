@@ -67,7 +67,7 @@ class CheckDownloadLinksTest(unittest.TestCase):
     def test_the_repository_data_file_is_read_by_default(self):
         recorded = json.loads(check.DOWNLOAD_JSON.read_text())
         expected = 0 if recorded.get("windows") else 1
-        installer = INSTALLER.replace("1.27.3", recorded["version"])
+        installer = INSTALLER.replace("1.27.3", (recorded.get("windows") or {}).get("version", recorded["version"]))
         self.assertEqual(self.run_on({"download/index.html": f'<a href="{installer}">Download</a>'}), expected)
 
     def test_an_unreadable_data_file_is_an_error(self):

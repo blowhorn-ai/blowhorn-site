@@ -269,16 +269,16 @@ def tool_problems(page: Node) -> list[str]:
     return found
 
 
-def problems(html: str, windows_recorded: bool, version: str) -> list[str]:
+def problems(html: str, windows_recorded: bool, version: str, windows_version: str | None = None) -> list[str]:
     page = parse(html)
     main = page.find("main")
     if not main:
         return ["no <main>"]
     page = main[0]
     return (
-        hero_problems(page, windows_recorded, version)
+        hero_problems(page, windows_recorded, windows_version or version)
         + mac_problems(page, version)
-        + windows_problems(page, windows_recorded, version)
+        + windows_problems(page, windows_recorded, windows_version or version)
         + tool_problems(page)
     )
 
@@ -293,7 +293,8 @@ def main(argv: list[str]) -> int:
         print(f"check_download_page: {error}", file=sys.stderr)
         return 2
     recorded = bool(pinned.get("windows"))
-    found = problems(html, recorded, str(pinned.get("version", "")))
+    windows_version = (pinned.get("windows") or {}).get("version")
+    found = problems(html, recorded, str(pinned.get("version", "")), windows_version)
     for item in found:
         print(f"::error::download/index.html: {item}")
     if found:

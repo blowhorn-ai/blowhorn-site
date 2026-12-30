@@ -14,7 +14,9 @@
 # run's inputs: it is written only when release VERSION carries
 # Blowhorn-<version>-x64-setup.exe, with a sha256 digest, and its .sha256, so
 # the page never links an installer that is not there. A release without them
-# pins the version with no `windows` field, and the card shows "coming soon".
+# keeps the previous installer, with `windows.version` naming its release, so
+# the page never loses its Windows download while a new one is being built.
+# With no previous installer either, the card shows "coming soon".
 # If the pin is already correct, check whether the current master revision
 # has a successful or pending production site run before dispatching again.
 #
@@ -55,7 +57,7 @@ desired_file() {
     '{"$schema": "../schemas/download.schema.json", version: $v} + (if $w == null then {} else {windows: $w} end)' || return 1
 }
 
-desired=""
+released=""
 for attempt in 1 2 3; do
   git fetch -q origin master
   git checkout -q -B master origin/master
@@ -64,9 +66,15 @@ for attempt in 1 2 3; do
     echo "pin-download: $file pins $have, newer than $want; unchanged"
     exit 0
   fi
-  if [ -z "$desired" ]; then
-    desired="$(desired_file)" || exit 1
+  if [ -z "$released" ]; then
+    released="$(desired_file)" || exit 1
   fi
+  # A release with no installer yet keeps the older one the file already names.
+  desired="$(jq -c --argjson r "$released" '
+    . as $old
+    | if $r.windows == null and $old.windows != null and ($old.version != $r.version or $old.windows.version != null)
+      then $r + {windows: ($old.windows + {version: ($old.windows.version // $old.version)})}
+      else $r end' "$file")" || exit 1
   if jq -e --argjson want "$desired" '. == $want' "$file" >/dev/null; then
     echo "pin-download: $file already pins $want"
     commit=$(git rev-parse HEAD)
@@ -87,7 +95,9 @@ for attempt in 1 2 3; do
     exec gh workflow run site.yml --ref master
   fi
   printf '%s' "$desired" >"$file"
-  if jq -e '.windows' "$file" >/dev/null; then
+  if jq -e '.windows.version' "$file" >/dev/null; then
+    windows_note="The release carries no Windows preview installer yet, so the Windows card keeps v$(jq -r .windows.version "$file")."
+  elif jq -e '.windows' "$file" >/dev/null; then
     windows_note="It lists the Windows preview installer $installer, which the release carries."
   else
     windows_note="The release carries no Windows preview installer, so the Windows card shows coming soon."

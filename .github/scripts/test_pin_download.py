@@ -256,11 +256,17 @@ esac
         self.assertIn("already pins", again.stdout)
         self.assertEqual(self.site_runs(), [SITE_RUN])
 
-    def test_a_newer_release_without_windows_drops_the_old_record(self):
+    def test_a_newer_release_without_windows_keeps_the_older_installer(self):
         self.pin("v1.27.3", published=release("1.27.3"))
-        result = self.pin("v1.28.0", published=release("1.28.0", windows=False))
+        kept = {"version": "1.27.3", "sha256": SHA, "size": 145991768}
+        for version in ("1.28.0", "1.29.0"):
+            result = self.pin(f"v{version}", published=release(version, windows=False))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(self.origin_file()["version"], version)
+            self.assertEqual(self.origin_file()["windows"], kept)
+        result = self.pin("v1.29.0", published=release("1.29.0"))
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.origin_file(), {"$schema": "../schemas/download.schema.json", "version": "1.28.0"})
+        self.assertEqual(self.origin_file()["windows"], {"sha256": SHA, "size": 145991768})
 
     def test_a_master_that_moved_on_is_rebased_onto(self):
         other = self.tmp / "other"

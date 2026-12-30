@@ -15,7 +15,8 @@ Blowhorn-<version>-mac-universal.dmg and the download carries its version.
 And it fails on a release URL for a Windows installer (any .exe, or its
 .sha256) unless data/download.json records the Windows preview (its optional
 `windows` field, written only when release v<version> carries the installer)
-and the URL is exactly that release's Blowhorn-<version>-x64-setup.exe, so a
+and the URL is exactly that release's Blowhorn-<version>-x64-setup.exe (or the
+older release named by `windows.version`), so a
 page never links an installer that is not on the pinned release.
 
 Reads every built .html, .js, .json and .xml file, so JSON-LD, feeds and
@@ -43,9 +44,10 @@ DOWNLOAD_JSON = Path(__file__).resolve().parents[2] / "data" / "download.json"
 
 def allowed_installer(pinned: dict) -> str | None:
     """The one Windows installer URL path the site may link, or None when the pinned release has none."""
-    version = pinned.get("version")
-    if not version or not pinned.get("windows"):
+    windows = pinned.get("windows")
+    if not pinned.get("version") or not windows:
         return None
+    version = windows.get("version", pinned["version"])
     return f"github.com/{SITE_REPO}/releases/download/v{version}/Blowhorn-{version}-x64-setup.exe"
 
 

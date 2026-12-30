@@ -81,6 +81,9 @@ Pages hosts only the marketing site and small static files.
 - **Versioned URL:**
   `https://github.com/blowhorn-ai/blowhorn-site/releases/download/v1.0.0/Blowhorn-1.0.0-mac-universal.dmg`
 - Releases are never overwritten. Ship a new patch version instead.
+  A newer release with no installer yet keeps the previous `windows` record, with
+  `windows.version` naming its release, so the page never loses its Windows
+  download while the next installer is being built.
 
 ## Building the desktop DMG
 
