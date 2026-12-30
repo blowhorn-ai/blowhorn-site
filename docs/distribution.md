@@ -73,17 +73,15 @@ Pages hosts only the marketing site and small static files.
   `size`, `schemas/download.schema.json`); so does the hero's first setup step,
   which offers that installer to a Windows visitor. The `pin` job writes that field from the
   published release itself, only when it carries the installer with a digest and
-  its `.sha256`; otherwise the field is absent, the card shows "coming soon" and
-  the hero keeps the Mac step.
+  its `.sha256`. A newer release with no installer yet keeps the previous record,
+  with `windows.version` naming the release the page links. With no record at all,
+  the card shows "coming soon" and the hero keeps the Mac step.
   `check_download_links.py` fails a built page that links any other installer URL.
   A hand pin of a release that carries the installer must copy the asset's digest
   (without `sha256:`) and size into that field, or leave it out.
 - **Versioned URL:**
   `https://github.com/blowhorn-ai/blowhorn-site/releases/download/v1.0.0/Blowhorn-1.0.0-mac-universal.dmg`
 - Releases are never overwritten. Ship a new patch version instead.
-  A newer release with no installer yet keeps the previous `windows` record, with
-  `windows.version` naming its release, so the page never loses its Windows
-  download while the next installer is being built.
 
 ## Building the desktop DMG
 
