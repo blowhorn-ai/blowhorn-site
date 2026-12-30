@@ -91,6 +91,9 @@ jobs:
   check:
     name: Build and check
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     steps:
       # Hugo module fetching reaches proxy.golang.org and sum.golang.org, and
       # the hugo-extended package downloads Hugo from github.com. Harmless under
@@ -119,7 +122,16 @@ jobs:
       - name: Install dependencies
         run: make setup-ci
 
+      # A release's download pin goes live only when this run deploys, so a run that changes
+      # nothing else since the last green one skips the slow steps (.github/scripts/pin_only.py).
+      - name: Is this a download pin only?
+        id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make -s pin-only >> "$GITHUB_OUTPUT"
+
       - name: Test the site scripts
+        if: steps.pin.outputs.pin_only != 'true'
         run: make test-scripts-site
 
       # Every step below is a make target; `make ci` runs these and the workflow checks locally.
@@ -127,7 +139,12 @@ jobs:
       # validate-html, check-links, check-third-party, check-urls, check-no-internal,
       # check-theme, check-platform-docs and check-action-matrix.
       - name: Build and check site
+        if: steps.pin.outputs.pin_only != 'true'
         run: make site-check
+
+      - name: Build and check a download pin
+        if: steps.pin.outputs.pin_only == 'true'
+        run: make site-check-pin
 
       # Belt and braces: site-check runs this too. The public deploy must never
       # carry the /internal/ segment (see docs/deploy.md, "Internal section").

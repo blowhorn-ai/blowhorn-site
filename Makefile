@@ -452,8 +452,17 @@ check-action-matrix: site-build
 check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
+SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo
+
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
-site-check: check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo
+site-check: $(SITE_CHECKS)
+
+## site-check without the two slow browser checks, for a run that only moves the download pin (pin-only).
+site-check-pin: $(filter-out check-docs-layout check-platform-deck,$(SITE_CHECKS)) test-download
+
+## Print pin_only=true when this site.yml run changes only data/download.json since the last one that passed on master.
+pin-only:
+	@python3 .github/scripts/pin_only.py
 
 ## Production build, then fail if any built page or script links to /releases/latest/download (an axi release can hold Latest; build download URLs from data/download.json).
 check-download-links: site-build

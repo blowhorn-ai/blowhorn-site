@@ -62,6 +62,14 @@ lint and the tests of the scripts that read a workflow file run in
    added, dispatch a fresh Site run on `master` to pick up the guard.
      Every sitemap page must also render exactly one nonempty meta description.
 
+### Download pin runs
+
+A release's download pin is live only once its `site.yml` run deploys. When a dispatched run on
+master changes nothing but `data/download.json` since the last successful run there
+(`make pin-only`), it skips the site script tests, `check-docs-layout` and `check-platform-deck`
+and runs `make site-check-pin`. Any other change, or a run history that cannot be read, takes the
+full checks.
+
 ### Pull request deployment previews
 
 The preview flow mirrors [layer5io/docs](https://github.com/layer5io/docs):
