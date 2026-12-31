@@ -1,6 +1,7 @@
 ---
 title: Bluesky
 linkTitle: Bluesky
+seo_title: "Bluesky field manual: Blowhorn"
 heading: "Bluesky: you pick the algorithm"
 tag: Platform briefing
 description: How Bluesky's feeds work (your Following feed, Discover, and custom feeds anyone can build) and the one rule that matters most, no manipulated signals.

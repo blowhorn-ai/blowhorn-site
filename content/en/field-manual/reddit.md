@@ -1,6 +1,7 @@
 ---
 title: Reddit
 linkTitle: Reddit
+seo_title: "Reddit field manual: Blowhorn"
 heading: "Reddit: where the locals hold the line"
 tag: Platform briefing
 description: What Reddit rewards (being a real member of a community, early votes, fresh posts) and what gets you removed or banned (spam, self-promotion overload, repeated comments, vote manipulation), from Reddit's own rules and code.
