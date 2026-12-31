@@ -1,6 +1,7 @@
 ---
 title: Hacker News
 linkTitle: Hacker News
+seo_title: "Hacker News field manual: Blowhorn"
 heading: "Hacker News: no second chances"
 tag: Platform briefing
 description: What Hacker News asks of posters (curiosity first, your own words, no solicited votes) and why it's the least forgiving front, from its own guidelines.

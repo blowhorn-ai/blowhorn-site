@@ -1,6 +1,7 @@
 ---
 title: YouTube
 linkTitle: YouTube
+seo_title: "YouTube field manual: Blowhorn"
 heading: "YouTube: the feed that asks how it went"
 tag: Platform briefing
 description: What YouTube's recommendations reward (satisfaction, not just watch time) and what it prohibits (fake engagement, repetitive comments, automated access), in YouTube's own words.

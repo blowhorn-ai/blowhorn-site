@@ -8,7 +8,9 @@
 // The automatic notice dismisses itself on the reader's first scroll or
 // after six seconds on screen, whichever comes first, sinking back down the
 // way it rose (assets/css/site.css, consent-out). Dismissal is not a choice:
-// nothing is remembered, so the notice asks again on the next visit. A notice
+// nothing is remembered, so the notice asks again on the next visit. It does
+// not dismiss itself while it has focus or the pointer is over it, and starts
+// over once both have left. A notice
 // the reader opened on purpose (Trust Center, Cookie preferences) stays
 // until they choose.
 (function () {
@@ -26,6 +28,8 @@
   var autoTimer = null;
   var leaving = false;
   var leaveEpoch = 0;
+  var automatic = false;
+  var hovered = false;
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -76,16 +80,39 @@
     window.addEventListener('scroll', autoDismiss, { once: true, passive: true });
   }
 
+  function hasFocus() {
+    return notice.contains(document.activeElement);
+  }
+
   function autoDismiss() {
+    if (!automatic || hovered || hasFocus()) return;
     hide();
+  }
+
+  // Focus or the pointer left: give the automatic notice a fresh countdown.
+  function rearmAutoDismiss() {
+    if (automatic && !notice.hidden && !leaving) armAutoDismiss();
+  }
+
+  function focusMain() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    if (!main.hasAttribute('tabindex')) {
+      main.setAttribute('tabindex', '-1');
+      main.addEventListener('blur', function () { main.removeAttribute('tabindex'); }, { once: true });
+    }
+    main.focus({ preventScroll: true });
   }
 
   function finishHide() {
     if (!notice) return;
+    var hadFocus = hasFocus();
     notice.hidden = true;
     notice.classList.remove('is-leaving');
     leaving = false;
+    hovered = false;
     if (opener) { opener.focus(); opener = null; }
+    else if (hadFocus) focusMain();
   }
 
   function hide() {
@@ -112,11 +139,12 @@
     notice.classList.remove('is-leaving');
     leaving = false;
     opener = from || null;
+    automatic = !from;
     notice.hidden = false;
     if (from) notice.querySelector('.consent-button').focus();
     // Only the automatic notice dismisses itself. A notice the reader
     // opened on purpose stays until they choose.
-    if (!from) armAutoDismiss();
+    if (automatic) armAutoDismiss();
   }
 
   function applyConsent(value) {
@@ -168,6 +196,9 @@
     notice.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') choose('denied');
     });
+    notice.addEventListener('pointerenter', function () { hovered = true; });
+    notice.addEventListener('pointerleave', function () { hovered = false; rearmAutoDismiss(); });
+    notice.addEventListener('focusout', rearmAutoDismiss);
   }
 
   document.addEventListener('click', function (event) {

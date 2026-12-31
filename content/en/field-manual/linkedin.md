@@ -1,6 +1,7 @@
 ---
 title: LinkedIn
 linkTitle: LinkedIn
+seo_title: "LinkedIn field manual: Blowhorn"
 heading: "LinkedIn: the feed that counts the seconds"
 tag: Platform briefing
 description: What LinkedIn's feed rewards (time spent reading, real conversation, relevance to your field) and what it cuts (pods, automated comments, bait, recycled posts), from LinkedIn's own engineering and policy pages.

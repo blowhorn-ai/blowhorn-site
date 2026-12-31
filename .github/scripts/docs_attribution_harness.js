@@ -163,6 +163,7 @@ function consent(s) {
     classList: { add() {}, remove() {} },
     addEventListener: (type, fn) => { (listeners[type] = listeners[type] || []).push(fn); },
     querySelector: () => ({ focus() {} }),
+    contains: () => false,
   };
   const local = storage(s.consent ? { "blowhorn-consent": s.consent } : {});
   const m = new Map(s.session ? [[CONFIG.storage_key, JSON.stringify(s.session)]] : []);
