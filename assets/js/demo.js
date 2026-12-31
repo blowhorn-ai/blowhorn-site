@@ -202,6 +202,30 @@
     formStatus.hidden = !message;
   }
 
+  function isUsableTarget(el) {
+    if (!el || el.disabled || el.hidden) return false;
+    if (el.getAttribute && el.getAttribute("aria-disabled") === "true") return false;
+    if (el.closest && el.closest("[hidden]")) return false;
+    return true;
+  }
+
+  function nextAddFocusTarget(button) {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-demo-add]"));
+    var idx = buttons.indexOf(button);
+    var i;
+    for (i = idx + 1; i < buttons.length; i++) {
+      if (isUsableTarget(buttons[i])) return buttons[i];
+    }
+    for (i = 0; i < idx; i++) {
+      if (isUsableTarget(buttons[i])) return buttons[i];
+    }
+    if (isUsableTarget(runButton)) return runButton;
+    var customText = document.getElementById("demo-custom-text");
+    if (isUsableTarget(customText)) return customText;
+    if (isUsableTarget(resetButton)) return resetButton;
+    return null;
+  }
+
   function addToQueue(platform, text) {
     if (running) return;
     var item = { platform: platform, text: text };
@@ -211,6 +235,7 @@
     setFormStatus("");
     queue.push(item);
     var button = sampleButton(key);
+    var wasFocused = button && document.activeElement === button;
     if (button) {
       button.disabled = true;
       button.textContent = "Added to queue";
@@ -219,6 +244,10 @@
     setMajor(queueBubble, queueLine(queue.length));
     setMajor(launchBubble, LAUNCH_READY);
     renderBoard();
+    if (wasFocused) {
+      var target = nextAddFocusTarget(button);
+      if (target) target.focus();
+    }
     return true;
   }
 
