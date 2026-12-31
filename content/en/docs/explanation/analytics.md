@@ -45,9 +45,12 @@ browser: the points and comments of the stories Blowhorn submitted from a
 profile, and the replies to the comments it wrote, one reading per item per day.
 An item is recorded only when the API names the profile's own Hacker News
 account as its author, so a story Hacker News already held, or someone else's
-thread, is never counted as yours. Hacker News has no followers and Blowhorn
-never shows karma as followers. It gives running totals, so the daily table
-works a day out as the difference between two readings and marks it derived.
+thread, is never counted as yours. Each run also reads the account's karma as
+a level. Hacker News has no followers and Blowhorn never shows karma as
+followers or adds it into a cross-platform total. It gives only the current
+value, so the daily readings are the history, and the daily table works a day's
+points, comments and karma gained out as the difference between two readings
+and marks it derived.
 
 `blowhorn analytics` collects into `data/analytics/` in the engine's folder
 (`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's

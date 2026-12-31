@@ -499,7 +499,7 @@ does not match, the result is an error as described below.
 | Output is neither one JSON document nor a JSON Lines stream | `isError` true, no `structuredContent`. The first text item says the output did not match the tool's `outputSchema` and why; the second holds the redacted output. |
 | Output is JSON but does not conform | `isError` true, no `structuredContent`. The first text item lists each mismatch as a path and a reason (for example `$.argv[1]: expected string`); the second holds the redacted JSON. |
 | Output conforms, but only before redaction | `isError` false, no `structuredContent`. The first text item is the redacted JSON; the second says that redaction made it stop matching, and where. |
-| Command exits nonzero, times out, or the call is refused | As before: `isError` true with the error text, no `structuredContent`. |
+| Command exits nonzero, times out, or the call is refused | `isError` true with the error text, and on this session's version `structuredContent.error` holds the entry of the [error code](#error-codes) behind the failure. |
 
 The reasons and the output in an error result are each cut to 4000
 characters; the output is redacted, and the reasons carry only paths and
@@ -533,6 +533,35 @@ stream: an `{"event":"authorize"}` line, then the sign-in result. On a
 reason to try again. Do not call it again after a successful sign-in:
 a second sign-in replaces the token this one saved and revokes it. A
 dry run prints one document and is checked normally.
+
+## Error codes
+
+Every failed tool result carries a registered error code, so a client can branch on it and show its causes and fixes without parsing words. The text of the result is unchanged. On a session of `2025-06-18` or later, `structuredContent.error` also holds the code's whole entry from the [error-code reference](/docs/reference/error-codes/): `code`, `severity`, `shortDescription`, `longDescription`, `probableCauses` with each cause's `remediations` (an `action` and `actionPolicy` where the fix can be run), `referenceUrl`, and `message`, the result's own text. An older session gets the text only.
+
+The code is the command's own when the command printed a failure document with a registered `code` (for example `blowhorn-engine-1000`, Chrome installed but not running); the server never re-codes it. Otherwise it is one of the server's own `blowhorn-mcp` codes:
+
+| Code | When |
+|---|---|
+| `blowhorn-mcp-1015` | The tool name is not served. |
+| `blowhorn-mcp-1016` | The tool is [hidden](#hidden-tools) and not opted in. |
+| `blowhorn-mcp-1017` | The arguments do not match the tool's `inputSchema`. |
+| `blowhorn-mcp-1018` | A call that changes things was not confirmed, or was confirmed together with `dry_run`. |
+| `blowhorn-mcp-1019` | The `blowhorn` program could not be found or run. |
+| `blowhorn-mcp-1020` | The command ran past the time limit. |
+| `blowhorn-mcp-1021` | The command failed and printed no registered code. |
+| `blowhorn-mcp-1022` | The command's output did not match the tool's `outputSchema`. |
+
+`blowhorn-mcp-1000` to `1014` are the [hosted gateway's](#status-handling). Both transports share the one `blowhorn-mcp` component, so a number is never used twice. A JSON-RPC protocol error (`-32700`, `-32600`, `-32601`) is not a tool result and carries no code.
+
+### The error-code index as a resource
+
+The server serves the published index (the `index.json` of the error-code reference, compiled into the build) as an MCP resource, so an agent can look a code up with no network:
+
+| Method | Answer |
+|---|---|
+| `resources/list` | One resource, `blowhorn://error-codes`: every published code, in the ErrorReferenceIndex shape. |
+| `resources/templates/list` | The template `blowhorn://error-codes/{code}`. |
+| `resources/read` | The index for `blowhorn://error-codes`, or one code's entry for `blowhorn://error-codes/blowhorn-engine-1000`. A code that is not published answers `-32002` (resource not found). |
 
 ## Metrics
 
@@ -619,13 +648,13 @@ scrape_configs:
 
 | Item | Behavior |
 |---|---|
-| Methods | `initialize`, `ping`, `tools/list` and `tools/call`. Notifications get no reply. Any other method, `resources/*` and `prompts/*` included, answers `-32601` (method not found). |
+| Methods | `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/templates/list` and `resources/read`. Notifications get no reply. Any other method, `prompts/*` included, answers `-32601` (method not found). |
 | Batches | A JSON-RPC batch (an array) is refused with `-32600` (invalid request). |
 | Protocol versions | `2024-11-05`, `2025-03-26`, `2025-06-18` and `2025-11-25`. A client asking for one of these gets it; any other request gets `2025-11-25`. |
 | Server info | Name `blowhorn-mcp`; version is the Blowhorn release. |
 | Annotations | Each tool's four hints come from its operation's `x-mcp` in the bundle (or, for a split tool, from its own variant), never from a list in the server. A tool whose `x-mcp` says `readOnly`: `readOnlyHint` and `idempotentHint` true, `destructiveHint` and `openWorldHint` false. Any other tool: `readOnlyHint` and `idempotentHint` false, `openWorldHint` true, and `destructiveHint` true only when `x-mcp` also says `destructive`; see [Destructive and additive tools](#destructive-and-additive-tools). A tool with `expose` false is no tool unless it is [opted in](#hidden-tools); one with no `x-mcp`, or one that does not match `McpOperation`, stops the server from starting. |
 | Results | A text content item with the command's output; a `--json` command's output is the JSON text. A session on `2025-06-18` or later also gets `outputSchema` on each JSON tool and `structuredContent` in its results; see [Structured output](#structured-output). |
-| Errors | A command that exits nonzero returns `isError` true with its exit code and its stderr (or stdout), redacted and cut to 4000 characters. A command that runs past the timeout returns `isError` true with a timed-out message only, no exit code or output. An unknown tool name also returns `isError` true, not a protocol error. |
+| Errors | A command that exits nonzero returns `isError` true with its exit code and its stderr (or stdout), redacted and cut to 4000 characters. A command that runs past the timeout returns `isError` true with a timed-out message only, no exit code or output. An unknown tool name also returns `isError` true, not a protocol error. Each of these also carries an error code; see [Error codes](#error-codes). |
 
 ## What it does not do
 

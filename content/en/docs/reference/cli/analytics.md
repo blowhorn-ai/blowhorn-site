@@ -26,7 +26,7 @@ The `blowhorn analytics` commands. Each one's `--help` prints the same text.
 
 ## blowhorn analytics
 
-Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account; GitHub does the same with the profile's token.
+Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account; GitHub does the same with the profile's token and, for each repository named with `--page` owner/repo (or kept in your account already), reads its visits, unique visitors, clones and unique cloners per day for the last 14 days GitHub keeps, which needs a token with write access to the repository.
 
 ```text
 blowhorn analytics [OPTIONS]
@@ -35,7 +35,7 @@ blowhorn analytics [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--lookback` | integer |  | Days to look back for export |
-| `--page` | string |  | LinkedIn pages to collect, comma separated: each a page name, a numeric page id or a LinkedIn page URL, from the pages `blowhorn analytics pages` lists. Without it every enabled page is collected. A name that matches none of them is refused before a browser opens. A repeated `--page` keeps the last one. Applies to the LinkedIn part of the run only |
+| `--page` | string |  | What to collect, comma separated. A LinkedIn page: a page name, a numeric page id or a LinkedIn page URL, from the pages `blowhorn analytics pages` lists; without a LinkedIn page every enabled page is collected, and a name that matches none of them is refused before a browser opens. A GitHub repository: owner/repo, whose visits and clones per day are read; without one the GitHub repositories already kept in your account are read again. A repeated `--page` keeps the last one |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Platform scope for `blowhorn analytics`. One of: bluesky, github, hn, linkedin, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Pace of the random delays between `blowhorn analytics` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -54,6 +54,7 @@ blowhorn analytics --platform x --profile all --exclude ""
 blowhorn analytics --platform youtube --profile personal
 blowhorn analytics --platform bluesky --profile personal
 blowhorn analytics --platform github --profile personal
+blowhorn analytics --platform github --profile personal --page acme/widget,acme/gadget
 ```
 
 Output: json with `--json`, text otherwise.

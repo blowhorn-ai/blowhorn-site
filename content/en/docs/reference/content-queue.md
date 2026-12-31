@@ -38,6 +38,18 @@ instead of a link. When it does, the assets win: see [Media assets on a post](#m
 distinct ids, an empty list clears them, and an update that leaves the key out keeps the
 stored list.
 
+A media link you save is kept as Blowhorn's own copy. When an activity has a media link
+(`Image URL`, `Video URL` or `GDrive Link`), no media asset yet and a Google Drive connected,
+`content save` fetches the link, checks it, keeps a copy of the file in your Google Drive and
+writes the copy's id into `mediaAssetIds`; the link column stays as you typed it. A link that
+cannot be kept refuses the save by name: a Google Docs, Sheets or Slides link, a file that is no
+image or video, a file over the size limit, or a private Google Drive file Blowhorn may not read
+yet. A post run does the same for an activity another client saved with a link and no asset; a dry
+run (`--dry-run`) keeps no copy and writes nothing. With
+no Google Drive connected nothing is copied and the activity posts from its link as before.
+Location data in the file stays as you supplied it. The commands are
+[`media fetch`](/docs/reference/cli/media/) and `media copy`.
+
 An activity with "Comment on" set can only ever be a comment. An activity with an
 "Amplify" GitHub target can only ever be reactions. Timestamps in
 content values read `%Y-%m-%d %H:%M:%S`.
@@ -45,6 +57,12 @@ content values read `%Y-%m-%d %H:%M:%S`.
 ## Media assets on a post
 
 An activity that names media assets posts those files, not its links.
+
+- **Where the copies live.** Each copy is a file in your own Google Drive, in a `Blowhorn`
+  folder: `Blowhorn/drafts/` while no activity names it, then
+  `Blowhorn/activity/<activity id>/media/`. An order to several platforms makes one activity,
+  and one copy, per platform (`blowhorn media copy <asset id> --activity <activity id>`). Your
+  original is never touched, and a new version of the media is a new copy: no versions are kept.
 
 - **Precedence.** When `mediaAssetIds` names any asset, `Image URL`,
   `Video URL` and `GDrive Link` are not used for that post, and the run
@@ -104,6 +122,23 @@ The refusal names the setting: `Visibility is a YouTube setting; a
 LinkedIn activity does not take it (leave it blank)`. The same sentence
 is used for `Short` and `Community`, and for any other non-YouTube
 platform.
+
+### Instagram settings
+
+An Instagram activity carries three settings beside its columns. Every other
+platform refuses them by name. They apply to the Graph API route, which
+publishes from a Business or Creator account ([Instagram](/docs/reference/platforms/instagram/)).
+
+| Setting | Takes | Blank means |
+|---|---|---|
+| Kind | `image`, `carousel`, `reel` or `story` | A carousel when Media URLs is set, else an image when Image URL is set, else a reel from Video URL |
+| Alt Text | Up to 1,000 characters for an image; for a carousel, one line per item in the order of Media URLs, a blank line leaving that item without | No alt text. A reel and a story take none |
+| Media URLs | A carousel's public `https` addresses, one per line, 2 to 20, each a `.jpg`, `.jpeg`, `.mp4` or `.mov` | Not a carousel |
+
+A reel uses Video URL, an image uses Image URL, and a story uses one of the two. A payload
+may spell a setting's name in any case; `Kind` is stored lower-case and the other two keep
+their case. Setting one on a non-Instagram activity is refused with `Kind is an Instagram
+setting; a LinkedIn activity does not take it (leave it blank)`.
 
 ## Approval
 

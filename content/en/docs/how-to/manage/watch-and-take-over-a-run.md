@@ -39,6 +39,11 @@ While a run works, the panel shows:
   short line: done, in progress, or failed. Typing is one line; the panel
   never shows what was typed.
 
+When a run ends on a failed step, the heading reads **Could not finish** and
+the panel names the step, the page and what went wrong, with **Report a
+problem** under them. See [Report a problem from
+Chrome](/docs/how-to/manage/report-a-problem-from-chrome/).
+
 A **?** beside the status line says: "The debugging bar means Blowhorn is
 typing. It can show in other windows." That bar is Chrome's own, while
 Blowhorn drives. The **?** in the header says: "Close this panel any time.
@@ -195,6 +200,7 @@ Known limits:
 
 ## Related
 
+- [Report a problem from Chrome](/docs/how-to/manage/report-a-problem-from-chrome/) - send the team a report when a run stops or gets stuck.
 - [The Chrome extension, at a glance](/docs/reference/use-the-chrome-extension/) - the side panel layout when nothing is running.
 - [Chrome extension permissions](/docs/reference/extension-permissions/) - what
   the side panel permission allows.

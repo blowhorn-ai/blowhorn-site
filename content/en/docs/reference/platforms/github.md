@@ -18,8 +18,10 @@ Connect it with `blowhorn profile auth --platform github` (a one-time code you
 enter on github.com, nothing to paste) or paste a token; a connected token
 renews itself and a pasted one is never renewed. A personal access token
 kept beside the app's connection (`GH_PERSONAL_ACCESS_TOKEN`) reads the
-organizations that refuse the app, and reads everything for a profile with no
-app connection; it never follows, stars or reacts. See
+organizations that refuse the app, and reads analytics and `source` for a profile
+with no app connection; it never follows, stars or reacts. A token that signs
+in as another account than the profile records is refused when it is saved and
+reads nothing if it was stored earlier. See
 [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/#github).
 
 Follows accounts with `blowhorn follow` and lists an audience with

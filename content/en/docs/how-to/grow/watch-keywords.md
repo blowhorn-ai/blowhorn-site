@@ -69,9 +69,10 @@ yourself works as before. The same field is in the routine editor.
   field offers no button and says where to turn reading on or who gives the
   permission. See [Let a watch read Reddit](#let-a-watch-read-reddit).
 
-Loading counts toward Reddit's daily page limit like a search does: two pages
-to check who is signed in, then one per hundred subreddits, at most five. The
-command line does the same with
+Loading counts toward Reddit's daily page limit like a search does: one page,
+Reddit's home page, to check who is signed in. The list is read from the
+Communities section of that same page, so it adds none, and no page is opened
+that you would not open yourself. The command line does the same with
 [`blowhorn communities`](/docs/reference/cli/communities/).
 
 To read what the watches found, open Activity and press **Findings** in its
@@ -83,12 +84,61 @@ finding:
 - On **New**, **Mark** opens **Mark handled**, **Ignore** and **Snooze a
   week**; each takes it off the tab. On the other tabs, **Move to new** brings
   it back.
-- **Refresh** reads the findings again. The list does not refresh on its own.
+- **Refresh** reads the findings again. The open list does not refresh on its
+  own.
 - When your watches have found more than one read shows, the list says it
   shows the newest of how many.
 
 Findings stay on the computer that ran the watch, so another computer shows its
 own. Marking a finding changes nothing on the platform.
+
+### Hear about new findings
+
+You do not have to open Findings to learn that a watch found something:
+
+- After a watch run records new findings, a notice in the lower-right corner
+  of the app says how many, such as "Watch report: 3 new findings from your
+  keyword watches" (in the plain voice, "3 new findings from your keyword
+  watches"). Click it to open Findings on the **New** tab. A run that finds
+  nothing new shows no notice.
+- While the app's window is closed or minimized and Blowhorn is still
+  running, the same news comes as a system notification titled "New
+  findings". Click it to open the window on Findings' **New** tab. Your
+  system's own notification settings decide whether it is shown.
+- The **Findings** button in Activity shows how many findings are still new.
+  The number goes down as you mark them.
+- Findings a watch recorded while the app was closed are announced the next
+  time you open it. What you have already seen in Findings is not announced
+  again.
+- A watch you run from the command line while the app is open is picked up
+  when you come back to the app's window.
+
+The notice only reads what the watches already kept on this computer. It marks
+nothing and sends nothing to a platform, and a watch still needs the
+permissions in [Before you start](#before-you-start) to find anything.
+
+To turn it off, open Settings, **General**, and under **Notifications** switch
+off **New findings**. With it off, the app reads findings only when you open
+Findings, and the button shows no number.
+
+### Get one digest a day
+
+If a notice after every watch run is too many, switch on **Daily report**
+(**Daily digest** in the plain voice) under **New findings** in the same
+place. It is off by default. With it on:
+
+- You are told once a day, not after each run: the first time that day a
+  watch run finishes with something new, or when you open the app after
+  findings came in. The notice reads like "Daily report: 5 new findings from
+  2 keyword watches". A day with nothing new says nothing.
+- Findings' **New** tab starts with **New by watch**: how many findings are
+  still new for each watch and platform, most first. **Open newest** opens
+  that watch's newest finding in your browser.
+- Findings that come in later the same day wait for the next day's digest.
+  The number on the **Findings** button still goes up as they arrive.
+
+The digest reads only what the watches kept on this computer, as the notice
+does, and marks nothing.
 
 ## Run a watch
 

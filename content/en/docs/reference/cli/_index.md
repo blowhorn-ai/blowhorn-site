@@ -122,6 +122,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
 | [`blowhorn classify-url`](/docs/reference/cli/classify-url/) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn comment`](/docs/reference/cli/comment/) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags. |
+| [`blowhorn comments`](/docs/reference/cli/comments/) | blowhorn comments: delete, hide, list, post, private-reply, reply, unhide. |
 | [`blowhorn communities`](/docs/reference/cli/communities/) | List the subreddits a profile's Reddit account has joined, as kept on this computer. |
 | [`blowhorn config`](/docs/reference/cli/config/) | blowhorn config: get, path, set, show. |
 | [`blowhorn connect`](/docs/reference/cli/connect/) | Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th... |
@@ -133,8 +134,10 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
-| [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: import, quota, upload. |
+| [`blowhorn like`](/docs/reference/cli/like/) | Like or unlike one Instagram post or comment, for each profile named. |
+| [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: copy, fetch, import, quota, settings, upload. |
 | [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
+| [`blowhorn messages`](/docs/reference/cli/messages/) | blowhorn messages: list, reply. |
 | [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
@@ -242,7 +245,7 @@ It is refused by name, in a dry run too, while a scheduler tick, a service pass,
 `Blowhorn.app`, a desktop app started from this checkout or, with `--purge`, a Chrome on `~/.blowhorn` is
 running. It is refused the same way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) this
 run removes - under the checkout's `data/logs/`, or the app's state under `--purge` - holds run records that have
-not reached your account. Run `blowhorn store --replay-spool` first, or pass `--discard-unsynced-runs` when your
+not reached your account (a record that names no account, which a computer that never signed in keeps, is not one). Run `blowhorn store --replay-spool` first, or pass `--discard-unsynced-runs` when your
 account will never be reachable again, which names the count it deletes and asks you to type `discard` (`--yes`
 with no terminal or under `--json`).
 

@@ -70,6 +70,9 @@ environment variables.
 | `defaults.headless` | `BLOWHORN_HEADLESS` | off | Unattended background window |
 | `defaults.headed` | `BLOWHORN_HEADED` | off | Visible window in front |
 | `defaults.dry_run` | `BLOWHORN_DRY_RUN` | off | Simulate every run |
+| `defaults.warmup` | `BLOWHORN_WARMUP` | on | Hold a new profile or a new computer to cautious while it warms up (see [Warmup](#warmup)). Only an explicit `false` turns it off |
+| `defaults.warmup_days` | `BLOWHORN_WARMUP_DAYS` | `14` | How many whole days a warm-up lasts, 1 to 30. A value outside that range keeps 14 |
+| `defaults.warmup_start_percent` | `BLOWHORN_WARMUP_START_PERCENT` | `25` | The share of cautious's daily caps a warm-up starts at, 1 to 100, rising evenly to all of them on the last day. A value outside that range keeps 25 |
 | `defaults.pace` | `BLOWHORN_PACE` | `normal` | `fast`, `normal`, `slow`, or a number; commands that never pause accept and ignore it |
 | `defaults.pace_by_platform` | `BLOWHORN_PACE_BY_PLATFORM` | none | A pace per platform, in `defaults.pace`'s values: `x: slow, linkedin: 1.5`. A platform with no entry runs at `defaults.pace`; a `--pace` flag or `BLOWHORN_PACE` covers every platform. `config show --json` reports each platform's effective pace and which setting supplied it |
 | `defaults.no_mouse_move` | `BLOWHORN_NO_MOUSE_MOVE` | off | Skip the pointer simulation before clicks |
@@ -213,7 +216,7 @@ Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk 
 
 ### Outreach
 
-Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
+Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
 
 ### Pause after a challenge
 
@@ -229,9 +232,11 @@ How many times a failed scheduled job may be tried again: cautious 0, standard 0
 
 ### Warmup
 
-A new profile or a new computer runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.
+A new profile or a new computer runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses the warm-up's own window for every choice, so a brisk choice does not shorten a new profile's cautious period.
 
-A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.
+The warm-up is on by default and has three settings: `defaults.warmup` (on or off), `defaults.warmup_days` (14) and `defaults.warmup_start_percent` (25). Turning it off is explicit: only `false` does it, and a value nobody can read keeps it on. With it off, a new profile runs the preset you chose from its first run, still under every cap, quiet hour and published limit. In the app, the switch is under Posture › Limits › When and who says yes.
+
+A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 31-day ledger window (the longest warm-up you can set, and a day more) warms up again.
 
 ### The run history every limit counts
 

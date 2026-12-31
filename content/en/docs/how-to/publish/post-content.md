@@ -101,6 +101,27 @@ blowhorn media upload ~/Pictures/launch-day.jpg
 blowhorn content save --payload '{"Platform":"LinkedIn","Profile":"your-profile","Message Text":"Launch day.","mediaAssetIds":["<asset id>"]}'
 ```
 
+To keep your own copy of a file that has a link, fetch the link:
+
+```bash
+blowhorn media fetch https://example.com/launch-day.jpg --activity <activity id>
+```
+
+Blowhorn downloads the link over http or https, checks that it is an image or video by its
+contents, and keeps a copy in your Google Drive, then answers the ready asset id to use in
+`mediaAssetIds`. A Google Drive share link works, large files included. A Google Docs, Sheets
+or Slides link is refused by name. When the Drive file is private the answer is `needs_pick`
+with the file id: allow it with one click in Google's file picker, then fetch again. With no
+Google Drive connected the link is only checked, and the post uses the link. You do not have to
+run this yourself: `content save` copies an activity's media links, and a post run copies any
+that another client saved without a copy, so posting does not depend on the link still working.
+A dry run keeps no copy.
+For another activity of the same order, copy the asset instead of fetching again:
+
+```bash
+blowhorn media copy <asset id> --activity <other activity id>
+```
+
 To use a file that is already in Google Drive, pick it instead of uploading it:
 
 ```bash
@@ -117,6 +138,8 @@ command still succeeds as long as one file imported.
 `blowhorn media quota` lists the file types, sizes and Google Drive connections an
 upload may use. Blowhorn sends the file exactly as you give it, so a photo or video
 keeps any location data it carries. See [`media`](/docs/reference/cli/media/).
+
+The Chrome extension's side panel does the same for you: drop a file or an image link in its **Media** well ([the Media well](/docs/reference/use-the-chrome-extension/)).
 
 Blowhorn checks an item's files three times before they post, and keeps them until
 they do:
@@ -141,8 +164,9 @@ they do:
 
 An item that has already posted is not checked again.
 
-In New order, a file you drop still needs its link pasted below the landing
-zone: a dropped file with no link is refused when you deploy.
+In New order, a media link you paste is fetched and copied while the order is
+still a draft, and **Deploy** waits until it is ready. See
+[Use the desktop app](/docs/reference/use-the-desktop-app/).
 
 ## Related
 

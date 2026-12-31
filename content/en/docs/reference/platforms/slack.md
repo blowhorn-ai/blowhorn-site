@@ -73,9 +73,28 @@ its reactions only.
 
 Slack may allow some apps one `conversations.replies` call a minute: Blowhorn waits out Slack's
 `Retry-After` for up to three minutes a run, then stops, and the messages not yet read go first
-on the next run. Slack has no followers, so Followers reads "not offered", and a channel's
-member count is never recorded as one. `blowhorn analytics daily` works each day's change from
-two readings of a message and marks it derived.
+on the next run. `blowhorn analytics daily` works each day's change from two readings of a
+message and marks it derived.
+
+## Channel members
+
+Each run also reads the member count of every channel a profile has sent a message to, with
+`conversations.info` and `include_num_members`, and records it as that day's **Members** of the
+channel, a level of the channel itself. It needs no paid Slack plan.
+
+| Needs | For |
+|---|---|
+| `channels:read` | a public channel's member count |
+| `groups:read`, `im:read` or `mpim:read` | a private channel, a direct message or a group message |
+
+Slack gives only the current count, so Blowhorn's daily reading is the history, and the change from
+one day to the next is worked out from two readings and marked derived. A channel is read once a run
+however many profiles post to it, and one read again the same day replaces that day's reading.
+
+A channel the token cannot read, for a missing permission or because the app cannot see it, is
+skipped on its own: the summary's Status names the permission Slack says is missing, and the other
+channels and the message figures still go on. Members are never recorded as followers, and they are
+never added into a total across platforms. Slack has no followers, so Followers reads "not offered".
 
 ## From the command line
 

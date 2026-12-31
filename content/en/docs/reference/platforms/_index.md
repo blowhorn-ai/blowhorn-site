@@ -38,7 +38,7 @@ in the how-to guides linked under Related.
 
 <!-- BEGIN generated reach: cargo xtask capabilities-docs; do not edit -->
 
-Eight platforms work today. Four drive your own signed-in Google Chrome through the extension: LinkedIn, X, Reddit, and Hacker News. Four work through their APIs above the browser: Slack, Bluesky, GitHub, and YouTube. Instagram, TikTok, and Facebook are coming soon and not generally available yet.
+Eight platforms work today. Three drive your own signed-in Google Chrome through the extension: LinkedIn, X, and Reddit. Five work through their APIs above the browser: Hacker News, Slack, Bluesky, GitHub, and YouTube. Instagram, TikTok, and Facebook are coming soon and not generally available yet.
 
 <!-- END generated reach -->
 

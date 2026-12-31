@@ -216,11 +216,20 @@ is the one the command and the service read, and the other way round.
   Try a dry run first and tell us what you see. A command the Windows engine
   does not answer says so plainly, points you to `blowhorn --help` for the ones
   it does, and changes nothing.
+- Collecting analytics has run on Windows only against local stand-ins, never a
+  real account. `blowhorn analytics --platform bluesky`, `github`, `youtube`,
+  `slack` and `hn` answer, typed or scheduled. LinkedIn and X collection, and a
+  `--platform all` or a bare `blowhorn analytics` that resolves to `all` (no
+  platform set in your settings or environment), which includes them, are
+  refused plainly with the other unavailable commands, because they read pages
+  through Chrome, which nobody has yet verified on Windows. Reading the figures
+  you already hold (Performance, history, exports) works on Windows as before.
 - The background service that runs your schedule when you sign in to Windows:
   the app sets it up the first time it starts and it runs a pass, but the only
-  scheduled commands a Windows computer can run so far are `report` and
-  `post`. A schedule
-  row for any other command is left for another computer to run, and
+  scheduled commands a Windows computer can run so far are `report`, `post`
+  and `analytics` for Bluesky, GitHub, YouTube, Slack or Hacker News. A schedule
+  row for any other command, or for `analytics` on LinkedIn, X or all
+  platforms, is left for another computer to run, and
   `blowhorn schedule why` says so. Nobody has yet watched it start at a real
   sign-in.
 - A live connection and page action through the Chrome extension have not
@@ -258,7 +267,7 @@ is the one the command and the service read, and the other way round.
   - the first-run setup command (`blowhorn setup`), which assumes a Unix shell
   - stopping every computer (`blowhorn stop --all`)
   - checking sign-ins (`blowhorn profile status --check-sessions`)
-  - collecting analytics
+  - collecting LinkedIn and X analytics
 - Blowhorn's desktop, a macOS desktop (Space) of its own for Blowhorn's
   Chrome window, is a Mac feature that no Windows preview adds. Settings on
   Windows does not offer it, and `blowhorn chrome spaces-setup` answers

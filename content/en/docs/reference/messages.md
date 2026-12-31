@@ -153,6 +153,12 @@ host:
 The activity fails and stays pending; nothing was published, and the run goes
 on to the next activity. The caps are Blowhorn's own, not a platform's limit.
 
+An activity `sent, outcome not read` (a Slack, Bluesky, YouTube or GitHub send) means an earlier
+run, or another computer, already claimed that send in your account and its answer was never
+recorded. Nothing is sent again; check the platform first. To send it again, clear "Date Promoted"
+with `blowhorn content save`: that also lets go the earlier send, so the next run posts the
+activity (a queued comment row too). A Bluesky follow is let go the same way by a completed `blowhorn unfollow` of that account.
+
 An activity `clicked, outcome not read` is not an error: the sending control
 was clicked and no confirmation was read back. Check the platform,
 then clear "Date Promoted" to try again or leave it. See

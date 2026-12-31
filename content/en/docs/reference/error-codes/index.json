@@ -2448,6 +2448,76 @@
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1058/"
     },
     {
+      "code": "blowhorn-engine-1059",
+      "numericCode": "1059",
+      "moniker": "ErrMediaLinkIsDocument",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "This link is a Google document, not an image or video.",
+      "longDescription": "The link opens a Google Docs, Sheets, Slides, Forms or Drawings file. Blowhorn copies images and videos only, so it kept no copy and nothing was created. Fetching the same link again gives the same answer.",
+      "probableCauses": [
+        {
+          "id": "document-link",
+          "description": "The link was copied from a Google Docs, Sheets, Slides, Forms or Drawings page rather than from an image or video file.",
+          "remediations": [
+            {
+              "id": "share-the-media-file",
+              "description": "Share the image or video file itself from Google Drive, or save it and add it with `blowhorn media upload`."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1059/"
+    },
+    {
+      "code": "blowhorn-engine-1060",
+      "numericCode": "1060",
+      "moniker": "ErrSelectorBundleRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-engine"
+      },
+      "severity": "error",
+      "shortDescription": "The selector bundle loaded for this activity cannot be used, so the activity did not run.",
+      "longDescription": "Before an activity acts through the Chrome extension, Blowhorn checks the selector bundle it loaded: the bundle's engine range must cover this Blowhorn, it must hold every selector the activity uses, none of those selectors may be withdrawn, and a newer bundle on this computer must not replace a group the activity uses. When one of these fails, Blowhorn stopped before it clicked or typed anything and nothing was sent. The run record names the bundle version and the sha256 of each selector group the activity uses.",
+      "probableCauses": [
+        {
+          "id": "selector-withdrawn",
+          "description": "A selector the activity uses, or its whole group, was withdrawn because the platform's page changed. This stops the activity even when you pinned the bundle.",
+          "remediations": [
+            {
+              "id": "update-blowhorn",
+              "description": "Update Blowhorn so it loads a current selector bundle, then run the activity again."
+            }
+          ]
+        },
+        {
+          "id": "bundle-stale",
+          "description": "A newer selector bundle is on this computer and replaces a selector group this activity uses, but the loaded bundle is older.",
+          "remediations": [
+            {
+              "id": "update-blowhorn",
+              "description": "Update Blowhorn so it loads a current selector bundle, then run the activity again."
+            }
+          ]
+        },
+        {
+          "id": "bundle-engine-mismatch",
+          "description": "The loaded bundle's engine range does not cover this Blowhorn, or it lacks a selector the activity uses.",
+          "remediations": [
+            {
+              "id": "update-blowhorn",
+              "description": "Update Blowhorn so it loads a current selector bundle, then run the activity again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-engine-1060/"
+    },
+    {
       "code": "blowhorn-extension-1000",
       "numericCode": "1000",
       "moniker": "ErrNativeHostMissing",
@@ -2796,6 +2866,1037 @@
         }
       ],
       "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-extension-1013/"
+    },
+    {
+      "code": "blowhorn-host-1000",
+      "numericCode": "1000",
+      "moniker": "ErrHostCliMissing",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn command line the Chrome helper starts is missing.",
+      "longDescription": "The native messaging host starts the Blowhorn command line to carry out a request from the extension, and it found none next to itself or where the app installs it, so the request did not run.",
+      "probableCauses": [
+        {
+          "id": "cli-not-installed",
+          "description": "The Blowhorn app was moved or removed, or its install is incomplete.",
+          "remediations": [
+            {
+              "id": "reinstall-app",
+              "description": "Reinstall the Blowhorn app, then try again."
+            },
+            {
+              "id": "open-app",
+              "description": "Open the Blowhorn app once so it repairs its Chrome helper, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1000/"
+    },
+    {
+      "code": "blowhorn-host-1001",
+      "numericCode": "1001",
+      "moniker": "ErrHostCliNotStarted",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "The Blowhorn command line could not be started for a request.",
+      "longDescription": "The native messaging host found the Blowhorn command line but the operating system refused to start it, so the request did not run.",
+      "probableCauses": [
+        {
+          "id": "cli-not-runnable",
+          "description": "The command line lost its permission to run, or the system's security software blocked it.",
+          "remediations": [
+            {
+              "id": "reinstall-app",
+              "description": "Reinstall the Blowhorn app, then try again."
+            },
+            {
+              "id": "allow-app",
+              "description": "Allow Blowhorn in the system's security settings, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1001/"
+    },
+    {
+      "code": "blowhorn-host-1002",
+      "numericCode": "1002",
+      "moniker": "ErrHostRequestRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "warning",
+      "shortDescription": "The Chrome helper could not turn a request into a Blowhorn command.",
+      "longDescription": "The extension sent a request whose fields the native messaging host could not turn into a command, so nothing ran.",
+      "probableCauses": [
+        {
+          "id": "app-extension-mismatch",
+          "description": "The Blowhorn app and the Chrome extension are different versions and disagree about what a request holds.",
+          "remediations": [
+            {
+              "id": "update-app",
+              "description": "Update the Blowhorn app and the Chrome extension to their latest versions, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1002/"
+    },
+    {
+      "code": "blowhorn-host-1003",
+      "numericCode": "1003",
+      "moniker": "ErrHostBusy",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "warning",
+      "shortDescription": "The Chrome helper is already working on too many requests.",
+      "longDescription": "The native messaging host runs a limited number of the extension's lookups at once, and this one arrived while all were taken, so it was not started.",
+      "probableCauses": [
+        {
+          "id": "too-many-asks",
+          "description": "Several panels or tabs asked at the same moment.",
+          "remediations": [
+            {
+              "id": "wait-and-retry",
+              "description": "Wait a few seconds, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1003/"
+    },
+    {
+      "code": "blowhorn-host-1004",
+      "numericCode": "1004",
+      "moniker": "ErrHostCommandTimedOut",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "warning",
+      "shortDescription": "A request through the Chrome helper took too long and was stopped.",
+      "longDescription": "The Blowhorn command line the native messaging host started did not finish within its time limit, so the host stopped it.",
+      "probableCauses": [
+        {
+          "id": "store-slow",
+          "description": "Your Blowhorn account or the network answered slowly.",
+          "remediations": [
+            {
+              "id": "check-network",
+              "description": "Check the network connection, then try again."
+            }
+          ]
+        },
+        {
+          "id": "command-stuck",
+          "description": "The command is stuck on this computer.",
+          "remediations": [
+            {
+              "id": "open-app",
+              "description": "Open the Blowhorn app once so it repairs its Chrome helper, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1004/"
+    },
+    {
+      "code": "blowhorn-host-1005",
+      "numericCode": "1005",
+      "moniker": "ErrHostCommandRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "warning",
+      "shortDescription": "Blowhorn declined the request the Chrome extension made.",
+      "longDescription": "The Blowhorn command line the native messaging host started refused the request on purpose, for example because you are signed out or the setting that allows it is off.",
+      "probableCauses": [
+        {
+          "id": "command-declined",
+          "description": "The command's own rules refused it, for example no one is signed in to Blowhorn.",
+          "remediations": [
+            {
+              "id": "check-app",
+              "description": "Open the Blowhorn app, check that you are signed in and the feature is on, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1005/"
+    },
+    {
+      "code": "blowhorn-host-1006",
+      "numericCode": "1006",
+      "moniker": "ErrHostAnswerUnreadable",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "The Chrome helper could not read the Blowhorn command line's answer.",
+      "longDescription": "The Blowhorn command line ended with an answer the native messaging host could not read or that was too large, so nothing was handed to the extension.",
+      "probableCauses": [
+        {
+          "id": "version-mismatch",
+          "description": "The command line and the helper are different versions of Blowhorn.",
+          "remediations": [
+            {
+              "id": "update-app",
+              "description": "Update the Blowhorn app and the Chrome extension to their latest versions, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1006/"
+    },
+    {
+      "code": "blowhorn-host-1007",
+      "numericCode": "1007",
+      "moniker": "ErrHostTypingPlanRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "warning",
+      "shortDescription": "The Chrome helper refused a typing plan request.",
+      "longDescription": "The extension asked the native messaging host to plan how a piece of text is typed, and the request could not be read, so no plan was made and the step did not type.",
+      "probableCauses": [
+        {
+          "id": "app-extension-mismatch",
+          "description": "The Blowhorn app and the Chrome extension are different versions and disagree about the request.",
+          "remediations": [
+            {
+              "id": "update-app",
+              "description": "Update the Blowhorn app and the Chrome extension to their latest versions, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1007/"
+    },
+    {
+      "code": "blowhorn-host-1008",
+      "numericCode": "1008",
+      "moniker": "ErrHostBridgeAuthFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "A Blowhorn run was refused by the Chrome helper's bridge.",
+      "longDescription": "A run connected to the native messaging host's bridge without the secret that proves it belongs to this computer's Blowhorn, so the host closed the connection.",
+      "probableCauses": [
+        {
+          "id": "pairing-key-changed",
+          "description": "The run was started from another account or an older copy of Blowhorn whose pairing key no longer matches.",
+          "remediations": [
+            {
+              "id": "restart-app",
+              "description": "Quit and reopen the Blowhorn app and Chrome, then run the activity again."
+            }
+          ]
+        },
+        {
+          "id": "foreign-process",
+          "description": "A program that is not Blowhorn tried to use the bridge.",
+          "remediations": [
+            {
+              "id": "check-computer",
+              "description": "Check that no other program on this computer is connecting to Blowhorn's bridge."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1008/"
+    },
+    {
+      "code": "blowhorn-host-1009",
+      "numericCode": "1009",
+      "moniker": "ErrHostHomeNotSet",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "The Chrome helper cannot find the person's home folder.",
+      "longDescription": "The native messaging host needs the home folder to find Blowhorn's folders, and Chrome started it without one, so it exited.",
+      "probableCauses": [
+        {
+          "id": "no-home-in-environment",
+          "description": "Chrome was started from a service or script that sets no home folder.",
+          "remediations": [
+            {
+              "id": "open-chrome-normally",
+              "description": "Quit Chrome, then open it from the Dock, Start menu or launcher as you normally do."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1009/"
+    },
+    {
+      "code": "blowhorn-host-1010",
+      "numericCode": "1010",
+      "moniker": "ErrHostBadArguments",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "Chrome started the Blowhorn helper with arguments it does not know.",
+      "longDescription": "The native messaging host exited because its arguments were not ones it accepts, so the extension has no helper to talk to.",
+      "probableCauses": [
+        {
+          "id": "stale-launcher",
+          "description": "A launcher an older or newer install left passes arguments this helper does not know.",
+          "remediations": [
+            {
+              "id": "open-app",
+              "description": "Open the Blowhorn app once so it repairs its Chrome helper, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1010/"
+    },
+    {
+      "code": "blowhorn-host-1011",
+      "numericCode": "1011",
+      "moniker": "ErrHostBridgeFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-host"
+      },
+      "severity": "error",
+      "shortDescription": "The Chrome helper stopped because its link to Chrome broke.",
+      "longDescription": "The native messaging host could not keep reading Chrome's messages, so it exited and the extension lost the app until it reconnects.",
+      "probableCauses": [
+        {
+          "id": "chrome-link-broken",
+          "description": "Chrome closed the link abnormally or sent a message the host could not read.",
+          "remediations": [
+            {
+              "id": "reload-extension",
+              "description": "Reload the Blowhorn extension in chrome://extensions, then try again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-host-1011/"
+    },
+    {
+      "code": "blowhorn-mcp-1000",
+      "moniker": "ErrUnknownTool",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1000",
+      "severity": "warning",
+      "shortDescription": "The tool is not one this gateway offers.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. A tools/call named a tool that is not in the gateway's catalog. The catalog is generated from the vendored meshery/schemas operations and holds only reads, so nothing was sent to the Blowhorn service.",
+      "probableCauses": [
+        {
+          "id": "tool-not-offered",
+          "description": "The client asked for a tool this gateway does not offer, or mistyped its name.",
+          "remediations": [
+            {
+              "id": "list-tools",
+              "description": "Ask for the tool list again and use one of the names it returns."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1000/"
+    },
+    {
+      "code": "blowhorn-mcp-1001",
+      "moniker": "ErrInvalidArguments",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1001",
+      "severity": "warning",
+      "shortDescription": "The arguments did not match the tool's input schema.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway checks every call's arguments against the tool's input schema before it sends anything. These did not pass, so nothing was sent to the Blowhorn service. The answer names the failing locations, never the values.",
+      "probableCauses": [
+        {
+          "id": "argument-mismatch",
+          "description": "An argument is missing, unknown, or of the wrong type or size.",
+          "remediations": [
+            {
+              "id": "fix-arguments",
+              "description": "Check the argument names and limits in the tool list, then send the call again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1001/"
+    },
+    {
+      "code": "blowhorn-mcp-1002",
+      "moniker": "ErrRequestRefused",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1002",
+      "severity": "warning",
+      "shortDescription": "The gateway refused to send the request.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The arguments passed the tool's schema, but the request they make is one the gateway never sends, such as a path value that is not one segment or a URL over 8 KB. Nothing was sent to the Blowhorn service.",
+      "probableCauses": [
+        {
+          "id": "bad-path-value",
+          "description": "A path value is not a single valid segment.",
+          "remediations": [
+            {
+              "id": "one-resource",
+              "description": "Send a value that names one resource."
+            }
+          ]
+        },
+        {
+          "id": "url-too-long",
+          "description": "The request URL would be over 8 KB.",
+          "remediations": [
+            {
+              "id": "shorter-arguments",
+              "description": "Send shorter arguments."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1002/"
+    },
+    {
+      "code": "blowhorn-mcp-1003",
+      "moniker": "ErrCloudRejected",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1003",
+      "severity": "warning",
+      "shortDescription": "The Blowhorn service answered with a client error.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway sent the call to the Blowhorn service with the caller's own token, and Cloud answered with a 4xx status. The tool result carries Cloud's message.",
+      "probableCauses": [
+        {
+          "id": "not-found",
+          "description": "The identifier does not exist.",
+          "remediations": [
+            {
+              "id": "check-identifiers",
+              "description": "Check the identifiers in the call."
+            }
+          ]
+        },
+        {
+          "id": "no-access",
+          "description": "Your account cannot read it in the organization given.",
+          "remediations": [
+            {
+              "id": "check-organization",
+              "description": "Check organizationId, and that your account can access the resource there."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1003/"
+    },
+    {
+      "code": "blowhorn-mcp-1004",
+      "moniker": "ErrCloudFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1004",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service answered with a server error.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway sent the call to the Blowhorn service, and Cloud answered with a 5xx status. The call is a read, so trying it again is safe.",
+      "probableCauses": [
+        {
+          "id": "cloud-error",
+          "description": "The Blowhorn service had a problem handling the request.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            },
+            {
+              "id": "contact-support",
+              "description": "If it keeps failing, contact Blowhorn support."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1004/"
+    },
+    {
+      "code": "blowhorn-mcp-1005",
+      "moniker": "ErrCloudTimeout",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1005",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service did not answer in time.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway gives each call to the Blowhorn service 20 seconds, for the status and the whole body. Cloud's answer did not arrive in that time, so the gateway stopped waiting.",
+      "probableCauses": [
+        {
+          "id": "cloud-slow",
+          "description": "The Blowhorn service was slow to answer.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            }
+          ]
+        },
+        {
+          "id": "call-too-big",
+          "description": "The call asked for too much at once.",
+          "remediations": [
+            {
+              "id": "smaller-page",
+              "description": "Ask for a smaller page of results."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1005/"
+    },
+    {
+      "code": "blowhorn-mcp-1006",
+      "moniker": "ErrCloudUnreachable",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1006",
+      "severity": "error",
+      "shortDescription": "The gateway could not reach the Blowhorn service.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway could not open a connection to the Blowhorn service, or the connection failed before an answer came back. The call is a read, so trying it again is safe.",
+      "probableCauses": [
+        {
+          "id": "cloud-unavailable",
+          "description": "The Blowhorn service or the network between it and the gateway was unavailable.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1006/"
+    },
+    {
+      "code": "blowhorn-mcp-1007",
+      "moniker": "ErrCloudRedirect",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1007",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service answered with a redirect, which the gateway does not follow.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway never follows a redirect, so the caller's token can never be sent anywhere but the Blowhorn service's API. Cloud, or something in front of it, answered with one.",
+      "probableCauses": [
+        {
+          "id": "endpoint-moved",
+          "description": "The Blowhorn service moved the endpoint, or a proxy in front of it redirected the call.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            },
+            {
+              "id": "contact-support",
+              "description": "If it keeps failing, contact Blowhorn support."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1007/"
+    },
+    {
+      "code": "blowhorn-mcp-1008",
+      "moniker": "ErrResponseTooLarge",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1008",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service's answer was too large to return.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. The gateway returns at most 2 MB of the Blowhorn service's answer to one call. This answer was larger, so the gateway stopped reading it and returned nothing from it.",
+      "probableCauses": [
+        {
+          "id": "too-much-data",
+          "description": "The call matched more data than the gateway returns in one answer.",
+          "remediations": [
+            {
+              "id": "narrow-call",
+              "description": "Ask for a smaller page of results, or add filters to narrow the call."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1008/"
+    },
+    {
+      "code": "blowhorn-mcp-1009",
+      "moniker": "ErrResponseNotJson",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1009",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service's answer was not JSON.",
+      "longDescription": "Retired: the gateway 0.2.0 no longer runs tools, so nothing reports this code; the Blowhorn service does. The number is kept so it is never reused. Every the Blowhorn service API the gateway calls answers with JSON. This answer did not parse as JSON, so the gateway returned none of it.",
+      "probableCauses": [
+        {
+          "id": "unexpected-body",
+          "description": "The Blowhorn service answered with an unexpected body, or a proxy answered in its place.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            },
+            {
+              "id": "contact-support",
+              "description": "If it keeps failing, contact Blowhorn support."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1009/"
+    },
+    {
+      "code": "blowhorn-mcp-1010",
+      "moniker": "ErrRateLimited",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1010",
+      "severity": "warning",
+      "shortDescription": "Too many requests: the gateway's rate limit refused this one.",
+      "longDescription": "The gateway limits how many tool calls and resource reads one token can make, and how many requests one network address can send, in a minute, so a runaway client cannot flood the Blowhorn service or the activity feed. This request was over a limit, so nothing was sent to Cloud and nothing was recorded in your activity. The Retry-After header says how many seconds to wait.",
+      "probableCauses": [
+        {
+          "id": "too-many-calls",
+          "description": "This token made more tool calls and resource reads than the per-minute limit allows, often an agent calling a tool in a loop.",
+          "remediations": [
+            {
+              "id": "wait-retry-after",
+              "description": "Wait the number of seconds in the Retry-After header, then send the call again."
+            },
+            {
+              "id": "batch-calls",
+              "description": "Send fewer, larger calls: for example, ask for bigger pages instead of many small ones."
+            }
+          ]
+        },
+        {
+          "id": "shared-address",
+          "description": "Requests from every client on this network address count together, and together they passed the per-address limit.",
+          "remediations": [
+            {
+              "id": "wait-retry-after",
+              "description": "Wait the number of seconds in the Retry-After header, then send the call again."
+            },
+            {
+              "id": "fewer-requests-from-address",
+              "description": "Send fewer requests from this address, for example by reusing one session instead of initializing before every call."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1010/"
+    },
+    {
+      "code": "blowhorn-mcp-1011",
+      "moniker": "ErrUpstreamUnreachable",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1011",
+      "severity": "error",
+      "shortDescription": "The gateway could not reach the Blowhorn service.",
+      "longDescription": "The gateway carries every MCP request to the Blowhorn service's /mcp endpoint unchanged. It could not open a connection to Cloud, or the connection failed before an answer came back, so nothing was returned from Cloud. The request is answered 502.",
+      "probableCauses": [
+        {
+          "id": "cloud-unavailable",
+          "description": "The Blowhorn service or the network between it and the gateway was unavailable.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            },
+            {
+              "id": "contact-support",
+              "description": "If it keeps failing, contact Blowhorn support."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1011/"
+    },
+    {
+      "code": "blowhorn-mcp-1012",
+      "moniker": "ErrUpstreamTimeout",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1012",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service did not start answering in time.",
+      "longDescription": "The gateway gives the Blowhorn service 20 seconds to start its answer (the status and headers). Cloud did not, so the gateway stopped waiting and answered 504. A streamed body, once it has started, is not timed out.",
+      "probableCauses": [
+        {
+          "id": "cloud-slow",
+          "description": "The Blowhorn service was slow to answer.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1012/"
+    },
+    {
+      "code": "blowhorn-mcp-1013",
+      "moniker": "ErrUpstreamRedirect",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1013",
+      "severity": "error",
+      "shortDescription": "The Blowhorn service answered with a redirect, which the gateway does not follow.",
+      "longDescription": "The gateway never follows a redirect, so a caller's credentials can never be sent anywhere but the Blowhorn service's /mcp endpoint, and it never hands a Cloud redirect to the client. Cloud, or something in front of it, answered with one; the gateway answered 502.",
+      "probableCauses": [
+        {
+          "id": "endpoint-moved",
+          "description": "The Blowhorn service moved the endpoint, or a proxy in front of it redirected the request.",
+          "remediations": [
+            {
+              "id": "try-again",
+              "description": "Try again in a few minutes."
+            },
+            {
+              "id": "contact-support",
+              "description": "If it keeps failing, contact Blowhorn support."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1013/"
+    },
+    {
+      "code": "blowhorn-mcp-1014",
+      "moniker": "ErrRequestBodyTimeout",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "numericCode": "1014",
+      "severity": "warning",
+      "shortDescription": "The request body did not arrive in time.",
+      "longDescription": "The gateway gives a client 20 seconds to finish sending a request body (at most 1 MB). The body was not complete by then, so the gateway stopped reading it, sent nothing to the Blowhorn service, and answered 408.",
+      "probableCauses": [
+        {
+          "id": "slow-client",
+          "description": "The client or the network between it and the gateway sent the body too slowly, or stalled.",
+          "remediations": [
+            {
+              "id": "send-again",
+              "description": "Send the request again on a working connection."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1014/"
+    },
+    {
+      "code": "blowhorn-mcp-1015",
+      "numericCode": "1015",
+      "moniker": "ErrToolNotFound",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The MCP server has no tool with that name.",
+      "longDescription": "A tools/call named a tool the server does not serve. Nothing ran. The server serves one tool per operation of its OpenAPI bundle, and a client lists them with tools/list.",
+      "probableCauses": [
+        {
+          "id": "name-misspelled",
+          "description": "The client sent a tool name that is misspelled or from another server or version.",
+          "remediations": [
+            {
+              "id": "list-tools",
+              "description": "Call tools/list and use a name from its answer."
+            },
+            {
+              "id": "update-server",
+              "description": "If the tool is newer than this server, update Blowhorn so the server serves it."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1015/"
+    },
+    {
+      "code": "blowhorn-mcp-1016",
+      "numericCode": "1016",
+      "moniker": "ErrToolNotAvailable",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "warning",
+      "shortDescription": "That tool is labeled experimental and is not served.",
+      "longDescription": "The tool exists but is labeled experimental, so the server refuses it unless its operator opted in. Nothing ran.",
+      "probableCauses": [
+        {
+          "id": "experimental-tool",
+          "description": "The tool is hidden by default because its behavior is not settled.",
+          "remediations": [
+            {
+              "id": "use-another-tool",
+              "description": "Use a tool from tools/list instead."
+            },
+            {
+              "id": "operator-opt-in",
+              "description": "The person running the server can serve it by naming it in --allow-hidden-tool or BLOWHORN_MCP_ALLOW_HIDDEN_TOOLS and restarting the server."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1016/"
+    },
+    {
+      "code": "blowhorn-mcp-1017",
+      "numericCode": "1017",
+      "moniker": "ErrToolArgumentsInvalid",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The tool's arguments do not match its input schema.",
+      "longDescription": "The arguments the client sent failed the tool's inputSchema: a required argument is missing, one has the wrong type, or one is not allowed with another. Nothing ran.",
+      "probableCauses": [
+        {
+          "id": "arguments-wrong",
+          "description": "An argument is missing, misspelled, or the wrong type.",
+          "remediations": [
+            {
+              "id": "read-input-schema",
+              "description": "Read the message for the argument named, check the tool's inputSchema from tools/list, and send the call again with the arguments corrected."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1017/"
+    },
+    {
+      "code": "blowhorn-mcp-1018",
+      "numericCode": "1018",
+      "moniker": "ErrToolCallNotConfirmed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "warning",
+      "shortDescription": "A call that changes things was not confirmed, or was confirmed together with dry run.",
+      "longDescription": "A tool whose command changes an account, a file or the queue runs only with confirm set to true, and never together with dry_run. A command with no dry-run mode must be confirmed to run at all. The server refused the call and nothing ran.",
+      "probableCauses": [
+        {
+          "id": "not-confirmed",
+          "description": "The call did not set confirm, so the server treated it as a request to look and not to act.",
+          "remediations": [
+            {
+              "id": "confirm-the-call",
+              "description": "Ask the person whether the action should happen. If so, send the call again with confirm set to true."
+            },
+            {
+              "id": "preview-first",
+              "description": "Where the tool has a dry-run mode, send the call with dry_run set to true to see what it would do."
+            }
+          ]
+        },
+        {
+          "id": "both-set",
+          "description": "The call set confirm and dry_run together, which contradict each other.",
+          "remediations": [
+            {
+              "id": "set-one",
+              "description": "Send the call with only one of the two set."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1018/"
+    },
+    {
+      "code": "blowhorn-mcp-1019",
+      "numericCode": "1019",
+      "moniker": "ErrBlowhornProgramNotFound",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The MCP server cannot find or run the blowhorn program.",
+      "longDescription": "Each tool call runs the matching blowhorn command as a subprocess. The program the server was pointed at, or the one it ships beside, was missing or not executable, so the command never started.",
+      "probableCauses": [
+        {
+          "id": "path-wrong",
+          "description": "The path in --cli or BLOWHORN_MCP_CLI does not name an executable blowhorn.",
+          "remediations": [
+            {
+              "id": "fix-path",
+              "description": "Correct the path, or remove the setting so the server uses the blowhorn that ships with it, then restart the server."
+            }
+          ]
+        },
+        {
+          "id": "install-damaged",
+          "description": "The Blowhorn install was moved, removed or is damaged.",
+          "remediations": [
+            {
+              "id": "reinstall",
+              "description": "Reinstall Blowhorn, then restart the MCP server."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1019/"
+    },
+    {
+      "code": "blowhorn-mcp-1020",
+      "numericCode": "1020",
+      "moniker": "ErrToolTimedOut",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The tool's command ran past the server's time limit and was stopped.",
+      "longDescription": "The server bounds every call. It stopped the command when the limit passed. The command may have done part of its work before it stopped, so check its effect before sending the call again.",
+      "probableCauses": [
+        {
+          "id": "command-slow",
+          "description": "The command needed longer than the limit, for example a run that opens Chrome and waits on a platform.",
+          "remediations": [
+            {
+              "id": "raise-limit",
+              "description": "The person running the server can raise the limit with --timeout or BLOWHORN_MCP_TIMEOUT and restart the server."
+            },
+            {
+              "id": "check-then-retry",
+              "description": "Check what the command already did, then send the call again."
+            }
+          ]
+        },
+        {
+          "id": "command-stuck",
+          "description": "The command was waiting on something that never came, such as a signed-out account or a closed Chrome.",
+          "remediations": [
+            {
+              "id": "fix-the-wait",
+              "description": "Open Blowhorn to see what the run was waiting on, resolve it, and send the call again."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1020/"
+    },
+    {
+      "code": "blowhorn-mcp-1021",
+      "numericCode": "1021",
+      "moniker": "ErrToolCommandFailed",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The tool's command failed and gave no error code.",
+      "longDescription": "The blowhorn command ran and exited with a failure, and what it printed carries no registered error code. The result's text holds its own words. A failure the engine has a code for carries that code instead.",
+      "probableCauses": [
+        {
+          "id": "command-refused",
+          "description": "The command refused the request or met a condition it has no registered code for yet.",
+          "remediations": [
+            {
+              "id": "read-the-message",
+              "description": "Read the message in the result, change the arguments or the setup it names, and send the call again."
+            },
+            {
+              "id": "report-it",
+              "description": "If the message does not explain the failure, send diagnostics to Blowhorn support so the missing code is added."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1021/"
+    },
+    {
+      "code": "blowhorn-mcp-1022",
+      "numericCode": "1022",
+      "moniker": "ErrToolOutputInvalid",
+      "component": {
+        "type": "blowhorn",
+        "name": "blowhorn-mcp"
+      },
+      "severity": "error",
+      "shortDescription": "The command's output did not match the tool's output schema.",
+      "longDescription": "The command exited 0, but what it printed was not JSON or did not match the tool's outputSchema, so the server returned no structuredContent. The result's text holds the redacted output.",
+      "probableCauses": [
+        {
+          "id": "engine-older-or-newer",
+          "description": "The blowhorn program and the MCP server come from different Blowhorn versions, so the shapes differ.",
+          "remediations": [
+            {
+              "id": "align-versions",
+              "description": "Update Blowhorn so the program and the server are the same version, then restart the server."
+            }
+          ]
+        },
+        {
+          "id": "engine-bug",
+          "description": "The command printed an answer its own schema does not allow.",
+          "remediations": [
+            {
+              "id": "report-bug",
+              "description": "Send diagnostics to Blowhorn support with the tool's name."
+            }
+          ]
+        }
+      ],
+      "referenceUrl": "https://blowhorn.ai/docs/reference/error-codes/blowhorn-mcp-1022/"
     }
   ]
 }

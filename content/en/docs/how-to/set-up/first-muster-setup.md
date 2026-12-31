@@ -35,7 +35,9 @@ needs something your earlier setup did not do.
   your browser**, whether or not you have a Blowhorn account yet.
   The first screen also has **Watch the intro**, a short video from the Blowhorn
   YouTube channel. It does not play by itself, and the app asks YouTube for nothing
-  until you press it.
+  until you press it. Offline it shows "Watch when you're back online"
+  instead. Video tips on Home work the same way: a poster and a play button
+  online, and nothing is requested from YouTube until you press play.
 
   The button opens Blowhorn's sign-in page in your browser. If you are new,
   choose **Sign up** there. Either way, the browser brings you straight back
@@ -89,7 +91,8 @@ needs something your earlier setup did not do.
   where you are on every screen, and **Back** at the bottom left returns to
   the screen you came from, and moves the keyboard to its title. Blowhorn keeps
   the screens you have been through, so Back works the same after you quit and
-  reopen the app.
+  reopen the app. Going Back and then forward again with the same choices
+  never saves them a second time or opens another window.
 - **Profiles:** Blowhorn shows what it found in each Chrome
   profile: the Google account, and the platform accounts signed in or
   saved there. Mark each Chrome profile and each account **in use** or
@@ -104,7 +107,10 @@ needs something your earlier setup did not do.
   reads **Blowhorn needs a Google Chrome profile of its own**. Choose
   **Create Blowhorn's Google Chrome profile**, and Google Chrome is asked to open a new window
   in a profile of Blowhorn's own (Chrome should make the profile the
-  first time, and open the same one after). Your main profile is left
+  first time, and open the same one after). The window opens on the
+  sign-in page of the first account setup found, or LinkedIn's when it
+  found none, never a blank tab. Blowhorn posts from this profile, using
+  the accounts you sign in to there. Your main profile is left
   untouched. Sign in there once to LinkedIn, X and the rest.
 
   Until an account is signed in on Blowhorn's profile, a message above the
@@ -118,8 +124,10 @@ needs something your earlier setup did not do.
   and the message goes once an account is signed in there. You can add the
   rest later, any time.
 
-  A platform with no account signed in has **Set
-  up**. Its **Open in Google Chrome** opens that Chrome profile on the platform's
+  Each Chrome profile lists only the accounts Blowhorn found signed in.
+  The platforms it found none on fold into one row, **Sign in to another
+  platform**, with how many it holds; choose it to open the list. A platform
+  with no account signed in has **Set up** there. Its **Open in Google Chrome** opens that Chrome profile on the platform's
   sign-in page, before you confirm too, and saves nothing. Sign in there,
   then come back: the app notices the sign-in by itself (it looks when you
   return to its window and about every 15 seconds), or choose **Discover**.
@@ -176,7 +184,15 @@ needs something your earlier setup did not do.
   opens the extension's store page there, and the app carries on once
   the extension is current. If that page does not open, Blowhorn says
   why in the lower-right corner and the screen keeps its one message.
-  **Check again** stays on Getting ready for the install itself. If a step
+  **Check again** stays on Getting ready for the install itself. When
+  Getting ready holds, it says why and what clears it. If Blowhorn is on in
+  Google Chrome but the helper file it talks through is missing, **Check
+  again** adds it back. If the helper is out of date, **Check again**
+  updates it and the line asks you to restart Google Chrome. If the helper
+  is fine and Chrome has simply not connected, quit and reopen Google
+  Chrome, then **Check again**. A profile's row says the same in a few
+  words: **Helper file missing**, **Helper out of date** or **Not answering
+  yet**. If a step
   does stop with something wrong, its screen says what stopped in one
   sentence, and **Copy details** keeps the details for support: the command
   that failed, the Blowhorn version, the exit code and the reason, with tokens,

@@ -35,6 +35,21 @@ connected has lost its access, for example after you removed Blowhorn's access
 in your Google account. Choose **Reconnect** and sign in to that Google account
 again.
 
+## Choose when Blowhorn removes its copies
+
+Blowhorn keeps its own copy of the media in each post, in your Google Drive, so
+a post can always use it. Under **Connections**, **Remove media after posting**
+chooses when that copy is removed: **Right after it posts**, **30 days after it
+posts** (the choice until you change it) or **Never**. The file you started
+from is never touched, and nothing is removed before the post goes out. The
+choice applies to your whole organization, and only an administrator can change
+it. From the command line:
+
+```bash
+blowhorn media settings
+blowhorn media settings --remove-after never
+```
+
 ## From the command line
 
 Open the one-time connect page in your browser and wait up to five minutes for the

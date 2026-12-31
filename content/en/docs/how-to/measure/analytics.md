@@ -1,6 +1,6 @@
 ---
 title: "Collect and read your analytics"
-description: "Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers and Slack reactions and replies, read the history, one activity's result and the HTML report."
+description: "Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers and Slack reactions, replies and channel members, read the history, one activity's result and the HTML report."
 weight: 160
 aliases: [/docs/how-to/collect-analytics/]
 ---
@@ -36,12 +36,31 @@ day-to-day change as a derived figure. Slack may allow some apps one
 Slack names, for up to three minutes a run, and reads the messages not yet
 reached on the next run.
 
+New order and a schedule do not offer Collect analytics for Slack on its own
+yet. Run `blowhorn analytics --platform slack`, or collect for all platforms,
+which reads Slack too.
+
+The same run reads the member count of each channel the profile has sent a
+message to, once a day, with `conversations.info` and `include_num_members`. It
+needs the `channels:read` permission for a public channel (`groups:read`,
+`im:read` or `mpim:read` for a private channel, a direct message or a group
+message) and no paid Slack plan. The count is a level of the channel,
+kept as a figure of the channel itself; Slack gives only today's value, so each day's
+reading is the history and the change per day is worked out from two readings.
+Members are never counted as followers or added into a total across platforms.
+A channel the app cannot read is skipped, the run names the missing permission,
+and the other channels go on.
+
 Hacker News is read through its public API, with no sign-in and no browser: run
 `blowhorn analytics --platform hn --profile <name>` to read the points and
 comments of the stories Blowhorn submitted, and the replies to its comments, as
 they stand today. They show in Performance and Dispatches
 (`blowhorn analytics posts --platform hn`), and `analytics daily` shows the
-day-to-day change as a derived figure.
+day-to-day change as a derived figure. The run also records the account's karma
+for the day, read from the same API with the profile's `HN_USERNAME`; karma is
+its own figure, never followers, and `analytics daily --platform hn` shows the
+karma gained each day as `karma_gained`, the difference between two daily
+readings. The first day has nothing to difference against.
 
 Instagram is read through the Graph API with the profile's own Business or
 Creator account credential (`IG_USER_ID` and `IG_ACCESS_TOKEN`), with no browser.
@@ -160,6 +179,102 @@ page is read and nothing is recorded; the run says so. See
 A run for every profile, `--profile all` or a list of names, leaves LinkedIn
 out and says so, because a LinkedIn page's figures belong to one admin. Collect
 LinkedIn with one profile.
+
+## Measure GitHub repositories
+
+Name the repositories to measure as `owner/repo`, comma separated, with `--page`:
+
+```bash
+blowhorn analytics --platform github --profile ada --page acme/widget,acme/gadget
+```
+
+Each run reads every named repository's visits, unique visitors, clones and unique
+cloners for each day and records them in your Blowhorn account as days of the
+repository. A later run without `--page` reads again the GitHub repositories your
+account already holds. Under `--platform all`, a `--page` word that looks like
+`owner/repo` names a repository and every other word names a LinkedIn page. In a
+saved Collect analytics order, type the repositories in its page field.
+
+GitHub keeps only the last 14 days of traffic. The first run recovers those 14
+days, and every later run fills in any day it missed inside that span, so run it at
+least every two weeks. A gap longer than 14 days is lost for good: those days show
+as missing, never as zero. A day GitHub lists no clones for leaves the clones empty
+instead of recording 0.
+
+A unique count is one day's own number of distinct visitors or cloners, so it is
+never added across days. Performance shows the figures on its **GitHub
+repositories** card: visits and clones added over the days read, and the unique
+counts of the newest day. They are not part of the totals above it.
+
+Reading traffic needs a token with write access to the repository; see
+[the GitHub token](/docs/how-to/set-up/platform-accounts/#github). A repository the token cannot read fails
+only its own row, with the missing scope or permission read from GitHub's answer,
+and the other repositories are read. Referring sites and popular content are not
+collected.
+
+### Stars and release downloads
+
+The same run also reads each named repository's stars and release downloads, and
+these need no write access: the token's own access to the repository is enough.
+
+- **Stars.** The repository's star count is recorded each day it is read, and the
+  stars it gained each day are recorded from GitHub's star history, which lists
+  every week with a count for each day. The first run for a repository reads back
+  two years; a later run reads from a week before the newest day it holds. Stars
+  are a count of the repository's stars, never followers, and the people who starred
+  are never listed (GitHub shows that list only to a repository's admins and
+  collaborators).
+- **Downloads.** Each run reads the repository's releases once and records the sum of
+  every asset's downloads as the repository's total, and each release with its own
+  downloads so far. A release is read daily for its first two weeks, weekly to three
+  months, and monthly after. Draft releases are left out.
+
+GitHub gives downloads only as a running total, so a day's downloads are not a
+figure GitHub reports. `blowhorn analytics daily` works them out as the difference
+between two readings of the total, and marks the row `derived`. The first reading
+of a repository has none, and a fall in the total (a release or asset was deleted)
+counts as 0 for that day. The `traffic` rows of `analytics daily` carry `stars`,
+`stars_gained`, `release_downloads` and `downloads_gained` on the days they were read.
+
+### Forks, issues, pull requests, commits and community health
+
+The same run reads each named repository's activity, and none of it needs more than the
+token's own access to the repository (Metadata read for a fine-grained token).
+
+- **Forks and watchers.** The fork and watcher counts are recorded each day they are
+  read. The forks gained each day come from GitHub's forks list, which gives every
+  fork's creation date, so the first run reads back two years and a later run reads from
+  a week before the newest day it holds. A day with no new fork is recorded as 0, and a
+  deleted fork is never subtracted. The people who watch are never listed.
+- **Issues and pull requests.** The open issues and open pull requests are recorded
+  each day, and each run counts the issues opened and closed and the pull requests opened
+  and merged on each of the last seven days, so a day that was still open at the last
+  run is filled in. Open issues leave out pull requests.
+- **Commits, contributors and community health.** The commits of each day come from
+  GitHub's commit statistics (52 weeks, read back on the first run), the contributors
+  are a count, and community health is GitHub's score as a fraction (0.85 is 85%).
+  GitHub computes the commit and contributor statistics when they are asked for and
+  answers that they are not ready yet; the row's **Waiting** column names them, and the
+  next run reads them. Nothing waits for them.
+
+GitHub's request limits are honored: a run waits for the hour's budget to reset when
+GitHub says none is left, and pauses between repositories by the run's `--pace`. An
+organization that has not approved the Blowhorn app is named in the failed row, and a
+personal access token stored beside the app's connection reads that organization
+instead; see [the GitHub token](/docs/how-to/set-up/platform-accounts/#github).
+
+### On Windows
+
+On the Windows preview, collect Bluesky, GitHub, YouTube, Slack and Hacker News
+with `--platform` set to that platform, typed or in a scheduled Collect
+analytics order. LinkedIn, X, `--platform all` and a bare `blowhorn analytics`
+that resolves to one of them (no platform in your settings or environment means
+`all`) are refused there with "this command is not available on Windows yet",
+and change nothing; collect those on a Mac. A bare run with one of the five
+platforms set in your settings or environment runs. A scheduled order for one of them waits
+for another computer. Collecting has run on Windows only against local
+stand-ins, never a real account, so try one platform first and tell us what you
+see. Reading what you already hold works on Windows for every platform.
 
 ## Choose the LinkedIn pages
 
@@ -352,14 +467,15 @@ and in the chart's tooltip. A whole period says nothing. Stored months carry
 no unique impressions, so the Reach figure is left out of a long range's
 total, never shown as zero.
 
-On a plan with workspace analytics, Performance also shows a **Profiles /
-Workspace** switch beside the range. **Workspace** replaces the trend and cards
+On a plan with workspace analytics, the account picker beside the range also
+offers **Workspace**, under **All accounts**. **Workspace** replaces the trend and cards
 with a table, one row a period (weeks on 30 and 90 days, months on the longer
 ranges), with every seat's profiles added together. A column is a figure that
 adds; a figure no profile reported shows a dash, never zero. A period built from
 part of its days says "20 of 28 days", and a period the account can still restate
 is marked **Open**. A figure that does not add, such as people reached, is named
-under the table as not added. The switch is not shown on a plan without workspace
+under the table as not added. Pick an account or **All accounts** to return to the
+trend. The picker does not offer **Workspace** on a plan without workspace
 analytics.
 
 ## See the whole workspace (Team)

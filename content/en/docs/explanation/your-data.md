@@ -160,6 +160,14 @@ list. The extension's version and Chrome's major version go with it. The app
 reports these states through the same switch, and the extension itself never
 contacts a server.
 
+A problem report you send from the side panel is separate from that switch:
+nothing goes until you read the report and press **Send report**. It holds
+the activity's title and platform, the failed step, the site and kind of
+page with every handle, name and id replaced by `*`, the versions, the run's
+steps with their outcomes, the extension's own errors and your note, and it
+goes to the Blowhorn team as a support case with no name or email. See
+[Report a problem from Chrome](/docs/how-to/manage/report-a-problem-from-chrome/).
+
 The app reports the failures the engine cannot see for itself, through
 the same switch and the same queue:
 

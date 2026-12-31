@@ -65,13 +65,17 @@ are never returned.
 
 `blowhorn communities --platform reddit --profile <name>` lists the subreddits
 your Reddit account has joined, from a list kept on your computer, and opens no
-browser. `--refresh` reads the list again from Reddit's own joined-subreddits
-page in the same Chrome profile and keeps it. That read loads up to 5 pages of
-100, counts against the same 50 pages a day, and needs `defaults.reddit_reading`
-on. It is never run on a timer, so the list changes only when you ask. A list
-read as a different Reddit account than the profile's is never shown, and a
-failed or held refresh leaves the kept list as it was. The list says when it was
-read, and when Reddit had more joined subreddits than one read holds.
+browser. `--refresh` reads the list again from the Communities section of
+Reddit's home page in the same Chrome profile and keeps it. It opens no page you
+would not open yourself: the home page it has just checked your account on is
+read where it stands, so the list adds no page to the same 50 pages a day. It
+needs `defaults.reddit_reading` on. It is never run on a timer, so the list
+changes only when you ask. A list read as a different Reddit account than the
+profile's is never shown, and a failed or held refresh leaves the kept list as
+it was. A home page that names no joined subreddits keeps nothing either, so an
+empty section never replaces a list you have. The list says when it was read,
+and that it may not name every joined subreddit: whether that section names
+all of a long list is not yet confirmed (`complete` is `false` with `--json`).
 
 ## Related
 

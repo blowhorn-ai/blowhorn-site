@@ -1165,7 +1165,15 @@ or it does not parse - is never read as signed out: each platform whose
 sign-in is a cookie carries `session_unread: true` beside
 `signed_in: false`, the text form says "sign-in not read", and
 discovery records nothing about those sign-ins in your Blowhorn account.
-`session_unread` is absent when the sign-in was read. In the same way, a
+`session_unread` is absent when the sign-in was read. Before it says so,
+discovery and `chrome confirm` ask the Blowhorn extension connected in that
+same profile which sites are signed in and until when. The extension answers
+presence and expiry only, never a cookie value, for X, LinkedIn, Reddit,
+Hacker News and Slack; a site it could check is then read as signed in or
+signed out, with `session_expires_at` from its answer. GitHub stays unread
+while the profile is open, because the extension has no access to it, and so
+does every site when the extension is not connected, is an older version, or
+is busy with a run. The ask opens no tab and does not interrupt a run. In the same way, a
 `Login Data` file that is there but cannot be read - Google Chrome holds
 an open profile's saved logins locked - is never read as no saved login:
 each platform with no `username` carries `saved_login_unread: true`
@@ -1229,7 +1237,11 @@ reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
 in Chrome.", never "Not found yet", and one whose saved logins could not
 be read (`saved_login_unread`) and that shows no sign-in reads "Couldn't
-read the saved logins in Chrome.". A survey that records keeps the
+read the saved logins in Chrome.". Under the **Discover** button, the
+sites whose sign-in could not be read are named with their Chrome
+profile and the step that lets the next read through: "Couldn't check X
+in Work. Close every Google Chrome window that uses Work, then choose
+Discover." A survey that records keeps the
 expiry on the account in your Blowhorn account (below).
 
 For LinkedIn, X and Reddit the account is the browser sign-in, so
