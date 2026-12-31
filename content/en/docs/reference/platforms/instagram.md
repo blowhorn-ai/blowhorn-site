@@ -75,7 +75,7 @@ Instagram action stops before it opens anything and names this command.
 ## Related
 
 - [All platforms](/docs/reference/platforms/) - every platform, side by side.
-- [Refresh the Instagram access token](/docs/how-to/set-up/platform-accounts/#refresh-the-instagram-access-token) -
+- [Check the Instagram access token](/docs/how-to/set-up/platform-accounts/#check-the-instagram-access-token) -
   the token a Business or Creator account uses for the Graph API.
 - [Why Blowhorn uses your own browser](/docs/explanation/your-own-chrome/) - browser versus API.
 - [You're in control](/docs/explanation/youre-in-control/) - every safety control in one place.
