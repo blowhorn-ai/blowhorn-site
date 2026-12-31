@@ -38,6 +38,6 @@ Scout the ground and read the results.
 - **Collect performance statistics**: [LinkedIn](/docs/reference/platforms/linkedin/#action-analytics), [X](/docs/reference/platforms/x/#action-analytics), [Bluesky](/docs/reference/platforms/bluesky/#action-analytics), [GitHub](/docs/reference/platforms/github/#action-analytics), [YouTube](/docs/reference/platforms/youtube/#action-analytics); Coming soon: Instagram
 - **Find posts (find and watch)**: [Reddit](/docs/reference/platforms/reddit/#action-find), [Bluesky](/docs/reference/platforms/bluesky/#action-find), [GitHub](/docs/reference/platforms/github/#action-find)
 - **Read the subreddits a profile belongs to**: [Reddit](/docs/reference/platforms/reddit/#action-communities)
-- **List a repository&#39;s audience**: [GitHub](/docs/reference/platforms/github/#action-source)
+- **List a repository's audience**: [GitHub](/docs/reference/platforms/github/#action-source)
 
 [Sort and filter it in the docs](/docs/reference/platforms/actions/)

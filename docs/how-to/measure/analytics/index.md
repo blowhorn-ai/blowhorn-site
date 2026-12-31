@@ -1,7 +1,7 @@
 # Collect and read your analytics
 
 
-> Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers and Slack reactions and replies, read the history, one activity&#39;s result and the HTML report.
+> Collect LinkedIn, X, Bluesky, GitHub and YouTube follower numbers and Slack reactions and replies, read the history, one activity's result and the HTML report.
 
 
 

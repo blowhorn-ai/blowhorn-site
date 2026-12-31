@@ -1,4 +1,4 @@
-# Fix &#34;Blowhorn is damaged and can&#39;t be opened&#34;
+# Fix "Blowhorn is damaged and can't be opened"
 
 
 > What to do when macOS says Blowhorn is damaged after you download it from blowhorn.ai or GitHub.

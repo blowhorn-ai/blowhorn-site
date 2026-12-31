@@ -15,7 +15,7 @@ A post starts a conversation. A comment or reply joins one that is already movin
 
 ## Lend weight where it counts
 
-Amplification is the outcome most people underuse. Amplify actions run on LinkedIn, X, Reddit, Bluesky and YouTube. Reactions on GitHub and Slack, stars on GitHub, and follows on GitHub, X and Bluesky complete the set - these are how a queue says &#34;this matters&#34; without writing a word. They are the right tool for three jobs: lifting a teammate&#39;s post in its first hour, marking the community work you genuinely endorse, and keeping a steady, visible presence on days when you have nothing to publish. Supporters can amplify for free, as the subscription article in this series explains, so a wave of support costs the people lending it nothing.
+Amplification is the outcome most people underuse. Amplify actions run on LinkedIn, X, Reddit, Bluesky and YouTube. Reactions on GitHub and Slack, stars on GitHub, and follows on GitHub, X and Bluesky complete the set - these are how a queue says "this matters" without writing a word. They are the right tool for three jobs: lifting a teammate's post in its first hour, marking the community work you genuinely endorse, and keeping a steady, visible presence on days when you have nothing to publish. Supporters can amplify for free, as the subscription article in this series explains, so a wave of support costs the people lending it nothing.
 
 One boundary worth knowing: on GitHub, Blowhorn rallies reactions on issues and pull requests and stars repositories - it does not post there. Amplification is the GitHub outcome, and it is a deliberate one.
 

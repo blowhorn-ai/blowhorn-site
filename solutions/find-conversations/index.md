@@ -1,6 +1,6 @@
 # Find the threads where people are already asking for what you built. Show up as yourself.
 
-&gt; Blowhorn watches Reddit, Bluesky and GitHub for your keywords and lists only what is new. You reply on Reddit as yourself, from your own signed-in browser, and can preview each reply with a dry run first.
+> Blowhorn watches Reddit, Bluesky and GitHub for your keywords and lists only what is new. You reply on Reddit as yourself, from your own signed-in browser, and can preview each reply with a dry run first.
 
 ## Sound familiar?
 
