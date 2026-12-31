@@ -18,8 +18,9 @@ directly. Any other computer pushes a branch of its own,
 On each pass the collector copies every inbox file that reads as a gate run onto
 `test-results`, filed as history (not on master). It deletes the inbox branch
 only after that push succeeds, so a failed push loses nothing and the next pass
-tries again. A branch holding anything else stays and is named in the
-collector's output.
+tries again. A run that also reached `test-results` directly is already filed:
+its copy there is left as it is and its inbox branch is deleted. A branch
+holding anything else stays and is named in the collector's output.
 
 ## What a result cell says
 

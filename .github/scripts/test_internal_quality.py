@@ -332,6 +332,17 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(self.branches(), "")
         self.assertEqual(len(self.filed()), 1)
 
+    def test_a_branch_whose_run_was_also_pushed_straight_to_the_data_branch_is_deleted(self):
+        """blowhorn#6221 item 1: the filed copy says on master, the inbox copy is read as not, and they are one run."""
+        path = self.leave("one", self.document())
+        # The direct push is a commit of its own, so the inbox branch still adds the path.
+        direct = self.git(self.product, "commit-tree", "origin/test-results-inbox/one^{tree}",
+                          "-p", "origin/test-results", "-m", "direct")
+        self.git(self.product, "push", "-q", "origin", f"{direct}:refs/heads/test-results")
+        self.collect()
+        self.assertEqual(self.branches(), "")
+        self.assertIs(self.read(path)["on_master"], True)
+
     def test_a_branch_sharing_no_history_with_the_data_branch_is_filed(self):
         path = self.leave("one", self.document())
         tree = self.git(self.product, "rev-parse", "origin/test-results-inbox/one^{tree}")

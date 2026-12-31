@@ -263,13 +263,19 @@ def unpacked(raw: bytes):
         return None
 
 
+def same_run(held, doc: dict) -> bool:
+    """Whether a held file is this run apart from ``on_master``, which a run pushed straight to the branch sets."""
+    return isinstance(held, dict) and {**held, "on_master": None} == {**doc, "on_master": None}
+
+
 def sweep_inbox(product: Path, data: Path) -> tuple[int, dict]:
     """Copy every inbox branch's run file into the data worktree.
 
     A task chose what its file says about master, so it is filed as not on master: history only. Returns
     how many files are new there, and the branches with nothing left to file, ref -> (commit,
-    {path: the bytes that must be on origin before the branch goes}). A branch holding anything else, or
-    other contents for a path already taken, is kept and named.
+    {path: the bytes that must be on origin before the branch goes}). A path already taken by the same run
+    counts as filed and is left as it is, whatever it says about master. A branch holding anything else, or
+    another run for a path already taken, is kept and named.
     """
     copied, done, staged = 0, {}, {}
     for line in run("git", "ls-remote", "origin", INBOX + "*", cwd=product).decode().splitlines():
@@ -306,7 +312,7 @@ def sweep_inbox(product: Path, data: Path) -> tuple[int, dict]:
                     (data / path).write_bytes(held)
                     staged[path] = held
                     copied += 1
-                elif unpacked(held) != doc:
+                elif not same_run(unpacked(held), doc):
                     filed = False
                     continue
                 files[path] = held
