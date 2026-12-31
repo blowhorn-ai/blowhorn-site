@@ -134,13 +134,17 @@
     if (pager) pager.hidden = filtering;
   };
 
+  var select = function (tab) {
+    activeCategory = tab.getAttribute("data-category-tab");
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+    });
+    apply();
+  };
+
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
-      activeCategory = tab.getAttribute("data-category-tab");
-      tabs.forEach(function (t) {
-        t.setAttribute("aria-pressed", t === tab ? "true" : "false");
-      });
-      apply();
+      select(tab);
       if (history.replaceState) {
         history.replaceState(null, "", activeCategory === "all" ? location.pathname : "#" + activeCategory);
       }
@@ -169,12 +173,17 @@
   }
 
   // Deep link: #<category> preselects the tab, like the Layer5 docs
-  // videos landing this section is modelled on.
-  if (location.hash.length > 1) {
-    var wanted = location.hash.slice(1);
+  // videos landing this section is modelled on. No hash means "all"; a hash
+  // that names no category (the skip link's #main) changes nothing.
+  var selectFromHash = function () {
+    var wanted = location.hash.slice(1) || "all";
     tabs.forEach(function (tab) {
-      if (tab.getAttribute("data-category-tab") === wanted) tab.click();
+      if (tab.getAttribute("data-category-tab") === wanted) select(tab);
     });
+  };
+  if (tabs.length) {
+    window.addEventListener("hashchange", selectFromHash);
+    if (location.hash.length > 1) selectFromHash();
   }
 
   apply();

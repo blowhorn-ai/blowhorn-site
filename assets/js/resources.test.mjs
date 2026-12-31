@@ -103,11 +103,14 @@ function createEnvironment(hash = "") {
   });
 
   let cardDealCalled = 0;
+  const windowListeners = {};
+  const replaced = [];
   const window = {
     location: { hash, pathname: "/resources/videos/" },
     history: {
-      replaceState: () => {},
+      replaceState: (_state, _title, url) => replaced.push(url),
     },
+    addEventListener: (type, fn) => { windowListeners[type] = fn; },
     blowhornCardDeal: () => {
       cardDealCalled++;
     },
@@ -149,7 +152,12 @@ function createEnvironment(hash = "") {
     card2,
     card3,
     status,
+    replaced,
     getCardDealCount: () => cardDealCalled,
+    changeHash(next) {
+      window.location.hash = next;
+      windowListeners.hashchange?.();
+    },
   };
 }
 
@@ -216,6 +224,42 @@ test("deep-linking via location hash activates category and sets aria-pressed", 
   assert.equal(env.card1.hidden, false);
   assert.equal(env.card2.hidden, true);
   assert.equal(env.card3.hidden, false);
+});
+
+const pressed = (env) =>
+  env.categoryButtons
+    .filter((btn) => btn.getAttribute("aria-pressed") === "true")
+    .map((btn) => btn.getAttribute("data-category-tab"));
+
+test("changing the hash selects the matching category and its videos", () => {
+  const env = createEnvironment("#walkthroughs");
+
+  env.changeHash("#features");
+
+  assert.deepEqual(pressed(env), ["features"]);
+  assert.deepEqual(env.cards.map((c) => !c.hidden), [false, true, false]);
+  assert.equal(env.status.textContent, "1 of 3 videos shown");
+});
+
+test("removing the hash goes back to all videos without rewriting the URL", () => {
+  for (const empty of ["", "#"]) {
+    const env = createEnvironment("#features");
+
+    env.changeHash(empty);
+
+    assert.deepEqual(pressed(env), ["all"]);
+    assert.deepEqual(env.cards.map((c) => !c.hidden), [true, true, true]);
+    assert.deepEqual(env.replaced, []);
+  }
+});
+
+test("a hash that names no category leaves the selection alone", () => {
+  const env = createEnvironment("#features");
+
+  env.changeHash("#main");
+
+  assert.deepEqual(pressed(env), ["features"]);
+  assert.deepEqual(env.cards.map((c) => !c.hidden), [false, true, false]);
 });
 
 test("layouts/videos.html does not use role='tablist', role='tab', or aria-selected", () => {
