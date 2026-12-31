@@ -450,9 +450,13 @@ here, on the public site repository.
    and would merge before the dispatched run finished. The merge is made
    with `github.token`, whose pushes start no workflows, so the workflow
    then starts `site.yml` on `master` by the same dispatch, and that run
-   deploys. The merge is automatic. The only reasons it does not happen are
-   a failed check, which leaves the PR open for a human because a broken
-   site must not deploy, and a merge conflict with `master`, which
+   deploys. The merge is automatic. When a check fails, the PR
+   stays open, because a broken site must not deploy. Push the fix to the
+   `docs-sync` branch: once the site checks pass,
+   [`sync-docs-merge.yml`](../.github/workflows/sync-docs-merge.yml) merges
+   the PR and starts the deploy. To hold the PR, convert it to a draft: a
+   draft never merges. Marking it ready for review releases it, and it then
+   merges as soon as its checks are green. A merge conflict with `master` also stops the merge, which
    `make docs-sync-merge` reports on the PR and in the job log before it
    stops (it also stops, with a log line, if GitHub still cannot say
    whether the PR is mergeable after a minute). A re-run does not clear a conflict: while the PR is open, each

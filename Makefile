@@ -816,7 +816,7 @@ docs-sync-base:
 docs-sync-start-checks:
 	.github/scripts/sync-docs-start-checks.sh "$(SYNC_BRANCH)"
 
-## Merge the sync pull request once its site checks pass, then start the master site run that deploys (what sync-docs.yml runs last).
+## Merge the sync pull request once its site checks pass, unless it is a draft (on hold), then start the master site run that deploys (what sync-docs.yml runs last, and sync-docs-merge.yml when a fixed or released pull request is green).
 docs-sync-merge:
 	.github/scripts/sync-docs-merge.sh "$(SYNC_BRANCH)"
 

@@ -14,6 +14,7 @@ token's push would otherwise never start either.
 Run with `make test-scripts` (CI runs it too).
 """
 
+import json
 import os
 import re
 import stat
@@ -35,6 +36,11 @@ MERGE_SCRIPT = HERE / "sync-docs-merge.sh"
 MAKEFILE = ROOT / "Makefile"
 README = ROOT / "README.md"
 DEPLOY = ROOT / "docs" / "deploy.md"
+MERGE_WORKFLOW = ROOT / ".github" / "workflows" / "sync-docs-merge.yml"
+MERGE_CALL = "pr merge 7 --squash --match-head-commit abc123"
+# The site run a sync starts, as gh run list reports it.
+DISPATCHED = {"databaseId": 99, "headSha": "abc123", "event": "workflow_dispatch",
+              "status": "completed", "conclusion": "success", "createdAt": "2026-12-30T05:55:39Z"}
 
 
 class SyncDocsWorkflowTest(unittest.TestCase):
@@ -121,18 +127,22 @@ class SyncDocsWorkflowTest(unittest.TestCase):
         # protection, so it would merge before the checks finish.
         self.assertNotRegex(text, r"gh pr merge[^\n]*--auto")
 
-    def run_merge(self, checks_script, mergeable_script='echo MERGEABLE'):
+    def run_merge(self, checks_script, mergeable_script='echo MERGEABLE', runs=(DISPATCHED,), draft=False):
         """Run the merge script against a fake gh; return (result, log lines).
 
         checks_script is the shell body of the fake `gh pr checks`; the fake
         sees "$@" and a per-run call counter in "$n". mergeable_script is the
-        shell body answering `gh pr view --json mergeable`. Every other gh
+        shell body answering `gh pr view --json mergeable`. runs is what
+        `gh run list` holds, read through the script's own --jq filter by the
+        real jq. draft: the pull request is a draft. Every other gh
         call succeeds and is logged, so the log shows whether a merge happened.
         """
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             log = tmp / "gh.log"
             log_posix = log.as_posix()
+            runs_file = tmp / "runs.json"
+            runs_file.write_text(json.dumps(list(runs)), encoding="utf-8")
             gh = tmp / "gh"
             gh.write_text(
                 "#!/usr/bin/env bash\n"
@@ -144,9 +154,11 @@ class SyncDocsWorkflowTest(unittest.TestCase):
                 f'        n=$(grep -c "mergeable" "{log_posix}")\n'
                 f"{mergeable_script}\n"
                 '        ;;\n'
-                '      *) echo "7 OPEN abc123" ;;\n'
+                f'      *) echo "7 OPEN abc123 {str(draft).lower()}" ;;\n'
                 '    esac ;;\n'
-                '  "run list") echo "99 completed success" ;;\n'
+                '  "run list")\n'
+                '    while [ "$1" != "--jq" ]; do shift; done\n'
+                f'    jq -r "$2" "{runs_file.as_posix()}" | tr -d "\\r" ;;\n'
                 '  "pr checks")\n'
                 f'    n=$(grep -c "^pr checks" "{log_posix}")\n'
                 f"{checks_script}\n"
@@ -177,7 +189,7 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             "    echo \"no checks reported on the 'docs-sync' branch\" >&2; exit 1"
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("pr merge 7 --squash", calls)
+        self.assertIn(MERGE_CALL, calls)
         self.assertIn("workflow run site.yml --ref master", calls)
         self.assertIn("No checks are attached", result.stdout)
 
@@ -190,12 +202,12 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             '    echo "DCO fail"; exit 1'
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertNotIn("pr merge 7 --squash", calls)
+        self.assertNotIn(MERGE_CALL, calls)
 
     def test_merge_refuses_when_a_check_fails(self):
         result, calls = self.run_merge('    echo "DCO fail 0 https://x"; exit 1')
         self.assertNotEqual(result.returncode, 0)
-        self.assertNotIn("pr merge 7 --squash", calls)
+        self.assertNotIn(MERGE_CALL, calls)
         self.assertNotIn("workflow run site.yml --ref master", calls)
 
     def test_merge_waits_for_pending_checks_then_merges(self):
@@ -208,14 +220,14 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             "    esac"
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("pr merge 7 --squash", calls)
+        self.assertIn(MERGE_CALL, calls)
 
     def test_merge_reports_a_conflict_and_does_not_merge(self):
         result, calls = self.run_merge(
             'echo "DCO pass"', mergeable_script="echo CONFLICTING"
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertNotIn("pr merge 7 --squash", calls)
+        self.assertNotIn(MERGE_CALL, calls)
         self.assertTrue(any(c.startswith("pr comment 7 ") for c in calls))
         self.assertIn("merge conflict", result.stderr)
 
@@ -227,14 +239,70 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             mergeable_script='if [ "$n" -le 1 ]; then echo UNKNOWN; else echo MERGEABLE; fi',
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("pr merge 7 --squash", calls)
+        self.assertIn(MERGE_CALL, calls)
 
     def test_merge_refuses_an_unknown_mergeability_it_never_resolves(self):
         result, calls = self.run_merge(
             'echo "DCO pass"', mergeable_script="echo UNKNOWN"
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertNotIn("pr merge 7 --squash", calls)
+        self.assertNotIn(MERGE_CALL, calls)
+
+    def test_a_draft_is_on_hold_and_never_merges(self):
+        result, calls = self.run_merge('echo "DCO pass"', draft=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn(MERGE_CALL, calls)
+        self.assertNotIn("workflow run site.yml --ref master", calls)
+        self.assertIn("on hold", result.stdout)
+
+    def test_a_fix_pushed_to_the_branch_merges_on_its_own_site_run(self):
+        # A person's push starts a pull_request run, not a workflow_dispatch one.
+        pushed = dict(DISPATCHED, event="pull_request")
+        result, calls = self.run_merge('echo "DCO pass"', runs=[pushed])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(MERGE_CALL, calls)
+        self.assertIn("workflow run site.yml --ref master", calls)
+
+    def test_a_newer_failed_site_run_stops_the_merge(self):
+        failed = dict(DISPATCHED, databaseId=100, event="pull_request",
+                      conclusion="failure", createdAt="2026-12-30T06:30:00Z")
+        result, calls = self.run_merge('echo "DCO pass"', runs=[DISPATCHED, failed])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn(MERGE_CALL, calls)
+
+    def test_a_run_that_tested_nothing_is_not_a_verdict(self):
+        # The bot's own pull request gets a run that waits for approval, a
+        # second after the dispatched one (seen live on #1464).
+        waiting = dict(DISPATCHED, databaseId=100, event="pull_request",
+                       conclusion="action_required", createdAt="2026-12-30T05:55:40Z")
+        result, calls = self.run_merge('echo "DCO pass"', runs=[DISPATCHED, waiting])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(MERGE_CALL, calls)
+        result, calls = self.run_merge('echo "DCO pass"', runs=[waiting])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn(MERGE_CALL, calls)
+
+    def test_a_green_run_of_an_older_head_does_not_merge(self):
+        result, calls = self.run_merge('echo "DCO pass"', runs=[dict(DISPATCHED, headSha="0ld")])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn(MERGE_CALL, calls)
+
+    def test_the_merge_workflow_follows_the_site_checks_and_the_draft_state(self):
+        workflow = yaml.safe_load(MERGE_WORKFLOW.read_text(encoding="utf-8"))
+        site = yaml.safe_load(SITE_WORKFLOW.read_text(encoding="utf-8"))
+        sync = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        # YAML reads the bare key `on` as true.
+        triggers = workflow[True]
+        self.assertEqual(triggers["workflow_run"]["workflows"], [site["name"]])
+        self.assertEqual(triggers["workflow_run"]["branches"], [sync["jobs"]["sync"]["env"]["SYNC_BRANCH"]])
+        self.assertEqual(triggers["pull_request_target"]["types"], ["ready_for_review"])
+        job = workflow["jobs"]["merge"]
+        self.assertEqual(job["permissions"], {"contents": "write", "pull-requests": "write", "actions": "write"})
+        # With a write token, only master's own code may run.
+        checkouts = [step for step in job["steps"] if step.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual([step["with"]["ref"] for step in checkouts], ["master"])
+        # Sharing the sync's group would let a waiting merge cancel a waiting sync.
+        self.assertNotEqual(workflow["concurrency"]["group"], sync["concurrency"]["group"])
 
     def test_sync_commits_as_the_arjunmehta_git_account(self):
         # Runs the workflow's own commit step in a scratch repository. The

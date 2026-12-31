@@ -5,11 +5,13 @@
 # Why not GitHub's own auto-merge: master has no branch protection, so
 # auto-merge has no required checks to wait for and would merge at once -
 # before the site run the sync started on the branch has even registered.
-# That dispatched run is the only gate, so the merge waits for it here:
-# gate on the dispatched site.yml run itself (see below), and merge
+# That site run is the only gate, so the merge waits for it here:
+# gate on the site.yml run itself (see below), and merge
 # (squash) only when that run succeeds on the pull request's current
 # head. A failed run merges nothing: this script stops, and the pull
-# request stays open for a human. A merge conflict with master is the other
+# request stays open for a human. Once a fix pushed to the branch passes,
+# sync-docs-merge.yml runs this script again. A draft pull request is on
+# hold and never merges; marking it ready for review runs this script too. A merge conflict with master is the other
 # stop: it is reported on the pull request and in the job log.
 #
 # Why the second dispatch: the merge is made with github.token, and a
@@ -19,7 +21,7 @@
 # master it deploys (site.yml's deploy job runs for any event that is not
 # a pull request). The same trick as sync-docs-start-checks.sh, one ref
 # later. Run it through make (see the docs-sync-merge target);
-# sync-docs.yml calls the same target.
+# sync-docs.yml and sync-docs-merge.yml call the same target.
 #
 # Usage: sync-docs-merge.sh [BRANCH]  (default: docs-sync)
 #
@@ -28,13 +30,17 @@
 set -euo pipefail
 branch="${1:-docs-sync}"
 
-read -r pr state head <<< "$(gh pr view "$branch" --json number,state,headRefOid --jq '"\(.number) \(.state) \(.headRefOid)"')"
+read -r pr state head draft <<< "$(gh pr view "$branch" --json number,state,headRefOid,isDraft --jq '"\(.number) \(.state) \(.headRefOid) \(.isDraft)"')"
 if [ "$state" != "OPEN" ]; then
   echo "Sync pull request #$pr is $state, not OPEN; nothing to merge."
   exit 0
 fi
+if [ "$draft" = "true" ]; then
+  echo "Sync pull request #$pr is a draft, so it is on hold; not merging. Mark it ready for review to merge it."
+  exit 0
+fi
 
-# Gate on the dispatched site run itself, not on the pull request's
+# Gate on the site run itself, not on the pull request's
 # checks. A workflow_dispatch run attaches to the branch head but does
 # NOT appear as a pull request check, so the old wait - watch for the
 # site check "Lint, build and check" to show up on the pull request -
@@ -45,14 +51,19 @@ fi
 # 2026-10-23). The run is matched to the pull request's current head,
 # so a stale green run from an earlier head cannot merge untested docs.
 # latest_run prints "<databaseId> <status> <conclusion>" for the newest
-# workflow_dispatch site.yml run on this branch at the given head, or
-# nothing when no such run has registered yet.
+# site.yml run on this branch at the given head, or nothing when no such run
+# has registered yet. The sync starts its run with workflow_dispatch; a fix
+# someone pushes to the branch starts a pull_request run. The bot's own pull
+# request also gets a pull_request run that waits for approval and tests
+# nothing (action_required), so runs that never tested the head do not count.
 latest_run() {
   # gh's --jq takes a jq expression, not jq's --arg, so the head SHA
   # (hex, straight from gh pr view) is interpolated into the expression.
-  gh run list --workflow site.yml --branch "$branch" --event workflow_dispatch \
-    --limit 20 --json databaseId,headSha,status,conclusion,createdAt \
-    --jq "[.[] | select(.headSha == \"$head\")] | sort_by(.createdAt) | last
+  gh run list --workflow site.yml --branch "$branch" \
+    --limit 20 --json databaseId,headSha,event,status,conclusion,createdAt \
+    --jq "[.[] | select(.headSha == \"$head\")
+      | select(.event == \"workflow_dispatch\" or .event == \"pull_request\")
+      | select(.conclusion | IN(\"action_required\", \"cancelled\", \"skipped\") | not)] | sort_by(.createdAt) | last
      | select(.) | \"\(.databaseId) \(.status) \(.conclusion)\"" 2>/dev/null
 }
 run_id=""
@@ -62,21 +73,21 @@ for _ in $(seq 1 20); do
   sleep 30
 done
 if [ -z "$run_id" ]; then
-  echo "No workflow_dispatch site run for pull request #$pr head $head appeared; not merging."
+  echo "No site run for pull request #$pr head $head appeared; not merging."
   exit 1
 fi
-echo "Dispatched site run $run_id for pull request #$pr head $head."
+echo "Site run $run_id for pull request #$pr head $head."
 for _ in $(seq 1 60); do
   read -r _ status conclusion <<< "$(latest_run)"
   [ "$status" = "completed" ] && break
   sleep 30
 done
 if [ "$status" != "completed" ]; then
-  echo "Dispatched site run $run_id did not complete; not merging."
+  echo "Site run $run_id did not complete; not merging."
   exit 1
 fi
 if [ "$conclusion" != "success" ]; then
-  echo "Dispatched site run $run_id concluded $conclusion; not merging."
+  echo "Site run $run_id concluded $conclusion; not merging."
   exit 1
 fi
 
@@ -106,7 +117,7 @@ while :; do
   if grep -qi 'no checks reported' <<<"$out"; then
     attempt=$((attempt + 1))
     if [ "$attempt" -ge "$recheck_count" ]; then
-      echo "No checks are attached to pull request #$pr; the dispatched site run already gated it. Continuing to merge."
+      echo "No checks are attached to pull request #$pr; the site run already gated it. Continuing to merge."
       break
     fi
     sleep "$recheck_wait"
@@ -138,7 +149,8 @@ if [ "$mergeable" != "MERGEABLE" ]; then
   exit 1
 fi
 
-gh pr merge "$pr" --squash
+# Only the head the checks above passed on: a push made since is untested.
+gh pr merge "$pr" --squash --match-head-commit "$head"
 
 # The token's merge starts no push workflows (see header): start the
 # site run on master that deploys the merged docs.

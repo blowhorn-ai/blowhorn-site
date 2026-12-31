@@ -1,0 +1,64 @@
+name: Merge product docs sync
+
+# Merges the docs-sync pull request when it turns green after the sync run
+# itself has ended. sync-docs.yml tries the merge once, right after it opens
+# or updates the pull request. When a synced page breaks a check, someone fixes
+# it on the docs-sync branch, and by then that sync run is over. This workflow
+# picks the pull request up again:
+#   - when the site checks started by a push to its branch pass;
+#   - when it is marked ready for review.
+#
+# A draft is on hold: it never merges, however green it is. Mark the pull
+# request as a draft to hold it, and ready for review to release it.
+#
+# Both triggers run this file and the merge script from master, never from the
+# pull request, and only for the docs-sync branch of this repository, not a
+# fork's branch of the same name. See docs/deploy.md.
+
+on:
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+    branches: [docs-sync]
+  pull_request_target:
+    types: [ready_for_review]
+    branches: [master]
+
+permissions:
+  contents: read
+
+# Its own group: sharing sync-docs would let a waiting merge replace a waiting sync.
+concurrency:
+  group: sync-docs-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    name: Merge the sync pull request
+    # The site run the sync starts itself is a workflow_dispatch run, which
+    # the sync waits for and merges on.
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.event == 'pull_request'
+        && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.head_repository.full_name == github.repository)
+      || (github.event_name == 'pull_request_target'
+        && github.event.pull_request.head.ref == 'docs-sync'
+        && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      # Starts site.yml on master after the merge, which deploys.
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Merge the sync pull request and start the deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make docs-sync-merge SYNC_BRANCH=docs-sync

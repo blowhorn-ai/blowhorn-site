@@ -10,7 +10,8 @@ name: Sync product docs
 # with that same token is allowed and attaches to the branch head. Once those
 # checks pass the workflow merges the PR itself and starts site.yml on master
 # the same way — a merge made with that token starts no push workflows — and
-# that master run deploys. See docs/deploy.md.
+# that master run deploys. A pull request whose checks failed, or that was
+# held as a draft, is merged later by sync-docs-merge.yml. See docs/deploy.md.
 #
 # Triggers:
 #   - Manual: Actions > Sync product docs > Run workflow (input: ref).
@@ -156,7 +157,8 @@ jobs:
             echo "  pages in reference/cli/, regenerated from the product's CLI schema at that ref, land beside it."
             echo "- docs/reference/platforms/routes.json becomes data/routes.json, which the platform and action pages render."
             echo "- Gated pages (draft: true) stay unpublished until the product ungates them."
-            echo "- The sync merges this PR itself once the site checks it started on it pass, and the merge deploys."
+            echo "- This PR merges itself once its site checks pass, and the merge deploys. If a check fails, push the fix"
+            echo "  to this branch. To hold it, convert it to a draft; marking it ready for review releases it."
             echo
             echo "Converter warnings (fix the converter, not the product docs):"
             echo
