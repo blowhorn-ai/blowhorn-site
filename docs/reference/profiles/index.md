@@ -178,7 +178,7 @@ Google, that profile's YouTube figures deleted and the token cleared
 `blowhorn profile auth --platform instagram` exchanges the stored
 `IG_ACCESS_TOKEN` for a new one that lasts about 60 days and stores it
 only once Instagram answers with it
-([Refresh the Instagram access token](/docs/how-to/set-up/platform-accounts/#refresh-the-instagram-access-token)).
+([Check the Instagram access token](/docs/how-to/set-up/platform-accounts/#check-the-instagram-access-token)).
 
 LinkedIn and Hacker News also accept a **confirmed Chrome session**
 instead of a password: `LI_CHROME_SESSION` and `HN_CHROME_SESSION` name
