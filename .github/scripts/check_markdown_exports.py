@@ -30,7 +30,7 @@ def find(build_dir: Path) -> list[str]:
     for path in exports(build_dir):
         matches = BAD_RE.findall(path.read_text(encoding="utf-8"))
         if matches:
-            hits.append(f"{path.relative_to(build_dir)}: {len(matches)} x, first {matches[0]}")
+            hits.append(f"{path.relative_to(build_dir).as_posix()}: {len(matches)} x, first {matches[0]}")
     return hits
 
 
