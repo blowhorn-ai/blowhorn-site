@@ -39,7 +39,7 @@ Start from what you saw. Each symptom names its fix page.
 
 ## The app
 
-- **The menu-bar popup says the engine couldn't start, isn't responding, or
+- **The popover says the engine couldn't start, isn't responding, or
   asks you to move Blowhorn to Applications.** See [Fix Blowhorn when its
   engine won't start](/docs/how-to/troubleshoot/engine-wont-start/).
 - **macOS says Blowhorn is damaged and can't be opened.** See [Fix

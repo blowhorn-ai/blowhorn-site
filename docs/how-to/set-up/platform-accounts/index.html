@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="td-sidebar-nav-active-item">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -904,7 +908,7 @@
     </li>
     <li><a href="#instagram">Instagram</a>
       <ul>
-        <li><a href="#refresh-the-instagram-access-token">Refresh the Instagram access token</a></li>
+        <li><a href="#check-the-instagram-access-token">Check the Instagram access token</a></li>
       </ul>
     </li>
     <li><a href="#related">Related</a></li>
@@ -1619,11 +1623,12 @@ separate, and runs across the organization; see
 <a href="/docs/reference/platforms/youtube/#how-long-youtube-figures-are-kept">How long YouTube figures are kept</a>.</p>
 <h2 id="instagram">Instagram</h2><p>Blowhorn posts to Instagram in your signed-in Google Chrome. A Business or
 Creator account can instead publish through Instagram's Graph API with an
-Instagram Login access token, which needs no browser. That path is still
-being built: until it passes its live check, Blowhorn sends nothing to
-Instagram with the token, and the refresh below runs only as a preview.</p>
-<p>Store the account's numeric ID and its long-lived access token in the
-profile's credential:</p>
+access token from Meta's Unified Login, which needs no browser and no
+Facebook Page. That path is still being built: until it passes its live
+check, Blowhorn sends nothing to Instagram with the token, and the check
+below runs only as a preview.</p>
+<p>Store the account's numeric ID and its access token in the profile's
+credential:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1633,15 +1638,19 @@ profile's credential:</p>
       <span class="term-copy-text">Copy</span>
     </button>
   </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile <span class="nb">set</span> ada <span class="nv">IG_USER_ID</span><span class="o">=</span><span class="m">17841400000000000</span> <span class="nv">IG_ACCESS_TOKEN</span><span class="o">=</span>IGQVJ...</span></span></code></pre></div></div>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile <span class="nb">set</span> ada <span class="nv">IG_USER_ID</span><span class="o">=</span><span class="m">17841400000000000</span> <span class="nv">IG_ACCESS_TOKEN</span><span class="o">=</span>EAAB...</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<h3 id="refresh-the-instagram-access-token">Refresh the Instagram access token</h3><p>A long-lived Instagram Login token lasts about 60 days. Instagram
-refreshes it only once it is at least 24 hours old, and never after it
-has expired, so refresh it some time in between:</p>
+<p>A token made under Meta's older Instagram Login does not work here. The
+account ID is the same number under both.</p>
+<h3 id="check-the-instagram-access-token">Check the Instagram access token</h3><p>A Unified Login token has no expiry date, so there is nothing to renew.
+It stops working when the account's owner removes Blowhorn from their
+business portfolio's connected apps, or moves the Instagram account to
+another business portfolio. To find out whether a stored token still
+reaches its account:</p>
 <ol>
 <li>
-<p>See which profiles hold a token to refresh, sending nothing:</p>
+<p>See which profiles hold a token to check, sending nothing:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1656,7 +1665,7 @@ has expired, so refresh it some time in between:</p>
 </figure>
 </li>
 <li>
-<p>Refresh it:</p>
+<p>Check it:</p>
 <figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1669,20 +1678,20 @@ has expired, so refresh it some time in between:</p>
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn profile auth --platform instagram --profile ada</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
-<p>Blowhorn sends the stored token to Instagram once and stores the new
-one Instagram answers with over <code class="code-short">IG_ACCESS_TOKEN</code>. The summary says how
-long the new token lasts. Neither token is ever shown.</p>
+<p>Blowhorn sends the stored token to Meta once, reads which Instagram
+accounts it reaches, and confirms that <code class="code-short">IG_USER_ID</code> is one of them.
+The summary names the account. Nothing is stored, and the token is
+never shown.</p>
 </li>
 </ol>
-<p>If Instagram refuses, for example because the token is under 24 hours
-old or has expired, the summary gives Instagram's reason and nothing is
-stored, so the token you had still works if it had not expired. An
-expired token cannot be refreshed: make a new one and store it with
-<code class="code-short">profile set</code>. If Instagram says to slow down, Blowhorn stops for the
-rest of that run and skips the profiles it had not reached yet.</p>
-<p><code class="code-short">--profile all</code> refreshes every profile that holds <code class="code-short">IG_ACCESS_TOKEN</code>;
+<p>If the token no longer works, the summary gives Meta's reason. If it
+reaches other accounts but not the one in <code class="code-short">IG_USER_ID</code>, the summary says
+so: correct <code class="code-short">IG_USER_ID</code>, or connect the account again and store the new
+token with <code class="code-short">profile set</code>. If Meta says to slow down, Blowhorn stops for
+the rest of that run and skips the profiles it had not reached yet.</p>
+<p><code class="code-short">--profile all</code> checks every profile that holds <code class="code-short">IG_ACCESS_TOKEN</code>;
 <code class="code-short">profile auth --all</code> leaves Instagram out. Until the Graph path passes its
-live check, step 2 changes nothing and answers:</p>
+live check, step 2 sends nothing and answers:</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1705,12 +1714,12 @@ permission.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 29, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/platform-accounts.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
 </div><ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
-  <li><a href="/docs/how-to/set-up/map-chrome-profiles/" aria-label="Previous - Map Blowhorn profiles to Chrome profiles" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
+  <li><a href="/docs/how-to/set-up/see-your-voice-count/" aria-label="Previous - See your voice count" class="btn btn-primary"><span class="me-1">←</span>Previous</a></li>
   <li><a href="/docs/how-to/set-up/turn-on-bluesky/" aria-label="Next - Turn on Bluesky" class="btn btn-primary">Next<span class="ms-1">→</span></a></li>
 </ul>
 
@@ -1763,7 +1772,7 @@ permission.</li>
     </li>
     <li><a href="#instagram">Instagram</a>
       <ul>
-        <li><a href="#refresh-the-instagram-access-token">Refresh the Instagram access token</a></li>
+        <li><a href="#check-the-instagram-access-token">Check the Instagram access token</a></li>
       </ul>
     </li>
     <li><a href="#related">Related</a></li>

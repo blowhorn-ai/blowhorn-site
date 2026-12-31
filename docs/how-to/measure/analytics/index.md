@@ -42,6 +42,17 @@ they stand today. They show in Performance and Dispatches
 (`blowhorn analytics posts --platform hn`), and `analytics daily` shows the
 day-to-day change as a derived figure.
 
+Instagram is read through the Graph API with the profile's own Business or
+Creator account credential (`IG_USER_ID` and `IG_ACCESS_TOKEN`), with no browser.
+It is not on yet: the command answers only once the live check of Instagram's
+insights has passed. When it does, `blowhorn analytics --platform instagram
+--profile <name>` keeps the account's followers, views, reach, accounts engaged
+and total interactions for the day, and for each of its 25 most recent posts the
+views, reach, likes, comments, shares, saves and total interactions. Reach and
+accounts engaged are counts of distinct accounts in one period, so Performance
+never adds them across days. A figure Instagram does not answer, such as a post
+too new for insights, is left empty, never recorded as zero.
+
 GitHub is read through its REST API with the profile's own `GH_TOKEN`, the one
 `follow` and `star` use, in one request that needs no extra scope and no
 browser. A profile with no app connection is read with its
@@ -274,6 +285,29 @@ A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like
 the follower figures).
 
+## When your plan shows less than is kept
+
+Your account keeps up to two years of history on every plan, and your plan decides how much of it
+a read shows. On Free the history, daily, posts and rollup reads show the last 30 days. When a
+read was narrowed, the table is followed by one line, for example "Your plan shows the last 30
+days of history; everything back to 2025-03-02 is kept.", and the `--json` answer carries a
+`historyWindow` object (`days`, `earliestShown`, `earliestKept`, `narrowed`). With `--json` the
+line goes to stderr, so stdout stays one document. A `historyWindow` that is absent means no
+limit.
+
+## Take out everything kept
+
+```bash
+blowhorn analytics export
+blowhorn analytics export --format json --output ~/blowhorn-takeout
+blowhorn analytics export --table metricDaily --since 2025-01-01 --until 2025-12-31
+```
+
+`export` writes everything your account keeps, raw, to one file a table in a folder
+(`blowhorn-analytics-export` by default): `subjects`, `daily`, `activities`, `activity-readings`
+and `rollups`, as CSV or JSON. It is never narrowed, on any plan. `--dry-run` reads and counts and
+writes nothing. The files are readable by you alone.
+
 ## Read the daily figures
 
 ```bash
@@ -316,6 +350,42 @@ collected for 20 of 28 days, says "20 of 28 days" beside its name in the table
 and in the chart's tooltip. A whole period says nothing. Stored months carry
 no unique impressions, so the Reach figure is left out of a long range's
 total, never shown as zero.
+
+On a plan with workspace analytics, Performance also shows a **Profiles /
+Workspace** switch beside the range. **Workspace** replaces the trend and cards
+with a table, one row a period (weeks on 30 and 90 days, months on the longer
+ranges), with every seat's profiles added together. A column is a figure that
+adds; a figure no profile reported shows a dash, never zero. A period built from
+part of its days says "20 of 28 days", and a period the account can still restate
+is marked **Open**. A figure that does not add, such as people reached, is named
+under the table as not added. The switch is not shown on a plan without workspace
+analytics.
+
+## See the whole workspace (Team)
+
+```bash
+blowhorn analytics workspace
+blowhorn analytics workspace --since 6m --grain month --json
+blowhorn analytics workspace --since 90d --grain week --platform linkedin
+```
+
+On a plan with workspace analytics, `workspace` prints one row a period (`--grain`
+week, month, quarter or year; month by default) with every seat's profiles added
+together, over the range `--since` and `--until` name. It is one read of your
+account's totals for the whole range, not one read a profile. Each row says how
+many profiles contributed and how many of the period's days were collected out of
+the days it expects, such as "58 of 62 days", and whether the period is closed or
+can still be restated.
+
+A figure that does not add across profiles is never added. A distinct count, such as
+the people one day reached, is the same person counted once per profile and once per
+day, so `workspace` names it as not added instead of printing a sum. A figure no
+profile reported is left out of the row, never printed as zero. `--json` carries the
+rows as `periods`, the figures as `figures` and the ones left out as `not_added`.
+
+Without workspace analytics on your plan the answer is "available: false" and the
+plan's own sentence, and the exit code is 0. The command only reads; it never
+changes what is stored.
 
 ## Read your posts and their latest figures
 

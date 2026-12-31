@@ -14,7 +14,7 @@ Open **Activity** in the rail and switch to its **Routines** view. It opens on a
 day in the month opens that day, and the day view becomes the one it
 remembers.
 
-To add one, press the round **+** button in the lower right (or ⌘N, Ctrl+N on Windows) and under When to
+To add one, press the round **+** button in the lower right (or `⌘N` or `Ctrl+N`) and under When to
 march choose **Repeat it?** and a standing order, or click a free time in the day or
 week calendar to start one at that time. A standing order opens the routine editor on
 the profiles you picked, and runs on one platform, so pick only one under Dispatch to.
@@ -196,6 +196,30 @@ A start that had to wait also sends a system notification when it begins or is
 held; a start that began at once does not. **Do it anyway**, for an activity
 held by a pause or a Risk Profile hold, still runs through the pass, because a
 start has no override.
+
+To post one content item at once, give `post` the item's id (the `item_id`
+that `blowhorn content save --json` answers):
+
+```bash
+blowhorn schedule start post --content-item 0b6f7d52-5c1e-4f0a-9e0b-3c6a1d2e4f10 --profile work --platform linkedin
+```
+
+The start posts that item and nothing else of the queue, signed for its own
+profile and platform; a profile or platform that is not the item's is refused.
+The item must be ready: marked ready, not waiting for
+[approval before publishing](/docs/reference/configuration/#approval-before-publishing),
+and not posted yet. An item that waits for approval is refused with that reason
+and nothing is saved, and it posts once someone who may approve it does. The
+pauses, the stop, quiet hours and the Risk Profile hold apply as they do to any
+start. The item stays in your content queue and the run is recorded in your
+schedule and your run history as every post is.
+
+In the app, **Now** on a post, reply or amplify in New order saves the item and
+then starts it this way, so it goes out at once instead of waiting for the
+platform's next post routine. Where your posts wait for approval, or when the
+item is dated for later, nothing starts and the item waits as before. If the
+start is refused (a pause, quiet hours, a Risk Profile limit), the item stays in
+the queue and the line for it says why.
 
 `--dry-run` checks that the activity can be saved and says what a start would
 do, and saves and runs nothing. It does not tell you whether a pause or limit

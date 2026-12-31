@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -884,8 +888,11 @@
     <li><a href="#choose-the-linkedin-pages">Choose the LinkedIn pages</a></li>
     <li><a href="#read-x-post-figures">Read X post figures</a></li>
     <li><a href="#read-the-history">Read the history</a></li>
+    <li><a href="#when-your-plan-shows-less-than-is-kept">When your plan shows less than is kept</a></li>
+    <li><a href="#take-out-everything-kept">Take out everything kept</a></li>
     <li><a href="#read-the-daily-figures">Read the daily figures</a></li>
     <li><a href="#choose-a-longer-range-in-performance">Choose a longer range in Performance</a></li>
+    <li><a href="#see-the-whole-workspace-team">See the whole workspace (Team)</a></li>
     <li><a href="#read-your-posts-and-their-latest-figures">Read your posts and their latest figures</a></li>
     <li><a href="#read-one-activitys-result">Read one activity's result</a></li>
     <li><a href="#read-several-activities-results-at-once">Read several activities' results at once</a></li>
@@ -926,6 +933,15 @@ comments of the stories Blowhorn submitted, and the replies to its comments, as
 they stand today. They show in Performance and Dispatches
 (<code>blowhorn analytics posts --platform hn</code>), and <code class="code-short">analytics daily</code> shows the
 day-to-day change as a derived figure.</p>
+<p>Instagram is read through the Graph API with the profile's own Business or
+Creator account credential (<code class="code-short">IG_USER_ID</code> and <code class="code-short">IG_ACCESS_TOKEN</code>), with no browser.
+It is not on yet: the command answers only once the live check of Instagram's
+insights has passed. When it does, <code>blowhorn analytics --platform instagram --profile &lt;name&gt;</code> keeps the account's followers, views, reach, accounts engaged
+and total interactions for the day, and for each of its 25 most recent posts the
+views, reach, likes, comments, shares, saves and total interactions. Reach and
+accounts engaged are counts of distinct accounts in one period, so Performance
+never adds them across days. A figure Instagram does not answer, such as a post
+too new for insights, is left empty, never recorded as zero.</p>
 <p>GitHub is read through its REST API with the profile's own <code class="code-short">GH_TOKEN</code>, the one
 <code class="code-short">follow</code> and <code class="code-short">star</code> use, in one request that needs no extra scope and no
 browser. A profile with no app connection is read with its
@@ -1177,6 +1193,31 @@ total, so an X, Bluesky or GitHub profile has a net change and no unfollowed fig
 <p>A LinkedIn page also carries its reception: the latest impressions and
 reactions, the date they were read, and their 30-day change (derived, like
 the follower figures).</p>
+<h2 id="when-your-plan-shows-less-than-is-kept">When your plan shows less than is kept</h2><p>Your account keeps up to two years of history on every plan, and your plan decides how much of it
+a read shows. On Free the history, daily, posts and rollup reads show the last 30 days. When a
+read was narrowed, the table is followed by one line, for example &quot;Your plan shows the last 30
+days of history; everything back to 2025-03-02 is kept.&quot;, and the <code class="code-short">--json</code> answer carries a
+<code class="code-short">historyWindow</code> object (<code class="code-short">days</code>, <code class="code-short">earliestShown</code>, <code class="code-short">earliestKept</code>, <code class="code-short">narrowed</code>). With <code class="code-short">--json</code> the
+line goes to stderr, so stdout stays one document. A <code class="code-short">historyWindow</code> that is absent means no
+limit.</p>
+<h2 id="take-out-everything-kept">Take out everything kept</h2><figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span>
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span> --format json --output ~/blowhorn-takeout
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span> --table metricDaily --since 2025-01-01 --until 2025-12-31</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p><code class="code-short">export</code> writes everything your account keeps, raw, to one file a table in a folder
+(<code>blowhorn-analytics-export</code> by default): <code class="code-short">subjects</code>, <code class="code-short">daily</code>, <code class="code-short">activities</code>, <code class="code-short">activity-readings</code>
+and <code class="code-short">rollups</code>, as CSV or JSON. It is never narrowed, on any plan. <code class="code-short">--dry-run</code> reads and counts and
+writes nothing. The files are readable by you alone.</p>
 <h2 id="read-the-daily-figures">Read the daily figures</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1219,6 +1260,44 @@ collected for 20 of 28 days, says &quot;20 of 28 days&quot; beside its name in t
 and in the chart's tooltip. A whole period says nothing. Stored months carry
 no unique impressions, so the Reach figure is left out of a long range's
 total, never shown as zero.</p>
+<p>On a plan with workspace analytics, Performance also shows a <strong>Profiles /
+Workspace</strong> switch beside the range. <strong>Workspace</strong> replaces the trend and cards
+with a table, one row a period (weeks on 30 and 90 days, months on the longer
+ranges), with every seat's profiles added together. A column is a figure that
+adds; a figure no profile reported shows a dash, never zero. A period built from
+part of its days says &quot;20 of 28 days&quot;, and a period the account can still restate
+is marked <strong>Open</strong>. A figure that does not add, such as people reached, is named
+under the table as not added. The switch is not shown on a plan without workspace
+analytics.</p>
+<h2 id="see-the-whole-workspace-team">See the whole workspace (Team)</h2><figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace --since 6m --grain month --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace --since 90d --grain week --platform linkedin</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>On a plan with workspace analytics, <code class="code-short">workspace</code> prints one row a period (<code class="code-short">--grain</code>
+week, month, quarter or year; month by default) with every seat's profiles added
+together, over the range <code class="code-short">--since</code> and <code class="code-short">--until</code> name. It is one read of your
+account's totals for the whole range, not one read a profile. Each row says how
+many profiles contributed and how many of the period's days were collected out of
+the days it expects, such as &quot;58 of 62 days&quot;, and whether the period is closed or
+can still be restated.</p>
+<p>A figure that does not add across profiles is never added. A distinct count, such as
+the people one day reached, is the same person counted once per profile and once per
+day, so <code class="code-short">workspace</code> names it as not added instead of printing a sum. A figure no
+profile reported is left out of the row, never printed as zero. <code class="code-short">--json</code> carries the
+rows as <code class="code-short">periods</code>, the figures as <code class="code-short">figures</code> and the ones left out as <code class="code-short">not_added</code>.</p>
+<p>Without workspace analytics on your plan the answer is &quot;available: false&quot; and the
+plan's own sentence, and the exit code is 0. The command only reads; it never
+changes what is stored.</p>
 <h2 id="read-your-posts-and-their-latest-figures">Read your posts and their latest figures</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1460,7 +1539,7 @@ a new revision beside it. <code class="code-short">--dry-run</code> says what it
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 29, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/measure/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1498,8 +1577,11 @@ a new revision beside it. <code class="code-short">--dry-run</code> says what it
     <li><a href="#choose-the-linkedin-pages">Choose the LinkedIn pages</a></li>
     <li><a href="#read-x-post-figures">Read X post figures</a></li>
     <li><a href="#read-the-history">Read the history</a></li>
+    <li><a href="#when-your-plan-shows-less-than-is-kept">When your plan shows less than is kept</a></li>
+    <li><a href="#take-out-everything-kept">Take out everything kept</a></li>
     <li><a href="#read-the-daily-figures">Read the daily figures</a></li>
     <li><a href="#choose-a-longer-range-in-performance">Choose a longer range in Performance</a></li>
+    <li><a href="#see-the-whole-workspace-team">See the whole workspace (Team)</a></li>
     <li><a href="#read-your-posts-and-their-latest-figures">Read your posts and their latest figures</a></li>
     <li><a href="#read-one-activitys-result">Read one activity's result</a></li>
     <li><a href="#read-several-activities-results-at-once">Read several activities' results at once</a></li>

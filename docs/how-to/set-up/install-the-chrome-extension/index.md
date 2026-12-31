@@ -5,7 +5,8 @@
 
 
 
-Requires macOS 13 or newer and Google Chrome 142 or newer. See
+Requires the Blowhorn app on macOS 13 or newer or on 64-bit Windows 10 or 11,
+and Google Chrome 142 or newer. See
 [System requirements](/docs/reference/requirements/) for the compatibility
 matrix.
 

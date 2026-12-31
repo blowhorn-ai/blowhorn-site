@@ -55,9 +55,9 @@ the visible posture is what keeps a flow's waits running at pace. A
 change.
 
 A locked screen or a sleeping display covers that window too, which is the
-usual state of an idle Mac at a scheduled run. Blowhorn keeps its tab visible
+usual state of an idle computer at a scheduled run. Blowhorn keeps its tab visible
 to the page through Chrome's focus emulation, so the run's clicks and typing
-land at their usual pace while your Mac is locked.
+land at their usual pace while your computer is locked.
 
 ## Attach to the Chrome you have open
 

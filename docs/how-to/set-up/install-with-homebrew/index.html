@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -881,6 +885,7 @@
   <ul>
     <li><a href="#install">Install</a></li>
     <li><a href="#upgrade">Upgrade</a></li>
+    <li><a href="#if-blowhorn-does-not-answer-after-an-install-or-upgrade">If <code>blowhorn</code> does not answer after an install or upgrade</a></li>
     <li><a href="#uninstall">Uninstall</a></li>
     <li><a href="#related">Related</a></li>
   </ul>
@@ -964,6 +969,36 @@ version's folder during an upgrade. A launcher written by an earlier release
 still names one version. Run <code class="code-short">blowhorn setup</code> once after upgrading from such a
 release, and the launcher is rewritten. If the extension still does not connect, see
 <a href="/docs/how-to/troubleshoot/extension-connection/">Fix the Chrome extension connection</a>.</p>
+<h2 id="if-blowhorn-does-not-answer-after-an-install-or-upgrade">If <code class="code-short">blowhorn</code> does not answer after an install or upgrade</h2><p>This applies to Blowhorn 3.2.2 and earlier; later versions start without
+asking, whatever starts them. macOS checks a newly installed or upgraded
+<code class="code-short">blowhorn</code> the first time it starts. When that first start comes from the terminal you ran <code class="code-short">brew</code> in,
+it runs at once. When something else starts it first, such as Chrome, a
+scheduled job, an SSH session or an agent, macOS asks you to confirm in a
+dialog on the Mac's screen, and <code class="code-short">blowhorn</code> waits, printing nothing, until
+you answer.</p>
+<ol>
+<li>
+<p>Look at the Mac's own screen, through Screen Sharing if it is a remote
+Mac, and confirm the dialog about <code class="code-short">blowhorn</code> or <code class="code-short">blowhorn-host</code>. Each
+is asked about once per version.</p>
+</li>
+<li>
+<p>To skip the dialog for the <code class="code-short">blowhorn</code> command, run it once in the
+terminal you ran <code class="code-short">brew</code> in, right after each install or upgrade:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn --version</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+</li>
+</ol>
 <h2 id="uninstall">Uninstall</h2><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -986,7 +1021,7 @@ release, and the launcher is rewritten. If the extension still does not connect,
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 19, 2026
+  Last modified December 29, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/install-with-homebrew.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1021,6 +1056,7 @@ release, and the launcher is rewritten. If the extension still does not connect,
   <ul>
     <li><a href="#install">Install</a></li>
     <li><a href="#upgrade">Upgrade</a></li>
+    <li><a href="#if-blowhorn-does-not-answer-after-an-install-or-upgrade">If <code>blowhorn</code> does not answer after an install or upgrade</a></li>
     <li><a href="#uninstall">Uninstall</a></li>
     <li><a href="#related">Related</a></li>
   </ul>

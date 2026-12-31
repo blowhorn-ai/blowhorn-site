@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -1009,7 +1013,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-login">blowhorn auth login</h2><p>Sign in to Blowhorn at <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> in your browser.</p>
-<p>Opens <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a>, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed. After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> to start the beta. <code class="code-short">--no-browser</code> prints the sign-in address instead of opening it; <code class="code-short">--json</code> opens no browser either, its first line names the address to open (the desktop app runs <code class="code-short">--no-browser</code> <code class="code-short">--json</code> and opens it itself). <code class="code-short">--dry-run</code> names where it would sign in and opens, waits for and saves nothing.</p>
+<p>Opens <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a>, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed. After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to <a href="https://cloud.blowhorn.ai">https://cloud.blowhorn.ai</a> to start the beta. <code class="code-short">--no-browser</code> prints the sign-in address instead of opening it; <code class="code-short">--json</code> opens no browser either, its first line names the address to open (the desktop app runs <code class="code-short">--no-browser</code> <code class="code-short">--json</code> and opens it itself). <code class="code-short">--dry-run</code> names where it would sign in and opens, waits for and saves nothing.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1086,7 +1090,7 @@
 </figure>
 <p>Output: json lines with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-logout">blowhorn auth logout</h2><p>Sign out of Blowhorn and clear the local entitlement attestation cache.</p>
-<p>Removes the token <code class="code-short">blowhorn auth login</code> saved (Keychain item ai.blowhorn.cloud-token), the account it wrote to cloud.yaml (organization_id, display_name and the account facts), the process cache and the Keychain attestation item (ai.blowhorn.entitlement.v2). Unset <code class="code-short">BLOWHORN_CLOUD_TOKEN</code> in the shell if it was exported.</p>
+<p>Removes the token <code class="code-short">blowhorn auth login</code> saved (the credential store item ai.blowhorn.cloud-token), the account it wrote to cloud.yaml (organization_id, display_name and the account facts), the process cache and the attestation item (ai.blowhorn.entitlement.v2). Unset <code class="code-short">BLOWHORN_CLOUD_TOKEN</code> in the shell if it was exported.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1227,7 +1231,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-signup">blowhorn auth signup</h2><p>Create a Blowhorn account from the command line, with no browser.</p>
-<p>Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with <code class="code-short">--signup-id</code> and <code class="code-short">--code</code> verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way <code class="code-short">blowhorn auth login</code> does. The token, your password and the signup verifier are never printed. <code class="code-short">--password-stdin</code> reads the password from stdin (preferred for agents); <code class="code-short">--password</code> is also accepted. <code class="code-short">--json</code> prints one object and never prompts. <code class="code-short">--resend</code> asks Blowhorn to email a new code for a signup started on this computer. <code class="code-short">--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --signup</code>.</p>
+<p>Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with <code class="code-short">--signup-id</code> and <code class="code-short">--code</code> verifies it. It also keeps the API token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml), the same way <code class="code-short">blowhorn auth login</code> does. The token, your password and the signup verifier are never printed. <code class="code-short">--password-stdin</code> reads the password from stdin (preferred for agents); <code class="code-short">--password</code> is also accepted. <code class="code-short">--json</code> prints one object and never prompts. <code class="code-short">--resend</code> asks Blowhorn to email a new code for a signup started on this computer. <code class="code-short">--dry-run</code> names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use <code>blowhorn auth login --signup</code>.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1346,7 +1350,7 @@
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 <h2 id="blowhorn-auth-status">blowhorn auth status</h2><p>Show whether Blowhorn credentials and an entitlement attestation are present.</p>
-<p>Reports token configured (never the token value), organization id, api_base, enforcement mode (<code class="code-short">BLOWHORN_ENTITLEMENT</code>), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; <code>BLOWHORN_CLOUD_ORGANIZATION</code> still wins when set, and the plan read and shown is that organization's. <code class="code-short">--offline</code> makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a Keychain prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. <code class="code-short">--offline</code> exits 3 only when no token this program can read is kept.</p>
+<p>Reports token configured (never the token value), organization id, api_base, enforcement mode (<code class="code-short">BLOWHORN_ENTITLEMENT</code>), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; <code>BLOWHORN_CLOUD_ORGANIZATION</code> still wins when set, and the plan read and shown is that organization's. <code class="code-short">--offline</code> makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a credential store prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. <code class="code-short">--offline</code> exits 3 only when no token this program can read is kept.</p>
 <figure class="term term-output" data-lang="text">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1503,7 +1507,7 @@
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/auth.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

@@ -12,7 +12,7 @@
 | Bluesky | Safe: Spam and repetition are the limits. [14] | Safe | Use care: No manipulated social signals. [14] | Not supported | Not supported | Not supported | Use care: Keep it human-sized. [14] |
 | GitHub | Not supported | Not supported | Risky: All five reactions from many profiles; GitHub bans inauthentic interactions. [15] | Not supported | Not supported | Not supported | Risky: GitHub names automated following as rank abuse. [15] |
 | YouTube | Use care: Your own video, private unless you choose, but YouTube bans automated access. Capped at 3 uploads a day. [10] | Use care: No high-volume or repetitive comments; only in a run you start. [16] | Risky: Likes from many profiles artificially increase a metric. [17] | Not supported | Not supported | Not supported | Not supported |
-| Instagram | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Instagram | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported |
 | TikTok | Coming soon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
 | Facebook | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported |
 | Threads, Mastodon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |

@@ -37,7 +37,7 @@ track, or tap one of Major's three poses. The pointer is a hand over the
 slider and a closed hand while you drag; you can move it again while
 your last choice is still saving, and the newest choice is the one kept.
 The same choice shows as a mini-slider in
-the menu-bar popover, which opens Posture, and changing it anywhere
+the popover, which opens Posture, and changing it anywhere
 changes it everywhere.
 
 Posture opens in Simple, with the slider and one line that counts your
@@ -259,7 +259,7 @@ That is not the same as a platform that is still being built.
 
 ## A new profile warms up under Safety on, whatever you chose
 
-A new profile or a new Mac runs under Safety on for scheduled jobs until it
+A new profile or a new computer runs under Safety on for scheduled jobs until it
 has history - 14 days, whatever preset you picked. Its caps ramp over
 those 14 days, from about a quarter of Safety on's caps on day one
 (about 1 LinkedIn post a day) to Safety on's full caps by day 14, and

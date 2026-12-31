@@ -61,7 +61,7 @@ run is recorded as stopped
 by you, never as failed or as a crash; a scheduled activity that was not yet
 posted goes back to the queue for its next turn.
 
-You can also press **Alt+Shift+S** (**Control+Shift+S** on a Mac) from any tab,
+You can also press **Alt+Shift+S** or **⌃⇧S** from any tab,
 even with the panel closed. To change the keys, open `chrome://extensions/shortcuts`.
 Hover **Stop** to see the keys you have set.
 
@@ -81,6 +81,8 @@ extension's background worker.
 When a site asks for a sign-in, a two-step code or an are-you-human check,
 Blowhorn waits. The Blowhorn button shows **!**, the Blowhorn tab group turns
 yellow and reads **Blowhorn needs you**, and the status line says what is needed.
+A tab Blowhorn opened in a [split beside yours](/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns)
+has no group to turn yellow; it is already visible beside your tab.
 
 1. Click **Take over**, the right-hand button in the bar. Chrome brings the
    Blowhorn tab and its window to the front. Blowhorn does nothing while you
@@ -95,7 +97,8 @@ Blowhorn notices when you are done.
 You can take over at any time, not only when Blowhorn asks, and give back the
 same way. Dragging the Blowhorn tab out of the Blowhorn tab group, into
 another group or into a window of its own, is a take over too: the panel reads
-**You have control** and **Give back** hands the tab back.
+**You have control** and **Give back** hands the tab back. A tab in a split
+beside yours is in no Blowhorn group, so take it with **Take over**.
 
 The tab stays where you put it, and Blowhorn carries on in it outside the
 group. A group of yours that you drag the tab into stays as you made it:

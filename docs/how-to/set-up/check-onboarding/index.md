@@ -67,7 +67,7 @@ After setup, both walks also check the console a new person sees:
   LinkedIn account in the local Cloud. Saving a daily Accept invitations from that picker
   stores one enabled routine in the local Cloud, and **Activity > Routines**
   lists it with its next run at the time the step typed. Home names no next run. The rail's status line
-  never shows a countdown. The walk reads the rail's duty kind: while this computer is on watch, the
+  never shows a countdown. The walk reads the rail's duty kind: while this computer is on duty, the
   duty switch's tooltip names the next run, and any other kind is checked against that kind's own line.
   `run.json` records the kind and whether this Mac's service is registered.
 

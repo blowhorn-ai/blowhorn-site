@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -896,7 +900,7 @@
 </details><p>Blowhorn tells you when a newer version is out and installs it for you. You
 need no GitHub account, and your settings, data and background service are
 kept.</p>
-<h2 id="start-an-update">Start an update</h2><p>When a newer release is out, the menu-bar popup shows a card with the new
+<h2 id="start-an-update">Start an update</h2><p>When a newer release is out, the popover shows a card with the new
 version and an <strong>update</strong> button. The Home screen (the <strong>Update to
 Blowhorn</strong> card at the top of its results column), the Setup screen
 (<strong>update now</strong>) and the This computer screen
@@ -904,8 +908,8 @@ offer the same update. Press any of them.</p>
 <p>The app also checks each time you open it. If that check finds a newer
 release, a prompt in the console window asks before anything is downloaded:
 <strong>Update now</strong> starts it, <strong>Later</strong> skips that version.</p>
-<p>You can check on demand instead of waiting: in the menu bar, open the
-Blowhorn menu and choose <strong>Check for Updates…</strong>. If you are up to date it
+<p>You can check on demand instead of waiting: choose <strong>Check for Updates…</strong> in
+the app's menu (the <strong>Blowhorn</strong> menu on a Mac, <strong>File</strong> on Windows). If you are up to date it
 says so; if the check fails it says why; if a newer release is out, the
 console window asks before anything is downloaded, exactly as above.</p>
 <p>Whichever way the update starts, the download checks once more for the
@@ -929,7 +933,7 @@ is downloaded: update from the account that owns it, or reinstall Blowhorn
 from yours.</p>
 <h2 id="what-you-see-while-it-updates">What you see while it updates</h2><p>In the console window the update covers the whole window, so you can see it
 is working wherever you started it; nothing else can be done until Blowhorn
-reopens. In the menu-bar popup the same steps show under <strong>Open console</strong>. Each
+reopens. In the popover the same steps show under <strong>Open console</strong>. Each
 step is named as it happens:</p>
 <ol>
 <li>
@@ -938,7 +942,7 @@ total have arrived, and about how long is left. The time left comes from
 how fast the download has been going over the last few seconds.</p>
 </li>
 <li>
-<p><strong>installing</strong>. The new app is copied into Applications and swapped in.
+<p><strong>installing</strong>. The new app is put in place of the old one.
 If anything fails, your current version is put back.</p>
 </li>
 <li>
@@ -1042,11 +1046,13 @@ Keep the backup if the message names one. Before replacing anything,
 </ul>
 <p>Your Blowhorn settings and data live outside the app. Don't delete the data
 folder or your Google Chrome profiles to fix this update.</p>
-<h2 id="update-by-hand">Update by hand</h2><p>On the release page, download <code>Blowhorn-&lt;version&gt;-mac-universal.dmg</code>, open
-it, and drag Blowhorn to Applications, replacing the old copy. The update
-in the app does this for you. See
-<a href="/docs/how-to/set-up/install-the-app/">Install the app</a> for how to check a download
-yourself.</p>
+<h2 id="update-by-hand">Update by hand</h2><p>On the release page, download the new version and install it over the old
+copy: on a Mac, open <code>Blowhorn-&lt;version&gt;-mac-universal.dmg</code> and drag
+Blowhorn to Applications; on Windows, run
+<code>Blowhorn-&lt;version&gt;-x64-setup.exe</code>. The update in the app does this for you.
+See <a href="/docs/how-to/set-up/install-the-app/">Install the app</a> and
+<a href="/docs/how-to/set-up/install-on-windows-preview/">Install the Windows preview</a> for how
+to check a download yourself.</p>
 <h2 id="if-you-installed-with-homebrew">If you installed with Homebrew</h2><p>The app does not update a command line installed with Homebrew. Run
 <code class="code-short">brew update</code>, then <code class="code-short">brew upgrade blowhorn</code>. The Chrome extension keeps
 connecting to the new version without running <code class="code-short">blowhorn setup</code> again, unless
@@ -1054,7 +1060,7 @@ you upgrade from a release older than 3.0.30
 (<a href="/docs/how-to/set-up/install-with-homebrew/#upgrade">Install the command line with Homebrew</a>).</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/set-up/install-the-app/">Install the app</a> - download, verify and open
-the signed Mac app.</li>
+the signed app.</li>
 <li><a href="/docs/how-to/troubleshoot/engine-wont-start/">Fix Blowhorn when its engine won't start</a></li>
 <li><a href="/docs/how-to/manage/uninstall/">Uninstall Blowhorn</a></li>
 </ul>

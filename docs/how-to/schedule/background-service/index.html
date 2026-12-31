@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -938,9 +942,9 @@ to the queue. It resumes the next time Blowhorn or the service starts, and
 nothing is marked failed.</li>
 <li><strong>Stay open</strong> (or closing the prompt) changes nothing.</li>
 </ul>
-<p>However the app is quit - the menu, Cmd-Q, the menu-bar icon's Quit, a quit
+<p>However the app is quit - the menu, <code class="code-short">⌘Q</code>, the Blowhorn icon's Quit, a quit
 from another app, or a <code class="code-short">SIGTERM</code>, <code class="code-short">SIGINT</code> or <code class="code-short">SIGHUP</code> - it stops the commands
-it started, removes its menu-bar icon and exits within a few seconds. A quit by
+it started, removes its icon and exits within a few seconds. A quit by
 signal (logging out, for example) has nobody to answer the prompt, so with the
 setting off and a pass in flight it takes <strong>Finish, then stop</strong>. With the
 setting on, no quit of any kind touches the service.</p>
@@ -951,7 +955,7 @@ next time you open Blowhorn it starts the service again, but only if quitting
 the app stopped it: a service you stopped yourself with <code class="code-short">blowhorn service stop</code>
 stays stopped until you run <code class="code-short">blowhorn service start</code>.</p>
 <h2 id="when-the-service-keeps-exiting">When the service keeps exiting</h2><p>If This computer says the background service keeps exiting, the service starts,
-stops at once, and macOS starts it again, so nothing scheduled goes out. The
+stops at once, and your computer starts it again, so nothing scheduled goes out. The
 <strong>Service</strong> row on the Status tab names the likely cause in one line. Choose <strong>See
 how to fix it</strong> to open the Troubleshooting tab, where a card says why, read from
 the service's own log:</p>
@@ -967,7 +971,7 @@ new state instead.</li>
 <code class="code-short">blowhorn-engine-1007</code> to quote to support.</li>
 </ul>
 <p>Below that card, the Troubleshooting tab has the rest: how the service last exited,
-who registered it, and the service log's last lines, with <strong>Open log</strong> and <strong>Show in Finder</strong>.
+who registered it, and the service log's last lines, with <strong>Open log</strong> and <strong>Show in Finder</strong> (<strong>Show in File Explorer</strong> on Windows).
 If the log can't be opened, the screen says why.
 From the command line, <code>blowhorn service status --json</code> carries the same facts
 under <code class="code-short">last_exit</code>, <code class="code-short">logs</code> and <code class="code-short">diagnosis</code>.</p>
@@ -1011,15 +1015,15 @@ own.</p>
   </tbody>
 </table>
 </div>
-<p>Four other states show their code and steps in the banner under the header: turned off in System Settings (<code class="code-short">blowhorn-desktop-1008</code>, <strong>Open Login Items</strong>), running from another copy of Blowhorn (<code class="code-short">blowhorn-desktop-1009</code>, <strong>Register the service</strong>), passes stopped while the process is alive (<code class="code-short">blowhorn-desktop-1010</code>, <strong>Restart the service</strong>, <strong>Open service log</strong>, <strong>Contact support</strong>), and a status that cannot be read (<code class="code-short">blowhorn-desktop-1011</code>, <strong>Read again</strong>). <a href="/docs/reference/error-codes/">Error codes</a> lists each code's causes in full.</p>
+<p>Four other states show their code and steps in the banner under the header: turned off in a Mac's System Settings (<code class="code-short">blowhorn-desktop-1008</code>, <strong>Open Login Items</strong>), running from another copy of Blowhorn (<code class="code-short">blowhorn-desktop-1009</code>, <strong>Register the service</strong>), passes stopped while the process is alive (<code class="code-short">blowhorn-desktop-1010</code>, <strong>Restart the service</strong>, <strong>Open service log</strong>, <strong>Contact support</strong>), and a status that cannot be read (<code class="code-short">blowhorn-desktop-1011</code>, <strong>Read again</strong>). <a href="/docs/reference/error-codes/">Error codes</a> lists each code's causes in full.</p>
 <p>After you take one, the screen reads the service again and says whether it now runs. The <strong>On duty</strong> switch follows the same state: it cannot read on while the screen says the service is not running.</p>
 <p>A service the engine diagnosed as exiting gets the same card with its own code, such as <code class="code-short">blowhorn-engine-1007</code>, and the cause in the diagnosis's words, with four quick buttons (<strong>Restart the service</strong>, <strong>Re-register the service</strong>, <strong>Open service log</strong>, <strong>Report the issue</strong>); the full card with its remediations stays on the Troubleshooting tab.</p>
-<p>The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that launchd holds the registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.</p>
+<p>The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that the system holds its registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.</p>
 <h2 id="when-the-service-runs-but-passes-say-blowhorn-is-unreachable">When the service runs but passes say Blowhorn is unreachable</h2><p>A pass that cannot reach your Blowhorn account is skipped and tried again on the next
 pass; the service itself is fine. Each failed attempt writes one line to that pass's log
 (and to the daily error log) saying why the connection failed:</p>
 <ul>
-<li><code class="code-short">dns</code>: this Mac could not look up the address - check the network or VPN.</li>
+<li><code class="code-short">dns</code>: this computer could not look up the address - check the network or VPN.</li>
 <li><code class="code-short">timeout</code>: the request got no answer in time.</li>
 <li><code class="code-short">tls</code>: the secure connection was refused or intercepted - a proxy or VPN is the usual cause.</li>
 <li><code class="code-short">refused</code> or <code class="code-short">reset</code>: something closed the connection.</li>
@@ -1039,8 +1043,8 @@ It never reads the account you signed in with in your login Keychain, and it
 keeps its own sign-in and Google Chrome folders inside its data folder, along with
 the files the app writes for the Chrome side panel and the last schedule reads it
 shows while the engine is slow. So it never changes what the side panel in your own
-Google Chrome shows. Its menu bar
-icon reads <code class="code-short">test</code>, and its tooltip says <code class="code-short">Blowhorn (test)</code>.
+Google Chrome shows. Its icon
+reads <code class="code-short">test</code>, and its tooltip says <code class="code-short">Blowhorn (test)</code>.
 It still reads the service's state, so Setup shows it, and when it quits it
 stops any Chrome it started on a throwaway folder under the system temp
 directory.</p>
@@ -1096,9 +1100,9 @@ shape the app reads.</p>
 <p>Cancelling stops at the next safe point, never mid-post: the activity the pass was
 on returns to the queue exactly as claimed, with no retry counted, and the
 next pass takes it up again. The run ledger records the pass as cancelled,
-never failed. It works the same on Windows, where the background service runs
-from the sign-in task: the cancel asks that service to stop its pass, and
-quitting the app with a pass in flight offers it as <strong>Cancel and stop</strong>.</p>
+never failed. The cancel asks the running service to stop its pass, however
+the service was started, and quitting the app with a pass in flight offers it
+as <strong>Cancel and stop</strong>.</p>
 <h2 id="related">Related</h2><ul>
 <li><a href="/docs/how-to/schedule/schedule-a-job/">Schedule a job</a> - create the activities the passes run</li>
 <li><a href="/docs/how-to/schedule/pause/">Pause and resume posting</a> - hold claims without stopping the service</li>
@@ -1110,7 +1114,7 @@ quitting the app with a pass in flight offers it as <strong>Cancel and stop</str
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/schedule/background-service.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

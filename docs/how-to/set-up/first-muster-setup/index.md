@@ -218,7 +218,7 @@ nothing here.
   **+** New activity button, stay locked until you're signed in and the
   extension is ready. Home, and any place you already opened, stay on
   screen, and anything that would take you somewhere else - a rail item, the
-  menu bar's buttons, a capture link - brings you back to Home instead.
+  popover's buttons, a capture link - brings you back to Home instead.
 
   There is no separate training page. While the guided setup is open it
   fills the window, with no rail beside it; sign in from the sign-in step.
@@ -226,14 +226,14 @@ nothing here.
   until you are signed in.
 
   After setup, if you are signed out, Home's **Finish setting up** opens the
-  guided setup again. The menu bar shows **Welcome to Blowhorn** and one
+  guided setup again. The popover shows **Welcome to Blowhorn** and one
   **Open Blowhorn** button, which opens the console, instead of a pause or
   an error; signed in with the extension not ready yet, it shows **Finish
   setting up** and the same one button. When you are signed in, the account
   button stays usable, so you can still sign out or open the docs.
 
   After setup, if Blowhorn can't check your sign-in or the Chrome extension,
-  Home and the menu bar say so, for example **Couldn't check your sign-in**.
+  Home and the popover say so, for example **Couldn't check your sign-in**.
   You haven't been signed out, and there is nothing to set up again. Blowhorn
   keeps trying by itself; to try at once, choose **Try again** on Home.
 - **It checks for real:** the lock reads your actual sign-in and extension

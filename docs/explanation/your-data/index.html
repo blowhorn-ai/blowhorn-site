@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -879,6 +883,7 @@
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
   <ul>
+    <li><a href="#how-long-your-analytics-history-is-kept">How long your analytics history is kept</a></li>
     <li><a href="#failure-reports">Failure reports</a></li>
     <li><a href="#anonymous-usage-data">Anonymous usage data</a></li>
     <li><a href="#public-activity">Public activity</a></li>
@@ -902,15 +907,15 @@ password or an app password. The sign-in's tokens are never written,
 logged, shown, or sent to your account.</p>
 <p>Blowhorn's own Chrome trees and the background service's sockets live in <code class="code-short">~/.blowhorn</code>.
 That folder is yours alone: each Blowhorn run closes it to the other people who sign in
-to the same Mac, even when another tool made it open to them.</p>
+to the same computer, even when another tool made it open to them.</p>
 <p>Every password, token and app password a run signs in with is a credential in your
 account, never a file on your computer. Every action Blowhorn takes runs on one of your
 computers; Blowhorn never signs in or acts for you from a server.</p>
 <p>The daily logs, the run ledger copy, and the scheduler heartbeat live under the log
 directory. The run ledger copy is also counted toward every limit, so keep it: without it
-a computer cannot tell a lost run history from an empty one. The sign-in to your account lives in your keychain, or in a 0600
+a computer cannot tell a lost run history from an empty one. The sign-in to your account lives in your computer's credential store (the Keychain on a Mac, Credential Manager on Windows), or in a 0600
 <code class="code-short">cloud-token</code> file beside <code class="code-short">cloud.yaml</code> outside the engine's folder. A plan attestation,
-once fetched, is kept in your keychain for the offline grace.</p>
+once fetched, is kept in that credential store for the offline grace.</p>
 <p>In your account: the content activities, the schedule, the
 profiles and their snippets, the ledgers, the run history, and the analytics. Keeping them
 in one account is what lets you install Blowhorn on any number of computers,
@@ -962,6 +967,25 @@ follows it, and the privacy page wins on any difference.</p>
 credentials, session files, the sign-in (<code class="code-short">cloud.yaml</code>, the <code class="code-short">cloud-token</code> file), and anything
 from your Chrome profile directories. A refusal sentence and an exit
 code are enough to diagnose with.</p>
+<h2 id="how-long-your-analytics-history-is-kept">How long your analytics history is kept</h2><p>Your account keeps each analytics reading for the current month and the 24 months before it,
+on every plan. That is the cap, and no plan raises it.</p>
+<p>What your plan shows is a separate matter. Free shows the last 30 days in Performance and in
+the commands that read history; the 14-day Solo trial shows everything kept and narrows to the
+plan's window when it ends. Where a view is narrowed, Performance says so, with how far back
+your history is kept, and <code class="code-short">blowhorn analytics</code> prints one line saying the same. Narrowing hides
+nothing from you for good: <code>blowhorn analytics export</code> takes out everything kept, raw, as CSV or
+JSON, on every plan.</p>
+<p>Five things remove a reading:</p>
+<ol>
+<li>Age: a reading older than the current month and the 24 before it, removed monthly.</li>
+<li>You delete it: a profile's figures, or all analytics, removed at once.</li>
+<li>You close your account: everything, within 30 days of closure.</li>
+<li>A platform's terms require it, such as withdrawn consent or a post deleted on the platform:
+what the terms name, as the terms say.</li>
+<li>An Enterprise retention rule your organization sets: what the rule names, never longer than
+the cap.</li>
+</ol>
+<p>A lapsed or downgraded plan is none of these.</p>
 <h2 id="failure-reports">Failure reports</h2><p>When Blowhorn hits a failure, it queues a failure report on your
 computer. A failure is a command that fails, a scheduled pass that
 cannot run, the background service that keeps exiting, a lost account
@@ -1149,6 +1173,7 @@ every computer you use Blowhorn on follows it. To change it, see
     </div>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
+    <li><a href="#how-long-your-analytics-history-is-kept">How long your analytics history is kept</a></li>
     <li><a href="#failure-reports">Failure reports</a></li>
     <li><a href="#anonymous-usage-data">Anonymous usage data</a></li>
     <li><a href="#public-activity">Public activity</a></li>

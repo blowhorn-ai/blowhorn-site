@@ -10,7 +10,7 @@ kept.
 
 ## Start an update
 
-When a newer release is out, the menu-bar popup shows a card with the new
+When a newer release is out, the popover shows a card with the new
 version and an **update** button. The Home screen (the **Update to
 Blowhorn** card at the top of its results column), the Setup screen
 (**update now**) and the This computer screen
@@ -20,8 +20,8 @@ The app also checks each time you open it. If that check finds a newer
 release, a prompt in the console window asks before anything is downloaded:
 **Update now** starts it, **Later** skips that version.
 
-You can check on demand instead of waiting: in the menu bar, open the
-Blowhorn menu and choose **Check for Updates…**. If you are up to date it
+You can check on demand instead of waiting: choose **Check for Updates…** in
+the app's menu (the **Blowhorn** menu on a Mac, **File** on Windows). If you are up to date it
 says so; if the check fails it says why; if a newer release is out, the
 console window asks before anything is downloaded, exactly as above.
 
@@ -51,13 +51,13 @@ from yours.
 
 In the console window the update covers the whole window, so you can see it
 is working wherever you started it; nothing else can be done until Blowhorn
-reopens. In the menu-bar popup the same steps show under **Open console**. Each
+reopens. In the popover the same steps show under **Open console**. Each
 step is named as it happens:
 
 1. **downloading**, with a progress bar, the percent done, how many MB of the
    total have arrived, and about how long is left. The time left comes from
    how fast the download has been going over the last few seconds.
-2. **installing**. The new app is copied into Applications and swapped in.
+2. **installing**. The new app is put in place of the old one.
    If anything fails, your current version is put back.
 3. **finishing setup**. Blowhorn runs `blowhorn setup --yes` to refresh its
    Google Chrome connection for the new version: the native host file
@@ -178,11 +178,13 @@ folder or your Google Chrome profiles to fix this update.
 
 ## Update by hand
 
-On the release page, download `Blowhorn-<version>-mac-universal.dmg`, open
-it, and drag Blowhorn to Applications, replacing the old copy. The update
-in the app does this for you. See
-[Install the app](/docs/how-to/set-up/install-the-app/) for how to check a download
-yourself.
+On the release page, download the new version and install it over the old
+copy: on a Mac, open `Blowhorn-<version>-mac-universal.dmg` and drag
+Blowhorn to Applications; on Windows, run
+`Blowhorn-<version>-x64-setup.exe`. The update in the app does this for you.
+See [Install the app](/docs/how-to/set-up/install-the-app/) and
+[Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/) for how
+to check a download yourself.
 
 ## If you installed with Homebrew
 
@@ -195,7 +197,7 @@ you upgrade from a release older than 3.0.30
 ## Related
 
 - [Install the app](/docs/how-to/set-up/install-the-app/) - download, verify and open
-  the signed Mac app.
+  the signed app.
 - [Fix Blowhorn when its engine won't start](/docs/how-to/troubleshoot/engine-wont-start/)
 - [Uninstall Blowhorn](/docs/how-to/manage/uninstall/)
 

@@ -14,12 +14,12 @@
       })();
     </script>
 <title>Plans, offline use and lapses: Blowhorn</title>
-    <meta name="description" content="Why plans count profiles and platforms, the 72-hour offline grace, and why dry runs stay free.">
+    <meta name="description" content="Why plans count voices and destinations, the 72-hour offline grace, and why dry runs stay free.">
     <link rel="canonical" href="https://blowhorn.ai/docs/explanation/plans/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="Plans, offline use and lapses: Blowhorn">
-    <meta property="og:description" content="Why plans count profiles and platforms, the 72-hour offline grace, and why dry runs stay free.">
+    <meta property="og:description" content="Why plans count voices and destinations, the 72-hour offline grace, and why dry runs stay free.">
     <meta property="og:url" content="https://blowhorn.ai/docs/explanation/plans/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="Plans, offline use and lapses: Blowhorn">
-    <meta name="twitter:description" content="Why plans count profiles and platforms, the 72-hour offline grace, and why dry runs stay free.">
+    <meta name="twitter:description" content="Why plans count voices and destinations, the 72-hour offline grace, and why dry runs stay free.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -879,20 +883,23 @@
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
   <ul>
+    <li><a href="#what-happens-past-your-voice-count">What happens past your voice count</a></li>
     <li><a href="#what-a-lapse-does-to-scheduled-work">What a lapse does to scheduled work</a></li>
     <li><a href="#what-a-plan-without-scheduling-sends">What a plan without scheduling sends</a></li>
     <li><a href="#related">Related</a></li>
   </ul>
 </div>
-</details><p>Plans count what costs: profiles and platforms. Each posting identity
-is someone's account acting, each platform a destination with its own
-rules and risk, so &quot;how many identities, where&quot; is the honest meter.
+</details><p>Plans count what costs: voices and destinations. A voice is a profile in
+your organization, one posting identity; each platform is a destination with
+its own rules and risk, so &quot;how many voices, where&quot; is the honest meter. A brand
+with several handles in one profile is one voice, and a delegated account counts
+where its profile lives.
 Actions are never the meter: counting clicks would punish checking
 before publishing, which is the behavior the whole product exists to
 protect.</p>
 <p>During early access there is one plan and it is free, with no tiers
-and no limits. When tiers arrive they will differ in profiles and
-platforms, and dry runs will stay free in all of them: a dry run
+and no limits. When tiers arrive they will differ in voices and
+destinations, and dry runs will stay free in all of them: a dry run
 publishes nothing, and refusing it would charge for caution. See
 <a href="/docs/reference/plans/">Plans and limits</a>.</p>
 <p>The plan is checked at the moment of publishing, from an attestation
@@ -902,7 +909,7 @@ on your computer; it is a local switch, not an organization setting. With
 it on, a real run without
 a current attestation, or outside what the plan covers, refuses before
 any browser opens. The check reads no queue and no browser: the answer
-is already held, in the keychain, before the run starts.</p>
+is already held, in your computer's credential store, before the run starts.</p>
 <p>With enforcement off, being offline changes nothing and nothing is
 ever refused for it. With it on, offline use degrades by the clock,
 not by features: a held attestation keeps publishing for 72 hours
@@ -912,6 +919,13 @@ offline: reading the queue, dry runs, and reports never needed the
 plan and never ask for it. A lapse therefore reads as &quot;not entitled,
 reconnect&quot;, never as lost work: the activities wait, the ledger waits, and
 the next connected run carries on where the last one stopped.</p>
+<h2 id="what-happens-past-your-voice-count">What happens past your voice count</h2><p>With plan checks on, a plan includes a number of voices, and the ones added
+last sit out when you have more: the oldest profiles keep running. A hand run
+for one that sits out is refused by name, and a scheduled activity for it is held,
+left due and unsent. Pressing <strong>Run now</strong> never lifts this hold, because the press
+covers a plan without scheduling, not a voice past the count. The engine counts the
+voices itself from your organization's profile list and the plan's voice count, so a
+plan that names no voice count counts none. See <a href="/docs/reference/voices-and-destinations/">Voices and destinations</a>.</p>
 <h2 id="what-a-lapse-does-to-scheduled-work">What a lapse does to scheduled work</h2><p>With plan checks on, a scheduled activity whose plan does not include
 scheduling, or whose plan could not be read in the last 72 hours, is
 held: it is not run, it stays due, and nothing is deleted or sent.
@@ -935,17 +949,18 @@ reading is older than 72 hours waits the same way, since Blowhorn cannot tell th
 The press never needs the plan: it is yours. The mark that says so is set by the app on the one run your click
 starts, and by nothing else. See <a href="/docs/how-to/publish/send-on-the-free-plan/">Send a post on a plan without scheduling</a>.</p>
 <h2 id="related">Related</h2><ul>
+<li><a href="/docs/reference/voices-and-destinations/">Voices and destinations</a> - what counts as a voice and what sits out.</li>
 <li><a href="/docs/reference/plans/">Plans and limits</a> - what early access covers.</li>
 <li><a href="/docs/how-to/publish/send-on-the-free-plan/">Send a post on a plan without scheduling</a> - the press in the app.</li>
 <li><a href="/docs/reference/support/">Get help</a> - questions about access and billing.</li>
 <li><a href="/docs/explanation/never-twice/">How Blowhorn avoids repeat posts</a> - why dry runs stay free.</li>
-<li><a href="/docs/explanation/your-data/">Where your data lives</a> - the keychain half of the attestation.</li>
+<li><a href="/docs/explanation/your-data/">Where your data lives</a> - where the attestation is kept on your computer.</li>
 </ul>
 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 29, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/explanation/plans.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -978,6 +993,7 @@ starts, and by nothing else. See <a href="/docs/how-to/publish/send-on-the-free-
     </div>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
+    <li><a href="#what-happens-past-your-voice-count">What happens past your voice count</a></li>
     <li><a href="#what-a-lapse-does-to-scheduled-work">What a lapse does to scheduled work</a></li>
     <li><a href="#what-a-plan-without-scheduling-sends">What a plan without scheduling sends</a></li>
     <li><a href="#related">Related</a></li>

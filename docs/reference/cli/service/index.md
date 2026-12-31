@@ -129,7 +129,7 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn service run
 
-Run the background service in this terminal: a pass whenever a routine falls due, re-scanning at least every minute, until stopped. This is what launchd runs.
+Run the background service in this terminal: a pass whenever a routine falls due, re-scanning at least every minute, until stopped. This is what the background service starts: launchd on a Mac, Task Scheduler on Windows.
 
 ```text
 blowhorn service run [OPTIONS]

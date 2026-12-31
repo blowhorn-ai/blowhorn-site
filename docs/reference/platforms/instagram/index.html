@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -890,7 +894,7 @@
 <p>Instagram is coming soon. Blowhorn does not run there yet, so what follows is what is planned.</p>
 <ul>
 <li><strong>Planned reach:</strong> Browser, through the extension.</li>
-<li><strong>Planned:</strong> publish a post, comment or reply, and collect performance statistics.</li>
+<li><strong>Planned:</strong> publish a post, comment or reply, amplify a post (repost, quote, like, upvote or react), and collect performance statistics.</li>
 </ul>
 <!-- END generated opening -->
 <h2 id="what-works-today">What works today</h2><ul>
@@ -913,15 +917,21 @@ Instagram rows rather than posting.</p>
 outcome not read, never as posted, so check the account before running it again.</p>
 </li>
 <li>
-<p><strong>Stops on a wall.</strong> A sign-in wall, a security check or a block page ends the post before
-anything is sent.</p>
+<p><strong>Stops on a wall.</strong> A sign-in wall, a security check or a captcha ends the post before
+anything is sent, and the run is recorded as restricted. The pause after a challenge then holds
+the profile's next Instagram run for 72 hours (cautious), 24 (standard) or 12 (brisk); the hold
+names the reason and the time it can run again
+(<a href="/docs/reference/configuration/#pause-after-a-challenge">Pause after a challenge</a>). A page that shows no
+signed-in Instagram and no named wall only refuses the post and starts no pause.</p>
 </li>
 <li>
 <p><strong>Liking and commenting on other people's posts are built, and switched off.</strong> The two actions
 work on a practice copy of Instagram, not on your account: no command runs them yet, so nothing
 is liked or commented on. They will count against Blowhorn's own daily caps of 60 likes and 20
-comments, and an &quot;Action Blocked&quot; notice from Instagram stops Instagram work for that profile
-for the rest of that run. Both need the Blowhorn extension in Google Chrome. They go live only
+comments.</p>
+<p>An &quot;Action Blocked&quot; notice from Instagram stops Instagram work for that profile for the rest of
+that run. Once a command records the run as restricted, it also holds the profile's next
+Instagram run for the same pause as a security check. Both actions need the Blowhorn extension in Google Chrome. They go live only
 after a first like and comment between two test accounts, undone, has been watched by hand.</p>
 </li>
 </ul>
@@ -977,7 +987,12 @@ Instagram action stops before it opens anything and names this command.</p>
     </tr>
     <tr>
       <th scope="row">Comment or reply</th>
-      <td data-label="What it does">Planned: replies to comments on your own posts.</td>
+      <td data-label="What it does">Planned: replies to comments on your own posts, and comments on other people&#39;s posts.</td>
+      <td data-label="Limits / notes">Coming soon</td>
+    </tr>
+    <tr>
+      <th scope="row">Amplify a post (repost, quote, like, upvote or react)</th>
+      <td data-label="What it does">Planned: likes a post from each of your profiles.</td>
       <td data-label="Limits / notes">Coming soon</td>
     </tr>
     <tr>
@@ -1000,7 +1015,7 @@ the token a Business or Creator account uses for the Graph API.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 21, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/platforms/instagram.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

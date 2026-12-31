@@ -139,7 +139,7 @@ Exit codes:
 | [`blowhorn-axi desktop build`](#blowhorn-axi-desktop-build) | Package the Electron desktop app as an ad-hoc-signed universal macOS build. |
 | [`blowhorn-axi desktop start`](#blowhorn-axi-desktop-start) | Launch the Electron desktop app through pnpm dev; refuse when one is already running. |
 | [`blowhorn-axi setup`](#blowhorn-axi-setup) | Set up Blowhorn on this computer, safely and repeatably. |
-| [`blowhorn-axi upgrade`](#blowhorn-axi-upgrade) | Carry this Mac's local data from an earlier home into this one. |
+| [`blowhorn-axi upgrade`](#blowhorn-axi-upgrade) | Carry this computer's local data from an earlier home into this one. |
 | [`blowhorn-axi uninstall`](#blowhorn-axi-uninstall) | Remove Blowhorn from this machine: the background service, the Chrome native host, launchers and the checkout venv. |
 | [`blowhorn-axi stop`](#blowhorn-axi-stop) | Stop everything, right now: on this machine, or on every machine sharing the store with `--all`. |
 
@@ -3924,7 +3924,7 @@ Output: text.
 
 ## blowhorn-axi upgrade
 
-Carry this Mac's local data from an earlier home into this one. It carries profiles, analytics history, every run-ledger line, and the write-back spool. Without `--source` the engine record from before this launch is read, then the previous checkout at ~/code/blowhorn. Needs `--confirm`; without it the run is only previewed and nothing is copied.
+Carry this computer's local data from an earlier home into this one. It carries profiles, analytics history, every run-ledger line, and the write-back spool. Without `--source` the engine record from before this launch is read, then the previous checkout at ~/code/blowhorn. Needs `--confirm`; without it the run is only previewed and nothing is copied.
 
 ```text
 blowhorn-axi upgrade [-h] [--source SOURCE] [--profile PROFILE] [--exclude EXCLUDE] [--confirm] [--dry-run]

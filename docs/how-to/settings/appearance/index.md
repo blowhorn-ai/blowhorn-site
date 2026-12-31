@@ -1,7 +1,7 @@
 # Change how the app looks
 
 
-> Pick the app&#39;s theme, make the side rail and the &#43; button solid or tinted glass, choose whether the desktop shows through, and see how times follow your Mac&#39;s clock.
+> Pick the app&#39;s theme, make the side rail and the &#43; button solid or tinted glass, choose whether the desktop shows through, and see how times follow your computer&#39;s clock.
 
 
 
@@ -14,7 +14,7 @@ launch.
 
 1. Open **Settings** from the account menu.
 2. In the **appearance** card, pick a **theme**: **System** follows your
-   Mac's Light or Dark setting, **Night** is a warmer, dimmer dark for late
+   computer's light or dark setting, **Night** is a warmer, dimmer dark for late
    hours, and **Day** is a higher-contrast light for bright rooms.
 
 ## Make the rail and the + button glass
@@ -35,8 +35,7 @@ rail is a solid tinted pane and the **+** button a solid tinted disc.
 
 1. Pick **Teal glass**, **Ink glass** or **Clear glass**.
 2. Turn **reduce transparency** off. The desktop now shows through the rail,
-   softened, the way it does in Finder's sidebar, and the screen behind the
-   **+** button shows through it.
+   softened, and the screen behind the **+** button shows through it.
 3. Move **see-through** to set how much of the desktop shows through the
    rail.
 
@@ -48,10 +47,10 @@ the theme. Links on a glass rail, such as **open the log folder**, take a
 deeper or paler shade of teal than elsewhere, with a dotted underline, so they
 stay as readable as the rest of the rail.
 
-When your Mac's own **Reduce transparency** is on (System Settings >
+The desktop showing through the rail is a macOS feature; on Windows the glass
+stays opaque. When a Mac's own **Reduce transparency** is on (System Settings >
 Accessibility > Display), Blowhorn keeps the glass opaque whatever this card
-says, and the card tells you so. The desktop showing through the rail is a
-macOS feature; on any other system the glass stays opaque.
+says, and the card tells you so.
 
 ## Change the spacing
 
@@ -61,9 +60,11 @@ larger.
 
 ## Times on screen
 
-Blowhorn shows every time in your Mac's local time, on the clock your Mac
-uses: **8:47 PM** with the 12-hour clock, **20:47** with the 24-hour clock.
-To switch, turn **24-hour time** on or off in System Settings > General >
-Date & Time, then quit and reopen Blowhorn. Hover over a relative time, such
+Blowhorn shows every time in your computer's local time, on the clock your
+computer uses: **8:47 PM** with the 12-hour clock, **20:47** with the 24-hour
+clock. To switch, change the clock in your computer's own date and time
+settings, then quit and reopen Blowhorn. On a Mac that is **24-hour time** in
+System Settings > General > Date & Time; on Windows Blowhorn follows your
+region's time format. Hover over a relative time, such
 as **yesterday 8:47 PM**, to see its full date.
 

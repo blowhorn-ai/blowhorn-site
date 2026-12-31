@@ -53,7 +53,7 @@ Output: json with `--json`, text otherwise.
 
 Sign in to Blowhorn at https://cloud.blowhorn.ai in your browser.
 
-Opens https://cloud.blowhorn.ai, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed. After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to https://cloud.blowhorn.ai to start the beta. `--no-browser` prints the sign-in address instead of opening it; `--json` opens no browser either, its first line names the address to open (the desktop app runs `--no-browser` `--json` and opens it itself). `--dry-run` names where it would sign in and opens, waits for and saves nothing.
+Opens https://cloud.blowhorn.ai, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed. After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to https://cloud.blowhorn.ai to start the beta. `--no-browser` prints the sign-in address instead of opening it; `--json` opens no browser either, its first line names the address to open (the desktop app runs `--no-browser` `--json` and opens it itself). `--dry-run` names where it would sign in and opens, waits for and saves nothing.
 
 ```text
 blowhorn auth login [OPTIONS]
@@ -84,7 +84,7 @@ Output: json lines with `--json`, text otherwise.
 
 Sign out of Blowhorn and clear the local entitlement attestation cache.
 
-Removes the token `blowhorn auth login` saved (Keychain item ai.blowhorn.cloud-token), the account it wrote to cloud.yaml (organization_id, display_name and the account facts), the process cache and the Keychain attestation item (ai.blowhorn.entitlement.v2). Unset `BLOWHORN_CLOUD_TOKEN` in the shell if it was exported.
+Removes the token `blowhorn auth login` saved (the credential store item ai.blowhorn.cloud-token), the account it wrote to cloud.yaml (organization_id, display_name and the account facts), the process cache and the attestation item (ai.blowhorn.entitlement.v2). Unset `BLOWHORN_CLOUD_TOKEN` in the shell if it was exported.
 
 ```text
 blowhorn auth logout [OPTIONS]
@@ -143,7 +143,7 @@ Output: json with `--json`, text otherwise.
 
 Create a Blowhorn account from the command line, with no browser.
 
-Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it and keeps the API token in the macOS Keychain (elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the signup verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a signup started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
+Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it. It also keeps the API token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the signup verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a signup started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
 
 ```text
 blowhorn auth signup [OPTIONS]
@@ -181,7 +181,7 @@ Output: json with `--json`, text otherwise.
 
 Show whether Blowhorn credentials and an entitlement attestation are present.
 
-Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's. `--offline` makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a Keychain prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token this program can read is kept.
+Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's. `--offline` makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a credential store prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token this program can read is kept.
 
 ```text
 blowhorn auth status [OPTIONS]

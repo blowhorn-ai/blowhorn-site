@@ -25,7 +25,7 @@ On Windows the same icon sits by the clock. See
 | Drop a link, image or video on the open popover | Blowhorn starts new work from it. |
 | Right click the icon | A short menu opens. |
 
-[The popover, from top to bottom](/docs/reference/use-the-desktop-app/#the-menu-bar-and-the-popover)
+[The popover, from top to bottom](/docs/reference/use-the-desktop-app/#the-icon-and-the-popover)
 lists everything the popover shows and what you can drop on it.
 
 The right-click menu has:

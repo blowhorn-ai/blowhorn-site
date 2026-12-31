@@ -654,7 +654,7 @@ With the extension driver, a run uses one of two behaviors:
 | bringing the tab forward | never. When Blowhorn needs you it turns the Blowhorn group yellow and opens it, posts a notification when "Tell me when something needs me" is on in Posture, and waits for you to click the tab | the same |
 | no Chrome window open | that profile stops and you are asked to open a Chrome window. Opening one itself would bring Chrome in front of what you are doing. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
 
-In background mode a run keeps working while your Mac's display is asleep or
+In background mode a run keeps working while your computer's display is asleep or
 its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,
 so its clicks and typing still land.
 
@@ -687,7 +687,7 @@ the same way:
 | --- | --- |
 | `side_tab` (the default) | an inactive tab right after the tab you are on, in your window |
 | `own_window` | the selected tab of one window of Blowhorn's own, opened without focus in Chrome's normal window state at the size of the window you used last and 56 px to its right, so it sits mostly behind yours with an edge showing. It holds its own Blowhorn tab group, collapsed or open as above. Blowhorn closes it when a run ends, unless you put a tab of your own in it, and makes a new one for the next run. If you close it first, it makes a new one too |
-| `split_view` | a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as `own_window` above |
+| `split_view` | a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. The split tab is not put in the Blowhorn tab group: Chrome keeps both tabs of a split in one group, so grouping it would move your tab into the Blowhorn group and out of any group of your own. If your tab is in a group of yours, Chrome shows the split tab in that group until the run ends, and Blowhorn leaves the group as you made it. A step that needs you has no group to turn yellow; the Blowhorn button and the side panel say what is needed. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as `own_window` above. [Tell which pane is Blowhorn's](/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns) shows the split with the side panel open |
 
 Either way nothing takes focus, your selected tab stays selected, and focus
 emulation is on as the extension mode says. The window is never minimized,
@@ -881,7 +881,7 @@ and changes nothing. `--json` prints one object: `mode`,
 
 ## `blowhorn chrome active-tab`
 
-The front Chrome tab's address and title, asked of the extension through the bridge. The menu-bar
+The front Chrome tab's address and title, asked of the extension through the bridge. The
 popover's New order asks here first: a tab the extension answers needs no Apple Event, so macOS
 never prompts for Chrome. It navigates nowhere, reads no page, and contacts no platform. When no
 Chrome with the extension answers a front tab, `--json` carries `tab: null` with `connected` saying

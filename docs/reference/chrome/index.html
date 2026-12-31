@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child active-path" id="m-docsreferencechrome-li">
@@ -1611,7 +1615,7 @@ a page can read.</p>
   </tbody>
 </table>
 </div>
-<p>In background mode a run keeps working while your Mac's display is asleep or
+<p>In background mode a run keeps working while your computer's display is asleep or
 its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,
 so its clicks and typing still land.</p>
 <p>background is the default. classic keeps the input and debugger behavior of
@@ -1673,7 +1677,7 @@ the same way:</p>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">split_view</code></span></td>
-      <td class="table-desc">a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as <code class="code-short">own_window</code> above</td>
+      <td class="table-desc">a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. The split tab is not put in the Blowhorn tab group: Chrome keeps both tabs of a split in one group, so grouping it would move your tab into the Blowhorn group and out of any group of your own. If your tab is in a group of yours, Chrome shows the split tab in that group until the run ends, and Blowhorn leaves the group as you made it. A step that needs you has no group to turn yellow; the Blowhorn button and the side panel say what is needed. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as <code class="code-short">own_window</code> above. <a href="/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns">Tell which pane is Blowhorn's</a> shows the split with the side panel open</td>
     </tr>
   </tbody>
 </table>
@@ -1854,7 +1858,7 @@ and changes nothing. <code class="code-short">--json</code> prints one object: <
 <code class="code-short">source</code> (<code class="code-short">account</code> or <code class="code-short">default</code>), <code class="code-short">account</code>, <code class="code-short">account_error</code>,
 <code class="code-short">features</code>, <code class="code-short">group</code> and <code class="code-short">group_account</code>, <code class="code-short">window</code>
 (<code class="code-short">side_tab</code>, <code class="code-short">own_window</code> or <code class="code-short">split_view</code>) and <code class="code-short">window_account</code>, and <code class="code-short">written</code>.</p>
-<h2 id="blowhorn-chrome-active-tab"><code>blowhorn chrome active-tab</code></h2><p>The front Chrome tab's address and title, asked of the extension through the bridge. The menu-bar
+<h2 id="blowhorn-chrome-active-tab"><code>blowhorn chrome active-tab</code></h2><p>The front Chrome tab's address and title, asked of the extension through the bridge. The
 popover's New order asks here first: a tab the extension answers needs no Apple Event, so macOS
 never prompts for Chrome. It navigates nowhere, reads no page, and contacts no platform. When no
 Chrome with the extension answers a front tab, <code class="code-short">--json</code> carries <code class="code-short">tab: null</code> with <code class="code-short">connected</code> saying
@@ -2492,7 +2496,7 @@ can run side by side. See <a href="/docs/explanation/youre-in-control/">You're i
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/chrome.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

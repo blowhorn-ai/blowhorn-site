@@ -61,6 +61,17 @@ extension storage. A profile whose extension entry is missing carries a reason. 
 profile directory has no Preferences file for the extension reader, its extension status is listed
 as unknown rather than leaving the profile out.
 
+Each profile also carries a `versionState` against
+the app version: `current`, `behind` (above the compatibility floor but not the app's version),
+`ahead`, `outdated` (below the floor), or `unknown` when either version cannot be read. A profile
+can be behind without being outdated, so `outdated: false` alone does not mean it is current.
+
+The environment file also carries an `evidence` summary: how many failure records the package
+holds, how many log lines it collected, how many of those were excluded, and `diagnosable`, which
+is false when there are no failures and every collected log line was excluded. A package with
+`diagnosable: false` captured no evidence of what went wrong, and says so instead of leaving that
+to be inferred.
+
 Each listed profile also says whether it is `paired`, meaning this computer maps it to a live
 profile of the organization you are signed in to:
 
@@ -170,7 +181,7 @@ The Cloud support-case API and archive adapter must be deployed and configured b
 can succeed. `case-send` needs the diagnostics client key, and finds it itself: first
 `BLOWHORN_DIAGNOSTICS_KEY` when you set it, then the `diagnostics-key.json` file the release
 build puts beside the app's `engine` folder (inside the app, next to the bundled `blowhorn`
-command). So the `blowhorn` command that ships inside the macOS app sends with nothing to
+command). So the `blowhorn` command that ships inside the app sends with nothing to
 configure. A source checkout and a build with neither cannot create a case: `case-send` stops with
 `no-client-key` before it sends anything, which no retry fixes, and the local package stays where
 it is. No customer GitHub credential is required.

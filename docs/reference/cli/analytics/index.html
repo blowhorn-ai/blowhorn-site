@@ -14,12 +14,12 @@
       })();
     </script>
 <title>blowhorn analytics: Blowhorn</title>
-    <meta name="description" content="blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.">
+    <meta name="description" content="blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace.">
     <link rel="canonical" href="https://blowhorn.ai/docs/reference/cli/analytics/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Blowhorn">
     <meta property="og:title" content="blowhorn analytics: Blowhorn">
-    <meta property="og:description" content="blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.">
+    <meta property="og:description" content="blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace.">
     <meta property="og:url" content="https://blowhorn.ai/docs/reference/cli/analytics/">
     <meta property="og:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta property="og:image:type" content="image/png">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@blowhorn_ai">
     <meta name="twitter:title" content="blowhorn analytics: Blowhorn">
-    <meta name="twitter:description" content="blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.">
+    <meta name="twitter:description" content="blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace.">
     <meta name="twitter:image" content="https://blowhorn.ai/assets/brand/marketing/blowhorn-og-1200x630.png">
     <meta name="twitter:image:alt" content="The Blowhorn logo: the Crowhorn icon beside the Blowhorn wordmark">
 
@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -883,12 +887,14 @@
     <li><a href="#blowhorn-analytics-activities">blowhorn analytics activities</a></li>
     <li><a href="#blowhorn-analytics-activity">blowhorn analytics activity</a></li>
     <li><a href="#blowhorn-analytics-daily">blowhorn analytics daily</a></li>
+    <li><a href="#blowhorn-analytics-export">blowhorn analytics export</a></li>
     <li><a href="#blowhorn-analytics-history">blowhorn analytics history</a></li>
     <li><a href="#blowhorn-analytics-import-exports">blowhorn analytics import-exports</a></li>
     <li><a href="#blowhorn-analytics-operations">blowhorn analytics operations</a></li>
     <li><a href="#blowhorn-analytics-pages">blowhorn analytics pages</a></li>
     <li><a href="#blowhorn-analytics-posts">blowhorn analytics posts</a></li>
     <li><a href="#blowhorn-analytics-rollup">blowhorn analytics rollup</a></li>
+    <li><a href="#blowhorn-analytics-workspace">blowhorn analytics workspace</a></li>
   </ul>
 </div>
 </details><!-- Generated by cargo xtask docs cli-reference from schemas/dist/openapi.yaml. Do not edit; run `make cli-reference`. -->
@@ -920,6 +926,10 @@
       <td class="table-desc">Print each page's daily figures, read from the store: impressions, unique impressions, clicks, reactions, comments, reposts and new followers, one row per platform, page and day, oldest day first.</td>
     </tr>
     <tr>
+      <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-export"><code class="code-short">analytics export</code></a></span></td>
+      <td class="table-desc">Take out everything your account keeps in the analytics history tables - subjects, daily figures, posts, post readings and stored periods - raw, as one csv or json file per table in a folder.</td>
+    </tr>
+    <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-history"><code class="code-short">analytics history</code></a></span></td>
       <td class="table-desc">Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them.</td>
     </tr>
@@ -942,6 +952,10 @@
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-rollup"><code class="code-short">analytics rollup</code></a></span></td>
       <td class="table-desc">Rebuild each page's stored periods from its days.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><a href="/docs/reference/cli/analytics/#blowhorn-analytics-workspace"><code class="code-short">analytics workspace</code></a></span></td>
+      <td class="table-desc">Print the workspace's analytics for a range, read from the account in one read: every seat's profiles summed for each week, month, quarter or year, oldest period first.</td>
     </tr>
   </tbody>
 </table>
@@ -1276,6 +1290,100 @@
   <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics daily --json --since 90d
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics daily --subject Acme --since 2026-06-01 --until 2026-06-30
 </span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics daily --json --since 60d --months 24m</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
+<h2 id="blowhorn-analytics-export">blowhorn analytics export</h2><p>Take out everything your account keeps in the analytics history tables - subjects, daily figures, posts, post readings and stored periods - raw, as one csv or json file per table in a folder. It is never limited by your plan: a plan shows only part of the history on Performance, and this takes out all of what is kept, on every plan. A csv cell holds a value as the store keeps it and a nested figure as its JSON; nothing is summed or rounded. Name one table with <code class="code-short">--table</code>, bound the dated tables with <code class="code-short">--since</code> and <code class="code-short">--until</code>, and choose the folder with <code class="code-short">--output</code>. <code class="code-short">--dry-run</code> counts the rows and writes no file. A store that cannot be reached exits 3.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn analytics export [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Flag</span></th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col" class="table-desc">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--table</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Which history table to take out: all, metricSubjects, metricDaily, activities, activityReadings or metricRollups (default: all). Each table is its own file.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--format</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The file format: csv or json (default: csv). A csv cell holds a value as the store keeps it, and a nested figure as its JSON. Nothing is summed or rounded.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--output</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The folder the files are written to, made when it is missing and readable by you only (default: blowhorn-analytics-export in the working folder)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--since</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Only rows on or after this: a number with d, w, m or y (30d, 12m, 1y) or a day written YYYY-MM-DD (default: everything kept). It bounds each table by its dated column, and the subjects table, which has none, is always whole.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--until</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Only rows on or before this day, written YYYY-MM-DD (default: everything kept)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--json</code></span></td>
+      <td>boolean</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--platform</code></span></td>
+      <td>string</td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">Platform scope for <code class="code-short">blowhorn analytics</code>. One of: bluesky, github, linkedin, x, youtube, all (<code class="code-short">all</code> means every platform listed here)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--pace</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics export</code> because <code class="code-short">--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code class="code-short">BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--risk-profile</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics export</code> because <code class="code-short">--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code class="code-short">--config</code>, <code class="code-short">--log-dir</code>, <code class="code-short">--profile</code>, <code class="code-short">--exclude</code>, <code class="code-short">--headless</code>, <code class="code-short">--chrome-launch</code>, <code class="code-short">--headed</code>, <code class="code-short">--dry-run</code>, <code class="code-short">--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span> --dry-run
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span> --format json --output ~/blowhorn-takeout
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics <span class="nb">export</span> --table metricDaily --since 2025-01-01 --until 2025-12-31</span></span></code></pre></div></div>
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
@@ -1799,11 +1907,93 @@
   <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
 </figure>
 <p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
+<h2 id="blowhorn-analytics-workspace">blowhorn analytics workspace</h2><p>Print the workspace's analytics for a range, read from the account in one read: every seat's profiles summed for each week, month, quarter or year, oldest period first. Each period says how many profiles contributed and how many of its days were collected out of the days it expects, and carries each figure that adds. A figure that does not add across profiles, such as a distinct count of people reached, is named in not_added and never summed; a figure no profile reported is absent, never zero. Needs the workspace analytics on the organization's plan; without it the answer is available: false with the plan's own sentence, exit 0. A store that cannot be reached exits 3.</p>
+<figure class="term term-output" data-lang="text">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">output</span>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">blowhorn analytics workspace [OPTIONS]</span></span></code></pre></div></div>
+</figure>
+
+<div class="table-scroll" tabindex="0" role="group" aria-label="Table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col"><span class="table-key">Flag</span></th>
+      <th scope="col">Type</th>
+      <th scope="col">Default</th>
+      <th scope="col" class="table-desc">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--since</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">How far back to read: a number with d, w, m or y (30d, 12m, 1y), a day written YYYY-MM-DD, or <code class="code-short">all</code> (default: 12m)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--until</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The last day to read, written YYYY-MM-DD (default: today)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--grain</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">The length of each period: week, month, quarter or year (default: month). A period is whole: the one <code class="code-short">--since</code> falls in is the first row.</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--json</code></span></td>
+      <td>boolean</td>
+      <td><code class="code-short">false</code></td>
+      <td class="table-desc">Emit machine-readable JSON output</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--platform</code></span></td>
+      <td>string</td>
+      <td><code class="code-short">all</code></td>
+      <td class="table-desc">Platform scope for <code class="code-short">blowhorn analytics</code>. One of: bluesky, github, hn, linkedin, x, youtube, all (<code class="code-short">all</code> means every platform listed here)</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--pace</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics workspace</code> because <code class="code-short">--pace</code> is a global flag, but this command does no paced work -- it sleeps between nothing -- so the value changes nothing about how it runs and appears only in the Pace column of the -v summary. Resolved as CLI flag, then <code class="code-short">BLOWHORN_PACE</code>, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs</td>
+    </tr>
+    <tr>
+      <td><span class="table-key"><code class="code-short">--risk-profile</code></span></td>
+      <td>string</td>
+      <td></td>
+      <td class="table-desc">Accepted by <code>blowhorn analytics workspace</code> because <code class="code-short">--risk-profile</code> is a global flag, but this command does no gated work -- no Risk Profile hold, cap or pace applies to it -- so the value changes nothing about how it runs. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Also takes the <a href="/docs/reference/cli/shared-flags/">shared flags</a>: <code class="code-short">--config</code>, <code class="code-short">--log-dir</code>, <code class="code-short">--profile</code>, <code class="code-short">--exclude</code>, <code class="code-short">--headless</code>, <code class="code-short">--chrome-launch</code>, <code class="code-short">--headed</code>, <code class="code-short">--dry-run</code>, <code class="code-short">--verbose</code>.</p>
+<p>Examples:</p>
+<figure class="term term-prompt" data-lang="bash">
+  <figcaption class="term-bar">
+    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="term-title">terminal</span>
+    <button type="button" class="term-copy" aria-label="Copy terminal to clipboard" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span class="term-copy-text">Copy</span>
+    </button>
+  </figcaption>
+  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace --since 6m --grain month --json
+</span></span><span class="line"><span class="cl"><span class="term-ps" aria-hidden="true">$ </span>blowhorn analytics workspace --since 90d --grain week --platform linkedin</span></span></code></pre></div></div>
+  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
+</figure>
+<p>Output: json with <code class="code-short">--json</code>, text otherwise.</p>
 
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 29, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/cli/analytics.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -1840,12 +2030,14 @@
     <li><a href="#blowhorn-analytics-activities">blowhorn analytics activities</a></li>
     <li><a href="#blowhorn-analytics-activity">blowhorn analytics activity</a></li>
     <li><a href="#blowhorn-analytics-daily">blowhorn analytics daily</a></li>
+    <li><a href="#blowhorn-analytics-export">blowhorn analytics export</a></li>
     <li><a href="#blowhorn-analytics-history">blowhorn analytics history</a></li>
     <li><a href="#blowhorn-analytics-import-exports">blowhorn analytics import-exports</a></li>
     <li><a href="#blowhorn-analytics-operations">blowhorn analytics operations</a></li>
     <li><a href="#blowhorn-analytics-pages">blowhorn analytics pages</a></li>
     <li><a href="#blowhorn-analytics-posts">blowhorn analytics posts</a></li>
     <li><a href="#blowhorn-analytics-rollup">blowhorn analytics rollup</a></li>
+    <li><a href="#blowhorn-analytics-workspace">blowhorn analytics workspace</a></li>
   </ul>
 </nav>
 </div>

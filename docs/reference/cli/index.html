@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -994,7 +998,7 @@ and checked against it, so a page says what <code class="code-short">--help</cod
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/analytics/"><code class="code-short">blowhorn analytics</code></a></span></td>
-      <td class="table-desc">blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.</td>
+      <td class="table-desc">blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/approvals/"><code class="code-short">blowhorn approvals</code></a></span></td>
@@ -1142,7 +1146,7 @@ and checked against it, so a page says what <code class="code-short">--help</cod
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/upgrade/"><code class="code-short">blowhorn upgrade</code></a></span></td>
-      <td class="table-desc">Carry this Mac's local data from an earlier home into this one.</td>
+      <td class="table-desc">Carry this computer's local data from an earlier home into this one.</td>
     </tr>
     <tr>
       <td><span class="table-key"><a href="/docs/reference/cli/usage/"><code class="code-short">blowhorn usage</code></a></span></td>
@@ -1170,22 +1174,31 @@ and checked against it, so a page says what <code class="code-short">--help</cod
 <!-- END generated command table -->
 <p><code class="code-short">blowhorn auth</code> is a group of four:</p>
 <ul>
-<li><code class="code-short">auth status</code> reports whether an account token and organization id are configured (never the token value), the api base,
+<li>
+<p><code class="code-short">auth status</code> reports whether an account token and organization id are configured (never the token value), the api base,
 enforcement mode, a summary of the last entitlement attestation, and why the
-last read of the plan failed when it did</li>
-<li><code class="code-short">auth login</code> signs you in to <a href="https://cloud.blowhorn.ai">Blowhorn</a> in your browser (Blowhorn's native client
+last read of the plan failed when it did</p>
+</li>
+<li>
+<p><code class="code-short">auth login</code> signs you in to <a href="https://cloud.blowhorn.ai">Blowhorn</a> in your browser (Blowhorn's native client
 sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
 verifier, with no consent page). Pass <code class="code-short">--signup</code> to open the signup page instead if you are new - see <a href="/docs/how-to/set-up/create-an-account/">Create
-a Blowhorn account</a>. It keeps a <code class="code-short">purpose=blowhorn</code> Blowhorn API token in
-the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
+a Blowhorn account</a>.</p>
+<p>It keeps a <code class="code-short">purpose=blowhorn</code> Blowhorn API token in
+this computer's credential store, the Keychain on a Mac or Credential Manager on Windows (revoking the one the previous sign-in kept) and reads your plan once, sending an account
 without Blowhorn straight to Blowhorn to start the beta. <code class="code-short">--no-browser</code> prints the address instead of opening
 it, and <code class="code-short">--json</code> opens nothing either, its first line naming the address, which is how the desktop app runs it.
-<code class="code-short">BLOWHORN_CLOUD_TOKEN</code> still wins when set.</li>
-<li><code class="code-short">auth logout</code> revokes the saved API token on Blowhorn, then forgets it,
+<code class="code-short">BLOWHORN_CLOUD_TOKEN</code> still wins when set.</p>
+</li>
+<li>
+<p><code class="code-short">auth logout</code> revokes the saved API token on Blowhorn, then forgets it,
 the account in <code class="code-short">cloud.yaml</code> and the local attestation cache
-(a <code class="code-short">cloud.yaml</code> written for another macOS user on this Mac is ignored, so you read as signed out until you sign in)</li>
-<li><code class="code-short">auth switch-organization</code> switches the signed-in account to another of its organizations in place
-(<a href="/docs/reference/cli/auth/#blowhorn-auth-switch-organization">auth switch-organization</a>).</li>
+(a <code class="code-short">cloud.yaml</code> written for another macOS user on this Mac is ignored, so you read as signed out until you sign in)</p>
+</li>
+<li>
+<p><code class="code-short">auth switch-organization</code> switches the signed-in account to another of its organizations in place
+(<a href="/docs/reference/cli/auth/#blowhorn-auth-switch-organization">auth switch-organization</a>).</p>
+</li>
 </ul>
 <p><code class="code-short">blowhorn store</code> is a single command, not a group: it reports whether this
 machine can use your account and why not (signed in, a build the server still
@@ -1694,7 +1707,7 @@ direct messages, and stores it; it needs no switch, and <code class="code-short"
     <p>Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/analytics/">blowhorn analytics</a></h5>
-    <p>blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup.</p>
+    <p>blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/approvals/">blowhorn approvals</a></h5>
     <p>blowhorn approvals: approve, deny, list.</p>
@@ -1805,7 +1818,7 @@ direct messages, and stores it; it needs no switch, and <code class="code-short"
     <p>Remove Blowhorn from this machine.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/upgrade/">blowhorn upgrade</a></h5>
-    <p>Carry this Mac's local data from an earlier home into this one.</p>
+    <p>Carry this computer's local data from an earlier home into this one.</p>
   </div><div class="entry">
     <h5><a href="/docs/reference/cli/usage/">blowhorn usage</a></h5>
     <p>blowhorn usage: record.</p>

@@ -9,7 +9,7 @@ Blowhorn is a social media console that takes one message and
 broadcasts, reposts and amplifies it across every profile and platform
 your community runs, on autopilot. Five parts do it together.
 
-The app is what you see: the menu-bar popover and the console. It shows
+The app is what you see: the popover and the console. It shows
 the queue, the schedule, the runs, and the settings, and it installs
 updates. It never posts on its own.
 

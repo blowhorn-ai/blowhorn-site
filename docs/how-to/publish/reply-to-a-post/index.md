@@ -55,7 +55,7 @@ To use one while you look at a post:
 3. Start the reply. It runs as the profile this Chrome profile is linked to.
    If the panel says to update the Blowhorn app, do that first.
 
-Or press **Alt+Shift+V** (**Control+Shift+V** on a Mac) on the post. The side
+Or press **Alt+Shift+V** or **⌃⇧V** on the post. The side
 panel opens with your snippets listed and the first one selected: press Enter
 to use it, or Tab to move to another. To change the keys, open
 `chrome://extensions/shortcuts`.

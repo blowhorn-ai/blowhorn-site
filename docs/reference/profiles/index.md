@@ -18,8 +18,34 @@ once per run and selects from it: `--profile all` is every profile on it
 minus the excluded list, and a name you type must match one profile on it,
 ignoring case. A name two profiles share is refused until one is renamed.
 Nothing on your computer adds a profile or keeps a deleted one alive:
-Blowhorn keeps no profile folder, and leaves any `data/profiles/` folder an
-older version made where it is, unread.
+Blowhorn keeps no profile folder and reads none an older version made.
+
+## Profile folders from an older version
+
+Versions from before profiles lived in your Blowhorn account kept one folder
+per profile, by name, in `data/profiles/` (or `profiles/`) of the engine's
+folder. Each could hold signed-in browser sessions, where every Blowhorn
+account on the computer could reach them. The app tidies them once, by
+itself, the first time you use it signed in after updating:
+
+- A folder whose name is the name of exactly one of your organization's
+  profiles, ignoring case, is moved whole into your account's own folder for
+  that profile,
+  `data/accounts/<user id>/cache/profiles/<profile id>/legacy-profile-folder/`,
+  readable only by you. Nothing reads it there. It is kept so you can recover
+  a session by hand, and you can delete it whenever you like.
+- Every other folder stays where it is: one that matches no profile, one whose
+  name two profiles or two old folders share, a link, or a folder another user
+  of the computer owns. The next `blowhorn profile status` you run in a
+  terminal names each of them once, with the reason. They are yours to delete
+  or keep.
+
+This happens once per computer. A dry run, the demo, a signed-out run and a
+run with `BLOWHORN_CLOUD_TOKEN` move nothing, and neither does a checkout.
+If another account already took over this computer's older data, the
+folders stay where they are for that account. Nothing in a folder's
+`config.yaml` is applied: your profiles and their credentials are the ones in
+your Blowhorn account.
 
 `blowhorn profile list` prints the list. With `--json` each item carries
 the profile's `id`, `name`, `description`, `userId`, `owner`, and `person`:
@@ -219,9 +245,9 @@ sentence; what Bluesky's server wrote goes only to the `--debug` log.
 ## The Chrome column
 
 The Chrome column says which real Chrome profile a Blowhorn profile acts in on
-this computer. It is kept on this computer for your macOS user and the Blowhorn
-account and organization you are signed in to, keyed by the profile's id,
-because a Chrome profile exists on one Mac and nowhere else. Another Blowhorn
+this computer. It is kept on this computer for your user account on it and the
+Blowhorn account and organization you are signed in to, keyed by the profile's
+id, because a Chrome profile exists on one computer and nowhere else. Another Blowhorn
 account signed in here, or your account in another organization, never sees or
 changes it. `blowhorn chrome map` writes it; `blowhorn chrome unmap` clears it.
 A browser run with no mapping for its profile refuses before anything opens,

@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -879,6 +883,7 @@
   <summary>On this page</summary>
   <div class="docs-toc-inline__list">
   <ul>
+    <li><a href="#tell-which-pane-is-blowhorns">Tell which pane is Blowhorn's</a></li>
     <li><a href="#keep-that-edge-showing">Keep that edge showing</a></li>
     <li><a href="#in-the-app">In the app</a></li>
     <li><a href="#from-the-command-line">From the command line</a></li>
@@ -896,7 +901,9 @@ opened without taking focus. Your window stays in front, your tab stays selected
 window when a run ends, unless you put a tab of your own in it. Its tab sits in its own
 Blowhorn tab group.</li>
 <li><strong>Split beside your tab.</strong> On Chrome 155 or later, Blowhorn's tab opens in a split
-view beside the tab you are on, visible, with your tab staying selected. On an
+view beside the tab you are on, visible, with your tab staying selected. It is not
+put in the Blowhorn tab group; see
+<a href="/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns">Tell which pane is Blowhorn's</a>. On an
 older Chrome it works in a window of its own instead, as above.</li>
 </ul>
 <p>Whichever you choose, Blowhorn closes its tab and its tab group when a run ends,
@@ -910,6 +917,44 @@ disconnect Blowhorn from Chrome.</p>
 which a site can notice. A page in its own window or split beside your tab can avoid that, so choose
 <strong>Split beside your tab</strong> or <strong>In its own window, mostly behind yours</strong> if that matters to you. Beside your tabs stays
 the default.</p>
+<h2 id="tell-which-pane-is-blowhorns">Tell which pane is Blowhorn's</h2><p>With <strong>Split beside your tab</strong>, a run can leave you looking at three panes in one
+Chrome window: your tab, Blowhorn's tab, and the Blowhorn side panel if you have it
+open.</p>
+<p>
+<img src="/docs/how-to/settings/split-view-three-panes.png" alt="A Chrome window in three panes: your tab on the left, Blowhorn&#39;s tab on the right showing the same Reddit post with its comment box focused, and the Blowhorn side panel reading Comment on a post, Working">
+</p>
+<p>In the picture, read left to right:</p>
+<ol>
+<li><strong>Your tab.</strong> The tab you were on when the run started. It stays selected, and
+Blowhorn never clicks, types or scrolls in it.</li>
+<li><strong>Blowhorn's tab.</strong> The tab Blowhorn opened for this run, to the right of yours.
+This is the only pane being automated: here it has put the cursor in the comment
+box.</li>
+<li><strong>The Blowhorn side panel.</strong> It names the activity that is running and holds
+<strong>Stop</strong>, <strong>Pause</strong> and <strong>Take over</strong>. It is not a web page and nothing is
+automated in it.</li>
+</ol>
+<p>Both web panes can show the same page. That happens when you start an activity from
+the page you are reading, such as a comment on the post in front of you: Blowhorn
+never works in your tab, so it opens that page again in a tab of its own.</p>
+<p>To be sure which pane is Blowhorn's:</p>
+<ul>
+<li>It is the pane that appeared beside your tab when the run started, and it closes
+when the run ends. Your tab then takes the full width again.</li>
+<li>Click <strong>Take over</strong> in the side panel. Chrome selects Blowhorn's tab, and Blowhorn
+does nothing in it until you click <strong>Give back</strong>.</li>
+<li>Blowhorn acts only in the tab it opened, never in the selected tab. Typing or
+scrolling in your own pane cannot land in Blowhorn's, and Blowhorn's cannot land
+in yours, even when both show the same page.</li>
+</ul>
+<p>Chrome keeps the two tabs of a split in one tab group, so Blowhorn does not put its
+split tab in the Blowhorn tab group: doing so would move your tab into that group
+too, and out of any group of your own. If your tab is already in a group of yours,
+Chrome shows Blowhorn's tab in that group until the run ends; Blowhorn never renames,
+recolors or collapses it. The picture was taken with an earlier version, which
+grouped the split, so it shows both tabs in the Blowhorn group.</p>
+<p>A split has no Blowhorn group to drag the tab out of, so use <strong>Take over</strong> in the
+side panel to take the tab.</p>
 <h2 id="keep-that-edge-showing">Keep that edge showing</h2><p>On a Mac, Blowhorn's window only avoids this while part of it is visible on the
 desktop you are using, which is why it opens with an edge showing beside yours. The page reads like a background tab again when the window is:</p>
 <ul>
@@ -947,7 +992,9 @@ reads it once when it starts.</p>
 <p>Add <code class="code-short">--dry-run</code> to see what would be saved without saving it.</p>
 <h2 id="what-stays-the-same">What stays the same</h2><p>In all three places Blowhorn never brings its tab or Chrome in front of what you are
 doing. When it needs you, it turns its tab group yellow and opens it, and waits for
-you to click its tab. If you close Blowhorn's window, the next run makes a new
+you to click its tab. In a split there is no group to turn yellow: Blowhorn's tab is
+already visible beside yours, and the Blowhorn button and the side panel say what is
+needed. If you close Blowhorn's window, the next run makes a new
 one. If no Chrome window is open at all, the run stops and asks you to open one.</p>
 <p>Related: <a href="/docs/reference/chrome/#extension-mode-classic-or-background">Extension mode</a>,
 <a href="/docs/reference/chrome/#blowhorn-chrome-extension-mode"><code>blowhorn chrome extension-mode</code></a>,
@@ -956,7 +1003,7 @@ one. If no Chrome window is open at all, the run stops and asks you to open one.
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/settings/where-blowhorn-works.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
@@ -989,6 +1036,7 @@ one. If no Chrome window is open at all, the run stops and asks you to open one.
     </div>
     <nav id="TableOfContents" aria-label="On this page">
   <ul>
+    <li><a href="#tell-which-pane-is-blowhorns">Tell which pane is Blowhorn's</a></li>
     <li><a href="#keep-that-edge-showing">Keep that edge showing</a></li>
     <li><a href="#in-the-app">In the app</a></li>
     <li><a href="#from-the-command-line">From the command line</a></li>

@@ -1,20 +1,22 @@
 # Plans, offline use and lapses
 
 
-> Why plans count profiles and platforms, the 72-hour offline grace, and why dry runs stay free.
+> Why plans count voices and destinations, the 72-hour offline grace, and why dry runs stay free.
 
 
 
-Plans count what costs: profiles and platforms. Each posting identity
-is someone's account acting, each platform a destination with its own
-rules and risk, so "how many identities, where" is the honest meter.
+Plans count what costs: voices and destinations. A voice is a profile in
+your organization, one posting identity; each platform is a destination with
+its own rules and risk, so "how many voices, where" is the honest meter. A brand
+with several handles in one profile is one voice, and a delegated account counts
+where its profile lives.
 Actions are never the meter: counting clicks would punish checking
 before publishing, which is the behavior the whole product exists to
 protect.
 
 During early access there is one plan and it is free, with no tiers
-and no limits. When tiers arrive they will differ in profiles and
-platforms, and dry runs will stay free in all of them: a dry run
+and no limits. When tiers arrive they will differ in voices and
+destinations, and dry runs will stay free in all of them: a dry run
 publishes nothing, and refusing it would charge for caution. See
 [Plans and limits](/docs/reference/plans/).
 
@@ -25,7 +27,7 @@ on your computer; it is a local switch, not an organization setting. With
 it on, a real run without
 a current attestation, or outside what the plan covers, refuses before
 any browser opens. The check reads no queue and no browser: the answer
-is already held, in the keychain, before the run starts.
+is already held, in your computer's credential store, before the run starts.
 
 With enforcement off, being offline changes nothing and nothing is
 ever refused for it. With it on, offline use degrades by the clock,
@@ -36,6 +38,16 @@ offline: reading the queue, dry runs, and reports never needed the
 plan and never ask for it. A lapse therefore reads as "not entitled,
 reconnect", never as lost work: the activities wait, the ledger waits, and
 the next connected run carries on where the last one stopped.
+
+## What happens past your voice count
+
+With plan checks on, a plan includes a number of voices, and the ones added
+last sit out when you have more: the oldest profiles keep running. A hand run
+for one that sits out is refused by name, and a scheduled activity for it is held,
+left due and unsent. Pressing **Run now** never lifts this hold, because the press
+covers a plan without scheduling, not a voice past the count. The engine counts the
+voices itself from your organization's profile list and the plan's voice count, so a
+plan that names no voice count counts none. See [Voices and destinations](/docs/reference/voices-and-destinations/).
 
 ## What a lapse does to scheduled work
 
@@ -69,9 +81,10 @@ starts, and by nothing else. See [Send a post on a plan without scheduling](/doc
 
 ## Related
 
+- [Voices and destinations](/docs/reference/voices-and-destinations/) - what counts as a voice and what sits out.
 - [Plans and limits](/docs/reference/plans/) - what early access covers.
 - [Send a post on a plan without scheduling](/docs/how-to/publish/send-on-the-free-plan/) - the press in the app.
 - [Get help](/docs/reference/support/) - questions about access and billing.
 - [How Blowhorn avoids repeat posts](/docs/explanation/never-twice/) - why dry runs stay free.
-- [Where your data lives](/docs/explanation/your-data/) - the keychain half of the attestation.
+- [Where your data lives](/docs/explanation/your-data/) - where the attestation is kept on your computer.
 

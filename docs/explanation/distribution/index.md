@@ -22,8 +22,9 @@ whole. The app's "this computer" screen shows who registered it and whether it r
 Keep-running is the one setting that matters here. With it on,
 installing the app installs the service and quitting leaves it
 running; with it off, quitting ends scheduled posting until you open
-the app again. Login Items in System Settings decides whether the
-service returns after a reboot. If registration fails, the app says so
+the app again. Your computer's own startup settings decide whether the
+service returns after a reboot (Login Items on a Mac, the start-at-sign-in
+task on Windows). If registration fails, the app says so
 once in a notification rather than failing silently every pass.
 
 Updates reach a closed app through the same service. The update card

@@ -12,7 +12,7 @@ computer never sees a Google password or token.
 
 ## From the app
 
-1. Open Settings from the account menu (or press ⌘,), then choose **Connections**.
+1. Open Settings from the account menu (or press `⌘,` or `Ctrl+,`), then choose **Connections**.
 2. Choose **Connect**. Your browser opens a page that names the Blowhorn account
    and organization that will receive the Drive. The app asked Blowhorn for this
    link with its own sign-in, so the browser does not ask you to sign in to

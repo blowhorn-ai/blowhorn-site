@@ -74,6 +74,13 @@ window, such as YouTube's 30-day totals or LinkedIn's window highlights, is
 stored as reported, with its own window, and never summed into a month.
 `blowhorn analytics rollup` rebuilds the periods on demand.
 
+On a Team plan the account adds those stored periods across every seat of the
+workspace, and Blowhorn reads the totals once for a range: `analytics workspace`
+and Performance's Workspace scope. The sum covers only what was collected, so
+each row carries its days covered out of days expected. A figure that is not the
+sum of its parts, such as the distinct people reached, is named and never added,
+and a figure no profile reported is absent, not zero.
+
 A page's daily figures are measured the same way. Each row of the page's
 content export is one day: that day's impressions, clicks, reactions,
 comments and reposts, and the new-follower export adds the day's new

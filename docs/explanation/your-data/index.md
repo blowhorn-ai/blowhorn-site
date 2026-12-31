@@ -25,7 +25,7 @@ logged, shown, or sent to your account.
 
 Blowhorn's own Chrome trees and the background service's sockets live in `~/.blowhorn`.
 That folder is yours alone: each Blowhorn run closes it to the other people who sign in
-to the same Mac, even when another tool made it open to them.
+to the same computer, even when another tool made it open to them.
 
 Every password, token and app password a run signs in with is a credential in your
 account, never a file on your computer. Every action Blowhorn takes runs on one of your
@@ -33,9 +33,9 @@ computers; Blowhorn never signs in or acts for you from a server.
 
 The daily logs, the run ledger copy, and the scheduler heartbeat live under the log
 directory. The run ledger copy is also counted toward every limit, so keep it: without it
-a computer cannot tell a lost run history from an empty one. The sign-in to your account lives in your keychain, or in a 0600
+a computer cannot tell a lost run history from an empty one. The sign-in to your account lives in your computer's credential store (the Keychain on a Mac, Credential Manager on Windows), or in a 0600
 `cloud-token` file beside `cloud.yaml` outside the engine's folder. A plan attestation,
-once fetched, is kept in your keychain for the offline grace.
+once fetched, is kept in that credential store for the offline grace.
 
 In your account: the content activities, the schedule, the
 profiles and their snippets, the ledgers, the run history, and the analytics. Keeping them
@@ -96,6 +96,30 @@ What never belongs in a report, an issue, or a chat message:
 credentials, session files, the sign-in (`cloud.yaml`, the `cloud-token` file), and anything
 from your Chrome profile directories. A refusal sentence and an exit
 code are enough to diagnose with.
+
+## How long your analytics history is kept
+
+Your account keeps each analytics reading for the current month and the 24 months before it,
+on every plan. That is the cap, and no plan raises it.
+
+What your plan shows is a separate matter. Free shows the last 30 days in Performance and in
+the commands that read history; the 14-day Solo trial shows everything kept and narrows to the
+plan's window when it ends. Where a view is narrowed, Performance says so, with how far back
+your history is kept, and `blowhorn analytics` prints one line saying the same. Narrowing hides
+nothing from you for good: `blowhorn analytics export` takes out everything kept, raw, as CSV or
+JSON, on every plan.
+
+Five things remove a reading:
+
+1. Age: a reading older than the current month and the 24 before it, removed monthly.
+2. You delete it: a profile's figures, or all analytics, removed at once.
+3. You close your account: everything, within 30 days of closure.
+4. A platform's terms require it, such as withdrawn consent or a post deleted on the platform:
+   what the terms name, as the terms say.
+5. An Enterprise retention rule your organization sets: what the rule names, never longer than
+   the cap.
+
+A lapsed or downgraded plan is none of these.
 
 ## Failure reports
 

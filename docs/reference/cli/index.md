@@ -116,7 +116,7 @@ and checked against it, so a page says what `--help` says.
 | Command | What it does |
 | --- | --- |
 | [`blowhorn accept`](/docs/reference/cli/accept/) | Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. |
-| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, daily, history, import-exports, operations, pages, posts, rollup. |
+| [`blowhorn analytics`](/docs/reference/cli/analytics/) | blowhorn analytics: activities, activity, daily, export, history, import-exports, operations, pages, posts, rollup, workspace. |
 | [`blowhorn approvals`](/docs/reference/cli/approvals/) | blowhorn approvals: approve, deny, list. |
 | [`blowhorn auth`](/docs/reference/cli/auth/) | blowhorn auth: anonymous-usage-stats, login, logout, share-activity-publicly, signup, status, switch-organization. |
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
@@ -153,7 +153,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn store`](/docs/reference/cli/store/) | Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. |
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
-| [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this Mac's local data from an earlier home into this one. |
+| [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this computer's local data from an earlier home into this one. |
 | [`blowhorn usage`](/docs/reference/cli/usage/) | blowhorn usage: record. |
 | [`blowhorn watch`](/docs/reference/cli/watch/) | Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. |
 | [`blowhorn withdraw`](/docs/reference/cli/withdraw/) | Withdraw LinkedIn invitations that have been pending longer than `--older-than` days, freeing headroom under LinkedIn's cap on unaccepted invitations. |
@@ -170,8 +170,10 @@ and checked against it, so a page says what `--help` says.
 - `auth login` signs you in to [Blowhorn](https://cloud.blowhorn.ai) in your browser (Blowhorn's native client
   sign-in: Blowhorn sends the browser straight back to 127.0.0.1 with a one-time code redeemed with a PKCE
   verifier, with no consent page). Pass `--signup` to open the signup page instead if you are new - see [Create
-  a Blowhorn account](/docs/how-to/set-up/create-an-account/). It keeps a `purpose=blowhorn` Blowhorn API token in
-  the macOS Keychain (revoking the one the previous sign-in kept) and reads your plan once, sending an account
+  a Blowhorn account](/docs/how-to/set-up/create-an-account/).
+
+  It keeps a `purpose=blowhorn` Blowhorn API token in
+  this computer's credential store, the Keychain on a Mac or Credential Manager on Windows (revoking the one the previous sign-in kept) and reads your plan once, sending an account
   without Blowhorn straight to Blowhorn to start the beta. `--no-browser` prints the address instead of opening
   it, and `--json` opens nothing either, its first line naming the address, which is how the desktop app runs it.
   `BLOWHORN_CLOUD_TOKEN` still wins when set.

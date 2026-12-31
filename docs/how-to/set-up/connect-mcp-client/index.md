@@ -283,7 +283,7 @@ Blowhorn API token as a Bearer token instead.
 
 Blowhorn is not in Grok Bot's connector catalog yet. Add it as a
 custom MCP server. Grok Bot runs in the cloud, so it cannot start
-Blowhorn's local server on your Mac. It connects to the hosted server
+Blowhorn's local server on your computer. It connects to the hosted server
 at `https://mcp.blowhorn.ai`. No token or header is needed for the
 add step: you sign in with OAuth.
 
@@ -305,7 +305,7 @@ the bot writes stays a draft unless it is marked ready. Until your plan
 includes approval before publishing, a ready item is not held for you
 to approve. To publish right away instead, use the
 [CLI](/docs/how-to/publish/post-content/) or
-[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the Mac where
+[blowhorn-axi](/docs/reference/cli/blowhorn-axi/) on the computer where
 Blowhorn runs, or the desktop app's own process described in the [MCP
 server reference](/docs/reference/mcp-server/).
 

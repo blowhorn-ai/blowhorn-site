@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 active td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="td-sidebar-nav-active-item">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -973,7 +977,7 @@ permission to ignore them.</p>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">tabGroups</code></span></td>
-      <td class="table-desc">In both <a href="/docs/reference/chrome/#extension-mode-classic-or-background">classic and background mode</a>, puts the tab it opened in a tab group named Blowhorn (followed by this Chrome profile's name once the app has named it), right after the tab you were on (or in its own window, or beside your tab in a split view), collapsed by default, so you can see which tab the app is driving and get back to yours. It opens the group while a step reads or acts on the page and, unless you set the group to stay open, collapses it again 30 seconds after the last one, or as soon as Blowhorn sends the tab to its next page. The group is a label: it never moves, selects or closes your other tabs, a tab you drag into it leaves it when the run ends, and a Chrome that cannot group still gets the tab. It changes only a group it made: a group of yours keeps its name, color, open state and tabs, even one you named Blowhorn or one you dragged its tab into. It reads this profile's groups only to check that the ones it made are still there. A screenshot is taken through the debugger and does not select the tab. Blowhorn brings the tab or its window forward only when you click <strong>Take over</strong> or <strong>Show me</strong> in the side panel or drag the tab out of its group (a Blowhorn app older than 1.30.3 also selects the tab when it works in it); in its own window the tab is the selected one, so there it shows in front of a tab you moved into that window. When Blowhorn needs you it renames the group &quot;Blowhorn needs you&quot;, turns it yellow and opens it, shows <strong>!</strong> on the toolbar button, posts a notification when &quot;Tell me when something needs me&quot; is on in Posture, under Protection, then waits for you to click the tab</td>
+      <td class="table-desc">In both <a href="/docs/reference/chrome/#extension-mode-classic-or-background">classic and background mode</a>, puts the tab it opened in a tab group named Blowhorn (followed by this Chrome profile's name once the app has named it), right after the tab you were on (or in its own window), collapsed by default, so you can see which tab the app is driving and get back to yours. It opens the group while a step reads or acts on the page and, unless you set the group to stay open, collapses it again 30 seconds after the last one, or as soon as Blowhorn sends the tab to its next page. The group is a label: it never moves, selects or closes your other tabs, a tab you drag into it leaves it when the run ends, and a Chrome that cannot group still gets the tab. A tab Blowhorn opens in a split view beside yours is not grouped, because Chrome keeps both tabs of a split in one group and grouping it would move your tab too. It changes only a group it made: a group of yours keeps its name, color, open state and tabs, even one you named Blowhorn or one you dragged its tab into. It reads this profile's groups only to check that the ones it made are still there. A screenshot is taken through the debugger and does not select the tab. Blowhorn brings the tab or its window forward only when you click <strong>Take over</strong> or <strong>Show me</strong> in the side panel or drag the tab out of its group (a Blowhorn app older than 1.30.3 also selects the tab when it works in it); in its own window the tab is the selected one, so there it shows in front of a tab you moved into that window. When Blowhorn needs you it renames the group &quot;Blowhorn needs you&quot;, turns it yellow and opens it, shows <strong>!</strong> on the toolbar button, posts a notification when &quot;Tell me when something needs me&quot; is on in Posture, under Protection, then waits for you to click the tab</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">cookies</code></span></td>
@@ -1028,7 +1032,7 @@ only the tab that asked.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 29, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/extension-permissions.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

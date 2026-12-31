@@ -400,6 +400,7 @@ blowhorn schedule start [OPTIONS] activity
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--payload` | string |  | The rest of the activity as one JSON object of schedule fields, the ones 'schedule save `--payload`' takes (Params, Headless, Dry Run, Max Retries and so on). Command, Profile and Platform come from the activity and the flags; Run At is set by this command (a minute ahead), never read from here |
+| `--content-item` | string |  | Only for post: the id of one content item (the item_id that `blowhorn content save --json` answers). The start publishes that item alone, signed for its own profile and platform, and no other item of the queue. It is refused with its reason, and leaves nothing in the schedule, when the item is not found, waits for approval, is not ready, or was already posted; a profile or platform that is not the item's is refused. Left out, post publishes every approved, due item of its profile and platform |
 | `--started-file` | string |  | Used by the resident service, which starts activities this way: the file this command writes one JSON answer to as soon as the job has started (or the reason none will). Left out, the command runs the activity here and ends when it does |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--profile` | string |  | The profile the activity runs as (a profile name). Left out, the activity runs for every profile the activity itself covers, as a saved routine with no profile does |
@@ -414,6 +415,7 @@ Examples:
 ```bash
 blowhorn schedule start post --profile work --platform linkedin --dry-run
 blowhorn schedule start post --profile work --platform linkedin --json
+blowhorn schedule start post --content-item 0b6f7d52-5c1e-4f0a-9e0b-3c6a1d2e4f10 --profile work --platform linkedin --json
 blowhorn schedule start follow --profile work --platform bluesky --payload '{"Params": "target=layer5"}'
 blowhorn schedule start connect --profile work --platform linkedin --payload '{"Max Retries": "0"}' --json
 ```

@@ -1,7 +1,7 @@
 # The Blowhorn app, screen by screen
 
 
-> The menu-bar popover, the console screens, Setup, Settings, and what each one does.
+> The popover, the console screens, Setup, Settings, and what each one does.
 
 
 What each part of the Blowhorn desktop app shows and does. For step-by-step
@@ -9,8 +9,8 @@ tasks, follow the how-to guides under [Related](#related).
 
 ## The app at a glance
 
-The app has two parts: a small popover that opens from the Blowhorn icon in the
-menu bar, and a full window called the console. The sketch below numbers the
+The app has two parts: a small popover that opens from the Blowhorn icon, and a
+full window called the console. The sketch below numbers the
 console's main areas.
 
 <figure class="docs-figure">
@@ -18,11 +18,11 @@ console's main areas.
   <figcaption>The console layout, from the Blowhorn design file. The app may differ in small details.</figcaption>
 </figure>
 
-- **1. Window controls.** Close, hide and resize, as in any Mac app.
+- **1. Window controls.** Close, minimize and resize, as in any other app.
 - **2. The rail.** The column on the left: the places you can go, this computer's
   duty switch and your account button.
 - **3. The screen toolbar.** The screen's tabs and filters, its one button,
-  and **Search** with its `⌘K` chip (`Ctrl+K` on Windows) in the upper right corner.
+  and **Search** with its `⌘K` or `Ctrl+K` chip in the upper right corner.
 - **4. The main area.** The screen's list, table, calendar or cards.
 - **5. Details window.** Clicking a row opens its details over the screen.
 - **6. The footer.** A status line at the bottom of some screens.
@@ -47,16 +47,17 @@ press Tab from what it describes, to reach the icons. A tip that only shows
 the full text of something shortened, such as a long name or an exact date,
 has no icons.
 
-## The menu bar and the popover
+## The icon and the popover
 
-The icon itself has its own page for each system:
-[The menu bar icon](/docs/reference/menu-bar/) on macOS and
-[The system tray icon](/docs/reference/system-tray/) on Windows. They say what a click and a
-right click do and what each icon state means.
+The Blowhorn icon sits where your system keeps app icons: the menu bar on a
+Mac, the notification area by the clock on Windows. Each place has its own
+page, [The menu bar icon](/docs/reference/menu-bar/) and
+[The system tray icon](/docs/reference/system-tray/), saying what a click and a right click
+do and what each icon state means.
 
 <figure class="docs-figure docs-figure--narrow">
-  <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn menu bar popover showing the header with help, settings and quit icons, three stats, the New order button, NEXT UP with three items, RECENTLY DONE with three posts, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
-  <figcaption>The popover, opened from the Blowhorn icon in the menu bar. Shown with demo data.</figcaption>
+  <a href="/assets/docs/desktop-app/popover.webp"><img src="/assets/docs/desktop-app/popover.webp" alt="The Blowhorn popover showing the header with help, settings and quit icons, three stats, the New order button, NEXT UP with three items, RECENTLY DONE with three posts, the This computer and Fleet duty switches, and the Open console button." width="760" height="876" loading="lazy" decoding="async"></a>
+  <figcaption>The popover, opened from the Blowhorn icon. Shown with demo data.</figcaption>
 </figure>
 
 From top to bottom, the popover shows:
@@ -115,11 +116,11 @@ over the window it turns teal and reads "Stand by to receive", and a file it
 refuses turns the line and words orange. The box keeps its height in every
 state. Its picture, a file sliding toward a pointer with a plus badge, plays
 once each time the window opens and once each time the pointer passes over the
-box. It never loops, and it stays still when macOS or Windows is set to reduce
+box. It never loops, and it stays still when your computer is set to reduce
 motion.
 
 **The window stays up while you drag.** Pressing a file or a picture in another
-app, such as Finder, File Explorer or a browser, normally moves focus there and
+app, such as your file manager or a browser, normally moves focus there and
 closes the popover. If the mouse button is held when the popover loses focus, Blowhorn
 keeps the window up until you let go: released over the window it stays, and
 released anywhere else it closes. A plain click elsewhere still closes it, once
@@ -177,7 +178,7 @@ extension is ready, every place but Home is locked. See
 
 ### Search and commands
 
-Press `⌘K` (`Ctrl+K` on Windows), or choose **Search** in the upper right of a
+Press `⌘K` or `Ctrl+K`, or choose **Search** in the upper right of a
 screen, to open the command box. Type to narrow what it lists, use the arrow
 keys to pick and press Return to run it.
 
@@ -188,7 +189,7 @@ keys to pick and press Return to run it.
   page from Chrome on Activity, Add sample routines on Routines, and
   Re-authenticate all profiles on Profiles.
 - **Go anywhere.** Every place on the rail, This computer, Setup and Settings,
-  plus New activity (`⌘N`, or `Ctrl+N` on Windows).
+  plus New activity (`⌘N` or `Ctrl+N`).
 
 On Windows the console's menu bar (File, Edit, View, Window, Help) stays hidden
 until you tap Alt. Tapping Alt shows it and opens **File**: the arrow keys move
@@ -203,7 +204,7 @@ Activity reads again when you come back to the window.
 ### The duty switch
 
 The switch at the bottom of the rail covers this computer only: **On duty** or
-**Off duty**. Press it, or press ⌘⇧P, to change it. Hover it to see the next
+**Off duty**. Press it, or press `⌘⇧P` or `Ctrl+Shift+P`, to change it. Hover it to see the next
 scheduled run.
 
 If the background service is not running, a line with a red light appears above
@@ -260,7 +261,7 @@ needed. It opens a menu with:
   more than one organization, this line is the **Switch organization** picker.
 - **Your account and plan**, which opens your account at
   [cloud.blowhorn.ai](https://cloud.blowhorn.ai).
-- **Settings** (⌘,).
+- **Settings** (`⌘,` or `Ctrl+,`).
 - **Debug**, which opens the [Debug area](#debug-area-and-support).
 - **Help and docs**.
 - **Sign out**.
@@ -278,14 +279,14 @@ When Blowhorn can't read who is signed in, the button says **Your account** with
 a warning dot, and Search and the **+** button are hidden. Blowhorn tries again
 by itself, after a few seconds at first and then every minute, and everything
 comes back when the read answers. To try at once, choose **Try again** in the
-menu. Once you have finished setup, Home and the menu bar also say
+menu. Once you have finished setup, Home and the popover also say
 **Couldn't check your sign-in**, and Home has its own **Try again** beside that
 message, at the top of its status column.
 
 ## New order
 
 The round **+** button in the lower right of every screen opens **New order**.
-You can also press ⌘N, or Ctrl+N on Windows. Press and hold the button to fan
+You can also press `⌘N` or `Ctrl+N`. Press and hold the button to fan
 out shortcuts for each kind of order and each connected platform. When Blowhorn
 can't read which accounts are connected, the fan offers every platform.
 
@@ -366,7 +367,9 @@ left: what the activity will look like once it runs, the post first, then the
 reply, then engagement, with one tab for each platform you picked. It reads
 your order as you type. Media whose type was not checked is never drawn as a
 picture; the panel says so. The panel opens the first time you pick a
-platform, and after that it stays as you left it. The order moves over so both
+platform, and after that it stays as you left it.
+
+The order moves over so the order and the panel both
 show whole. The **Manifest**, the summary on the order's right, tucks away
 while the panel is open if the window has no room for all three. Press Esc, or
 the **?** again, to close the panel.
@@ -397,7 +400,10 @@ The buttons at the bottom:
   **Now** chosen, the action starts at once, and the result shows a line for
   each one: **Starting** on your computer, **Next in line** when the computer is
   busy with another activity for the same profile, then **Running** and **Done**.
-  Each one is still recorded in your schedule. See
+  Each one is still recorded in your schedule. A post, reply or amplify with
+  **Now** chosen goes out at once the same way, and is recorded in your content
+  queue and your schedule; where your posts wait for approval it waits as
+  before. See
   [Start an activity now](/docs/how-to/schedule/schedule-a-job/#start-an-activity-now).
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
@@ -570,6 +576,12 @@ points you to **Switch organization** in the account menu. A warning at the
 bottom of the screen means Blowhorn could not read your profiles' accounts
 right now, not that you have no profiles.
 
+With plan checks on, a line above **Add profile** counts your voices, for
+example "2 of 5 voices". When you have more than your plan includes, a sentence
+names the ones that sit out, with **Manage your plan**; **Add profile** warns
+when every included voice is in use. See
+[See your voice count](/docs/how-to/set-up/see-your-voice-count/).
+
 See [Map Blowhorn profiles to Chrome profiles](/docs/how-to/set-up/map-chrome-profiles/).
 
 ## Home
@@ -610,6 +622,15 @@ Tab reaches them too. **Chart** and **Table** swap the picture for its rows, and
 a column header sorts them. **Export** saves what you see as a PNG, or its rows
 as a CSV. **Open** shows the details behind it: the top posts, one day,
 followers, one time slot or one platform. Press Esc or select outside to close.
+
+On a plan with workspace analytics, a **Profiles / Workspace** switch sits
+beside the range. **Workspace** shows one row a period (weeks on 30 and 90 days,
+months on 6 months, 12 months and year to date) with every seat's profiles added
+together, one column for each figure that adds, and "days read" for a period built
+from part of its days. **Open** marks a period that can still be restated. A figure
+that does not add, such as the people reached, is named under the table and never
+summed; a figure no profile reported is a dash. The switch does not appear on a
+plan without workspace analytics.
 
 **Posts** counts every post made in the period: each one Blowhorn sent, and
 each one a LinkedIn page's export lists that Blowhorn did not send. A post
@@ -696,8 +717,8 @@ and [Which choice wins](/docs/reference/configuration/#which-choice-wins).
 
 ## Settings
 
-Open Settings from the account menu, the menu-bar popover's gear, or press
-⌘,. It opens as a window over the screen you are on, with its sections listed
+Open Settings from the account menu, the popover's gear, or press `⌘,` or
+`Ctrl+,`. It opens as a window over the screen you are on, with its sections listed
 down the left. Changes save as you make them, so there is no Save button. Close
 it with the X or Esc and you are back where you were.
 
@@ -745,6 +766,9 @@ Short sounds play for launches and new orders. Turn them off under
 **General**, **Notifications**, or pick the family they come from in
 **Sound genre**: bugle, pipes, drums or fanfare.
 
+The speaker button in the update window and at the top right of the
+Rules tab's Everyone panel turns them off and on too.
+
 ## Setup
 
 Setup is a checklist the app opens on when its engine is not ready. It checks
@@ -753,8 +777,8 @@ this computer is on duty. Each row reports ok, warn or off, with the fix that
 clears it. You can map Chrome profiles and register the background service
 right from this screen.
 
-Beside the checklist, switches set whether Blowhorn shows in the menu bar,
-starts there, opens at login, keeps this computer on duty after you quit, and
+Beside the checklist, switches set whether the Blowhorn icon shows, whether
+Blowhorn starts with only the icon, opens at login, keeps this computer on duty after you quit, and
 dry fires by default. A switch something else holds off says why on the line
 under it, such as **Turn on Show in the menu bar first.**
 
@@ -766,7 +790,7 @@ See [Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/).
 Something wrong, or a question? Write to the team from the app. No terminal needed. The Contact
 support dialog opens from any of these:
 
-- **Help > Contact support…** in the menu bar (the Help menu is new on macOS, and on Windows it sits beside About).
+- **Help > Contact support…** in the app's menu.
 - **Settings > General > Support**, the **Contact support** row.
 - The Debug area's **Support** card, from the account menu.
 - The **Contact support** buttons beside a failed store read, a stopped service or a fleet read error, which fill in a short report for you.
@@ -832,6 +856,6 @@ the item details, guided setup, sign in and create an account.
 - [Settings and configuration](/docs/reference/configuration/) - every option the app edits.
 - [Reviewed support packages](/docs/reference/support-packages/) - what a support package holds.
 - [How Blowhorn works](/docs/explanation/how-it-works/) - app, engine, extension and store.
-- [Install the app](/docs/how-to/set-up/install-the-app/) - get the app onto a Mac.
+- [Install the app](/docs/how-to/set-up/install-the-app/) - get the app onto your computer.
 - [The Chrome extension, at a glance](/docs/reference/use-the-chrome-extension/) - the side panel, its layout, and the toolbar button.
 

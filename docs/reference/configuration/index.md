@@ -142,7 +142,7 @@ The concurrency rows are the values the presets carry, and they are enforced, no
 
 Scheduled jobs on a new profile or a new computer run cautious until the warmup is done, whatever you chose -- the cautious concurrency values included. A run you start yourself is not held by the warmup, only noted; it still follows the caps, quiet hours and outreach setting of the preset you chose. When a run covers several profiles or platforms, a held one is skipped by name and the rest run. To run once anyway, add `--ignore-risk`, or choose **Do it anyway** next to a held item under Activity › History or in Posture's held back list. Logins are never retried under any preset.
 
-Choose a preset in the app on the **Posture** screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the menu-bar popover, which opens Posture) - or with `blowhorn risk set`; see [Which choice wins](#which-choice-wins). `blowhorn risk show` says which preset is in effect and where it comes from, and `blowhorn risk grid` lists every profile on every platform at once. For choosing between the presets in lived terms, see [Choose your rules of engagement](/docs/how-to/settings/choose-your-rules-of-engagement/).
+Choose a preset in the app on the **Posture** screen - the slider for everyone, and a grid for each platform, each profile, and one profile on one platform (the same mode also shows as a mini-slider in the popover, which opens Posture) - or with `blowhorn risk set`; see [Which choice wins](#which-choice-wins). `blowhorn risk show` says which preset is in effect and where it comes from, and `blowhorn risk grid` lists every profile on every platform at once. For choosing between the presets in lived terms, see [Choose your rules of engagement](/docs/how-to/settings/choose-your-rules-of-engagement/).
 
 One activity can run under its own preset: set **rules of engagement** in the activity editor, or `risk_profile=cautious` in the activity's params, and that activity runs cautious (pace, caps share, quiet hours, challenge pause) while the same profile × platform runs standard elsewhere. The activity's detail shows the preset and where it came from (`Safety on · this activity`, or `Safety on · inherits: LinkedIn × work profile`); a run report names `schedule` as the source when the activity's own value held it.
 
@@ -219,7 +219,9 @@ Whether connect, invite and follow actions may run: cautious off, standard on es
 
 How long a profile on a platform is held after a CAPTCHA, checkpoint or restriction page: cautious 72 hours, standard 24 hours, brisk 12 hours, counted from the last such record in the ledger. The hold names the reason and the time it can run again. Blowhorn never solves a CAPTCHA or 2FA prompt; a challenge is left for you.
 
-A run stopped at sign-in by such a page counts too, on LinkedIn, X, Reddit, Hacker News and Bluesky: the run records the platform's reason and the next run on that profile and platform is held. For a post, the post summary shows the reason as an error. This includes a signed-out profile that Blowhorn signs back in during the identity check, before the run's first action. A wrong password or a missing credential does not start the pause.
+A run stopped at sign-in by such a page counts too, on LinkedIn, X, Reddit, Hacker News and Bluesky: the run records the platform's reason and the next run on that profile and platform is held. On Instagram a sign-in wall, a security check, a captcha or an "Action Blocked" notice does the same: the run is recorded as restricted, so the hold covers post, like, comment and follow on that profile from every computer that shares your account's run history. Nothing resumes it sooner than the preset's hours today.
+
+For a post, the post summary shows the reason as an error. This includes a signed-out profile that Blowhorn signs back in during the identity check, before the run's first action. A wrong password or a missing credential does not start the pause.
 
 ### Retries of a failed scheduled job
 
@@ -227,7 +229,7 @@ How many times a failed scheduled job may be tried again: cautious 0, standard 0
 
 ### Warmup
 
-A new profile or a new Mac runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.
+A new profile or a new computer runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.
 
 A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.
 

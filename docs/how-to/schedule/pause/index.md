@@ -76,10 +76,10 @@ a half-done action on the platform, so the pause stops the next claim, never
 the running job.
 
 In the app this pause is a duty switch. Use the switch at the bottom of the
-console rail, or on the menu-bar popover's **This computer** row: it shows **On duty** while
+console rail, or on the popover's **This computer** row: it shows **On duty** while
 this computer runs scheduled work and **Off duty** while it is held. The
-switch's position and colour say which, and a click changes it. ⌘⇧P does the
-same, and so does the **On duty** item in the Scheduler menu. It takes one click
+switch's position and colour say which, and a click changes it. `⌘⇧P` or `Ctrl+Shift+P` does the
+same, and so does the **On duty** item in the app's **Window** menu and in the Blowhorn icon's right-click menu. It takes one click
 and no reason. Home's Fleet card shows the same switch on this computer's row.
 
 While this computer is off duty, the app also skips its session probe, so
@@ -165,7 +165,7 @@ be the database's exact spelling.
 
 In the app, the same two fields sit under Settings, in the defaults card's quiet
 hours group; clearing the window there turns quiet hours off. While a window is
-in force and this computer is off duty, the menu-bar popover's Off duty board
+in force and this computer is off duty, the popover's Off duty board
 says so - `quiet until 07:00`, the window's end.
 
 An activity due inside the window is not claimed and not failed: it stays due

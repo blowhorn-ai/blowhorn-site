@@ -6,7 +6,8 @@
 
 
 Download the signed Blowhorn app for macOS, verify it, install it, and open
-it.
+it. To install on Windows, see
+[Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/).
 
 The app carries its own engine, so you need no copy of the Blowhorn
 repository, no git and no Python on your computer.

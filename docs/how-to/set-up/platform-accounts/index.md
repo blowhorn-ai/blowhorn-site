@@ -617,49 +617,55 @@ separate, and runs across the organization; see
 
 Blowhorn posts to Instagram in your signed-in Google Chrome. A Business or
 Creator account can instead publish through Instagram's Graph API with an
-Instagram Login access token, which needs no browser. That path is still
-being built: until it passes its live check, Blowhorn sends nothing to
-Instagram with the token, and the refresh below runs only as a preview.
+access token from Meta's Unified Login, which needs no browser and no
+Facebook Page. That path is still being built: until it passes its live
+check, Blowhorn sends nothing to Instagram with the token, and the check
+below runs only as a preview.
 
-Store the account's numeric ID and its long-lived access token in the
-profile's credential:
+Store the account's numeric ID and its access token in the profile's
+credential:
 
 ```bash
-blowhorn profile set ada IG_USER_ID=17841400000000000 IG_ACCESS_TOKEN=IGQVJ...
+blowhorn profile set ada IG_USER_ID=17841400000000000 IG_ACCESS_TOKEN=EAAB...
 ```
 
-### Refresh the Instagram access token
+A token made under Meta's older Instagram Login does not work here. The
+account ID is the same number under both.
 
-A long-lived Instagram Login token lasts about 60 days. Instagram
-refreshes it only once it is at least 24 hours old, and never after it
-has expired, so refresh it some time in between:
+### Check the Instagram access token
 
-1. See which profiles hold a token to refresh, sending nothing:
+A Unified Login token has no expiry date, so there is nothing to renew.
+It stops working when the account's owner removes Blowhorn from their
+business portfolio's connected apps, or moves the Instagram account to
+another business portfolio. To find out whether a stored token still
+reaches its account:
+
+1. See which profiles hold a token to check, sending nothing:
 
    ```bash
    blowhorn profile auth --platform instagram --profile ada --dry-run
    ```
 
-2. Refresh it:
+2. Check it:
 
    ```bash
    blowhorn profile auth --platform instagram --profile ada
    ```
 
-   Blowhorn sends the stored token to Instagram once and stores the new
-   one Instagram answers with over `IG_ACCESS_TOKEN`. The summary says how
-   long the new token lasts. Neither token is ever shown.
+   Blowhorn sends the stored token to Meta once, reads which Instagram
+   accounts it reaches, and confirms that `IG_USER_ID` is one of them.
+   The summary names the account. Nothing is stored, and the token is
+   never shown.
 
-If Instagram refuses, for example because the token is under 24 hours
-old or has expired, the summary gives Instagram's reason and nothing is
-stored, so the token you had still works if it had not expired. An
-expired token cannot be refreshed: make a new one and store it with
-`profile set`. If Instagram says to slow down, Blowhorn stops for the
-rest of that run and skips the profiles it had not reached yet.
+If the token no longer works, the summary gives Meta's reason. If it
+reaches other accounts but not the one in `IG_USER_ID`, the summary says
+so: correct `IG_USER_ID`, or connect the account again and store the new
+token with `profile set`. If Meta says to slow down, Blowhorn stops for
+the rest of that run and skips the profiles it had not reached yet.
 
-`--profile all` refreshes every profile that holds `IG_ACCESS_TOKEN`;
+`--profile all` checks every profile that holds `IG_ACCESS_TOKEN`;
 `profile auth --all` leaves Instagram out. Until the Graph path passes its
-live check, step 2 changes nothing and answers:
+live check, step 2 sends nothing and answers:
 
 ```text
 blowhorn: profile auth cannot run this: a profile auth that signs in or stores a credential, before its live check is approved

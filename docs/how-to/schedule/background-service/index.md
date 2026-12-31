@@ -53,9 +53,9 @@ do, in a small prompt in the Blowhorn window that lists what is running:
   nothing is marked failed.
 - **Stay open** (or closing the prompt) changes nothing.
 
-However the app is quit - the menu, Cmd-Q, the menu-bar icon's Quit, a quit
+However the app is quit - the menu, `⌘Q`, the Blowhorn icon's Quit, a quit
 from another app, or a `SIGTERM`, `SIGINT` or `SIGHUP` - it stops the commands
-it started, removes its menu-bar icon and exits within a few seconds. A quit by
+it started, removes its icon and exits within a few seconds. A quit by
 signal (logging out, for example) has nobody to answer the prompt, so with the
 setting off and a pass in flight it takes **Finish, then stop**. With the
 setting on, no quit of any kind touches the service.
@@ -70,7 +70,7 @@ stays stopped until you run `blowhorn service start`.
 ## When the service keeps exiting
 
 If This computer says the background service keeps exiting, the service starts,
-stops at once, and macOS starts it again, so nothing scheduled goes out. The
+stops at once, and your computer starts it again, so nothing scheduled goes out. The
 **Service** row on the Status tab names the likely cause in one line. Choose **See
 how to fix it** to open the Troubleshooting tab, where a card says why, read from
 the service's own log:
@@ -86,7 +86,7 @@ the service's own log:
   `blowhorn-engine-1007` to quote to support.
 
 Below that card, the Troubleshooting tab has the rest: how the service last exited,
-who registered it, and the service log's last lines, with **Open log** and **Show in Finder**.
+who registered it, and the service log's last lines, with **Open log** and **Show in Finder** (**Show in File Explorer** on Windows).
 If the log can't be opened, the screen says why.
 From the command line, `blowhorn service status --json` carries the same facts
 under `last_exit`, `logs` and `diagnosis`.
@@ -109,13 +109,13 @@ The card lists the steps for that code, and each step Blowhorn can take is a but
 | Not running | `blowhorn-desktop-1006` | **Restart the service**, **Register the service**, **Open service log**, **Contact support** |
 | Keeps failing, cause not read | `blowhorn-desktop-1007` | **Register the service**, **Open service log**, **Contact support** |
 
-Four other states show their code and steps in the banner under the header: turned off in System Settings (`blowhorn-desktop-1008`, **Open Login Items**), running from another copy of Blowhorn (`blowhorn-desktop-1009`, **Register the service**), passes stopped while the process is alive (`blowhorn-desktop-1010`, **Restart the service**, **Open service log**, **Contact support**), and a status that cannot be read (`blowhorn-desktop-1011`, **Read again**). [Error codes](/docs/reference/error-codes/) lists each code's causes in full.
+Four other states show their code and steps in the banner under the header: turned off in a Mac's System Settings (`blowhorn-desktop-1008`, **Open Login Items**), running from another copy of Blowhorn (`blowhorn-desktop-1009`, **Register the service**), passes stopped while the process is alive (`blowhorn-desktop-1010`, **Restart the service**, **Open service log**, **Contact support**), and a status that cannot be read (`blowhorn-desktop-1011`, **Read again**). [Error codes](/docs/reference/error-codes/) lists each code's causes in full.
 
 After you take one, the screen reads the service again and says whether it now runs. The **On duty** switch follows the same state: it cannot read on while the screen says the service is not running.
 
 A service the engine diagnosed as exiting gets the same card with its own code, such as `blowhorn-engine-1007`, and the cause in the diagnosis's words, with four quick buttons (**Restart the service**, **Re-register the service**, **Open service log**, **Report the issue**); the full card with its remediations stays on the Troubleshooting tab.
 
-The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that launchd holds the registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.
+The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that the system holds its registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.
 
 ## When the service runs but passes say Blowhorn is unreachable
 
@@ -123,7 +123,7 @@ A pass that cannot reach your Blowhorn account is skipped and tried again on the
 pass; the service itself is fine. Each failed attempt writes one line to that pass's log
 (and to the daily error log) saying why the connection failed:
 
-- `dns`: this Mac could not look up the address - check the network or VPN.
+- `dns`: this computer could not look up the address - check the network or VPN.
 - `timeout`: the request got no answer in time.
 - `tls`: the secure connection was refused or intercepted - a proxy or VPN is the usual cause.
 - `refused` or `reset`: something closed the connection.
@@ -147,8 +147,8 @@ It never reads the account you signed in with in your login Keychain, and it
 keeps its own sign-in and Google Chrome folders inside its data folder, along with
 the files the app writes for the Chrome side panel and the last schedule reads it
 shows while the engine is slow. So it never changes what the side panel in your own
-Google Chrome shows. Its menu bar
-icon reads `test`, and its tooltip says `Blowhorn (test)`.
+Google Chrome shows. Its icon
+reads `test`, and its tooltip says `Blowhorn (test)`.
 It still reads the service's state, so Setup shows it, and when it quits it
 stops any Chrome it started on a throwaway folder under the system temp
 directory.
@@ -199,9 +199,9 @@ blowhorn service cancel
 Cancelling stops at the next safe point, never mid-post: the activity the pass was
 on returns to the queue exactly as claimed, with no retry counted, and the
 next pass takes it up again. The run ledger records the pass as cancelled,
-never failed. It works the same on Windows, where the background service runs
-from the sign-in task: the cancel asks that service to stop its pass, and
-quitting the app with a pass in flight offers it as **Cancel and stop**.
+never failed. The cancel asks the running service to stop its pass, however
+the service was started, and quitting the app with a pass in flight offers it
+as **Cancel and stop**.
 
 ## Related
 

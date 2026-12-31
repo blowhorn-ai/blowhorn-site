@@ -1,6 +1,6 @@
 # Blowhorn docs
 
-> Tutorials, how-to guides, reference, and explanation for the Blowhorn app for macOS.
+> Tutorials, how-to guides, reference, and explanation for the Blowhorn desktop app and Chrome extension.
 
 
 <p class="label">Docs</p>

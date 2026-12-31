@@ -21,12 +21,14 @@ your organization's plan includes it, and the app shows
 [blowhorn.ai/pricing](https://blowhorn.ai/pricing).
 
 Future packages will be priced by which platforms you automate and how
-many profiles you run: never a charge per action, and never a surprise
+many voices you run: never a charge per action, and never a surprise
 bill. Prices are not confirmed yet, so this page names no numbers;
 when tiers exist, they will be listed here.
 
-What the plan counts, when plans arrive, is profiles and platforms: how
-many identities post, and where. The app, the engine, and dry runs stay
+What the plan counts, when plans arrive, is voices and destinations: how
+many identities post, and where. A voice is a profile in your organization;
+see [Voices and destinations](/docs/reference/voices-and-destinations/) for what each plan
+includes and what happens when you have more. The app, the engine, and dry runs stay
 free in every future: a dry run publishes nothing and is never refused.
 
 Plan enforcement is off unless you set the environment variable
@@ -38,6 +40,7 @@ the plan already held, then refuses until the connection returns. See
 
 ## Related
 
+- [Voices and destinations](/docs/reference/voices-and-destinations/) - what counts as a voice and what sits out.
 - [Get help](/docs/reference/support/) - questions about access and billing.
 - [System requirements](/docs/reference/requirements/) - what you need before anything else.
 - [Plans, offline use and lapses](/docs/explanation/plans/) - why plans count what they count.

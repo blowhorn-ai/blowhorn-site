@@ -51,7 +51,7 @@ quote it in a bug report with `--json` for the same answer scripts can read.
   renews it while the job runs, and a dead computer stops
   renewing, so its activities return to the pool when the lease lapses. `schedule
   list` names every holder in its Locked By column; your own claims read
-  `(this machine)`. Another macOS user's claims on the same Mac do not: they
+  `(this machine)`. Another user's claims on the same computer do not: they
   share the computer's name, not your install.
 - **Not due.** `Next Run At` has not passed yet. The service wakes for it when it
   comes; `schedule status` says whether the service is still passing over the

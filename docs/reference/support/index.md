@@ -23,7 +23,7 @@ through writing to the team, with or without a package, and building,
 reviewing and sending one (see [Use the desktop
 app](/docs/reference/use-the-desktop-app/#debug-area-and-support)). `blowhorn
 diagnostics bundle` with `case-prepare` and `case-send` does the same from a
-terminal in the macOS app's bundled command. The **Contact support** buttons
+terminal, with the `blowhorn` command the app installs. The **Contact support** buttons
 the app shows when something fails open that same dialog. Either way you review
 every byte before anything leaves this computer, and a sent case gets a
 reference you can quote when you write in. See [Reviewed support

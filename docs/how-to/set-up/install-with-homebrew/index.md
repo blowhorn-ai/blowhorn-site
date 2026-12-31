@@ -64,6 +64,26 @@ still names one version. Run `blowhorn setup` once after upgrading from such a
 release, and the launcher is rewritten. If the extension still does not connect, see
 [Fix the Chrome extension connection](/docs/how-to/troubleshoot/extension-connection/).
 
+## If `blowhorn` does not answer after an install or upgrade
+
+This applies to Blowhorn 3.2.2 and earlier; later versions start without
+asking, whatever starts them. macOS checks a newly installed or upgraded
+`blowhorn` the first time it starts. When that first start comes from the terminal you ran `brew` in,
+it runs at once. When something else starts it first, such as Chrome, a
+scheduled job, an SSH session or an agent, macOS asks you to confirm in a
+dialog on the Mac's screen, and `blowhorn` waits, printing nothing, until
+you answer.
+
+1. Look at the Mac's own screen, through Screen Sharing if it is a remote
+   Mac, and confirm the dialog about `blowhorn` or `blowhorn-host`. Each
+   is asked about once per version.
+2. To skip the dialog for the `blowhorn` command, run it once in the
+   terminal you ran `brew` in, right after each install or upgrade:
+
+   ```bash
+   blowhorn --version
+   ```
+
 ## Uninstall
 
 ```bash

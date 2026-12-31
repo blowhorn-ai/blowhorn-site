@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.18d8b4913572ed4fcabcd52c41fd1fa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.d40d463a86ac3afbd2d524039808f2e0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -302,6 +302,8 @@
     <a href="/docs/how-to/set-up/install-the-chrome-extension/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upinstall-the-chrome-extension"><span class="">Install the Chrome extension</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upmap-chrome-profiles-li">
     <a href="/docs/how-to/set-up/map-chrome-profiles/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upmap-chrome-profiles"><span class="">Map Blowhorn profiles to Chrome profiles</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upsee-your-voice-count-li">
+    <a href="/docs/how-to/set-up/see-your-voice-count/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upsee-your-voice-count"><span class="">See your voice count</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upplatform-accounts-li">
     <a href="/docs/how-to/set-up/platform-accounts/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docshow-toset-upplatform-accounts"><span class="">Sign a profile in to each platform</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docshow-toset-upturn-on-bluesky-li">
@@ -604,6 +606,8 @@
     <a href="/docs/reference/extension-permissions/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceextension-permissions"><span class="">Chrome extension permissions</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferenceplans-li">
     <a href="/docs/reference/plans/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferenceplans"><span class="">Plans and limits</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencevoices-and-destinations-li">
+    <a href="/docs/reference/voices-and-destinations/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencevoices-and-destinations"><span class="">Voices and destinations</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencesupport-li">
     <a href="/docs/reference/support/" class="align-left ps-0 td-sidebar-link td-sidebar-link__page" id="m-docsreferencesupport"><span class="">Get help</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsreferencechrome-li">
@@ -931,7 +935,7 @@ post it is on, then does nothing more in any tab and lets go of the tab. The
 run is recorded as stopped
 by you, never as failed or as a crash; a scheduled activity that was not yet
 posted goes back to the queue for its next turn.</p>
-<p>You can also press <strong>Alt+Shift+S</strong> (<strong>Control+Shift+S</strong> on a Mac) from any tab,
+<p>You can also press <strong>Alt+Shift+S</strong> or <strong>⌃⇧S</strong> from any tab,
 even with the panel closed. To change the keys, open <code>chrome://extensions/shortcuts</code>.
 Hover <strong>Stop</strong> to see the keys you have set.</p>
 <p>The panel shows <strong>Stopped by you</strong> for a few seconds, then goes back to
@@ -944,7 +948,9 @@ retry it. Stop between steps when you can.</p>
 extension's background worker.</p>
 <h2 id="when-blowhorn-needs-you">When Blowhorn needs you</h2><p>When a site asks for a sign-in, a two-step code or an are-you-human check,
 Blowhorn waits. The Blowhorn button shows <strong>!</strong>, the Blowhorn tab group turns
-yellow and reads <strong>Blowhorn needs you</strong>, and the status line says what is needed.</p>
+yellow and reads <strong>Blowhorn needs you</strong>, and the status line says what is needed.
+A tab Blowhorn opened in a <a href="/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns">split beside yours</a>
+has no group to turn yellow; it is already visible beside your tab.</p>
 <ol>
 <li>Click <strong>Take over</strong>, the right-hand button in the bar. Chrome brings the
 Blowhorn tab and its window to the front. Blowhorn does nothing while you
@@ -958,7 +964,8 @@ Blowhorn notices when you are done.</p>
 <p>You can take over at any time, not only when Blowhorn asks, and give back the
 same way. Dragging the Blowhorn tab out of the Blowhorn tab group, into
 another group or into a window of its own, is a take over too: the panel reads
-<strong>You have control</strong> and <strong>Give back</strong> hands the tab back.</p>
+<strong>You have control</strong> and <strong>Give back</strong> hands the tab back. A tab in a split
+beside yours is in no Blowhorn group, so take it with <strong>Take over</strong>.</p>
 <p>The tab stays where you put it, and Blowhorn carries on in it outside the
 group. A group of yours that you drag the tab into stays as you made it:
 Blowhorn never renames, recolors, collapses or empties it, even one you titled
@@ -1061,7 +1068,7 @@ the side panel permission allows.</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 28, 2026
+  Last modified December 30, 2026
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/manage/watch-and-take-over-a-run.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

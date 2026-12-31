@@ -15,7 +15,7 @@ Put your words on the wire.
 
 Bring every profile in behind a post.
 
-- **Amplify a post (repost, quote, like, upvote or react)**: [LinkedIn](/docs/reference/platforms/linkedin/#action-amplify), [X](/docs/reference/platforms/x/#action-amplify), [Reddit](/docs/reference/platforms/reddit/#action-amplify), [Bluesky](/docs/reference/platforms/bluesky/#action-amplify), [GitHub](/docs/reference/platforms/github/#action-amplify), [YouTube](/docs/reference/platforms/youtube/#action-amplify); Coming soon: Facebook
+- **Amplify a post (repost, quote, like, upvote or react)**: [LinkedIn](/docs/reference/platforms/linkedin/#action-amplify), [X](/docs/reference/platforms/x/#action-amplify), [Reddit](/docs/reference/platforms/reddit/#action-amplify), [Bluesky](/docs/reference/platforms/bluesky/#action-amplify), [GitHub](/docs/reference/platforms/github/#action-amplify), [YouTube](/docs/reference/platforms/youtube/#action-amplify); Coming soon: Instagram, Facebook
 - **React to a message**: [Slack](/docs/reference/platforms/slack/#action-react)
 - **Star a repository**: [GitHub](/docs/reference/platforms/github/#action-star)
 
