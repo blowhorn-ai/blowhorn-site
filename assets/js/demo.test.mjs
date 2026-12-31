@@ -390,7 +390,7 @@ function createFakeDom({ reduceMotion = false } = {}) {
 test("empty queue launch shows guidance without starting simulation", () => {
   const env = createFakeDom();
   env.runBtn._dispatch("click");
-  assert.equal(env.runBtn.disabled, false);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
   assert.match(env.summaryEl.textContent, /Add at least one post/);
   assert.equal(env.scheduled.size, 0);
 });
@@ -401,12 +401,12 @@ test("single and multiple post simulation keeps senders, formation, statuses, an
   assert.equal(env.sampleButtons[0].disabled, true);
   assert.equal(env.emptyEl.hidden, true);
   env.runBtn._dispatch("click");
-  assert.equal(env.runBtn.disabled, true);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), "true");
 
   env.advanceBy(550);
   assert.match(env.boardEl.textContent, /Posted ✓/);
   env.advanceBy(550);
-  assert.equal(env.runBtn.disabled, false);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
   assert.match(env.summaryEl.textContent, /^Posted 1 post across 1 platform as Muster\./);
 
   // Add second post and run under One Thunder
@@ -566,7 +566,7 @@ test("reset during run, reset after completion, and immediate relaunch leave no 
   // Reset mid-run
   env.resetBtn._dispatch("click");
   assert.equal(env.scheduled.size, 0);
-  assert.equal(env.runBtn.disabled, false);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
   assert.equal(env.summaryEl.textContent, "");
   assert.equal(env.emptyEl.hidden, false);
   assert.equal(env.sampleButtons[0].disabled, false);
@@ -592,9 +592,9 @@ test("reduced-motion execution completes in 200ms per post with full consistency
   env.runBtn._dispatch("click");
   env.advanceBy(100);
   assert.match(env.boardEl.children[0].textContent, /Posted ✓/);
-  assert.equal(env.runBtn.disabled, true);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), "true");
   env.advanceBy(100);
-  assert.equal(env.runBtn.disabled, false);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
   assert.match(env.summaryEl.textContent, /^Posted 1 post across 1 platform as Muster\./);
 });
 
@@ -662,4 +662,25 @@ test("removing the last post in the list moves focus to the previous Remove butt
 test("removing the only post moves focus to the custom post input", () => {
   const { env } = removeByKeyboard(["One"], 0);
   assert.equal(env.activeElement(), env.customTextEl);
+});
+
+test("the launch button keeps focus during and after a run", () => {
+  const env = createFakeDom();
+  env.sampleButtons[0]._dispatch("click");
+  env.runBtn.focus();
+  env.runBtn._dispatch("click");
+
+  // A disabled button loses focus in a real browser, so it must stay enabled.
+  assert.equal(env.runBtn.disabled, false);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), "true");
+  assert.equal(env.activeElement(), env.runBtn);
+
+  // A second activation mid-run must not start another run
+  const timers = env.scheduled.size;
+  env.runBtn._dispatch("click");
+  assert.equal(env.scheduled.size, timers);
+
+  env.advanceBy(1100);
+  assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
+  assert.equal(env.activeElement(), env.runBtn);
 });

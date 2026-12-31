@@ -2227,7 +2227,9 @@ body { background: var(--surface); }
 
 /* A disabled button reads as unavailable: flat, muted, no hover, no lift. */
 .button:disabled,
-.button:disabled:hover {
+.button:disabled:hover,
+.button[data-demo-run][aria-disabled="true"],
+.button[data-demo-run][aria-disabled="true"]:hover {
   cursor: not-allowed;
   background: var(--surface-raised);
   background-image: none;

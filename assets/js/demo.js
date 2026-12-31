@@ -265,7 +265,8 @@
     var launchedFormation = selectedFormation();
     completed = false;
     running = true;
-    runButton.disabled = true;
+    // aria-disabled, not disabled, so the focused button keeps focus.
+    runButton.setAttribute("aria-disabled", "true");
     renderBoard();
     setAddingDisabled(true);
     setMajor(launchBubble, LAUNCH_START);
@@ -289,7 +290,7 @@
       if (myRun !== runId || !running) return;
       running = false;
       completed = true;
-      runButton.disabled = false;
+      runButton.removeAttribute("aria-disabled");
       setAddingDisabled(false);
       setMajor(launchBubble, LAUNCH_DONE);
       var platforms = {};
@@ -309,7 +310,7 @@
     clearTimers();
     running = false;
     completed = false;
-    runButton.disabled = false;
+    runButton.removeAttribute("aria-disabled");
     queue = [];
     document.querySelectorAll("[data-demo-add]").forEach(function (button) {
       button.disabled = false;
