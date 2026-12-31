@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/demo.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -13,3 +13,4 @@ Major Blowhorn briefs the launch: one launch, four fronts, zero excuses.
 
 This is a simulation. Nothing is posted, and nothing leaves your browser.
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/demo.md") -}}

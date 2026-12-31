@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/showcase.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -34,3 +34,4 @@ Blowhorn works with {{ delimit $named ", " }}.
 
 Blowhorn is open source: [Blowhorn on GitHub](https://github.com/blowhorn-ai). [How Blowhorn compares]({{ (site.GetPage "/compare").RelPermalink }})
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/showcase.md") -}}

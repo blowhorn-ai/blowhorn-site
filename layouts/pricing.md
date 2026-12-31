@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/pricing.md" -}}
 {{- $pricing := hugo.Data.pricing -}}
 {{- $tiers := $pricing.tiers | default slice -}}
 # {{ .Title }}
@@ -43,3 +43,4 @@
 {{- end }}
 {{- end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/pricing.md") -}}

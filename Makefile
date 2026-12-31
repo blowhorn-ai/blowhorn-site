@@ -452,7 +452,7 @@ check-action-matrix: site-build
 check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
-SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-header-nojs check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo
+SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-header-nojs check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo check-markdown-exports
 
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
 site-check: $(SITE_CHECKS)
@@ -467,6 +467,10 @@ pin-only:
 ## Production build, then fail if any built page or script links to /releases/latest/download (an axi release can hold Latest; build download URLs from data/download.json).
 check-download-links: site-build
 	python3 .github/scripts/check_download_links.py $(BUILD_DIR)
+
+## Production build, then fail if a Markdown page or llms-full.txt is HTML-escaped or prints a missing value.
+check-markdown-exports: site-build
+	python3 .github/scripts/check_markdown_exports.py $(BUILD_DIR)
 
 ## Production build, then fail if the built /download/ page's structure is wrong: setup step 1 (Mac, plus the Windows preview only with data/download.json windows), the Mac card's pinned version, the Windows card (preview or coming soon) and its waitlist form, the Blowhorn CLI and blowhorn-axi cards, or the Windows pointers card.
 check-download-page: site-build

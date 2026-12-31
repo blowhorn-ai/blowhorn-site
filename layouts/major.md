@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/major.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -35,3 +35,4 @@ His horn: a dented brass trumpet with a red tassel and one sticky valve, found i
 {{ .body }}
 {{ end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/major.md") -}}

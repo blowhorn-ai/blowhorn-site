@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/action-matrix.md" -}}
 {{- $mx := partialCached "action-matrix.html" . "action-matrix" -}}
 {{- $copy := $mx.copy -}}
 {{- $counts := partial "platform-counts.html" . -}}
@@ -18,3 +18,4 @@
 {{ end }}
 [{{ $copy.docsCta }}]({{ $copy.docsPath }})
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/action-matrix.md") -}}

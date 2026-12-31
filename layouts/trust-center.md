@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/trust-center.md" -}}
 # {{ .Params.heading }}
 
 > {{ .Params.lead }}
@@ -16,3 +16,4 @@
 
 {{ .RenderShortcodes }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/trust-center.md") -}}

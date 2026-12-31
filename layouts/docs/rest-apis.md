@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/docs-rest-apis.md" -}}
 {{- $api := partial "rest-apis/catalog.html" . -}}
 {{- printf "# %s\n\n" .Title -}}
 {{- with .Params.description }}{{ printf "> %s\n\n" . }}{{ end -}}
@@ -60,3 +60,4 @@
   {{- end -}}
 {{- end -}}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/docs-rest-apis.md") -}}

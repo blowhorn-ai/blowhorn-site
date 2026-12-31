@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/agent.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -10,10 +10,10 @@
 2. {{ .Params.wire_title }}: {{ .Params.wire_body }}
 3. Say what you want. {{ .Params.tool }} turns it into blowhorn commands, and you approve what publishes.
 {{ end }}
-`{{ .Params.wire_file }}`
+`{{ .Params.wire_file | default "" }}`
 
-```{{ .Params.wire_lang }}
-{{ .Params.wire_code }}
+```{{ .Params.wire_lang | default "" }}
+{{ .Params.wire_code | default "" }}
 ```
 {{ with .Params.extra_file }}
 `{{ . }}`
@@ -31,7 +31,7 @@
 ## {{ .Params.commands_title | default "Commands" }}
 
 ```{{ .Params.commands_lang | default "bash" }}
-{{ .Params.commands }}
+{{ .Params.commands | default "" }}
 ```
 
 ## Where it pays off
@@ -54,3 +54,4 @@
 **{{ .q }}** {{ .a }}
 {{ end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/agent.md") -}}

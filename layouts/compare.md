@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/compare.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -25,3 +25,4 @@ By group, because products within a group differ. Checked against vendor pages i
 - [{{ .Title }}]({{ .Permalink }})
 {{- end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/compare.md") -}}

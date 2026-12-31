@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/videos.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -11,3 +11,4 @@
 {{- end }}
 {{- end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/videos.md") -}}

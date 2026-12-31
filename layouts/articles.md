@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/articles.md" -}}
 # {{ .Title }}
 
 {{ .Description }}
@@ -7,3 +7,4 @@
 - [{{ .Title }}]({{ .Permalink }}) - {{ .Params.summary }}
 {{ end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/articles.md") -}}

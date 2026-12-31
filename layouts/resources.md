@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/resources.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -22,3 +22,4 @@ Articles are in the works.
 
 [Docs]({{ (site.GetPage "/docs").Permalink }}) - set up, how-to guides and reference.
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/resources.md") -}}

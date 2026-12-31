@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/support.md" -}}
 {{- $support := hugo.Data.support -}}
 # {{ .Params.heading | default .Title }}
 
@@ -20,3 +20,4 @@ The contact form stores your reason and response preference in the support queue
 - **[{{ .title }}]({{ .href }})** - {{ .text }}
 {{- end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/support.md") -}}

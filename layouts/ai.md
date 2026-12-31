@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/ai.md" -}}
 # {{ .Params.lead }}
 {{ with .Params.status }}
 Status: {{ . }}
@@ -25,3 +25,4 @@ Status: {{ . }}
 {{- end }}
 {{ end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/ai.md") -}}

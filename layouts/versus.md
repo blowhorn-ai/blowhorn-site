@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/versus.md" -}}
 # {{ .Title }}
 
 > {{ .Params.verdict }}
@@ -35,3 +35,4 @@
 {{ end }}
 [Download]({{ "download/" | absURL }})
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/versus.md") -}}

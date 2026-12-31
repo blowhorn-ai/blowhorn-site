@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/agents.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -11,3 +11,4 @@
 - **{{ .t }}**: {{ .b }}
 {{- end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/agents.md") -}}

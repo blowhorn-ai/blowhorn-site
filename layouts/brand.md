@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/brand.md" -}}
 # {{ .Title }}
 
 > {{ .Params.lead }}
@@ -79,3 +79,4 @@ Don't: recolor, stretch, squash or rotate the logo; add shadows, glows or gradie
 
 The name is Blowhorn: one word, capital B. Always just Blowhorn, in formal copy too.
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/brand.md") -}}

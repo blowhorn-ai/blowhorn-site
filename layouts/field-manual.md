@@ -1,4 +1,4 @@
-{{ with partial "capture-markdown.md" . -}}
+{{ define "_partials/inline/markdown/field-manual.md" -}}
 # {{ .Params.heading | default .Title }}
 {{ with .Params.notice }}
 > {{ . }}
@@ -18,3 +18,4 @@
 {{ range (partial "field-matrix.html" .).notes }}{{ .number }}. {{ with .quote }}{{ . }} {{ end }}[{{ .title }}]({{ .url }})
 {{ end }}{{ end }}
 {{ end -}}
+{{- partial "capture-markdown.md" (dict "page" . "body" "inline/markdown/field-manual.md") -}}
