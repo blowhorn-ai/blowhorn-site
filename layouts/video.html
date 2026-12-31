@@ -4,6 +4,14 @@
   a simpler take on the layer5io/docs scoring (+1 per shared tag,
   +2 per shared category), which their related partial computes. */ -}}
 {{ define "main" }}
+    {{- /* A film that is not on YouTube yet stays a draft, so production never
+      publishes an empty player. Fail the build if one is published early. */ -}}
+    {{- if and (eq .Params.videoType "youtube") (not .Draft) -}}
+      {{- $id := strings.TrimSpace (.Params.youtubeId | default "" | string) -}}
+      {{- if or (not $id) (strings.HasPrefix $id "TODO_YOUTUBE_ID") -}}
+        {{- errorf "%s: youtubeId is not set to a real YouTube id. Keep \"draft: true\" in its front matter until the film is uploaded." .File.Path -}}
+      {{- end -}}
+    {{- end -}}
     {{- $category := .Parent -}}
     {{- $siblings := where $category.RegularPages "RelPermalink" "ne" .RelPermalink -}}
     {{- $myTags := slice -}}

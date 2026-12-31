@@ -1,0 +1,12 @@
+{{- /* Whether a comparison page's film can play: its "video" front matter has
+  a real YouTube id or a file this site hosts. A film whose id still starts
+  with TODO_YOUTUBE_ID (not uploaded yet) is hidden from the page until the
+  id is set, so no reader sees an empty player. Returns a boolean. */ -}}
+{{- $ready := false -}}
+{{- with . -}}
+  {{- $yt := strings.TrimSpace (.youtube_id | default "" | string) -}}
+  {{- if or (and $yt (not (strings.HasPrefix $yt "TODO_YOUTUBE_ID"))) .mp4 .webm -}}
+    {{- $ready = true -}}
+  {{- end -}}
+{{- end -}}
+{{- return $ready -}}

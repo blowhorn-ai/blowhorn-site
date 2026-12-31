@@ -41,6 +41,7 @@
           </div>
         </header>
 
+        {{- if partial "film-ready.html" $p.video }}
         {{- with $p.video }}
         <section class="agent-section versus-film" aria-labelledby="film-title">
           <div class="section-head">
@@ -50,18 +51,17 @@
           {{- $yt := strings.TrimSpace (.youtube_id | default "" | string) }}
           {{- if and $yt (not (strings.HasPrefix $yt "TODO_YOUTUBE_ID")) }}
           {{- partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
-          {{- else if or .mp4 .webm }}
+          {{- else }}
           <div class="vs-frame">
             <video controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
               {{- with .webm }}<source src="{{ . | relURL }}" type="video/webm">{{ end }}
               {{- with .mp4 }}<source src="{{ . | relURL }}" type="video/mp4">{{ end }}
             </video>
           </div>
-          {{- else }}
-          {{- partial "youtube-embed.html" (dict "id" (.youtube_id | default "") "title" (.title | default $.Title) "duration" .duration "poster" .poster) }}
           {{- end }}
           {{- with .page }}<p class="ui"><a href="{{ . | relURL }}">Open the video page</a></p>{{ end }}
         </section>
+        {{- end }}
         {{- end }}
 
         <section class="agent-section" aria-labelledby="fit-title">
@@ -223,14 +223,14 @@
         </section>
       </div>
     </main>
-    {{- if $p.video }}
+    {{- if partial "film-ready.html" $p.video }}
     {{ partial "video-dialog.html" . }}
     {{- end }}
 {{- end }}
 
 {{ define "scripts" }}
     {{- partial "section-reveal-script.html" . }}
-    {{- if .Params.video }}
+    {{- if partial "film-ready.html" .Params.video }}
     {{- partial "filter-script.html" "js/resources.js" }}
     {{- end }}
 {{ end }}
