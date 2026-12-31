@@ -89,19 +89,20 @@ function mountButton(browser) {
     querySelector: () => label,
     addEventListener: (event, handler) => { click = handler; }
   };
+  const { document = {}, ...globals } = browser;
   runInNewContext(script, {
-    document: {
+    document: Object.assign(document, {
       readyState: "complete",
       querySelector: selector => ({
         "[data-copy-markdown]": button,
         "[data-copy-markdown-status]": status
       })[selector]
-    },
+    }),
     URL,
     Blob,
     setTimeout: () => 1,
     clearTimeout: () => {},
-    ...browser
+    ...globals
   });
   return { click, attributes, label, status };
 }
@@ -158,3 +159,46 @@ test("an unavailable Markdown response reports failure and the next click can re
   assert.equal(fetch.mock.calls.length, 2);
   assert.match(writeText.mock.calls[0].arguments[0], /^\| \[Read\]/m);
 });
+
+// Like a browser, selecting the textarea takes focus and removing it drops focus to the body.
+function backupCopyPage(execCommand) {
+  const body = {
+    focus() {},
+    appendChild: () => {},
+    removeChild: () => { page.activeElement = body; }
+  };
+  const button = { focus: test.mock.fn(() => { page.activeElement = button; }) };
+  const page = {
+    body,
+    activeElement: button,
+    execCommand,
+    createElement: () => {
+      const textarea = {
+        style: {},
+        setAttribute: () => {},
+        select: () => { page.activeElement = textarea; }
+      };
+      return textarea;
+    }
+  };
+  const ui = mountButton({
+    document: page,
+    fetch: async () => markdownResponse(table),
+    navigator: {}
+  });
+  return { page, ui, button };
+}
+
+for (const [name, execCommand, state] of [
+  ["succeeds", () => true, "copied"],
+  ["is refused", () => false, "error"],
+  ["throws", () => { throw new Error("blocked"); }, "error"]
+]) {
+  test(`backup copy restores focus when it ${name}`, async () => {
+    const { page, ui, button } = backupCopyPage(execCommand);
+    await ui.click();
+    assert.equal(ui.attributes.get("data-state"), state);
+    assert.equal(page.activeElement, button);
+    assert.equal(button.focus.mock.calls[0].arguments[0].preventScroll, true);
+  });
+}

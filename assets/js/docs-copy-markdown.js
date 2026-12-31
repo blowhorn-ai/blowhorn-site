@@ -92,6 +92,8 @@
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     ta.style.pointerEvents = "none";
+    // Selecting the textarea takes focus, and removing it would drop focus to the body.
+    const focused = document.activeElement;
     document.body.appendChild(ta);
     ta.select();
     let ok = false;
@@ -101,6 +103,7 @@
       ok = false;
     }
     document.body.removeChild(ta);
+    if (focused) focused.focus({ preventScroll: true });
     return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
   }
 
