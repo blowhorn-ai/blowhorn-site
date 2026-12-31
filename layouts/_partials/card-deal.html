@@ -30,7 +30,6 @@
   "grid-4"         (slice 1 2 4)
   "agent-grid"     (slice 1 2 4)
   "video-grid"     (slice 1 2 3)
-  "mm-cards"       (slice 1 2 3)
   "pricing-grid"   (slice 1 2 4)
   "proof-grid"     (slice 1 2 3)
   "proof-band"     (slice 1 2 3)
@@ -62,7 +61,7 @@
 {{- if .deal -}}
   {{- $explicit := .deal -}}
   {{- if ne (len $explicit) $n }}{{ errorf "card-deal.html: an explicit deal names one variant per card, got %d for %d cards" (len $explicit) $n }}{{ end -}}
-  {{- $known := slice "card-paper" "card-dispatch" "card-stamp" "card-field" "card-plain" -}}
+  {{- $known := slice "card-paper" "card-dispatch" "card-stamp" "card-field" "card-plain" "card-beacon" "card-aurora" -}}
   {{- range $i, $v := $explicit -}}
     {{- if not (in $known $v) }}{{ errorf "card-deal.html: %q is not a grid card variant (%v)" $v $known }}{{ end -}}
     {{- $taken := slice -}}

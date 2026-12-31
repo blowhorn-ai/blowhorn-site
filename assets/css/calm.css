@@ -1,47 +1,41 @@
-/* Calm refresh (Lee, 19 Nov 2026). Loaded last in the site bundle
-   (brand-css.html), so it reads as one layer on top of site.css,
-   themes.css and cards.css. Existing brand tokens only; no new colours.
+/* Liquid glass (Lee, 30 Dec 2026; replaces the calm cards of 19 Nov 2026).
+   Loaded last in the site bundle (brand-css.html), so it reads as one layer on
+   top of site.css, themes.css and cards.css.
 
-   1. Background: light mode is a plain page, no multi-gradient field.
-      Dark mode keeps one soft teal glow that drifts slowly; it is still
-      under prefers-reduced-motion.
-   2. Cards: one quiet look for every card variant: the page's raised
-      surface, a hairline edge, a large radius and more room inside.
-      The content (art, icon, headline) carries the emphasis, not the fill.
+   1. Background: a faint field of the wide palette for the glass to sit on,
+      drifting slowly in dark; still under prefers-reduced-motion, and plain
+      behind docs.
+   2. Cards: every dealt card is a pane of liquid glass: a bright top edge, a
+      thin rim, a soft drop shadow, and one hue per variant pooled in two
+      corners. No backdrop-filter: the field behind is already soft, and a
+      blur on every card costs scrolling speed. Beacon and Aurora draw
+      themselves in cards.css.
    3. Rhythm: more air between sections and under each section head, no
-      hairline dividers between sections, so each section's one message
-      stands on its own. */
+      hairline dividers between sections. */
 
 /* ---------- 1. Background ---------- */
-@media (prefers-color-scheme: light) {
-  html,
-  html[data-theme] {
-    --ambient-1: transparent;
-    --ambient-2: transparent;
-    --ambient-3: transparent;
-    --ambient-4: transparent;
-    --ambient-base: var(--surface);
-  }
-}
 body::before {
-  background: var(--ambient-base);
+  background:
+    radial-gradient(44rem 34rem at 6% 4%, color-mix(in srgb, var(--teal-bright) 9%, transparent), transparent 70%),
+    radial-gradient(42rem 34rem at 100% 34%, color-mix(in srgb, var(--sky) 9%, transparent), transparent 70%),
+    radial-gradient(44rem 32rem at 20% 100%, color-mix(in srgb, var(--violet) 7%, transparent), transparent 70%),
+    var(--surface);
 }
 @media (prefers-color-scheme: dark) {
   body::before {
     inset: -25%;
     background:
-      radial-gradient(38rem 30rem at 30% 22%, var(--ambient-1), transparent 70%),
-      radial-gradient(30rem 24rem at 72% 64%, var(--ambient-4), transparent 70%),
+      radial-gradient(38rem 30rem at 28% 22%, var(--ambient-1), transparent 70%),
+      radial-gradient(36rem 28rem at 76% 40%, color-mix(in srgb, var(--sky) 15%, transparent), transparent 70%),
+      radial-gradient(34rem 26rem at 42% 78%, color-mix(in srgb, var(--violet) 14%, transparent), transparent 70%),
       var(--ambient-base);
   }
 }
 @media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) {
   body::before { animation: calm-drift 48s ease-in-out infinite alternate; will-change: transform; }
 }
-/* Docs are for long reading: one still, plain ground under the text in dark. */
-@media (prefers-color-scheme: dark) {
-  body.docs::before { background: var(--surface); animation: none; will-change: auto; }
-}
+/* Docs are for long reading: one still, plain ground under the text. */
+body.docs.docs::before { background: var(--surface); animation: none; will-change: auto; }
 @keyframes calm-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(4%, 3%, 0) scale(1.04); }
@@ -69,19 +63,37 @@ body::before {
   --glass-rim: inherit;
   --glass-sheen: inherit;
   --glass-specular: inherit;
-  --card-bg: var(--surface-raised);
+  --card-hue: var(--teal-bright);
+  --card-bg:
+    linear-gradient(180deg, var(--glass-sheen), transparent 34%),
+    radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--card-hue) 17%, transparent), transparent 66%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--card-hue) 12%, transparent), transparent 66%),
+    var(--glass-fill-strong);
   --card-ink: var(--ink);
   --card-muted: var(--ink-muted);
   --card-border-width: 1px;
   --card-border-style: solid;
-  --card-border-color: color-mix(in srgb, var(--line) 70%, transparent);
-  --card-shadow: none;
+  --card-border-color: color-mix(in srgb, var(--card-hue) 34%, var(--line));
+  --card-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 0 0 1px var(--glass-rim),
+    inset 0 -18px 32px -24px color-mix(in srgb, var(--card-hue) 45%, transparent),
+    var(--glass-shadow);
   --card-blur: none;
   --card-chip: var(--surface);
-  --card-hover-border: var(--line-strong);
-  --card-hover-shadow: var(--glass-shadow);
+  --card-hover-border: var(--card-hue);
+  --card-hover-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 0 0 1px var(--glass-rim),
+    0 24px 48px -26px var(--card-hue);
   border-radius: var(--radius-xl);
 }
+/* One hue per variant, so the neighbor rule that deals variants also deals color. */
+:is(.card.card, .proof-card.proof-card, .machines-card.machines-card).card-plain:not(.pricing-signal) { --card-hue: var(--sky); }
+:is(.card.card, .proof-card.proof-card, .machines-card.machines-card).card-stamp:not(.pricing-signal) { --card-hue: var(--violet); }
+:is(.card.card, .proof-card.proof-card, .machines-card.machines-card).card-dispatch:not(.pricing-signal) { --card-hue: var(--orchid); }
+:is(.card.card, .proof-card.proof-card, .machines-card.machines-card).card-paper:not(.pricing-signal) { --card-hue: var(--yellow); }
+.card:is(.card-beacon, .card-aurora) { border-radius: var(--radius-xl); }
 .card.card:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain):not(.pricing-signal):is(:hover, :focus-visible) {
   border-color: var(--card-hover-border);
   box-shadow: var(--card-hover-shadow);

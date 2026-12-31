@@ -34,6 +34,8 @@ a.docs-card,
 .card-stamp,
 .card-field,
 .card-plain,
+.card-beacon,
+.card-aurora,
 .card-glass,
 .glass,
 .site-header {
@@ -47,13 +49,13 @@ a.docs-card,
 /* Text inside a card, at zero specificity: a default, never an override. A
    component that colours its own text (a badge, a status pill) keeps it, and
    Paper and Dispatch reach those rules through the tokens they set below. */
-:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass) :where(h2, h3, h4, .h2, .h3, .h4) {
+:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass) :where(h2, h3, h4, .h2, .h3, .h4) {
   color: var(--card-ink);
 }
-:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass) :where(p, ul, li) {
+:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass) :where(p, ul, li) {
   color: var(--card-muted);
 }
-:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass) :where(code) {
+:where(.card, a.docs-card, .card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass) :where(code) {
   color: var(--card-ink);
   background: color-mix(in srgb, var(--card-ink) 10%, transparent);
 }
@@ -192,7 +194,52 @@ a.docs-card,
   --card-hover-shadow: none;
 }
 
-/* 6. Glass: the liquid glass recipe, one definition for every glass surface.
+/* 6. Beacon: a dark pane with a lit edge and a glow under it, the same in both
+   themes. For AI and agent content, and the one thing to look at in a grid. */
+.card-beacon {
+  --ink: var(--white, #FFFFFF);
+  --ink-muted: #B9C7DA;
+  --ink-wordmark: var(--white, #FFFFFF);
+  --link: var(--sky-bright, #8CC4FF);
+  --link-hover: var(--white, #FFFFFF);
+  --line: rgba(140, 196, 255, 0.24);
+  --surface: #0C1522;
+  --surface-raised: #142238;
+  --surface-tint: #1B2F4D;
+  --card-bg:
+    radial-gradient(120% 80% at 50% 118%, color-mix(in srgb, var(--sky, #4C9BFF) 46%, transparent), transparent 70%) padding-box,
+    linear-gradient(#0C1522, #0C1522) padding-box,
+    linear-gradient(165deg, var(--sky-bright, #8CC4FF), rgba(76, 155, 255, 0.28) 38%, var(--violet, #8E6BFF)) border-box;
+  --card-ink: var(--white, #FFFFFF);
+  --card-muted: #B9C7DA;
+  --card-border-color: transparent;
+  --card-shadow: 0 24px 48px -28px var(--sky, #4C9BFF);
+  --card-hover-border: transparent;
+  --card-hover-shadow: 0 28px 60px -24px var(--sky, #4C9BFF);
+}
+.card-beacon * { --focus-ring: var(--sky-bright, #8CC4FF); }
+
+/* 7. Aurora: glass over a wash of the wide palette. For a promise, an outcome or
+   an invitation: the warm card in a grid of cool ones. Follows the theme. */
+.card-aurora {
+  --card-bg:
+    linear-gradient(180deg, var(--glass-sheen, rgba(255, 255, 255, 0.55)), transparent 40%),
+    radial-gradient(90% 90% at 0% 0%, color-mix(in srgb, var(--orchid, #F26BB5) 30%, transparent), transparent 70%),
+    radial-gradient(90% 90% at 100% 10%, color-mix(in srgb, var(--violet, #8E6BFF) 28%, transparent), transparent 70%),
+    radial-gradient(110% 80% at 60% 110%, color-mix(in srgb, var(--yellow, #EBC017) 26%, transparent), transparent 70%),
+    var(--surface, #FFFFFF);
+  --card-ink: var(--ink, #1E2117);
+  --card-muted: color-mix(in srgb, var(--ink, #1E2117) 82%, var(--surface, #FFFFFF));
+  --card-chip: var(--surface, #FFFFFF);
+  --card-border-color: color-mix(in srgb, var(--orchid, #F26BB5) 34%, transparent);
+  --card-shadow:
+    inset 0 1px 0 0 var(--glass-specular, rgba(255, 255, 255, 0.95)),
+    0 24px 48px -30px var(--orchid, #F26BB5);
+  --card-hover-border: var(--orchid, #F26BB5);
+  --card-hover-shadow: var(--card-shadow);
+}
+
+/* 8. Glass: the liquid glass recipe, one definition for every glass surface.
    Reserved for one floating surface over content (a menu, a hero panel, the
    cookie notice, the header): the .glass panel class and the .card-glass variant
    share it, and it is never a card in a grid. The site header is the same recipe
@@ -246,11 +293,11 @@ a.docs-card,
    a.resource-type-card, a.agent-tile, a.docs-card, ...), so the lift never depends
    on which component the card lives in. The lift and transition are off under
    reduced motion. */
-a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass),
+a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass),
 a.docs-card {
   text-decoration: none;
 }
-a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass, .docs-card):is(:hover, :focus-visible) {
+a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass, .docs-card):is(:hover, :focus-visible) {
   transform: translateY(-2px);
   border-color: var(--card-hover-border, var(--card-border-color, transparent));
   box-shadow: var(--card-hover-shadow, none);
@@ -259,12 +306,12 @@ a.card-dispatch:is(:hover, :focus-visible) {
   border-style: solid;
 }
 @media (prefers-reduced-motion: no-preference) {
-  a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass, .docs-card) {
+  a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass, .docs-card) {
     transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-glass, .docs-card):is(:hover, :focus-visible) {
+  a:is(.card-paper, .card-dispatch, .card-stamp, .card-field, .card-plain, .card-beacon, .card-aurora, .card-glass, .docs-card):is(:hover, :focus-visible) {
     transform: none;
   }
 }
@@ -273,6 +320,8 @@ a.card-dispatch:is(:hover, :focus-visible) {
 @media (prefers-contrast: more) {
   .card-field,
   .card-plain,
+  .card-beacon,
+  .card-aurora,
   .card-glass,
   .glass {
     --card-bg: var(--surface, #FFFFFF);
@@ -294,6 +343,8 @@ a.card-dispatch:is(:hover, :focus-visible) {
   .card-stamp,
   .card-field,
   .card-plain,
+  .card-beacon,
+  .card-aurora,
   .card-glass,
   .glass,
   .site-header {

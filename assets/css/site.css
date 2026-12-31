@@ -83,6 +83,19 @@
   --cream: #FFF6E0;
   --mint: #A6EBDF;
   --white: #FFFFFF;
+  /* The wide palette (Lee, 30 Dec 2026): three hues beside teal, for glass
+     cards, glows and the menu. DESIGN.md, "The wide palette". -deep is the
+     text-safe step on light grounds, -bright on dark. */
+  --sky: #4C9BFF;
+  --sky-bright: #8CC4FF;
+  --sky-deep: #1D5FB4;
+  --violet: #8E6BFF;
+  --violet-bright: #BBA6FF;
+  --violet-deep: #5B3BC2;
+  --orchid: #F26BB5;
+  --orchid-bright: #FFA3D3;
+  --orchid-deep: #A82A70;
+  --night: #0A1512;
   --line-strong: #7A878C;
   --on-teal: #1E2117;
   --on-yellow: #1E2117;
@@ -90,10 +103,6 @@
   --surface: #FFFFFF;
   --surface-raised: #F4F7F6;
   --surface-tint: #DDF4F1;
-  /* Mega-menu panel fill. Light follows --surface-tint; dark uses a neutral
-     offset (#222) so the menu stands apart from the Signal olive page without
-     recolouring every --surface-tint consumer. */
-  --nav-panel: var(--surface-tint);
   --ink: #1E2117;
   --ink-muted: #5B6A70;
   --ink-wordmark: #3C494F;
@@ -176,7 +185,6 @@
     --surface: #1E2117;
     --surface-raised: #2A2E25;
     --surface-tint: #173A34;
-    --nav-panel: #222;
     --ink: #EDEDED;
     --ink-muted: #A3AEB2;
     --ink-wordmark: #FFFFFF;
@@ -522,8 +530,8 @@ body.docs { --measure: var(--measure-docs); }
 .brand-page .button svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Header ----------
-   One bar: lockup, primary nav, Download. Five nav groups open a panel that
-   spans the bar's width (a mega menu); Pricing and Docs are plain links. Below
+   One bar: lockup, primary nav, Download. Three nav groups open a panel that
+   spans the page (a mega menu); the rest are plain links. Below
    1080px a Menu button opens the nav as a sheet under the bar, with each group
    expanding in place, and Download leaves the bar to close the sheet as its
    last item. Behaviour in assets/js/nav.js; without it (no
@@ -582,60 +590,85 @@ body.docs { --measure: var(--measure-docs); }
 /* The sheet's closing Download item exists only below 1080px. */
 .mm-item-download { display: none; }
 
-/* Panels */
+/* The curtain: an open menu turns the bar and its panel into one dark
+   surface across the whole page, in both themes, lit by the wide palette.
+   These tokens re-ink everything inside it. */
+.site-header.is-menu-open,
+.site-header:has(.mm-item.is-open) {
+  --card-bg: var(--night);
+  --card-blur: none;
+  --card-shadow: inset 0 -1px 0 0 var(--line);
+}
+.site-header.is-menu-open,
+.site-header:has(.mm-item.is-open),
+.site-header .mm-panel {
+  --ink: var(--cream);
+  --ink-muted: #A9BDB8;
+  --link: var(--teal-bright);
+  --link-hover: var(--mint);
+  --line: rgba(166, 235, 223, 0.16);
+  --focus-ring: var(--teal-bright);
+  --glass-sheen: rgba(255, 255, 255, 0.08);
+  --glass-rim: rgba(255, 255, 255, 0.12);
+  --glass-specular: rgba(255, 255, 255, 0.28);
+  color: var(--ink);
+}
+.site-header.is-menu-open .logo-on-light,
+.site-header:has(.mm-item.is-open) .logo-on-light { display: none; }
+.site-header.is-menu-open .logo-on-dark,
+.site-header:has(.mm-item.is-open) .logo-on-dark { display: block; }
+
 .mm-panel {
   display: none;
   position: absolute;
-  top: calc(100% - var(--space-2));
-  left: var(--gutter);
-  right: var(--gutter);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--space-6) var(--space-8);
-  padding: var(--space-6) var(--space-8);
-  border-radius: var(--radius-lg);
-  /* Near-opaque: the header's own backdrop filter stops a nested one from
-     blurring the page, so the panel carries the glass look without relying on it. */
+  top: 100%;
+  /* Out to the page edges from the centered bar; its content stays on the bar's measure. */
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: var(--space-8);
+  padding: var(--space-8) max(var(--gutter), calc((100vw - var(--measure)) / 2 + var(--gutter))) var(--space-12);
   background:
-    linear-gradient(180deg, var(--glass-sheen), transparent 46%),
-    var(--nav-panel);
-  /* Lifted off the Signal field: --nav-panel, a strong rim and the lift
-     shadow set the panel apart from the ambient surface. */
-  box-shadow:
-    inset 0 1px 0 0 var(--glass-specular),
-    inset 0 0 0 1px var(--line-strong),
-    0 0 0 1px var(--glass-edge),
-    var(--glass-shadow-lift);
+    radial-gradient(46rem 22rem at 12% 0%, color-mix(in srgb, var(--teal) 30%, transparent), transparent 72%),
+    radial-gradient(40rem 22rem at 60% 110%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 72%),
+    radial-gradient(34rem 20rem at 96% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 72%),
+    var(--night);
+  box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.55);
 }
-.mm-panel-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.docs .mm-panel { padding-inline: max(var(--gutter), calc((100vw - var(--measure-docs)) / 2 + var(--gutter))); }
 .site-header:not(.is-enhanced) .mm-item:hover > .mm-panel,
 .site-header:not(.is-enhanced) .mm-item:focus-within > .mm-panel,
 .mm-item.is-open > .mm-panel { display: grid; }
+.mm-panel-wide { grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); }
 @media (prefers-reduced-motion: no-preference) {
-  .mm-item.is-open > .mm-panel { animation: mm-in 160ms ease-out; }
-  @keyframes mm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .mm-item.is-open > .mm-panel { animation: mm-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes mm-in { from { opacity: 0; clip-path: inset(0 0 60% 0); } to { opacity: 1; clip-path: inset(0 0 -6rem 0); } }
   /* Sibling swap: the surface stays put, only its content changes. */
   .site-header.is-mm-swap .mm-item.is-open > .mm-panel { animation: none; }
 }
-.mm-group-title {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+/* The page steps back while the curtain is down. */
+@media (min-width: 1080px) {
+  body:has(.site-header .mm-item.is-open)::after {
+    content: ""; position: fixed; inset: 0; z-index: 19; pointer-events: none;
+    background: color-mix(in srgb, var(--night) 55%, transparent);
+  }
 }
-.mm-group-title a { color: inherit; }
-.mm-group-title a:hover { color: var(--link); }
-.mm-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1) var(--space-4); align-content: start; }
+.mm-group-title,
+.mm-ai-title { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+.mm-group-title { font-size: 18px; line-height: 24px; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.mm-group-title a,
+.mm-ai-title a { color: inherit; }
+.mm-group-title a:hover,
+.mm-ai-title a:hover { color: var(--link); }
+.mm-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px var(--space-4); align-content: start; }
 .mm-group .mm-links { margin-top: var(--space-3); }
-.mm-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mm-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mm-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3) var(--space-6); }
 .mm-link {
   display: grid;
   gap: 2px;
-  padding: var(--space-2) var(--space-3);
+  padding: 7px var(--space-3);
   margin-inline: calc(-1 * var(--space-3));
   border-radius: var(--radius-md);
   color: var(--ink);
@@ -643,65 +676,92 @@ body.docs { --measure: var(--measure-docs); }
 .mm-link:hover,
 .mm-link:focus-visible,
 .mm-link[aria-current] { background: var(--glass-sheen); color: var(--ink); box-shadow: inset 0 0 0 1px var(--glass-rim); }
-.mm-link-title { font-size: 14px; line-height: 20px; font-weight: 600; }
+.mm-link-title { font-size: 15px; line-height: 21px; font-weight: 500; }
+.mm-link:has(.mm-link-desc) .mm-link-title { font-size: 16px; line-height: 22px; font-weight: 600; }
 .mm-link:hover .mm-link-title,
 .mm-link[aria-current] .mm-link-title { color: var(--link); }
 .mm-link-desc { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
-.mm-compact .mm-link { padding-block: 6px; }
 
-/* Product panel as a card grid: the ways in to one product, cards only (no
-   intro copy; the home page carries the mock). Link-only panels (Resources)
-   take one full-width row of links. */
-.mm-panel-cards { grid-template-columns: minmax(0, 1fr); }
-.mm-panel-links { grid-template-columns: minmax(0, 1fr); }
-.mm-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+/* One pane of liquid glass on the curtain: the AI block and the product cards. */
+.mm-ai,
 .mm-card {
-  position: relative; display: grid; gap: var(--space-2); align-content: start;
-  padding: var(--space-4); border-radius: var(--radius-lg); color: var(--ink);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 46%, rgba(255, 255, 255, 0.07));
+  box-shadow: inset 0 1px 0 0 var(--glass-specular), inset 0 0 0 1px var(--glass-rim), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
 }
-/* Light: panel fill is --surface-tint, so field cards take --surface and
-   unfilled-card chips take it too. Dark: panel is neutral #222 (--nav-panel),
-   so field cards return to the tint fill and chips on unfilled cards take the
-   tint so they stay visible on the grey panel. */
-.mm-panel :is(.card-stamp, .card-plain) { --card-chip: var(--surface); }
-.mm-panel .card-field { --card-bg: var(--surface); --card-chip: var(--surface-tint); }
-@media (prefers-color-scheme: dark) {
-  .mm-panel :is(.card-stamp, .card-plain) { --card-chip: var(--surface-tint); }
-  .mm-panel .card-field { --card-bg: var(--surface-tint); --card-chip: var(--surface); }
+
+/* Solutions: the AI native block */
+.mm-ai { padding: var(--space-6); }
+.mm-ai-title { font-size: 28px; line-height: 34px; letter-spacing: -0.01em; }
+.mm-ai-lead { margin: var(--space-1) 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.mm-ai-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+.mm-ai-links .mm-link .mm-link-title { font-size: 15px; }
+.mm-ai-sub { margin: var(--space-4) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.mm-agents { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mm-agent {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: var(--radius-pill); background: var(--glass-sheen); box-shadow: inset 0 0 0 1px var(--glass-rim);
+  font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink);
 }
-.mm-card-title { grid-row: 2; grid-column: 1; font-size: 15px; line-height: 21px; font-weight: 700; padding-right: var(--space-6); }
+.mm-agent:hover,
+.mm-agent[aria-current] { color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+/* The menu is on every page, the home page included, which does not carry the
+   .agent-mark rules further down, so the chip sets the whole mark. */
+.mm-agent .agent-mark { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--night); box-shadow: none; }
+.mm-agent .agent-mark svg { display: block; width: 62%; height: 62%; fill: currentColor; }
+.mm-agent .agent-mark-claude { color: #D97757; }
+.mm-agent .agent-mark-deepseek { color: #7C92FF; }
+.mm-agent :is(.agent-mark-openai, .agent-mark-grok, .agent-mark-opencode, .agent-mark-pi) { color: var(--white); }
+
+/* Product: four panes, every one the same size. The art sits in a window of
+   fixed height, so no picture makes its card taller than the others. */
+.mm-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--space-4); }
+.mm-cards > li { display: grid; }
+.mm-card { display: flex; flex-direction: column; padding: var(--space-3) var(--space-3) var(--space-6); color: var(--ink); }
+.mm-card:hover,
+.mm-card:focus-visible,
+.mm-card[aria-current] { color: var(--ink); box-shadow: inset 0 1px 0 0 var(--glass-specular), inset 0 0 0 1px var(--link), 0 24px 48px -20px color-mix(in srgb, var(--teal) 55%, transparent); }
+.mm-card-art {
+  position: relative; display: grid; align-items: center; height: 184px; padding: var(--space-3); overflow: hidden;
+  border-radius: var(--radius-lg); color: var(--ink);
+  background: linear-gradient(150deg, var(--art-a), var(--art-b));
+}
+.mm-cards > li:nth-child(1) { --art-a: var(--teal-bright); --art-b: var(--teal-deep); }
+.mm-cards > li:nth-child(2) { --art-a: var(--sky-bright); --art-b: var(--sky-deep); }
+.mm-cards > li:nth-child(3) { --art-a: var(--yellow); --art-b: var(--coral); }
+.mm-cards > li:nth-child(4) { --art-a: var(--orchid-bright); --art-b: var(--violet-deep); }
+/* The art is drawn for the page's own theme, so on a light page it keeps the light palette. */
+@media (prefers-color-scheme: light) {
+  .mm-card-art {
+    --ink: var(--near-black); --ink-muted: #5B6A70; --line: #D5DEDD;
+    --surface: #FFFFFF; --surface-raised: #F4F7F6; --surface-tint: #DDF4F1; --glass-fill-solid: #FBFDFC;
+  }
+}
+.mm-card-title { margin-top: var(--space-4); padding-inline: var(--space-1); font-family: var(--font-display); font-size: 23px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; }
 .mm-card:hover .mm-card-title,
 .mm-card[aria-current] .mm-card-title { color: var(--link); }
-.mm-card-desc { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
-/* Chrome logo on the Browser extension card: same asset and drop-shadow
-   treatment as .download-icon on /download/, sized for the miniature art. */
-.mm-card-art { position: relative; display: block; }
+.mm-card-desc { margin-top: var(--space-2); padding-inline: var(--space-1); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .mm-card-chrome {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(30, 33, 23, 0.28));
-  pointer-events: none;
+  position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(30, 33, 23, 0.28)); pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mm-card { transition: box-shadow 180ms ease, transform 180ms ease; }
+  .mm-card:hover { transform: translateY(-2px); }
+}
+@media (forced-colors: active) {
+  .mm-panel, .mm-ai, .mm-card, .mm-agent { border: 1px solid CanvasText; }
 }
 @media (max-width: 1079px) {
+  .mm-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .mm-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--space-4); align-content: center; padding: var(--space-3); }
+  .mm-card-art { grid-row: span 2; height: 92px; padding: var(--space-2); }
+  .mm-card-title { margin: 0; padding: 0; align-self: end; font-size: 20px; line-height: 24px; }
+  .mm-card-desc { margin: var(--space-1) 0 0; padding: 0; font-size: 13px; line-height: 18px; }
   .mm-card-chrome { width: 22px; height: 22px; right: 4px; bottom: 4px; }
 }
-/* The arrow rides the title's row (the title keeps room for it), never the art. */
-.mm-card-arrow {
-  grid-row: 2; grid-column: 1; justify-self: end; align-self: center; width: 22px; height: 22px; border-radius: var(--radius-pill);
-  background-color: var(--card-chip, var(--surface-tint)); background-repeat: no-repeat; background-position: center; background-size: 12px 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h8.5M7.5 3.5L11 7l-3.5 3.5' fill='none' stroke='%2300756A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-.mm-card:hover .mm-card-arrow { background-color: var(--teal); transform: translateX(2px); }
-/* The dispatch card is dark in both themes, so its arrow is always the bright one. */
-.card-dispatch .mm-card-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h8.5M7.5 3.5L11 7l-3.5 3.5' fill='none' stroke='%2300D3A9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-@media (prefers-reduced-motion: reduce) {
-  .mm-card-arrow { transition: none; }
-  .mm-card:hover .mm-card-arrow { transform: none; }
+@media (min-width: 720px) and (max-width: 1079px) {
+  .mm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .mm-card-plan-mark, .ways-card-plan .mm-card-plan-mark {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
@@ -710,19 +770,6 @@ body.docs { --measure: var(--measure-docs); }
 }
 @media (prefers-color-scheme: dark) {
   .mm-card-plan-mark, .ways-card-plan .mm-card-plan-mark { border-color: var(--cream); }
-  .mm-card-arrow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7h8.5M7.5 3.5L11 7l-3.5 3.5' fill='none' stroke='%2300D3A9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-}
-@media (max-width: 1079px) {
-  .mm-cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .mm-card { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding: var(--space-3); }
-  .mm-card > .iface-art,
-  .mm-card > .mm-card-art { grid-row: span 2; width: 92px; }
-  .mm-card-title { grid-row: 1; grid-column: 2; }
-  .mm-card-desc { grid-column: 2; }
-  .mm-card-arrow { display: none; }
-}
-@media (min-width: 600px) and (max-width: 1079px) {
-  .mm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Interface art (layouts/_partials/interface-art.html). Miniature product
@@ -996,8 +1043,11 @@ body.docs { --measure: var(--measure-docs); }
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: var(--space-2) var(--gutter) var(--space-6);
-    background: var(--glass-fill-solid);
-    box-shadow: inset 0 1px 0 0 var(--glass-edge), 0 24px 40px -24px rgba(30, 33, 23, 0.45);
+    background:
+      radial-gradient(28rem 22rem at 0% 0%, color-mix(in srgb, var(--teal) 26%, transparent), transparent 72%),
+      radial-gradient(26rem 22rem at 100% 60%, color-mix(in srgb, var(--violet) 20%, transparent), transparent 72%),
+      var(--night);
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
   }
   .site-header.is-enhanced.is-menu-open .site-nav { display: block; }
   .mm-list { flex-direction: column; align-items: stretch; gap: 0; }
@@ -1014,20 +1064,24 @@ body.docs { --measure: var(--measure-docs); }
   .mm-panel,
   .mm-panel-wide {
     position: static;
+    max-height: none;
+    overflow: visible;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: 0 0 var(--space-4);
+    gap: var(--space-6);
+    padding: var(--space-2) 0 var(--space-6);
     background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
     box-shadow: none;
     border-radius: 0;
     animation: none !important;
   }
   .site-header:not(.is-enhanced) .mm-panel { display: grid; }
-  .mm-cols-2 { grid-template-columns: minmax(0, 1fr); }
   .mm-cols-3,
-  .mm-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mm-group .mm-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mm-ai { padding: var(--space-4); }
+  .mm-ai-links { gap: var(--space-1) var(--space-4); }
+  .mm-agent { min-height: 44px; }
+  /* Without the script the groups are listed open on the page's own ground. */
+  .site-header:not(.is-enhanced) .mm-panel { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--night); }
   .mm-link { margin-inline: 0; padding-inline: 0; min-height: 44px; align-content: center; }
   .mm-link:hover, .mm-link:focus-visible { box-shadow: none; background: transparent; }
   .mm-link[aria-current] {
@@ -1038,10 +1092,10 @@ body.docs { --measure: var(--measure-docs); }
   }
 }
 @media (min-width: 600px) and (max-width: 1079px) {
-  .mm-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mm-cols-3, .mm-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mm-panel-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mm-panel-wide .mm-compact { grid-template-columns: minmax(0, 1fr); }
+  .mm-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mm-panel-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mm-ai { grid-column: 1 / -1; }
+  .mm-group .mm-links { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 399px) {
   .brand img { width: 140px; }

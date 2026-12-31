@@ -204,7 +204,12 @@ A reader who lands on a docs page sees the page first. Source: "Docs menu" and "
 
 ## Cards
 
-**Calm look (Lee, 19 Nov 2026).** `assets/css/calm.css` renders every dealt card (`.card`, `.proof-card`, `.machines-card` with a variant class) in one quiet look: the raised surface, a hairline edge, a 24px radius, more padding, and on hover a stronger edge and the soft glass shadow. The variant classes are still dealt by the rules below, so the deal and its checks keep working, but the art, icon and headline carry the emphasis, not the fill. The light page has no ambient gradient field; dark mode keeps one slow teal glow, except behind docs (see Docs reading). The rules below describe the variant system calm.css sits on.
+**Liquid glass (Lee, 30 Dec 2026).** `assets/css/calm.css` draws every dealt card (`.card`, `.proof-card`, `.machines-card` with a variant class) as a pane of liquid glass: a bright top edge, a thin rim, a soft shadow, a 24px radius, and one hue per variant pooled in two corners. Field is teal, Plain sky, Stamp violet, Dispatch orchid, Paper yellow, so the neighbor rule that deals variants also deals color. This replaces the calm cards of 19 Nov 2026. Two variants draw themselves in `cards.css`:
+
+- **Beacon** (`card-beacon`): a dark pane with a lit edge and a glow under it, the same in both themes. For AI and agent content, and the one card to look at first. At most one per row.
+- **Aurora** (`card-aurora`): glass over a wash of orchid, violet and yellow. For a promise, an outcome or an invitation. At most one per row.
+
+Dealt cards carry no `backdrop-filter`: the field behind them is already soft, and a blur per card costs scrolling speed. The page ground is a faint field of teal, sky and violet, plain behind docs. The table below describes the variant system calm.css sits on; its fills and edges show only where a variant class is used without `.card`.
 
 Two rules, from the owner's order of 2 Nov 2026:
 
@@ -230,6 +235,8 @@ Paper and Dispatch keep one palette in both themes, so they also set `--ink`, `-
 | `card-stamp` | Stamp | facts, stats, guarantees, proof points, compliance | none (the page shows through) | 2px ink (1px border plus a 1px inset ring, so the box matches the other variants); label boxed in mono caps | ink, ink-muted | 16.3:1 and 5.6 / 7.2:1 for muted; edge 16.3:1 |
 | `card-field` | Field | feature and explanation grids, the common case | surface-tint | none; the hover edge is line-strong | ink, ink-muted | 14.2 / 12.4:1 ink; 4.9 / 5.5:1 muted |
 | `card-plain` | Plain | secondary lists, link lists, low emphasis | none | 1px line-strong on all sides | ink, ink-muted | 16.3 / 16.3:1 ink; 5.6 / 7.2:1 muted; edge 3.7 / 4.4:1 |
+| `card-beacon` | Beacon | AI and agent content, the one card to look at first | deep blue-black with a sky glow, both themes | 1px sky-to-violet light | white, pale blue | 7.1:1 or better |
+| `card-aurora` | Aurora | a promise, an outcome, an invitation | orchid, violet and yellow wash over surface | 1px orchid | ink, ink at 82% | 4.7:1 or better, both themes |
 | `card-glass` | Glass | one floating surface over content: a menu, the header, a hero. Also the `.glass` panel class. Never on a grid | liquid glass (sheen, blur, rim) | rim highlight, no solid edge | ink, ink-muted | 16.0 / 15.0:1 ink; 5.5 / 6.6:1 muted |
 
 The Dispatch text column is the target. Existing styles use muted mint and a teal label in some views. This records current practice, not approval to use illustration tokens for text. Align those styles separately with the approved text tokens.
@@ -242,7 +249,7 @@ Ratios are WCAG 2.1 for the pair named, computed for light and dark. Two edges a
 Do:
 
 - Pick the variant by content, then check every card in its row and the card above it at 390, 820 and 1440px.
-- Give every card link the same hover: a 2px lift and a stronger edge, no glow. Nothing moves under reduced motion.
+- Give every card link the same hover: a 2px lift and a stronger edge. Nothing moves under reduced motion.
 - Let a featured item be paper, and let one stat row be stamps.
 - Let a featured item stand out by fill and type, never by a stripe.
 
@@ -251,10 +258,31 @@ Don't:
 - Draw a stripe on one edge, on a card, a quote, a table row or a callout.
 - Give a button, card or tile a hard offset shadow (`4px 4px 0 0`); a primary button stands out by its teal fill.
 - Put the same variant on two cards in a row or on a card and the one above it, or make a whole grid one variant.
-- Put glass on a grid of cards, or on anything that is not a floating surface.
+- Put the `card-glass` variant on a grid of cards: a dealt card is already glass, with its own hue.
 - Hard-code a card's colors in a template: add a variant, or use an existing one.
 
 Live specimen: [blowhorn.ai/brand/#cards](https://blowhorn.ai/brand/#cards).
+
+## The wide palette
+
+Teal stays the brand and the only color for actions and links. Three hues join it for light and depth (Lee, 30 Dec 2026): glass cards, glows, the menu and the page ground. They are site tokens in `assets/css/site.css` and are not in `tokens.json`, which copies the product repository's file.
+
+| Hue | Base | `-bright` (on dark) | `-deep` (on light) |
+| --- | --- | --- | --- |
+| `sky` | #4C9BFF | #8CC4FF | #1D5FB4 |
+| `violet` | #8E6BFF | #BBA6FF | #5B3BC2 |
+| `orchid` | #F26BB5 | #FFA3D3 | #A82A70 |
+| `night` | #0A1512, the ground of the open menu | | |
+
+Never use them for a button, a link or a status. Small text takes `-deep` on light and `-bright` on dark, never the base.
+
+## The menu
+
+The header's groups open as a curtain: the bar and its panel turn into one dark surface (`night`) across the page, in both themes, and the page behind dims. Source: `layouts/_partials/header.html`, "Panels" in `assets/css/site.css`, `assets/js/nav.js`.
+
+- **Product** cards are all one size. The art sits in a window of fixed height, so no picture makes its card taller. The name is 23px display type.
+- **Solutions** opens with the AI native block: every AI page, then "Works with your agent", which lists each `agents/` page that names a `logo`. A page without one (the CLI) is a product, not an agent, and sits under Product.
+- A new role, use case, solution or agent page appears in the menu without an edit here.
 
 ## The red range
 

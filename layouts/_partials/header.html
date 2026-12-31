@@ -1,7 +1,10 @@
 {{- /* The site header: lockup, primary navigation and the Download button.
   Three groups open a panel under the bar (Product, Solutions, Resources);
   Integrations, Compare and Pricing are plain links. The free Am I a Bot? check lives in
-  the Resources menu. Product is cards only, no intro copy. Below 1080px a
+  the Resources menu. Product is cards only, all one size. Solutions opens with
+  the AI native block: every AI page and every agent with a guide (an agents/
+  page that names a logo; the CLI is a product, so it sits under Product). An
+  open menu turns the bar and panel into one dark curtain. Below 1080px a
   Menu button opens the same groups as a sheet, and Download leaves the bar
   to close the sheet as its last item. Behaviour in assets/js/nav.js: click,
   Enter or Space opens a group, Escape closes it, a mouse can also hover.
@@ -16,7 +19,10 @@
 {{- $tellsURL := partial "tells-link.html" (dict "placement" "nav") -}}
 {{- $integrationsURL := "integrations/" | relURL -}}
 {{- $pricingURL := "pricing/" | relURL -}}
-{{- $cliURL := "ai/blowhorn-axi/" | relURL -}}
+{{- $cliURL := (site.GetPage "/agents/cli").RelPermalink -}}
+{{- $axiURL := "ai/blowhorn-axi/" | relURL -}}
+{{- $aiURL := "ai/" | relURL -}}
+{{- $agentPubURL := "use-cases/agent-publishing/" | relURL -}}
 {{- $mcpURL := "ai/mcp/" | relURL -}}
 {{- $docsURL := (site.GetPage "/docs").RelPermalink -}}
 {{- $videosURL := (site.GetPage "/resources/videos").RelPermalink -}}
@@ -45,32 +51,25 @@
               <button type="button" class="mm-trigger" aria-expanded="false" aria-controls="mm-product">Product<span class="mm-chev" aria-hidden="true"></span></button>
               <div class="mm-panel mm-panel-cards" id="mm-product">
                 <ul class="mm-cards">
-                  <li><a class="mm-card card-stamp" href="https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf">
-                    <span class="mm-card-art">
-                      {{ partial "interface-art.html" "extension" }}
-                      <img class="mm-card-chrome" src="{{ "assets/platforms/google-chrome-logo.svg" | relURL }}" alt="" width="28" height="28">
-                    </span>
+                  <li><a class="mm-card" href="https://chromewebstore.google.com/detail/fcflpiagmpcfifgknledeknedfopnapf">
+                    <span class="mm-card-art">{{ partial "interface-art.html" "extension" }}<img class="mm-card-chrome" src="{{ "assets/platforms/google-chrome-logo.svg" | relURL }}" alt="" width="28" height="28"></span>
                     <span class="mm-card-title">Browser extension</span>
                     <span class="mm-card-desc">Blowhorn inside your own browser, where the work happens</span>
-                    <span class="mm-card-arrow" aria-hidden="true"></span>
                   </a></li>
-                  <li><a class="mm-card card-plain" href="https://cloud.blowhorn.ai">
-                    {{ partial "interface-art.html" "web" }}
+                  <li><a class="mm-card" href="https://cloud.blowhorn.ai">
+                    <span class="mm-card-art">{{ partial "interface-art.html" "web" }}</span>
                     <span class="mm-card-title">Web app</span>
                     <span class="mm-card-desc">Your queue from any browser, at cloud.blowhorn.ai</span>
-                    <span class="mm-card-arrow" aria-hidden="true"></span>
                   </a></li>
-                  <li><a class="mm-card card-dispatch" href="{{ $cliURL }}"{{ if hasPrefix $here $cliURL }} aria-current="{{ if eq $here $cliURL }}page{{ else }}true{{ end }}"{{ end }}>
-                    {{ partial "interface-art.html" "cli" }}
+                  <li><a class="mm-card" href="{{ $cliURL }}"{{ if hasPrefix $here $cliURL }} aria-current="{{ if eq $here $cliURL }}page{{ else }}true{{ end }}"{{ end }}>
+                    <span class="mm-card-art">{{ partial "interface-art.html" "cli" }}</span>
                     <span class="mm-card-title">Command line</span>
                     <span class="mm-card-desc">Every action as a command: for you, scripts and agents</span>
-                    <span class="mm-card-arrow" aria-hidden="true"></span>
                   </a></li>
-                  <li><a class="mm-card card-field" href="{{ $mcpURL }}"{{ if hasPrefix $here $mcpURL }} aria-current="{{ if eq $here $mcpURL }}page{{ else }}true{{ end }}"{{ end }}>
-                    {{ partial "interface-art.html" "mcp" }}
+                  <li><a class="mm-card" href="{{ $mcpURL }}"{{ if hasPrefix $here $mcpURL }} aria-current="{{ if eq $here $mcpURL }}page{{ else }}true{{ end }}"{{ end }}>
+                    <span class="mm-card-art">{{ partial "interface-art.html" "mcp" }}</span>
                     <span class="mm-card-title">MCP server</span>
                     <span class="mm-card-desc">Plug Blowhorn into Claude and other AI assistants</span>
-                    <span class="mm-card-arrow" aria-hidden="true"></span>
                   </a></li>
                 </ul>
               </div>
@@ -78,6 +77,22 @@
             <li class="mm-item">
               <button type="button" class="mm-trigger" aria-expanded="false" aria-controls="mm-solutions">Solutions<span class="mm-chev" aria-hidden="true"></span></button>
               <div class="mm-panel mm-panel-wide" id="mm-solutions">
+                <div class="mm-ai">
+                  <p class="mm-ai-title"><a href="{{ $aiURL }}"{{ if eq $here $aiURL }} aria-current="page"{{ end }}>AI native</a></p>
+                  <p class="mm-ai-lead">Built for you and the AI agents that work for you.</p>
+                  <ul class="mm-links mm-ai-links">
+                    {{- partial "mm-link.html" (dict "href" $agents.RelPermalink "title" "Agentic AI marketing" "desc" "Let your agent run the launch" "current" (cond (eq $here $agents.RelPermalink) "page" "")) }}
+                    {{- partial "mm-link.html" (dict "href" $agentPubURL "title" "Agent publishing" "desc" "It drafts, you approve" "current" (cond (eq $here $agentPubURL) "page" "")) }}
+                    {{- partial "mm-link.html" (dict "href" $mcpURL "title" "MCP server" "desc" "Connect any AI assistant" "current" (cond (eq $here $mcpURL) "page" "")) }}
+                    {{- partial "mm-link.html" (dict "href" $axiURL "title" "Agent interface" "desc" "blowhorn-axi, made for agents" "current" (cond (eq $here $axiURL) "page" "")) }}
+                  </ul>
+                  <p class="mm-ai-sub" id="mm-agents-title">Works with your agent</p>
+                  <ul class="mm-agents" aria-labelledby="mm-agents-title">
+                    {{- range where $agents.Pages.ByWeight "Params.logo" "ne" nil }}
+                    <li><a class="mm-agent" href="{{ .RelPermalink }}"{{ if eq $here .RelPermalink }} aria-current="page"{{ end }}>{{ partial "agents/mark.html" (dict "page" .) }}<span>{{ .Params.tool }}</span></a></li>
+                    {{- end }}
+                  </ul>
+                </div>
                 <div class="mm-group">
                   <p class="mm-group-title"><a href="{{ "for/" | relURL }}">By role</a></p>
                   <ul class="mm-links">
@@ -90,7 +105,7 @@
                 <div class="mm-group">
                   <p class="mm-group-title"><a href="{{ "use-cases/" | relURL }}">By use case</a></p>
                   <ul class="mm-links">
-                    {{- range sort $useCases "weight" }}
+                    {{- range sort (where $useCases "slug" "ne" "agent-publishing") "weight" }}
                     {{- $u := printf "use-cases/%s/" .slug | relURL }}
                     {{- partial "mm-link.html" (dict "href" $u "title" .name "current" (cond (eq $here $u) "page" "")) }}
                     {{- end }}
@@ -102,20 +117,6 @@
                     {{- range sort $solutions "weight" }}
                     {{- $u := printf "solutions/%s/" .slug | relURL }}
                     {{- partial "mm-link.html" (dict "href" $u "title" .name "current" (cond (eq $here $u) "page" "")) }}
-                    {{- end }}
-                  </ul>
-                </div>
-                <div class="mm-group">
-                  <p class="mm-group-title"><a href="{{ "ai/" | relURL }}">AI native</a></p>
-                  <ul class="mm-links">
-                    {{- partial "mm-link.html" (dict "href" $agents.RelPermalink "title" "Agentic AI marketing" "desc" "Let your AI agent run the launch" "current" (cond (eq $here $agents.RelPermalink) "page" "")) }}
-                  </ul>
-                </div>
-                <div class="mm-group">
-                  <p class="mm-group-title">Works with</p>
-                  <ul class="mm-links mm-compact">
-                    {{- range $agents.Pages.ByWeight }}
-                    {{- partial "mm-link.html" (dict "href" .RelPermalink "title" .Params.tool "current" (cond (eq $here .RelPermalink) "page" "")) }}
                     {{- end }}
                   </ul>
                 </div>
