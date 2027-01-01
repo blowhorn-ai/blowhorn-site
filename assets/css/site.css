@@ -4585,6 +4585,16 @@ a.docs-card.platform-card:hover::after, a.docs-card.platform-card:focus-visible:
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
+@media (forced-colors: active) {
+  .tabs-tab.is-on, .tabs-tab[aria-selected="true"], .tabs-tab[aria-current="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    box-shadow: none;
+    outline-color: CanvasText;
+  }
+}
 .tabs-panel {
   margin-top: 0;
   padding: var(--space-4);
