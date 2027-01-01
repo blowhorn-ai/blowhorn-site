@@ -32,5 +32,5 @@ Your assistant can line up your launch-day posts on your own profile while you s
 
 **Will it post twice?** Your computers coordinate through one queue, so the same post isn't sent from two of them.
 
-**Windows or Linux?** Not today. Blowhorn runs on macOS 13 or newer.
+**Windows or Linux?** See what is available for your computer on the Download page. [See downloads and requirements](https://blowhorn.ai/download/)
 

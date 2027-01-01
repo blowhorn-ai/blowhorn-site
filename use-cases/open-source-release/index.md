@@ -25,5 +25,5 @@
 
 **Does Blowhorn install a Slack app?** No. Blowhorn works on Slack through Slack's API, never the browser, and sends as you with your Slack session, linked through the Blowhorn extension, or a Slack token you add. Either one is kept in your Blowhorn account.
 
-**Does every maintainer need macOS?** Each computer that acts needs macOS 13 or newer today. Windows and Linux: not today. The queue lives in your Blowhorn account.
+**Does every maintainer need macOS?** The queue lives in your Blowhorn account. See what is available for your computer on the Download page. [See downloads and requirements](https://blowhorn.ai/download/)
 

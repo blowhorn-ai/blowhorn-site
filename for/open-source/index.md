@@ -28,7 +28,7 @@ Your assistant can turn a tagged release into notes for Hacker News, GitHub, Red
 
 ## Frequently Asked Questions
 
-**Does every maintainer need macOS?** Each computer that acts needs macOS 13 or newer today. Windows and Linux: not today.
+**Does every maintainer need macOS?** See what is available for your computer on the Download page. [See downloads and requirements](https://blowhorn.ai/download/)
 
 **Will it upvote our launch?** Never. Blowhorn submits and comments on Hacker News and caps link submissions at 2 per profile per day.
 
