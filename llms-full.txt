@@ -6146,6 +6146,230 @@ Blowhorn is used through its [command-line interface](/docs/reference/cli/) and 
 
 ## Actions
 
+- [POST /cli/accept](https://blowhorn.ai/docs/reference/api/actions/#post-cli-accept): Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. An invitation LinkedIn flags with its "Take care when connecting" warning is dismissed and skipped, never accepted, and the run carries on; accepts and skips are reported separately, by name. Ignoring or declining an invitation is out of scope - this command only accepts.
+- [POST /cli/comment](https://blowhorn.ai/docs/reference/api/actions/#post-cli-comment): Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags.
+- [POST /cli/communities](https://blowhorn.ai/docs/reference/api/actions/#post-cli-communities): List the subreddits a profile's Reddit account has joined, as kept on this computer. Without --refresh it reads only the kept list and opens no browser; with --refresh it reads the list from Reddit in the profile's own Chrome and keeps it. Read-only: nothing is ever posted or joined. Needs the Read Reddit permission, and --refresh also needs the reddit_reading setting on.
+- [POST /cli/find](https://blowhorn.ai/docs/reference/api/actions/#post-cli-find): Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed and nothing is ever posted. Bluesky and GitHub are searched through their APIs. Reddit is searched in the profile's own signed-in Google Chrome, paced and within daily limits, and only while the reddit_reading setting is on (off by default).
+- [POST /cli/follow](https://blowhorn.ai/docs/reference/api/actions/#post-cli-follow): Follow accounts on X, Bluesky, or GitHub. --limit 0 is target-only mode: the --target handle itself is followed and nothing else. With a positive --limit, --target is only the seed - the run follows up to --limit accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its --dry-run performs the real follower walk and names exactly who would be followed.
+- [POST /cli/invite](https://blowhorn.ai/docs/reference/api/actions/#post-cli-invite): Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/accounts/<user id>/cache/profiles/<profile id>/ (data/machine/cache/profiles/<profile id>/ when signed out). --limit N bounds the work: at most N candidates are collected and examined, and the number you type is never multiplied, so a run may send fewer than N. Exits non-zero when a run reaches the invite page and confirms none sent, so a session that walks candidates and invites nobody cannot pass for a successful one - including a run that clicked Invite and confirmed nothing, whatever stopped it, so a spent credit budget can never cover for a panel that is not working. Reads the page's own monthly invite-credit budget and never attempts more invitations than there are credits, reporting the shortfall instead; a budget it cannot read is reported as unknown and bounds nothing, so an unreadable one never blocks a run. --dry-run walks your connections list for real and prints the name and profile URL of everyone a real run would take to the invite page, then stops: the invite page is never opened, nothing is selected or sent, and no state file is written. The preview reports that same credit budget and how many of the people it found actually fit in it, read off the admin dashboard with the panel-opening query stripped so previewing never opens the panel. It needs --page, because the preview filters out people already recorded in that page's ledger, and it exits non-zero when sourcing failed rather than reporting an empty list as success. Once Invite was clicked for someone and nothing read afterwards says whether it went out, that person is held: recorded as clicked, outcome not read, never invited again by any run, and listed at the start of every run until you settle them with --requeue URL or --dismiss URL (--held lists them; all three open no browser and need --page).
+- [POST /cli/post](https://blowhorn.ai/docs/reference/api/actions/#post-cli-post): Publish pending posts or amplify existing content across supported platforms. GitHub is the one platform 'blowhorn post' cannot publish to: it is amplify-only, so '--platform github' needs an issue or pull-request URL (from --amplify or a github activity's 'Amplify' column) and refuses without one. That amplification adds all five uplifting reactions -- +1, laugh, hooray, heart, rocket -- to the target from every selected profile under its own GH_TOKEN, over the REST API with no browser, and re-running it adds none of them twice. With --payload-stdin it is a dry fire instead: one order that is not saved, read on stdin, is walked through the same dry run as far as the platform's final click, and nothing is posted or written to your Blowhorn account. A YouTube Studio upload that stops after the file is attached leaves a private draft; the next post of that same row is held and the file is not attached again until you delete or finish the draft in YouTube Studio and run with --resolve-studio-draft.
+- [POST /cli/source](https://blowhorn.ai/docs/reference/api/actions/#post-cli-source): Collect people into the store from GitHub or LFX. GitHub lists one audience of one or more repositories (stargazers unless you name another) and stores one row per login. LFX reads one mentorship project's mentee list and upserts the mentees roster. One run names one platform: --repo and --audience belong to GitHub, --project and --start-page belong to LFX. A GitHub run lists the audience with the profile's stored GH_TOKEN. --dry-run lists that audience and writes nothing. Addresses are not printed. An LFX dry run names the list and writes nothing; a real LFX run reads each profile through Chrome. It does not follow, connect, or send mail.
+- [POST /cli/star](https://blowhorn.ai/docs/reference/api/actions/#post-cli-star): Star GitHub repositories. From every selected profile, over the REST API with no browser: --platform github --repo owner/repo, repeatable. Already-starred repositories are counted apart, never re-credited. --dry-run reads each repository's star state for real and names exactly which would be starred, issuing no PUT. A live run exits 0 only when at least one repository was confirmed and every attempted repository was confirmed by at least one profile. Star cannot be scheduled: it stars only the repositories named on the command line.
+- [POST /cli/unfollow](https://blowhorn.ai/docs/reference/api/actions/#post-cli-unfollow): Unfollow one Bluesky account (--platform bluesky --target <handle>) through the Bluesky API. X unfollow does not run: it is refused before a browser opens until a follow-back badge and a confirmed landing are both read, so no X account is unfollowed or logged as unfollowed. Unfollow cannot be scheduled.
+- [POST /cli/watch](https://blowhorn.ai/docs/reference/api/actions/#post-cli-watch): Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. Read-only: nothing is ever posted. Schedule it with 'blowhorn schedule save' to keep watching a topic, and read and mark what it found with 'blowhorn findings'. Reddit is read only while the reddit_reading setting is on, and only when your account holds the Read Reddit permission.
+- [POST /cli/withdraw](https://blowhorn.ai/docs/reference/api/actions/#post-cli-withdraw): Withdraw LinkedIn invitations that have been pending longer than --older-than days, freeing headroom under LinkedIn's cap on unaccepted invitations. People only, never Pages. Previews by default; clicks only with --apply.
+
+## Profile
+
+- [POST /cli/profile/accounts](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-accounts): List, map or unmap a profile's social accounts. An account is a Blowhorn
+- [POST /cli/profile/auth](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-auth): Refresh authentication/session state for one or more platforms.
+- [POST /cli/profile/create](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-create): Create a profile in your organization on Blowhorn.
+- [POST /cli/profile/current](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-current): Show the active profile after resolving CLI, env, and config defaults.
+- [POST /cli/profile/delete](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-delete): Delete a profile in your organization, named by its name or its id: Blowhorn asks
+- [POST /cli/profile/get](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-get): Print one profile as your Blowhorn account holds it: its id, description and the
+- [POST /cli/profile/list](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-list): List the profiles your organization holds in your Blowhorn account: each profile's name, description, and the person it represents (none for a brand). This is the list every command selects profiles from; a folder on this computer does not add a profile to it. One read of the profiles and one of your organization's members; a store that cannot be reached is the named cause and exit 3.
+- [POST /cli/profile/set](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-set): Store KEY=VALUE pairs on a profile: its platform credentials and its run settings.
+- [POST /cli/profile/status](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-status): Report what each profile in your organization is set up for: the platforms it holds
+- [POST /cli/profile/switch](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-switch): Set a profile as the default profile in global config. The profile must be in your organization's list, read from the store; a store that cannot be reached is the named cause and exit 3.
+- [POST /cli/profile/update](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-update): Replace the fields a person sets on one profile.
+- [POST /cli/profile/verify](https://blowhorn.ai/docs/reference/api/profile/#post-cli-profile-verify): Check a Bluesky app password or a GitHub token without storing it.
+
+## Org
+
+- [POST /cli/org/members](https://blowhorn.ai/docs/reference/api/org/#post-cli-org-members): List the members of your organization on Blowhorn.
+
+## Content
+
+- [POST /cli/content/approve](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-approve): Approve one activity by number, so a post run may publish it, and record who approved it and when in the activity's 'Approved by' column. Where your organization's plan includes approval before publishing, an account that does not hold the Decide Content Item Approvals permission is refused. An activity that is already approved is refused. --dry-run reports the activity and approves nothing.
+- [POST /cli/content/delete](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-delete): Delete one activity by number. Requires --yes; --dry-run reports the activity and touches nothing; --expected-fingerprint refuses the delete if the activity changed since it was read. The activity is removed from the store and every other activity keeps its number.
+- [POST /cli/content/get](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-get): Print one post by number: every column, its state, its validation problems, and the fingerprint that 'content save' and 'content delete' take as --expected-fingerprint so a later write can refuse an activity edited in the store meanwhile.
+- [POST /cli/content/list](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-list): List the content queue's activities with their state and, for each, the profiles a post run would select it for right now ('Pending for' -- the same selection 'blowhorn post --check-queue' prints, read from the profiles roster). One read of the store; nothing is written and no browser opens.
+- [POST /cli/content/posts](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-posts): List the posts as one list: every post in the content queue with its own schedule inline (its 'Promote On', or not scheduled), then the schedule's jobs as rows of their own, labelled by their command. A job does not point at a post: a 'post' job drains the queue at run time, selecting by profile, platform, approval and 'Promote On', so the jobs are shown unlinked rather than joined to posts they do not name.
+- [POST /cli/content/save](https://blowhorn.ai/docs/reference/api/content/#post-cli-content-save): Create a post, or update one in place, from a JSON object of column: value pairs in the queue's own column names. Without --activity a new activity is created and given the next activity number; with --activity the payload is merged over that activity, and every column it does not name is left as it was.
+
+## Approvals
+
+- [POST /cli/approvals/approve](https://blowhorn.ai/docs/reference/api/approvals/#post-cli-approvals-approve): Approve one approval request, named by its id (as approvals list prints it). Approving
+- [POST /cli/approvals/deny](https://blowhorn.ai/docs/reference/api/approvals/#post-cli-approvals-deny): Deny one approval request, named by its id. Its post stays held and is never posted
+- [POST /cli/approvals/list](https://blowhorn.ai/docs/reference/api/approvals/#post-cli-approvals-list): List the approval requests in your Blowhorn account, newest first: the posts it holds
+
+## Findings
+
+- [POST /cli/findings/list](https://blowhorn.ai/docs/reference/api/findings/#post-cli-findings-list): List what your keyword watches have found, newest first.
+- [POST /cli/findings/mark](https://blowhorn.ai/docs/reference/api/findings/#post-cli-findings-mark): Mark a finding handled, ignored, snoozed or new.
+
+## Schedule
+
+- [POST /cli/schedule/bootstrap](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-bootstrap): Preview or write a validated schedule starter set.
+- [POST /cli/schedule/delete](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-delete): Delete a scheduled action by number.
+- [POST /cli/schedule/destinations](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-destinations): List the post destinations that belong to an organization rather than to a person -- the organization blogs today -- and whether this organization has each one: a destination is set up when at least one of its profiles is opted in to it (a platform opt-in in the store, the same fact 'blowhorn post' reads to decide who may publish there). A destination no profile is opted in to can never be posted to, so the desktop app offers no new activity for it; activities already saved for it still show and run. Reads the store once; writes nothing.
+- [POST /cli/schedule/duty](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-duty): Say whether the fleet is on duty: whether this computer is paused, whether someone paused every computer in your organization, and whether everything is stopped, with who did it, when and why. It reads only those three, never the run history, so it answers quickly however long your history is. Reads only -- it claims nothing and changes nothing.
+- [POST /cli/schedule/fleet](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-fleet): List every computer sharing your schedule whose background service has reported lately, and whether each is on duty, read from the last scheduler pass it recorded in the store: a pass that ran says on duty, a paused one says off duty, and one that failed says last pass failed. A computer with no pass in the reporting window (about half an hour) is left out, because nothing recent says what it is doing. Reads only -- it claims nothing and changes nothing.
+- [POST /cli/schedule/get](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-get): Return a single scheduled action with all fields.
+- [POST /cli/schedule/list](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-list): List scheduled actions and whether they are currently due. With several machines sharing the store the Locked By column names the holder and marks this machine's own claims; a paused action reads paused: yes beside its due state, because due keeps meaning its time has passed.
+- [POST /cli/schedule/pause](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-pause): Pause all scheduled processing: every tick keeps running but claims no activities until 'blowhorn schedule resume', and due times carry forward. A job already running finishes first. Pausing has three scopes and an activity is claimed only when none of them says paused: without a flag it is this machine only (a local file, never the store), --all is every machine sharing the store, and --activity N is one scheduled activity on every machine.
+- [POST /cli/schedule/resume](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-resume): Resume scheduled processing after 'blowhorn schedule pause'; activities that fell due meanwhile run once, as soon as the service takes them up. The same three scopes: without a flag this machine's own pause is lifted, --all lifts the pause every machine sharing the store honours, and --activity N lifts one paused action. Lifting one scope leaves the other two as they were.
+- [POST /cli/schedule/save](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-save): Create or update a scheduled action from a JSON payload. Giving a completed or failed activity a new Next Run At, or a Run At that changes, schedules it again in place with a fresh retry budget (Status scheduled, Retry Count 0; its last run and last error are kept); raising Max Retries alone does not.
+- [POST /cli/schedule/status](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-status): Show whether processing is paused, the last pass's heartbeat, whether passes are still running, today's run counts from the run ledger, and the background service's state.
+- [POST /cli/schedule/tick](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-tick): Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under <log-dir>/scheduler/. While 'blowhorn schedule pause' is in effect the pass claims nothing unless --ignore-pause is passed; a real pass also records its heartbeat in <log-dir>/scheduler/last-tick.json and appends one tick record to the run ledger, <log-dir>/runs/<YYYY-MM>.jsonl. Browser visibility comes from each job: its own headless=/headed= params, then the environment, then Settings.
+- [POST /cli/schedule/trigger-now](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-trigger-now): Force a specific scheduled action to run immediately. While 'blowhorn schedule pause' is in effect the activity is not run and the command exits 1, unless --ignore-pause is passed. A Risk Profile hold, including while a profile is warming up, also keeps it from running unless you confirm at the prompt or pass --ignore-risk. A limit the platform publishes still applies. Browser visibility comes from the job: its own headless=/headed= params, then the environment, then Settings. With --payload-stdin and --dry-run it rehearses a routine nobody has saved instead: the routine's values arrive on stdin, as the editor builds them, and no activity number is given.
+- [POST /cli/schedule/validate](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-validate): Validate the schedule's actions against the supported schema.
+- [POST /cli/schedule/why](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-schedule-why): Explain why a scheduled activity has or has not run on this machine, in the order the scheduler decides it: whether the activity is enabled and valid, whether anything is pausing it (the activity itself, this machine, or every machine), whether it is due, whether another machine holds the claim and when that lease expires, whether this machine can reach the store and when it last ticked, and what the run history says happened the last time it ran. Reads only -- it claims nothing, runs nothing and changes nothing, so it is safe against an activity that is mid-flight.
+- [POST /cli/stop](https://blowhorn.ai/docs/reference/api/schedule/#post-cli-stop): Stop everything, right now: on this machine, or on every machine sharing the store with --all. A stop does what a pause does -- nothing new is claimed anywhere it covers -- and one thing more: work already running stops at its next safe point, never mid-post, so a pass mid-flight on another machine, or a manual or agent run there, ends the way a cancelled one does and its work returns to the queue. 'blowhorn stop --resume' lifts a stop, and lifts only the pause the stop itself set: a pause that was already in place when the stop landed stays in place.
+
+## Risk
+
+- [POST /cli/risk/grid](https://blowhorn.ai/docs/reference/api/risk/#post-cli-risk-grid): Show the Risk Profile of every profile on every platform at once: the choice for everyone, each platform's choice for every profile (and whether it is kept for every computer or on this computer only), each profile's own choice, and for each profile on each platform the preset in effect, the level that chose it, and whether it is still warming up and running cautious. Reads the store once.
+- [POST /cli/risk/set](https://blowhorn.ai/docs/reference/api/risk/#post-cli-risk-set): Choose a Risk Profile: cautious, standard (the built-in default) or brisk. With no --profile and no --platform it is written to .blowhorn.yaml (defaults.risk_profile). With --platform alone it is the choice for every profile on that platform, saved for your whole organization so every computer reads it; when it cannot be saved there (your account does not keep it yet, you are not an organization admin, or the store cannot be reached) it is kept on this computer in .blowhorn.yaml (defaults.risk_profile_by_platform) and the command says so. With --profile it is stored on that profile in the store (Risk Profile, or Risk Profile By Platform with --platform). When a platform's choice and a profile's own choice differ, the more careful one applies. default clears the choice at that scope (for a platform, on this computer too). --dry-run says what would change and writes nothing.
+- [POST /cli/risk/show](https://blowhorn.ai/docs/reference/api/risk/#post-cli-risk-show): Show the Risk Profile in effect for each platform: the one chosen, the level and the source that chose it (--profile reads that profile's choices from the store; every run also reads the organization's choice for each platform, .blowhorn.yaml, BLOWHORN_RISK_PROFILE, your account's choice and the built-in standard) and what the preset sets. When a platform's choice and a profile's own choice differ, the more careful one applies. A new profile or computer still runs cautious until it is warm, whatever is chosen.
+
+## Config
+
+- [POST /cli/config/get](https://blowhorn.ai/docs/reference/api/config/#post-cli-config-get): Print one option's effective value and which layer supplied it (a flag, the environment, the file or the built-in). With --json, the same row 'config show --json' carries for the option.
+- [POST /cli/config/path](https://blowhorn.ai/docs/reference/api/config/#post-cli-config-path): Print the effective global config file path.
+- [POST /cli/config/set](https://blowhorn.ai/docs/reference/api/config/#post-cli-config-set): Set a dotted key in the global config file, keeping the file's comments, key order and unknown keys as written. A key the engine reads is stored in its own type (defaults.headless becomes a boolean, defaults.exclude a list even for one name, an empty value clears the key); for any other key, true/false become booleans and comma-delimited values become lists. A value that starts with a dash is read as an option unless you end the options first: write "blowhorn config set <key> -- <value>", which is also how a refused value gets the sentence saying what a valid one is.
+- [POST /cli/config/show](https://blowhorn.ai/docs/reference/api/config/#post-cli-config-show): Display the current global config file contents. With --json, report every option .blowhorn.yaml honours instead: the value stored in the file, the environment override in force, the effective value and which of them supplied it, plus any keys under defaults the engine does not read.
+
+## Github
+
+- [POST /cli/github/squatters](https://blowhorn.ai/docs/reference/api/github/#post-cli-github-squatters): Sweep a repository's assigned-but-stalled issues through GitHub's GraphQL API.
+
+## Chrome
+
+- [POST /cli/chrome/active-tab](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-active-tab): Ask the Chrome extension for the front tab's address and title, through the bridge, and print it. The popover's New order asks here first: it retries briefly and never uses Apple Events, so macOS never prompts for Chrome. If the live read has no tab, a reachable extension may return its last remembered normal-window HTTP(S) tab with stale and age fields. This command navigates nowhere, probes no tab's page, and contacts no platform: it reads only the front tab's own address and title, from the Chrome profile whose bridge answers first. No reachable extension or no live or remembered tab answers with no tab, and --json carries connected and a detail saying why. That read writes nothing but the bridge lock, the same lock `chrome extension-status` writes. --json emits the answer as one object, for a script or the desktop app.
+- [POST /cli/chrome/attach-chrome](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-attach-chrome): Start or report a dedicated Chrome that is open to remote debugging with no Allow dialog, so '--chrome-launch cdp' can attach to a real Chrome unattended. Chrome 136 and later ignore '--remote-debugging-port' on the default data directory, which is why this is a second Chrome on a tree of its own (~/.blowhorn/attach-chrome, on a port Chrome picks and records, bound to 127.0.0.1) and never your daily one. That port has no password and asks for no Allow, and loopback is shared by every macOS user on this Mac, so any other user signed in here can control that Chrome, its cookies and signed-in sessions included. That is why it is off by default: 'start' and 'install-agent' refuse without --allow-other-users. Sign it in only to the accounts Blowhorn posts from.
+- [POST /cli/chrome/confirm](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-confirm): Apply the confirm screen's confirmed choices: turn Chrome profiles into Blowhorn profiles, attach the discovered platform accounts, and map each Chrome profile -- the one write onboarding makes, and the person's confirm is the consent it records. The choices arrive as one JSON document on stdin (--payload-stdin), so a GitHub token or a Bluesky app password in it reaches neither argv nor the daily log:
+- [POST /cli/chrome/create-profile](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-create-profile): Give Blowhorn a Google Chrome profile of its own, for a Chrome that has only its main profile. Asks Chrome to open a new window in a Blowhorn profile directory. With no --profile-directory it opens the first unused one in Local State: 'Blowhorn', else 'Blowhorn 2', 'Blowhorn 3', and so on, so adding another identity never touches a profile of yours. Chrome creates that profile the first time and opens it again every time after, so running this twice makes no second one. Chrome gives the new profile a default name such as 'Person 1', which Blowhorn shows as Blowhorn's profile. After the window opens, Local State is read back until a short bounded wait runs out, so the answer says whether Chrome listed the profile (`confirmed`): a missing directory after the wait is a named failure, not a silent spinner. With --sign-in, the window opens on that platform's sign-in page instead of a new tab, so the setup wizard can guide the single sign-in in that window, one platform at a time, without a mapping. Sign in there to LinkedIn, X and the other sites Blowhorn should use, then 'blowhorn chrome discover' finds the profile and its accounts. Reads Local State only, before the open and after it to confirm; writes nothing, maps nothing, and drives nothing in the window. If no Chrome is running, Chrome starts to open the window and is left running. Your own profiles, windows and tabs are left as they are.
+- [POST /cli/chrome/discover](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-discover): Report, for every Chrome profile, the platform accounts discovery can see there -- the read behind onboarding's confirm screen. For each profile: its directory, display name and signed-in Google account (from 'Local State', as 'chrome profiles' reads them), the Blowhorn profile it is mapped to, the platform rows discovery found, a proposed Blowhorn profile slug, whether that slug is free, and how the Google email resolves against the organization's Blowhorn users.
+- [POST /cli/chrome/extension-enable](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-extension-enable): Open the Blowhorn extension's Chrome Web Store page in each Chrome profile you name, so you can turn the extension on there with one click. When 'extension-install --all-profiles --external' has written Chrome's external-extensions file, Chrome adds the extension to each profile turned off, and the store page shows Enable now; a profile Chrome has not reopened since then shows Add to Chrome. Name a profile with --chrome-profile, the directory 'blowhorn chrome profiles' prints; repeat it for more than one. Reads Local State to check each directory; writes nothing. If no Chrome is running, Chrome starts to open the page and is left running; Blowhorn drives nothing in it. 'blowhorn chrome extension-status' then says whether each profile has it on (profile_states in --json).
+- [POST /cli/chrome/extension-install](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-extension-install): Write the native-messaging host manifest Chrome launches for the Blowhorn Chrome extension, and print where the unpacked extension lives so you can load it. The manifest is com.blowhorn.chrome_extension.json under Chrome's NativeMessagingHosts directory (~/Library/Application Support/Google/Chrome/NativeMessagingHosts on macOS, ~/.config/google-chrome/NativeMessagingHosts on Linux), named com.blowhorn.chrome_extension, type stdio, path an executable launcher chrome_extension-host in Blowhorn's directory (~/Library/Application Support/Blowhorn on macOS, ~/.local/share/blowhorn on Linux) that execs the Rust native host, blowhorn-host, and allowed_origins naming the extension id from the key in extension/manifest.json, the Chrome Web Store id and the older unpacked id. If you already installed the host, run this command again and reload the extension once. A missing key or an unreadable extension manifest is one sentence and nothing is written; --dry-run prints both paths and the manifest and writes nothing. This command does not launch Chrome and does not load the extension.
+- [POST /cli/chrome/extension-mode](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-extension-mode): Show or set how runs drive the Blowhorn Chrome extension. background is the default. Both modes open Blowhorn's tab inactive beside the tab you are on (or in its own window with --window own-window, or split beside it with --window split-view on Chrome 155 or later), in a Blowhorn group that is collapsed by default, and take a screenshot through the debugger without selecting the tab. Nothing brings the tab forward. classic keeps focus emulation on only while an action holds the debugger and sends input through the page. background turns focus emulation on from the first page and sends trusted input. With no MODE it reports the mode a run started now would use and where it comes from: your Blowhorn account setting, or the background default. A job whose driver mode is extension-classic or extension-background outranks the account setting for that job. Setting MODE writes extensionMode to your account's Blowhorn preferences in your Blowhorn account (sign in first with 'blowhorn auth login'); default clears it. --group collapsed or open writes chromeGroup the same way: how the Blowhorn tab group sits beside your tabs between steps. Collapsed is the default. --window side-tab, own-window or split-view writes chromeWindow the same way: where Blowhorn works. side-tab is an inactive tab beside your tabs, the default. own-window is one window of its own, mostly behind yours with an edge showing, opened without focus and closed when a run ends; on a Mac keep that edge showing, since a window fully covered, minimized, hidden or on another desktop reads like a background tab. split-view is a tab split beside yours on Chrome 155 or later, falling back to own-window on an older Chrome; the split tab stays visible, so the page reads a real outer size and a real screen position. Whichever you choose, a run's end closes Blowhorn's tab and its tab group, or waits until you leave the tab if you are looking at it. --json emits the report as one object, for a script or the desktop app.
+- [POST /cli/chrome/extension-status](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-extension-status): Report whether the Blowhorn Chrome extension is installed and connected: the unpacked extension directory, the native-host manifest (missing, current, or stale against this checkout's extension/manifest.json), the launcher, and whether the Chrome extension answers hello on its socket. An answered hello proves the extension is loaded in the real Chrome and talking; this command navigates nowhere, probes no tab, and contacts no platform. A manifest whose launcher is gone is not installed. The report also says which install route is on disk: policy (ExtensionInstallForcelist, every Chrome profile, Managed by your organization), external (Chrome offers the install in each profile), or none. That read writes nothing. Which Chrome profile accepted that install is not something this command can see. It does name each Chrome profile whose Secure Preferences or Preferences record a Chrome Web Store install of the extension, with its version, and tells a store install too old for this Blowhorn to update in chrome://extensions, never to load it unpacked. The one thing written is a lock beside each Chrome profile's own socket, in Blowhorn's directory (~/Library/Application Support/Blowhorn on macOS, ~/.local/share/blowhorn on Linux), which every Blowhorn client holds while it talks to that profile's Chrome extension: while a run holds one profile's lock, that profile's hello is not written, is reported not checked, and --json carries bridge_busy: true with a detail saying a run may be holding the bridge; another profile's run never waits on it. --json emits the report as one object, for a script or the desktop app.
+- [POST /cli/chrome/map](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-map): Map a Blowhorn profile to one of this machine's Chrome profiles, by the Chrome profile's directory name as 'blowhorn chrome profiles' prints it ('Default', 'Profile 12'). The command checks that the Blowhorn profile is in the store, that Chrome has that directory (Chrome silently creates a new, empty profile for a directory it does not know, so a typo is refused rather than recorded), and that the directory is not already mapped to another Blowhorn profile on this machine; then it records the display name and signed-in account Chrome shows for the directory and prints what it recorded. A Blowhorn profile may have several Chrome profiles mapped on one machine (Work and Personal, say), so mapping another directory adds it; mapping a directory the profile already has refreshes the recorded identity, which is how a drifted name or account is confirmed. A Chrome profile belongs to one Blowhorn profile per machine. --replace removes the profile's other mappings on this machine in the same write.
+- [POST /cli/chrome/open](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-open): Open Google Chrome itself, so a Chrome that has never been opened can write its local state. The launch is the same handoff as 'open-profile' and 'create-profile', on Chrome's main profile and with no page, so Chrome's own startup pages are left alone. Writes nothing, maps nothing, and drives nothing in the window. If no Chrome is running, Chrome starts and is left running. Your own profiles, windows and tabs are left as they are.
+- [POST /cli/chrome/open-profile](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-open-profile): Open a window in the Chrome profile a Blowhorn profile is mapped to on this machine, so you can look at it or sign in to a platform there yourself. The mapping decides which Chrome profile opens, by the same rule a run uses: with --sign-in, the mapping chosen for that platform; without it, the profile's only mapping or its default one. A profile with no mapping here, a mapping Chrome no longer has, or a name or account that drifted since the mapping was made is refused by name and nothing opens -- a mapping is identity, never a guess at another profile. With --sign-in <platform> the window opens on that platform's sign-in page; without it, on a new tab. Blowhorn asks Chrome to open the window and steps back: it drives nothing in it, attaches nothing to it, and never restarts or closes Chrome -- a Chrome already running just gains the window. If no Chrome is running, Chrome starts to open the window and is left running. Writes nothing. After you sign in there, 'blowhorn chrome discover' sees the sign-in and records it as the profile's account.
+- [POST /cli/chrome/profiles](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-profiles): List every profile Chrome knows: its directory name (the identity a mapping uses), its display name, the signed-in Google account (blank when nobody is signed in), a marker on the profile Chrome used last, and the Blowhorn profile it is mapped to on this machine with whether that mapping's recorded name and account still match ('ok' or 'drift'). The profile list is read from 'Local State' in the Chrome data directory, beside 'DevToolsActivePort', and from no other file; the mapping is read from the store once; no browser opens.
+- [POST /cli/chrome/remember](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-remember): Remember the confirm screen's choices as they stand, before Confirm: write one Chrome profile's on/off choices into the local not-in-use record (.blowhorn.chrome-not-in-use.json beside the config file), so a choice made before Confirm survives an app restart and the next survey starts from it. The choices arrive as one JSON document on stdin (--payload-stdin):
+- [POST /cli/chrome/spaces-setup](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-spaces-setup): Set up Blowhorn's desktop on this Mac: a macOS desktop (Space) for Blowhorn's Chrome window, so runs stop landing on your own desktop. It reuses a second desktop or display that already exists first. Otherwise, with --create ask (the default) and Accessibility granted to Blowhorn's helper, it makes one desktop by pressing Mission Control's add button for you; without that grant, or with --create guided, it opens Mission Control and waits up to 60 s for you to click + once. --create never makes no desktop and never asks for Accessibility. When nothing works, runs work beside your tabs and setup says why. Setup runs only when you ask for it, never during a run. --display names the display to use; --no-reuse skips the existing desktop and goes straight to making one. --json emits the outcome and the status document the desktop app stores on this computer. macOS only.
+- [POST /cli/chrome/status](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-status): Report whether Google Chrome is installed, whether it is running, whether its remote-debugging switch is on (chrome://inspect/#remote-debugging), the debugging port it recorded, how many profiles it has, and the launch mode a run would use right now: the configured setting (--chrome-launch, BLOWHORN_CHROME_LAUNCH, defaults.chrome.launch_mode, then the extension default), whether 'auto' would attach to this Chrome or launch Blowhorn's own, and why. When something is off, the last line says what to do next: where to turn the switch on, or that Chrome needs opening. Read-only: two files under the Chrome data directory and one process listing; no browser opens and nothing connects to Chrome.
+- [POST /cli/chrome/suggest](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-suggest): Print a proposed mapping from every Blowhorn profile in the store to a Chrome profile on this machine, matched by display name (a Chrome profile named 'Company' proposes for the Blowhorn profile company), and apply nothing. Each row says why: 'name match', 'none' when no Chrome profile matches, 'ambiguous' when two match, 'already mapped' for a profile that has a mapping, and the holder's name when the matching directory is mapped to someone else. Apply a row you agree with by running the 'blowhorn chrome map' line it prints.
+- [POST /cli/chrome/unmap](https://blowhorn.ai/docs/reference/api/chrome/#post-cli-chrome-unmap): Remove one of a Blowhorn profile's Chrome profile mappings on this machine. Name the Chrome profile directory when the profile has more than one mapped here; with one, it may be left out. Chrome is not read and nothing under its directory is touched: only the row in this machine's mapping file goes, so a mapping can be removed when 'Local State' is missing or unreadable. A profile with no mapping on this machine, or several and no directory named, is a one-sentence refusal and exit 1; with --dry-run the command says what would be removed and removes nothing.
+
+## Auth
+
+- [POST /cli/auth/anonymous-usage-stats](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-anonymous-usage-stats): Show or set whether your account shares anonymous usage data for product improvement.
+- [POST /cli/auth/login](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-login): Sign in to Blowhorn at https://cloud.blowhorn.ai in your browser.
+- [POST /cli/auth/logout](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-logout): Sign out of Blowhorn and clear the local entitlement attestation cache.
+- [POST /cli/auth/share-activity-publicly](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-share-activity-publicly): Show or set whether your completed runs can appear in the public activity feed.
+- [POST /cli/auth/sign-up](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-sign-up): Create a Blowhorn account from the command line, with no browser.
+- [POST /cli/auth/status](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-status): Show whether Blowhorn credentials and an entitlement attestation are present.
+- [POST /cli/auth/switch-organization](https://blowhorn.ai/docs/reference/api/auth/#post-cli-auth-switch-organization): Switch the signed-in account to another of its organizations.
+
+## Slack
+
+- [POST /cli/slack/delete](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-delete): Delete a Slack message this profile sent with 'blowhorn slack send' (chat.delete). Only your own messages, by the store's send ledger (not_sent_by_profile otherwise, before any Slack call), even when the session is a workspace admin's. A dry run unless --confirm. Exit codes as 'slack send'.
+- [POST /cli/slack/edit](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-edit): Replace the text of a Slack message this profile sent with 'blowhorn slack send' (chat.update). Only your own messages: the store's send ledger must show this profile sent that ts, or the result is not_sent_by_profile before any Slack call. A dry run unless --confirm. --target is the message link (its own ts, never the ?thread_ts= parent) or a bare ts with --channel and --workspace; the text comes from --message, --file or stdin ('-') and is sent untouched. Several profiles (--profile a,b) run one after another. Exit codes as 'slack send'.
+- [POST /cli/slack/profiles](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-profiles): List every profile's captured Slack workspaces (or only the --profile names given), the credentials each holds (session, user-token, bot-token) and which one --slack-auth would use. Reads the store and makes no Slack call. No secret is printed.
+- [POST /cli/slack/react](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-react): Add an emoji reaction to any Slack message as the profile (reactions.add), or take yours back with --remove (reactions.remove). A dry run unless --confirm. A reaction already there (or already gone) is success with changed: false. --emoji takes white_check_mark or :white_check_mark:. Several profiles (--profile a,b) each react, one after another. Exit codes as 'slack send'.
+- [POST /cli/slack/send](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-send): Send one message to Slack as one profile, or as each of several (--profile a,b: one after another, each with its own idempotency key, ledger entry and result; one profile's failure never stops the next, and exit is 0 only when every profile succeeded), exactly once. A dry run unless --confirm: the dry run resolves the credential, the target and the idempotency key and says what would happen. --target takes a message link (a thread reply: the ?thread_ts= parent when the link is a reply's), a channel link (a top-level post), or #channel, @user or a channel id with --workspace. The text comes from --message, --file <path>, or stdin with --message - or --file -, and is sent untouched (Slack mrkdwn included). Every send carries a client_msg_id and is claimed in the store's send ledger under its idempotency key (--idempotency-key, else derived from profile, workspace, channel, thread and text) before it goes out: a key already sent replays its ts and link without sending again, and a send whose answer was never recorded is 'outcome unknown' and is never resent automatically. The result names the credential that ran (--slack-auth), whether that was a fallback, warns when a token may show a Slack app's attribution, and reports bot_id, app_id, bot_profile or subtype on Slack's answer. Exit codes: 0 sent, replayed or previewed; 1 refused (credential or Slack); 2 usage or key conflict; 3 store unavailable or a contended key; 4 outcome unknown; 5 rate-limited (Retry-After kept).
+- [POST /cli/slack/whoami](https://blowhorn.ai/docs/reference/api/slack/#post-cli-slack-whoami): Ask Slack (auth.test) who a profile's Slack credential is in one workspace: user, user id and team, with the credential --slack-auth allowed and whether that was a fallback. Sends no message. --workspace may be left out when the profile has captured exactly one workspace.
+
+## Storage
+
+- [POST /cli/storage/connect](https://blowhorn.ai/docs/reference/api/storage/#post-cli-storage-connect): Connect a Google Drive account: open your Blowhorn account's Google Drive page in your
+- [POST /cli/storage/disconnect](https://blowhorn.ai/docs/reference/api/storage/#post-cli-storage-disconnect): Disconnect one of your Google Drive connections, named by its id: your Blowhorn account
+- [POST /cli/storage/list](https://blowhorn.ai/docs/reference/api/storage/#post-cli-storage-list): List your Google Drive connections in your Blowhorn account, by email.
+- [POST /cli/storage/rename](https://blowhorn.ai/docs/reference/api/storage/#post-cli-storage-rename): Rename one of your Google Drive connections, named by its id (as storage list prints
+
+## Service
+
+- [POST /cli/service/adopt](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-adopt): Retire what stands in one owner's way so one owner holds the label: with --by app, the file-installed service.
+- [POST /cli/service/cancel](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-cancel): Ask the running background service to stop its pass at the next safe point; the activity in progress returns to the queue.
+- [POST /cli/service/install](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-install): Install the background service as a per-user LaunchAgent on a machine without the desktop app.
+- [POST /cli/service/restart](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-restart): Restart the background service between passes, so it picks up a changed checkout.
+- [POST /cli/service/run](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-run): Run the background service in this terminal: a pass whenever a routine falls due, re-scanning at least every minute, until stopped. This is what launchd runs.
+- [POST /cli/service/start](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-start): Start the installed background service, or ask a running one for a pass now.
+- [POST /cli/service/status](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-status): Show the background service: who registered it, whether it runs, its last pass.
+- [POST /cli/service/stop](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-stop): Stop the background service, waiting for the pass in flight to finish; the installed definition stays.
+- [POST /cli/service/test](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-test): Validate the schedule and preview a pass, the way the service would run it.
+- [POST /cli/service/uninstall](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-uninstall): Stop and remove the per-user background service this CLI installed.
+- [POST /cli/service/update](https://blowhorn.ai/docs/reference/api/service/#post-cli-service-update): Bring the installed service definition up to date with this checkout's template.
+
+## Desktop
+
+- [POST /cli/desktop/activity-kinds](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-activity-kinds): List the activity kinds (command and platform) this organization has ever run, from the run ledger in the store: one read of the organization's run records, reduced to the distinct pairs, so the desktop app can tell what has been tried on any computer, not just this one. An organization with no recorded runs -- or a store that cannot be reached -- answers an empty list, not an error, so the desktop falls back to this computer's own ledger unchanged.
+- [POST /cli/desktop/build](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-build): Package the Electron desktop app as an ad-hoc-signed universal macOS build.
+- [POST /cli/desktop/install](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-install): Install the Electron desktop app dependencies with pnpm (pnpm install --frozen-lockfile).
+- [POST /cli/desktop/start](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-start): Launch the Electron desktop app through pnpm dev; refuse when one is already running.
+- [POST /cli/desktop/status](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-status): Show whether desktop dependencies and packaged output are present. Read-only: it names the package manager an install would start from (a matching pnpm, else corepack unprobed, else npm exec) and runs no corepack download; 'desktop install' is what checks corepack can run the pinned pnpm.
+- [POST /cli/desktop/update-channel](https://blowhorn.ai/docs/reference/api/desktop/#post-cli-desktop-update-channel): Show or set the desktop app's release channel: 'stable' (the default) or 'edge' (also offered prereleases). It reads and writes the same preferences.json the desktop app's updater reads, changing only the updateChannel field and keeping every other one; a missing file is created holding just that field. BLOWHORN_USER_DATA_DIR names another data folder, as it does for the app.
+
+## Store
+
+- [POST /cli/store](https://blowhorn.ai/docs/reference/api/store/#post-cli-store): Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. --replay-spool also drains the results already waiting in the local write-back spool; apart from it, nothing here writes anything.
+
+## Analytics
+
+- [POST /cli/analytics](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics): Export analytics data for the selected profile into your account's analytics folder, data/accounts/<user id>/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor --lookback; X and Bluesky append a follower/following trend row to the profile's CSV history.
+- [POST /cli/analytics/activities](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-activities): Print several activities' results at once, from one set of store reads: the same result 'analytics activity' prints for each (delivery, reception where it is collected, and the derived follower change, per profile and platform), in the order given. An activity number the queue does not have is listed as not found rather than failing the rest. A computer with no store prints a short explanation and exits 3.
+- [POST /cli/analytics/activity](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-activity): Print one activity's result, read from the store: for each profile and platform it is addressed to, whether it went out (when, the live link, which computer and browser profile ran it, and on a failure the error and the fix), how it was received where reception is collected (LinkedIn page activities, from the page content exports, with the date the figures were read and a comparison with the page's typical activity), and the follower change around it, labelled derived. Anything not collected says so, with a reason, never as a zero. A computer with no store prints a short explanation and exits 3.
+- [POST /cli/analytics/history](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-history): Print the follower history the collectors have already recorded, as one dated series read from the store: every LinkedIn page and every profile's X trend, whichever machine collected them. Tolerates the N/A cells the collectors write, and derives the 30-day net, growth rate and (LinkedIn pages only) unfollowed figures, each labelled derived in the output; X profiles carry a net change and no unfollowed count, because X measures only the total. A store that cannot be reached exits 3.
+- [POST /cli/analytics/import-exports](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-import-exports): Read the LinkedIn page content exports already on disk and record each activity's reception figures in the store: impressions, views, clicks, click-through rate, likes, comments, reposts, follows and engagement rate from each export's All posts sheet, dated by the export. Each activity is matched to its activity by its link; activities made outside Blowhorn are kept and marked unmatched. Prints activities read, matched and stored per file. Safe to run again: a reading lands once per activity and export date. --dry-run reads and matches without writing.
+- [POST /cli/analytics/operations](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-operations): Aggregate the run ledger, read from the store, into operations per profile, per platform, per command, per day or per host: how many runs each action made, what they confirmed, skipped and failed, and which profiles and platforms were active. Reads the ledger only - a dry run is counted apart and never as an operation, and records exist from the first run after this command shipped, so a window older than that reports zero rather than guessing. Per host is the per-machine history now that several machines share one store. A store that cannot be reached exits 3.
+- [POST /cli/analytics/pages](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-analytics-pages): List, add, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and 'seed' writes those pages into the store once so the organization can edit its own list from there. --dry-run shows an add, remove or seed without writing. A store that cannot be reached exits 3.
+- [POST /cli/report](https://blowhorn.ai/docs/reference/api/analytics/#post-cli-report): Write analytics_report.html into your account's analytics folder, data/accounts/<user id>/analytics/ (data/machine/analytics/ when signed out). LinkedIn page figures come from the store. When the store has none, the report says so and still writes the X history and the rest. Run 'blowhorn analytics' first if you want fresh numbers.
+
+## Diagnostics
+
+- [POST /cli/diagnostics/bundle](https://blowhorn.ai/docs/reference/api/diagnostics/#post-cli-diagnostics-bundle): Collect a private, redacted support package locally. Nothing is uploaded. Read only the log root you name (or one scoped folder in it), never other accounts or browser profiles.
+- [POST /cli/diagnostics/bundle-preview](https://blowhorn.ai/docs/reference/api/diagnostics/#post-cli-diagnostics-bundle-preview): Show every JSON file in a local support archive and its approval checksum. No upload. Inspect this exact preview before approving a transfer.
+- [POST /cli/diagnostics/case-prepare](https://blowhorn.ai/docs/reference/api/diagnostics/#post-cli-diagnostics-case-prepare): Prepare one feedback point and bind it to the exact reviewed package checksum. Writes private retry state; sends nothing.
+- [POST /cli/diagnostics/case-send](https://blowhorn.ai/docs/reference/api/diagnostics/#post-cli-diagnostics-case-send): Upload the approved support package and feedback to Cloud. Requires both preview checksums; preserves private state for safe retry.
+
+## Platforms
+
+- [POST /cli/platforms/capabilities](https://blowhorn.ai/docs/reference/api/platforms/#post-cli-platforms-capabilities): Show what each platform allows: text limits and counting, media, tagging, actions and published rates, with the provenance of every fact and the tier overrides a profile's account unlocks. A fact with no value is not on record and is never enforced. --platform reads one platform; --stale keeps only the platforms with a fact past its review date.
+
+## Meta
+
+- [POST /cli/classify-url](https://blowhorn.ai/docs/reference/api/meta/#post-cli-classify-url): Say what a link is, by the platform rules the engine keeps: 'post' when it names an existing post or comment on a supported platform, with the verbs that platform takes ('respond', 'amplify'); 'page' for any other web link, with the platform whose site it is on; 'none' for anything that is not a web link. The desktop app's drop reads this to choose its sheet. It reads the link text only: it opens no browser, signs in to nothing and writes nothing.
+- [POST /cli/setup](https://blowhorn.ai/docs/reference/api/meta/#post-cli-setup): Set up Blowhorn on this computer, safely and repeatably. Each step checks first and changes only what is missing or stale, so running it again is safe; every line says ok (already in place), changed (written by this run), planned, declined, todo (needs you) or failed. It checks that blowhorn is on PATH, lists your Chrome profiles from Chrome's Local State file, writes the Chrome extension's native-messaging host when it is missing or stale, adds the marked PATH block to your shell startup files (~/.zshrc, ~/.bashrc, ~/.config/fish/config.fish) when it is missing, so new terminals find blowhorn in ~/.local/bin, and checks your Blowhorn sign-in. Before it writes the native host it says, in plain language, which Chrome profiles the file reaches and asks; the PATH block is asked about the same way; --yes answers yes for a script, and --dry-run writes nothing. With --json, or with no terminal to ask in, nobody is asked: it writes nothing and reports planned. It never starts, opens or attaches to Chrome and installs no extension. It ends with what is left for you: sign in, install the extension from the Chrome Web Store, check it answers, and get the app from blowhorn.ai/download. --json prints the same as one object.
+- [POST /cli/uninstall](https://blowhorn.ai/docs/reference/api/meta/#post-cli-uninstall): Remove Blowhorn from this machine: the background service (the ai.blowhorn.service LaunchAgent, booted out and its file removed), the Chrome native host (the com.blowhorn.chrome_extension manifest, its launcher under ~/Library/Application Support/Blowhorn, and the every-profile install entries 'chrome extension-install --all-profiles' wrote), the ~/.local/bin/blowhorn launcher tools/install.sh wrote (a launcher without the installer's marker is kept), the marked PATH block in ~/.zshrc, ~/.bashrc and ~/.config/fish/config.fish (only the block comes out; the rest of each file stays), /Applications/Blowhorn.app (the bundle first unregisters its own Login Items entries - open at login and the background service - through its --unregister-login-items; a bundle too old to have it is reported not unregistered, naming System Settings > General > Login Items as the step left to you), and the checkout's venv/ (--venv-dir, else BLOWHORN_VENV_DIR, else <checkout>/venv, removed only when it holds pyvenv.cfg), node_modules/, desktop/node_modules/ and data/logs/. Every item is reported as removed, not present, not checked, kept, not unregistered or failed, in that order; a failed or not-unregistered item is reported and the run goes on, exiting 1 at the end. The sign-in on this machine (the Keychain item, the account record, and the guided setup progress) is removed on every uninstall. Local data is kept and named -- the store connection file an older version wrote (no longer read), the desktop app's state, Blowhorn's own Chrome trees and the checkout's data/cache/, data/accounts/ and data/machine/ (each account's runtime state) -- unless --purge is given, which removes them after you type 'purge' at the prompt (or pass --yes, which --json needs); your Blowhorn account is never touched. Nothing under a Chrome profile is read or written: nobody is signed out of Chrome, Google Chrome stays installed, and the extension stays on the Chrome Web Store. Refused by name, in a dry run too, while a scheduler tick, a service pass, an extension run, Blowhorn.app, a desktop app started from this checkout or, with --purge, a Chrome on ~/.blowhorn is running, and while a write-back spool this run removes (under the checkout's data/logs/, or the app's state under --purge) holds run records that have not reached the shared store (run 'blowhorn store --replay-spool' first, or pass --discard-unsynced-runs when the store will never be reachable again); a spool in any other log directory is left in place and named with its count. --dry-run lists every item and removes nothing. ./tools/uninstall.sh at the checkout root runs the same command from the built binary, with no venv, once the venv is gone. --from-trash is the run the app makes on itself after you drag it to the Trash, before the Trash is emptied: purge scope is forced, the bundle is looked for in ~/.Trash as well as /Applications and removing it takes it out of the Trash, and the Login Items entry of a bundle that is already gone is reported instead of failing the run. macOS only; Linux and any other platform are refused by name.
+- [POST /cli/upgrade](https://blowhorn.ai/docs/reference/api/meta/#post-cli-upgrade): Carry this Mac's local data from an earlier home into this one. It carries profiles, analytics history, every run-ledger line (duplicates included), the write-back spool, the pause and the settings you changed. The earlier home is left exactly as it was, nothing already in the new home is overwritten, and a file that differs is kept and named in the report. Browser session folders are never carried. The pause is carried first, so a paused Mac is paused in the new home even if a later part fails. Each completed carry is recorded in upgrades.json in the new home, so it runs once; a carry that fails is not recorded and the next run tries again, adding nothing twice. While a scheduled pass is still running from the earlier home the answer is busy and nothing is touched. The earlier home is found from --source, then from the engine record the app wrote before this launch, then from the previous checkout at ~/code/blowhorn. A folder that belongs to another macOS user is never carried, even when named with --source; the report says so and carries nothing. --dry-run -- including one that comes from your settings -- only plans: the answer is planned, nothing is written, and the upgrade is still due. The desktop app runs this itself at launch; you never need a terminal for it.
+
+
+
+--------------------------------------------------------------------------------
+title: "Explanation"
+url: https://blowhorn.ai/docs/explanation/index.md
+description: Understand why: context and trade-offs, no procedures.
+--------------------------------------------------------------------------------
+# Explanation
+
+> Understand why: context and trade-offs, no procedures.
+
+
+Explanations give the reasoning behind Blowhorn's behaviour: how a post travels from the queue to the platforms, where your data lives, who may post as whom, why Blowhorn uses your own browser, and how it paces itself. They also cover how it avoids repeat posts, how scheduling works, what runs when the app is closed, what the analytics numbers mean, and how an AI assistant stays inside your rules over MCP.
+
+Read these to build judgment. When you want to act, follow a [how-to guide](/docs/how-to/) instead.
+
+
+
+--------------------------------------------------------------------------------
+title: "Actions API reference"
+url: https://blowhorn.ai/docs/reference/api/actions/index.md
+description: The Actions operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Actions API reference
+
+> The Actions operations Blowhorn defines, with their request fields and responses.
+
+These are the Actions operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
+## Actions
+
 ### POST /cli/accept
 
 Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. An invitation LinkedIn flags with its "Take care when connecting" warning is dismissed and skipped, never accepted, and the run carries on; accepts and skips are reported separately, by name. Ignoring or declining an invitation is out of scope - this command only accepts.
@@ -7556,6 +7780,83 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   Cards whose pending age could not be parsed, kept and never withdrawn.
 - `withdrawn`: `integer`
   Withdrawals confirmed, the same count as `sent`.
+
+
+
+--------------------------------------------------------------------------------
+title: "Content item contract"
+url: https://blowhorn.ai/docs/reference/content-item-contract/index.md
+description: What a content item carries: row number, fingerprint, rules of engagement, and thread identity.
+--------------------------------------------------------------------------------
+# Content item contract
+
+
+> What a content item carries: row number, fingerprint, rules of engagement, and thread identity.
+
+
+A content item is what the owning service persists for one queued post, and what `blowhorn content list`, `content get`, and `content posts` read back. This page is the contract the generated code references: the TypeScript `ContentItem` type, the `ContentThread` schema, and the CLI reference all point here, so a change to the item's shape starts here.
+
+## Row number and fingerprint
+
+Each item carries a row number, unique across the live content items of the organization, assigned by the server on insert. Each item also carries a fingerprint: a hex digest the server computes over the item's canonical values (`data`, `profile`, `rowNumber` and, when set, `rulesOfEngagement` and `mediaAssetIds`), typed so null, empty string, zero, and false differ. An item without those fields hashes exactly as it did before they existed.
+
+Updates are conditional on the fingerprint the writer read: `content save --activity N --expected-fingerprint <fingerprint>` is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.
+
+## Rules of engagement
+
+An item may carry its own rules of engagement, which can only tighten.
+
+## Media assets
+
+An item may name uploaded files in `mediaAssetIds`: at most 20 distinct ids of `ready` media assets of the organization, in posting order. Ids only, never addresses. The server checks each id when the item is written; the app checks each again when it posts the item, because an asset can expire or be deleted in between. How the app attaches them, and why a row can fail on them, is in [Media assets on a post](/docs/reference/content-queue/#media-assets-on-a-post).
+
+The app's own writes (`content save`, and the post run's write-back of `Date Promoted`) never send `mediaAssetIds`, so they keep the stored list.
+
+## Threads
+
+A thread is one chain of content items under one root: the root, then its replies in order. Threads do not nest, and deleting an item leaves the references to it in place. A reply names its parent by item id, which no column holds: the thread identity sits beside the item's values, not in them.
+
+- The root carries no thread fields at all. It is the `threadId` its replies name, and it counts as position 0.
+- A reply names the root item as `threadId`, the item it answers directly as `replyToId`, and its position from 1 as `threadIndex`.
+- The three fields are set on insert only. They are not part of the fingerprint.
+
+Writing a chain:
+
+- Your Blowhorn account no longer takes the thread links on a write: `threadId`, `replyToId` and `threadIndex` are no longer part of the content item payload, and a write that carries them is refused. A `blowhorn content save` that names a chain is refused before anything is sent, with a sentence naming the dropped fields and the flags to leave off. The rules below are what the flags are still checked against first.
+- `content save` accepts a thread identity on create only (`blowhorn content save --thread-id <root id> --reply-to-id <parent id> --thread-index <n>`). `threadIndex` is required exactly when `threadId` is given and is at least 1; `replyToId` requires `threadId`.
+- A field named in both spellings (`threadId` and `thread_id`, and the same for the other two) with different values is refused too, so a caller typo cannot silently win; the same value in both spellings is accepted.
+- An update carrying thread fields is refused unless they equal what is already stored.
+- A chain is written root first: saving the root returns the id its replies name as `threadId`.
+
+Reading a chain:
+
+- `content list`, `content get`, and `content posts` JSON carry a `thread` key beside `values` (`item_id`, `thread_id`, `reply_to_id`, `thread_index`; the last three are null on an item that carries no thread). The key is always there: an item stored without thread fields reads as a standalone item, `item_id` empty and the other three null. A job names no post, so `schedule list` is unchanged.
+- When the desktop reads items back, it checks only `id`, `profile`, `rowNumber`, `fingerprint`, `data`, `approved` and `mediaAssetIds`, and allows every other field.
+- The desktop Activity screen groups each thread under its root: an indented chain with a `thread · N` line, expand and collapse, and the whole chain in the open post's editor. A standalone item with no id keys its group by activity number, so empty ids never collapse rows into one group.
+
+## The Cloud gate
+
+Cloud does not serve the thread fields yet. Until it lands, no live insert carries them: the caller that writes a chain is the desktop radio net Deploy, which stays disabled until then. The fake store round-trips the fields, so the write and read paths are exercised hermetically, and the test fake refuses a thread-field change on update with a 409, as production refuses it.
+
+Two rules stand whatever Cloud serves:
+
+- A thread part's link is recorded only once read back. The parent relation never stands in for a link.
+- Hacker News never joins a coordinated thread. X and Bluesky split one activity's text at post time, so a split thread's parts are not separate content items and carry no thread fields.
+
+
+
+--------------------------------------------------------------------------------
+title: "Profile API reference"
+url: https://blowhorn.ai/docs/reference/api/profile/index.md
+description: The Profile operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Profile API reference
+
+> The Profile operations Blowhorn defines, with their request fields and responses.
+
+These are the Profile operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Profile
 
@@ -9244,6 +9545,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 **Variant:** ProfileVerifyResponse
 
 
+
+
+--------------------------------------------------------------------------------
+title: "Org API reference"
+url: https://blowhorn.ai/docs/reference/api/org/index.md
+description: The Org operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Org API reference
+
+> The Org operations Blowhorn defines, with their request fields and responses.
+
+These are the Org operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Org
 
 ### POST /cli/org/members
@@ -9348,6 +9664,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   The member's user id, the `userId` a profile document takes.
 - `members[].name`: `string` (required)
 - `ok`: `any` (required)
+
+
+
+--------------------------------------------------------------------------------
+title: "Content API reference"
+url: https://blowhorn.ai/docs/reference/api/content/index.md
+description: The Content operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Content API reference
+
+> The Content operations Blowhorn defines, with their request fields and responses.
+
+These are the Content operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Content
 
@@ -10741,6 +11072,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 **Variant:** ContentSaveResponse
 
 
+
+
+--------------------------------------------------------------------------------
+title: "Approvals API reference"
+url: https://blowhorn.ai/docs/reference/api/approvals/index.md
+description: The Approvals operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Approvals API reference
+
+> The Approvals operations Blowhorn defines, with their request fields and responses.
+
+These are the Approvals operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Approvals
 
 ### POST /cli/approvals/approve
@@ -11246,6 +11592,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `ok`: `any` (required)
 - `warnings`: `array of string` (required)
 
+
+
+--------------------------------------------------------------------------------
+title: "Findings API reference"
+url: https://blowhorn.ai/docs/reference/api/findings/index.md
+description: The Findings operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Findings API reference
+
+> The Findings operations Blowhorn defines, with their request fields and responses.
+
+These are the Findings operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Findings
 
 ### POST /cli/findings/list
@@ -11536,6 +11897,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   A sentence for each watch that could not be read.
 - `watches`: `array of string` (required)
   The watches the finding was marked in.
+
+
+
+--------------------------------------------------------------------------------
+title: "Schedule API reference"
+url: https://blowhorn.ai/docs/reference/api/schedule/index.md
+description: The Schedule operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Schedule API reference
+
+> The Schedule operations Blowhorn defines, with their request fields and responses.
+
+These are the Schedule operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Schedule
 
@@ -14139,6 +14515,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 **Variant:** StopResponse
 
 
+
+
+--------------------------------------------------------------------------------
+title: "Risk API reference"
+url: https://blowhorn.ai/docs/reference/api/risk/index.md
+description: The Risk operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Risk API reference
+
+> The Risk operations Blowhorn defines, with their request fields and responses.
+
+These are the Risk operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Risk
 
 ### POST /cli/risk/grid
@@ -14648,6 +15039,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `platforms[].warmup_days`: `integer` (required)
 - `profile`: `string | null` (required)
   The Blowhorn profile asked about, null for the machine-wide answer.
+
+
+
+--------------------------------------------------------------------------------
+title: "Config API reference"
+url: https://blowhorn.ai/docs/reference/api/config/index.md
+description: The Config operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Config API reference
+
+> The Config operations Blowhorn defines, with their request fields and responses.
+
+These are the Config operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Config
 
@@ -15337,6 +15743,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `version`: `integer | null` (required)
   The document's `version`, or null when it has none (or does not exist).
 
+
+
+--------------------------------------------------------------------------------
+title: "Github API reference"
+url: https://blowhorn.ai/docs/reference/api/github/index.md
+description: The Github operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Github API reference
+
+> The Github operations Blowhorn defines, with their request fields and responses.
+
+These are the Github operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Github
 
 ### POST /cli/github/squatters
@@ -15414,6 +15835,21 @@ The command prints human-readable text; it has no --json contract.
 Human-readable stdout from a command that has no --json flag. Its wording is not a contract; parse nothing out of it.
 
 **Schema:** `CliTextOutput`
+
+
+
+--------------------------------------------------------------------------------
+title: "Chrome API reference"
+url: https://blowhorn.ai/docs/reference/api/chrome/index.md
+description: The Chrome operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Chrome API reference
+
+> The Chrome operations Blowhorn defines, with their request fields and responses.
+
+These are the Chrome operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Chrome
 
@@ -18476,6 +18912,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `removed.subject_id`: `string` (required)
 - `removed.updated_at`: `string | null` (required)
 
+
+
+--------------------------------------------------------------------------------
+title: "Auth API reference"
+url: https://blowhorn.ai/docs/reference/api/auth/index.md
+description: The Auth operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Auth API reference
+
+> The Auth operations Blowhorn defines, with their request fields and responses.
+
+These are the Auth operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Auth
 
 ### POST /cli/auth/anonymous-usage-stats
@@ -19546,6 +19997,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `token_configured`: `boolean` (required)
   Whether a Blowhorn token is configured. The token is never printed.
 
+
+
+--------------------------------------------------------------------------------
+title: "Slack API reference"
+url: https://blowhorn.ai/docs/reference/api/slack/index.md
+description: The Slack operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Slack API reference
+
+> The Slack operations Blowhorn defines, with their request fields and responses.
+
+These are the Slack operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Slack
 
 ### POST /cli/slack/delete
@@ -20487,6 +20953,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `warnings`: `array of string` (required)
 - `workspace`: `string | null` (required)
 
+
+
+--------------------------------------------------------------------------------
+title: "Storage API reference"
+url: https://blowhorn.ai/docs/reference/api/storage/index.md
+description: The Storage operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Storage API reference
+
+> The Storage operations Blowhorn defines, with their request fields and responses.
+
+These are the Storage operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Storage
 
 ### POST /cli/storage/connect
@@ -20975,6 +21456,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `dry_run`: `boolean` (required)
 - `ok`: `any` (required)
 - `renamed`: `boolean` (required)
+
+
+
+--------------------------------------------------------------------------------
+title: "Service API reference"
+url: https://blowhorn.ai/docs/reference/api/service/index.md
+description: The Service operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Service API reference
+
+> The Service operations Blowhorn defines, with their request fields and responses.
+
+These are the Service operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Service
 
@@ -22256,6 +22752,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `up_to_date`: `boolean`
 - `updated`: `boolean` (required)
 
+
+
+--------------------------------------------------------------------------------
+title: "Desktop API reference"
+url: https://blowhorn.ai/docs/reference/api/desktop/index.md
+description: The Desktop operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Desktop API reference
+
+> The Desktop operations Blowhorn defines, with their request fields and responses.
+
+These are the Desktop operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Desktop
 
 ### POST /cli/desktop/activity-kinds
@@ -22879,6 +23390,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   The channel now in effect. A missing, unreadable or unknown stored value reads as stable, as the app reads it.
   Allowed values: ["stable","edge"]
 
+
+
+--------------------------------------------------------------------------------
+title: "Store API reference"
+url: https://blowhorn.ai/docs/reference/api/store/index.md
+description: The Store operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Store API reference
+
+> The Store operations Blowhorn defines, with their request fields and responses.
+
+These are the Store operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Store
 
 ### POST /cli/store
@@ -23087,6 +23613,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `validation`: `null` (required)
   Reserved; always null today.
 - `warnings`: `array of string` (required)
+
+
+
+--------------------------------------------------------------------------------
+title: "Analytics API reference"
+url: https://blowhorn.ai/docs/reference/api/analytics/index.md
+description: The Analytics operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Analytics API reference
+
+> The Analytics operations Blowhorn defines, with their request fields and responses.
+
+These are the Analytics operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Analytics
 
@@ -24579,6 +25120,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `path`: `string` (required)
   Where the report is (or would be) written.
 
+
+
+--------------------------------------------------------------------------------
+title: "Diagnostics API reference"
+url: https://blowhorn.ai/docs/reference/api/diagnostics/index.md
+description: The Diagnostics operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Diagnostics API reference
+
+> The Diagnostics operations Blowhorn defines, with their request fields and responses.
+
+These are the Diagnostics operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Diagnostics
 
 ### POST /cli/diagnostics/bundle
@@ -24935,6 +25491,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
 - `state`: `string` (required)
   Allowed values: ["local-only","pending","issue-created","awaiting-package","submitted"]
 
+
+
+--------------------------------------------------------------------------------
+title: "Platforms API reference"
+url: https://blowhorn.ai/docs/reference/api/platforms/index.md
+description: The Platforms operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Platforms API reference
+
+> The Platforms operations Blowhorn defines, with their request fields and responses.
+
+These are the Platforms operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
+
 ## Platforms
 
 ### POST /cli/platforms/capabilities
@@ -25049,6 +25620,21 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   The date the fact was due to be re-read by.
 - `stale[].tier`: `string | null` (required)
   The tier the override belongs to, or null for a base fact.
+
+
+
+--------------------------------------------------------------------------------
+title: "Meta API reference"
+url: https://blowhorn.ai/docs/reference/api/meta/index.md
+description: The Meta operations Blowhorn defines, with their request fields and responses.
+--------------------------------------------------------------------------------
+# Meta API reference
+
+> The Meta operations Blowhorn defines, with their request fields and responses.
+
+These are the Meta operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns.
+
+> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.
 
 ## Meta
 
@@ -25591,84 +26177,6 @@ What the command prints to stdout with --json when it exits non-zero: a Problem,
   One line saying what happened, for a notification or a status row.
 - `target`: `string` (required)
   The home data was carried into (the home whose .blowhorn.yaml the run resolved).
-
-
-
---------------------------------------------------------------------------------
-title: "Explanation"
-url: https://blowhorn.ai/docs/explanation/index.md
-description: Understand why: context and trade-offs, no procedures.
---------------------------------------------------------------------------------
-# Explanation
-
-> Understand why: context and trade-offs, no procedures.
-
-
-Explanations give the reasoning behind Blowhorn's behaviour: how a post travels from the queue to the platforms, where your data lives, who may post as whom, why Blowhorn uses your own browser, and how it paces itself. They also cover how it avoids repeat posts, how scheduling works, what runs when the app is closed, what the analytics numbers mean, and how an AI assistant stays inside your rules over MCP.
-
-Read these to build judgment. When you want to act, follow a [how-to guide](/docs/how-to/) instead.
-
-
-
---------------------------------------------------------------------------------
-title: "Content item contract"
-url: https://blowhorn.ai/docs/reference/content-item-contract/index.md
-description: What a content item carries: row number, fingerprint, rules of engagement, and thread identity.
---------------------------------------------------------------------------------
-# Content item contract
-
-
-> What a content item carries: row number, fingerprint, rules of engagement, and thread identity.
-
-
-A content item is what the owning service persists for one queued post, and what `blowhorn content list`, `content get`, and `content posts` read back. This page is the contract the generated code references: the TypeScript `ContentItem` type, the `ContentThread` schema, and the CLI reference all point here, so a change to the item's shape starts here.
-
-## Row number and fingerprint
-
-Each item carries a row number, unique across the live content items of the organization, assigned by the server on insert. Each item also carries a fingerprint: a hex digest the server computes over the item's canonical values (`data`, `profile`, `rowNumber` and, when set, `rulesOfEngagement` and `mediaAssetIds`), typed so null, empty string, zero, and false differ. An item without those fields hashes exactly as it did before they existed.
-
-Updates are conditional on the fingerprint the writer read: `content save --activity N --expected-fingerprint <fingerprint>` is refused when the fingerprint no longer matches, so a stale write is refused rather than silently applied.
-
-## Rules of engagement
-
-An item may carry its own rules of engagement, which can only tighten.
-
-## Media assets
-
-An item may name uploaded files in `mediaAssetIds`: at most 20 distinct ids of `ready` media assets of the organization, in posting order. Ids only, never addresses. The server checks each id when the item is written; the app checks each again when it posts the item, because an asset can expire or be deleted in between. How the app attaches them, and why a row can fail on them, is in [Media assets on a post](/docs/reference/content-queue/#media-assets-on-a-post).
-
-The app's own writes (`content save`, and the post run's write-back of `Date Promoted`) never send `mediaAssetIds`, so they keep the stored list.
-
-## Threads
-
-A thread is one chain of content items under one root: the root, then its replies in order. Threads do not nest, and deleting an item leaves the references to it in place. A reply names its parent by item id, which no column holds: the thread identity sits beside the item's values, not in them.
-
-- The root carries no thread fields at all. It is the `threadId` its replies name, and it counts as position 0.
-- A reply names the root item as `threadId`, the item it answers directly as `replyToId`, and its position from 1 as `threadIndex`.
-- The three fields are set on insert only. They are not part of the fingerprint.
-
-Writing a chain:
-
-- Your Blowhorn account no longer takes the thread links on a write: `threadId`, `replyToId` and `threadIndex` are no longer part of the content item payload, and a write that carries them is refused. A `blowhorn content save` that names a chain is refused before anything is sent, with a sentence naming the dropped fields and the flags to leave off. The rules below are what the flags are still checked against first.
-- `content save` accepts a thread identity on create only (`blowhorn content save --thread-id <root id> --reply-to-id <parent id> --thread-index <n>`). `threadIndex` is required exactly when `threadId` is given and is at least 1; `replyToId` requires `threadId`.
-- A field named in both spellings (`threadId` and `thread_id`, and the same for the other two) with different values is refused too, so a caller typo cannot silently win; the same value in both spellings is accepted.
-- An update carrying thread fields is refused unless they equal what is already stored.
-- A chain is written root first: saving the root returns the id its replies name as `threadId`.
-
-Reading a chain:
-
-- `content list`, `content get`, and `content posts` JSON carry a `thread` key beside `values` (`item_id`, `thread_id`, `reply_to_id`, `thread_index`; the last three are null on an item that carries no thread). The key is always there: an item stored without thread fields reads as a standalone item, `item_id` empty and the other three null. A job names no post, so `schedule list` is unchanged.
-- When the desktop reads items back, it checks only `id`, `profile`, `rowNumber`, `fingerprint`, `data`, `approved` and `mediaAssetIds`, and allows every other field.
-- The desktop Activity screen groups each thread under its root: an indented chain with a `thread · N` line, expand and collapse, and the whole chain in the open post's editor. A standalone item with no id keys its group by activity number, so empty ids never collapse rows into one group.
-
-## The Cloud gate
-
-Cloud does not serve the thread fields yet. Until it lands, no live insert carries them: the caller that writes a chain is the desktop radio net Deploy, which stays disabled until then. The fake store round-trips the fields, so the write and read paths are exercised hermetically, and the test fake refuses a thread-field change on update with a 409, as production refuses it.
-
-Two rules stand whatever Cloud serves:
-
-- A thread part's link is recorded only once read back. The parent relation never stands in for a link.
-- Hacker News never joins a coordinated thread. X and Bluesky split one activity's text at post time, so a split thread's parts are not separate content items and carry no thread fields.
 
 
 
