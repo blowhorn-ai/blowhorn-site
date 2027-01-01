@@ -18,7 +18,8 @@ name: Windows Product CI
 # installers of the product commit, signed by a throwaway certificate made on the runner, prove that
 # the installed app updates itself in place from a loopback feed and that a version which never
 # reports a healthy start is rolled back. It reads no signing secret, publishes nothing and keeps
-# only app screenshots (3 days). See docs/distribution.md "Windows update lab".
+# only app screenshots (3 days). Add -f pass_in_flight=true to start one scheduler pass before the update,
+# the mid-pass case. See docs/distribution.md "Windows update lab".
 
 on:
   workflow_dispatch:
@@ -36,14 +37,19 @@ on:
           - cargo-test
           - chrome-start-unit
           - update-lab
+      pass_in_flight:
+        description: "update-lab only: start a scheduler pass before the update, so the update must wait for it"
+        required: false
+        default: false
+        type: boolean
 
-run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }} ${{ inputs.ref }}
+run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }}${{ inputs.pass_in_flight && ' pass-in-flight' || '' }} ${{ inputs.ref }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: windows-product-ci-${{ inputs.suite || 'cargo-test' }}-${{ inputs.ref }}
+  group: windows-product-ci-${{ inputs.suite || 'cargo-test' }}${{ inputs.pass_in_flight && '-pass-in-flight' || '' }}-${{ inputs.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -182,10 +188,13 @@ jobs:
       - name: Update in place, then roll back
         env:
           VERSIONS: ${{ steps.build.outputs.versions }}
+          PASS_IN_FLIGHT: ${{ inputs.pass_in_flight && 'true' || 'false' }}
         run: |
           set -euo pipefail
           read -r -a versions <<< "$VERSIONS"
-          LAB_SCREENSHOT_DIR="$RUNNER_TEMP/shots" python .github/scripts/build-windows/update_lab.py --installers "$RUNNER_TEMP/update-lab/installers" --versions "${versions[@]}"
+          extra=()
+          [[ "$PASS_IN_FLIGHT" == true ]] && extra+=(--pass-in-flight)
+          LAB_SCREENSHOT_DIR="$RUNNER_TEMP/shots" python .github/scripts/build-windows/update_lab.py --installers "$RUNNER_TEMP/update-lab/installers" --versions "${versions[@]}" "${extra[@]}"
 
       - name: Keep the app screenshots
         if: always()

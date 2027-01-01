@@ -61,7 +61,9 @@ class WindowsTest(unittest.TestCase):
 
     def test_the_run_name_it_looks_for_is_the_workflow_s(self):
         text = (ROOT / ".github" / "workflows" / "windows-product-ci.yml").read_text()
-        self.assertIn("run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }} ${{ inputs.ref }}", text)
+        # A cargo-test run never sets pass_in_flight (an update-lab input), so its title keeps WINDOWS_TITLE_PREFIX.
+        self.assertIn("run-name: Windows Product CI ${{ inputs.suite || 'cargo-test' }}"
+                      "${{ inputs.pass_in_flight && ' pass-in-flight' || '' }} ${{ inputs.ref }}", text)
 
 
 class WorkflowTest(unittest.TestCase):

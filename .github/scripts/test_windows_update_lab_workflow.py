@@ -8,6 +8,7 @@ import contextlib
 import io
 import os
 import shlex
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "build-dmg"))
 sys.path.insert(0, str(HERE / "build-windows"))
 import timed_run  # noqa: E402
+from command_utils import resolve_bash  # noqa: E402
 import update_lab_build  # noqa: E402
 
 WORKFLOW = Path(__file__).resolve().parents[1] / "workflows" / "windows-product-ci.yml"
@@ -98,6 +100,32 @@ class WindowsUpdateLabWorkflowTest(unittest.TestCase):
                 self.assertEqual(timed_run.main(argv), 0)
             self.assertNotIn("CHILD-SECRET-LINE", out.getvalue())
             self.assertIn("CHILD-SECRET-LINE", Path(tmp, "update-lab", "install.log").read_text())
+
+    def lab_argv(self, pass_in_flight):
+        """The update_lab.py argv the lab step's script builds, run through bash with a stand-in python function."""
+        step = self.steps["Update in place, then roll back"]
+        flag = step["env"]["PASS_IN_FLIGHT"]
+        # The expression the workflow passes: true only when the dispatch input is true.
+        self.assertEqual(flag, "${{ inputs.pass_in_flight && 'true' || 'false' }}")
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp, "argv")
+            # A shell function shadows python on every platform; Git Bash on Windows reads forward-slash paths.
+            stand_in = 'python() { printf "%s\\n" "$@" > "$ARGV_RECORD"; }\n'
+            env = dict(os.environ, ARGV_RECORD=record.as_posix(), RUNNER_TEMP=Path(tmp).as_posix(),
+                       VERSIONS="1.0.0 1.0.1 1.0.2", PASS_IN_FLIGHT="true" if pass_in_flight else "false")
+            # resolve_bash: on Windows a bare "bash" is the WSL launcher, which has no distribution on the runner.
+            # stdin /dev/null: with a socket as stdin bash reads the system bashrc (test_build_dmg.py).
+            subprocess.run([resolve_bash(), "-c", stand_in + step["run"]], env=env, stdin=subprocess.DEVNULL, check=True, timeout=60)
+            return record.read_text().split()
+
+    # The mid-pass case (WIN-G3): the dispatch input reaches the lab as --pass-in-flight, and only when set.
+    def test_the_pass_in_flight_input_reaches_the_lab_only_when_set(self):
+        inputs = (self.doc.get(True) or self.doc.get("on"))["workflow_dispatch"]["inputs"]
+        self.assertEqual(inputs["pass_in_flight"]["type"], "boolean")
+        self.assertIs(inputs["pass_in_flight"]["default"], False)
+        self.assertIn("--pass-in-flight", self.lab_argv(True))
+        self.assertNotIn("--pass-in-flight", self.lab_argv(False))
+        self.assertIn("pass_in_flight", self.doc["concurrency"]["group"])
 
     def test_only_the_app_screenshots_are_kept_for_three_days(self):
         uploads = [step for step in self.lab["steps"] if str(step.get("uses", "")).startswith("actions/upload-artifact")]

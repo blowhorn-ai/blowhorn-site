@@ -823,7 +823,7 @@ class WindowsChromeStartWorkflowTest(unittest.TestCase):
         data = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)
         self.assertEqual(list(data["on"]), ["workflow_dispatch"])
         inputs = data["on"]["workflow_dispatch"]["inputs"]
-        self.assertEqual(set(inputs), {"ref", "suite"})
+        self.assertEqual(set(inputs), {"ref", "suite", "pass_in_flight"})
         self.assertEqual(inputs["suite"]["default"], "cargo-test")
         self.assertEqual(inputs["suite"]["options"], ["cargo-test", "chrome-start-unit", "update-lab"])
         self.assertEqual(data["permissions"], {"contents": "read"})
