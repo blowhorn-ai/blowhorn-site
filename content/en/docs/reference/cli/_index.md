@@ -248,10 +248,10 @@ with `--purge`, a Chrome on `~/.blowhorn` is running. It is refused the same
 way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) that
 this run removes holds run records that have not reached your account. That
 covers a spool under the checkout's `data/logs/`, or the app's state under
-`--purge` -.
+`--purge`. A record that names no account, which a computer that never signed in
+keeps, is not one of those run records.
 
-A record that names no account, which a computer that never signed in keeps, is
-not one of them. Run `blowhorn store --replay-spool` first, or pass
+Run `blowhorn store --replay-spool` first, or pass
 `--discard-unsynced-runs` when your account will never be reachable again, which
 names the count it deletes and asks you to type `discard` (`--yes` with no
 terminal or under `--json`).
