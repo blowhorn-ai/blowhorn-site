@@ -793,9 +793,11 @@ RAIL_FAILED = "Status can't be read"
 
 
 def engine_exe(install_dir):
-    """The engine's blowhorn.exe in the install folder (the shallowest copy), or None."""
-    found = sorted((path for path in install_dir.rglob("*") if path.name.lower() == ENGINE_EXE), key=lambda path: len(path.parts))
-    return found[0] if found else None
+    """The engine's blowhorn.exe in the app's resources, or None. Never a search by name: Windows names are case-blind,
+    so the app's own Blowhorn.exe at the top of the install folder matches it too, and running the app with the engine's
+    words hands them to the running app and answers nothing."""
+    exe = install_dir / "resources" / "engine" / "bin" / ENGINE_EXE
+    return exe if exe.is_file() else None
 
 
 def schedule_status(install_dir):
