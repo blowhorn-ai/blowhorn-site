@@ -1,4 +1,4 @@
-# Troubleshooting
+# Find a fix by symptom
 
 
 > Start from the symptom: find the fix for what Blowhorn just told you.
