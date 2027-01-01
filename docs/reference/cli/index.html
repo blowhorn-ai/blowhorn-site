@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.eb24b474a56831d8e38d8cc770ba4f13.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.8fa9a3197d15e1d764f0e926e800ffa1.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1407,9 +1407,9 @@ with <code class="code-short">--purge</code>, a Chrome on <code class="code-shor
 way, in every mode, while a write-back spool (<code>runs/pending-store.ndjson</code>) that
 this run removes holds run records that have not reached your account. That
 covers a spool under the checkout's <code class="code-short">data/logs/</code>, or the app's state under
-<code class="code-short">--purge</code> -.</p>
-<p>A record that names no account, which a computer that never signed in keeps, is
-not one of them. Run <code>blowhorn store --replay-spool</code> first, or pass
+<code class="code-short">--purge</code>. A record that names no account, which a computer that never signed in
+keeps, is not one of those run records.</p>
+<p>Run <code>blowhorn store --replay-spool</code> first, or pass
 <code class="code-short">--discard-unsynced-runs</code> when your account will never be reachable again, which
 names the count it deletes and asks you to type <code class="code-short">discard</code> (<code class="code-short">--yes</code> with no
 terminal or under <code class="code-short">--json</code>).</p>
