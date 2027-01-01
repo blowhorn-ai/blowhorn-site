@@ -118,7 +118,7 @@ a.resource-type-card:focus-visible {
   .tag-chip { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
   .category-tab { transition: color 150ms ease, border-color 150ms ease; }
   .video-card-play .play-disc { transition: transform 150ms ease; }
-  .video-card-body h3 a, .article-card-title a, .tag-row-title { transition: color 150ms ease; }
+  .video-card-title a, .article-card-title a, .tag-row-title { transition: color 150ms ease; }
   .video-card-tags a { transition: color 150ms ease, border-color 150ms ease; }
 }
 
@@ -276,17 +276,17 @@ a.tag-chip {
   padding: 14px 16px 16px;
 }
 
-.video-card-body h3 {
+.video-card-title {
   margin: 0;
   font-size: 16px;
 }
 
-.video-card-body h3 a {
+.video-card-title a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.video-card-body h3 a:hover {
+.video-card-title a:hover {
   color: var(--link-hover);
   text-decoration: underline;
 }
@@ -338,11 +338,6 @@ a.tag-chip {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--surface-tint);
-}
-
-.featured-video video:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
 }
 
 .featured-video figcaption {

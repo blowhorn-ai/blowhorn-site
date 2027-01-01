@@ -36,7 +36,7 @@
 
     {{- $deal := partial "card-deal.html" (dict "n" (len $pieces) "grid" "stack" "deal" (partial "article-deal.html" (dict "pages" $pieces))) }}
     <div class="articles-list" data-collection-grid data-collection-noun="pieces" data-card-deal="{{ delimit $deal " " }}">
-      {{- range $i, $v := $pieces }}{{ partial "article-card.html" (dict "page" $v "i" $i "deal" $deal) }}{{ end }}
+      {{- range $i, $v := $pieces }}{{ partial "article-card.html" (dict "page" $v "i" $i "deal" $deal "headingLevel" "h2") }}{{ end }}
     </div>
   </div>
 </main>

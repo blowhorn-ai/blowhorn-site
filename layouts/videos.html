@@ -65,7 +65,7 @@
           {{- $.Scratch.Set "card" 0 }}
           {{- range .Sections.ByWeight }}
             {{- range .RegularPages.ByDate.Reverse }}
-          {{ partial "video-card.html" (dict "page" . "i" ($.Scratch.Get "card") "deal" $deal) }}
+          {{ partial "video-card.html" (dict "page" . "i" ($.Scratch.Get "card") "deal" $deal "headingLevel" "h2") }}
             {{- $.Scratch.Add "card" 1 }}
             {{- end }}
           {{- end }}

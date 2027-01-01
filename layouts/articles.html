@@ -46,10 +46,10 @@
       {{- $onPage := 0 }}{{ $offPage := len $paginator.Pages }}
       {{- range $v := $all }}
         {{- if in $paginator.Pages $v }}
-          {{- partial "article-card.html" (dict "page" $v "i" $onPage "deal" $deal "featured" (and $lead (eq $onPage 0))) }}
+          {{- partial "article-card.html" (dict "page" $v "i" $onPage "deal" $deal "featured" (and $lead (eq $onPage 0)) "headingLevel" "h2") }}
           {{- $onPage = add $onPage 1 }}
         {{- else }}
-          {{- partial "article-card.html" (dict "page" $v "i" $offPage "deal" $deal "offPage" true) }}
+          {{- partial "article-card.html" (dict "page" $v "i" $offPage "deal" $deal "offPage" true "headingLevel" "h2") }}
           {{- $offPage = add $offPage 1 }}
         {{- end }}
       {{- end }}
