@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b8622173baebaf58273a0a639a9f5281.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.9bf9f804055dfc1acaf6f862efe6588a.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -2593,8 +2593,8 @@ cannot run is marked failed with the reason in its <code class="code-short">last
 finish. <code class="code-short">updateOrgScheduleStop</code> ends running work at its next safe
 point, and that work is not finished later; prefer the pause.</p>
 <h3 id="status-handling">Status handling</h3><p>A call can fail in two places, and a client has to read both.</p>
-<p>The request itself can be refused, with an HTTP status. The tool did not
-run:</p>
+<p>An HTTP error can mean the request was refused or the gateway lost Cloud's
+reply. If the reply was lost, a write may already have taken effect.</p>
 
 <div class="table-scroll" tabindex="0" role="group" aria-label="Table">
 <table>
@@ -2628,8 +2628,8 @@ run:</p>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">502</code></span></td>
-      <td class="table-desc">The gateway could not connect to Cloud (<code class="code-short">blowhorn-mcp-1011</code>), or Cloud answered a redirect, which the gateway never follows (<code class="code-short">blowhorn-mcp-1013</code>)</td>
-      <td class="table-desc">Retry after a pause, waiting longer each time</td>
+      <td class="table-desc">The connection to Cloud failed (<code class="code-short">blowhorn-mcp-1011</code>), or Cloud returned a redirect (<code class="code-short">blowhorn-mcp-1013</code>)</td>
+      <td class="table-desc">For reads, retry after a pause. For writes, check the outcome before retrying</td>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">503</code></span></td>
@@ -2638,12 +2638,16 @@ run:</p>
     </tr>
     <tr>
       <td><span class="table-key"><code class="code-short">504</code></span></td>
-      <td class="table-desc">Cloud did not start to answer in 20 seconds (<code class="code-short">blowhorn-mcp-1012</code>)</td>
-      <td class="table-desc">Retry after a pause. A write may have gone through: read the item first, or repeat the create with the same <code class="code-short">idempotencyKey</code></td>
+      <td class="table-desc">The gateway timed out waiting for Cloud (<code class="code-short">blowhorn-mcp-1012</code>)</td>
+      <td class="table-desc">For reads, retry after a pause. For writes, check the outcome before retrying</td>
     </tr>
   </tbody>
 </table>
 </div>
+<p>After a <code class="code-short">502</code> or <code class="code-short">504</code>, check whether a write already took effect
+before retrying. For <code class="code-short">createSchedule</code> and <code class="code-short">insertContentItem</code>, reuse the
+original <code class="code-short">idempotencyKey</code> if the first request included one. If you cannot
+verify the result and have no original key, tell the user the outcome is unknown.</p>
 <p>The gateway's <code class="code-short">blowhorn-mcp-NNNN</code> codes are in the
 <a href="https://github.com/blowhorn-ai/blowhorn-mcp/blob/master/hosted/README.md#error-codes">Error codes table</a>
 of the gateway's own README.</p>
@@ -3124,7 +3128,7 @@ environment the server's subprocesses inherit.</p>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified December 29, 2026
+  Last modified January 2, 2027
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/reference/mcp-server.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

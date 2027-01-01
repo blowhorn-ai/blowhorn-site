@@ -52515,8 +52515,8 @@ point, and that work is not finished later; prefer the pause.
 
 A call can fail in two places, and a client has to read both.
 
-The request itself can be refused, with an HTTP status. The tool did not
-run:
+An HTTP error can mean the request was refused or the gateway lost Cloud's
+reply. If the reply was lost, a write may already have taken effect.
 
 | HTTP status | When | What to do |
 |-------------|------|------------|
@@ -52524,9 +52524,14 @@ run:
 | `403` `insufficient_scope` | The OAuth token does not carry the scope the tool needs. The `WWW-Authenticate` header's `scope` names the scope the tool needs first, then the scopes the token already holds. Nothing ran | Authorize again with every scope named, or keep the connection without that tool |
 | `408` | The gateway did not receive the whole request body in 20 seconds (`blowhorn-mcp-1014`). Nothing was sent to Cloud | Send the request again |
 | `429` | The gateway's rate limit (`blowhorn-mcp-1010`). The answer carries `Retry-After`, and nothing was sent to Cloud | Wait the seconds in `Retry-After`, then retry |
-| `502` | The gateway could not connect to Cloud (`blowhorn-mcp-1011`), or Cloud answered a redirect, which the gateway never follows (`blowhorn-mcp-1013`) | Retry after a pause, waiting longer each time |
+| `502` | The connection to Cloud failed (`blowhorn-mcp-1011`), or Cloud returned a redirect (`blowhorn-mcp-1013`) | For reads, retry after a pause. For writes, check the outcome before retrying |
 | `503` | Cloud could not check the token (`temporarily_unavailable`, with `Retry-After: 5`), or the gateway's rate limiter is unavailable. Nothing ran | Wait the seconds in `Retry-After` when the answer carries it, else pause, then retry |
-| `504` | Cloud did not start to answer in 20 seconds (`blowhorn-mcp-1012`) | Retry after a pause. A write may have gone through: read the item first, or repeat the create with the same `idempotencyKey` |
+| `504` | The gateway timed out waiting for Cloud (`blowhorn-mcp-1012`) | For reads, retry after a pause. For writes, check the outcome before retrying |
+
+After a `502` or `504`, check whether a write already took effect
+before retrying. For `createSchedule` and `insertContentItem`, reuse the
+original `idempotencyKey` if the first request included one. If you cannot
+verify the result and have no original key, tell the user the outcome is unknown.
 
 The gateway's `blowhorn-mcp-NNNN` codes are in the
 [Error codes table](https://github.com/blowhorn-ai/blowhorn-mcp/blob/master/hosted/README.md#error-codes)
