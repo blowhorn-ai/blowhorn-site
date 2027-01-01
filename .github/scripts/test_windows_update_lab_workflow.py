@@ -8,6 +8,7 @@ import contextlib
 import io
 import os
 import shlex
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -98,6 +99,31 @@ class WindowsUpdateLabWorkflowTest(unittest.TestCase):
                 self.assertEqual(timed_run.main(argv), 0)
             self.assertNotIn("CHILD-SECRET-LINE", out.getvalue())
             self.assertIn("CHILD-SECRET-LINE", Path(tmp, "update-lab", "install.log").read_text())
+
+    def lab_argv(self, pass_in_flight):
+        """The update_lab.py argv the lab step's script builds, run through bash with a stand-in python."""
+        step = self.steps["Update in place, then roll back"]
+        flag = step["env"]["PASS_IN_FLIGHT"]
+        # The expression the workflow passes: true only when the dispatch input is true.
+        self.assertEqual(flag, "${{ inputs.pass_in_flight && 'true' || 'false' }}")
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp, "argv")
+            stand_in = Path(tmp, "python")
+            stand_in.write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" > {shlex.quote(str(record))}\n')
+            stand_in.chmod(0o755)
+            env = dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", RUNNER_TEMP=tmp,
+                       VERSIONS="1.0.0 1.0.1 1.0.2", PASS_IN_FLIGHT="true" if pass_in_flight else "false")
+            subprocess.run(["bash", "-c", step["run"]], env=env, check=True)
+            return record.read_text().split()
+
+    # The mid-pass case (WIN-G3): the dispatch input reaches the lab as --pass-in-flight, and only when set.
+    def test_the_pass_in_flight_input_reaches_the_lab_only_when_set(self):
+        inputs = (self.doc.get(True) or self.doc.get("on"))["workflow_dispatch"]["inputs"]
+        self.assertEqual(inputs["pass_in_flight"]["type"], "boolean")
+        self.assertIs(inputs["pass_in_flight"]["default"], False)
+        self.assertIn("--pass-in-flight", self.lab_argv(True))
+        self.assertNotIn("--pass-in-flight", self.lab_argv(False))
+        self.assertIn("pass_in_flight", self.doc["concurrency"]["group"])
 
     def test_only_the_app_screenshots_are_kept_for_three_days(self):
         uploads = [step for step in self.lab["steps"] if str(step.get("uses", "")).startswith("actions/upload-artifact")]
