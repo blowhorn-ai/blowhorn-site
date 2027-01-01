@@ -26,7 +26,7 @@ The `blowhorn analytics` commands. Each one's `--help` prints the same text.
 
 ## blowhorn analytics
 
-Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account; GitHub does the same with the profile's token.
+Export analytics data for the selected profile into your account's analytics folder, data/accounts/&lt;user id&gt;/analytics/ (data/machine/analytics/ when signed out). LinkedIn exports honor `--lookback`; X appends a follower/following trend row to the profile's CSV history; Bluesky reads follower and following counts through its API with the profile's app password and records them in your Blowhorn account; GitHub does the same with the profile's token and, for each repository named with `--page` owner/repo (or kept in your account already), reads its visits, unique visitors, clones and unique cloners per day for the last 14 days GitHub keeps, which needs a token with write access to the repository.
 
 ```text
 blowhorn analytics [OPTIONS]
@@ -35,7 +35,7 @@ blowhorn analytics [OPTIONS]
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--lookback` | integer |  | Days to look back for export |
-| `--page` | string |  | LinkedIn pages to collect, comma separated: each a page name, a numeric page id or a LinkedIn page URL, from the pages `blowhorn analytics pages` lists. Without it every enabled page is collected. A name that matches none of them is refused before a browser opens. A repeated `--page` keeps the last one. Applies to the LinkedIn part of the run only |
+| `--page` | string |  | What to collect, comma separated. A LinkedIn page: a page name, a numeric page id or a LinkedIn page URL, from the pages `blowhorn analytics pages` lists; without a LinkedIn page every enabled page is collected, and a name that matches none of them is refused before a browser opens. A GitHub repository: owner/repo, whose visits and clones per day are read; without one the GitHub repositories already kept in your account are read again. A repeated `--page` keeps the last one |
 | `--json` | boolean | `false` | Emit machine-readable JSON output |
 | `--platform` | string |  | Platform scope for `blowhorn analytics`. One of: bluesky, github, hn, linkedin, x, youtube, all (`all` means every platform listed here) |
 | `--pace` | string |  | Pace of the random delays between `blowhorn analytics` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
@@ -54,6 +54,7 @@ blowhorn analytics --platform x --profile all --exclude ""
 blowhorn analytics --platform youtube --profile personal
 blowhorn analytics --platform bluesky --profile personal
 blowhorn analytics --platform github --profile personal
+blowhorn analytics --platform github --profile personal --page acme/widget,acme/gadget
 ```
 
 Output: json with `--json`, text otherwise.
@@ -120,7 +121,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics daily
 
-Print each page's daily figures, read from the store: impressions, unique impressions, clicks, reactions, comments, reposts and new followers, one row per platform, page and day, oldest day first. Each figure is that day's own, as the page's analytics export reported it, so a window's total is the sum of its days - except unique impressions, a distinct count for one day that is never added up. A figure the export left blank, and a figure of a day only one of the two exports covers, is null, never zero; reactions, comments, reposts and new followers are net of what was withdrawn that day and can be negative. Reads only the days asked for, with when each export was last recorded. A store that cannot be reached exits 3.
+Print each page's daily figures, read from the store: impressions, unique impressions, clicks, reactions, comments, reposts and new followers, one row per platform, page and day, oldest day first. Each figure is that day's own, as the page's analytics export reported it, so a window's total is the sum of its days - except unique impressions, a distinct count for one day that is never added up.
+
+A figure the export left blank, and a figure of a day only one of the two exports covers, is null, never zero; reactions, comments, reposts and new followers are net of what was withdrawn that day and can be negative. Reads only the days asked for, with when each export was last recorded. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics daily [OPTIONS]
@@ -151,7 +154,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics export
 
-Take out everything your account keeps in the analytics history tables - subjects, daily figures, posts, post readings and stored periods - raw, as one csv or json file per table in a folder. It is never limited by your plan: a plan shows only part of the history on Performance, and this takes out all of what is kept, on every plan. A csv cell holds a value as the store keeps it and a nested figure as its JSON; nothing is summed or rounded. Name one table with `--table`, bound the dated tables with `--since` and `--until`, and choose the folder with `--output`. `--dry-run` counts the rows and writes no file. A store that cannot be reached exits 3.
+Take out everything your account keeps in the analytics history tables - subjects, daily figures, posts, post readings and stored periods - raw, as one csv or json file per table in a folder. It is never limited by your plan: a plan shows only part of the history on Performance, and this takes out all of what is kept, on every plan. A csv cell holds a value as the store keeps it and a nested figure as its JSON; nothing is summed or rounded.
+
+Name one table with `--table`, bound the dated tables with `--since` and `--until`, and choose the folder with `--output`. `--dry-run` counts the rows and writes no file. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics export [OPTIONS]
@@ -273,7 +278,11 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics pages
 
-List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. A connect takes the page by its LinkedIn address, its public name or its numeric id; unless it has both the id and a `--name`, it opens the page in the LinkedIn admin profile's Chrome (`--profile`) to read its id, kind and name, and names the page from its title when no `--name` is given. A rename gives a page a new name. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and `seed` writes those pages into the store once so the organization can edit its own list from there. `--dry-run` shows an add, connect, rename, remove or seed without opening a page or writing. A store that cannot be reached exits 3.
+List, add, connect, rename, remove or seed the LinkedIn pages analytics collects from for the signed-in organization, read from and written to the store: each page's name, its kind (company or showcase) and its numeric page id, from which the followers and content analytics URLs are derived. A connect takes the page by its LinkedIn address, its public name or its numeric id.
+
+Unless it has both the id and a `--name`, it opens the page in the LinkedIn admin profile's Chrome (`--profile`) to read its id, kind and name, and names the page from its title when no `--name` is given. A rename gives a page a new name. Collection walks the enabled pages; an organization with none configured collects the pages in use before per-organization configuration, and `seed` writes those pages into the store once so the organization can edit its own list from there.
+
+`--dry-run` shows an add, connect, rename, remove or seed without opening a page or writing. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics pages [OPTIONS] [pages_action] [pages_name] [pages_kind] [pages_id]
@@ -317,7 +326,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics posts
 
-Print the posts made in a window, each with its latest figures, read from the store: impressions, clicks, reactions, comments, reposts and views, one row per post, oldest post first. A post is one Blowhorn sent from the content queue or one the page's analytics export lists that no content item names; reposts and replies are not counted. Its figures are running totals as of its latest reading on or before `--until`, never a sum of readings, and a post with no reading has every figure null, never zero. Only LinkedIn posts are joined to their readings today. Reads the content once and the window's readings once, whatever the number of posts. A store that cannot be reached exits 3.
+Print the posts made in a window, each with its latest figures, read from the store: impressions, clicks, reactions, comments, reposts and views, one row per post, oldest post first. A post is one Blowhorn sent from the content queue or one the page's analytics export lists that no content item names; reposts and replies are not counted. Its figures are running totals as of its latest reading on or before `--until`, never a sum of readings, and a post with no reading has every figure null, never zero.
+
+Only LinkedIn posts are joined to their readings today. Reads the content once and the window's readings once, whatever the number of posts. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics posts [OPTIONS]
@@ -374,7 +385,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn analytics workspace
 
-Print the workspace's analytics for a range, read from the account in one read: every seat's profiles summed for each week, month, quarter or year, oldest period first. Each period says how many profiles contributed and how many of its days were collected out of the days it expects, and carries each figure that adds. A figure that does not add across profiles, such as a distinct count of people reached, is named in not_added and never summed; a figure no profile reported is absent, never zero. Needs the workspace analytics on the organization's plan; without it the answer is available: false with the plan's own sentence, exit 0. A store that cannot be reached exits 3.
+Print the workspace's analytics for a range, read from the account in one read: every seat's profiles summed for each week, month, quarter or year, oldest period first. Each period says how many profiles contributed and how many of its days were collected out of the days it expects, and carries each figure that adds. A figure that does not add across profiles, such as a distinct count of people reached, is named in not_added and never summed; a figure no profile reported is absent, never zero.
+
+Needs the workspace analytics on the organization's plan; without it the answer is available: false with the plan's own sentence, exit 0. A store that cannot be reached exits 3.
 
 ```text
 blowhorn analytics workspace [OPTIONS]

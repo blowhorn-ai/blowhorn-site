@@ -10,7 +10,7 @@ weight: 241
 Blowhorn works on YouTube.
 
 - **Reach:** Data API, with your own consent.
-- **Signs in with:** Google consent (YouTube Data API) (`YT_CHANNEL_URL`, `YT_OAUTH_REFRESH_TOKEN`, `YT_OAUTH_SCOPES`, `YT_OAUTH_CLIENT_ID`, `YT_OAUTH_CLIENT_SECRET`), kept in your Blowhorn account.
+- **Signs in with:** Google consent (YouTube Data API) (`YT_CHANNEL_URL`, `YT_OAUTH_REFRESH_TOKEN`, `YT_OAUTH_SCOPES`, `YT_OAUTH_CLIENT_ID`, `YT_OAUTH_CLIENT_SECRET`); Chrome sign-in (`YT_CHANNEL_URL`), kept in your Blowhorn account.
 
 <!-- END generated opening -->
 
@@ -180,6 +180,22 @@ in your default browser and waits up to five minutes for the answer on
 (`youtube`), comments, replies and likes (`youtube.force-ssl`), Data API
 reads (`youtube.readonly`) and analytics (`yt-analytics.readonly`).
 
+Google's page always starts with its account chooser (`prompt=consent
+select_account`), because a consent is given to the one channel chosen
+there and no authorization parameter can name a channel. Before the page
+opens, the command prints the channel the profile records (its YouTube
+account's channel page, else `YT_CHANNEL_URL`). Before the consent is
+stored, it reads `channels.list?mine=true` with the new access token (one
+quota unit): a consent for another channel, or for a Google account with
+no channel, is refused, naming the channels it reached and the recorded
+one, and nothing is stored.
+
+A read that fails, or a profile that records no channel id, keeps the
+consent, and every upload's identity check still compares the channel
+before anything is sent. YouTube Studio's channel permissions give no API
+access: only the channel's owner, or an owner or manager of its Brand
+Account, can choose it on Google's page.
+
 A refused or abandoned consent stores nothing, and a scheduled run never
 opens one. Once Google sends the browser back, the tab waits until the
 consent is kept and then says **Consent given**, or says that the
@@ -279,15 +295,18 @@ tried again on the next pass.
   consent was given for another channel, the upload is refused with
   nothing sent.
 
-Every profile has daily ceilings of its own on YouTube: 3 uploads, 2
-Posts-tab posts, 10 comments, 10 replies, 20 likes and 5 subscribes a
-day, counted across every run that day. They are Blowhorn's own. The
-table, the pages checked, and how they differ from Posture are under
-[Per-profile daily ceilings](#per-profile-daily-ceilings). An activity
-past its ceiling waits for the next day. A dry run counts its planned
-rows against those ceilings for the rest of the same run, so it holds
-what the real run would; it does not stamp the activity, so the count
-does not carry into tomorrow.
+Every profile has daily ceilings of its own on YouTube: 3 uploads, 2 Posts-tab
+posts, 10 comments, 10 replies and 20 likes a day, counted across every run
+that day. They are Blowhorn's own. Subscribes have no ceiling of Blowhorn's:
+YouTube's own limit of 75 a day holds them, and the Posture ceiling of 20
+outreach a day applies below it. The table, the pages checked, and how they
+differ from Posture are under [Per-profile daily
+ceilings](#per-profile-daily-ceilings). An activity past its ceiling waits for
+the next day.
+
+A dry run counts its planned rows against those ceilings for the rest of the
+same run, so it holds what the real run would; it does not stamp the activity,
+so the count does not carry into tomorrow.
 
 A dry run does not spend the Data API project's unit budget, because
 nothing is sent.
@@ -381,8 +400,56 @@ The engine can also edit a video's title, description or visibility, delete
 a video, and add a video to a playlist through the Data API. Blowhorn does
 not yet expose a command or a queue action for those calls.
 
-Blowhorn does not subscribe to channels: no command or queue action
-sends a subscribe.
+## Subscribe
+
+`blowhorn subscribe --platform youtube --profile <name> --target <channel>`
+subscribes the profile's channel to a channel you chose. It takes one of two
+routes, picked once from what the profile holds: the Data API with the consent
+the profile already holds, or the profile's signed-in Chrome (see "The Chrome
+route" below). The Data API consent must carry the
+`youtube` or `youtube.force-ssl` scope; without one the run is refused and
+names `blowhorn profile auth --platform youtube --profile <name>`. A
+handle (`@name`) is resolved by asking YouTube, and the channel is shown before
+anything is sent. A channel address or an ID (`UC...`) is used as typed.
+
+Each target is one channel. For each, the run:
+
+1. Reads which channel the consent is for and refuses unless it is the
+   profile's own.
+2. Refuses the profile's own channel, a target that is not a channel and a
+   repeat of an earlier target, before sending anything.
+3. Reads whether the subscribe is already in place. If it is, nothing is sent
+   and nothing counts against the cap.
+4. Sends the subscribe once. It is never sent again on a guess: an answer that
+   was not read is reported as sent, outcome not read, and counts against the cap.
+
+`--dry-run` stops after the read. Subscribes are spaced by a random pause of 30
+to 90 seconds, scaled by `--pace`. The run holds at your
+`defaults.caps.youtube.outreach_per_day` (1 to 20), below the 75 a day YouTube
+itself allows,
+and a subscribe is outreach, so the Posture gate allows it only under Weapons
+free (or once with `--ignore-risk`, which lifts that gate and never the daily
+caps). A scheduled YouTube subscribe does not exist yet, and a profile on the
+Chrome route waits for a run you start. The how-to is
+[Subscribe to YouTube channels](/docs/how-to/publish/subscribe-to-youtube-channels/).
+The route and the API answers it reads have not been checked against a live
+account.
+
+### The Chrome route
+
+A profile with `YT_CHANNEL_URL`, no consent that can subscribe and a mapped
+Chrome profile subscribes through that Chrome, in the extension's tab. The
+shared sign-in check runs before any click: it reads which channel the Chrome is
+signed in as and halts the run, with nothing clicked, when it is not the
+profile's own or cannot be read.
+
+Then, for each channel ID or address (a handle is refused), the run opens the
+channel page, reads the Subscribe button, presses it once and reads the button
+again: Subscribed is a confirmed subscribe, and anything else is reported as
+clicked, outcome not read and never pressed again. The same caps hold as on the
+Data API route. `--dry-run` plans each channel and opens nothing. The page
+selectors are unverified: no YouTube page has been captured, so a page that
+reads differently stops the target with nothing clicked.
 
 ## Held activities in the run summary
 
@@ -394,7 +461,7 @@ activities by the same reason, for example `1 held (daily cap), 2 held
 
 | Status reads | What held the activity |
 |---|---|
-| `held (daily cap)` | A per-profile daily ceiling below, or your own `defaults.caps.youtube` cap. |
+| `held (daily cap)` | A per-profile daily ceiling below, or your own `defaults.caps.youtube` cap, outreach included for a subscribe. |
 | `held (API quota)` | The Data API project's quota is spent (`quotaExceeded`), or the run reached the units set in `BLOWHORN_YOUTUBE_API_DAILY_UNITS`. |
 | `held (rate limit)` | YouTube answered too many requests too quickly (`rateLimitExceeded`, `userRateLimitExceeded` or HTTP 429). |
 | `held (upload limit)` | The channel reached the number of videos YouTube lets it upload (`uploadLimitExceeded`), or the run started the uploads set in `BLOWHORN_YOUTUBE_API_DAILY_UPLOADS`. |
@@ -426,7 +493,8 @@ record.
 
 These are the ceilings the YouTube activities hold at, per profile, per
 day. Each one is Blowhorn's own, and unverified. YouTube publishes no
-per-account daily integer for any of them. The pages checked on
+per-account daily integer for any of them (its subscribe limit is a published
+fact, under the table). The pages checked on
 2026-11-24 are the [Spam Policy](https://support.google.com/youtube/answer/2801973),
 [fake engagement](https://support.google.com/youtube/answer/3399767),
 [feature access](https://support.google.com/youtube/answer/9890437) and
@@ -443,7 +511,6 @@ Review these by 2027-02-22.
 | Comment | 10 |
 | Reply | 10 |
 | Like | 20 |
-| Subscribe | 5 |
 
 Posture reads a different table, the Risk Profile ceilings: 3 posts a
 day and 1 an hour, 60 reactions a day and 15 an hour, 20 comments a day
@@ -452,9 +519,8 @@ quarter, a half, or all of those, and a daily cap you set can only
 lower them. YouTube stays experimental there, so outreach stays off
 under Safety on and Weapons tight and is on under Weapons free.
 
-There is no subscribe command yet, so a subscribe does not run. Uploads are
-the only activity whose daily ceiling matches that gate. Likes, comments,
-replies, Posts-tab posts and subscribes do not. The YouTube activities hold
+Uploads are the only activity whose daily ceiling matches that gate. Likes,
+comments, replies, Posts-tab posts and subscribes do not. The YouTube activities hold
 at the table above. A scheduled YouTube activity is also counted as a post on
 the Risk Profile gate (3 a day, 1 an hour).
 
@@ -462,8 +528,12 @@ Two of your own daily caps also hold YouTube runs: `defaults.caps.youtube.commen
 (comments and replies together) and `defaults.caps.youtube.reaction_per_day` (likes). A
 run that reaches the cap you set holds the next comment, reply or like for a later
 run, and says "daily cap (N comment a day, your cap)". A cap can only lower the
-ceilings above. `outreach_per_day` governs nothing yet, because there is no subscribe
-command.
+ceilings above. `defaults.caps.youtube.outreach_per_day` holds `blowhorn subscribe`
+the same way, from 1 to 20, and YouTube's published 75 subscribes a day is
+the hard stop above it. YouTube's help page "Fix a problem with your YouTube
+subscriptions" says "You can only subscribe to 75 channels per day" and that a
+channel's limit grows with its size (read 2026-12-31, unverified, reviewed by
+2027-06-29).
 
 YouTube does publish a few numbers that are not these ceilings. Custom
 thumbnails have a daily limit with no integer
@@ -491,6 +561,7 @@ The limits Blowhorn knows for YouTube.
 | Video | 256000000000 bytes |
 | Short length | 180 s |
 | Custom thumbnail | 2000000 bytes |
+| Outreach per day | 75 |
 
 <!-- END generated limits -->
 

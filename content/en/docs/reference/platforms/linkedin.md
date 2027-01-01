@@ -38,6 +38,12 @@ not always show one, and an item that shares another post links to both, so a po
 can be recorded with no link; the run says why. When the newest item cannot be read, or is not a new one, the activity is
 held as clicked with its outcome not read, and Post is not pressed again.
 
+A feed post with an image or a video attaches it the way you would: Blowhorn presses the
+composer's Media button, gives LinkedIn the file instead of opening your computer's file picker,
+and presses Next in LinkedIn's media editor before it presses Post. If any of those steps does not
+work, nothing is posted and the activity is not marked done, so the post is never sent without its
+image or video.
+
 ## LinkedIn comments
 
 An activity with "Comment on" set to a `linkedin.com` post address and a

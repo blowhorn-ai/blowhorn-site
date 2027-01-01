@@ -94,6 +94,18 @@ X, and the run still completes. A `profile auth` row reads
 `failed (chrome unavailable)` or `failed (chrome profile refused)` with
 the sentence as its detail.
 
+`in use by blowhorn process ... · waiting up to 60s for it to finish`: a
+sign-in check (`profile status --check-sessions` or `--check-platform`)
+found another Blowhorn run using that profile on the same site, most
+often the desktop app's own timed check. It waits, then reads the
+session as usual. One check waits a minute in all, however many
+sessions are in use.
+
+`not checked · still in use by blowhorn process ...`: the other run was
+still going when the minute ended, so the check did not read that
+session. This is not a failed check and says nothing about the sign-in:
+the last recorded result is kept. Check again once that run finishes.
+
 `Chrome didn't respond. Make sure Chrome is open with the Blowhorn extension, then try again.`:
 a scheduled run's Chrome extension did not answer in time. Last Error shows
 this sentence. The log keeps the raw timeout line. Open Chrome with the
@@ -152,6 +164,12 @@ host:
 
 The activity fails and stays pending; nothing was published, and the run goes
 on to the next activity. The caps are Blowhorn's own, not a platform's limit.
+
+An activity `sent, outcome not read` (a Slack, Bluesky, YouTube or GitHub send) means an earlier
+run, or another computer, already claimed that send in your account and its answer was never
+recorded. Nothing is sent again; check the platform first. To send it again, clear "Date Promoted"
+with `blowhorn content save`: that also lets go the earlier send, so the next run posts the
+activity (a queued comment row too). A Bluesky follow is let go the same way by a completed `blowhorn unfollow` of that account.
 
 An activity `clicked, outcome not read` is not an error: the sending control
 was clicked and no confirmation was read back. Check the platform,

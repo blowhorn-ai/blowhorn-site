@@ -23,7 +23,9 @@ The `blowhorn auth` commands. Each one's `--help` prints the same text.
 
 Show or set whether your account shares anonymous usage data for product improvement.
 
-Reads and writes anonymousUsageStats in your Blowhorn account's preferences (GET /api/identity/users/profile, PUT /api/identity/users/preferences with that one field, so no other preference changes). It belongs to the account, so every computer you use Blowhorn on follows it. Not set reads as on. Usage data is anonymous counts of what Blowhorn does; it never carries a post's text, a message, a credential or the contents of a page Blowhorn drives. Failure reports are a separate setting in the desktop app. With no flag it reads your account and always exits 0: signed out or unreachable, it reports the setting last read for this account (or on) and says why. `--on` and `--off` save the setting and exit 1 when your account cannot be written. `--dry-run` reads and sends nothing.
+Reads and writes anonymousUsageStats in your Blowhorn account's preferences (GET /api/identity/users/profile, PUT /api/identity/users/preferences with that one field, so no other preference changes). It belongs to the account, so every computer you use Blowhorn on follows it. Not set reads as on. Usage data is anonymous counts of what Blowhorn does; it never carries a post's text, a message, a credential or the contents of a page Blowhorn drives. Failure reports are a separate setting in the desktop app.
+
+With no flag it reads your account and always exits 0: signed out or unreachable, it reports the setting last read for this account (or on) and says why. `--on` and `--off` save the setting and exit 1 when your account cannot be written. `--dry-run` reads and sends nothing.
 
 ```text
 blowhorn auth anonymous-usage-stats [OPTIONS]
@@ -54,7 +56,9 @@ Output: json with `--json`, text otherwise.
 
 Sign in to Blowhorn at https://cloud.blowhorn.ai in your browser.
 
-Opens https://cloud.blowhorn.ai, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed. After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to https://cloud.blowhorn.ai to start the beta. `--no-browser` prints the sign-in address instead of opening it; `--json` opens no browser either, its first line names the address to open (the desktop app runs `--no-browser` `--json` and opens it itself). `--dry-run` names where it would sign in and opens, waits for and saves nothing.
+Opens https://cloud.blowhorn.ai, where you sign in or create an account and allow the Blowhorn app, then returns here and keeps the token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml). It uses Blowhorn's native client sign-in: the browser answers on 127.0.0.1 with a one-time code this command redeems with a PKCE verifier; there is no client secret, and the token is never printed.
+
+After sign-in it reads your plan once; an account without a Blowhorn plan is sent straight to https://cloud.blowhorn.ai to start the beta. `--no-browser` prints the sign-in address instead of opening it; `--json` opens no browser either, its first line names the address to open (the desktop app runs `--no-browser` `--json` and opens it itself). `--dry-run` names where it would sign in and opens, waits for and saves nothing.
 
 ```text
 blowhorn auth login [OPTIONS]
@@ -113,7 +117,9 @@ Output: json with `--json`, text otherwise.
 
 Show or set whether your completed runs can appear in the public activity feed.
 
-Reads and writes shareActivityPublicly in your Blowhorn account's preferences (GET /api/identity/users/profile, PUT /api/identity/users/preferences with that one field, so no other preference changes). It belongs to the account, so every computer you use Blowhorn on follows it. On, your completed runs can appear in the public activity feed on blowhorn.ai, linked to your profile only when your profile is public. Off, they stay visible only inside your org. Not set reads as on. With no flag it reads your account and always exits 0: signed out or unreachable, it reports on and says why. `--on` and `--off` save the setting and exit 1 when your account cannot be written. `--dry-run` reads and sends nothing.
+Reads and writes shareActivityPublicly in your Blowhorn account's preferences (GET /api/identity/users/profile, PUT /api/identity/users/preferences with that one field, so no other preference changes). It belongs to the account, so every computer you use Blowhorn on follows it. On, your completed runs can appear in the public activity feed on blowhorn.ai, linked to your profile only when your profile is public. Off, they stay visible only inside your org. Not set reads as on.
+
+With no flag it reads your account and always exits 0: signed out or unreachable, it reports on and says why. `--on` and `--off` save the setting and exit 1 when your account cannot be written. `--dry-run` reads and sends nothing.
 
 ```text
 blowhorn auth share-activity-publicly [OPTIONS]
@@ -144,7 +150,9 @@ Output: json with `--json`, text otherwise.
 
 Create a Blowhorn account from the command line, with no browser.
 
-Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it. It also keeps the API token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the signup verifier are never printed. `--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a signup started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
+Asks Blowhorn for a signup challenge, sends your details, and emails a six-digit code to the address you give. When the code arrives (check the inbox and the spam folder), the same command with `--signup-id` and `--code` verifies it. It also keeps the API token in this computer's credential store (the Keychain on a Mac, Credential Manager on Windows; elsewhere a file only you can read beside cloud.yaml), the same way `blowhorn auth login` does. The token, your password and the signup verifier are never printed.
+
+`--password-stdin` reads the password from stdin (preferred for agents); `--password` is also accepted. `--json` prints one object and never prompts. `--resend` asks Blowhorn to email a new code for a signup started on this computer. `--dry-run` names what would be sent and sends, waits for and saves nothing. To create an account in your browser instead, use `blowhorn auth login --signup`.
 
 ```text
 blowhorn auth signup [OPTIONS]
@@ -182,7 +190,9 @@ Output: json with `--json`, text otherwise.
 
 Show whether Blowhorn credentials and an entitlement attestation are present.
 
-Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's. `--offline` makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a credential store prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token this program can read is kept.
+Reports token configured (never the token value), organization id, api_base, enforcement mode (`BLOWHORN_ENTITLEMENT`), and a summary of the last Feature read. Live, it first re-reads the signed-in account from Blowhorn (name, photo, organizations, plan) into cloud.yaml and follows the organization your Blowhorn session in the browser has selected; `BLOWHORN_CLOUD_ORGANIZATION` still wins when set, and the plan read and shown is that organization's.
+
+`--offline` makes no network request (the desktop app runs it at launch): it counts a token only when this program can read it, as every command that reaches your account reads it, and it never shows a credential store prompt. Exits 3 when this computer is not signed in: no token, a token Blowhorn refused, or Blowhorn could not be reached. `--offline` exits 3 only when no token this program can read is kept.
 
 ```text
 blowhorn auth status [OPTIONS]

@@ -28,6 +28,41 @@ from `chrome://extensions` in the Google Chrome profile you use, add it from
 [the Chrome Web Store](/docs/how-to/set-up/install-the-chrome-extension/#from-the-chrome-web-store)
 in that profile. If it is already listed but turned off, turn it on instead.
 
+## Turned off, and Chrome asks you to accept permissions
+
+Chrome's menu says Blowhorn is disabled and offers **Accept permissions**, and
+pressing it leaves the extension off. `chrome://extensions` shows Blowhorn
+turned off, and the Blowhorn app says that profile needs the extension.
+
+Chrome does this by itself, most often on Windows, after it resets a
+profile's protected settings on start ("Chrome detected that some of your
+settings were corrupted by another program and reset them"). The reset drops
+every extension in the profile. When the profile is signed in to a Google
+account that syncs extensions, Chrome then adds Blowhorn again from the
+account, and when the account last saw an older Blowhorn version it adds it
+without its permissions. Blowhorn has not asked for anything new: the prompt
+lists the permissions it always had
+([Chrome extension permissions](/docs/reference/extension-permissions/)).
+
+To turn it back on, in the Chrome profile that shows the prompt:
+
+1. Open `chrome://extensions` and find Blowhorn.
+2. Turn its switch on. Chrome lists the permissions under "The newest version
+   of "Blowhorn" has been disabled because it requires more permissions."
+   Press **Re-enable**.
+3. If the switch goes back off, press **Remove** on Blowhorn, then add it
+   again from
+   [the Chrome Web Store](/docs/how-to/set-up/install-the-chrome-extension/#from-the-chrome-web-store)
+   in that profile. An install you start yourself is given its permissions
+   when you press **Add extension**.
+4. Open the Blowhorn side panel and check that it says "You're all set".
+
+Removing the extension clears what it kept in that profile; the side panel
+connects it to the app again when you open it. Your
+content, schedule and accounts are in your Blowhorn account and are not
+touched. Other extensions the reset dropped come back the same way: add each
+one again from the Chrome Web Store.
+
 ## Not connected
 
 ### Windows preview
@@ -88,7 +123,20 @@ before the app requires it.
 After an update, the Service screen's Extension rows say the same thing: a
 profile whose extension is behind the app reads "update available", and one
 below the version Blowhorn needs reads "update needed". A behind extension
-still runs.
+still runs, and never holds an app update back.
+
+A profile whose extension is a whole major version behind the app (2.6.2
+while the app is 3.0.17, for example) reads "a major version behind" and
+is listed first, by name. While any profile is that far behind, a notice
+above the rows counts those profiles and names the same way to update:
+open Chrome in that profile and use **Upgrade** or **Check for update** in
+the Blowhorn popup. The extension still runs there.
+
+**Dismiss** puts the notice away for the profiles it counted; the rows
+keep saying which ones they are, and the notice comes back if another
+profile falls a major version behind or the app reaches its next major
+version. Profiles that share a version a few releases behind are counted
+on one line, with every profile under **Show all profiles**.
 
 ## "Update the Blowhorn app" when the app is current
 

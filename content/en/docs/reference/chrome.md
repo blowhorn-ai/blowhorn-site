@@ -278,8 +278,16 @@ Chrome is meant to stay behind the app you are using and a scheduled run
 that starts while you type elsewhere should leave your keystrokes where they
 were. It says once, on stderr, `Google Chrome was not running; opening
 it with profile <name> (blowhorn-engine-1000).` When Chrome is running
-on other profiles only, the mapped profile is not open, so Blowhorn opens
-that profile's window in the running Chrome, in the background too, and
+on other profiles only, the mapped profile is not open. On a Mac Blowhorn
+then asks the running Chrome to load that profile with no window, and the
+extension opens the profile's window itself, behind the window you are
+using: your window keeps the keyboard, so what you type next stays in the
+profile you are typing in. An extension older than this behavior does not
+start in a profile with no window; Blowhorn waits 10 seconds for it, then
+opens the profile's window the way Chrome itself does, which makes it
+Chrome's key window when Chrome is the app in front. Update the extension
+to avoid that. On other systems Blowhorn opens that profile's window in the
+running Chrome, and
 says `Google Chrome profile '<folder>' for <name> was not open; opening it
 in the background.` Either way the run resumes as
 soon as the Blowhorn extension reports in: that profile's native host
@@ -652,7 +660,7 @@ With the extension driver, a run uses one of two behaviors:
 | visible screenshot | captured through the debugger, without selecting the tab | captured through the debugger, without selecting the tab |
 | input | synthetic unless `BLOWHORN_EXTENSION_INPUT=trusted` | trusted unless `BLOWHORN_EXTENSION_INPUT=synthetic` |
 | bringing the tab forward | never. When Blowhorn needs you it turns the Blowhorn group yellow and opens it, posts a notification when "Tell me when something needs me" is on in Posture, and waits for you to click the tab | the same |
-| no Chrome window open | that profile stops and you are asked to open a Chrome window. Opening one itself would bring Chrome in front of what you are doing. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
+| no Chrome window open | Blowhorn opens a window in that profile behind the window you are using, without giving it the keyboard, and works there. If Chrome does not open it, that profile stops and you are asked to open a Chrome window. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
 
 In background mode a run keeps working while your computer's display is asleep or
 its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,
@@ -687,7 +695,7 @@ the same way:
 | --- | --- |
 | `side_tab` (the default) | an inactive tab right after the tab you are on, in your window |
 | `own_window` | the selected tab of one window of Blowhorn's own, opened without focus in Chrome's normal window state at the size of the window you used last and 56 px to its right, so it sits mostly behind yours with an edge showing. It holds its own Blowhorn tab group, collapsed or open as above. Blowhorn closes it when a run ends, unless you put a tab of your own in it, and makes a new one for the next run. If you close it first, it makes a new one too |
-| `split_view` | a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. The split tab is not put in the Blowhorn tab group: Chrome keeps both tabs of a split in one group, so grouping it would move your tab into the Blowhorn group and out of any group of your own. If your tab is in a group of yours, Chrome shows the split tab in that group until the run ends, and Blowhorn leaves the group as you made it. A step that needs you has no group to turn yellow; the Blowhorn button and the side panel say what is needed. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as `own_window` above. [Tell which pane is Blowhorn's](/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns) shows the split with the side panel open |
+| `split_view` | a tab in a split view beside the tab you are on, in your window, on Chrome 155 or later. Your tab stays selected and the split tab is visible, so the page reads a real size and a real screen position. The split tab is not put in the Blowhorn tab group: Chrome keeps both tabs of a split in one group, so grouping it would move your tab into the Blowhorn group and out of any group of your own. If your tab is in a group of yours, Chrome shows the split tab in that group until the run ends, and Blowhorn leaves the group as you made it. A step that needs you has no group to turn yellow; the Blowhorn button and the side panel say what is needed. While the run has its tab, the side panel says which of the two split tabs is Blowhorn's, the left or the right, and follows a swap of the panes. On an older Chrome, or when the split cannot be made, Blowhorn works in a window of its own instead, as `own_window` above. [Tell which pane is Blowhorn's](/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns) shows the split with the side panel open |
 
 Either way nothing takes focus, your selected tab stays selected, and focus
 emulation is on as the extension mode says. The window is never minimized,
@@ -1165,7 +1173,15 @@ or it does not parse - is never read as signed out: each platform whose
 sign-in is a cookie carries `session_unread: true` beside
 `signed_in: false`, the text form says "sign-in not read", and
 discovery records nothing about those sign-ins in your Blowhorn account.
-`session_unread` is absent when the sign-in was read. In the same way, a
+`session_unread` is absent when the sign-in was read. Before it says so,
+discovery and `chrome confirm` ask the Blowhorn extension connected in that
+same profile which sites are signed in and until when. The extension answers
+presence and expiry only, never a cookie value, for X, LinkedIn, Reddit,
+Hacker News and Slack; a site it could check is then read as signed in or
+signed out, with `session_expires_at` from its answer. GitHub stays unread
+while the profile is open, because the extension has no access to it, and so
+does every site when the extension is not connected, is an older version, or
+is busy with a run. The ask opens no tab and does not interrupt a run. In the same way, a
 `Login Data` file that is there but cannot be read - Google Chrome holds
 an open profile's saved logins locked - is never read as no saved login:
 each platform with no `username` carries `saved_login_unread: true`
@@ -1229,7 +1245,11 @@ reads only "Session found", never signed in. A sign-in whose cookie file
 could not be read (`session_unread`) reads "Couldn't read the sign-in
 in Chrome.", never "Not found yet", and one whose saved logins could not
 be read (`saved_login_unread`) and that shows no sign-in reads "Couldn't
-read the saved logins in Chrome.". A survey that records keeps the
+read the saved logins in Chrome.". Under the **Discover** button, the
+sites whose sign-in could not be read are named with their Chrome
+profile and the step that lets the next read through: "Couldn't check X
+in Work. Close every Google Chrome window that uses Work, then choose
+Discover." A survey that records keeps the
 expiry on the account in your Blowhorn account (below).
 
 For LinkedIn, X and Reddit the account is the browser sign-in, so

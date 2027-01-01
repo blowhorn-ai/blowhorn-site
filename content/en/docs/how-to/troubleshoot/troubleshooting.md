@@ -1,5 +1,5 @@
 ---
-title: "Find a fix by symptom"
+title: "Troubleshooting"
 description: "Start from the symptom: find the fix for what Blowhorn just told you."
 weight: 190
 ---
@@ -57,6 +57,11 @@ Start from what you saw. Each symptom names its fix page.
 - **The Blowhorn extension is not installed in your Chrome profile.** Choose
   **Add to Chrome** in that profile. Reloading Chrome cannot add an extension.
   See [Fix the Chrome extension connection](/docs/how-to/troubleshoot/extension-connection/#extension-not-installed).
+- **Chrome says Blowhorn is disabled, and Accept permissions leaves it off.**
+  Chrome reset that profile's settings and added the extension again without
+  its permissions. Turn it on from `chrome://extensions`, or remove it and add
+  it again. See [Fix the Chrome extension
+  connection](/docs/how-to/troubleshoot/extension-connection/#turned-off-and-chrome-asks-you-to-accept-permissions).
 - **The extension says not connected, or the versions mismatch.** Re-approve
   the connection after an update, or check which install route is on disk with
   `blowhorn chrome extension-status`. See [Fix the Chrome extension

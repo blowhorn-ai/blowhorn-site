@@ -47,6 +47,25 @@ when the profile records no account for the platform yet. To fix each:
   new account, unmap the old one with
   `blowhorn profile accounts <profile> --unmap <id>`, sign in as the new
   account, and run `blowhorn profile status --check-sessions`, which records it.
+- **"Account switched during the run".** The account signed in changed after the
+  run's first check, for example through the platform's account switcher or a
+  sign-in in another tab. Blowhorn looks again right before it presses a publish
+  control and stops that press when the member is not the one it checked at the
+  start, naming the account now signed in, so no publish press is made and the
+  post stays queued. If it cannot read the account at all, it stops with its own
+  message saying so. Later rows in the same run stop too.
+
+  Sign the Chrome profile back in as the account your Blowhorn profile records
+  and run the activity again. On X, Instagram and Facebook the look reads the
+  sign-in cookie and opens no page. On LinkedIn, Reddit and Hacker News,
+  Blowhorn also opens the platform's own page once at the start of each post
+  after the first, before it types anything, and stops the row there if another
+  member (or nobody it can read) is signed in. That is one extra page load per
+  post.
+
+  The look right before the press only confirms: a page that names nobody, or
+  only another handle, does not stop the run, and the run says it was not
+  rechecked.
 - **The signed-in page names no username.** On Reddit, Blowhorn reads the name
   only from the page's own account markup and opens no account address. On
   LinkedIn, it asks the platform's own account address (`/in/me/`) for it in the
@@ -111,15 +130,16 @@ sign in to LinkedIn there"). Choose **Open in Google Chrome** to open that Chrom
 LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of the
 list.
 
-Once Blowhorn sees the sign-in, it records it as the profile's account in your
-Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
-button opens the same steps for your own profile. Home offers it only once Blowhorn has read
-your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
+Once Blowhorn sees the sign-in, it records it as the profile's account in your Blowhorn
+account, and the row says it found you signed in. Home's **Connect a social account** button
+opens the same steps for your own profile. Home offers it only once Blowhorn has read your
+accounts and found none connected, with a line saying you're signed in to Blowhorn and a
 social account is what's missing; while your accounts can't be read, Home offers no button
-rather than guess. The set-up steps hold only that
-guidance and **Open in Google Chrome**: they have no fields to fill in and never ask for a
-password. An account Blowhorn should sign in to for you with a stored
-username and password is set up from Terminal only (below).
+rather than guess.
+
+The set-up steps hold only that guidance and **Open in Google Chrome**: they have no fields to
+fill in and never ask for a password. An account Blowhorn should sign in to for you with a
+stored username and password is set up from Terminal only (below).
 
 **Discover** reads **Checking…** while Blowhorn reads your Chrome
 profiles, then says what it found:
@@ -336,9 +356,8 @@ scope, as they do today.
 
 Some organizations do not approve the Blowhorn GitHub app. Keep a personal
 access token beside the app's connection and Blowhorn reads those
-organizations with it. In the desktop app, open the profile and paste the
-token in the **Personal access token** field under Connect GitHub. From the
-command line:
+organizations with it. In the desktop app, open the profile's GitHub row and
+use **Add token** (or **Change token**). From the command line:
 
 ```bash
 blowhorn profile set ada GH_PERSONAL_ACCESS_TOKEN=<token>
@@ -352,27 +371,50 @@ never replaces it. Remove it on its own with a blank value:
 blowhorn profile set ada GH_PERSONAL_ACCESS_TOKEN=
 ```
 
+A token pasted under the app's key (by the setup wizard, or in an earlier
+version of the row's panel) cannot renew itself. When it expires, use **Disconnect** on the profile's GitHub row to remove
+it, then connect the app again or add a personal access token.
+
 Blowhorn chooses the token for each read:
 
 1. The app's token reads first.
 2. The personal access token reads a repository or organization only when
    GitHub's answer to the app proves the app is refused there. That
    means the organization requires single sign-on the app's token lacks, its OAuth app
-   access policy has not approved the app, or the app's token lacks the scope
+   access restrictions have not approved the app, or the app's token lacks the scope
    the endpoint needs. A rate limit or a missing repository is not such proof.
+   An organization that restricts the app refuses it only for private
+   repositories: the app still reads that organization's public repositories,
+   traffic included, and the token takes over once a private one is refused.
    Later reads of that organization go straight to the token for the rest of
    the run.
-3. The personal access token reads everything when the profile has no app
-   connection.
+3. The personal access token reads when the profile has no app connection:
+   analytics, `source` and the status check use it. `find` still reads with
+   the app's token alone.
 
 A read that falls back is still only a read. Follow, star, post and every other
 write use the app's token, and a profile with only a personal access token
 sends none of them.
 
-Both tokens must sign in as the account the profile records. A token for
-another account is stopped by the same check as the app's, and the profile
-reads nothing. `blowhorn analytics --platform github` shows which token read
-each profile in its summary's **Read with** column.
+Both tokens must sign in as the account the profile records. A token for another
+account is never saved: `profile set` (for `GH_TOKEN` or
+`GH_PERSONAL_ACCESS_TOKEN`), the setup wizard and the GitHub row each ask GitHub
+which account the pasted token belongs to. They refuse it when it is not the
+profile's, with a message naming both accounts. (The row shows that message
+beside the field, and offers no way to keep the token as the other account).
+
+A profile that records no GitHub account yet has nothing to compare with: name
+the account with the token to have it checked, for example `blowhorn profile set
+ada GH_USERNAME=ada GH_PERSONAL_ACCESS_TOKEN=<token>`. Without one, the token is
+saved and every run asks you to record the account first. A token that was
+stored before this check, or whose owner changed, is stopped by the same check
+on every run: analytics, `source`, follow, star and amplify read or send nothing
+for the profile, and `profile status --check-platform github` reports the
+mismatch as an error so it shows up in setup.
+
+A token the check cannot read at all, such as an expired one, is skipped with a
+note while the app is connected. `blowhorn analytics --platform github` shows
+which token read each profile in its summary's **Read with** column.
 
 Setup names, for each organization the account belongs to, whether the app or
 the token reads it. Run it after storing the token:
@@ -386,6 +428,31 @@ The token needs:
 - **Classic token:** `public_repo`, or `repo` for private repositories.
 - **Fine-grained token:** Metadata read, and Administration read on a
   repository for its traffic.
+
+Reading a repository's visits and clones is the one read that needs more than
+the account's own token: GitHub gives its traffic only to people with write
+access to the repository ("for repositories that you have write access to" on
+GitHub's traffic page). The token's account must have that access, and the
+fine-grained permission GitHub names for both traffic calls is Administration
+(read).
+
+GitHub's page names no classic scope for them, so a classic token is judged by
+what the answer says: Blowhorn reads the refusal's own
+`x-accepted-oauth-scopes` and `x-oauth-scopes` headers, and a token that lacks
+the accepted scope is reported as missing it, with the scopes it holds. A
+fine-grained token carries no scope header, so Blowhorn reports the permission
+GitHub names in `x-accepted-github-permissions`; with neither header it
+reports GitHub's status and message as they are, since GitHub answers 404 for
+a repository the token cannot see as well as for one that does not exist.
+
+A repository the token cannot read fails its own row only.
+
+Stars and release downloads need no more than the token's own access to the
+repository. GitHub's pages for "Get stargazer count" and "Get repository star
+history" name the fine-grained permission Metadata (read), and "List releases"
+names Contents (read); for a public repository all three work without any token
+permission. Blowhorn never lists stargazers, which GitHub limits to admins and
+collaborators.
 
 Blowhorn stores the token sealed in your Blowhorn account, like every other
 credential, and never prints it.
@@ -517,11 +584,30 @@ given to your own Google Cloud OAuth client: Blowhorn ships none.
    blowhorn profile auth --platform youtube --profile ada
    ```
 
-   Google's consent page opens in your default browser. Sign in, choose the
-   channel and allow access. Blowhorn waits up to five minutes for the
+   Google's consent page opens in your default browser, starting with
+   Google's account chooser. Choose the Google account, then the channel
+   the profile records; the command prints that channel's address before
+   the page opens. Allow access. Blowhorn waits up to five minutes for the
    answer on 127.0.0.1, then stores `YT_OAUTH_REFRESH_TOKEN` and
    `YT_OAUTH_SCOPES` in the profile's YouTube credential, with the client
    from step 3 when it came from the environment.
+
+   A YouTube consent is given to one channel, and only Google's page
+   chooses it. Before storing the consent, Blowhorn asks the Data API which
+   channel it is for (one quota unit). When the profile records a channel
+   and the consent is for another one, or for a Google account with no
+   channel, nothing is stored: the run names the channel the consent
+   reached and the one the profile records, so you can run the command
+   again and choose the right one. When the profile records no channel yet,
+   the consent is kept and the run names its channel, with the
+   `blowhorn profile accounts --page` command that records it.
+
+   If Google does not offer the channel you mean, the Google account you
+   chose cannot reach it through the YouTube Data API. Sign in as the
+   channel's owner, or as an owner or manager of its Brand Account. People
+   added only under **Settings**, **Permissions** in YouTube Studio can
+   manage the channel in Studio, but Google does not let them use it
+   through the API.
 
    The browser tab then says **Consent given**. If the consent ran in Google
    Chrome with the Blowhorn extension installed, the tab closes itself a
@@ -618,9 +704,11 @@ separate, and runs across the organization; see
 Blowhorn posts to Instagram in your signed-in Google Chrome. A Business or
 Creator account can instead publish through Instagram's Graph API with an
 access token from Meta's Unified Login, which needs no browser and no
-Facebook Page. That path is still being built: until it passes its live
-check, Blowhorn sends nothing to Instagram with the token, and the check
-below runs only as a preview.
+Facebook Page. Publishing is still being built: until it passes its live
+check, Blowhorn publishes nothing to Instagram with the token, and the check
+below runs only as a preview. The messages commands do use the token: a
+`messages reply` sends a real reply (see [Reply to Instagram
+messages](/docs/how-to/grow/reply-to-instagram-messages/)).
 
 Store the account's numeric ID and its access token in the profile's
 credential:
@@ -631,6 +719,24 @@ blowhorn profile set ada IG_USER_ID=17841400000000000 IG_ACCESS_TOKEN=EAAB...
 
 A token made under Meta's older Instagram Login does not work here. The
 account ID is the same number under both.
+
+### Messages
+
+To read message threads and reply, the token also needs the
+`instagram_basic` and `instagram_manage_messages` permissions, and **Allow
+access to messages** must be on in the Instagram app. If Meta refuses a
+message call for a missing permission, connect the Instagram account again
+with both permissions and store the new token with `profile set`. See
+[Reply to Instagram messages](/docs/how-to/grow/reply-to-instagram-messages/).
+
+### Comments
+
+To read and answer comments on your own posts, the token needs the
+`instagram_basic` and `instagram_manage_comments` permissions, plus
+`instagram_manage_messages` for a private message to a commenter. If Meta
+refuses a call for a missing permission, connect the Instagram account again
+and store the new token with `profile set`. See
+[Reply to Instagram comments](/docs/how-to/grow/reply-to-instagram-comments/).
 
 ### Check the Instagram access token
 
@@ -670,6 +776,40 @@ live check, step 2 sends nothing and answers:
 ```text
 blowhorn: profile auth cannot run this: a profile auth that signs in or stores a credential, before its live check is approved
 ```
+
+### Like and unlike through Facebook Login
+
+Instagram's like API (`POST` and `DELETE /<account id>/likes`) is served only
+to Facebook Login, for a Business or Creator account linked to a Facebook
+Page. It needs the `instagram_basic` and `instagram_manage_engagement`
+permissions, and the second one reaches your own Meta app only after Meta's
+App Review. Store the account's numeric ID and the token that connection
+issues beside any Unified Login token:
+
+```bash
+blowhorn profile set ada IG_USER_ID=17841400000000000 IG_FB_ACCESS_TOKEN=EAAG...
+```
+
+Then like a post or comment by its Graph ID, and take it back with `--undo`:
+
+```bash
+blowhorn like --platform instagram --profile ada --target 17895695668004550 --dry-run
+blowhorn like --platform instagram --profile ada --target 17895695668004550
+blowhorn like --platform instagram --profile ada --comment-id 17999999999999999 --undo
+```
+
+Blowhorn sends one call per like. If Meta's answer cannot be read, the row
+says `sent, outcome not read` and the like is never repeated. If Meta refuses
+a post or comment, the run prints Meta's own words. Meta does not serve
+Stories or private accounts, and more than 50 requests in 5 seconds locks the
+account out for an hour, so Blowhorn paces its likes and stops the run on a
+throttle answer. Your Risk Profile's caps (60 likes a day on Instagram) hold
+every like.
+
+A profile without this connection likes through your signed-in Chrome
+instead: name the post by its Instagram address
+(`--target https://www.instagram.com/p/<code>/`). That route cannot unlike,
+and until its live check passes it needs `BLOWHORN_RUST_LIVE_LIKE=1`.
 
 ## Related
 

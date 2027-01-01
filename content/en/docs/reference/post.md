@@ -28,12 +28,59 @@ text input and post submission; the editor stages are not applicable on an
 API platform). A dry run that simulates cleanly therefore does not prove
 the editor or typing would work on the real run. A dry run whose profile the account check refuses (signed in as another account, or no account confirmed) ends with exit 1 and says the reason whole above the summary table, so a script can tell it from a passing rehearsal. A live run the account check stops exits 1 too, under `--profile all` as well: nothing is sent for the refused profile or activity, and with `-v` the summary reads `failed: the account check refused the post`. The `comment` queue does the same, reading `failed: the account check refused the comment`. Neither exits 1 for this when the same run sent or clicked something your account could not record, so that a retried job does not send it twice.
 
+With `--json`, a run that publishes or simulates publishing prints one JSON
+object alone on stdout and sends its lines and tables to stderr, so a
+script can parse stdout whole. A dry run and a real run print the same
+fields, and `dry_run` tells them apart:
+
+```bash
+blowhorn post --profile company --platform bluesky --dry-run --json
+```
+
+```json
+{"ok": true, "dry_run": true, "platform": "bluesky", "status": "completed",
+ "pending": [{"activity": 2, "profile": "company", "platform": "bluesky", "destination": "",
+              "scheduled": "2026-11-20 00:00:00", "amplify": "", "preview": "Release day."}],
+ "results": [{"profile": "company", "platform": "bluesky", "total": 1, "succeeded": 1, "failed": 0,
+              "held": 0, "unread": 0, "status": "simulation completed - publishing not validated"}]}
+```
+
+`pending` lists the posts found due and `results` holds one entry per
+profile, the two tables as data. On a dry run `succeeded` counts posts
+simulated, never published. A run that exits 1 prints the same fields with
+`ok: false` and an `error` sentence. GitHub's `--amplify` adds `already`
+(the reactions the target already carried) to each result, and `--message`
+adds the sent message's `link`.
+
+`--check-queue` and `--resolve-studio-draft` publish nothing, and with
+`--json` each prints its own object alone on stdout, its lines on stderr:
+
+```bash
+blowhorn post --check-queue --profile all --platform bluesky --json
+```
+
+```json
+{"ok": true, "check_queue": true, "platform": "bluesky", "status": "completed",
+ "pending": [{"activity": 2, "profile": "company", "platform": "bluesky", "destination": "",
+              "scheduled": "2026-11-20 00:00:00", "amplify": "", "preview": "Release day."}],
+ "notices": []}
+```
+
+`pending` holds the rows a run would publish, the PENDING POSTS table as
+data, and `notices` every other line the check prints, such as the
+exclusions applied and each `WARNING:`. `--resolve-studio-draft --json`
+prints `resolve_studio_draft: true`, a `resolved` entry for each pending
+YouTube upload (its `activity`, `profile`, a `result` of `cleared`, `none`
+or `not_cleared`, and the `detail` sentence) and `notices`. A line either
+one refuses, or a store that does not answer, prints `ok: false` and
+`error`, as a publishing run does.
+
 `--dry-run --payload-stdin` is a dry fire of one post that is not saved:
 the post's values (the fields `content save` takes, naming one Profile and
 one Platform) arrive as JSON on stdin and take the same dry run, printing
 each stage as it is reached (`Dry fire · signin · signed in to LinkedIn`).
 It writes nothing to your Blowhorn account - no post, routine, ledger entry
-or run record - and `--json` ends with the result. Hacker News is refused,
+or run record - and `--json` ends with the dry fire's own result, its stages. Hacker News is refused,
 because its dry run signs in. The app's New order uses it for **Dry fire**.
 
 A YouTube order is refused, with or without a Data API consent, and exits

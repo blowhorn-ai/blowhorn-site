@@ -70,6 +70,9 @@ environment variables.
 | `defaults.headless` | `BLOWHORN_HEADLESS` | off | Unattended background window |
 | `defaults.headed` | `BLOWHORN_HEADED` | off | Visible window in front |
 | `defaults.dry_run` | `BLOWHORN_DRY_RUN` | off | Simulate every run |
+| `defaults.warmup` | `BLOWHORN_WARMUP` | on | Hold a new profile or a new computer to cautious while it warms up (see [Warmup](#warmup)). Only an explicit `false` turns it off |
+| `defaults.warmup_days` | `BLOWHORN_WARMUP_DAYS` | `14` | How many whole days a warm-up lasts, 1 to 30. A value outside that range keeps 14 |
+| `defaults.warmup_start_percent` | `BLOWHORN_WARMUP_START_PERCENT` | `25` | The share of cautious's daily caps a warm-up starts at, 1 to 100, rising evenly to all of them on the last day. A value outside that range keeps 25 |
 | `defaults.pace` | `BLOWHORN_PACE` | `normal` | `fast`, `normal`, `slow`, or a number; commands that never pause accept and ignore it |
 | `defaults.pace_by_platform` | `BLOWHORN_PACE_BY_PLATFORM` | none | A pace per platform, in `defaults.pace`'s values: `x: slow, linkedin: 1.5`. A platform with no entry runs at `defaults.pace`; a `--pace` flag or `BLOWHORN_PACE` covers every platform. `config show --json` reports each platform's effective pace and which setting supplied it |
 | `defaults.no_mouse_move` | `BLOWHORN_NO_MOUSE_MOVE` | off | Skip the pointer simulation before clicks |
@@ -213,7 +216,9 @@ Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk 
 
 ### Outreach
 
-Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
+Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and `blowhorn subscribe` is outreach, so it runs under Weapons free. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently.
+
+YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
 
 ### Pause after a challenge
 
@@ -229,9 +234,11 @@ How many times a failed scheduled job may be tried again: cautious 0, standard 0
 
 ### Warmup
 
-A new profile or a new computer runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses cautious's 14-day window for every choice, so a brisk choice does not shorten a new profile's cautious period.
+A new profile or a new computer runs cautious for scheduled jobs until it has history, whatever preset was chosen, and its caps ramp over that period: from about a quarter of cautious's caps on day one to cautious's full caps by day 14. The per-preset figures in the table (14, 7, 3 days) are the values `risk show` reports for each preset; the gate that holds scheduled jobs uses the warm-up's own window for every choice, so a brisk choice does not shorten a new profile's cautious period.
 
-A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 15-day ledger window warms up again.
+The warm-up is on by default and has three settings: `defaults.warmup` (on or off), `defaults.warmup_days` (14) and `defaults.warmup_start_percent` (25). Turning it off is explicit: only `false` does it, and a value nobody can read keeps it on. With it off, a new profile runs the preset you chose from its first run, still under every cap, quiet hour and published limit. In the app, the switch is under Posture › Limits › When and who says yes.
+
+A run you start yourself is not held by the warmup, only warned about, and it follows the chosen preset's caps, quiet hours and outreach. A profile idle longer than the 31-day ledger window (the longest warm-up you can set, and a day more) warms up again.
 
 ### The run history every limit counts
 
@@ -240,11 +247,11 @@ Caps, spacing, warmup, the pause after a challenge and each platform's published
 The history is not trusted when:
 
 - it could not be read;
-- it lacks a run from the last 72 hours that your account accepted from this computer, or a run of any computer from that time is filed under another organization;
+- it lacks a run from the last 72 hours that your account accepted from this computer, or a run of any computer from that time is filed under another organization (the background service's own record of each pass counts toward no limit, so it is never looked for);
 - it is too long to read back 72 hours;
 - this computer's own run record could not be opened, or holds a damaged line from that time.
 
-Then no limit can be checked, so a scheduled pass runs nothing and a run you start yourself is held with the reason. `--ignore-risk` runs it once anyway, but never past a limit the platform publishes, counted from the runs that could be read. `schedule why` and `schedule list` name the hold.
+Then no limit can be checked, so a scheduled pass runs nothing and a run you start yourself is held with the reason. When runs are missing or filed under another organization, the hold also says when it can run again: once the newest of them is more than 72 hours old, or sooner if the history lists them again. `--ignore-risk` runs it once anyway, but never past a limit the platform publishes, counted from the runs that could be read. `schedule why` and `schedule list` name the hold.
 
 This computer's record names the organization each run was made in, so profiles of the same name in two organizations never share a count. A line written by an earlier version names none; it counts toward the limits of whichever organization is selected, and never ends a warmup.
 
@@ -381,17 +388,27 @@ The gate's own names (`outreach_per_day`, `share_per_day`,
 `reaction_per_day`) work too. A platform with no such action refuses the
 key by name, as do a zero, a negative or a fractional count.
 
-A user cap can only lower: a value above the built-in ceiling is accepted
-and simply never binds, and a preset's share or a warmup can still take
-the effective cap lower. The count is the run history in your account and
-[this computer's own run record](#the-run-history-every-limit-counts),
-over the trailing 24 hours, so the cap holds on every computer sharing
-the account. A send whose control was clicked with no confirmation read
-back (`clicked, outcome not read`) counts toward the caps as a sent one
-does, since it may have gone out; a row it holds stays queued, reads `held` with the reason
-`daily cap (N <action> a day, your cap)`, and runs when the oldest counted
-action ages past a day. A post or comment run checks the caps again before each row, a connect run before each person, an accept run before each invitation, a follow run before each account, an invite run before each person it selects, and a star run before each repository, counting what the run has already sent, so one run never sends more than the caps leave; what is left stays queued, on the roster, pending or not yet invited or starred, and the run says it was held for a later run. A post run's summary names the cap that held each row, such as `2 held (hourly cap)` or `1 held (daily cap)`. Caps are per day only; the built-in hourly
-ceilings are unchanged.
+A user cap can only lower: a value above the built-in ceiling is accepted and
+simply never binds, and a preset's share or a warmup can still take the
+effective cap lower. The count is the run history in your account and [this
+computer's own run record](#the-run-history-every-limit-counts), over the
+trailing 24 hours, so the cap holds on every computer sharing the account.
+
+A send whose control was clicked with no confirmation read back (`clicked,
+outcome not read`) counts toward the caps as a sent one does, since it may have
+gone out; a row it holds stays queued, reads `held` with the reason `daily cap
+(N <action> a day, your cap)`, and runs when the oldest counted action ages past
+a day. A post or comment run checks the caps again before each row, a connect
+run before each person, an accept run before each invitation, a follow run
+before each account, an invite run before each person it selects, and a star run
+before each repository.
+
+Each check counts what the run has already sent, so one run never sends more
+than the caps leave; what is left stays queued, on the roster, pending or not
+yet invited or starred, and the run says it was held for a later run. A post
+run's summary names the cap that held each row, such as `2 held (hourly cap)` or
+`1 held (daily cap)`. Caps are per day only; the built-in hourly ceilings are
+unchanged.
 
 Set one with `blowhorn config set defaults.caps.x.post_per_day 3` (an
 empty value clears it), or write the map in the file. For one profile

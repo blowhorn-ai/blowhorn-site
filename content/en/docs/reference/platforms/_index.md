@@ -38,7 +38,7 @@ in the how-to guides linked under Related.
 
 <!-- BEGIN generated reach: cargo xtask capabilities-docs; do not edit -->
 
-Eight platforms work today. Four drive your own signed-in Google Chrome through the extension: LinkedIn, X, Reddit, and Hacker News. Four work through their APIs above the browser: Slack, Bluesky, GitHub, and YouTube. Instagram, TikTok, and Facebook are coming soon and not generally available yet.
+Eight platforms work today. Three drive your own signed-in Google Chrome through the extension: LinkedIn, X, and Reddit. Five work through their APIs above the browser: Hacker News, Slack, Bluesky, GitHub, and YouTube. Instagram, TikTok, and Facebook are coming soon and not generally available yet.
 
 <!-- END generated reach -->
 
@@ -119,6 +119,7 @@ attribute -- but never a higher one. See
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Post to Hacker News](/docs/how-to/publish/post-to-hacker-news/) - the strictest platform, worked.
 - [Post to YouTube](/docs/how-to/publish/post-to-youtube/) - uploads, comments, replies, likes and analytics through the Data API, worked.
+- [Subscribe to YouTube channels](/docs/how-to/publish/subscribe-to-youtube-channels/) - a subscribe through the Data API, with its daily cap.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.
 - [Messages and exit codes](/docs/reference/messages/) - what a refusal means.
 - [Who can post as whom](/docs/explanation/eligibility/) - why a credential is permission.

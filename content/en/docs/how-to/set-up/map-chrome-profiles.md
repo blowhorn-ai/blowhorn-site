@@ -99,7 +99,10 @@ credentials stay, and a run of every profile skips it. A profile you had
 already excluded stays excluded. Marking it in use again removes that skip
 only when this screen added it. An account you mark not in use is recorded
 in `.blowhorn.chrome-not-in-use.json` beside your config, and a run on this
-computer skips that account. Marking that account in use later clears the
+computer skips that account: nothing posts as it, and no search, watch or
+joined-subreddits refresh reads that platform as it. So does the session check,
+the app's timed one included: it opens no page and makes no call for that
+account, and its last result stays as it was. Marking that account in use later clears the
 skip for the Blowhorn profile, including a refusal recorded on another
 Chrome profile. The credential stays.
 The next time you open Confirm troops, those activities start unchecked.
@@ -109,9 +112,16 @@ profile has not expired, and "Signed in as" only when the session itself
 names the account. "Saved login for" is a username saved in that profile,
 which may not be the account signed in now. "Couldn't read the sign-in in
 Chrome." means Blowhorn could not open that profile's cookie file, so it does
-not know whether the profile is signed in; wait a moment and choose
-**Discover** again. Nothing about that sign-in is saved to your Blowhorn account
-until it can be read. "Couldn't read the saved logins in Google Chrome." means
+not know whether the profile is signed in. Google Chrome can hold that file
+locked for as long as the profile is open (it does on Windows). When the
+Blowhorn extension is connected in that profile, Blowhorn asks it instead,
+so X, LinkedIn, Reddit, Hacker News and Slack are found while the profile
+stays open. Otherwise, and for GitHub, waiting does not help: close every
+Google Chrome window that uses that profile, then choose **Discover** again. The line under the button names the sites and the profile,
+such as "Couldn't check X in Work. Close every Google Chrome window that uses
+Work, then choose Discover." Only the sites that could not be checked are
+named; a site found in the same profile is listed as found. Nothing about an
+unread sign-in is saved to your Blowhorn account until it can be read. "Couldn't read the saved logins in Google Chrome." means
 Blowhorn could not open that profile's saved logins (Google Chrome holds them
 locked while the profile is open), so it does not know whether a username is
 saved there. Whether the profile is signed in is read from the cookie file, as

@@ -67,6 +67,17 @@ next time you open Blowhorn it starts the service again, but only if quitting
 the app stopped it: a service you stopped yourself with `blowhorn service stop`
 stays stopped until you run `blowhorn service start`.
 
+Windows reads each state of that task as it is. A running task reads **On duty** in the
+rail and **Running** on This computer, with the pass in flight when there is one. A
+task you stopped, or one that is set up but not running, reads **This computer is off
+duty** with **Start the service**, which starts it again. A task that was never set up
+reads the same with **Register the service**.
+
+Blowhorn also starts a set-up task that has died while the app is open, at most once
+every ten minutes; a task you stopped with `blowhorn service stop` stays stopped.
+**Status can't be read** appears only when the engine itself could not read the task,
+and then it names the reason.
+
 ## When the service keeps exiting
 
 If This computer says the background service keeps exiting, the service starts,
@@ -109,11 +120,11 @@ The card lists the steps for that code, and each step Blowhorn can take is a but
 | Not running | `blowhorn-desktop-1006` | **Restart the service**, **Register the service**, **Open service log**, **Contact support** |
 | Keeps failing, cause not read | `blowhorn-desktop-1007` | **Register the service**, **Open service log**, **Contact support** |
 
-Four other states show their code and steps in the banner under the header: turned off in a Mac's System Settings (`blowhorn-desktop-1008`, **Open Login Items**), running from another copy of Blowhorn (`blowhorn-desktop-1009`, **Register the service**), passes stopped while the process is alive (`blowhorn-desktop-1010`, **Restart the service**, **Open service log**, **Contact support**), and a status that cannot be read (`blowhorn-desktop-1011`, **Read again**). [Error codes](/docs/reference/error-codes/) lists each code's causes in full.
+Four other states show their code and steps in the banner under the header: turned off in a Mac's System Settings (`blowhorn-desktop-1008`, **Open Login Items**), running from another copy of Blowhorn (`blowhorn-desktop-1009`, **Register the service**). The other two are passes stopped while the process is alive (`blowhorn-desktop-1010`, **Restart the service**, **Open service log**, **Contact support**), and a status that cannot be read (`blowhorn-desktop-1011`, **Read again**). [Error codes](/docs/reference/error-codes/) lists each code's causes in full.
 
 After you take one, the screen reads the service again and says whether it now runs. The **On duty** switch follows the same state: it cannot read on while the screen says the service is not running.
 
-A service the engine diagnosed as exiting gets the same card with its own code, such as `blowhorn-engine-1007`, and the cause in the diagnosis's words, with four quick buttons (**Restart the service**, **Re-register the service**, **Open service log**, **Report the issue**); the full card with its remediations stays on the Troubleshooting tab.
+A service the engine diagnosed as exiting gets the same card with its own code, such as `blowhorn-engine-1007`, and the cause in the diagnosis's words, with four quick buttons (**Restart the service**, **Re-register the service**, **Open service log**, **Report the issue**). The full card with its remediations stays on the Troubleshooting tab.
 
 The app also checks on its own. At launch it confirms the service process is actually alive and on this app's version, not only that the system holds its registration, and starts it again when it finds it registered but dead. While Blowhorn runs, the schedule state arriving with the service dead starts it again, at most once every ten minutes while it stays dead. A registration that fails is tried again every two minutes, up to thirty times, and the failure is shown on This computer instead of sitting silent.
 
@@ -141,17 +152,16 @@ A run that sets `BLOWHORN_USER_DATA_DIR` (a test, a packaged check, or a second
 copy of the app's data) does not register, re-register, or remove the shared
 background service. Scheduling on this computer runs from the normal install.
 
-That run also leaves `~/.zshrc`, `~/.local/bin`, the app's open-at-login item,
-the `blowhorn://` link handler and the installed app in `/Applications` alone.
-It never reads the account you signed in with in your login Keychain, and it
-keeps its own sign-in and Google Chrome folders inside its data folder, along with
-the files the app writes for the Chrome side panel and the last schedule reads it
-shows while the engine is slow. So it never changes what the side panel in your own
-Google Chrome shows. Its icon
-reads `test`, and its tooltip says `Blowhorn (test)`.
-It still reads the service's state, so Setup shows it, and when it quits it
-stops any Chrome it started on a throwaway folder under the system temp
-directory.
+That run also leaves `~/.zshrc`, `~/.local/bin`, the app's open-at-login item, the
+`blowhorn://` link handler and the installed app in `/Applications` alone. It never
+reads the account you signed in with in your login Keychain. It keeps its own
+sign-in and Google Chrome folders inside its data folder, along with the files the
+app writes for the Chrome side panel and the last schedule reads it shows while the
+engine is slow. So it never changes what the side panel in your own Google Chrome
+shows. Its icon reads `test`, and its tooltip says `Blowhorn (test)`.
+
+It still reads the service's state, so Setup shows it, and when it quits it stops
+any Chrome it started on a throwaway folder under the system temp directory.
 
 The normal install registers the service only after it has written `engine.json`.
 Until that file exists, it waits and tries again quietly, so the service does

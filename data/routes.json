@@ -572,6 +572,22 @@
               "default": true
             }
           ]
+        },
+        {
+          "id": "analytics",
+          "name": "Collect performance statistics",
+          "group": "recon",
+          "summary": "Record reach figures so you can watch the trend.",
+          "status": "shipped",
+          "behavior": "Reads the points and comments of your stories, the replies to your comments and your account's karma from Hacker News's public read API, once a day, with no sign-in and no page visit. Karma gained per day is the difference between two daily readings and is marked derived.",
+          "limits": "Read-only. Hacker News gives only the current karma, so the history starts the day the first reading is made. Karma is never shown as followers and is in no cross-platform total.",
+          "routes": [
+            {
+              "route": "api",
+              "credential": "None (Hacker News' public read API)",
+              "default": true
+            }
+          ]
         }
       ]
     },
@@ -664,6 +680,27 @@
             {
               "route": "api",
               "credential": "Slack bot token",
+              "default": false
+            }
+          ]
+        },
+        {
+          "id": "analytics",
+          "name": "Collect performance statistics",
+          "group": "recon",
+          "summary": "Record reach figures so you can watch the trend.",
+          "status": "shipped",
+          "behavior": "Reads the reactions and replies of the messages Blowhorn sent, once a day, and the member count of each channel it posts to as a daily level of that channel, with the Slack app's own token.",
+          "limits": "Read-only; needs no paid Slack plan. Slack gives only the current member count, so each day's reading is the history. Members are never followers. A channel the token cannot read is skipped on its own and the run names the permission Slack says is missing.",
+          "routes": [
+            {
+              "route": "api",
+              "credential": "Slack bot token",
+              "default": true
+            },
+            {
+              "route": "api",
+              "credential": "Slack user token",
               "default": false
             }
           ]
@@ -917,8 +954,8 @@
           "group": "recon",
           "summary": "Record reach figures so you can watch the trend.",
           "status": "shipped",
-          "behavior": "Reads your account's follower and following counts through the GitHub API with the profile's own token, one reading a day, and records them in your Blowhorn account.",
-          "limits": "Read-only. Stars, traffic and downloads are not read yet. A profile with no token is skipped under all.",
+          "behavior": "Reads your account's follower and following counts through the GitHub API with the profile's own token, one reading a day, and records them in your Blowhorn account. For each repository you name as owner/repo, it also reads visits, unique visitors, clones and unique cloners per day, the repository's star count and the stars it gained each day (back two years on the first run), and the downloads of its releases, in total and for each release. It also reads its forks, watchers, open issues and pull requests, the issues and pull requests opened, closed and merged each day, the forks gained each day (back two years on the first run), the commits each day (back 52 weeks on the first run), its contributors and its community health.",
+          "limits": "Read-only. Repository traffic needs a token with write access to the repository, and GitHub keeps only the last 14 days: a gap longer than that shows as missing days, never zero. Stars and release downloads need no more than the token's own access to the repository (Metadata and Contents read), never list stargazers, and stars are never shown as followers. GitHub gives downloads as a running total, so downloads per day are the difference between two readings, marked derived. GitHub computes commit and contributor statistics on demand and answers 202 until they are ready: that part shows as waiting and is read on the next run, never waited for. A profile with no token is skipped under all.",
           "routes": [
             {
               "route": "api",
@@ -1028,6 +1065,34 @@
           ]
         },
         {
+          "id": "subscribe",
+          "name": "Subscribe to a channel",
+          "group": "ranks",
+          "summary": "Subscribe to a channel you chose, one at a time.",
+          "status": "shipped",
+          "behavior": "Subscribes your channel to the YouTube channel you name, by its address, ID or handle, through YouTube's Data API with the profile's consent. A subscribe that is already in place sends nothing.",
+          "limits": "At most 20 subscribes a day per profile under Weapons free (YouTube itself allows 75), and fewer if your Daily Caps outreach slider is lower. Held under the default posture; it runs under Weapons free or once with --ignore-risk. Never your own channel, and a repeat in one run is refused. Subscribes are spaced 30 to 90 seconds apart.",
+          "risk": {
+            "grade": "risky",
+            "text": "Many subscribes in a day, or subscribes offered in exchange for subscribes, look like fake engagement.",
+            "sources": [
+              "youtube-fake-engagement"
+            ]
+          },
+          "routes": [
+            {
+              "route": "api",
+              "credential": "Google consent (YouTube Data API)",
+              "default": true
+            },
+            {
+              "route": "browser",
+              "credential": "Chrome sign-in",
+              "default": false
+            }
+          ]
+        },
+        {
           "id": "analytics",
           "name": "Collect performance statistics",
           "group": "recon",
@@ -1050,7 +1115,7 @@
       "slug": "instagram",
       "name": "Instagram",
       "availability": "coming-soon",
-      "reach": "Browser, through the extension",
+      "reach": "Instagram's API first, the extension where no API serves the action",
       "docs": "/docs/reference/platforms/instagram/",
       "operations": [
         {
@@ -1084,6 +1149,30 @@
           "summary": "Record reach figures so you can watch the trend.",
           "status": "planned",
           "behavior": "Planned: reads recent posts, per-post insights and your follower count."
+        },
+        {
+          "id": "follow",
+          "name": "Follow accounts",
+          "group": "ranks",
+          "summary": "Follow an account, or some of its followers.",
+          "status": "planned",
+          "behavior": "Planned: follows the accounts you name, through the extension, since Instagram's API cannot follow."
+        },
+        {
+          "id": "unfollow",
+          "name": "Unfollow accounts",
+          "group": "ranks",
+          "summary": "Unfollow an account.",
+          "status": "planned",
+          "behavior": "Planned: unfollows the accounts you name, through the extension, since Instagram's API cannot unfollow."
+        },
+        {
+          "id": "message",
+          "name": "Reply to a direct message",
+          "group": "broadcast",
+          "summary": "Answer a private message someone sent you.",
+          "status": "planned",
+          "behavior": "Planned: lists your message threads and sends a text reply within 24 hours of the other person's last message."
         }
       ]
     },
