@@ -695,9 +695,9 @@ Blowhorn desktop app has no screen for creating one.
 as a Remote MCP and leaves the OAuth client fields empty so dynamic
 client registration can run.
 
-Cloud 1.0.429 and later serve 47 tools through the gateway: 37 reads
-and ten writes. Earlier Cloud releases served fewer: 45 at 1.0.418
-through 1.0.428, 37 at 1.0.416 and 1.0.417, 23 at 1.0.415, 15 at 1.0.412
+Cloud 1.0.433 and later serve 52 tools through the gateway: 42 reads
+and ten writes. Earlier Cloud releases served fewer: 47 at 1.0.429
+through 1.0.432, 45 at 1.0.418 through 1.0.428, 37 at 1.0.416 and 1.0.417, 23 at 1.0.415, 15 at 1.0.412
 through 1.0.414, and 14 at 1.0.405 through 1.0.411. `tools/list` shows
 the set your connection has today. The server also serves the resource
 `cloud://account/context` (who you are, your organizations, your plan
@@ -754,11 +754,38 @@ where you stand.
 | `updateOrgSchedulePause` | Write | `controls:write` | No | Pauses or resumes all of the organization's scheduled work. A run in progress finishes |
 | `updateOrgScheduleStop` | Sensitive write | `controls:write` | No | Stops, or releases the stop on, all of the organization's scheduled work. Running work ends at its next safe point and is not finished later |
 | `getActivityResult` | Read | `analytics:read` | Yes | Shows what happened to one content item: whether it went out, its link, and how it was received and the follower change around it, where measured |
-| `listActivityMetrics` | Read | `analytics:read` | Yes | Lists how each post was received (impressions, clicks, reactions and more), one reading per export day |
+| `listActivityMetrics` | Read | `analytics:read` | Yes | Lists how each post was received (impressions, clicks, reactions and more), from LinkedIn page exports today. A later export adds a row for its own day, so a post's current figures are its newest row, and its rows are never summed |
 | `listContentMetrics` | Read | `analytics:read` | Yes | Lists daily content figures of the organization's pages |
-| `listFollowerMetrics` | Read | `analytics:read` | Yes | Lists daily new-follower figures of the organization's pages |
-| `listFollowerHistory` | Read | `analytics:read` | Yes | Lists follower totals over time for the organization's profiles and pages |
+| `listFollowerMetrics` | Read | `analytics:read` | Yes | Lists each day's new followers of the organization's pages, from LinkedIn page exports today. A figure is net of unfollows, so it can be negative, and a blank export cell is null, never zero |
+| `listFollowerHistory` | Read | `analytics:read` | Yes | Lists follower totals per day for the organization's profiles and pages, from readings a computer collected. A day with no row was not read, which is not a zero |
 | `listFollowerDemographics` | Read | `analytics:read` | Yes | Lists who follows the organization's pages, by location, job function, seniority, industry or company size |
+| `listMetricSubjects` | Read | `analytics:read` | Yes | Lists the profiles and pages whose figures the organization keeps, ordered by platform, kind and external reference |
+| `listMetricDefinitions` | Read | `analytics:read` | No | Lists the figures each platform can report, with each one's unit and its kind: `flow` adds across days, `stock` is a level, `cumulative` is a running total, and `window` is a period as the platform measured it and never adds |
+| `listActivities` | Read | `analytics:read` | Yes | Lists the organization's posts, videos, submissions, comments and releases with their latest figures, newest first, or highest first by one figure when `rankBy` names it (which needs `since`) |
+| `listMetricRollups` | Read | `analytics:read` | Yes | Lists stored figures per subject for one `grain` (`week`, `month`, `quarter`, `year` or `window`). A `computed` row is the sum or level of the days it covers; a `reported` row is the platform's own figure for a window and is never the sum of its days |
+| `listMetricTotals` | Read | `analytics:read` | Yes | Lists one row per period for one `grain` (`week`, `month`, `quarter` or `year`), summed across the organization's subjects from their stored figures, oldest period first |
+
+**The history reads.** `listActivities`, `listMetricRollups` and
+`listMetricTotals` are windowed by the organization's plan. Each plan has a
+history window, which is how many days back from today (UTC) its reads may
+show. A read never returns a row dated before the window's first day, and a
+request that reaches further back is answered with fewer days, not refused.
+Each of these three answers a `historyWindow` object beside its rows:
+
+| Field | What it means |
+|-------|---------------|
+| `days` | How many days back the plan lets the read show. 999999999999 means no limit |
+| `earliestShown` | The first day the read may show. Never before 1970-01-01 |
+| `earliestKept` | The earliest day kept for what the read selects, whatever the window; null when nothing is kept. It shows how much history waits behind the window |
+| `narrowed` | True when the window hid rows the request's range would otherwise have reached |
+| `followersAtStart` | The follower level on the window's first day: for each profile or page the read selects, its newest follower reading on or before `earliestShown`, summed. Null when none has one. It gives a chart its starting point |
+
+`listMetricSubjects` and `listMetricDefinitions` list what is kept and what
+each platform reports, not figures, so they carry no window. The figures
+that `listActivityMetrics`, `listFollowerMetrics` and `listFollowerHistory`
+answer come from exports and collection, and each answers `latestReadingAt`,
+when the newest matching reading was recorded. When it is null or old, the
+figures are stale.
 | `listRuns` | Read | `events:read` | Yes | Lists the run records your computers wrote: each action run or scheduler tick, with its status, counts and error |
 | `getRunSummary` | Read | `events:read` | Yes | Summarizes the run records your computers wrote as counts, in total and grouped by command, profile, platform, host, source or kind |
 | `listRunKinds` | Read | `events:read` | Yes | Lists the distinct kinds of run your computers have recorded, to offer as filters for the run history |
@@ -1014,8 +1041,8 @@ point, and that work is not finished later; prefer the pause.
 
 A call can fail in two places, and a client has to read both.
 
-An HTTP error can mean the request was refused or the gateway lost Cloud's
-reply. If the reply was lost, a write may already have taken effect.
+The request itself can be refused, with an HTTP status. The tool did not
+run:
 
 | HTTP status | When | What to do |
 |-------------|------|------------|
@@ -1023,14 +1050,9 @@ reply. If the reply was lost, a write may already have taken effect.
 | `403` `insufficient_scope` | The OAuth token does not carry the scope the tool needs. The `WWW-Authenticate` header's `scope` names the scope the tool needs first, then the scopes the token already holds. Nothing ran | Authorize again with every scope named, or keep the connection without that tool |
 | `408` | The gateway did not receive the whole request body in 20 seconds (`blowhorn-mcp-1014`). Nothing was sent to Cloud | Send the request again |
 | `429` | The gateway's rate limit (`blowhorn-mcp-1010`). The answer carries `Retry-After`, and nothing was sent to Cloud | Wait the seconds in `Retry-After`, then retry |
-| `502` | The connection to Cloud failed (`blowhorn-mcp-1011`), or Cloud returned a redirect (`blowhorn-mcp-1013`) | For reads, retry after a pause. For writes, check the outcome before retrying |
+| `502` | The gateway could not connect to Cloud (`blowhorn-mcp-1011`), or Cloud answered a redirect, which the gateway never follows (`blowhorn-mcp-1013`) | Retry after a pause, waiting longer each time |
 | `503` | Cloud could not check the token (`temporarily_unavailable`, with `Retry-After: 5`), or the gateway's rate limiter is unavailable. Nothing ran | Wait the seconds in `Retry-After` when the answer carries it, else pause, then retry |
-| `504` | The gateway timed out waiting for Cloud (`blowhorn-mcp-1012`) | For reads, retry after a pause. For writes, check the outcome before retrying |
-
-After a `502` or `504`, check whether a write already took effect
-before retrying. For `createSchedule` and `insertContentItem`, reuse the
-original `idempotencyKey` if the first request included one. If you cannot
-verify the result and have no original key, tell the user the outcome is unknown.
+| `504` | Cloud did not start to answer in 20 seconds (`blowhorn-mcp-1012`) | Retry after a pause. A write may have gone through: read the item first, or repeat the create with the same `idempotencyKey` |
 
 The gateway's `blowhorn-mcp-NNNN` codes are in the
 [Error codes table](https://github.com/blowhorn-ai/blowhorn-mcp/blob/master/hosted/README.md#error-codes)

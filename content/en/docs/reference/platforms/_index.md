@@ -119,6 +119,7 @@ attribute -- but never a higher one. See
 - [Preview and publish queued posts](/docs/how-to/publish/post-content/) - the posting run.
 - [Post to Hacker News](/docs/how-to/publish/post-to-hacker-news/) - the strictest platform, worked.
 - [Post to YouTube](/docs/how-to/publish/post-to-youtube/) - uploads, comments, replies, likes and analytics through the Data API, worked.
+- [Subscribe to YouTube channels](/docs/how-to/publish/subscribe-to-youtube-channels/) - a subscribe through the Data API, with its daily cap.
 - [Content queue columns and activity states](/docs/reference/content-queue/) - every column each platform reads.
 - [Messages and exit codes](/docs/reference/messages/) - what a refusal means.
 - [Who can post as whom](/docs/explanation/eligibility/) - why a credential is permission.

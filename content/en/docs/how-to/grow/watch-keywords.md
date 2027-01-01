@@ -26,6 +26,10 @@ followed.
   `all` searches Bluesky and GitHub and says Reddit was not searched, and the
   app offers no watch on Reddit. Reading Reddit also needs the **Read Reddit**
   permission: see [Let a watch read Reddit](#let-a-watch-read-reddit).
+- A watch never reads Reddit as a profile whose Reddit account is marked not
+  in use on this computer (on **Confirm troops**): a watch on Reddit is
+  refused, and a watch on `all` searches Bluesky and GitHub and says Reddit is
+  marked not in use.
 
 ## Watch from the app
 
@@ -99,12 +103,18 @@ You do not have to open Findings to learn that a watch found something:
 - After a watch run records new findings, a notice in the lower-right corner
   of the app says how many, such as "Watch report: 3 new findings from your
   keyword watches" (in the plain voice, "3 new findings from your keyword
-  watches"). Click it to open Findings on the **New** tab. A run that finds
+  watches"). Click it to open Findings on the **New** tab, showing only the
+  findings of the watch or watches the notice is about. A run that finds
   nothing new shows no notice.
 - While the app's window is closed or minimized and Blowhorn is still
   running, the same news comes as a system notification titled "New
-  findings". Click it to open the window on Findings' **New** tab. Your
-  system's own notification settings decide whether it is shown.
+  findings". Click it to open the window on Findings' **New** tab, showing
+  only that watch's findings. Your system's own notification settings decide
+  whether it is shown.
+- When Findings opens from a notice, the line above the list names the watch,
+  such as "Showing your watch for “retry”". Click **Show all watches** to see
+  what every watch found. The **Findings** button in Activity always opens
+  every watch's findings.
 - The **Findings** button in Activity shows how many findings are still new.
   The number goes down as you mark them.
 - Findings a watch recorded while the app was closed are announced the next
@@ -130,7 +140,8 @@ place. It is off by default. With it on:
 - You are told once a day, not after each run: the first time that day a
   watch run finishes with something new, or when you open the app after
   findings came in. The notice reads like "Daily report: 5 new findings from
-  2 keyword watches". A day with nothing new says nothing.
+  2 keyword watches", and clicking it opens Findings on the findings of those
+  watches. A day with nothing new says nothing.
 - Findings' **New** tab starts with **New by watch**: how many findings are
   still new for each watch and platform, most first. **Open newest** opens
   that watch's newest finding in your browser.
@@ -157,6 +168,16 @@ The first line names the watch and the run. Each platform then says how many
 results it read and how many are new, and lists the new ones. On the first run
 every result is new; run the same command again and only what appeared since is
 listed.
+
+Before Reddit findings are offered again, the watch checks they are still
+there. After its search, a run opens the Reddit page of up to five earlier
+findings that are still new or snoozed, that the search did not show again and
+that nothing has checked for a day, longest unchecked first. A post that was
+removed or deleted leaves Findings for good; one still there stays as it was.
+The run says what it checked, such as "Reddit: re-read 2 earlier findings; 1
+was removed or deleted and is no longer offered." These pages count toward
+Reddit's daily page limit like search pages, and are opened only after the
+search, so the search always comes first.
 
 The same profile, platform, keywords and filters are the same watch, and a
 subreddit's name and a link to it are the same filter. `--limit` changes how

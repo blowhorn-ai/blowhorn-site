@@ -377,8 +377,11 @@ Blowhorn chooses the token for each read:
 2. The personal access token reads a repository or organization only when
    GitHub's answer to the app proves the app is refused there. That
    means the organization requires single sign-on the app's token lacks, its OAuth app
-   access policy has not approved the app, or the app's token lacks the scope
+   access restrictions have not approved the app, or the app's token lacks the scope
    the endpoint needs. A rate limit or a missing repository is not such proof.
+   An organization that restricts the app refuses it only for private
+   repositories: the app still reads that organization's public repositories,
+   traffic included, and the token takes over once a private one is refused.
    Later reads of that organization go straight to the token for the rest of
    the run.
 3. The personal access token reads when the profile has no app connection:
@@ -572,11 +575,30 @@ given to your own Google Cloud OAuth client: Blowhorn ships none.
    blowhorn profile auth --platform youtube --profile ada
    ```
 
-   Google's consent page opens in your default browser. Sign in, choose the
-   channel and allow access. Blowhorn waits up to five minutes for the
+   Google's consent page opens in your default browser, starting with
+   Google's account chooser. Choose the Google account, then the channel
+   the profile records; the command prints that channel's address before
+   the page opens. Allow access. Blowhorn waits up to five minutes for the
    answer on 127.0.0.1, then stores `YT_OAUTH_REFRESH_TOKEN` and
    `YT_OAUTH_SCOPES` in the profile's YouTube credential, with the client
    from step 3 when it came from the environment.
+
+   A YouTube consent is given to one channel, and only Google's page
+   chooses it. Before storing the consent, Blowhorn asks the Data API which
+   channel it is for (one quota unit). When the profile records a channel
+   and the consent is for another one, or for a Google account with no
+   channel, nothing is stored: the run names the channel the consent
+   reached and the one the profile records, so you can run the command
+   again and choose the right one. When the profile records no channel yet,
+   the consent is kept and the run names its channel, with the
+   `blowhorn profile accounts --page` command that records it.
+
+   If Google does not offer the channel you mean, the Google account you
+   chose cannot reach it through the YouTube Data API. Sign in as the
+   channel's owner, or as an owner or manager of its Brand Account. People
+   added only under **Settings**, **Permissions** in YouTube Studio can
+   manage the channel in Studio, but Google does not let them use it
+   through the API.
 
    The browser tab then says **Consent given**. If the consent ran in Google
    Chrome with the Blowhorn extension installed, the tab closes itself a

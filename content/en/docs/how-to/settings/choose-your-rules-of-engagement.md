@@ -200,7 +200,7 @@ each platform's built-in ceiling.
 - **Outreach:** on for established platforms, off on platforms still
   marked experimental in the Risk Profile table. Facebook, Instagram
   and TikTok are still being built. YouTube is a supported platform
-  and stays experimental: there is no subscribe command yet. See
+  and stays experimental, so `blowhorn subscribe` runs only under Weapons free. See
   [YouTube stays experimental](#youtube-stays-experimental).
 - **At once:** one profile at a time on a platform, and no preset limit
   on runs overall. Setting `defaults.concurrency.max_runs` adds one.
@@ -236,8 +236,8 @@ YouTube is a supported platform, and it is still marked experimental.
 That is not the same as a platform that is still being built.
 
 - **Outreach.** A subscribe stays off under Safety on and Weapons tight.
-  Weapons free turns outreach on, including on YouTube. There is no
-  subscribe command yet.
+  Weapons free turns outreach on, including on YouTube, where
+  `blowhorn subscribe` then runs.
 - **Cap shares.** A preset still takes a quarter, a half, or all of the
   Risk Profile ceilings. On YouTube those ceilings are 3 posts a day
   (1 an hour), 60 reactions a day (15 an hour), 20 comments a day (5 an
@@ -247,8 +247,9 @@ That is not the same as a platform that is still being built.
   2026-11-24; the pages are on the
   [YouTube reference](/docs/reference/platforms/youtube/#per-profile-daily-ceilings)).
 - **What actually holds an activity.** Each profile is also held to 3
-  uploads, 2 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5
-  subscribes a day. Those are Blowhorn's own ceilings. Only the upload
+  uploads, 2 Posts-tab posts, 10 comments, 10 replies and 20 likes a
+  day. Those are Blowhorn's own ceilings. Subscribes have none of
+  Blowhorn's: YouTube's own limit of 75 a day holds them. Only the upload
   count matches the Risk Profile post ceiling. Daily Caps on Posture
   can lower the Risk Profile gate. A scheduled YouTube activity counts
   as new activity on that gate. The per-activity ceilings still hold.

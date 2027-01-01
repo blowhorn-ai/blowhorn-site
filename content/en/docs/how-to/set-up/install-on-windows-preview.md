@@ -380,8 +380,28 @@ account.
 Before it quits, Blowhorn waits up to 20 seconds for the update helper to
 report that it started. If it does not, Blowhorn stays open, starts its
 background service again and says that nothing was installed; **Update now**
-can be tried again. The helper keeps a step log, `update.log`, in the update's
-folder under the update cache until the next launch removes it.
+can be tried again.
+
+**The background service comes back on the new version.** Stopping the service
+for an update waits for a pass in flight to finish, up to about a minute, with the
+update's progress still moving. A pass still running after that is ended, and
+the update is stopped, not installed, when the service cannot be confirmed stopped.
+The new version's first launch sets the service's start-at-sign-in task once,
+while it is still stopped, and the launch after that leaves it alone, so an
+update never reinstalls over a running service. Blowhorn then checks the service
+itself, with no account, network or schedule involved: the task is running, its
+loop is current and it runs the new version. A service you stopped yourself
+counts as done, because it is where you left it. If the service has not started
+on the new version within 90 seconds, Blowhorn sets the task again (up to two
+times), keeps the new version, and says that the service did not start, with the
+cause, on **This computer**.
+
+**What an update leaves behind.** `update-record.json` in the app's data folder
+(`%APPDATA%\Blowhorn`) holds one entry for each update: the versions, what the
+helper reported, and whether the service ended up running the new version
+(`complete`) or not (`not-started`, with its cause). The helper's step log,
+`update.log`, is moved to `update-logs` in that folder when the next launch
+removes the update's cache folder, and the logs of the last five updates stay.
 
 **Windows 3.0.30 cannot update itself in the app.** Its helper never runs, so
 **Update now** quits Blowhorn and installs nothing. Update from 3.0.30 by hand:

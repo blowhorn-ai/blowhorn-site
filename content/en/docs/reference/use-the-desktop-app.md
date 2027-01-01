@@ -493,7 +493,10 @@ Activity holds every post, routine and past run in one place.
   opens **Mark handled**, **Ignore** and **Snooze a week**, and on the other
   tabs **Move to new**. The **Findings** button shows how many findings are
   still new, and a notice in the lower-right corner says so when a watch run
-  records new ones; click the notice to open Findings on **New**. With the
+  records new ones; click the notice, or the system notification sent while
+  the window is closed or minimized, to open Findings on **New** showing only
+  the findings of the watches it names, with **Show all watches** above the
+  list to see every watch's. With the
   daily digest on, the **New** tab starts with **New by watch**, a count for
   each watch and platform with **Open newest**. See
   [Watch keywords](/docs/how-to/grow/watch-keywords/#watch-from-the-app).
@@ -598,7 +601,12 @@ runs refuse, or **Not set up**. Click a profile to open it. It has four tabs:
   the app password panel, which
   starts with one line for its case: not signed in to bsky.app, signed in with
   an app password, a sign-in that needs bsky.app opened once, or signed in as a
-  different account than the profile's. In setup and in Profiles, an app password
+  different account than the profile's. A Chrome profile with no Bluesky sign-in
+  at all still offers Bluesky: its row reads **Needs an app password to post.**
+  with **Add app password**, whose panel asks for the **Bluesky handle** (filled
+  with the profile's own handle when it has one) beside the app password, since
+  Bluesky signs in with those over its API and never needs Chrome. Once Bluesky
+  accepts them, Bluesky turns on for that Chrome profile and saves. In setup and in Profiles, an app password
   you paste must have "Allow access to your direct messages" turned on, or the
   check refuses it and says so, even one you used before.
 - **Snippets:** the ready-made comments this profile keeps for LinkedIn, Reddit
@@ -843,7 +851,8 @@ Blowhorn icon shows, whether Blowhorn starts with only the icon, opens at
 login, keeps this computer on duty after you quit, and dry fires by default. A
 switch something else holds off says why on the line under it, such as **Turn
 on Show in the menu bar first.** The two columns end on the same line, with
-**Skip for now** and **Open console** in one row under both. In a narrow
+**Skip for now** and **Open console** in one row under both; **Open console**
+stops just short of the round New activity button, never under it. In a narrow
 window the screen is one column in that order.
 
 If you are setting up for the first time, the app opens guided setup instead.

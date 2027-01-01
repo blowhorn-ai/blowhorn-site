@@ -94,6 +94,18 @@ X, and the run still completes. A `profile auth` row reads
 `failed (chrome unavailable)` or `failed (chrome profile refused)` with
 the sentence as its detail.
 
+`in use by blowhorn process ... · waiting up to 60s for it to finish`: a
+sign-in check (`profile status --check-sessions` or `--check-platform`)
+found another Blowhorn run using that profile on the same site, most
+often the desktop app's own timed check. It waits, then reads the
+session as usual. One check waits a minute in all, however many
+sessions are in use.
+
+`not checked · still in use by blowhorn process ...`: the other run was
+still going when the minute ended, so the check did not read that
+session. This is not a failed check and says nothing about the sign-in:
+the last recorded result is kept. Check again once that run finishes.
+
 `Chrome didn't respond. Make sure Chrome is open with the Blowhorn extension, then try again.`:
 a scheduled run's Chrome extension did not answer in time. Last Error shows
 this sentence. The log keeps the raw timeout line. Open Chrome with the

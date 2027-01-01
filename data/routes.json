@@ -1065,6 +1065,34 @@
           ]
         },
         {
+          "id": "subscribe",
+          "name": "Subscribe to a channel",
+          "group": "ranks",
+          "summary": "Subscribe to a channel you chose, one at a time.",
+          "status": "shipped",
+          "behavior": "Subscribes your channel to the YouTube channel you name, by its address, ID or handle, through YouTube's Data API with the profile's consent. A subscribe that is already in place sends nothing.",
+          "limits": "At most 20 subscribes a day per profile under Weapons free (YouTube itself allows 75), and fewer if your Daily Caps outreach slider is lower. Held under the default posture; it runs under Weapons free or once with --ignore-risk. Never your own channel, and a repeat in one run is refused. Subscribes are spaced 30 to 90 seconds apart.",
+          "risk": {
+            "grade": "risky",
+            "text": "Many subscribes in a day, or subscribes offered in exchange for subscribes, look like fake engagement.",
+            "sources": [
+              "youtube-fake-engagement"
+            ]
+          },
+          "routes": [
+            {
+              "route": "api",
+              "credential": "Google consent (YouTube Data API)",
+              "default": true
+            },
+            {
+              "route": "browser",
+              "credential": "Chrome sign-in",
+              "default": false
+            }
+          ]
+        },
+        {
           "id": "analytics",
           "name": "Collect performance statistics",
           "group": "recon",

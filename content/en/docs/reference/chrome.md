@@ -278,8 +278,16 @@ Chrome is meant to stay behind the app you are using and a scheduled run
 that starts while you type elsewhere should leave your keystrokes where they
 were. It says once, on stderr, `Google Chrome was not running; opening
 it with profile <name> (blowhorn-engine-1000).` When Chrome is running
-on other profiles only, the mapped profile is not open, so Blowhorn opens
-that profile's window in the running Chrome, in the background too, and
+on other profiles only, the mapped profile is not open. On a Mac Blowhorn
+then asks the running Chrome to load that profile with no window, and the
+extension opens the profile's window itself, behind the window you are
+using: your window keeps the keyboard, so what you type next stays in the
+profile you are typing in. An extension older than this behavior does not
+start in a profile with no window; Blowhorn waits 10 seconds for it, then
+opens the profile's window the way Chrome itself does, which makes it
+Chrome's key window when Chrome is the app in front. Update the extension
+to avoid that. On other systems Blowhorn opens that profile's window in the
+running Chrome, and
 says `Google Chrome profile '<folder>' for <name> was not open; opening it
 in the background.` Either way the run resumes as
 soon as the Blowhorn extension reports in: that profile's native host
@@ -652,7 +660,7 @@ With the extension driver, a run uses one of two behaviors:
 | visible screenshot | captured through the debugger, without selecting the tab | captured through the debugger, without selecting the tab |
 | input | synthetic unless `BLOWHORN_EXTENSION_INPUT=trusted` | trusted unless `BLOWHORN_EXTENSION_INPUT=synthetic` |
 | bringing the tab forward | never. When Blowhorn needs you it turns the Blowhorn group yellow and opens it, posts a notification when "Tell me when something needs me" is on in Posture, and waits for you to click the tab | the same |
-| no Chrome window open | that profile stops and you are asked to open a Chrome window. Opening one itself would bring Chrome in front of what you are doing. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
+| no Chrome window open | Blowhorn opens a window in that profile behind the window you are using, without giving it the keyboard, and works there. If Chrome does not open it, that profile stops and you are asked to open a Chrome window. A post moves on to the next profile; other commands end there, and nothing that did not happen is recorded | the same |
 
 In background mode a run keeps working while your computer's display is asleep or
 its screen is locked: focus emulation keeps Blowhorn's tab visible to Chrome,

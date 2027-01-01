@@ -49,7 +49,7 @@ never pauses, stops or changes a run: the run goes on while you write, and the
 | Page | The site and the kind of page, such as `linkedin.com/company/*/admin`. A handle, name, workspace or id in the address is replaced with `*`, and the query is dropped |
 | Versions | The extension, the Blowhorn app, Google Chrome and the operating system |
 | Trace | The run's steps so far: each step's kind, whether it worked, its error code and how long it took |
-| Errors | Up to 10 errors of the extension's own scripts, with addresses, emails and @names replaced |
+| Errors | Up to 10 errors of the extension's own scripts, each cut to its kind and the extension file and line, never its words |
 | Note | What you wrote |
 
 A report never holds a page's text, what Blowhorn typed, a full page address,

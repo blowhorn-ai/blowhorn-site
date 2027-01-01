@@ -231,7 +231,8 @@ only when you submit it.
 While Send failure reports is on, Blowhorn can also send a platform-drift
 capture. It does that when a Reddit post cannot find the title field, the body editor or
 the Post button, when Reddit does not land on the post page after Post is
-clicked, or when the posted title is not read back.
+clicked and the new post cannot be found in the subreddit's newest posts, or
+when the posted title is not read back.
 
 The capture is a support
 case marked platform-drift. It includes the command, the platform, the

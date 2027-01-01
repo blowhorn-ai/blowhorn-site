@@ -64,6 +64,7 @@ cause where the page would have been, such as Performance or Activity.
 | --- | --- | --- |
 | `The selected organization's plan does not include ...` | The organization has no Blowhorn plan, or one without this feature. Your permissions are not the problem. | The sentence names the plans that include it and who can change the plan. Ask an organization admin or owner to choose one on the plans page it names, or run `blowhorn auth switch-organization` to work in an organization whose plan includes it. |
 | `The signed-in Blowhorn account lacks permission in the selected organization.` | The organization's plan allows it, but your role there does not. | Ask an organization admin or owner for the permission, or switch organization. |
+| `Blowhorn's server does not serve '...' yet. It is not available on Blowhorn until then.` | Your account answered, but the server you are signed in to does not have the step named in quotes yet, such as `upsert_metric_subjects` when analytics stores a new page's readings. Nothing was written for that step. | Nothing on this computer fixes it, and running the command again gives the same answer. Tell your Blowhorn contact the name in quotes. |
 
 `blowhorn auth status --json` shows the selected organization's plan and the
 permissions your account holds there. These refusals are codes

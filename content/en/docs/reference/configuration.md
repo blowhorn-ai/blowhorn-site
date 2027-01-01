@@ -216,7 +216,7 @@ Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk 
 
 ### Outreach
 
-Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and there is no subscribe command yet, so a subscribe does not run. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
+Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and `blowhorn subscribe` is outreach, so it runs under Weapons free. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
 
 ### Pause after a challenge
 
@@ -245,11 +245,11 @@ Caps, spacing, warmup, the pause after a challenge and each platform's published
 The history is not trusted when:
 
 - it could not be read;
-- it lacks a run from the last 72 hours that your account accepted from this computer, or a run of any computer from that time is filed under another organization;
+- it lacks a run from the last 72 hours that your account accepted from this computer, or a run of any computer from that time is filed under another organization (the background service's own record of each pass counts toward no limit, so it is never looked for);
 - it is too long to read back 72 hours;
 - this computer's own run record could not be opened, or holds a damaged line from that time.
 
-Then no limit can be checked, so a scheduled pass runs nothing and a run you start yourself is held with the reason. `--ignore-risk` runs it once anyway, but never past a limit the platform publishes, counted from the runs that could be read. `schedule why` and `schedule list` name the hold.
+Then no limit can be checked, so a scheduled pass runs nothing and a run you start yourself is held with the reason. When runs are missing or filed under another organization, the hold also says when it can run again: once the newest of them is more than 72 hours old, or sooner if the history lists them again. `--ignore-risk` runs it once anyway, but never past a limit the platform publishes, counted from the runs that could be read. `schedule why` and `schedule list` name the hold.
 
 This computer's record names the organization each run was made in, so profiles of the same name in two organizations never share a count. A line written by an earlier version names none; it counts toward the limits of whichever organization is selected, and never ends a warmup.
 

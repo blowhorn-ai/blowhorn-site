@@ -100,8 +100,11 @@ needs something your earlier setup did not do.
   name it will be created under. The profiles you mark in use are the ones
   the next step installs into, and a profile you mark not in use is left
   alone. Chrome's main profile is not listed here, since Blowhorn never
-  works in it; a main profile an earlier setup already mapped is listed
-  and keeps its switch.
+  works in it, even when the Blowhorn extension is installed there (from
+  the Chrome Web Store or by Chrome sync); a line under the list names it
+  and says so. A main profile an earlier setup already mapped is listed
+  and keeps its switch. A profile without the extension is listed too:
+  the extension is added to it in the next step.
 
   If the main profile is the only one you have, the screen
   reads **Blowhorn needs a Google Chrome profile of its own**. Choose

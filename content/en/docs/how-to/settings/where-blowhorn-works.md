@@ -123,7 +123,9 @@ doing. When it needs you, it turns its tab group yellow and opens it, and waits 
 you to click its tab. In a split there is no group to turn yellow: Blowhorn's tab is
 already visible beside yours, and the Blowhorn button and the side panel say what is
 needed. If you close Blowhorn's window, the next run makes a new
-one. If no Chrome window is open at all, the run stops and asks you to open one.
+one. If no Chrome window is open in the profile, Blowhorn opens one behind the window you
+are using, without giving it the keyboard. If Chrome does not open it, the run stops and
+asks you to open one.
 
 Related: [Extension mode](/docs/reference/chrome/#extension-mode-classic-or-background),
 [`blowhorn chrome extension-mode`](/docs/reference/chrome/#blowhorn-chrome-extension-mode),

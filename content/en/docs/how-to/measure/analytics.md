@@ -219,8 +219,17 @@ counts of the newest day. They are not part of the totals above it.
 Reading traffic needs a token with write access to the repository; see
 [the GitHub token](/docs/how-to/set-up/platform-accounts/#github). A repository the token cannot read fails
 only its own row, with the missing scope or permission read from GitHub's answer,
-and the other repositories are read. Referring sites and popular content are not
-collected.
+and the other repositories are read.
+
+### Top referring sites and popular pages
+
+For each repository whose traffic was read, the same run reads GitHub's top referring
+sites and most viewed paths, at most 10 of each, and records each as a ranked list with
+its views and unique visitors. Each list covers GitHub's last 14 days: the day it was read
+and the 13 before. Reading the same window again replaces the stored list, so a daily run
+never adds a window to itself, and a window with no visits records an empty list. The
+lists need the same access as traffic. The **Referrers** and **Pages** columns of the
+traffic summary show how many entries each list held.
 
 ### Stars and release downloads
 

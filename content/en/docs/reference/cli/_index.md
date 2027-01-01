@@ -54,7 +54,7 @@ Global flags (available on all commands):
 Use `--exclude none` when you want to clear configured default exclusions for a single run.
 When you pass explicit profile names with `--profile your-profile,second-profile`, those named profiles are processed even if they appear in the configured exclusion list.
 
-With `--json`, `connect`, `accept`, `withdraw`, `invite`, `analytics`, `profile auth` and `profile status` print their progress lines on stderr as they happen and keep stdout for the one JSON document, on success and on failure; `profile auth`'s summary table goes to stderr too. A script can parse stdout whole, and a person still sees a sign-in prompt while the run waits. Without `--json` the progress lines stay on stdout.
+With `--json`, `connect`, `accept`, `withdraw`, `invite`, `analytics`, `profile auth` and `profile status` print their progress lines on stderr as they happen and keep stdout for the one JSON document, on success and on failure; `profile auth`'s summary table goes to stderr too. A script can parse stdout whole, and a person still sees a sign-in prompt while the run waits. Without `--json` the progress lines stay on stdout. `post` keeps stdout for its one JSON document the same way, on a dry run and a real one: its lines and tables are written to stderr when the run ends ([post reference](/docs/reference/post/)).
 
 Google Chrome is never run headless. With `--headless`, Chrome puts `HeadlessChrome/<version>` in the `User-Agent` header of every request while its client hints still say Google Chrome, which tells every site the run is automated. So `--headless` now means *unattended*: the browser opens as a background window (minimized, kept out of the foreground, the same window a flagless run opens), and no one is waited for at a sign-in or challenge. Use `--headed` when you want the window visible and in front so you can finish a sign-in yourself.
 
@@ -154,6 +154,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn stop`](/docs/reference/cli/stop/) | Stop everything, right now: on this machine, or on every machine sharing the store with `--all`. |
 | [`blowhorn storage`](/docs/reference/cli/storage/) | blowhorn storage: connect, disconnect, list, rename. |
 | [`blowhorn store`](/docs/reference/cli/store/) | Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. |
+| [`blowhorn subscribe`](/docs/reference/cli/subscribe/) | Subscribe a YouTube channel for a profile, through the YouTube Data API with the consent the profile already holds (profile auth `--platform` youtube). |
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this computer's local data from an earlier home into this one. |
