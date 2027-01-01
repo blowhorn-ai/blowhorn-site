@@ -92,7 +92,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn comments list
 
-List comments on an Instagram account's own posts, newest first, read live from Meta's Graph API. With `--media`, read one post's comments; with `--comment`, read one comment's replies; with neither, read the comments on the account's 10 newest posts that have any. Each comment shows its id (which reply, hide, unhide, delete and private-reply take), the person, when it was written, and whether it is hidden. Meta serves 50 comments a read. The comments are somebody's words to the account, so they are shown on screen only and are never saved or logged. Needs the profile's Instagram account (`IG_USER_ID` and `IG_ACCESS_TOKEN`) with the instagram_basic and instagram_manage_comments permissions; Meta's refusal for a missing permission is shown in its words, with how to reconnect the account.
+List comments on an Instagram account's own posts, newest first, read live from Meta's Graph API. With `--media`, read one post's comments; with `--comment`, read one comment's replies; with neither, read the comments on the account's 10 newest posts that have any. Each comment shows its id (which reply, hide, unhide, delete and private-reply take), the person, when it was written, and whether it is hidden. Meta serves 50 comments a read.
+
+The comments are somebody's words to the account, so they are shown on screen only and are never saved or logged. Needs the profile's Instagram account (`IG_USER_ID` and `IG_ACCESS_TOKEN`) with the instagram_basic and instagram_manage_comments permissions; Meta's refusal for a missing permission is shown in its words, with how to reconnect the account.
 
 ```text
 blowhorn comments list [OPTIONS]
@@ -130,7 +132,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn comments post
 
-Leave a top-level comment on one of the Instagram account's own posts, as the account, with the words you give. Blowhorn never comments by itself: nothing is sent until you run this. The comment counts toward Blowhorn's own ceiling on comments a day (10 for Instagram), counted on this computer. Meta serves only the account's own posts: a comment on someone else's post runs through the extension (blowhorn comment), never this command. A comment that goes out with no answer read is reported as sent, outcome not read, and is never repeated. `--dry-run` checks the post id, the words and the ceiling and sends nothing. The text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments permission.
+Leave a top-level comment on one of the Instagram account's own posts, as the account, with the words you give. Blowhorn never comments by itself: nothing is sent until you run this. The comment counts toward Blowhorn's own ceiling on comments a day (10 for Instagram), counted on this computer. Meta serves only the account's own posts: a comment on someone else's post runs through the extension (blowhorn comment), never this command.
+
+A comment that goes out with no answer read is reported as sent, outcome not read, and is never repeated. `--dry-run` checks the post id, the words and the ceiling and sends nothing. The text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments permission.
 
 ```text
 blowhorn comments post --media MEDIA (--text TEXT | --text-stdin) [OPTIONS]
@@ -166,7 +170,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn comments private-reply
 
-Send one private message to the person who wrote a comment on the Instagram account's own posts, with the words you give. Meta allows one private reply a comment, only within 7 days of the comment, and 750 calls an hour; a comment 7 days old or more is refused before the send call is made, and Meta's own refusal (a second private reply, for one) is shown in its words and never retried. Blowhorn never sends one by itself. A send with no answer read is reported as sent, outcome not read, and is never resent. The private reply is a message, not a comment, so it does not count toward the comment ceiling. `--dry-run` reads the comment and the days left and sends nothing. The text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments and instagram_manage_messages permissions.
+Send one private message to the person who wrote a comment on the Instagram account's own posts, with the words you give. Meta allows one private reply a comment, only within 7 days of the comment, and 750 calls an hour. A comment 7 days old or more is refused before the send call is made, and Meta's own refusal (a second private reply, for one) is shown in its words and never retried. Blowhorn never sends one by itself.
+
+A send with no answer read is reported as sent, outcome not read, and is never resent. The private reply is a message, not a comment, so it does not count toward the comment ceiling. `--dry-run` reads the comment and the days left and sends nothing. The text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments and instagram_manage_messages permissions.
 
 ```text
 blowhorn comments private-reply --comment COMMENT (--text TEXT | --text-stdin) [OPTIONS]
@@ -203,7 +209,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn comments reply
 
-Reply to one comment on the Instagram account's own posts, as the account, with the words you give. Blowhorn never replies by itself: nothing is sent until you run this. The reply is a comment, so Blowhorn's own ceiling on comments a day (10 for Instagram) holds it, counted on this computer. Meta answers one reply id, the only read-back: a reply that goes out with no answer read is reported as sent, outcome not read, and is never repeated. Meta serves only comments on your own posts and refuses any other in its words. `--dry-run` checks the comment id, the words and the ceiling and sends nothing. The reply text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments permission.
+Reply to one comment on the Instagram account's own posts, as the account, with the words you give. Blowhorn never replies by itself: nothing is sent until you run this. The reply is a comment, so Blowhorn's own ceiling on comments a day (10 for Instagram) holds it, counted on this computer. Meta answers one reply id, the only read-back: a reply that goes out with no answer read is reported as sent, outcome not read, and is never repeated.
+
+Meta serves only comments on your own posts and refuses any other in its words. `--dry-run` checks the comment id, the words and the ceiling and sends nothing. The reply text is not stored or logged. Needs the profile's Instagram account with the instagram_manage_comments permission.
 
 ```text
 blowhorn comments reply --comment COMMENT (--text TEXT | --text-stdin) [OPTIONS]

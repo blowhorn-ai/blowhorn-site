@@ -9,7 +9,7 @@ weight: 8200
 
 The selector bundle loaded for this activity cannot be used, so the activity did not run. (**ErrSelectorBundleRefused**, severity: error)
 
-Before an activity acts through the Chrome extension, Blowhorn checks the selector bundle it loaded: the bundle's engine range must cover this Blowhorn, it must hold every selector the activity uses, none of those selectors may be withdrawn, and a newer bundle on this computer must not replace a group the activity uses. When one of these fails, Blowhorn stopped before it clicked or typed anything and nothing was sent. The run record names the bundle version and the sha256 of each selector group the activity uses.
+Before an activity acts through the Chrome extension, Blowhorn checks the selector bundle it loaded. The bundle's engine range must cover this Blowhorn, it must hold every selector the activity uses, none of those selectors may be withdrawn, and a newer bundle on this computer must not replace a group the activity uses. When one of these fails, Blowhorn stopped before it clicked or typed anything and nothing was sent. The run record names the bundle version and the sha256 of each selector group the activity uses.
 
 ## Probable causes and remediations
 

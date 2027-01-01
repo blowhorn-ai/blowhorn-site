@@ -17,7 +17,11 @@ The `blowhorn github` commands. Each one's `--help` prints the same text.
 
 Sweep a repository's assigned-but-stalled issues through GitHub's GraphQL API.
 
-For each assignee whose silence -- measured from the later of their assignment date and their last activity (a comment, a linked PR, a status change) -- reaches `--nudge-after-days` (default 14), the action posts a fixed-template nudge; `--warn-after-days` (default 7) later with still no reply it posts a final warning; `--unassign-after-days` (default 7) after that it removes the assignee and posts a closing comment. Issues with an open linked PR from the assignee, blocked or waiting-on-maintainer labels, security labels, or an assignee who is the issue's own author are never bumped. A dry run is the default: without `--apply` the sweep prints exactly what it would do and writes nothing. Immediately before any write the issue is re-read, so a run never unassigns someone who just became active. No CLI is required: the sweep talks to GitHub's GraphQL API over HTTPS with the store's GitHub token, and a token that is missing or unauthenticated is a hard error, never a silent fallback.
+For each assignee whose silence -- measured from the later of their assignment date and their last activity (a comment, a linked PR, a status change) -- reaches `--nudge-after-days` (default 14), the action posts a fixed-template nudge; `--warn-after-days` (default 7) later with still no reply it posts a final warning; `--unassign-after-days` (default 7) after that it removes the assignee and posts a closing comment.
+
+Issues with an open linked PR from the assignee, blocked or waiting-on-maintainer labels, security labels, or an assignee who is the issue's own author are never bumped. A dry run is the default: without `--apply` the sweep prints exactly what it would do and writes nothing. Immediately before any write the issue is re-read, so a run never unassigns someone who just became active.
+
+No CLI is required: the sweep talks to GitHub's GraphQL API over HTTPS with the store's GitHub token, and a token that is missing or unauthenticated is a hard error, never a silent fallback.
 
 ```text
 blowhorn github squatters [OPTIONS]

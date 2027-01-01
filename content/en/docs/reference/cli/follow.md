@@ -9,7 +9,9 @@ weight: 116
 
 <a id="blowhorn-follow"></a>
 
-Follow accounts on X, Bluesky, or GitHub. `--limit` 0 is target-only mode: the `--target` handle itself is followed and nothing else. With a positive `--limit`, `--target` is only the seed - the run follows up to `--limit` accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its `--dry-run` performs the real follower walk and names exactly who would be followed. Instagram, which has no API follow, runs through the extension on named accounts only: a positive `--limit` is refused by name, an account already Following or Requested is never pressed, and follows and unfollows share one outreach count.
+Follow accounts on X, Bluesky, or GitHub. `--limit` 0 is target-only mode: the `--target` handle itself is followed and nothing else. With a positive `--limit`, `--target` is only the seed - the run follows up to `--limit` accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its `--dry-run` performs the real follower walk and names exactly who would be followed.
+
+Instagram, which has no API follow, runs through the extension on named accounts only: a positive `--limit` is refused by name, an account already Following or Requested is never pressed, and follows and unfollows share one outreach count.
 
 ```text
 blowhorn follow [OPTIONS]

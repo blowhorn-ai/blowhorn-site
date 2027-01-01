@@ -147,7 +147,9 @@ Exit codes:
 
 ## blowhorn-axi
 
-Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface.
+Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`.
+
+Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface.
 
 ```text
 blowhorn-axi

@@ -16,7 +16,11 @@ The `blowhorn messages` commands. Each one's `--help` prints the same text.
 
 ## blowhorn messages list
 
-List an Instagram account's message threads, newest first, read live from Meta's Conversations API. Each thread says whether the other person wrote last and, if so, how long is left of the 24 hours Instagram allows a reply in. Read one thread's 20 newest messages, with their text, with `--thread`; the text is shown on screen only. `--preview` adds each thread's other person and the first line of their latest message, shown on screen only and never logged: the read the desktop app's Replies list makes. `--waiting` prints only how many threads wait and the shortest time left, with no ids, names or text: the read a routine check makes. Nothing is stored or logged: Meta's Conversations API is the store, so every read is live. Instagram allows 2 reads a second and details for a thread's 20 newest messages; a list of 20 threads takes about 20 seconds. Needs the profile's Instagram account (`IG_USER_ID` and `IG_ACCESS_TOKEN`) with the instagram_basic and instagram_manage_messages permissions, and Allow access to messages turned on in the Instagram app; Meta's refusal for a missing permission is shown in its words, with how to reconnect the account.
+List an Instagram account's message threads, newest first, read live from Meta's Conversations API. Each thread says whether the other person wrote last and, if so, how long is left of the 24 hours Instagram allows a reply in. Read one thread's 20 newest messages, with their text, with `--thread`; the text is shown on screen only. `--preview` adds each thread's other person and the first line of their latest message, shown on screen only and never logged: the read the desktop app's Replies list makes.
+
+`--waiting` prints only how many threads wait and the shortest time left, with no ids, names or text: the read a routine check makes. Nothing is stored or logged: Meta's Conversations API is the store, so every read is live. Instagram allows 2 reads a second and details for a thread's 20 newest messages; a list of 20 threads takes about 20 seconds.
+
+Needs the profile's Instagram account (`IG_USER_ID` and `IG_ACCESS_TOKEN`) with the instagram_basic and instagram_manage_messages permissions, and Allow access to messages turned on in the Instagram app; Meta's refusal for a missing permission is shown in its words, with how to reconnect the account.
 
 ```text
 blowhorn messages list [OPTIONS]
@@ -56,7 +60,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn messages reply
 
-Send one text reply to the person who last wrote in an Instagram message thread. Only a reply: Blowhorn never sends a first message and never replies by itself. The reply must be 1,000 bytes or fewer, and goes out only within 24 hours of their last message; a send outside that window is refused before the send call is made. Meta's own refusal is shown in its words and the send is never retried. A send that goes out with no answer read is reported as sent, outcome not read, and is never resent: read the thread with 'messages list `--thread`' before deciding. `--dry-run` reads the thread and the window and sends nothing. The reply text is not stored or logged. Needs the profile's Instagram account with the instagram_basic and instagram_manage_messages permissions.
+Send one text reply to the person who last wrote in an Instagram message thread. Only a reply: Blowhorn never sends a first message and never replies by itself. The reply must be 1,000 bytes or fewer, and goes out only within 24 hours of their last message; a send outside that window is refused before the send call is made. Meta's own refusal is shown in its words and the send is never retried.
+
+A send that goes out with no answer read is reported as sent, outcome not read, and is never resent: read the thread with 'messages list `--thread`' before deciding. `--dry-run` reads the thread and the window and sends nothing. The reply text is not stored or logged. Needs the profile's Instagram account with the instagram_basic and instagram_manage_messages permissions.
 
 ```text
 blowhorn messages reply --thread THREAD (--text TEXT | --text-stdin) [OPTIONS]

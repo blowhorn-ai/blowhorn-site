@@ -46,7 +46,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn mentions set
 
-Remember the answers a person confirmed for how a tag reads on each platform, so the next message that tags the same entity starts from them. The answers arrive as one JSON document on stdin (`--payload-stdin`): \{"mentionAliases": \[\{"entity": "layer5", "platform": "x", "handle": "@layer5io"\}\]\}, 1 to 250 entries. An answer for an entity and platform already kept (the entity ignoring case) replaces its handle. An empty handle is the confirmed answer: send the name as plain text. One request writes them all or none: an entry refused here (a platform other than linkedin, x, bluesky, reddit or slack, an entity over 100 characters or outside the tag rules, a handle with spaces at an end or a line break, a key named twice) sends nothing. Needs the store: unreachable is exit 3.
+Remember the answers a person confirmed for how a tag reads on each platform, so the next message that tags the same entity starts from them. The answers arrive as one JSON document on stdin (`--payload-stdin`): \{"mentionAliases": \[\{"entity": "layer5", "platform": "x", "handle": "@layer5io"\}\]\}, 1 to 250 entries. An answer for an entity and platform already kept (the entity ignoring case) replaces its handle. An empty handle is the confirmed answer: send the name as plain text.
+
+One request writes them all or none: an entry refused here (a platform other than linkedin, x, bluesky, reddit or slack, an entity over 100 characters or outside the tag rules, a handle with spaces at an end or a line break, a key named twice) sends nothing. Needs the store: unreachable is exit 3.
 
 ```text
 blowhorn mentions set [OPTIONS]

@@ -132,11 +132,12 @@ Windows 3.0.30 cannot update itself in the app: install the next version by
 running its installer by hand.
 
 On Windows an update also has to leave your background service running the new
-version. Blowhorn waits up to about a minute for a pass in flight to finish before it
-stops the service (a pass still running then is ended), shows the update still moving while it waits, and after the update
-checks the service itself and records the result, so a service that did not
-start is named on **This computer** instead of reading as off duty without a
-reason ([Install the Windows preview](/docs/how-to/set-up/install-on-windows-preview/)).
+version. Blowhorn waits up to about a minute for a pass in flight to finish
+before it stops the service (a pass still running then is ended). It shows the
+update still moving while it waits. After the update it checks the service
+itself and records the result, so a service that did not start is named on
+**This computer** instead of reading as off duty without a reason ([Install the
+Windows preview](/docs/how-to/set-up/install-on-windows-preview/)).
 
 The info button after the two buttons says how long nothing has moved.
 

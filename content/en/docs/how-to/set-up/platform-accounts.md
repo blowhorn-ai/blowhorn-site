@@ -49,20 +49,23 @@ when the profile records no account for the platform yet. To fix each:
   account, and run `blowhorn profile status --check-sessions`, which records it.
 - **"Account switched during the run".** The account signed in changed after the
   run's first check, for example through the platform's account switcher or a
-  sign-in in another tab. Blowhorn looks again right before it presses a
-  publish control and stops that press when the member is not the one it
-  checked at the start, naming the account now signed in, so no publish press
-  is made and the post stays queued. If it cannot read the account at all, it
-  stops with its own message saying so. Later
-  rows in the same run stop too. Sign the Chrome profile back in as the
-  account your Blowhorn profile records and run the activity again. On X,
-  Instagram and Facebook the look reads the sign-in cookie and opens no page.
-  On LinkedIn, Reddit and Hacker News, Blowhorn also opens the platform's own
-  page once at the start of each post after the first, before it types
-  anything, and stops the row there if another member (or nobody it can read)
-  is signed in. That is one extra page load per post. The look right before the
-  press only confirms: a page that names nobody, or only another handle, does
-  not stop the run, and the run says it was not rechecked.
+  sign-in in another tab. Blowhorn looks again right before it presses a publish
+  control and stops that press when the member is not the one it checked at the
+  start, naming the account now signed in, so no publish press is made and the
+  post stays queued. If it cannot read the account at all, it stops with its own
+  message saying so. Later rows in the same run stop too.
+
+  Sign the Chrome profile back in as the account your Blowhorn profile records
+  and run the activity again. On X, Instagram and Facebook the look reads the
+  sign-in cookie and opens no page. On LinkedIn, Reddit and Hacker News,
+  Blowhorn also opens the platform's own page once at the start of each post
+  after the first, before it types anything, and stops the row there if another
+  member (or nobody it can read) is signed in. That is one extra page load per
+  post.
+
+  The look right before the press only confirms: a page that names nobody, or
+  only another handle, does not stop the run, and the run says it was not
+  rechecked.
 - **The signed-in page names no username.** On Reddit, Blowhorn reads the name
   only from the page's own account markup and opens no account address. On
   LinkedIn, it asks the platform's own account address (`/in/me/`) for it in the
@@ -127,15 +130,16 @@ sign in to LinkedIn there"). Choose **Open in Google Chrome** to open that Chrom
 LinkedIn's sign-in page, sign in there, then choose **Discover** at the top of the
 list.
 
-Once Blowhorn sees the sign-in, it records it as the profile's account in your
-Blowhorn account, and the row says it found you signed in. Home's **Connect a social account**
-button opens the same steps for your own profile. Home offers it only once Blowhorn has read
-your accounts and found none connected, with a line saying you're signed in to Blowhorn and a
+Once Blowhorn sees the sign-in, it records it as the profile's account in your Blowhorn
+account, and the row says it found you signed in. Home's **Connect a social account** button
+opens the same steps for your own profile. Home offers it only once Blowhorn has read your
+accounts and found none connected, with a line saying you're signed in to Blowhorn and a
 social account is what's missing; while your accounts can't be read, Home offers no button
-rather than guess. The set-up steps hold only that
-guidance and **Open in Google Chrome**: they have no fields to fill in and never ask for a
-password. An account Blowhorn should sign in to for you with a stored
-username and password is set up from Terminal only (below).
+rather than guess.
+
+The set-up steps hold only that guidance and **Open in Google Chrome**: they have no fields to
+fill in and never ask for a password. An account Blowhorn should sign in to for you with a
+stored username and password is set up from Terminal only (below).
 
 **Discover** reads **Checking…** while Blowhorn reads your Chrome
 profiles, then says what it found:
@@ -392,23 +396,25 @@ A read that falls back is still only a read. Follow, star, post and every other
 write use the app's token, and a profile with only a personal access token
 sends none of them.
 
-Both tokens must sign in as the account the profile records. A token for
-another account is never saved: `profile set` (for
-`GH_TOKEN` or `GH_PERSONAL_ACCESS_TOKEN`), the setup wizard and the GitHub row each ask GitHub which account the pasted token belongs to and refuse it,
-with a message naming both accounts, when it is not the profile's (the row
-shows that message beside the field, and offers no way to keep the token as the other account). A profile that records no
-GitHub account yet has nothing to compare with: name the account with the
-token to have it checked, for example
-`blowhorn profile set ada GH_USERNAME=ada GH_PERSONAL_ACCESS_TOKEN=<token>`.
-Without one, the token is saved and every run asks you to record the account
-first.
-A token that was stored before this check, or whose owner changed, is stopped
-by the same check on every run: analytics, `source`, follow, star and amplify
-read or send nothing for the profile, and `profile status --check-platform
-github` reports the mismatch as an error so it shows up in setup. A token the
-check cannot read at all, such as an expired one, is skipped with a note while
-the app is connected. `blowhorn analytics --platform github` shows which token
-read each profile in its summary's **Read with** column.
+Both tokens must sign in as the account the profile records. A token for another
+account is never saved: `profile set` (for `GH_TOKEN` or
+`GH_PERSONAL_ACCESS_TOKEN`), the setup wizard and the GitHub row each ask GitHub
+which account the pasted token belongs to. They refuse it when it is not the
+profile's, with a message naming both accounts. (The row shows that message
+beside the field, and offers no way to keep the token as the other account).
+
+A profile that records no GitHub account yet has nothing to compare with: name
+the account with the token to have it checked, for example `blowhorn profile set
+ada GH_USERNAME=ada GH_PERSONAL_ACCESS_TOKEN=<token>`. Without one, the token is
+saved and every run asks you to record the account first. A token that was
+stored before this check, or whose owner changed, is stopped by the same check
+on every run: analytics, `source`, follow, star and amplify read or send nothing
+for the profile, and `profile status --check-platform github` reports the
+mismatch as an error so it shows up in setup.
+
+A token the check cannot read at all, such as an expired one, is skipped with a
+note while the app is connected. `blowhorn analytics --platform github` shows
+which token read each profile in its summary's **Read with** column.
 
 Setup names, for each organization the account belongs to, whether the app or
 the token reads it. Run it after storing the token:
@@ -428,15 +434,18 @@ the account's own token: GitHub gives its traffic only to people with write
 access to the repository ("for repositories that you have write access to" on
 GitHub's traffic page). The token's account must have that access, and the
 fine-grained permission GitHub names for both traffic calls is Administration
-(read). GitHub's page names no classic scope for them, so a classic token is
-judged by what the answer says: Blowhorn reads the refusal's own
+(read).
+
+GitHub's page names no classic scope for them, so a classic token is judged by
+what the answer says: Blowhorn reads the refusal's own
 `x-accepted-oauth-scopes` and `x-oauth-scopes` headers, and a token that lacks
 the accepted scope is reported as missing it, with the scopes it holds. A
 fine-grained token carries no scope header, so Blowhorn reports the permission
 GitHub names in `x-accepted-github-permissions`; with neither header it
 reports GitHub's status and message as they are, since GitHub answers 404 for
-a repository the token cannot see as well as for one that does not exist. A
-repository the token cannot read fails its own row only.
+a repository the token cannot see as well as for one that does not exist.
+
+A repository the token cannot read fails its own row only.
 
 Stars and release downloads need no more than the token's own access to the
 repository. GitHub's pages for "Get stargazer count" and "Get repository star

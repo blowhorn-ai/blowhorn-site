@@ -161,12 +161,12 @@ reports these states through the same switch, and the extension itself never
 contacts a server.
 
 A problem report you send from the side panel is separate from that switch:
-nothing goes until you read the report and press **Send report**. It holds
-the activity's title and platform, the failed step, the site and kind of
-page with every handle, name and id replaced by `*`, the versions, the run's
-steps with their outcomes, the extension's own errors and your note, and it
-goes to the Blowhorn team as a support case with no name or email. See
-[Report a problem from Chrome](/docs/how-to/manage/report-a-problem-from-chrome/).
+nothing goes until you read the report and press **Send report**. It holds the
+activity's title and platform, the failed step, the site and kind of page with
+every handle, name and id replaced by `*`, the versions, the run's steps with
+their outcomes, the extension's own errors and your note. It goes to the Blowhorn
+team as a support case with no name or email. See [Report a problem from
+Chrome](/docs/how-to/manage/report-a-problem-from-chrome/).
 
 The app reports the failures the engine cannot see for itself, through
 the same switch and the same queue:
@@ -228,11 +228,11 @@ older than the 90 days Cloud keeps one; one such report never holds back
 a newer one. Failure reports go this way on their own. A support request you write is sent
 only when you submit it.
 
-While Send failure reports is on, Blowhorn can also send a platform-drift
-capture. It does that when a Reddit post cannot find the title field, the body editor or
-the Post button, when Reddit does not land on the post page after Post is
-clicked and the new post cannot be found in the subreddit's newest posts, or
-when the posted title is not read back.
+While Send failure reports is on, Blowhorn can also send a platform-drift capture. It
+does that when a Reddit post cannot find the title field, the body editor or the Post
+button. It also does it when Reddit does not land on the post page after Post is clicked
+and the new post cannot be found in the subreddit's newest posts, or when the posted
+title is not read back.
 
 The capture is a support
 case marked platform-drift. It includes the command, the platform, the

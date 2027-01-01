@@ -40,16 +40,17 @@ New order and a schedule do not offer Collect analytics for Slack on its own
 yet. Run `blowhorn analytics --platform slack`, or collect for all platforms,
 which reads Slack too.
 
-The same run reads the member count of each channel the profile has sent a
-message to, once a day, with `conversations.info` and `include_num_members`. It
-needs the `channels:read` permission for a public channel (`groups:read`,
-`im:read` or `mpim:read` for a private channel, a direct message or a group
-message) and no paid Slack plan. The count is a level of the channel,
-kept as a figure of the channel itself; Slack gives only today's value, so each day's
-reading is the history and the change per day is worked out from two readings.
-Members are never counted as followers or added into a total across platforms.
-A channel the app cannot read is skipped, the run names the missing permission,
-and the other channels go on.
+The same run reads the member count of each channel the profile has sent a message
+to, once a day, with `conversations.info` and `include_num_members`. It needs the
+`channels:read` permission for a public channel (`groups:read`, `im:read` or
+`mpim:read` for a private channel, a direct message or a group message) and no paid
+Slack plan. The count is a level of the channel, kept as a figure of the channel
+itself; Slack gives only today's value, so each day's reading is the history and the
+change per day is worked out from two readings.
+
+Members are never counted as followers or added into a total across platforms. A
+channel the app cannot read is skipped, the run names the missing permission, and the
+other channels go on.
 
 Hacker News is read through its public API, with no sign-in and no browser: run
 `blowhorn analytics --platform hn --profile <name>` to read the points and
@@ -73,22 +74,26 @@ accounts engaged are counts of distinct accounts in one period, so Performance
 never adds them across days. A figure Instagram does not answer, such as a post
 too new for insights, is left empty, never recorded as zero.
 
-GitHub is read through its REST and GraphQL APIs with the profile's own `GH_TOKEN`,
-the one `follow` and `star` use, with no extra scope and no browser. Each run
-records the profile's followers, following, public repositories and sponsors,
-and the day's commit, pull request, review and issue contributions. It also
-records contributions per day from the profile's contribution calendar. The
+GitHub is read through its REST and GraphQL APIs with the profile's own
+`GH_TOKEN`, the one `follow` and `star` use, with no extra scope and no browser.
+Each run records the profile's followers, following, public repositories and
+sponsors, and the day's commit, pull request, review and issue contributions. It
+also records contributions per day from the profile's contribution calendar. The
 first run backfills every year GitHub lists, as far back as your plan's history
 window allows; later runs read again from a week before the newest day already
-kept. The per-kind figures (commits, pull requests, reviews, issues) are the
-day of the run, so a day that no run read has none. Private contributions count
-only as GitHub shows them for the token, so a profile that hides them on its own
-page does not count them either. A request GitHub refuses, such as a token
-missing the `read:user` scope, fails only the profile's contributions row, with
-GitHub's own reason, while its followers are still recorded. A profile with no app connection is read with its
-`GH_PERSONAL_ACCESS_TOKEN` instead, and the summary's **Read with** column says
-which token read each profile
-([the token's setup](/docs/how-to/set-up/platform-accounts/#keep-a-personal-access-token-for-organizations-that-refuse-the-app)).
+kept.
+
+The per-kind figures (commits, pull requests, reviews, issues) are the day of
+the run, so a day that no run read has none. Private contributions count only as
+GitHub shows them for the token, so a profile that hides them on its own page
+does not count them either. A request GitHub refuses, such as a token missing
+the `read:user` scope, fails only the profile's contributions row, with GitHub's
+own reason, while its followers are still recorded.
+
+A profile with no app connection is read with its `GH_PERSONAL_ACCESS_TOKEN`
+instead, and the summary's **Read with** column says which token read each
+profile ([the token's
+setup](/docs/how-to/set-up/platform-accounts/#keep-a-personal-access-token-for-organizations-that-refuse-the-app)).
 
 YouTube analytics are read-only metrics: Blowhorn never writes or changes
 figures on YouTube. They are read through each profile's own OAuth consent.
@@ -265,10 +270,10 @@ token's own access to the repository (Metadata read for a fine-grained token).
   fork's creation date, so the first run reads back two years and a later run reads from
   a week before the newest day it holds. A day with no new fork is recorded as 0, and a
   deleted fork is never subtracted. The people who watch are never listed.
-- **Issues and pull requests.** The open issues and open pull requests are recorded
-  each day, and each run counts the issues opened and closed and the pull requests opened
-  and merged on each of the last seven days, so a day that was still open at the last
-  run is filled in. Open issues leave out pull requests.
+- **Issues and pull requests.** The open issues and open pull requests are recorded each
+  day. Each run counts the issues opened and closed and the pull requests opened and
+  merged on each of the last seven days, so a day that was still open at the last run is
+  filled in. Open issues leave out pull requests.
 - **Commits, contributors and community health.** The commits of each day come from
   GitHub's commit statistics (52 weeks, read back on the first run), the contributors
   are a count, and community health is GitHub's score as a fraction (0.85 is 85%).
@@ -284,16 +289,17 @@ instead; see [the GitHub token](/docs/how-to/set-up/platform-accounts/#github).
 
 ### On Windows
 
-On the Windows preview, collect Bluesky, GitHub, YouTube, Slack and Hacker News
-with `--platform` set to that platform, typed or in a scheduled Collect
-analytics order. LinkedIn, X, `--platform all` and a bare `blowhorn analytics`
-that resolves to one of them (no platform in your settings or environment means
-`all`) are refused there with "this command is not available on Windows yet",
-and change nothing; collect those on a Mac. A bare run with one of the five
-platforms set in your settings or environment runs. A scheduled order for one of them waits
-for another computer. Collecting has run on Windows only against local
-stand-ins, never a real account, so try one platform first and tell us what you
-see. Reading what you already hold works on Windows for every platform.
+On the Windows preview, collect Bluesky, GitHub, YouTube, Slack and Hacker News with
+`--platform` set to that platform, typed or in a scheduled Collect analytics order.
+LinkedIn, X, `--platform all` and a bare `blowhorn analytics` that resolves to one of them
+(no platform in your settings or environment means `all`) are refused there with "this
+command is not available on Windows yet", and change nothing; collect those on a Mac. A
+bare run with one of the five platforms set in your settings or environment runs. A
+scheduled order for one of them waits for another computer.
+
+Collecting has run on Windows only against local stand-ins, never a real account, so try
+one platform first and tell us what you see. Reading what you already hold works on Windows
+for every platform.
 
 ## Choose the LinkedIn pages
 
@@ -486,16 +492,16 @@ and in the chart's tooltip. A whole period says nothing. Stored months carry
 no unique impressions, so the Reach figure is left out of a long range's
 total, never shown as zero.
 
-On a plan with workspace analytics, the account picker beside the range also
-offers **Workspace**, under **All accounts**. **Workspace** replaces the trend and cards
-with a table, one row a period (weeks on 30 and 90 days, months on the longer
-ranges), with every seat's profiles added together. A column is a figure that
-adds; a figure no profile reported shows a dash, never zero. A period built from
-part of its days says "20 of 28 days", and a period the account can still restate
-is marked **Open**. A figure that does not add, such as people reached, is named
-under the table as not added. Pick an account or **All accounts** to return to the
-trend. The picker does not offer **Workspace** on a plan without workspace
-analytics.
+On a plan with workspace analytics, the account picker beside the range also offers
+**Workspace**, under **All accounts**. **Workspace** replaces the trend and cards with a
+table, one row a period (weeks on 30 and 90 days, months on the longer ranges), with
+every seat's profiles added together. A column is a figure that adds; a figure no
+profile reported shows a dash, never zero. A period built from part of its days says "20
+of 28 days", and a period the account can still restate is marked **Open**.
+
+A figure that does not add, such as people reached, is named under the table as not
+added. Pick an account or **All accounts** to return to the trend. The picker does not
+offer **Workspace** on a plan without workspace analytics.
 
 ## See the whole workspace (Team)
 
@@ -644,13 +650,14 @@ daily chart, `month` (yyyy-mm) for the monthly bars, then `platform` or
 `profile` for the activity charts. Then one column per figure with its raw
 total. A trend with two or three figures adds one `{figure}_share_pct` column
 each, the share of that figure's own total, as the chart draws it (a day above
-the latest reading is over 100). A day with
-no reading is an empty cell, never 0. The health table exports every row's
-monthly followers in one file, one row per profile or page and month. The
-Performance trend exports one row per bucket: `date`, the metric
-(`impressions`, `engagement` or `followers`) and `previous`. A rate is the
-raw fraction. The engagement dialog exports `date` and one column per series
-on screen.
+the latest reading is over 100).
+
+A day with no reading is an empty cell, never 0. The health table exports
+every row's monthly followers in one file, one row per profile or page and
+month. The Performance trend exports one row per bucket: `date`, the metric
+(`impressions`, `engagement` or `followers`) and `previous`. A rate is the raw
+fraction. The engagement dialog exports `date` and one column per series on
+screen.
 
 Files are named `blowhorn-{activity}-{figures or chart}-{date}`, where the
 date is the day you export, and the activity part keeps its first 5 words, at most 40 characters:

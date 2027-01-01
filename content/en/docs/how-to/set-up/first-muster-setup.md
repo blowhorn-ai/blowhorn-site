@@ -68,11 +68,12 @@ needs something your earlier setup did not do.
   says to update it to that version or newer, then relaunch it. **How to
   update** opens Google's update steps. A Google Chrome that has never been
   opened says to open it once so it can set itself up. **Open Google
-  Chrome** opens it. If Google Chrome does not open, the screen says so:
-  open it yourself, then come back to Blowhorn and setup carries on.
-  Signing in does not need Google Chrome, so each of these screens also
-  offers **Sign in** while you are signed out: a Chrome problem never
-  keeps you out of your account.
+  Chrome** opens it.
+
+  If Google Chrome does not open, the screen says so: open it yourself,
+  then come back to Blowhorn and setup carries on. Signing in does not need
+  Google Chrome, so each of these screens also offers **Sign in** while you
+  are signed out: a Chrome problem never keeps you out of your account.
 
   Google Chrome is found in your computer's Applications folder or in
   your own `~/Applications`. Each of these screens watches on its own,
@@ -80,65 +81,67 @@ needs something your earlier setup did not do.
   window, and carries on as soon as the check passes. There is no
   **Check again** and no **Back** on them. If Safari or another browser
   is your default, that note waits for Blowhorn's own window.
-- **Blowhorn won't interrupt you:** one screen says Blowhorn is a Google
-  Chrome extension. It is added to each Chrome profile you turn on in the
-  next step, and it works in a Chrome window of its own, so you keep using
-  your computer while it posts, likes and connects for you. **What's a Google
-  Chrome profile?** explains the rest if you want it. If another browser,
-  such as Safari, is your default, the screen says it stays your default:
-  there is nothing to change. **Continue** moves on. The row of five steps
-  across the top (Mission, Sign in, Browser, Profiles, First activity) shows
-  where you are on every screen, and **Back** at the bottom left returns to
-  the screen you came from, and moves the keyboard to its title. Blowhorn keeps
-  the screens you have been through, so Back works the same after you quit and
-  reopen the app. Going Back and then forward again with the same choices
-  never saves them a second time or opens another window.
-- **Profiles:** Blowhorn shows what it found in each Chrome
-  profile: the Google account, and the platform accounts signed in or
-  saved there. Mark each Chrome profile and each account **in use** or
-  **not in use**. For a profile that isn't in Blowhorn yet, confirm the
-  name it will be created under. The profiles you mark in use are the ones
-  the next step installs into, and a profile you mark not in use is left
-  alone. Chrome's main profile is not listed here, since Blowhorn never
-  works in it, even when the Blowhorn extension is installed there (from
-  the Chrome Web Store or by Chrome sync); a line under the list names it
-  and says so. A main profile an earlier setup already mapped is listed
-  and keeps its switch. A profile without the extension is listed too:
-  the extension is added to it in the next step.
+- **Blowhorn won't interrupt you:** one screen says Blowhorn is a Google Chrome
+  extension. It is added to each Chrome profile you turn on in the next step,
+  and it works in a Chrome window of its own, so you keep using your computer
+  while it posts, likes and connects for you. **What's a Google Chrome
+  profile?** explains the rest if you want it. If another browser, such as
+  Safari, is your default, the screen says it stays your default: there is
+  nothing to change. **Continue** moves on.
 
-  If the main profile is the only one you have, the screen
-  reads **Blowhorn needs a Google Chrome profile of its own**. Choose
-  **Create Blowhorn's Google Chrome profile**, and Google Chrome is asked to open a new window
-  in a profile of Blowhorn's own (Chrome should make the profile the
-  first time, and open the same one after). The window opens on the
-  sign-in page of the first account setup found, or LinkedIn's when it
-  found none, never a blank tab. Blowhorn posts from this profile, using
-  the accounts you sign in to there. Your main profile is left
-  untouched. Before you create it, the screen draws your window beside an
-  empty, dashed one where Blowhorn's will open. Sign in there once to
-  LinkedIn, X and the rest.
+  The row of five steps across the top (Mission, Sign in, Browser, Profiles,
+  First activity) shows where you are on every screen, and **Back** at the
+  bottom left returns to the screen you came from, and moves the keyboard to
+  its title. Blowhorn keeps the screens you have been through, so Back works
+  the same after you quit and reopen the app. Going Back and then forward again
+  with the same choices never saves them a second time or opens another window.
+- **Profiles:** Blowhorn shows what it found in each Chrome profile: the
+  Google account, and the platform accounts signed in or saved there. Mark
+  each Chrome profile and each account **in use** or **not in use**. For a
+  profile that isn't in Blowhorn yet, confirm the name it will be created
+  under. The profiles you mark in use are the ones the next step installs
+  into, and a profile you mark not in use is left alone.
 
-  Until an account is signed in on Blowhorn's profile, a message above the
-  list says: in Blowhorn's Google Chrome window, sign in to the accounts
-  Blowhorn posts from, and Major says "Report for duty in the new window."
-  Under the message is a checklist: **Blowhorn profile created** (Done), then a
-  row for each platform Blowhorn posts to, each **Waiting** with a spinner
-  until it is read signed in on that profile, then **Signed in**. **Open the window again**
-  reopens the last sign-in page Blowhorn opened, or the window itself. If
-  that window does not open, Blowhorn says why beside the button. The app
-  looks again about every 15 seconds, and when you come back to its window,
-  and the message goes once an account is signed in there. You can add the
-  rest later, any time.
+  Chrome's main profile is not listed here, since Blowhorn never works in
+  it, even when the Blowhorn extension is installed there (from the Chrome
+  Web Store or by Chrome sync); a line under the list names it and says
+  so. A main profile an earlier setup already mapped is listed and keeps
+  its switch. A profile without the extension is listed too: the extension
+  is added to it in the next step.
 
-  Each Chrome profile lists only the accounts Blowhorn found signed in.
-  The platforms it found none on fold into one row, **Sign in to another
-  platform**, with how many it holds; choose it to open the list. A platform
-  with no account signed in has **Set up** there. Its **Open in Google Chrome** opens that Chrome profile on the platform's
-  sign-in page, before you confirm too, and saves nothing. Sign in there,
-  then come back: the app notices the sign-in by itself (it looks when you
-  return to its window and about every 15 seconds), or choose **Discover**.
-  If none of the profiles you turned on is signed in to an account yet, a
-  note beside **Confirm** says so. You can still confirm and add accounts
+  If the main profile is the only one you have, the screen reads **Blowhorn needs a Google
+  Chrome profile of its own**. Choose **Create Blowhorn's Google Chrome profile**, and Google
+  Chrome is asked to open a new window in a profile of Blowhorn's own (Chrome should make the
+  profile the first time, and open the same one after). The window opens on the sign-in page
+  of the first account setup found, or LinkedIn's when it found none, never a blank tab.
+  Blowhorn posts from this profile, using the accounts you sign in to there.
+
+  Your main profile is left untouched. Before you create it, the screen draws your window
+  beside an empty, dashed one where Blowhorn's will open. Sign in there once to LinkedIn, X
+  and the rest.
+
+  Until an account is signed in on Blowhorn's profile, a message above the list says: in
+  Blowhorn's Google Chrome window, sign in to the accounts Blowhorn posts from. Major says
+  "Report for duty in the new window." Under the message is a checklist: **Blowhorn profile
+  created** (Done). Below it is a row for each platform Blowhorn posts to, each **Waiting**
+  with a spinner until it is read signed in on that profile, then **Signed in**. **Open the
+  window again** reopens the last sign-in page Blowhorn opened, or the window itself.
+
+  If that window does not open, Blowhorn says why beside the button. The app looks again
+  about every 15 seconds, and when you come back to its window, and the message goes once
+  an account is signed in there. You can add the rest later, any time.
+
+  Each Chrome profile lists only the accounts Blowhorn found signed in. The
+  platforms it found none on fold into one row, **Sign in to another platform**,
+  with how many it holds; choose it to open the list. A platform with no account
+  signed in has **Set up** there. Its **Open in Google Chrome** opens that
+  Chrome profile on the platform's sign-in page, before you confirm too, and
+  saves nothing.
+
+  Sign in there, then come back: the app notices the sign-in by itself (it looks
+  when you return to its window and about every 15 seconds), or choose
+  **Discover**. If none of the profiles you turned on is signed in to an account
+  yet, a note beside **Confirm** says so. You can still confirm and add accounts
   later from Profiles.
 
   Rather add a profile yourself? The steps are under **What's a Google
@@ -184,39 +187,37 @@ needs something your earlier setup did not do.
   list for Blowhorn to read before it. The same screen appears when you
   reopen Blowhorn already signed in, or come back to a setup you left.
 
-  A chosen profile whose Blowhorn extension is behind the version this
-  app needs stops on its own screen too, including when you reopen
-  Blowhorn already signed in: **Update in** that profile
-  opens the extension's store page there, and the app carries on once
-  the extension is current. If that page does not open, Blowhorn says
-  why in the lower-right corner and the screen keeps its one message.
-  **Check again** stays on Getting ready for the install itself. When
-  Getting ready holds, it says why and what clears it. If Blowhorn is on in
-  Google Chrome but the helper file it talks through is missing, **Check
-  again** adds it back. If the helper is out of date, **Check again**
-  updates it and the line asks you to restart Google Chrome. If the helper
-  is fine and Chrome has simply not connected, quit and reopen Google
-  Chrome, then **Check again**. A profile's row says the same in a few
-  words: **Helper file missing**, **Helper out of date** or **Not answering
-  yet**. If a step
-  does stop with something wrong, its screen says what stopped in one
+  A chosen profile whose Blowhorn extension is behind the version this app
+  needs stops on its own screen too, including when you reopen Blowhorn already
+  signed in: **Update in** that profile opens the extension's store page there,
+  and the app carries on once the extension is current. If that page does not
+  open, Blowhorn says why in the lower-right corner and the screen keeps its
+  one message. **Check again** stays on Getting ready for the install itself.
+  When Getting ready holds, it says why and what clears it.
+
+  If Blowhorn is on in Google Chrome but the helper file it talks through is
+  missing, **Check again** adds it back. If the helper is out of date, **Check
+  again** updates it and the line asks you to restart Google Chrome. If the
+  helper is fine and Chrome has simply not connected, quit and reopen Google
+  Chrome, then **Check again**. A profile's row says the same in a few words:
+  **Helper file missing**, **Helper out of date** or **Not answering yet**.
+
+  If a step does stop with something wrong, its screen says what stopped in one
   sentence, and **Copy details** keeps the details for support: the command
   that failed, the Blowhorn version, the exit code and the reason, with tokens,
-  email addresses and your user folder's name left out. See
-  [Install the Chrome extension](/docs/how-to/set-up/install-the-chrome-extension/).
-- **First activity:** pick a platform to start with. Platforms with an
-  account you signed in to come first, and the rest say they need an account
-  first, also when you come back to setup at this step. Then add a sample
-  activity for that platform: each one says what it does, when it runs and
-  what it needs. **Add** saves it on or off as the Starts column of
-  [Sample activities](/docs/reference/sample-activities/) says, and the line
-  under **Add** says which: a sample that starts on, such as Weekly report or
-  Accept invitations, runs on its schedule, and one that publishes or sends
-  waits in Activity held, off, until you turn it on. **See every sample
-  activity** opens the full list. Or choose **Start from New activity** to make your own with that
-  platform already picked. **Skip for now** finishes guided setup, and Home
-  won't ask for a first activity again. See
-  [Sample activities](/docs/reference/sample-activities/).
+  email addresses and your user folder's name left out. See [Install the Chrome
+  extension](/docs/how-to/set-up/install-the-chrome-extension/).
+- **First activity:** pick a platform to start with. Platforms with an account you signed in to
+  come first, and the rest say they need an account first, also when you come back to setup at
+  this step. Then add a sample activity for that platform: each one says what it does, when it
+  runs and what it needs. **Add** saves it on or off as the Starts column of [Sample
+  activities](/docs/reference/sample-activities/) says, and the line under **Add** says which.
+
+  A sample that starts on, such as Weekly report or Accept invitations, runs on its schedule, and
+  one that publishes or sends waits in Activity held, off, until you turn it on. **See every
+  sample activity** opens the full list. Or choose **Start from New activity** to make your own
+  with that platform already picked. **Skip for now** finishes guided setup, and Home won't ask
+  for a first activity again. See [Sample activities](/docs/reference/sample-activities/).
 - **Home:** you're done. Connect your platform accounts any time. See
   [Platform accounts](/docs/how-to/set-up/platform-accounts/).
 

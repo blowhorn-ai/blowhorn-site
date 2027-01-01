@@ -9,7 +9,13 @@ weight: 110
 
 <a id="blowhorn-connect"></a>
 
-Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining their row out of the roster in the same transaction so the queue trends to zero. A Send click nothing read afterwards confirms, or that text matching LinkedIn's cap followed, holds that person: recorded as clicked, outcome not read, never sent to again by any run, their roster row kept, and listed at the start of every run until you settle them with `--requeue` URL or `--dismiss` URL (`--held` lists them; all three open no browser). A click that could not be delivered sent nothing and leaves the person on the roster. `--limit` N bounds the work: at most N roster rows are examined, and the number you type is never multiplied, so a run may send fewer than N. With `--reconcile` the command sends nothing and opens no browser: it drains people you are already connected to out of the roster by matching it, on LinkedIn URL only, against your LinkedIn connections export (Connections.csv in the campaign's export directory, or `--connections` PATH). That mode previews by default and writes only with `--apply`; `--connections`, `--sample` and `--apply` belong to it and are refused without `--reconcile`.
+Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining their row out of the roster in the same transaction so the queue trends to zero.
+
+A Send click nothing read afterwards confirms, or that text matching LinkedIn's cap followed, holds that person: recorded as clicked, outcome not read, never sent to again by any run, their roster row kept, and listed at the start of every run until you settle them with `--requeue` URL or `--dismiss` URL (`--held` lists them; all three open no browser). A click that could not be delivered sent nothing and leaves the person on the roster.
+
+`--limit` N bounds the work: at most N roster rows are examined, and the number you type is never multiplied, so a run may send fewer than N. With `--reconcile` the command sends nothing and opens no browser: it drains people you are already connected to out of the roster by matching it, on LinkedIn URL only, against your LinkedIn connections export (Connections.csv in the campaign's export directory, or `--connections` PATH).
+
+That mode previews by default and writes only with `--apply`; `--connections`, `--sample` and `--apply` belong to it and are refused without `--reconcile`.
 
 ```text
 blowhorn connect [OPTIONS]

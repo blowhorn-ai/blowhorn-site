@@ -216,7 +216,9 @@ Local hours with no public actions: cautious 22:00 to 07:00, standard and brisk 
 
 ### Outreach
 
-Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and `blowhorn subscribe` is outreach, so it runs under Weapons free. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently. YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
+Whether connect, invite and follow actions may run: cautious off, standard on established platforms only (off on platforms still marked experimental in the Risk Profile table, except Instagram, whose follow and unfollow run under standard), brisk on everywhere, including those platforms. Facebook, Instagram and TikTok are still being built. YouTube is a supported platform and stays experimental. Weapons free turns outreach on for it, and `blowhorn subscribe` is outreach, so it runs under Weapons free. When outreach is off, the gate refuses the action with the preset named, rather than queuing it silently.
+
+YouTube's per-activity ceilings (uploads, Posts-tab posts, comments, replies, likes, subscribes) are Blowhorn's own and are not this gate; the Data API project quota is not this gate either. Both are on the [YouTube](/docs/reference/platforms/youtube/#per-profile-daily-ceilings) page.
 
 ### Pause after a challenge
 
@@ -386,17 +388,27 @@ The gate's own names (`outreach_per_day`, `share_per_day`,
 `reaction_per_day`) work too. A platform with no such action refuses the
 key by name, as do a zero, a negative or a fractional count.
 
-A user cap can only lower: a value above the built-in ceiling is accepted
-and simply never binds, and a preset's share or a warmup can still take
-the effective cap lower. The count is the run history in your account and
-[this computer's own run record](#the-run-history-every-limit-counts),
-over the trailing 24 hours, so the cap holds on every computer sharing
-the account. A send whose control was clicked with no confirmation read
-back (`clicked, outcome not read`) counts toward the caps as a sent one
-does, since it may have gone out; a row it holds stays queued, reads `held` with the reason
-`daily cap (N <action> a day, your cap)`, and runs when the oldest counted
-action ages past a day. A post or comment run checks the caps again before each row, a connect run before each person, an accept run before each invitation, a follow run before each account, an invite run before each person it selects, and a star run before each repository, counting what the run has already sent, so one run never sends more than the caps leave; what is left stays queued, on the roster, pending or not yet invited or starred, and the run says it was held for a later run. A post run's summary names the cap that held each row, such as `2 held (hourly cap)` or `1 held (daily cap)`. Caps are per day only; the built-in hourly
-ceilings are unchanged.
+A user cap can only lower: a value above the built-in ceiling is accepted and
+simply never binds, and a preset's share or a warmup can still take the
+effective cap lower. The count is the run history in your account and [this
+computer's own run record](#the-run-history-every-limit-counts), over the
+trailing 24 hours, so the cap holds on every computer sharing the account.
+
+A send whose control was clicked with no confirmation read back (`clicked,
+outcome not read`) counts toward the caps as a sent one does, since it may have
+gone out; a row it holds stays queued, reads `held` with the reason `daily cap
+(N <action> a day, your cap)`, and runs when the oldest counted action ages past
+a day. A post or comment run checks the caps again before each row, a connect
+run before each person, an accept run before each invitation, a follow run
+before each account, an invite run before each person it selects, and a star run
+before each repository.
+
+Each check counts what the run has already sent, so one run never sends more
+than the caps leave; what is left stays queued, on the roster, pending or not
+yet invited or starred, and the run says it was held for a later run. A post
+run's summary names the cap that held each row, such as `2 held (hourly cap)` or
+`1 held (daily cap)`. Caps are per day only; the built-in hourly ceilings are
+unchanged.
 
 Set one with `blowhorn config set defaults.caps.x.post_per_day 3` (an
 empty value clears it), or write the map in the file. For one profile

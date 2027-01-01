@@ -188,11 +188,13 @@ account's channel page, else `YT_CHANNEL_URL`). Before the consent is
 stored, it reads `channels.list?mine=true` with the new access token (one
 quota unit): a consent for another channel, or for a Google account with
 no channel, is refused, naming the channels it reached and the recorded
-one, and nothing is stored. A read that fails, or a profile that records
-no channel id, keeps the consent, and every upload's identity check still
-compares the channel before anything is sent. YouTube Studio's channel
-permissions give no API access: only the channel's owner, or an owner or
-manager of its Brand Account, can choose it on Google's page.
+one, and nothing is stored.
+
+A read that fails, or a profile that records no channel id, keeps the
+consent, and every upload's identity check still compares the channel
+before anything is sent. YouTube Studio's channel permissions give no API
+access: only the channel's owner, or an owner or manager of its Brand
+Account, can choose it on Google's page.
 
 A refused or abandoned consent stores nothing, and a scheduled run never
 opens one. Once Google sends the browser back, the tab waits until the
@@ -293,17 +295,18 @@ tried again on the next pass.
   consent was given for another channel, the upload is refused with
   nothing sent.
 
-Every profile has daily ceilings of its own on YouTube: 3 uploads, 2
-Posts-tab posts, 10 comments, 10 replies and 20 likes a
-day, counted across every run that day. They are Blowhorn's own.
-Subscribes have no ceiling of Blowhorn's: YouTube's own limit of 75 a day
-holds them, and the Posture ceiling of 20 outreach a day applies below it. The
-table, the pages checked, and how they differ from Posture are under
-[Per-profile daily ceilings](#per-profile-daily-ceilings). An activity
-past its ceiling waits for the next day. A dry run counts its planned
-rows against those ceilings for the rest of the same run, so it holds
-what the real run would; it does not stamp the activity, so the count
-does not carry into tomorrow.
+Every profile has daily ceilings of its own on YouTube: 3 uploads, 2 Posts-tab
+posts, 10 comments, 10 replies and 20 likes a day, counted across every run
+that day. They are Blowhorn's own. Subscribes have no ceiling of Blowhorn's:
+YouTube's own limit of 75 a day holds them, and the Posture ceiling of 20
+outreach a day applies below it. The table, the pages checked, and how they
+differ from Posture are under [Per-profile daily
+ceilings](#per-profile-daily-ceilings). An activity past its ceiling waits for
+the next day.
+
+A dry run counts its planned rows against those ceilings for the rest of the
+same run, so it holds what the real run would; it does not stamp the activity,
+so the count does not carry into tomorrow.
 
 A dry run does not spend the Data API project's unit budget, because
 nothing is sent.
@@ -436,16 +439,17 @@ account.
 
 A profile with `YT_CHANNEL_URL`, no consent that can subscribe and a mapped
 Chrome profile subscribes through that Chrome, in the extension's tab. The
-shared sign-in check runs before any click: it reads which channel the Chrome
-is signed in as and halts the run, with nothing clicked, when it is not the
-profile's own or cannot be read. Then, for each channel ID or address (a
-handle is refused), the run opens the channel page, reads the Subscribe button,
-presses it once and reads the button again: Subscribed is a confirmed subscribe,
-and anything else is reported as clicked, outcome not read and never pressed
-again. The same caps hold as on the Data API route. `--dry-run` plans each
-channel and opens nothing. The page selectors are unverified: no YouTube page
-has been captured, so a page that reads differently stops the target with
-nothing clicked.
+shared sign-in check runs before any click: it reads which channel the Chrome is
+signed in as and halts the run, with nothing clicked, when it is not the
+profile's own or cannot be read.
+
+Then, for each channel ID or address (a handle is refused), the run opens the
+channel page, reads the Subscribe button, presses it once and reads the button
+again: Subscribed is a confirmed subscribe, and anything else is reported as
+clicked, outcome not read and never pressed again. The same caps hold as on the
+Data API route. `--dry-run` plans each channel and opens nothing. The page
+selectors are unverified: no YouTube page has been captured, so a page that
+reads differently stops the target with nothing clicked.
 
 ## Held activities in the run summary
 

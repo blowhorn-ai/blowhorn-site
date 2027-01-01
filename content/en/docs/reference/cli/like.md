@@ -9,7 +9,9 @@ weight: 119
 
 <a id="blowhorn-like"></a>
 
-Like or unlike one Instagram post or comment, for each profile named. A profile with a Facebook Login connection (`IG_USER_ID` and `IG_FB_ACCESS_TOKEN`, an Instagram account linked to a Facebook Page) likes through Meta's Graph API, from a Graph media id (`--target`) or comment id (`--comment-id`); every other profile likes a post by its address in your own Chrome (`--target`), and unliking (`--undo`) is the API's only. One call or one press per like, never repeated: a call with no answer read is reported as sent, outcome not read. Meta's refusal, such as a post that cannot be liked, is printed in its words. Likes count toward the 60 a day cap on either route. The API serves no Stories and no private accounts.
+Like or unlike one Instagram post or comment, for each profile named. A profile with a Facebook Login connection (`IG_USER_ID` and `IG_FB_ACCESS_TOKEN`, an Instagram account linked to a Facebook Page) likes through Meta's Graph API, from a Graph media id (`--target`) or comment id (`--comment-id`). Every other profile likes a post by its address in your own Chrome (`--target`), and unliking (`--undo`) is the API's only. One call or one press per like, never repeated: a call with no answer read is reported as sent, outcome not read.
+
+Meta's refusal, such as a post that cannot be liked, is printed in its words. Likes count toward the 60 a day cap on either route. The API serves no Stories and no private accounts.
 
 ```text
 blowhorn like [OPTIONS]

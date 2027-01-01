@@ -242,13 +242,19 @@ next launch of a different copy signs out, unless that copy is a genuine Blowhor
 developer team (another macOS user on this Mac reinstalling Blowhorn does not sign you out). An in-app update
 keeps the sign-in. The first launch of this version keeps it. Nothing under a Chrome profile is read or written.
 
-It is refused by name, in a dry run too, while a scheduler tick, a service pass, an extension run,
-`Blowhorn.app`, a desktop app started from this checkout or, with `--purge`, a Chrome on `~/.blowhorn` is
-running. It is refused the same way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) this
-run removes - under the checkout's `data/logs/`, or the app's state under `--purge` - holds run records that have
-not reached your account (a record that names no account, which a computer that never signed in keeps, is not one). Run `blowhorn store --replay-spool` first, or pass `--discard-unsynced-runs` when your
-account will never be reachable again, which names the count it deletes and asks you to type `discard` (`--yes`
-with no terminal or under `--json`).
+It is refused by name, in a dry run too, while a scheduler tick, a service pass,
+an extension run, `Blowhorn.app`, a desktop app started from this checkout or,
+with `--purge`, a Chrome on `~/.blowhorn` is running. It is refused the same
+way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) that
+this run removes holds run records that have not reached your account. That
+covers a spool under the checkout's `data/logs/`, or the app's state under
+`--purge` -.
+
+A record that names no account, which a computer that never signed in keeps, is
+not one of them. Run `blowhorn store --replay-spool` first, or pass
+`--discard-unsynced-runs` when your account will never be reachable again, which
+names the count it deletes and asks you to type `discard` (`--yes` with no
+terminal or under `--json`).
 
 A spool in any other log directory is left in place and reported as kept, with its count. A probe that could not
 run is a refusal too, and an unreadable `engine.json` is listed as not checked. `--dry-run` lists every item and
@@ -343,41 +349,55 @@ A target or text no profile could send (`#general` with no `--workspace`, an emp
 before anyone is tried. The `--json` answer is `outcome: multi` with `results` and a `summary`; it exits 0 only
 when every profile succeeded, with the shared code when all failed the same way, and 1 otherwise.
 
-`send` is a dry run unless `--confirm`, and stays one under `--dry-run`, `BLOWHORN_DRY_RUN` or `defaults.dry_run`
-even with `--confirm` (its message then names that setting). It takes its text from `--message`, `--file` or
-stdin (`-`) and sends it untouched. A message link whose `p` digits are not exactly sixteen is refused as
-usage; a channel link stays a top-level post. It sends a given idempotency key at most once: a key already
-sent replays its `ts` and permalink (the record is your account's send ledger, and a send since deleted
-replays as deleted), and a send whose answer was never recorded (interrupted, still in flight, or answered
-`ok` with no `ts`) is reported as `outcome_unknown` (exit 4) and never resent automatically.
+`send` is a dry run unless `--confirm`, and stays one under `--dry-run`,
+`BLOWHORN_DRY_RUN` or `defaults.dry_run` even with `--confirm` (its message then
+names that setting). It takes its text from `--message`, `--file` or stdin (`-`)
+and sends it untouched. A message link whose `p` digits are not exactly sixteen
+is refused as usage; a channel link stays a top-level post. It sends a given
+idempotency key at most once: a key already sent replays its `ts` and permalink
+(the record is your account's send ledger, and a send since deleted replays as
+deleted). A send whose answer was never recorded (interrupted, still in flight,
+or answered `ok` with no `ts`) is reported as `outcome_unknown` (exit 4) and
+never resent automatically.
 
 Every `slack` command takes `--json`, prints no secret, opens no browser, and chooses the credential with
 `--slack-auth`. Exit codes: 0 sent, replayed or previewed; 1 refused; 2 usage or key conflict; 3 store
 unavailable or a contended key; 4 outcome unknown; 5 rate-limited (with `retry_after`).
 
-Before a confirmed `send`, `edit`, `delete` or `react` writes anything, it asks Slack who the chosen
-credential signs in as (`auth.test`) and holds that to the Slack workspace and member the profile's account
-records. A credential that signs in to another workspace is `wrong_workspace`, whatever member it names, since a
-Slack member id names someone only inside one workspace; Blowhorn writes to no workspace but the account's. Another
-member is `wrong_account`; an answer that names nobody, or that cannot be read, is `account_not_confirmed`; a
-profile with no single Slack account to hold it to is `no_recorded_account`. Each exits 1 with nothing sent and nothing
-written to the send ledger, and its `message` names the recorded member and, when Slack named one, the
-signed-in one. An account that records only its
-workspace takes the first member Slack names in that workspace and keeps it. A credential Slack refuses there is
-`auth_expired`, and a rate-limited check is `ratelimited` (exit 5). A dry run makes no such call.
+Before a confirmed `send`, `edit`, `delete` or `react` writes anything, it asks
+Slack who the chosen credential signs in as (`auth.test`) and holds that to the
+Slack workspace and member the profile's account records. A credential that
+signs in to another workspace is `wrong_workspace`, whatever member it names,
+since a Slack member id names someone only inside one workspace; Blowhorn writes
+to no workspace but the account's.
 
-`slack edit` (`chat.update`) and `slack delete` (`chat.delete`) change only a message the same profile sent with
-`slack send`: your account's send ledger must hold that `ts` for that profile, or the result is
-`not_sent_by_profile` before any Slack call; `edit` takes its new text as `send` does. A successful delete
-marks the ledger entry `deleted`: a repeat delete answers locally as already deleted (`changed: false`)
-and an edit of a deleted entry is refused locally as `already_deleted`, both without a Slack call; if the
-ledger write fails after Slack confirmed the delete, the delete still reports done with a warning that the
-ledger still reads `sent`. `slack react` adds an
-emoji reaction to any message (`reactions.add`, or `reactions.remove` with `--remove`), and a reaction already
-there is success with `changed: false`. All three take a message link, or a bare `ts` with `--channel` and
-`--workspace`, are dry runs unless `--confirm`, take several profiles (`--profile a,b` or a repeated `--profile`,
-waiting between confirmed profiles as `send` does), and share `send`'s exit codes. See
-[Slack](/docs/reference/platforms/slack/).
+Another member is `wrong_account`; an answer that names nobody, or that cannot
+be read, is `account_not_confirmed`; a profile with no single Slack account to
+hold it to is `no_recorded_account`. Each exits 1 with nothing sent and nothing
+written to the send ledger, and its `message` names the recorded member and,
+when Slack named one, the signed-in one. An account that records only its
+workspace takes the first member Slack names in that workspace and keeps it. A
+credential Slack refuses there is `auth_expired`, and a rate-limited check is
+`ratelimited` (exit 5).
+
+A dry run makes no such call.
+
+`slack edit` (`chat.update`) and `slack delete` (`chat.delete`) change only a
+message the same profile sent with `slack send`: your account's send ledger must
+hold that `ts` for that profile, or the result is `not_sent_by_profile` before
+any Slack call; `edit` takes its new text as `send` does. A successful delete
+marks the ledger entry `deleted`: a repeat delete answers locally as already
+deleted (`changed: false`) and an edit of a deleted entry is refused locally as
+`already_deleted`, both without a Slack call.
+
+If the ledger write fails after Slack confirmed the delete, the delete still
+reports done with a warning that the ledger still reads `sent`. `slack react`
+adds an emoji reaction to any message (`reactions.add`, or `reactions.remove`
+with `--remove`), and a reaction already there is success with `changed: false`.
+All three take a message link, or a bare `ts` with `--channel` and
+`--workspace`, are dry runs unless `--confirm`, take several profiles
+(`--profile a,b` or a repeated `--profile`, waiting between confirmed profiles
+as `send` does), and share `send`'s exit codes. See [Slack](/docs/reference/platforms/slack/).
 
 `blowhorn-axi` is the agent interface to those writes, installed next to `blowhorn` by `tools/install.sh` ([its
 reference](/docs/reference/cli/blowhorn-axi/)). The installed launcher runs the engine binary (`blowhorn axi`);
@@ -460,16 +480,19 @@ are colorized; `--json` always returns the unchanged machine-readable result,
 and setting `NO_COLOR` disables terminal color.
 
 `blowhorn desktop start` records the spawned pid (and its log path) under
-`data/logs/machine/desktop/.desktop-start` (or `data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout and refuses a second start while
-that pid is still alive, reporting the existing pid and log path and exiting
-non-zero. `--log-dir` moves the log file and never that record, so a second
-start with a different `--log-dir` is refused the same way. `--wait` records
-this process instead and clears the record when the app exits. A claim whose
-pid is dead is ignored and rewritten. If the pid is alive but no longer the
-desktop app (a reused pid after an unclean kill), the refusal names the file to
-delete: remove that file and start again. `--wait` creates only the folder holding that
-record, never the log folder, so a log folder it cannot create does not stop it. If the record
-cannot be written after a detached start, the app and everything it started are stopped and the
+`data/logs/machine/desktop/.desktop-start` (or
+`data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout
+and refuses a second start while that pid is still alive, reporting the existing
+pid and log path and exiting non-zero. `--log-dir` moves the log file and never
+that record, so a second start with a different `--log-dir` is refused the same
+way. `--wait` records this process instead and clears the record when the app
+exits. A claim whose pid is dead is ignored and rewritten.
+
+If the pid is alive but no longer the desktop app (a reused pid after an unclean
+kill), the refusal names the file to delete: remove that file and start again.
+`--wait` creates only the folder holding that record, never the log folder, so a
+log folder it cannot create does not stop it. If the record cannot be written
+after a detached start, the app and everything it started are stopped and the
 command fails (macOS and Linux; on Windows only the failure is reported).
 
 Command → supported platforms (central mapping):

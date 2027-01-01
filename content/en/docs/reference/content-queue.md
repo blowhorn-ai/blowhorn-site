@@ -38,17 +38,19 @@ instead of a link. When it does, the assets win: see [Media assets on a post](#m
 distinct ids, an empty list clears them, and an update that leaves the key out keeps the
 stored list.
 
-A media link you save is kept as Blowhorn's own copy. When an activity has a media link
-(`Image URL`, `Video URL` or `GDrive Link`), no media asset yet and a Google Drive connected,
-`content save` fetches the link, checks it, keeps a copy of the file in your Google Drive and
-writes the copy's id into `mediaAssetIds`; the link column stays as you typed it. A link that
-cannot be kept refuses the save by name: a Google Docs, Sheets or Slides link, a file that is no
-image or video, a file over the size limit, or a private Google Drive file Blowhorn may not read
-yet. A post run does the same for an activity another client saved with a link and no asset; a dry
-run (`--dry-run`) keeps no copy and writes nothing. With
-no Google Drive connected nothing is copied and the activity posts from its link as before.
-Location data in the file stays as you supplied it. The commands are
-[`media fetch`](/docs/reference/cli/media/) and `media copy`.
+A media link you save is kept as Blowhorn's own copy. When an activity has a media link (`Image
+URL`, `Video URL` or `GDrive Link`), no media asset yet and a Google Drive connected, `content
+save` fetches the link, checks it, keeps a copy of the file in your Google Drive and writes the
+copy's id into `mediaAssetIds`. The link column stays as you typed it.
+
+A link that cannot be kept refuses the save by name: a Google Docs, Sheets or Slides link, a file
+that is no image or video, a file over the size limit, or a private Google Drive file Blowhorn may
+not read yet. A post run does the same for an activity another client saved with a link and no
+asset; a dry run (`--dry-run`) keeps no copy and writes nothing. With no Google Drive connected
+nothing is copied and the activity posts from its link as before.
+
+Location data in the file stays as you supplied it. The commands are [`media fetch`](/docs/reference/cli/media/)
+and `media copy`.
 
 An activity with "Comment on" set can only ever be a comment. An activity with an
 "Amplify" GitHub target can only ever be reactions. Timestamps in
@@ -217,7 +219,9 @@ retry nor a drop is a run's to decide: the run records, you decide.
 
 Activities that answer one another form a thread: one root, then its replies in order. The Activity screen groups each thread under its root, with a `thread · N` line you can expand and collapse. The root carries no thread fields; a reply names the root, the activity it answers, and its position from 1. The fields are set when the activity is created and never change afterwards. See [Content item contract](/docs/reference/content-item-contract/).
 
-A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held ("held (waiting for its parent)" in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content. A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (`--dry-run`) records no link, so it shows such a reply held even when its parent would post in the same run.
+A post run publishes a reply as a reply to its parent's post, on the link recorded for the posting profile, never as a post of its own. Until the parent has that link, the reply is held: nothing is sent, the run prints the reason and counts it under Held ("held (waiting for its parent)" in the summary), and it stays queued for a later run. The reason says whether the parent has not posted for this profile yet, was clicked with its outcome never read, or is not in your content.
+
+A parent posted earlier in the same run counts, so a root and its replies due together go out in order. A dry run (`--dry-run`) records no link, so it shows such a reply held even when its parent would post in the same run.
 
 ## Related
 

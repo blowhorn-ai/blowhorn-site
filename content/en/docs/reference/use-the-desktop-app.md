@@ -247,15 +247,15 @@ as a short message when an edit goes through.
 
 ### The account button
 
-The account button under the switch shows your photo or initials, your name,
-and your organization and plan, for example "Acme · Free plan". It shows only
-while this computer is signed in, by the same test every screen that reads your
-account uses: a sign-in saved on this computer that Blowhorn cannot read, such as
-one another build of Blowhorn saved, counts as signed out, so the button is gone
-and those screens offer **Sign in**. When your sign-in expires or is revoked,
-the app sees it the next time it reads your account and checks your sign-in
-again: the button is gone and the app opens on **Welcome back**, with no click
-needed. It opens a menu with:
+The account button under the switch shows your photo or initials, your name, and
+your organization and plan, for example "Acme · Free plan". It shows only while
+this computer is signed in, by the same test every screen that reads your account
+uses. A sign-in saved on this computer that Blowhorn cannot read, such as one
+another build of Blowhorn saved, counts as signed out, so the button is gone and
+those screens offer **Sign in**. When your sign-in expires or is revoked, the app
+sees it the next time it reads your account and checks your sign-in again: the
+button is gone and the app opens on **Welcome back**, with no click needed. It
+opens a menu with:
 
 - Your organization and plan, under your name and email. When you belong to
   more than one organization, this line is the **Switch organization** picker.
@@ -370,10 +370,12 @@ one-line summary, and you can press it to change it.
    **Checking**, **Ready** with the file's name, type and size, **Private
    file**, **Checked** or **Failed**. **Deploy** and **Hold in reserve** stay
    off until the link is settled. A **Failed** link says why and offers **Try
-   again**. A **Private file** is a Google Drive file that is not shared with
-   Blowhorn: **Allow in Google Drive** opens Google's file picker on that one
-   file, and one click lets Blowhorn copy it and nothing else. With no Google
-   Drive connected the link is only **Checked**, **Connect Google Drive** is
+   again**.
+
+   A **Private file** is a Google Drive file that is not shared with Blowhorn:
+   **Allow in Google Drive** opens Google's file picker on that one file, and
+   one click lets Blowhorn copy it and nothing else. With no Google Drive
+   connected the link is only **Checked**, **Connect Google Drive** is
    offered, and the post uses the link as before. An order to several
    platforms keeps a copy for each activity, made when you deploy. The same
    status shows under the link of a post in the content editor.
@@ -408,20 +410,19 @@ it once, never the control you land on.
 
 The buttons at the bottom:
 
-- **Post now** or **Schedule** adds one post per platform and profile to the
-  queue. Where your posts wait for
-  [approval before publishing](/docs/reference/configuration/#approval-before-publishing),
-  the button reads **Send for approval**.
-  An action, such as **Watch keywords** or **Follow**, posts nothing, so its
-  button reads **Run now** and the line beside it says when it runs. With
-  **Now** chosen, the action starts at once, and the result shows a line for
-  each one: **Starting** on your computer, **Next in line** when the computer is
-  busy with another activity for the same profile, then **Running** and **Done**.
-  Each one is still recorded in your schedule. A post, reply or amplify with
-  **Now** chosen goes out at once the same way, and is recorded in your content
-  queue and your schedule; where your posts wait for approval it waits as
-  before. See
-  [Start an activity now](/docs/how-to/schedule/schedule-a-job/#start-an-activity-now).
+- **Post now** or **Schedule** adds one post per platform and profile to the queue.
+  Where your posts wait for [approval before
+  publishing](/docs/reference/configuration/#approval-before-publishing), the button reads **Send
+  for approval**. An action, such as **Watch keywords** or **Follow**, posts nothing,
+  so its button reads **Run now** and the line beside it says when it runs. With
+  **Now** chosen, the action starts at once, and the result shows a line for each one:
+  **Starting** on your computer, **Next in line** when the computer is busy with
+  another activity for the same profile, then **Running** and **Done**.
+
+  Each one is still recorded in your schedule. A post, reply or amplify with **Now**
+  chosen goes out at once the same way, and is recorded in your content queue and your
+  schedule; where your posts wait for approval it waits as before. See [Start an
+  activity now](/docs/how-to/schedule/schedule-a-job/#start-an-activity-now).
 - **Dry fire** rehearses the order. For each platform and profile, it opens the
   profile's browser, checks the sign-in and stops before composing. API-backed
   platforms open no browser and stop before sending. It saves nothing and ends
@@ -493,12 +494,13 @@ Activity holds every post, routine and past run in one place.
   opens **Mark handled**, **Ignore** and **Snooze a week**, and on the other
   tabs **Move to new**. The **Findings** button shows how many findings are
   still new, and a notice in the lower-right corner says so when a watch run
-  records new ones; click the notice, or the system notification sent while
-  the window is closed or minimized, to open Findings on **New** showing only
-  the findings of the watches it names, with **Show all watches** above the
-  list to see every watch's. With the
-  daily digest on, the **New** tab starts with **New by watch**, a count for
-  each watch and platform with **Open newest**. See
+  records new ones.
+
+  Click the notice, or the system notification sent while the window is
+  closed or minimized, to open Findings on **New** showing only the findings
+  of the watches it names, with **Show all watches** above the list to see
+  every watch's. With the daily digest on, the **New** tab starts with **New
+  by watch**, a count for each watch and platform with **Open newest**. See
   [Watch keywords](/docs/how-to/grow/watch-keywords/#watch-from-the-app).
 - **Replies**, beside **Findings**, lists your Instagram message threads in
   **Waiting**, **Answered** and **Closed** tabs. A waiting row shows who wrote,
@@ -527,11 +529,13 @@ Click any item to open its details. Edits save as you make them.
   for approval reads in saffron beside **Approve**. An image in the message
   shows as a small thumbnail that opens full size when pressed; a video shows
   as a still with a play badge and its length. A reply shows the post it
-  answers in a card on top. When other posts repost or reply to the same
-  link, a **Same post · 2 of 4** card says who goes before and after, and
-  **Show in agenda** (Calendar view) lights that set: its rows get a rail and
-  their place, the others fade, and the chip above the agenda clears it. The
-  **Where** row carries the platform's logo.
+  answers in a card on top.
+
+  When other posts repost or reply to the same link, a **Same post · 2 of 4**
+  card says who goes before and after. **Show in agenda** (Calendar view)
+  lights that set: its rows get a rail and their place, the others fade, and
+  the chip above the agenda clears it. The **Where** row carries the
+  platform's logo.
 - **A routine** shows **What**, **When**, **Rules** and **Log** rows. Use
   **Do it now** to run it, the state pill to put it **On hold**, or its duty
   switch to hold just that routine. **Log** shows the last run's log when that
@@ -582,33 +586,38 @@ runs refuse, or **Not set up**. Click a profile to open it. It has four tabs:
   profile's Chrome profile and use **Discover** on the Browser tab.
 - **Browser:** the Google Chrome profiles on this computer. Turn each one on or
   off for Blowhorn, sign in to accounts, and set up YouTube: its channel
-  address, your own Google OAuth client (**Client ID** and **Client
-  secret**, saved when you leave each field and never shown back) and the
-  Data API consent that runs through it. An account's last
-  check, such as **Session valid**, shows only on the Chrome profile Blowhorn
-  uses for that account. Another Chrome profile names the one in use, such as
-  **On in Work.** When the profile has several Chrome profiles and none is
-  chosen for an account, Blowhorn won't use that account until you choose one:
-  the account is off on every Chrome profile, each reads **Choose which Chrome
-  profile to use for X**, and turning it on in one Chrome profile chooses it.
-  On the Browser tab, a Bluesky switch says what turning it on allows: Blowhorn
-  can post, reply, follow and send direct messages as that account. If you are
-  signed in to bsky.app in that Chrome profile with the account's own
+  address, your own Google OAuth client (**Client ID** and **Client secret**,
+  saved when you leave each field and never shown back) and the Data API consent
+  that runs through it. An account's last check, such as **Session valid**,
+  shows only on the Chrome profile Blowhorn uses for that account.
+
+  Another Chrome profile names the one in use, such as **On in Work.** When the
+  profile has several Chrome profiles and none is chosen for an account,
+  Blowhorn won't use that account until you choose one. The account is off on
+  every Chrome profile, each reads **Choose which Chrome profile to use for X**,
+  and turning it on in one Chrome profile chooses it. On the Browser tab, a
+  Bluesky switch says what turning it on allows: Blowhorn can post, reply,
+  follow and send direct messages as that account.
+
+  If you are signed in to bsky.app in that Chrome profile with the account's own
   password, you paste nothing: saving the card makes the app password, named
-  `Blowhorn <profile>`. If Blowhorn can't make it, Bluesky is left as it was
-  and the row says why in one line, with **Add app password** to paste one
-  instead. Setup's Confirm troops step works the same way. Any other case opens
-  the app password panel, which
-  starts with one line for its case: not signed in to bsky.app, signed in with
-  an app password, a sign-in that needs bsky.app opened once, or signed in as a
-  different account than the profile's. A Chrome profile with no Bluesky sign-in
-  at all still offers Bluesky: its row reads **Needs an app password to post.**
-  with **Add app password**, whose panel asks for the **Bluesky handle** (filled
-  with the profile's own handle when it has one) beside the app password, since
+  `Blowhorn <profile>`. If Blowhorn can't make it, Bluesky is left as it was and
+  the row says why in one line, with **Add app password** to paste one instead.
+  Setup's Confirm troops step works the same way.
+
+  Any other case opens the app password panel, which starts with one line for
+  its case: not signed in to bsky.app, signed in with an app password, a sign-in
+  that needs bsky.app opened once, or signed in as a different account than the
+  profile's. A Chrome profile with no Bluesky sign-in at all still offers
+  Bluesky: its row reads **Needs an app password to post.** with **Add app
+  password**, whose panel asks for the **Bluesky handle** (filled with the
+  profile's own handle when it has one) beside the app password.
+
   Bluesky signs in with those over its API and never needs Chrome. Once Bluesky
-  accepts them, Bluesky turns on for that Chrome profile and saves. In setup and in Profiles, an app password
-  you paste must have "Allow access to your direct messages" turned on, or the
-  check refuses it and says so, even one you used before.
+  accepts them, Bluesky turns on for that Chrome profile and saves. In setup and
+  in Profiles, an app password you paste must have "Allow access to your direct
+  messages" turned on, or the check refuses it and says so, even one you used
+  before.
 - **Snippets:** the ready-made comments this profile keeps for LinkedIn, Reddit
   and Bluesky. Add, edit or delete them here, and use them from the side panel
   in Chrome ([Save a comment you use often](/docs/how-to/publish/reply-to-a-post/#save-a-comment-you-use-often)).
@@ -636,11 +645,14 @@ Home has two tabs:
   recent activity and what went wrong. The **Fleet** card lists every computer
   with its own duty switch. When the fleet's duty cannot be read because this
   computer is signed out, the card offers **Sign in** in place of Retry and
-  Report. **Needs you** offers **Reconnect** for any account
-  that has signed out. When a Reconnect does not finish, the row says why in one
-  line and what to do in the next, the same words as the toast, and counts the
-  scheduled posts waiting only when there are some. While setup is unfinished, the button that takes you back
-  to it, such as **Finish setting up**, is in the lower right corner.
+  Report. **Needs you** offers **Reconnect** for any account that has signed
+  out.
+
+  When a Reconnect does not finish, the row says why in one line and what to do
+  in the next, the same words as the toast, and counts the scheduled posts
+  waiting only when there are some. While setup is unfinished, the button that
+  takes you back to it, such as **Finish setting up**, is in the lower right
+  corner.
 - **Resources:** tips, videos and the latest articles from Blowhorn.
 
 ## Performance
@@ -650,19 +662,20 @@ Home has two tabs:
   <figcaption>Performance.</figcaption>
 </figure>
 
-**Performance** shows how the period went. Pick 30 days, 90 days or 12
-months, a day, week or month grain, and all accounts or one. The chart draws
-impressions, engagement or followers, and Compare adds the previous period as
-a dashed line. Six figures sit under it: followers, engagement, clicks,
-reach, posts and click rate. A LinkedIn page's impressions, reach,
-engagement and clicks are each day's own figures from the page's analytics
-exports, added up over the period. Reach is the exception: it counts
-different people each day, so it shows the average day, and with several
-accounts in view the average for one account. A day no export covers is a
-gap in the line, never a zero, and a figure that was not collected says "Not
-collected yet". The header's **?** says when each export was last imported.
-Engagement opens the rate by platform or by type. Three cards
+**Performance** shows how the period went. Pick 30 days, 90 days or 12 months, a
+day, week or month grain, and all accounts or one. The chart draws impressions,
+engagement or followers, and Compare adds the previous period as a dashed line.
+Six figures sit under it: followers, engagement, clicks, reach, posts and click
+rate. A LinkedIn page's impressions, reach, engagement and clicks are each day's
+own figures from the page's analytics exports, added up over the period.
+
+Reach is the exception: it counts different people each day, so it shows the
+average day, and with several accounts in view the average for one account. A
+day no export covers is a gap in the line, never a zero, and a figure that was
+not collected says "Not collected yet". The header's **?** says when each export
+was last imported. Engagement opens the rate by platform or by type. Three cards
 name the top post, the best time to post, and where the impressions landed.
+
 Point at the trend, a figure or a card and its tools appear at its top right;
 Tab reaches them too. **Chart** and **Table** swap the picture for its rows, and
 a column header sorts them. **Export** saves what you see as a PNG, or its rows
@@ -734,13 +747,13 @@ fleet** and **Stop everything** sit beside its tabs.
   is a Team plan feature: it shows off and cannot be turned on until your plan
   includes it. Hover or focus it for a link to the plans.
 - **Protection:** what happens when a platform pushes back, what the last
-  check held back (a row that shows only when the last check held something),
-  and **How Blowhorn keeps your accounts safe**, one read-only section with
-  two headed parts: **Where your sign-ins live** (where your sign-ins and
-  passwords are kept) and **Blowhorn will never** (what Blowhorn will never
-  do). The first two rows open a dialog whose title has an info button beside
-  it; hover the title to see it, with what the section covers and a link to
-  its docs page.
+  check held back (a row that shows only when the last check held something).
+  It also has **How Blowhorn keeps your accounts safe**, one read-only
+  section with two headed parts: **Where your sign-ins live** (where your
+  sign-ins and passwords are kept) and **Blowhorn will never** (what Blowhorn
+  will never do). The first two rows open a dialog whose title has an info
+  button beside it; hover the title to see it, with what the section covers
+  and a link to its docs page.
 
   Beside a hold your rules caused, **Do it anyway** runs that one activity
   once, now, and leaves your rules as they are; hover or focus the button to
@@ -773,17 +786,18 @@ Open Settings from the account menu, the popover's gear, or press `⌘,` or
 down the left. Changes save as you make them, so there is no Save button. Close
 it with the X or Esc and you are back where you were.
 
-- **General:** appearance, language and voice, notifications, Major Blowhorn,
-  sounds and usage sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
-  **Language** is System, which follows your computer's language, English (US) or
-  English (UK). English (UK) spells words the British way (organisation, cancelled)
-  and writes dates day first; a computer set to English for Australia, New Zealand,
-  Ireland or India gets English (UK) under System. Dates, times and numbers across
-  the app are written in the language you pick, on your computer's 12- or 24-hour clock.
-  **Voice** picks Military or Plain words for the console, menus and popover.
-  The Blowhorn extension in Chrome follows the language and voice you pick here
-  once the app is running; before it hears from the app, the extension uses
-  Chrome's own language and Plain words.
+- **General:** appearance, language and voice, notifications, Major Blowhorn, sounds and
+  usage sharing. See [Change how the app looks](/docs/how-to/settings/appearance/).
+  **Language** is System, which follows your computer's language, English (US) or English
+  (UK). English (UK) spells words the British way (organisation, cancelled) and writes dates
+  day first; a computer set to English for Australia, New Zealand, Ireland or India gets
+  English (UK) under System. Dates, times and numbers across the app are written in the
+  language you pick, on your computer's 12- or 24-hour clock. **Voice** picks Military or
+  Plain words for the console, menus and popover.
+
+  The Blowhorn extension in Chrome follows the language and voice you pick here once the app
+  is running; before it hears from the app, the extension uses Chrome's own language and
+  Plain words.
 - **Connections:** your Google Drive connections: connect, check again, rename
   and disconnect, and **Remove media after posting**: when Blowhorn deletes its
   copy of a post's media, **Right after it posts**, **30 days after it posts**
@@ -848,12 +862,13 @@ Under the checklist, the **Update** card shows whether the app is up to date,
 with **Check now** and **Update now** on their own row. Beside them, the
 Chrome extension card is followed by the switches that set whether the
 Blowhorn icon shows, whether Blowhorn starts with only the icon, opens at
-login, keeps this computer on duty after you quit, and dry fires by default. A
-switch something else holds off says why on the line under it, such as **Turn
-on Show in the menu bar first.** The two columns end on the same line, with
-**Skip for now** and **Open console** in one row under both; **Open console**
-stops just short of the round New activity button, never under it. In a narrow
-window the screen is one column in that order.
+login, keeps this computer on duty after you quit, and dry fires by default.
+
+A switch something else holds off says why on the line under it, such as
+**Turn on Show in the menu bar first.** The two columns end on the same line,
+with **Skip for now** and **Open console** in one row under both. **Open
+console** stops just short of the round New activity button, never under it.
+In a narrow window the screen is one column in that order.
 
 If you are setting up for the first time, the app opens guided setup instead.
 See [Set up Blowhorn at first muster](/docs/how-to/set-up/first-muster-setup/).

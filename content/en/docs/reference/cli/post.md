@@ -9,7 +9,9 @@ weight: 125
 
 <a id="blowhorn-post"></a>
 
-Publish pending posts or amplify existing content across supported platforms. GitHub is the one platform `blowhorn post` cannot publish to: it is amplify-only, so `--platform github` needs an issue or pull-request URL (from `--amplify` or a github activity's `Amplify` column) and refuses without one. That amplification adds all five uplifting reactions -- +1, laugh, hooray, heart, rocket -- to the target from every selected profile under its own `GH_TOKEN`, over the REST API with no browser, and re-running it adds none of them twice. With `--payload-stdin` it is a dry fire instead: one order that is not saved, read on stdin, is walked through the same dry run as far as the platform's final click, and nothing is posted or written to your Blowhorn account. A real YouTube run goes through the Data API and opens no Chrome: a queue that holds a Posts-tab post, or an upload, comment, reply or like without the Data API consent, refuses the whole run before anything is sent.
+Publish pending posts or amplify existing content across supported platforms. GitHub is the one platform `blowhorn post` cannot publish to: it is amplify-only, so `--platform github` needs an issue or pull-request URL (from `--amplify` or a github activity's `Amplify` column) and refuses without one. That amplification adds all five uplifting reactions -- +1, laugh, hooray, heart, rocket -- to the target from every selected profile under its own `GH_TOKEN`, over the REST API with no browser, and re-running it adds none of them twice.
+
+With `--payload-stdin` it is a dry fire instead: one order that is not saved, read on stdin, is walked through the same dry run as far as the platform's final click, and nothing is posted or written to your Blowhorn account. A real YouTube run goes through the Data API and opens no Chrome: a queue that holds a Posts-tab post, or an upload, comment, reply or like without the Data API consent, refuses the whole run before anything is sent.
 
 ```text
 blowhorn post [OPTIONS]

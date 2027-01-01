@@ -568,6 +568,34 @@
       }
     },
     {
+      "platform": "hacker-news",
+      "action": "analytics",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/hacker-news/analytics.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn analytics --platform hn --profile personal",
+          "cliRef": "/docs/reference/cli/analytics/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Collect my Hacker News story points, comments and karma for my personal profile (read only, nothing to confirm).",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
       "platform": "slack",
       "action": "post",
       "surfaces": {
@@ -643,6 +671,34 @@
         "mcp": {
           "status": "available",
           "prompt": "Dry-run adding a white_check_mark reaction to https://acme.slack.com/archives/C0123/p1776000000000100 from my work profile. Show me what would happen and wait for my go before you confirm.",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
+      "platform": "slack",
+      "action": "analytics",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/slack/analytics.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn analytics --platform slack --profile personal",
+          "cliRef": "/docs/reference/cli/analytics/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Collect the reactions and replies on the Slack messages I sent from my personal profile (read only, nothing to confirm).",
           "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
         },
         "skill": {
@@ -1145,6 +1201,34 @@
         "mcp": {
           "status": "available",
           "prompt": "Show my YouTube channel's figures for my personal profile (read only, nothing to confirm).",
+          "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
+        },
+        "skill": {
+          "status": "available",
+          "notes": "The Blowhorn skill teaches your agent this action: read first, rehearse, then ask before it fires."
+        }
+      }
+    },
+    {
+      "platform": "youtube",
+      "action": "subscribe",
+      "surfaces": {
+        "app": {
+          "status": "placeholder",
+          "screenshot": "assets/docs/actions/youtube/subscribe.png"
+        },
+        "cli": {
+          "status": "available",
+          "command": "blowhorn subscribe --platform youtube --profile channel --target @examplechannel --dry-run",
+          "cliRef": "/docs/reference/cli/subscribe/"
+        },
+        "rest": {
+          "status": "placeholder",
+          "notes": "The Blowhorn REST API is coming soon. Until then, use the CLI or MCP."
+        },
+        "mcp": {
+          "status": "available",
+          "prompt": "Dry-run subscribing to @examplechannel on YouTube from my channel profile. Show me what would happen and wait for my go before you confirm.",
           "notes": "Ask an assistant connected to the Blowhorn MCP server. Writes come back as a dry run first; nothing goes out until you say go."
         },
         "skill": {

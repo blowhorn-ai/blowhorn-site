@@ -51,7 +51,11 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn media fetch
 
-Fetch an image or video from an http or https link, check what it is from its contents, and keep Blowhorn's own copy of it in your Google Drive through your Blowhorn account. The ready asset id is what a content item names in mediaAssetIds, so it posts the copy and never the link. With `--activity` the copy is filed in that content item's media folder; without it the copy waits in the drafts folder until a content item names it. A Google Drive share link (My Drive or a shared drive) works, large files included; a private file is copied through your Google Drive connection, and when you have not allowed Blowhorn to read it the answer is status needs_pick with the file id, for one click in Google's file picker. A Google Docs, Sheets or Slides link is refused by name, as is a link that is no image or video or is over the size limit. With no Google Drive connected the link is only checked (status checked) and posts from the link. The file is kept exactly as it was served, so any location data in it stays. `--dry-run` fetches and checks the link and keeps nothing.
+Fetch an image or video from an http or https link, check what it is from its contents, and keep Blowhorn's own copy of it in your Google Drive through your Blowhorn account. The ready asset id is what a content item names in mediaAssetIds, so it posts the copy and never the link. With `--activity` the copy is filed in that content item's media folder; without it the copy waits in the drafts folder until a content item names it.
+
+A Google Drive share link (My Drive or a shared drive) works, large files included. A private file is copied through your Google Drive connection, and when you have not allowed Blowhorn to read it the answer is status needs_pick with the file id, for one click in Google's file picker. A Google Docs, Sheets or Slides link is refused by name, as is a link that is no image or video or is over the size limit.
+
+With no Google Drive connected the link is only checked (status checked) and posts from the link. The file is kept exactly as it was served, so any location data in it stays. `--dry-run` fetches and checks the link and keeps nothing.
 
 ```text
 blowhorn media fetch [OPTIONS] url

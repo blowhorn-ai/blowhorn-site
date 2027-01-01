@@ -122,13 +122,14 @@ is the one the command and the service read, and the other way round.
   that (for example "Open Google Chrome once so it can set itself up"), and
   carries on by itself once it is done. If its button does not open Google
   Chrome, the screen says so: open it from the Start menu, then come back to
-  Blowhorn. The welcome screen and its sign-in
-  button come after. Sign-in opens in Google Chrome, whatever your default
-  browser is (Microsoft Edge included): Blowhorn works through Chrome, so
-  that is where your Blowhorn session belongs. Only a computer with no
-  Google Chrome opens sign-in in the default browser, and Blowhorn says so
-  when it does. The tray icon is drawn white on a dark
-  taskbar and black on a light one, so it can be seen.
+  Blowhorn. The welcome screen and its sign-in button come after.
+
+  Sign-in opens in Google Chrome, whatever your default browser is (Microsoft
+  Edge included): Blowhorn works through Chrome, so that is where your
+  Blowhorn session belongs. Only a computer with no Google Chrome opens
+  sign-in in the default browser, and Blowhorn says so when it does. The tray
+  icon is drawn white on a dark taskbar and black on a light one, so it can
+  be seen.
 - The app registering its Chrome connection and its start-at-sign-in task for
   your user when it starts, with no extra step from you, and the uninstaller
   removing both.
@@ -166,9 +167,9 @@ is the one the command and the service read, and the other way round.
   read your account are not yet tried against a real account on Windows.
 - Signing a profile in to Bluesky and YouTube (`blowhorn profile auth`), which
   the Profiles screen runs: saving a Bluesky app password, which Bluesky
-  checks before it is stored; making one from the bsky.app sign-in in the
+  checks before it is stored. Making one from the bsky.app sign-in in the
   profile's Google Chrome profile (`--from-chrome`, and the same step when you
-  confirm the accounts in setup); and giving or taking back YouTube's consent,
+  confirm the accounts in setup). And giving or taking back YouTube's consent,
   which opens Google's page in your browser. A preview (`--dry-run`) answers
   for every platform. Tested against stand-ins for Bluesky and Google, not yet
   against a real account on Windows.
@@ -225,13 +226,12 @@ is the one the command and the service read, and the other way round.
   through Chrome, which nobody has yet verified on Windows. Reading the figures
   you already hold (Performance, history, exports) works on Windows as before.
 - The background service that runs your schedule when you sign in to Windows:
-  the app sets it up the first time it starts and it runs a pass, but the only
-  scheduled commands a Windows computer can run so far are `report`, `post`
-  and `analytics` for Bluesky, GitHub, YouTube, Slack or Hacker News. A schedule
-  row for any other command, or for `analytics` on LinkedIn, X or all
-  platforms, is left for another computer to run, and
-  `blowhorn schedule why` says so. Nobody has yet watched it start at a real
-  sign-in.
+  the app sets it up the first time it starts and it runs a pass. The only
+  scheduled commands a Windows computer can run so far are `report`, `post` and
+  `analytics` for Bluesky, GitHub, YouTube, Slack or Hacker News. A schedule row
+  for any other command, or for `analytics` on LinkedIn, X or all platforms, is
+  left for another computer to run, and `blowhorn schedule why` says so. Nobody
+  has yet watched it start at a real sign-in.
 - A live connection and page action through the Chrome extension have not
   been verified on Windows. The app registers the native host for your user,
   and `blowhorn chrome map` opens the connect page. Check `blowhorn chrome --help`
@@ -361,40 +361,42 @@ Check for Updates** name the version, and **Update now** installs it in
 place. A copy installed from the Microsoft Store is updated by the Store and
 offers nothing itself.
 
-**Update now** downloads the installer and refuses it unless it is the file
-the release published: its sha256 must equal the one GitHub states for it, its
+**Update now** downloads the installer and refuses it unless it is the file the
+release published. Its sha256 must equal the one GitHub states for it, its
 signature must be intact and be the signature of the Blowhorn you are running,
 and its version must be the one offered and newer than yours. It also fetches
 the installer of the version you run, so there is a way back. It then asks
 whether to quit (as any quit does), stops the background service at a safe
-point, quits, runs the installer silently and reopens Blowhorn. If the new
-version does not report that it started within 90 seconds, or the installer
-fails, the previous version's installer runs and reopens that version. Either
-way a failure is shown in the update window when Blowhorn opens, saying whether
-your previous version was restored. That time Blowhorn shows only that window
-and does not also ask you to update: **Retry** there starts the update again,
-and the prompt at launch returns the next time you open Blowhorn. Blowhorn
-then deletes both downloaded installers. Your data stays in your Blowhorn
-account.
+point, quits, runs the installer silently and reopens Blowhorn.
+
+If the new version does not report that it started within 90 seconds, or the
+installer fails, the previous version's installer runs and reopens that
+version. Either way a failure is shown in the update window when Blowhorn
+opens, saying whether your previous version was restored. That time Blowhorn
+shows only that window and does not also ask you to update: **Retry** there
+starts the update again, and the prompt at launch returns the next time you
+open Blowhorn. Blowhorn then deletes both downloaded installers. Your data
+stays in your Blowhorn account.
 
 Before it quits, Blowhorn waits up to 20 seconds for the update helper to
 report that it started. If it does not, Blowhorn stays open, starts its
 background service again and says that nothing was installed; **Update now**
 can be tried again.
 
-**The background service comes back on the new version.** Stopping the service
-for an update waits for a pass in flight to finish, up to about a minute, with the
-update's progress still moving. A pass still running after that is ended, and
-the update is stopped, not installed, when the service cannot be confirmed stopped.
-The new version's first launch sets the service's start-at-sign-in task once,
-while it is still stopped, and the launch after that leaves it alone, so an
-update never reinstalls over a running service. Blowhorn then checks the service
-itself, with no account, network or schedule involved: the task is running, its
-loop is current and it runs the new version. A service you stopped yourself
-counts as done, because it is where you left it. If the service has not started
-on the new version within 90 seconds, Blowhorn sets the task again (up to two
-times), keeps the new version, and says that the service did not start, with the
-cause, on **This computer**.
+**The background service comes back on the new version.** Stopping the service for
+an update waits for a pass in flight to finish, up to about a minute, with the
+update's progress still moving. A pass still running after that is ended, and the
+update is stopped, not installed, when the service cannot be confirmed stopped. The
+new version's first launch sets the service's start-at-sign-in task once, while it
+is still stopped, and the launch after that leaves it alone, so an update never
+reinstalls over a running service.
+
+Blowhorn then checks the service itself, with no account, network or schedule
+involved: the task is running, its loop is current and it runs the new version. A
+service you stopped yourself counts as done, because it is where you left it. If
+the service has not started on the new version within 90 seconds, Blowhorn sets the
+task again (up to two times), keeps the new version, and says that the service did
+not start, with the cause, on **This computer**.
 
 **What an update leaves behind.** `update-record.json` in the app's data folder
 (`%APPDATA%\Blowhorn`) holds one entry for each update: the versions, what the
@@ -411,24 +413,27 @@ version after 3.0.30.
 
 If you prefer to update by hand, quit Blowhorn from its tray icon, download the
 newer installer from the [download page](https://blowhorn.ai/download/) and run
-it over the old one. If Blowhorn is still open,
-the installer asks "Blowhorn is running. Click OK to close it. If it doesn't
-close, try closing it manually." in a small dialog in front of its progress
-window. Choose **OK** and the install carries on, or **Cancel** to keep the
-version you have. The installer closes every Blowhorn program, including the
-one Chrome starts for the extension, and reopens Blowhorn when it is done. If
-one keeps coming back after it is closed, the installer says so within about
-half a minute, stops before it changes any files and exits with code 2; close
-what restarts it and run the installer again. If the installer is closed or
-ended before it finishes, including with **End task** when it stops
-responding, the version you had comes back by itself within a minute and opens
-again, with its entry under **Installed apps**; run the installer again to
-update. If the computer restarts partway through, run the installer again. The app keeps its own settings on
-this computer in `%APPDATA%\Blowhorn` (for example
-`C:\Users\me\AppData\Roaming\Blowhorn`). Earlier previews kept them in
-`%APPDATA%\Blowhorn Dev`: the first time a newer preview opens, it copies them
-across, so you are not asked to set up again, and it leaves the old folder as
-it is.
+it over the old one. If Blowhorn is still open, the installer asks "Blowhorn is
+running. Click OK to close it. If it doesn't close, try closing it manually." in
+a small dialog in front of its progress window. Choose **OK** and the install
+carries on, or **Cancel** to keep the version you have.
+
+The installer closes every Blowhorn program, including the one Chrome starts for
+the extension, and reopens Blowhorn when it is done. If one keeps coming back
+after it is closed, the installer says so within about half a minute, stops
+before it changes any files and exits with code 2; close what restarts it and
+run the installer again.
+
+If the installer is closed or ended before it finishes, including with **End
+task** when it stops responding, the version you had comes back by itself within
+a minute and opens again, with its entry under **Installed apps**; run the
+installer again to update. If the computer restarts partway through, run the
+installer again. The app keeps its own settings on this computer in
+`%APPDATA%\Blowhorn` (for example `C:\Users\me\AppData\Roaming\Blowhorn`).
+
+Earlier previews kept them in `%APPDATA%\Blowhorn Dev`: the first time a newer
+preview opens, it copies them across, so you are not asked to set up again, and
+it leaves the old folder as it is.
 
 The Blowhorn Chrome extension's side panel reads which Blowhorn profile each
 Chrome profile is linked to, whether setup is finished and your Cast
@@ -439,19 +444,20 @@ the app writes them to the right folder when it next opens and finds the
 extension connected; the old folder is no longer used.
 
 Earlier previews also kept the engine's settings and logs for the app in a
-`home` folder inside that app folder, apart from the ones the background
-service and the command used in `%LOCALAPPDATA%\Blowhorn\home`. The first
-time a newer preview opens, it copies whatever that `home` folder has and
+`home` folder inside that app folder, apart from the ones the background service
+and the command used in `%LOCALAPPDATA%\Blowhorn\home`. The first time a newer
+preview opens, it copies whatever that `home` folder has and
 `%LOCALAPPDATA%\Blowhorn\home` lacks into `%LOCALAPPDATA%\Blowhorn\home`, once.
 It never replaces a file already there: where both had a `.blowhorn.yaml`, the
 one in `%LOCALAPPDATA%\Blowhorn\home` stays, and the app's earlier copy is left
-in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open **Settings, Apps,
-Installed apps**, choose **Blowhorn** and **Uninstall**. The uninstaller
-removes the app, its Chrome connection, its start-at-sign-in task and its
-`blowhorn://` link handler, and leaves your data folder alone. It first ends Blowhorn's programs, including
-the one Chrome starts for the extension. If one keeps coming back, the
-uninstaller says so, leaves the app installed and exits with code 2; close what
-restarts it and run it again.
+in `%APPDATA%\Blowhorn Dev\home` for you to compare. To remove Blowhorn, open
+**Settings, Apps, Installed apps**, choose **Blowhorn** and **Uninstall**.
+
+The uninstaller removes the app, its Chrome connection, its start-at-sign-in
+task and its `blowhorn://` link handler, and leaves your data folder alone. It
+first ends Blowhorn's programs, including the one Chrome starts for the
+extension. If one keeps coming back, the uninstaller says so, leaves the app
+installed and exits with code 2; close what restarts it and run it again.
 
 The `resources` folder inside the install folder holds `LICENSE`, Blowhorn's own
 license, and `THIRD-PARTY-NOTICES.txt`, the license notice for the one

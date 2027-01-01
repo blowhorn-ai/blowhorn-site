@@ -130,12 +130,13 @@ while the app is 3.0.17, for example) reads "a major version behind" and
 is listed first, by name. While any profile is that far behind, a notice
 above the rows counts those profiles and names the same way to update:
 open Chrome in that profile and use **Upgrade** or **Check for update** in
-the Blowhorn popup. The extension still runs there. **Dismiss** puts the
-notice away for the profiles it counted; the rows keep saying which ones
-they are, and the notice comes back if another profile falls a major
-version behind or the app reaches its next major version. Profiles that
-share a version a few releases behind are counted on one line, with every
-profile under **Show all profiles**.
+the Blowhorn popup. The extension still runs there.
+
+**Dismiss** puts the notice away for the profiles it counted; the rows
+keep saying which ones they are, and the notice comes back if another
+profile falls a major version behind or the app reaches its next major
+version. Profiles that share a version a few releases behind are counted
+on one line, with every profile under **Show all profiles**.
 
 ## "Update the Blowhorn app" when the app is current
 

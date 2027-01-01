@@ -69,24 +69,26 @@ choosing any other pace replaces it. Each choice saves as you make it. While
 
 ## Cap a day's actions
 
-Every platform and action has a built-in daily ceiling, the safe limit. In
-**By platform** on the Posture screen each action is a standing slider, named
-under it (**New activity**, **Reactions**, **Comments**, **Shares**,
-**Outreach** and **Accepts**, as the platform has them), with its **Safe limit**
-marked and the track past it hatched as out of bounds. Slide a cap
-down to set your own; the thumb stops at the safe limit. A slider you have not
-set stays neutral, and the ceiling applies. A cap saves when you let go of the
-thumb, and one pushed all the way to the wall is saved at the safe limit itself.
-Double-click a slider, or choose **Reset to safe limits**, to clear your caps
-back to unset. A cap of your own can only lower the ceiling, never raise it.
+Every platform and action has a built-in daily ceiling, the safe limit. In **By
+platform** on the Posture screen each action is a standing slider, named under
+it (**New activity**, **Reactions**, **Comments**, **Shares**, **Outreach** and
+**Accepts**, as the platform has them), with its **Safe limit** marked and the
+track past it hatched as out of bounds. Slide a cap down to set your own; the
+thumb stops at the safe limit. A slider you have not set stays neutral, and the
+ceiling applies.
+
+A cap saves when you let go of the thumb, and one pushed all the way to the wall
+is saved at the safe limit itself. Double-click a slider, or choose **Reset to
+safe limits**, to clear your caps back to unset. A cap of your own can only
+lower the ceiling, never raise it.
 
 A cap you set is coloured by how hard it pushes, with the word beside the count
-so colour is never the only sign: **Safety on** (teal) up to Safety on's share
-of the ceiling, **Weapons tight** (yellow) up to Weapons tight's share,
-**Weapons free** (orange) above that, and **At limit** (red) at the safe limit.
-Under each slider, the platform's own published daily limit is shown beside the
-safe limit (for example "X allows 400"), or "publishes none" when the platform
-publishes no count.
+so colour is never the only sign. The levels are **Safety on** (teal) up to
+Safety on's share of the ceiling, **Weapons tight** (yellow) up to Weapons
+tight's share, **Weapons free** (orange) above that, and **At limit** (red) at
+the safe limit. Under each slider, the platform's own published daily limit is
+shown beside the safe limit (for example "X allows 400"), or "publishes none"
+when the platform publishes no count.
 
 YouTube is on that row of logos, with **New activity**, **Comments** and
 **Reactions** sliders. The list above the sliders is Blowhorn's own
