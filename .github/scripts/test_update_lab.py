@@ -394,10 +394,71 @@ class BuildEnvTest(unittest.TestCase):
             self.assertEqual(signed, label.endswith("installer"), label)
             self.assertNotIn("WIN_CSC_KEY_PASSWORD", env, label)
 
+    def test_each_installer_is_packed_right_after_an_engine_build_of_its_own_version(self):
+        # Fix for the update lab reporting A's engine version after the update to B: one engine served all three.
+        calls = self.run_build({})
+        engine = "the engine and the app"
+        for version in ("3.0.29", "3.0.30", "3.0.31"):
+            index = [label for label, _ in calls].index(f"the {version} installer")
+            builds = [(label, env) for label, env in calls[:index] if label == engine or label.endswith("engine and app")]
+            self.assertEqual(builds[-1][1].get("BUILD_VERSION"), version, version)
+
     def test_a_never_healthy_rebuild_that_changes_nothing_stops_the_lab(self):
         with self.assertRaisesRegex(update_lab_build.BuildError, "no such switch"):
             self.run_build({}, never_healthy_changes_app=False)
 
+
+class ServiceFactsTest(unittest.TestCase):
+    """The service facts the update lab asserts after an in-place update (issue 6459 and the update-on-duty part)."""
+
+    def test_running_pid_reads_only_a_running_task(self):
+        self.assertEqual(update_lab.running_pid({"state": {"running": 4242}}), 4242)
+        self.assertIsNone(update_lab.running_pid({"state": "registered"}))
+        self.assertIsNone(update_lab.running_pid({"state": "stopped"}))
+        self.assertIsNone(update_lab.running_pid({"state": {"running": True}}))
+        self.assertIsNone(update_lab.running_pid(None))
+
+    def test_service_block_needs_an_object(self):
+        self.assertEqual(update_lab.service_block({"service": {"state": "absent"}}), {"state": "absent"})
+        self.assertIsNone(update_lab.service_block({"service": "running"}))
+        self.assertIsNone(update_lab.service_block(None))
+
+    def test_update_record_complete_needs_the_version_and_complete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            user_data = Path(folder)
+            record = {"entries": [
+                {"version": "3.0.30", "service": {"status": "pending"}},
+                {"version": "3.0.31", "service": {"status": "complete", "at": "2026-12-21T12:00:00Z", "task": "running", "loopVersion": "3.0.31"}},
+            ]}
+            (user_data / "update-record.json").write_text(json.dumps(record), encoding="utf-8")
+            self.assertTrue(update_lab.update_record_complete(user_data, "3.0.31"))
+            self.assertFalse(update_lab.update_record_complete(user_data, "3.0.30"))
+            self.assertFalse(update_lab.update_record_complete(user_data, "3.0.32"))
+
+    def test_update_record_missing_is_not_complete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertFalse(update_lab.update_record_complete(Path(folder), "3.0.31"))
+
+    def test_recorded_version_reads_the_service_version_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            user_data = Path(folder)
+            (user_data / "windows-service-version.txt").write_text("3.0.31\n", encoding="utf-8")
+            self.assertEqual(update_lab.recorded_version(user_data), "3.0.31")
+            self.assertEqual(update_lab.recorded_version(user_data / "missing"), "")
+
+
+
+class EngineExeTest(unittest.TestCase):
+    # Fix for the lab running the app's own Blowhorn.exe with engine arguments: the engine is read from resources only.
+    def test_the_engine_is_the_resources_copy_never_the_apps_exe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            install = Path(tmp)
+            (install / "Blowhorn.exe").write_bytes(b"MZ")
+            self.assertIsNone(update_lab.engine_exe(install))
+            engine = install / "resources" / "engine" / "bin" / "blowhorn.exe"
+            engine.parent.mkdir(parents=True)
+            engine.write_bytes(b"MZ")
+            self.assertEqual(update_lab.engine_exe(install), engine)
 
 if __name__ == "__main__":
     unittest.main()

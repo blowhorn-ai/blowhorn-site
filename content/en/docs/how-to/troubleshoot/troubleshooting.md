@@ -1,5 +1,5 @@
 ---
-title: "Troubleshooting"
+title: "Find a fix by symptom"
 description: "Start from the symptom: find the fix for what Blowhorn just told you."
 weight: 190
 ---

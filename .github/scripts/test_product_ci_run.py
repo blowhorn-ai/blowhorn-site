@@ -534,7 +534,9 @@ class EncryptedLogTest(unittest.TestCase):
         self.assertIn("hunter2", self.log.read_text())
 
     def test_without_age_nothing_is_written_for_upload(self):
-        status, out = self._run(self.FAIL)
+        # Search only the empty fake bin, so an age installed in /usr/bin is not found.
+        with mock.patch.dict(os.environ, {"PATH": str(self.bin)}):
+            status, out = self._run(self.FAIL)
         self.assertEqual(status, 1)
         self.assertEqual(_every_file(self.upload), [])
         self.assertIn("Encrypted log: none (age is not installed on this runner).\n", out)

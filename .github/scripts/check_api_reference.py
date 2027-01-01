@@ -12,10 +12,11 @@ Once a spec path is set, the build must hold:
   (.github/scripts/openapi_export.py run on it changes nothing), so an
   unfiltered or reformatted file fails. It cannot tell whether the file is
   current with the product schema: that is the sync step's job;
-- at least one built page rendered by the layout, whose operation count equals
-  the spec's, and which carries the "Not an HTTP API" notice (the product ships
-  no HTTP listener);
-- no private-repository or internal-site mention in that page (the exporter's
+- built pages rendered by the layout (the index and one per resource), which
+  together render as many operations in full as the spec has, and which each carry
+  the "Not an HTTP API" notice (the product ships no HTTP listener);
+- an index that links to every operation;
+- no private-repository or internal-site mention in those pages (the exporter's
   deny patterns), and no "try it" control (the notice itself says there is no server URL).
 
 See docs/api-reference.md. Run by `make check-api-reference`.
@@ -34,6 +35,7 @@ import openapi_export as ox
 ROOT = Path(__file__).resolve().parents[2]
 NOTICE = "Not an HTTP API"
 OP_RE = re.compile(r"<details\b[^>]*\bdata-api-op\b")
+LINK_RE = re.compile(r"<a\b[^>]*\bdata-api-op\b")
 LISTENER_RE = re.compile(r"Try this endpoint|Try it out|api-try", re.IGNORECASE)
 
 
@@ -71,18 +73,22 @@ def check(build_dir, config, root=ROOT):
     if not pages:
         problems.append(f"params.apiReference.spec is set but no built page uses the "
                         f"rest-apis layout under {build_dir}")
+    found = linked = 0
     for page in pages:
         html = page.read_text(encoding="utf-8")
         rel = page.relative_to(build_dir)
-        found = len(OP_RE.findall(html))
-        if found != expected:
-            problems.append(f"{rel}: renders {found} operation(s), the spec has {expected}")
+        found += len(OP_RE.findall(html))
+        linked += len(LINK_RE.findall(html))
         if NOTICE not in html:
             problems.append(f'{rel}: the "{NOTICE}" notice is missing')
         for where, pattern in ox.find_leaks(html):
             problems.append(f"{rel}: mentions something private (matches {pattern!r})")
         if LISTENER_RE.search(html):
             problems.append(f"{rel}: offers a 'try it' control")
+    if pages and found != expected:
+        problems.append(f"the API pages render {found} operation(s), the spec has {expected}")
+    if pages and linked != expected:
+        problems.append(f"the API index links to {linked} operation(s), the spec has {expected}")
     return problems
 
 

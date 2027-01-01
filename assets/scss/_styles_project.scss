@@ -797,8 +797,23 @@ div.docs-quadrants {
   pointer-events: auto;
 }
 
-.section-index .entry h5 a {
+// Entry titles are h2 under the page h1, kept at the old h5 size so the
+// list looks as it did (the prose h2 style is larger and has a top gap).
+.section-index .entry h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: normal;
+  color: var(--ink);
+  margin: 0;
+}
+.section-index .entry h2 a {
   text-decoration: none;
+}
+// The prose h2 sibling rule would add a top gap to the entry summary.
+.section-index .entry h2 + p {
+  margin-top: 0;
 }
 
 .docs-main .btn-primary {

@@ -4,10 +4,13 @@
 {{- /* Context: dict "page" (the article), "i" (its index in the list), "deal"
   (the list's variants from card-deal.html, one per card, also printed on a
   filtered list as data-card-deal so a filter can hand them out again) and
-  optional "featured" (true draws this card as the list's lead) and "offPage"
-  (true for a card from another page, hidden until a filter matches it). */ -}}
+  optional "featured" (true draws this card as the list's lead), "offPage"
+  (true for a card from another page, hidden until a filter matches it) and
+  "headingLevel" ("h2" where cards sit directly under the page h1; the
+  default "h3" suits cards inside an h2 section). */ -}}
 {{- $variant := index .deal .i }}
 {{- $featured := .featured | default false }}
+{{- $headingLevel := .headingLevel | default "h3" }}
 {{- with .page }}
 {{- $tags := .Params.tags | default slice }}
 {{- $column := .Params.column | default "" }}
@@ -32,7 +35,7 @@
       <span class="article-card-column">{{ . }}</span>
       {{- end }}
     </p>
-    <h3 class="article-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ if eq $headingLevel "h2" }}<h2 class="article-card-title">{{ else }}<h3 class="article-card-title">{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if eq $headingLevel "h2" }}</h2>{{ else }}</h3>{{ end }}
     <p class="article-card-summary">{{ .Params.summary }}</p>
     <p class="article-card-meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>

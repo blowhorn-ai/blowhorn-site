@@ -1,14 +1,23 @@
 {{ define "_partials/inline/markdown/docs-rest-apis.md" -}}
 {{- $api := partial "rest-apis/catalog.html" . -}}
+{{- $groups := $api.groups -}}
+{{- $resource := .Params.api_resource -}}
+{{- with $resource }}{{ $groups = where $groups "tag" . }}{{ end -}}
 {{- printf "# %s\n\n" .Title -}}
 {{- with .Params.description }}{{ printf "> %s\n\n" . }}{{ end -}}
 {{- printf "%s\n\n" .RenderShortcodes -}}
 {{- printf "> **Not an HTTP API:** Blowhorn provides a CLI and MCP server, not an HTTP REST listener.\n\n" -}}
-{{- printf "%d operations in %d resources.\n\n" (len $api.ops) (len $api.groups) -}}
+{{- if not $resource }}{{ printf "%d operations in %d resources.\n\n" (len $api.ops) (len $api.groups) }}{{ end -}}
 
-{{- range $api.groups -}}
+{{- range $groups -}}
+  {{- $page := $.GetPage .path -}}
   {{- printf "## %s\n\n" .label -}}
   {{- with .text }}{{ printf "%s\n\n" . }}{{ end -}}
+  {{- if not $resource -}}
+    {{- range .ops }}{{ printf "- [%s %s](%s#%s): %s\n" (upper .method) .path $page.Permalink .id (index .data "summary" | default .path) }}{{ end -}}
+    {{- printf "\n" -}}
+    {{- continue -}}
+  {{- end -}}
   {{- range .ops -}}
     {{- $op := .data -}}
     {{- printf "### %s %s\n\n" (upper .method) .path -}}

@@ -1,8 +1,9 @@
 /* API reference (layouts/_partials/rest-apis/viewer.html). The page is complete
    without this script: every operation is a native <details>. This adds a
    filter, expand/collapse all, and opening the operation a #fragment names
-   (a browser does not open a closed <details> for a link to it). No
-   dependencies, no network. */
+   (a browser does not open a closed <details> for a link to it). On the index,
+   where an operation is a link, a #fragment goes on to that operation's page.
+   No dependencies, no network. */
 (function () {
   "use strict";
 
@@ -23,6 +24,7 @@
   }
 
   function syncToggle() {
+    if (!toggle) { return; } // the index has nothing to expand
     var visible = visibleOps();
     var allOpen = visible.length > 0 && visible.every(function (op) { return op.open; });
     toggle.textContent = allOpen ? "Collapse all" : "Expand all";
@@ -67,18 +69,19 @@
     if (!target || !root.contains(target)) { return; }
     var op = target.closest("[data-api-op]");
     if (!op) { return; }
+    if (op.href) { window.location.replace(op.href); return; }
     if (op.hidden) { input.value = ""; applyFilter(); }
     op.open = true;
     op.scrollIntoView();
   }
 
   input.addEventListener("input", applyFilter);
-  toggle.addEventListener("click", function () {
+  if (toggle) { toggle.addEventListener("click", function () {
     var visible = visibleOps();
     var open = !visible.every(function (op) { return op.open; });
     visible.forEach(function (op) { op.open = open; });
     syncToggle();
-  });
+  }); }
   // The toggle event does not bubble; catch it on the way down.
   root.addEventListener("toggle", syncToggle, true);
   window.addEventListener("hashchange", openFromHash);

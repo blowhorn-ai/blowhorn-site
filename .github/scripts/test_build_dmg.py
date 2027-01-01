@@ -796,6 +796,10 @@ class EncryptLogsTest(unittest.TestCase):
             with self.subTest(behaviour=behaviour):
                 if behaviour:
                     _fake_age(self.bin, behaviour)
+                    self.env["PATH"] = os.pathsep.join([str(self.bin), "/usr/bin", "/bin"])
+                else:
+                    # Search only the empty fake bin, so an age installed in /usr/bin is not found.
+                    self.env["PATH"] = str(self.bin)
                 ok, out = self._encrypt()
                 self.assertFalse(ok)
                 self.assertEqual(_every_file(self.upload), [])

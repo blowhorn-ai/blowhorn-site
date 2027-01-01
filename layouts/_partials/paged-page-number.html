@@ -1,0 +1,9 @@
+{{- /* The pager page number for a paginated list page, else 0. Hugo renders
+  every paginated view of a list with that list's own title and description,
+  so page metadata uses this to tell later pages apart. The collection and
+  size must match layouts/articles.html, which paginates the same way. */ -}}
+{{- $n := 0 -}}
+{{- if eq .Layout "articles" -}}
+{{- $n = (.Paginate (.Pages.ByDate.Reverse) 9).PageNumber -}}
+{{- end -}}
+{{- return $n -}}

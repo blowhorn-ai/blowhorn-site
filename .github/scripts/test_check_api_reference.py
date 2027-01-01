@@ -12,8 +12,9 @@ import openapi_export as ox
 FIXTURE = Path(__file__).resolve().parents[2] / "tests" / "openapi" / "fixtures" / "synthetic.openapi.yaml"
 
 
-def page(ops=3, notice=True, extra=""):
+def page(ops=3, links=3, notice=True, extra=""):
     body = "".join('<details class="api-op" data-api-op></details>' for _ in range(ops))
+    body += "".join('<a class="api-op" href="x/" data-api-op></a>' for _ in range(links))
     return f'<div data-api-ref>{"Not an HTTP API" if notice else ""}{body}{extra}</div>'
 
 
@@ -40,8 +41,10 @@ class Case(unittest.TestCase):
     def set_param(self, value):
         self.config.write_text(f'[params.apiReference]\n  spec = "{value}"\n', encoding="utf-8")
 
-    def write_page(self, html):
-        (self.build / "docs" / "api" / "index.html").write_text(html, encoding="utf-8")
+    def write_page(self, html, resource=""):
+        folder = self.build / "docs" / "api" / resource
+        folder.mkdir(exist_ok=True)
+        (folder / "index.html").write_text(html, encoding="utf-8")
 
     def problems(self):
         return car.check(self.build, self.config, self.root)
@@ -62,7 +65,23 @@ class TestCheck(Case):
 
     def test_operation_count_must_match(self):
         self.write_page(page(ops=2))
-        self.assertTrue(any("renders 2" in p for p in self.problems()))
+        self.assertTrue(any("render 2" in p for p in self.problems()))
+
+    def test_operations_are_counted_across_the_resource_pages(self):
+        self.write_page(page(ops=0))
+        self.write_page(page(ops=2, links=0), "one")
+        self.assertTrue(any("render 2" in p for p in self.problems()))
+        self.write_page(page(ops=1, links=0), "two")
+        self.assertEqual(self.problems(), [])
+
+    def test_the_index_must_link_to_every_operation(self):
+        self.write_page(page(links=2))
+        self.assertTrue(any("links to 2" in p for p in self.problems()))
+
+    def test_notice_is_required_on_a_resource_page(self):
+        self.write_page(page(ops=0))
+        self.write_page(page(links=0, notice=False), "one")
+        self.assertTrue(any("notice is missing" in p for p in self.problems()))
 
     def test_notice_is_required(self):
         self.write_page(page(notice=False))

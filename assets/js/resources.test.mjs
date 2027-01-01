@@ -282,7 +282,7 @@ test("assets/css/resources.css styles .category-tab[aria-pressed='true']", () =>
     "CSS must not retain obsolete .category-tab[aria-selected='true']");
 });
 
-function createSearchEnvironment(cardConfigs, chipSlugs = []) {
+function createSearchEnvironment(cardConfigs, chipSlugs = [], initialSearch = "") {
   const cards = cardConfigs.map((cfg) => createMockElement("li", { "data-card": "", ...cfg }));
   const chips = chipSlugs.map((slug) =>
     createMockElement("button", {
@@ -297,7 +297,7 @@ function createSearchEnvironment(cardConfigs, chipSlugs = []) {
     type: "search",
     "data-collection-search": "",
   });
-  search.value = "";
+  search.value = initialSearch;
   search.typeValue = (val) => {
     search.value = val;
     if (search.listeners["input"]) {
@@ -313,10 +313,12 @@ function createSearchEnvironment(cardConfigs, chipSlugs = []) {
 
   const status = createMockElement("p", { "data-collection-status": "" });
 
+  const windowListeners = {};
   const window = {
     location: { hash: "", pathname: "/resources/videos/" },
     history: { replaceState: () => {} },
     blowhornCardDeal: () => {},
+    addEventListener: (type, fn) => { windowListeners[type] = fn; },
   };
 
   const document = {
@@ -345,7 +347,15 @@ function createSearchEnvironment(cardConfigs, chipSlugs = []) {
     JSON,
   });
 
-  return { cards, chips, search, status };
+  return {
+    cards,
+    chips,
+    search,
+    status,
+    showPage() {
+      windowListeners.pageshow?.({ persisted: true });
+    },
+  };
 }
 
 test("search normalizes spaces and hyphens interchangeably for tags and titles", () => {
@@ -421,6 +431,30 @@ test("search normalizes spaces and hyphens interchangeably for tags and titles",
     [true, true, true]
   );
   assert.equal(env.status.textContent, "");
+});
+
+test("a search value already in the box on load filters the cards, including a value restored on Back", () => {
+  const env = createSearchEnvironment(
+    [
+      { "data-category": "articles", "data-tags": "news", "data-search": "amazon blocked muse news" },
+      { "data-category": "articles", "data-tags": "scheduling", "data-search": "schedule posts scheduling" },
+      { "data-category": "articles", "data-tags": "cloud", "data-search": "cloud sync overview" },
+    ],
+    [],
+    "amazon"
+  );
+
+  // The browser restored "amazon" into the box before the script ran, with
+  // no input event. The list must already match it.
+  assert.deepEqual(env.cards.map((c) => !c.hidden), [true, false, false]);
+  assert.equal(env.status.textContent, "1 of 3 videos shown");
+
+  // A value restored at pageshow time (Back through the back-forward cache)
+  // is picked up the same way.
+  env.search.value = "cloud-sync";
+  env.showPage();
+  assert.deepEqual(env.cards.map((c) => !c.hidden), [false, false, true]);
+  assert.equal(env.status.textContent, "1 of 3 videos shown");
 });
 
 test("published videos: 'Desktop app', 'desktop-app', and the Desktop app tag return the same four videos", () => {

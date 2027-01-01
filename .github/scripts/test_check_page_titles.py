@@ -48,6 +48,8 @@ class PageTitles(unittest.TestCase):
             for scope, title in (
                 ("field-manual/linkedin", "LinkedIn field manual: Blowhorn"),
                 ("docs/reference/platforms/linkedin", "LinkedIn: Blowhorn"),
+                ("resources/articles", "Articles: Blowhorn"),
+                ("resources/articles/page/2", "Articles, page 2: Blowhorn"),
             ):
                 folder = root / scope
                 folder.mkdir(parents=True)
@@ -63,10 +65,19 @@ class PageTitles(unittest.TestCase):
             problems = page_titles.check_build(root)
             self.assertTrue(any("no <title>" in p for p in problems))
 
+    def test_paginated_articles_sharing_a_title_fails(self):
+        titles = {
+            "resources/articles/index.html": "Articles: Blowhorn",
+            "resources/articles/page/2/index.html": "Articles: Blowhorn",
+        }
+        problems = page_titles.find_problems(titles)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("resources/articles/page/2/index.html", problems[0])
+
     def test_check_build_missing_scope(self):
         with tempfile.TemporaryDirectory() as tmp:
             problems = page_titles.check_build(Path(tmp))
-            self.assertEqual(len(problems), 2)
+            self.assertEqual(len(problems), 3)
 
 
 if __name__ == "__main__":

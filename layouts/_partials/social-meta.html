@@ -45,13 +45,17 @@
   {{- if not $alt }}{{ with $page.Params.og_image_alt }}{{ $alt = . }}{{ end }}{{ end }}
   {{- if not $alt }}{{ $alt = $page.Title }}{{ end }}
 {{- end }}
+{{- $paged := partial "paged-page-number.html" $page -}}
 {{- $title := $page.Params.seo_title | default $page.Title -}}
 {{- if $page.IsHome }}
   {{- $title = site.Params.og.home_title | default $page.Title -}}
+{{- else if and (not $page.Params.seo_title) (not $kind) (gt $paged 1) }}
+  {{- $title = printf "%s, page %d: %s" $page.Title $paged site.Title -}}
 {{- else if and (not $page.Params.seo_title) (not $kind) }}
   {{- $title = printf "%s: %s" $page.Title site.Title -}}
 {{- end }}
 {{- $desc := partial "page-description.html" $page -}}
+{{- if and $desc (gt $paged 1) }}{{ $desc = printf "%s Page %d." $desc $paged }}{{ end -}}
 {{- if $page.IsHome }}
   {{- $hero := partial "hero-variant.html" . -}}
   {{- $desc = printf "%s %s" $hero.headline ($hero.subhead | default hugo.Data.hero.tagline) -}}

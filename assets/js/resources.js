@@ -165,11 +165,23 @@
     });
   });
 
+  // The browser can restore a typed search into the box on Back without
+  // firing an input event, so take the starting query from the box itself.
+  var syncSearchFromBox = function () {
+    if (search) query = normalizeSearch(search.value);
+  };
+
   if (search) {
     search.addEventListener("input", function () {
       query = normalizeSearch(search.value);
       apply();
     });
+    if (window.addEventListener) {
+      window.addEventListener("pageshow", function () {
+        syncSearchFromBox();
+        apply();
+      });
+    }
   }
 
   // Deep link: #<category> preselects the tab, like the Layer5 docs
@@ -186,5 +198,6 @@
     if (location.hash.length > 1) selectFromHash();
   }
 
+  syncSearchFromBox();
   apply();
 })();

@@ -7,8 +7,11 @@
   part of the name (WCAG 2.5.3, Label in Name). */ -}}
 {{- /* Context: dict "page" (the video), "i" (its index in the grid) and "deal"
   (the grid's variants from card-deal.html, one per card, also printed on a
-  filtered grid as data-card-deal so a filter can hand them out again). */ -}}
+  filtered grid as data-card-deal so a filter can hand them out again) and
+  optional "headingLevel" ("h2" where cards sit directly under the page h1;
+  the default "h3" suits cards inside an h2 section). */ -}}
 {{- $variant := index .deal .i }}
+{{- $headingLevel := .headingLevel | default "h3" }}
 {{- with .page }}
 {{- $cat := path.Base (strings.TrimSuffix "/" .Parent.RelPermalink) -}}
 {{- $sources := slice -}}
@@ -41,7 +44,7 @@
   {{- end }}
   <div class="video-card-body">
     <p class="label">{{ .Parent.Title }}{{ with $columnLabel }} · {{ . }}{{ end }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ if eq $headingLevel "h2" }}<h2 class="video-card-title">{{ else }}<h3 class="video-card-title">{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if eq $headingLevel "h2" }}</h2>{{ else }}</h3>{{ end }}
     <p>{{ .Description }}</p>
     {{- with .GetTerms "tags" }}
     <ul class="video-card-tags">

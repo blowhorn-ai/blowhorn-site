@@ -1,13 +1,13 @@
 # Public API reference (/docs/reference/api/)
 
-**Status: enabled.** Public operations from `schemas/dist/openapi.yaml` are exported to `api/openapi.public.json` and rendered at `/docs/reference/api/`. Re-export after schema changes with `make api-reference-export API_SPEC_SRC=...`. Automated fetch from the private product repo is still a follow-up.
+**Status: enabled.** Public operations from `schemas/dist/openapi.yaml` are exported to `api/openapi.public.json` and rendered at `/docs/reference/api/` (an index that links to every operation) and `/docs/reference/api/<resource>/` (that resource's operations in full). Re-export after schema changes with `make api-reference-export API_SPEC_SRC=...`. Automated fetch from the private product repo is still a follow-up.
 
 Blowhorn ships a CLI and an MCP server today. It does **not** run an HTTP REST listener. The reference documents the operation contracts (request fields, response shape) and says so on the page: the viewer always renders a "Not an HTTP API" notice, never shows a server URL or a "try it" control, and `make check-api-reference` fails a page that loses the notice.
 
 ## How it fits together
 
 ```
-product schema (private)  --local file-->  openapi_export.py  -->  api/openapi.public.json  -->  layout rest-apis  -->  /docs/reference/api/
+product schema (private)  --local file-->  openapi_export.py  -->  api/openapi.public.json  -->  layout rest-apis  -->  /docs/reference/api/ and /docs/reference/api/<resource>/
 ```
 
 | Piece | Where | Job |
@@ -15,8 +15,9 @@ product schema (private)  --local file-->  openapi_export.py  -->  api/openapi.p
 | Exporter | `.github/scripts/openapi_export.py` (`make api-reference-export API_SPEC_SRC=...`) | Reads a **local** OpenAPI 3.x file (YAML or JSON), keeps only operations whose `x-internal` lists `public`, rebuilds each object from an allow-list, writes deterministic JSON. Fails closed (below). |
 | Site param | `[params.apiReference] spec` in `hugo.toml` | Project-relative path of that JSON. Empty means off. `HUGO_PARAMS_APIREFERENCE_SPEC` overrides it for one build, and `check-api-reference` honours the override too. |
 | Layout and partials | `layouts/docs/rest-apis.html`, `layouts/_partials/rest-apis/` | Adapted from layer5io/docs (see `THIRD-PARTY-NOTICES.md`). One native `<details>` per operation, grouped by tag. |
-| Script and stylesheet | `assets/js/api-reference.js`, `assets/css/api-reference.css` | Filter, expand all, open the operation a `#fragment` names. Brand tokens only. Both load only on this layout. |
-| Build check | `make check-api-reference` (part of `site-check`) | Once the param is set: the page holds exactly the spec's operations, keeps the notice, names nothing private. A no-op while the param is empty. |
+| Resource pages | `content/en/docs/reference/api/_content.gotmpl` | Adds one page per resource, so no page carries every field table. `sync-docs.py` keeps it: it removes only Markdown pages. |
+| Script and stylesheet | `assets/js/api-reference.js`, `assets/css/api-reference.css` | Filter, expand all, open the operation a `#fragment` names, or on the index go on to its page, so old `/docs/reference/api/#<operation>` links still work. Brand tokens only. Both load only on this layout. |
+| Build check | `make check-api-reference` (part of `site-check`) | Once the param is set: the resource pages together hold exactly the spec's operations, the index links to each one, every page keeps the notice and names nothing private. A no-op while the param is empty. |
 | Tests | `test_openapi_export.py`, `test_check_api_reference.py`, `test_api_reference_viewer.py` (`make test-scripts`) | Use `tests/openapi/fixtures/synthetic.openapi.yaml`, which says on every line that it is not the Blowhorn API. |
 
 ### What the exporter does and refuses
@@ -66,8 +67,7 @@ The viewer adds the "Not an HTTP API" notice, the operation count and the resour
 Rendering is verified by hand, not in CI (a faithful render needs the whole site):
 
 1. `python3 .github/scripts/openapi_export.py tests/openapi/fixtures/synthetic.openapi.yaml /tmp/synthetic.public.json` and copy the result inside the project (the param is project-relative), for example `tests/openapi/fixtures/synthetic.public.json`.
-2. Add a **temporary** `content/en/docs/reference/zz-fixture-test/_index.md` with `layout: rest-apis` and a title that says it is synthetic.
-3. `HUGO_PARAMS_APIREFERENCE_SPEC=tests/openapi/fixtures/synthetic.public.json node_modules/.bin/hugo --cleanDestinationDir --destination /tmp/api-out`, then html-validate and the screenshot checklist against `/tmp/api-out`.
-4. Delete the temporary page and the generated JSON. Never commit them, and never publish synthetic data.
+2. `HUGO_PARAMS_APIREFERENCE_SPEC=tests/openapi/fixtures/synthetic.public.json node_modules/.bin/hugo --cleanDestinationDir --destination /tmp/api-out`, then html-validate and the screenshot checklist against `/tmp/api-out/docs/reference/api/`, which now shows the fixture.
+3. Delete the generated JSON. Never commit it, and never publish synthetic data.
 
 `hugo server` does not watch the spec file (it is read with `os.ReadFile`); restart it after re-exporting.

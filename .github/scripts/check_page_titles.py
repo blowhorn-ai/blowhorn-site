@@ -6,9 +6,13 @@ were both titled "LinkedIn: Blowhorn" (and so were Bluesky, Hacker News,
 Reddit and YouTube), so tabs, bookmarks and search results could not tell
 them apart. The field manual pages now carry a distinct seo_title.
 
-The check is scoped to /field-manual/ and /docs/reference/platforms/:
-outside those sections the build repeats titles on purpose (page 2 of a
-listing, the alias redirects that all read "Page moved", the /open/ views),
+Issue #1547: the articles listing pages (/resources/articles/, /page/2/,
+/page/3/) all shared "Articles: Blowhorn". Later pages now carry their page
+number and the listing is in scope below.
+
+The check is scoped to /field-manual/, /docs/reference/platforms/ and
+/resources/articles/: outside those sections the build repeats titles on
+purpose (the alias redirects that all read "Page moved", the /open/ views),
 and those are not this bug.
 
 Usage:
@@ -23,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-SCOPES = ("field-manual", "docs/reference/platforms")
+SCOPES = ("field-manual", "docs/reference/platforms", "resources/articles")
 
 
 def page_title(html_text: str) -> str | None:

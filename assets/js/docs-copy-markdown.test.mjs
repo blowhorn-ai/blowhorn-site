@@ -189,6 +189,14 @@ function backupCopyPage(execCommand) {
   return { page, ui, button };
 }
 
+test("copy button carries no aria-label overriding its visible label", () => {
+  const partial = readFileSync(new URL("../../layouts/_partials/docs-page-start.html", import.meta.url), "utf8");
+  assert.match(partial, /<span data-copy-markdown-label>Copy as Markdown<\/span>/);
+  const button = partial.match(/<button[^>]*data-copy-markdown[^>]*>/s);
+  assert.ok(button, "copy button markup not found");
+  assert.doesNotMatch(button[0], /aria-label=/);
+});
+
 for (const [name, execCommand, state] of [
   ["succeeds", () => true, "copied"],
   ["is refused", () => false, "error"],

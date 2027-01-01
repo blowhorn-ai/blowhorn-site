@@ -1,0 +1,17 @@
+{{- /* One /docs/reference/api/<resource>/ page per resource in the API spec, so
+  a reader loads only that resource's field tables (docs/api-reference.md). With
+  no spec set, _index.md fails the build with the reason (rest-apis/spec.html). */ -}}
+{{- if site.Params.apiReference.spec }}
+{{- range $i, $group := (partial "rest-apis/catalog.html" .).groups }}
+  {{- $.AddPage (dict
+      "kind" "page"
+      "path" .path
+      "title" (printf "%s API reference" .label)
+      "linkTitle" .label
+      "weight" (add $i 1)
+      "layout" "rest-apis"
+      "params" (dict "api_resource" .tag "description" (printf "The %s operations Blowhorn defines, with their request fields and responses." .label))
+      "content" (dict "mediaType" "text/markdown" "value" (printf "These are the %s operations from the [API reference](/docs/reference/api/), with the fields each one takes and returns." .label))
+  ) }}
+{{- end }}
+{{- end }}

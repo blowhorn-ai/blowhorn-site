@@ -376,4 +376,10 @@ a.card-dispatch:is(:hover, :focus-visible) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+
+  /* Child elements often set their own theme colours; keep all card content
+     readable on the white print surface. */
+  :is(.card.card, a.docs-card.docs-card, .glass.glass, .site-header.site-header) * {
+    color: #000000 !important;
+  }
 }

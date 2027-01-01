@@ -12,7 +12,7 @@
         {{- $deal := partial "card-deal.html" (dict "n" (len .RegularPages) "grid" "video-grid") }}
         <ul class="video-grid" data-video-grid>
           {{- range $i, $v := .RegularPages.ByDate.Reverse }}
-          {{ partial "video-card.html" (dict "page" $v "i" $i "deal" $deal) }}
+          {{ partial "video-card.html" (dict "page" $v "i" $i "deal" $deal "headingLevel" "h2") }}
           {{- end }}
         </ul>
         <p><a href="{{ (site.GetPage "/resources/videos").RelPermalink }}">All videos</a></p>

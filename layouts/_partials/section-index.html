@@ -2,7 +2,8 @@
   Whitespace-only change from upstream: every tag trims its surroundings,
   because the shipped HTML must carry no trailing whitespace. The entry
   markup and the no_list, simple_list, manuallink, and hide_summary
-  behaviour are unchanged. */}}
+  behaviour are unchanged, except the entry titles are h2 under the page
+  h1 (upstream uses h5, which skipped heading levels here). */}}
 <div class="section-index">
 {{- $page := .Page -}}
 {{- $pages := (where .Site.Pages "Section" .Section).ByWeight -}}
@@ -29,7 +30,7 @@
 {{- range $pages }}
 {{- $manualLink := cond (isset .Params "manuallink") .Params.manualLink (cond (isset .Params "manuallinkrelref") (relref . .Params.manualLinkRelref) .RelPermalink) -}}
   <div class="entry">
-    <h5><a href="{{ $manualLink }}"{{ with .Params.manualLinkTitle }} title="{{ . }}"{{ end }}{{ with .Params.manualLinkTarget }} target="{{ . }}"{{ if eq . "_blank" }} rel="noopener"{{ end }}{{ end }}>{{- .Title -}}</a></h5>
+    <h2><a href="{{ $manualLink }}"{{ with .Params.manualLinkTitle }} title="{{ . }}"{{ end }}{{ with .Params.manualLinkTarget }} target="{{ . }}"{{ if eq . "_blank" }} rel="noopener"{{ end }}{{ end }}>{{- .Title -}}</a></h2>
     <p>{{ .Description | markdownify -}}</p>
   </div>
 {{- end -}}

@@ -48,7 +48,7 @@
   {{- $list := where $ops "tag" $tag -}}
   {{- if $list -}}
     {{- $label := index $tagLabels $tag | default (replace $tag "_" " " | title) -}}
-    {{- $groups = $groups | append (dict "tag" $tag "label" $label "slug" (printf "resource-%s" (urlize $tag)) "text" (index $tagText $tag | default "") "ops" $list) -}}
+    {{- $groups = $groups | append (dict "tag" $tag "label" $label "slug" (printf "resource-%s" (urlize $tag)) "path" (urlize $tag) "text" (index $tagText $tag | default "") "ops" $list) -}}
   {{- end -}}
 {{- end -}}
 
