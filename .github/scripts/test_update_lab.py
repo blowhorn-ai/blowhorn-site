@@ -399,5 +399,44 @@ class BuildEnvTest(unittest.TestCase):
             self.run_build({}, never_healthy_changes_app=False)
 
 
+class ServiceFactsTest(unittest.TestCase):
+    """The service facts the update lab asserts after an in-place update (issue 6459 and the update-on-duty part)."""
+
+    def test_running_pid_reads_only_a_running_task(self):
+        self.assertEqual(update_lab.running_pid({"state": {"running": 4242}}), 4242)
+        self.assertIsNone(update_lab.running_pid({"state": "registered"}))
+        self.assertIsNone(update_lab.running_pid({"state": "stopped"}))
+        self.assertIsNone(update_lab.running_pid({"state": {"running": True}}))
+        self.assertIsNone(update_lab.running_pid(None))
+
+    def test_service_block_needs_an_object(self):
+        self.assertEqual(update_lab.service_block({"service": {"state": "absent"}}), {"state": "absent"})
+        self.assertIsNone(update_lab.service_block({"service": "running"}))
+        self.assertIsNone(update_lab.service_block(None))
+
+    def test_update_record_complete_needs_the_version_and_complete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            user_data = Path(folder)
+            record = {"entries": [
+                {"version": "3.0.30", "service": {"status": "pending"}},
+                {"version": "3.0.31", "service": {"status": "complete", "at": "2026-12-21T12:00:00Z", "task": "running", "loopVersion": "3.0.31"}},
+            ]}
+            (user_data / "update-record.json").write_text(json.dumps(record), encoding="utf-8")
+            self.assertTrue(update_lab.update_record_complete(user_data, "3.0.31"))
+            self.assertFalse(update_lab.update_record_complete(user_data, "3.0.30"))
+            self.assertFalse(update_lab.update_record_complete(user_data, "3.0.32"))
+
+    def test_update_record_missing_is_not_complete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertFalse(update_lab.update_record_complete(Path(folder), "3.0.31"))
+
+    def test_recorded_version_reads_the_service_version_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            user_data = Path(folder)
+            (user_data / "windows-service-version.txt").write_text("3.0.31\n", encoding="utf-8")
+            self.assertEqual(update_lab.recorded_version(user_data), "3.0.31")
+            self.assertEqual(update_lab.recorded_version(user_data / "missing"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -788,8 +788,111 @@ def survivors(places, label):
     return ok
 
 
-def update_pass(places, feed, port, installers, older, newer):
+ENGINE_EXE = "blowhorn.exe"
+RAIL_FAILED = "Status can't be read"
+
+
+def engine_exe(install_dir):
+    """The engine's blowhorn.exe in the install folder (the shallowest copy), or None."""
+    found = sorted((path for path in install_dir.rglob("*") if path.name.lower() == ENGINE_EXE), key=lambda path: len(path.parts))
+    return found[0] if found else None
+
+
+def schedule_status(install_dir):
+    """`schedule status --json` as a dict, or None when the engine is missing, fails or prints no JSON."""
+    exe = engine_exe(install_dir)
+    if exe is None:
+        return None
+    result = run([str(exe), "schedule", "status", "--json"], timeout=120)
+    if result is None or result.returncode != 0:
+        return None
+    try:
+        answer = json.loads(result.stdout)
+    except ValueError:
+        return None
+    return answer if isinstance(answer, dict) else None
+
+
+def service_block(status):
+    """The Windows service block of a status answer: its `service` object, or None."""
+    block = (status or {}).get("service")
+    return block if isinstance(block, dict) else None
+
+
+def running_pid(block):
+    """The pid of a running task (state is {running: pid}), or None for absent, registered and stopped."""
+    state = (block or {}).get("state")
+    pid = state.get("running") if isinstance(state, dict) else None
+    return pid if isinstance(pid, int) and not isinstance(pid, bool) else None
+
+
+def recorded_version(user_data):
+    """The service version the app recorded beside its data, or ''."""
+    try:
+        return (user_data / "windows-service-version.txt").read_text(encoding="utf-8").strip()
+    except OSError:
+        return ""
+
+
+def update_record_complete(user_data, version):
+    """True when the update record has an entry for `version` whose service status is complete."""
+    try:
+        document = json.loads((user_data / "update-record.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    entries = document.get("entries", []) if isinstance(document, dict) else document
+    return any(
+        isinstance(entry, dict) and entry.get("version") == version and (entry.get("service") or {}).get("status") == "complete"
+        for entry in entries
+    )
+
+
+def rail_reads_failed(page):
+    """True when the app's page shows the false 'Status can't be read' line."""
+    outcome, text = page.evaluate_result("document.body ? document.body.innerText : ''", timeout=30)
+    return outcome == "reply" and isinstance(text, str) and RAIL_FAILED in text
+
+
+def service_checks(places, page, newer):
+    """The service facts an in-place update must leave: the task runs the new version, its loop is not stale, the
+    recorded version and the update record agree, and the rail does not read the false line. Returns (ok, pid)."""
+    status = schedule_status(places.install_dir)
+    block = service_block(status)
+    pid = running_pid(block)
+    resident = (block or {}).get("resident") or {}
+    ok = say("schedule status reads the service running", pid is not None, "no running pid")
+    ok &= say(f"the service loop runs {newer}", resident.get("blowhorn_version") == newer, str(resident.get("blowhorn_version")))
+    ok &= say("the service loop is not stale", resident.get("running") is True and resident.get("stale") is False)
+    ok &= say(f"the recorded service version is {newer}", recorded_version(places.user_data) == newer, recorded_version(places.user_data) or "none")
+    ok &= say("the update record says complete", wait_for(lambda: update_record_complete(places.user_data, newer), HEALTHY_S))
+    if page is not None:
+        ok &= say("the rail does not read the false line", not rail_reads_failed(page))
+    return ok, pid
+
+
+def second_launch_keeps_service(places, feed, port, pid_before):
+    """Starts the app a second time and checks the service process id did not change."""
+    second = launch(places, feed, port)
+    time.sleep(30)
+    second.kill()
+    pid_after = running_pid(service_block(schedule_status(places.install_dir)))
+    return say("a second launch leaves the service process id unchanged", pid_before is not None and pid_after == pid_before, f"{pid_before} then {pid_after}")
+
+
+def start_pass_in_flight(places):
+    """Starts one scheduler pass in the background so the update begins while it is in flight; None when no engine."""
+    exe = engine_exe(places.install_dir)
+    if exe is None:
+        return None
+    return subprocess.Popen([str(exe), "schedule", "tick"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def update_pass(places, feed, port, installers, older, newer, pass_in_flight=False):
     feed.offer(installers[newer], newer, installers[older], older)
+    # The mid-pass case: a scheduler pass starts first, so the update must wait for it and still end complete.
+    tick = start_pass_in_flight(places) if pass_in_flight else None
+    if pass_in_flight:
+        say("a scheduler pass is in flight before the update", tick is not None)
     if not ask_for_update(places, feed, port, older, newer):
         return False
     listed = wait_noting(lambda: installed_version(places.install_dir) == newer, INSTALL_S, places, "helper")
@@ -804,8 +907,11 @@ def update_pass(places, feed, port, installers, older, newer):
     if page is None:
         note("no update screenshot: no page opened")
     else:
+        facts_ok, pid = service_checks(places, page, newer)
+        ok &= facts_ok
         shot("update", page)
         page.close()
+        ok &= second_launch_keeps_service(places, feed, port, pid)
     return ok
 
 
@@ -885,6 +991,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--installers", required=True, type=Path)
     parser.add_argument("--versions", required=True, nargs=3, metavar=("A", "B", "C"))
+    parser.add_argument("--pass-in-flight", action="store_true", help="start a scheduler pass before the update, the mid-pass case")
     args = parser.parse_args(argv)
     first, second, broken = args.versions
     installers = {version: args.installers / f"Blowhorn-{version}-x64-setup.exe" for version in args.versions}
@@ -907,7 +1014,7 @@ def main(argv=None):
         ok = set_user_variables(variables)
         ok = ok and install_first(places, installers[first], first)
         ok = ok and registrations(places, feed, port, first, installers, second)
-        ok = ok and update_pass(places, feed, port, installers, first, second)
+        ok = ok and update_pass(places, feed, port, installers, first, second, args.pass_in_flight)
         if ok:
             # B was started by the installer's --force-run, with the user-profile environment only; start it again
             # from the lab, as A was, so the helper the next update starts carries the feed and the port.
