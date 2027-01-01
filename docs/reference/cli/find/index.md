@@ -8,7 +8,7 @@
 
 <a id="blowhorn-find"></a>
 
-Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed and nothing is ever posted. Bluesky and GitHub are searched through their APIs. Reddit is searched in the profile's own signed-in Google Chrome, paced and within daily limits, and only while the reddit_reading setting is on (off by default).
+Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed and nothing is ever posted. Bluesky and GitHub are searched through their APIs. Reddit is searched in the profile's own signed-in Google Chrome, paced and within daily limits, only while the reddit_reading setting is on (off by default), and never as a profile whose Reddit account is marked not in use on this computer.
 
 ```text
 blowhorn find [OPTIONS]

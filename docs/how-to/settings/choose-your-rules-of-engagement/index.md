@@ -138,8 +138,8 @@ pauses or mistakes and the demo follows. It runs in the app only and types into
 no page. A mistyped key shows in red until the demo backs it out, and a strip of
 bars under the text shows the gap before each recent key: uneven bars are the
 jitter, amber bars are pauses, and a red bar is a slip. A tally counts mistakes
-corrected and pauses. Pauses and mistakes run on the Playwright driver only, so the demo shows
-Playwright's typing. With reduced motion on, it shows the finished text and waits
+corrected and pauses. The demo's footnote says pauses and mistakes apply when Blowhorn runs its own Google
+Chrome, and that through the Blowhorn extension it types without them. With reduced motion on, it shows the finished text and waits
 for **Play**.
 
 The header reads "Custom, based on Weapons tight, 3 dials changed" once
@@ -199,7 +199,7 @@ each platform's built-in ceiling.
 - **Outreach:** on for established platforms, off on platforms still
   marked experimental in the Risk Profile table. Facebook, Instagram
   and TikTok are still being built. YouTube is a supported platform
-  and stays experimental: there is no subscribe command yet. See
+  and stays experimental, so `blowhorn subscribe` runs only under Weapons free. See
   [YouTube stays experimental](#youtube-stays-experimental).
 - **At once:** one profile at a time on a platform, and no preset limit
   on runs overall. Setting `defaults.concurrency.max_runs` adds one.
@@ -235,8 +235,8 @@ YouTube is a supported platform, and it is still marked experimental.
 That is not the same as a platform that is still being built.
 
 - **Outreach.** A subscribe stays off under Safety on and Weapons tight.
-  Weapons free turns outreach on, including on YouTube. There is no
-  subscribe command yet.
+  Weapons free turns outreach on, including on YouTube, where
+  `blowhorn subscribe` then runs.
 - **Cap shares.** A preset still takes a quarter, a half, or all of the
   Risk Profile ceilings. On YouTube those ceilings are 3 posts a day
   (1 an hour), 60 reactions a day (15 an hour), 20 comments a day (5 an
@@ -246,8 +246,9 @@ That is not the same as a platform that is still being built.
   2026-11-24; the pages are on the
   [YouTube reference](/docs/reference/platforms/youtube/#per-profile-daily-ceilings)).
 - **What actually holds an activity.** Each profile is also held to 3
-  uploads, 2 Posts-tab posts, 10 comments, 10 replies, 20 likes and 5
-  subscribes a day. Those are Blowhorn's own ceilings. Only the upload
+  uploads, 2 Posts-tab posts, 10 comments, 10 replies and 20 likes a
+  day. Those are Blowhorn's own ceilings. Subscribes have none of
+  Blowhorn's: YouTube's own limit of 75 a day holds them. Only the upload
   count matches the Risk Profile post ceiling. Daily Caps on Posture
   can lower the Risk Profile gate. A scheduled YouTube activity counts
   as new activity on that gate. The per-activity ceilings still hold.
@@ -270,8 +271,13 @@ each of its cells carries a dark flame badge on the level you chose, which
 takes over when the warm-up ends. Pointing at the cell reads "Warming, then
 Weapons free". The 14 days start at the first run that reached the platform: a run
 that failed before it did anything there, such as one stopped because Chrome
-was missing, does not start them. A profile idle longer than the 15-day
-ledger window warms up again. A run you start yourself is not held by the
+was missing, does not start them. A profile idle longer than the 31-day
+ledger window warms up again.
+
+The warm-up is on unless you turn it off. Under Posture › Limits › When and
+who says yes, the Warm-up switch turns it off or on, and Warm-up days and
+Warm-up start set its length (14 days) and the share of Safety on's caps it
+starts at (25%). From a terminal: `blowhorn config set defaults.warmup false`. A run you start yourself is not held by the
 warmup, only warned about, and it follows your chosen preset's caps, quiet
 hours and outreach.
 

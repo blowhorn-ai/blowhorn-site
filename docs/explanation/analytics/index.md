@@ -45,9 +45,13 @@ browser: the points and comments of the stories Blowhorn submitted from a
 profile, and the replies to the comments it wrote, one reading per item per day.
 An item is recorded only when the API names the profile's own Hacker News
 account as its author, so a story Hacker News already held, or someone else's
-thread, is never counted as yours. Hacker News has no followers and Blowhorn
-never shows karma as followers. It gives running totals, so the daily table
-works a day out as the difference between two readings and marks it derived.
+thread, is never counted as yours. Each run also reads the account's karma as a
+level.
+
+Hacker News has no followers and Blowhorn never shows karma as followers or adds
+it into a cross-platform total. It gives only the current value, so the daily
+readings are the history, and the daily table works a day's points, comments and
+karma gained out as the difference between two readings and marks it derived.
 
 `blowhorn analytics` collects into `data/analytics/` in the engine's folder
 (`~/Library/Application Support/Blowhorn/home` for the app, or a contributor's
@@ -82,32 +86,37 @@ sum of its parts, such as the distinct people reached, is named and never added,
 and a figure no profile reported is absent, not zero.
 
 A page's daily figures are measured the same way. Each row of the page's
-content export is one day: that day's impressions, clicks, reactions,
-comments and reposts, and the new-follower export adds the day's new
-followers. These are a day's own figures, so a period's total is the sum of
-its days, and Performance draws its impressions trend, its engagement and
-clicks figures and its "where it lands" card from them. They already count
-every post on the page, so a page with daily figures does not also take its
-posts' own readings; an account with none still takes those. Unique impressions
-are different: they count distinct people on one day, the same person can be
-counted again the next day, and adding days would overstate the audience.
-Nothing sums them: Performance shows them as **Reach**, the average of the
-days that were read, and with several accounts in view the average for one
-account. Reactions, comments, reposts and new followers are net of
-what was withdrawn that day, so a day can be below zero. A day no export
-covers has no row, and a cell the export left blank has no figure: neither is
-ever shown as zero. The engagement and click rates use only the days that
-have both sides, and a rate that nets out below zero reads 0%.
+content export is one day: that day's impressions, clicks, reactions, comments
+and reposts, and the new-follower export adds the day's new followers. These
+are a day's own figures, so a period's total is the sum of its days, and
+Performance draws its impressions trend, its engagement and clicks figures and
+its "where it lands" card from them.
+
+They already count every post on the page, so a page with daily figures does
+not also take its posts' own readings; an account with none still takes those.
+Unique impressions are different: they count distinct people on one day, the
+same person can be counted again the next day, and adding days would overstate
+the audience. Nothing sums them: Performance shows them as **Reach**, the
+average of the days that were read, and with several accounts in view the
+average for one account.
+
+Reactions, comments, reposts and new followers are net of what was withdrawn
+that day, so a day can be below zero. A day no export covers has no row, and a
+cell the export left blank has no figure: neither is ever shown as zero. The
+engagement and click rates use only the days that have both sides, and a rate
+that nets out below zero reads 0%.
 
 A post's own figures are measured differently again. Each export is a
 reading of every post's running totals, so a post's figures for a period are
 its latest reading, never the sum of its readings, and a past period shows a
 post as it stood then. Performance ranks the top post and the best time to
-post on those latest readings. It counts as a post everything the page
-published in the period, including a post the export lists that was never
-queued in Blowhorn: that post has figures but no send time, so it can be the
-top post but takes no part in the best time. A post with no reading yet is
-still a post, and has no figures rather than zero ones.
+post on those latest readings.
+
+It counts as a post everything the page published in the period, including a
+post the export lists that was never queued in Blowhorn: that post has
+figures but no send time, so it can be the top post but takes no part in the
+best time. A post with no reading yet is still a post, and has no figures
+rather than zero ones.
 
 A dry run prints the tile shapes with no values, proving the shape of
 the read without touching a platform. Bluesky and GitHub page-style tiles do not
@@ -119,17 +128,19 @@ An activity's result keeps the same line. Its delivery is measured: the
 recorded promotion stamp and link, and the run that ended just after the
 stamp, which names the computer and Chrome profile.
 
-Its reception is measured too, read from the "All posts" sheet of the
-page's content export and dated by that export. Each export adds a reading
-rather than replacing the last, so an activity's figures are a daily series:
-the latest is its current figures, and the series is what its trend chart in
-the app draws. A day with no export has no reading, never a zero one, and no
-figure is collected just to draw the chart. A post the export lists but no
-content activity links to is kept and marked unmatched rather than dropped.
-The comparison to the page median and the follower change around the activity
-are derived, and labelled so: the follower change is the readings before and
-a week after, which shows correlation, not cause. Where nothing was
-collected, the result says so and why, instead of showing a zero.
+Its reception is measured too, read from the "All posts" sheet of the page's
+content export and dated by that export. Each export adds a reading rather
+than replacing the last, so an activity's figures are a daily series: the
+latest is its current figures, and the series is what its trend chart in the
+app draws. A day with no export has no reading, never a zero one, and no
+figure is collected just to draw the chart.
+
+A post the export lists but no content activity links to is kept and marked
+unmatched rather than dropped. The comparison to the page median and the
+follower change around the activity are derived, and labelled so: the
+follower change is the readings before and a week after, which shows
+correlation, not cause. Where nothing was collected, the result says so and
+why, instead of showing a zero.
 
 ## Related
 

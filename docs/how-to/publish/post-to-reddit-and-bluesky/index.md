@@ -19,9 +19,14 @@ blowhorn post --platform reddit --profile company --dry-run
 blowhorn post --platform reddit --profile company
 ```
 
-A title longer than 300 characters is cut short with a warning. An activity
-with no subreddit in `Destination` or `Amplify` is skipped with an error
-naming the activity.
+Keep the title to 300 characters: a longer `Title` is refused when you queue
+it, and `content save` exits 1 naming the title's length and the limit,
+saving nothing. With `Title` empty, the first line of `Message Text` is the
+title; a first line over 300 characters fails its activity at `blowhorn post`,
+before Chrome opens, with
+[`blowhorn-engine-1057`](/docs/reference/error-codes/blowhorn-engine-1057/).
+A title is never cut short. An activity with no subreddit in `Destination` or
+`Amplify` is skipped with an error naming the activity.
 
 A comment on a thread is a `Comment on` activity, and an upvote is an
 `Amplify` activity; both are on their own pages.

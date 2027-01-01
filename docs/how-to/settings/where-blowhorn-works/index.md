@@ -59,6 +59,9 @@ never works in your tab, so it opens that page again in a tab of its own.
 
 To be sure which pane is Blowhorn's:
 
+- Read the side panel. During a split run it carries a line under the status, such
+  as **Blowhorn's tab is on the right of the split. Yours is on the left.** Blowhorn's
+  tab opens to the right of yours; if you swap the two panes, the line follows.
 - It is the pane that appeared beside your tab when the run started, and it closes
   when the run ends. Your tab then takes the full width again.
 - Click **Take over** in the side panel. Chrome selects Blowhorn's tab, and Blowhorn
@@ -75,7 +78,7 @@ recolors or collapses it. The picture was taken with an earlier version, which
 grouped the split, so it shows both tabs in the Blowhorn group.
 
 A split has no Blowhorn group to drag the tab out of, so use **Take over** in the
-side panel to take the tab.
+side panel to take the tab. The button's tip leaves the drag out during a split run.
 
 ## Keep that edge showing
 
@@ -120,7 +123,9 @@ doing. When it needs you, it turns its tab group yellow and opens it, and waits 
 you to click its tab. In a split there is no group to turn yellow: Blowhorn's tab is
 already visible beside yours, and the Blowhorn button and the side panel say what is
 needed. If you close Blowhorn's window, the next run makes a new
-one. If no Chrome window is open at all, the run stops and asks you to open one.
+one. If no Chrome window is open in the profile, Blowhorn opens one behind the window you
+are using, without giving it the keyboard. If Chrome does not open it, the run stops and
+asks you to open one.
 
 Related: [Extension mode](/docs/reference/chrome/#extension-mode-classic-or-background),
 [`blowhorn chrome extension-mode`](/docs/reference/chrome/#blowhorn-chrome-extension-mode),

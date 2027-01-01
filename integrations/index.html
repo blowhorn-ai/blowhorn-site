@@ -230,7 +230,7 @@
       <div class="wrap"><header class="page-head">
           <p class="label">Integrations</p>
           <h1 id="integrations-title" class="display">Every platform on the map</h1>
-          <p class="body-lg muted"><span data-count-activities>41</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.</p>
+          <p class="body-lg muted"><span data-count-activities>44</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. GitHub does not take a post. Blowhorn stars repositories and rallies reactions on issues and pull requests.</p>
           <p class="integrations-matrix-link"><a class="button button-secondary" href="/integrations/actions/" data-matrix-link>See every action on every platform</a></p>
         </header><section id="platform-views" class="section platforms-signal platform-views" aria-labelledby="platform-views-title" data-platforms>
         <div class="section-head">
@@ -362,7 +362,7 @@
         <div class="plat-panel" id="plat-panel-constellation" role="tabpanel" aria-labelledby="plat-tab-constellation" data-plat-panel="constellation">
           <div class="constellation" data-constellation>
             <p class="constellation-count">
-              <span class="constellation-num" data-count-activities>41</span>
+              <span class="constellation-num" data-count-activities>44</span>
               <span class="constellation-label">actions</span>
               <span class="caption muted">across more platforms than any screen can show</span>
             </p>
@@ -470,6 +470,7 @@
             <a class="plat-action" href="#action-follow" data-action-chip="follow">Follow accounts</a>
             <a class="plat-action" href="#action-unfollow" data-action-chip="unfollow">Unfollow accounts</a>
             <a class="plat-action" href="#action-squatters" data-action-chip="squatters">Sweep stale issue assignees</a>
+            <a class="plat-action" href="#action-subscribe" data-action-chip="subscribe">Subscribe to a channel</a>
             <a class="plat-action" href="#action-analytics" data-action-chip="analytics">Collect performance statistics</a>
             <a class="plat-action" href="#action-find" data-action-chip="find">Find posts (find and watch)</a>
             <a class="plat-action" href="#action-communities" data-action-chip="communities">Read the subreddits a profile belongs to</a>
@@ -481,7 +482,7 @@
             <h2 id="cat-chrome" class="h2">Your browser</h2>
             <p class="muted">Blowhorn types and clicks in your own signed-in browser.</p>
           </div>
-          <ul class="grid grid-3 section-body" data-card-deal="card-field card-plain card-stamp card-dispatch card-field card-plain card-stamp">
+          <ul class="grid grid-3 section-body" data-card-deal="card-field card-plain card-stamp card-dispatch card-field card-plain">
             <li class="card integration-card card-field" data-action-card data-actions="post comment amplify accept withdraw analytics connect invite" data-plat-id="linkedin">
               <a class="integration-card-main" href="/docs/reference/platforms/linkedin/">
                 <span class="logo-tile"><img src="/assets/platforms/linkedin-in-bug.png" alt="" width="28" height="28"></span>
@@ -527,7 +528,7 @@
                 <li><a href="/docs/reference/platforms/reddit/#action-communities">Read the subreddits a profile belongs to</a></li>
               </ul>
             </li>
-            <li class="card integration-card card-dispatch" data-action-card data-actions="post comment" data-plat-id="hacker-news">
+            <li class="card integration-card card-dispatch" data-action-card data-actions="post comment analytics" data-plat-id="hacker-news">
               <a class="integration-card-main" href="/docs/reference/platforms/hacker-news/">
                 <span class="logo-tile"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Hacker News</h3>
@@ -536,23 +537,17 @@
               <ul class="integration-actions">
                 <li><a href="/docs/reference/platforms/hacker-news/#action-post">Publish a post</a></li>
                 <li><a href="/docs/reference/platforms/hacker-news/#action-comment">Comment or reply</a></li>
+                <li><a href="/docs/reference/platforms/hacker-news/#action-analytics">Collect performance statistics</a></li>
               </ul>
             </li>
-            <li class="card integration-card card-field" data-action-card data-actions="" data-plat-id="instagram">
-              <a class="integration-card-main" href="/docs/reference/platforms/instagram/">
-                <span class="logo-tile"><img src="/assets/platforms/instagram-simple-icons.svg" alt="" width="28" height="28"></span>
-                <h3 class="h3">Instagram</h3>
-                <p>Coming soon</p>
-              </a>
-            </li>
-            <li class="card integration-card card-plain" data-action-card data-actions="" data-plat-id="tiktok">
+            <li class="card integration-card card-field" data-action-card data-actions="" data-plat-id="tiktok">
               <a class="integration-card-main" href="/docs/reference/platforms/tiktok/">
                 <span class="logo-tile"><img src="/assets/platforms/tiktok-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">TikTok</h3>
                 <p>Coming soon</p>
               </a>
             </li>
-            <li class="card integration-card card-stamp" data-action-card data-actions="" data-plat-id="facebook">
+            <li class="card integration-card card-plain" data-action-card data-actions="" data-plat-id="facebook">
               <a class="integration-card-main" href="/docs/reference/platforms/facebook/">
                 <span class="logo-tile"><img src="/assets/platforms/facebook-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Facebook</h3>
@@ -566,8 +561,8 @@
             <h2 id="cat-api" class="h2">Official APIs</h2>
             <p class="muted">Posted as you through the platform&#39;s own API, from your own computer.</p>
           </div>
-          <ul class="grid grid-3 section-body" data-card-deal="card-field card-plain card-stamp">
-            <li class="card integration-card card-field" data-action-card data-actions="post comment react" data-plat-id="slack">
+          <ul class="grid grid-3 section-body" data-card-deal="card-field card-plain card-stamp card-dispatch">
+            <li class="card integration-card card-field" data-action-card data-actions="post comment react analytics" data-plat-id="slack">
               <a class="integration-card-main" href="/docs/reference/platforms/slack/">
                 <span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Slack</h3>
@@ -577,6 +572,7 @@
                 <li><a href="/docs/reference/platforms/slack/#action-post">Publish a post</a></li>
                 <li><a href="/docs/reference/platforms/slack/#action-comment">Comment or reply</a></li>
                 <li><a href="/docs/reference/platforms/slack/#action-react">React to a message</a></li>
+                <li><a href="/docs/reference/platforms/slack/#action-analytics">Collect performance statistics</a></li>
               </ul>
             </li>
             <li class="card integration-card card-plain" data-action-card data-actions="post comment amplify follow unfollow find analytics" data-plat-id="bluesky">
@@ -595,7 +591,7 @@
                 <li><a href="/docs/reference/platforms/bluesky/#action-analytics">Collect performance statistics</a></li>
               </ul>
             </li>
-            <li class="card integration-card card-stamp" data-action-card data-actions="post comment amplify analytics" data-plat-id="youtube">
+            <li class="card integration-card card-stamp" data-action-card data-actions="post comment amplify subscribe analytics" data-plat-id="youtube">
               <a class="integration-card-main" href="/docs/reference/platforms/youtube/">
                 <span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">YouTube</h3>
@@ -605,8 +601,16 @@
                 <li><a href="/docs/reference/platforms/youtube/#action-post">Publish a post</a></li>
                 <li><a href="/docs/reference/platforms/youtube/#action-comment">Comment or reply</a></li>
                 <li><a href="/docs/reference/platforms/youtube/#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></li>
+                <li><a href="/docs/reference/platforms/youtube/#action-subscribe">Subscribe to a channel</a></li>
                 <li><a href="/docs/reference/platforms/youtube/#action-analytics">Collect performance statistics</a></li>
               </ul>
+            </li>
+            <li class="card integration-card card-dispatch" data-action-card data-actions="" data-plat-id="instagram">
+              <a class="integration-card-main" href="/docs/reference/platforms/instagram/">
+                <span class="logo-tile"><img src="/assets/platforms/instagram-simple-icons.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">Instagram</h3>
+                <p>Coming soon</p>
+              </a>
             </li>
           </ul>
         </section>
@@ -978,6 +982,22 @@
             </li>
           </ul>
         </section>
+        <section class="section action-group" id="action-subscribe" data-action-group="subscribe" aria-labelledby="action-subscribe-title">
+          <div class="section-head">
+            <h2 id="action-subscribe-title" class="h2">Subscribe to a channel</h2>
+            <p class="muted">Subscribe to a channel you chose, one at a time.</p>
+          </div>
+          <ul class="grid grid-3 section-body">
+            <li>
+              <a class="card card-link card-field" href="/docs/reference/platforms/youtube/#action-subscribe">
+                <span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">YouTube</h3>
+                <p>YouTube API</p>
+                <p class="caption muted">Subscribe to a channel</p>
+              </a>
+            </li>
+          </ul>
+        </section>
         <section class="section action-group" id="action-analytics" data-action-group="analytics" aria-labelledby="action-analytics-title">
           <div class="section-head">
             <h2 id="action-analytics-title" class="h2">Collect performance statistics</h2>
@@ -1001,7 +1021,23 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-stamp" href="/docs/reference/platforms/bluesky/#action-analytics">
+              <a class="card card-link card-stamp" href="/docs/reference/platforms/hacker-news/#action-analytics">
+                <span class="logo-tile"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">Hacker News</h3>
+                <p>Your browser</p>
+                <p class="caption muted">Collect performance statistics</p>
+              </a>
+            </li>
+            <li>
+              <a class="card card-link card-dispatch" href="/docs/reference/platforms/slack/#action-analytics">
+                <span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span>
+                <h3 class="h3">Slack</h3>
+                <p>Slack API</p>
+                <p class="caption muted">Collect performance statistics</p>
+              </a>
+            </li>
+            <li>
+              <a class="card card-link card-field" href="/docs/reference/platforms/bluesky/#action-analytics">
                 <span class="logo-tile"><img src="/assets/platforms/bluesky-butterfly-blue.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">Bluesky</h3>
                 <p>Bluesky API</p>
@@ -1009,7 +1045,7 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-dispatch" href="/docs/reference/platforms/github/#action-analytics">
+              <a class="card card-link card-plain" href="/docs/reference/platforms/github/#action-analytics">
                 <span class="logo-tile"><img src="/assets/platforms/github-invertocat-black.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">GitHub</h3>
                 <p>GitHub API</p>
@@ -1017,7 +1053,7 @@
               </a>
             </li>
             <li>
-              <a class="card card-link card-field" href="/docs/reference/platforms/youtube/#action-analytics">
+              <a class="card card-link card-stamp" href="/docs/reference/platforms/youtube/#action-analytics">
                 <span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span>
                 <h3 class="h3">YouTube</h3>
                 <p>YouTube API</p>

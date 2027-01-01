@@ -457,7 +457,7 @@
                 <td class="muted">Read-only. The list is kept on this computer.</td>
               </tr>
               <tr class="agent-actions-first">
-                <th scope="rowgroup" rowspan="2" class="agent-actions-platform"><a href="/docs/reference/platforms/hacker-news/"><span class="logo-tile"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="28" height="28"></span><span>Hacker News</span></a></th>
+                <th scope="rowgroup" rowspan="3" class="agent-actions-platform"><a href="/docs/reference/platforms/hacker-news/"><span class="logo-tile"><img src="/assets/platforms/hacker-news-y18.svg" alt="" width="28" height="28"></span><span>Hacker News</span></a></th>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/hacker-news/#action-post">Publish a post</a></td>
                 <td>Submits a link or a text post. Titles hold up to 80 characters; a longer title is refused, never cut short, because a submission can&#39;t be edited once it&#39;s up.</td>
                 <td class="muted">At most 2 link submissions per profile per UTC day; only link submissions are recorded, so only they count toward the cap. Preview first with --dry-run, because every submission is permanent. Blowhorn never votes.</td>
@@ -467,8 +467,13 @@
                 <td>Comments on the Hacker News item your post is addressed to, under your name.</td>
                 <td class="muted">None</td>
               </tr>
+              <tr>
+                <td class="agent-actions-name"><a href="/docs/reference/platforms/hacker-news/#action-analytics">Collect performance statistics</a></td>
+                <td>Reads the points and comments of your stories, the replies to your comments and your account&#39;s karma from Hacker News&#39;s public read API, once a day, with no sign-in and no page visit. Karma gained per day is the difference between two daily readings and is marked derived.</td>
+                <td class="muted">Read-only. Hacker News gives only the current karma, so the history starts the day the first reading is made. Karma is never shown as followers and is in no cross-platform total.</td>
+              </tr>
               <tr class="agent-actions-first">
-                <th scope="rowgroup" rowspan="3" class="agent-actions-platform"><a href="/docs/reference/platforms/slack/"><span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span><span>Slack</span></a></th>
+                <th scope="rowgroup" rowspan="4" class="agent-actions-platform"><a href="/docs/reference/platforms/slack/"><span class="logo-tile"><img src="/assets/platforms/slack-mark.svg" alt="" width="28" height="28"></span><span>Slack</span></a></th>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/slack/#action-post">Publish a post</a></td>
                 <td>Sends a message as you to a channel or to a person, as #channel, @user, a channel ID, or a channel link, or replies in a thread when you give it the link to the message. Shows a preview until you confirm.</td>
                 <td class="muted">One profile sends per run. A target Blowhorn can&#39;t read is refused, never sent somewhere else.</td>
@@ -482,6 +487,11 @@
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/slack/#action-react">React to a message</a></td>
                 <td>Adds an emoji reaction to a message. A reaction already there is left as-is. Take it back with --remove.</td>
                 <td class="muted">None</td>
+              </tr>
+              <tr>
+                <td class="agent-actions-name"><a href="/docs/reference/platforms/slack/#action-analytics">Collect performance statistics</a></td>
+                <td>Reads the reactions and replies of the messages Blowhorn sent, once a day, and the member count of each channel it posts to as a daily level of that channel, with the Slack app&#39;s own token.</td>
+                <td class="muted">Read-only; needs no paid Slack plan. Slack gives only the current member count, so each day&#39;s reading is the history. Members are never followers. A channel the token cannot read is skipped on its own and the run names the permission Slack says is missing.</td>
               </tr>
               <tr class="agent-actions-first">
                 <th scope="rowgroup" rowspan="7" class="agent-actions-platform"><a href="/docs/reference/platforms/bluesky/"><span class="logo-tile"><img src="/assets/platforms/bluesky-butterfly-blue.svg" alt="" width="28" height="28"></span><span>Bluesky</span></a></th>
@@ -547,8 +557,8 @@
               </tr>
               <tr>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/github/#action-analytics">Collect performance statistics</a></td>
-                <td>Reads your account&#39;s follower and following counts through the GitHub API with the profile&#39;s own token, one reading a day, and records them in your Blowhorn account.</td>
-                <td class="muted">Read-only. Stars, traffic and downloads are not read yet. A profile with no token is skipped under all.</td>
+                <td>Reads your account&#39;s follower and following counts through the GitHub API with the profile&#39;s own token, one reading a day, and records them in your Blowhorn account. For each repository you name as owner/repo, it also reads visits, unique visitors, clones and unique cloners per day, the repository&#39;s star count and the stars it gained each day (back two years on the first run), and the downloads of its releases, in total and for each release. It also reads its forks, watchers, open issues and pull requests, the issues and pull requests opened, closed and merged each day, the forks gained each day (back two years on the first run), the commits each day (back 52 weeks on the first run), its contributors and its community health.</td>
+                <td class="muted">Read-only. Repository traffic needs a token with write access to the repository, and GitHub keeps only the last 14 days: a gap longer than that shows as missing days, never zero. Stars and release downloads need no more than the token&#39;s own access to the repository (Metadata and Contents read), never list stargazers, and stars are never shown as followers. GitHub gives downloads as a running total, so downloads per day are the difference between two readings, marked derived. GitHub computes commit and contributor statistics on demand and answers 202 until they are ready: that part shows as waiting and is read on the next run, never waited for. A profile with no token is skipped under all.</td>
               </tr>
               <tr>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/github/#action-squatters">Sweep stale issue assignees</a></td>
@@ -556,7 +566,7 @@
                 <td class="muted">Never reassigns to another person and never closes an issue.</td>
               </tr>
               <tr class="agent-actions-first">
-                <th scope="rowgroup" rowspan="4" class="agent-actions-platform"><a href="/docs/reference/platforms/youtube/"><span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span><span>YouTube</span></a></th>
+                <th scope="rowgroup" rowspan="5" class="agent-actions-platform"><a href="/docs/reference/platforms/youtube/"><span class="logo-tile"><img src="/assets/platforms/youtube-simple-icons.svg" alt="" width="28" height="28"></span><span>YouTube</span></a></th>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/youtube/#action-post">Publish a post</a></td>
                 <td>Uploads a video through YouTube&#39;s Data API, with its title, description and visibility (private unless you choose unlisted or public), or as a Short. A Posts-tab post is refused, never sent.</td>
                 <td class="muted">At most 3 uploads per profile a day. A Short longer than 3 minutes or wider than it is tall is refused before anything is sent. A profile without the Data API consent is refused.</td>
@@ -570,6 +580,11 @@
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/youtube/#action-amplify">Amplify a post (repost, quote, like, upvote or react)</a></td>
                 <td>Likes a video from each of your profiles, through YouTube&#39;s Data API.</td>
                 <td class="muted">At most 20 likes a day per profile. A scheduled run never likes; it waits for a run you start.</td>
+              </tr>
+              <tr>
+                <td class="agent-actions-name"><a href="/docs/reference/platforms/youtube/#action-subscribe">Subscribe to a channel</a></td>
+                <td>Subscribes your channel to the YouTube channel you name, by its address, ID or handle, through YouTube&#39;s Data API with the profile&#39;s consent. A subscribe that is already in place sends nothing.</td>
+                <td class="muted">At most 20 subscribes a day per profile under Weapons free (YouTube itself allows 75), and fewer if your Daily Caps outreach slider is lower. Held under the default posture; it runs under Weapons free or once with --ignore-risk. Never your own channel, and a repeat in one run is refused. Subscribes are spaced 30 to 90 seconds apart.</td>
               </tr>
               <tr>
                 <td class="agent-actions-name"><a href="/docs/reference/platforms/youtube/#action-analytics">Collect performance statistics</a></td>

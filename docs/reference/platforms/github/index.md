@@ -17,8 +17,10 @@ Connect it with `blowhorn profile auth --platform github` (a one-time code you
 enter on github.com, nothing to paste) or paste a token; a connected token
 renews itself and a pasted one is never renewed. A personal access token
 kept beside the app's connection (`GH_PERSONAL_ACCESS_TOKEN`) reads the
-organizations that refuse the app, and reads everything for a profile with no
-app connection; it never follows, stars or reacts. See
+organizations that refuse the app, and reads analytics and `source` for a profile
+with no app connection; it never follows, stars or reacts. A token that signs
+in as another account than the profile records is refused when it is saved and
+reads nothing if it was stored earlier. See
 [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/#github).
 
 Follows accounts with `blowhorn follow` and lists an audience with
@@ -66,7 +68,7 @@ No limits are recorded for GitHub.
 - **[Follow accounts](#action-follow)**: Name a target account. With --limit 0, follow that account, or several comma-separated. With a positive limit, follow up to that many of the target's followers, never the target itself.
 - **[Find posts (find and watch)](#action-find)**: Searches issues and pull requests by query, with repository, type, and state filters. Limits: Read-only. Issues and pull requests only, not repositories or code.
 - **[List a repository's audience](#action-source)**: Lists one audience of one or more repositories, stargazers unless you name another, and stores one row per login. Limits: GitHub shows the stargazers and watchers lists only to a repository's admins and collaborators.
-- **[Collect performance statistics](#action-analytics)**: Reads your account's follower and following counts through the GitHub API with the profile's own token, one reading a day, and records them in your Blowhorn account. Limits: Read-only. Stars, traffic and downloads are not read yet. A profile with no token is skipped under all.
+- **[Collect performance statistics](#action-analytics)**: Reads your account's follower and following counts through the GitHub API with the profile's own token, one reading a day, and records them in your Blowhorn account. For each repository you name as owner/repo, it also reads visits, unique visitors, clones and unique cloners per day, the repository's star count and the stars it gained each day (back two years on the first run), and the downloads of its releases, in total and for each release. It also reads its forks, watchers, open issues and pull requests, the issues and pull requests opened, closed and merged each day, the forks gained each day (back two years on the first run), the commits each day (back 52 weeks on the first run), its contributors and its community health. Limits: Read-only. Repository traffic needs a token with write access to the repository, and GitHub keeps only the last 14 days: a gap longer than that shows as missing days, never zero. Stars and release downloads need no more than the token's own access to the repository (Metadata and Contents read), never list stargazers, and stars are never shown as followers. GitHub gives downloads as a running total, so downloads per day are the difference between two readings, marked derived. GitHub computes commit and contributor statistics on demand and answers 202 until they are ready: that part shows as waiting and is read on the next run, never waited for. A profile with no token is skipped under all.
 - **[Sweep stale issue assignees](#action-squatters)**: Finds issues whose assignee has gone quiet, posts a polite fixed-template nudge, and after a grace period with no reply releases the assignment so someone else can pick the issue up. Limits: Never reassigns to another person and never closes an issue.
 
 

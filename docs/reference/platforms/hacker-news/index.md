@@ -39,9 +39,10 @@ The limits Blowhorn knows for Hacker News.
 
 - **[Publish a post](#action-post)**: Submits a link or a text post. Titles hold up to 80 characters; a longer title is refused, never cut short, because a submission can't be edited once it's up. Limits: At most 2 link submissions per profile per UTC day; only link submissions are recorded, so only they count toward the cap. Preview first with --dry-run, because every submission is permanent. Blowhorn never votes.
 - **[Comment or reply](#action-comment)**: Comments on the Hacker News item your post is addressed to, under your name.
+- **[Collect performance statistics](#action-analytics)**: Reads the points and comments of your stories, the replies to your comments and your account's karma from Hacker News's public read API, once a day, with no sign-in and no page visit. Karma gained per day is the difference between two daily readings and is marked derived. Limits: Read-only. Hacker News gives only the current karma, so the history starts the day the first reading is made. Karma is never shown as followers and is in no cross-platform total.
 
 
-## Points, comments and replies
+## Points, comments, replies and karma
 
 `blowhorn analytics --platform hn --profile <name>` reads the stories and comments
 Blowhorn sent from that profile (the item addresses recorded as their Promotion Links)
@@ -57,9 +58,23 @@ An item is recorded only when the API names the profile's own account as its aut
 a link that Hacker News redirected onto somebody else's story, and a comment's thread
 link that is not your own item, are skipped and said. A deleted or dead item gives no
 reading, and an item the API cannot answer is counted as not read; a figure the API
-leaves out is empty, never zero. Hacker News offers no followers, and karma is never
-shown as followers. Daily figures are the difference between two readings, marked
-derived.
+leaves out is empty, never zero. Daily figures are the difference between two readings,
+marked derived.
+
+### Karma
+
+The same run reads the account's karma from the API's user record
+(`/v0/user/<name>.json`) and records it once a day as a level. The name is the
+profile's `HN_USERNAME`, never the profile's own name, and the read needs no sign-in,
+visits no page and votes on nothing. A user the API does not answer gives no reading
+for that day, never zero.
+
+Hacker News gives only the current value, so each day's reading is the history:
+the first reading is the starting point, and karma gained per day is the
+difference between two readings, shown in `blowhorn analytics daily` as
+`karma_gained` on a row marked derived. A fall in karma counts as 0 that day.
+Hacker News offers no followers; karma is its own figure, never shown as followers
+and never added into a cross-platform total.
 
 ## Hacker News submissions and comments
 

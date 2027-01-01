@@ -114,7 +114,9 @@ Exit codes:
 | [`blowhorn-axi accept`](#blowhorn-axi-accept) | Accept pending LinkedIn connection invitations other people have sent you, one at a time with a randomized pause between each. |
 | [`blowhorn-axi classify-url`](#blowhorn-axi-classify-url) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn-axi comment`](#blowhorn-axi-comment) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target and message flags. |
-| [`blowhorn-axi find`](#blowhorn-axi-find) | Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn-axi find`](#blowhorn-axi-find) | Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. |
+| [`blowhorn-axi communities`](#blowhorn-axi-communities) | List the subreddits a Reddit account has joined, as kept on this computer; `--refresh` reads them again in your own Chrome. |
+| [`blowhorn-axi watch`](#blowhorn-axi-watch) | Read the new matches of a keyword watch since the last run. |
 | [`blowhorn-axi follow`](#blowhorn-axi-follow) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn-axi github squatters`](#blowhorn-axi-github-squatters) | Sweep a repository's assigned-but-stalled issues through GitHub's GraphQL API. |
 | [`blowhorn-axi post`](#blowhorn-axi-post) | Publish pending posts or amplify existing content across supported platforms. |
@@ -145,7 +147,9 @@ Exit codes:
 
 ## blowhorn-axi
 
-Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`. Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface.
+Reply in Slack as Blowhorn profiles, session only, or create a Blowhorn account. Manage the content queue, the schedule and analytics. List Slack credentials, show platform capabilities, manage Google Drive storage, pack local diagnostics, and drive Chrome on this machine. Post, comment, follow, accept invitations, and the other social actions. Slack reads stay on the Cursor Slack connection; every Slack write needs `--confirm`. Chrome reads change nothing; every Chrome write or window needs `--confirm`. Social writes need `--confirm`; withdraw and github squatters apply only with `--confirm`.
+
+Install, start, stop or update the background service and the desktop app; set up, upgrade or uninstall this computer; or stop work on this machine (or every machine sharing the store). Service and desktop reads change nothing; every service, desktop, setup, upgrade, uninstall or stop write needs `--confirm`. service run is not on this surface.
 
 ```text
 blowhorn-axi
@@ -3115,10 +3119,10 @@ Output: text.
 
 ## blowhorn-axi find
 
-Search Bluesky and GitHub for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed, never posted, and no browser is opened.
+Search Bluesky, GitHub and Reddit for posts, issues, and pull requests matching a query, with optional date, author, and relevancy filters. Read-only: results are printed, never posted, and a browser is opened only for Reddit, which is read in your own Chrome.
 
 ```text
-blowhorn-axi find [-h] [--query QUERY] [--sort SORT] [--since SINCE] [--until UNTIL] [--author AUTHOR] [--mentions MENTIONS] [--lang LANG] [--domain DOMAIN] [--url URL] [--tag TAG] [--limit LIMIT] [--repo REPO] [--type TYPE] [--state STATE] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run]
+blowhorn-axi find [-h] [--query QUERY] [--sort SORT] [--since SINCE] [--until UNTIL] [--author AUTHOR] [--mentions MENTIONS] [--lang LANG] [--domain DOMAIN] [--url URL] [--tag TAG] [--limit LIMIT] [--repo REPO] [--type TYPE] [--state STATE] [--subreddit SUBREDDIT] [--window WINDOW] [--risk-profile RISK_PROFILE] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run]
 ```
 
 | Flag | Type | Default | Description |
@@ -3137,6 +3141,9 @@ blowhorn-axi find [-h] [--query QUERY] [--sort SORT] [--since SINCE] [--until UN
 | `--repo` | string, repeatable |  | GitHub only: search only in these owner/name repositories; repeatable |
 | `--type` | string |  | GitHub only: issue, pr, or all |
 | `--state` | string |  | GitHub only: open, closed, or all |
+| `--subreddit` | string |  | Reddit only: search only in this subreddit |
+| `--window` | string |  | Reddit only: how far back to search |
+| `--risk-profile` | string |  | Risk Profile for this run |
 | `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
 | `--platform` | string |  | Platform scope |
 | `--exclude` | string |  | Profiles to exclude when using `--profile` all |
@@ -3146,6 +3153,74 @@ Examples:
 
 ```bash
 blowhorn-axi find --query blowhorn --platform github
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The matches were printed |
+| `1` | The command failed or blowhorn refused it |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi communities
+
+List the subreddits a Reddit account has joined, as kept on this computer; `--refresh` reads them again in your own Chrome. Read-only: nothing is posted or joined.
+
+```text
+blowhorn-axi communities [-h] [--refresh] [--risk-profile RISK_PROFILE] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--refresh` | boolean | `false` | Read the list from Reddit again instead of the kept one |
+| `--risk-profile` | string |  | Risk Profile for this run |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--platform` | string |  | Platform scope |
+| `--exclude` | string |  | Profiles to exclude when using `--profile` all |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi communities --platform reddit --profile personal
+```
+
+Output: text.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The subreddits were printed |
+| `1` | The command failed or blowhorn refused it |
+| `2` | A usage error: an unknown flag, command or missing value, caught before blowhorn runs |
+| `3` | The shared store could not be reached |
+
+## blowhorn-axi watch
+
+Read the new matches of a keyword watch since the last run. Read-only: results are printed, never posted.
+
+```text
+blowhorn-axi watch [-h] [--query QUERY] [--subreddit SUBREDDIT] [--sort SORT] [--window WINDOW] [--limit LIMIT] [--risk-profile RISK_PROFILE] [--profile PROFILE] [--platform PLATFORM] [--exclude EXCLUDE] [--dry-run]
+```
+
+| Flag | Type | Default | Description |
+| --- | --- | --- | --- |
+| `--query` | string |  | Search query string (Lucene syntax supported) |
+| `--subreddit` | string |  | Reddit only: search only in this subreddit |
+| `--sort` | string |  | Ranking order: top or latest |
+| `--window` | string |  | Reddit only: how far back to search |
+| `--limit` | string |  | Maximum results to print |
+| `--risk-profile` | string |  | Risk Profile for this run |
+| `--profile` | string |  | Profile context (name, comma-delimited names, or `all` alias for all profiles) |
+| `--platform` | string |  | Platform scope |
+| `--exclude` | string |  | Profiles to exclude when using `--profile` all |
+| `--dry-run` | boolean | `false` | Simulate execution without making changes |
+
+Examples:
+
+```bash
+blowhorn-axi watch --platform reddit --profile personal --query gitops
 ```
 
 Output: text.

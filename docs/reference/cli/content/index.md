@@ -248,7 +248,7 @@ Create a post, or update one in place, from a JSON object of column: value pairs
 
 Platform must be one `blowhorn post` publishes to (bluesky, github, hn, linkedin, reddit, slack, x, youtube); Approved? takes yes or no (JSON true/false are written as yes/no); Promote On must parse (YYYY-MM-DD HH:MM:SS); Profile must name a profile the store knows, or `all`.
 
-Visibility (private, unlisted or public), Short and Community (yes or no) are YouTube settings, kept beside the columns: blank leaves one unset, and any other platform refuses them. Unknown fields are refused rather than written, except mediaAssetIds, which names uploaded files (see media upload): up to 20 distinct ids; an empty list clears them and leaving it out keeps the stored ones.
+Visibility (private, unlisted or public), Short and Community (yes or no) are YouTube settings, and Kind (image, carousel, reel or story), Alt Text and Media URLs are Instagram settings, kept beside the columns: blank leaves one unset, and any other platform refuses them. Unknown fields are refused rather than written, except mediaAssetIds, which names uploaded files (see media upload): up to 20 distinct ids; an empty list clears them and leaving it out keeps the stored ones.
 
 `--expected-fingerprint` refuses the write if the activity changed since `content get` or `content list` read it. `--dry-run` prints the payload and touches nothing.
 

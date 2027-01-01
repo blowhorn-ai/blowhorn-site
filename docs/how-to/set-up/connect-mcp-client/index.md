@@ -8,7 +8,7 @@ Connect an MCP client to Blowhorn's hosted MCP server at
 `https://mcp.blowhorn.ai`. `https://mcp.blowhorn.ai/mcp` still works for
 setups saved before December 2026, with its own metadata at
 `https://mcp.blowhorn.ai/.well-known/oauth-protected-resource/mcp`. The
-server is Streamable HTTP. Cloud 1.0.429 and later serve 47 tools: 37
+server is Streamable HTTP. Cloud 1.0.433 and later serve 52 tools: 42
 reads and ten writes.
 
 The reads show your queue, uploads, profiles and
@@ -287,7 +287,7 @@ Blowhorn's local server on your computer. It connects to the hosted server
 at `https://mcp.blowhorn.ai`. No token or header is needed for the
 add step: you sign in with OAuth.
 
-The hosted server has the 47 tools described at the top of this page,
+The hosted server has the 52 tools described at the top of this page,
 so your bot can read your queue, a post, your profiles, your activity,
 your connections, where your social accounts are signed in, your
 schedules and what waits for approval. It can

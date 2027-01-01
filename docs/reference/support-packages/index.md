@@ -220,6 +220,12 @@ The management token cannot read message bodies or reply identity and is never p
 Future customer case visibility requires its own authenticated Cloud UI; a receipt does not grant
 access to the private repository or the support-team case detail route.
 
+Support runs a deliberate probe, `.cursor/skills/verify-blowhorn/scripts/verify-support-case`, to verify
+this end to end: it sends a marked synthetic package and a second case with no package, reads each back
+through the support-team route, compares the stored SHA256 with the one sent, and confirms an
+unauthenticated read is refused. It creates real cases, so it runs only on purpose (see
+`internal/contributor/rust-engine/diagnostics.md`).
+
 ## Prompt for an AI assistant
 
 > Collect a Blowhorn support package locally using `blowhorn diagnostics bundle`, choosing only

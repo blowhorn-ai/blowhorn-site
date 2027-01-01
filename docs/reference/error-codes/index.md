@@ -97,6 +97,8 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-engine-1056](/docs/reference/error-codes/blowhorn-engine-1056/) | ErrOutcomeUnknown | warning | Blowhorn could not read whether the change was made. |
 | [blowhorn-engine-1057](/docs/reference/error-codes/blowhorn-engine-1057/) | ErrPostOverLimit | error | A post is over the limit its platform allows, so Blowhorn did not send it. |
 | [blowhorn-engine-1058](/docs/reference/error-codes/blowhorn-engine-1058/) | ErrPlatformDrift | error | A platform changed its page layout or post-submit URL, so Blowhorn could not complete or verify the step. |
+| [blowhorn-engine-1059](/docs/reference/error-codes/blowhorn-engine-1059/) | ErrMediaLinkIsDocument | error | This link is a Google document, not an image or video. |
+| [blowhorn-engine-1060](/docs/reference/error-codes/blowhorn-engine-1060/) | ErrSelectorBundleRefused | error | The selector bundle loaded for this activity cannot be used, so the activity did not run. |
 
 ## blowhorn-extension
 
@@ -116,4 +118,49 @@ Every failure Blowhorn handles carries a stable error code. Each code below link
 | [blowhorn-extension-1011](/docs/reference/error-codes/blowhorn-extension-1011/) | ErrPageFailed | error | The extension could not read or reach the page. |
 | [blowhorn-extension-1012](/docs/reference/error-codes/blowhorn-extension-1012/) | ErrDownloadFailed | error | A download the extension waited for did not arrive. |
 | [blowhorn-extension-1013](/docs/reference/error-codes/blowhorn-extension-1013/) | ErrSiteNotAllowed | warning | The extension is not allowed on this site yet. |
+
+## blowhorn-host
+
+| Code | Name | Severity | What happened |
+|---|---|---|---|
+| [blowhorn-host-1000](/docs/reference/error-codes/blowhorn-host-1000/) | ErrHostCliMissing | error | The Blowhorn command line the Chrome helper starts is missing. |
+| [blowhorn-host-1001](/docs/reference/error-codes/blowhorn-host-1001/) | ErrHostCliNotStarted | error | The Blowhorn command line could not be started for a request. |
+| [blowhorn-host-1002](/docs/reference/error-codes/blowhorn-host-1002/) | ErrHostRequestRefused | warning | The Chrome helper could not turn a request into a Blowhorn command. |
+| [blowhorn-host-1003](/docs/reference/error-codes/blowhorn-host-1003/) | ErrHostBusy | warning | The Chrome helper is already working on too many requests. |
+| [blowhorn-host-1004](/docs/reference/error-codes/blowhorn-host-1004/) | ErrHostCommandTimedOut | warning | A request through the Chrome helper took too long and was stopped. |
+| [blowhorn-host-1005](/docs/reference/error-codes/blowhorn-host-1005/) | ErrHostCommandRefused | warning | Blowhorn declined the request the Chrome extension made. |
+| [blowhorn-host-1006](/docs/reference/error-codes/blowhorn-host-1006/) | ErrHostAnswerUnreadable | error | The Chrome helper could not read the Blowhorn command line's answer. |
+| [blowhorn-host-1007](/docs/reference/error-codes/blowhorn-host-1007/) | ErrHostTypingPlanRefused | warning | The Chrome helper refused a typing plan request. |
+| [blowhorn-host-1008](/docs/reference/error-codes/blowhorn-host-1008/) | ErrHostBridgeAuthFailed | error | A Blowhorn run was refused by the Chrome helper's bridge. |
+| [blowhorn-host-1009](/docs/reference/error-codes/blowhorn-host-1009/) | ErrHostHomeNotSet | error | The Chrome helper cannot find the person's home folder. |
+| [blowhorn-host-1010](/docs/reference/error-codes/blowhorn-host-1010/) | ErrHostBadArguments | error | Chrome started the Blowhorn helper with arguments it does not know. |
+| [blowhorn-host-1011](/docs/reference/error-codes/blowhorn-host-1011/) | ErrHostBridgeFailed | error | The Chrome helper stopped because its link to Chrome broke. |
+
+## blowhorn-mcp
+
+| Code | Name | Severity | What happened |
+|---|---|---|---|
+| [blowhorn-mcp-1000](/docs/reference/error-codes/blowhorn-mcp-1000/) | ErrUnknownTool | warning | The tool is not one this gateway offers. |
+| [blowhorn-mcp-1001](/docs/reference/error-codes/blowhorn-mcp-1001/) | ErrInvalidArguments | warning | The arguments did not match the tool's input schema. |
+| [blowhorn-mcp-1002](/docs/reference/error-codes/blowhorn-mcp-1002/) | ErrRequestRefused | warning | The gateway refused to send the request. |
+| [blowhorn-mcp-1003](/docs/reference/error-codes/blowhorn-mcp-1003/) | ErrCloudRejected | warning | The Blowhorn service answered with a client error. |
+| [blowhorn-mcp-1004](/docs/reference/error-codes/blowhorn-mcp-1004/) | ErrCloudFailed | error | The Blowhorn service answered with a server error. |
+| [blowhorn-mcp-1005](/docs/reference/error-codes/blowhorn-mcp-1005/) | ErrCloudTimeout | error | The Blowhorn service did not answer in time. |
+| [blowhorn-mcp-1006](/docs/reference/error-codes/blowhorn-mcp-1006/) | ErrCloudUnreachable | error | The gateway could not reach the Blowhorn service. |
+| [blowhorn-mcp-1007](/docs/reference/error-codes/blowhorn-mcp-1007/) | ErrCloudRedirect | error | The Blowhorn service answered with a redirect, which the gateway does not follow. |
+| [blowhorn-mcp-1008](/docs/reference/error-codes/blowhorn-mcp-1008/) | ErrResponseTooLarge | error | The Blowhorn service's answer was too large to return. |
+| [blowhorn-mcp-1009](/docs/reference/error-codes/blowhorn-mcp-1009/) | ErrResponseNotJson | error | The Blowhorn service's answer was not JSON. |
+| [blowhorn-mcp-1010](/docs/reference/error-codes/blowhorn-mcp-1010/) | ErrRateLimited | warning | Too many requests: the gateway's rate limit refused this one. |
+| [blowhorn-mcp-1011](/docs/reference/error-codes/blowhorn-mcp-1011/) | ErrUpstreamUnreachable | error | The gateway could not reach the Blowhorn service. |
+| [blowhorn-mcp-1012](/docs/reference/error-codes/blowhorn-mcp-1012/) | ErrUpstreamTimeout | error | The Blowhorn service did not start answering in time. |
+| [blowhorn-mcp-1013](/docs/reference/error-codes/blowhorn-mcp-1013/) | ErrUpstreamRedirect | error | The Blowhorn service answered with a redirect, which the gateway does not follow. |
+| [blowhorn-mcp-1014](/docs/reference/error-codes/blowhorn-mcp-1014/) | ErrRequestBodyTimeout | warning | The request body did not arrive in time. |
+| [blowhorn-mcp-1015](/docs/reference/error-codes/blowhorn-mcp-1015/) | ErrToolNotFound | error | The MCP server has no tool with that name. |
+| [blowhorn-mcp-1016](/docs/reference/error-codes/blowhorn-mcp-1016/) | ErrToolNotAvailable | warning | That tool is labeled experimental and is not served. |
+| [blowhorn-mcp-1017](/docs/reference/error-codes/blowhorn-mcp-1017/) | ErrToolArgumentsInvalid | error | The tool's arguments do not match its input schema. |
+| [blowhorn-mcp-1018](/docs/reference/error-codes/blowhorn-mcp-1018/) | ErrToolCallNotConfirmed | warning | A call that changes things was not confirmed, or was confirmed together with dry run. |
+| [blowhorn-mcp-1019](/docs/reference/error-codes/blowhorn-mcp-1019/) | ErrBlowhornProgramNotFound | error | The MCP server cannot find or run the blowhorn program. |
+| [blowhorn-mcp-1020](/docs/reference/error-codes/blowhorn-mcp-1020/) | ErrToolTimedOut | error | The tool's command ran past the server's time limit and was stopped. |
+| [blowhorn-mcp-1021](/docs/reference/error-codes/blowhorn-mcp-1021/) | ErrToolCommandFailed | error | The tool's command failed and gave no error code. |
+| [blowhorn-mcp-1022](/docs/reference/error-codes/blowhorn-mcp-1022/) | ErrToolOutputInvalid | error | The command's output did not match the tool's output schema. |
 

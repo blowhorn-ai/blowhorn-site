@@ -156,7 +156,7 @@ Chrome, and follower counts grant nothing.
 | Bluesky | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` |
 | GitHub | `GH_TOKEN` (a pasted token, or the one `profile auth --platform github` stores with `GH_REFRESH_TOKEN`, `GH_TOKEN_EXPIRES_AT` and `GH_REFRESH_TOKEN_EXPIRES_AT` so it renews itself), or `GH_PERSONAL_ACCESS_TOKEN`, a personal access token that only reads (for organizations that refuse the Blowhorn app) |
 | YouTube | `YT_CHANNEL_URL`, the channel's address by ID (the `YT_OAUTH_*` keys beside it for analytics and the experimental Data API write path) |
-| Instagram | `IG_USERNAME` for your signed-in Chrome, or `IG_USER_ID` and `IG_ACCESS_TOKEN` for a Business or Creator account through the Graph API |
+| Instagram | `IG_USERNAME` for your signed-in Chrome, or `IG_USER_ID` and `IG_ACCESS_TOKEN` for a Business or Creator account through the Graph API (`IG_USER_ID` with `IG_FB_ACCESS_TOKEN` for the Facebook Login connection that likes and unlikes) |
 
 Every platform reads its credential from your account, and only from
 there: a run takes the secret from the same read that decided the profile
@@ -178,7 +178,7 @@ Google, that profile's YouTube figures deleted and the token cleared
 `blowhorn profile auth --platform instagram` exchanges the stored
 `IG_ACCESS_TOKEN` for a new one that lasts about 60 days and stores it
 only once Instagram answers with it
-([Check the Instagram access token](/docs/how-to/set-up/platform-accounts/#check-the-instagram-access-token)).
+([Refresh the Instagram access token](/docs/how-to/set-up/platform-accounts/#refresh-the-instagram-access-token)).
 
 LinkedIn and Hacker News also accept a **confirmed Chrome session**
 instead of a password: `LI_CHROME_SESSION` and `HN_CHROME_SESSION` name

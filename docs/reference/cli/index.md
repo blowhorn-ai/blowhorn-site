@@ -54,7 +54,7 @@ Global flags (available on all commands):
 Use `--exclude none` when you want to clear configured default exclusions for a single run.
 When you pass explicit profile names with `--profile your-profile,second-profile`, those named profiles are processed even if they appear in the configured exclusion list.
 
-With `--json`, `connect`, `accept`, `withdraw`, `invite`, `analytics`, `profile auth` and `profile status` print their progress lines on stderr as they happen and keep stdout for the one JSON document, on success and on failure; `profile auth`'s summary table goes to stderr too. A script can parse stdout whole, and a person still sees a sign-in prompt while the run waits. Without `--json` the progress lines stay on stdout.
+With `--json`, `connect`, `accept`, `withdraw`, `invite`, `analytics`, `profile auth` and `profile status` print their progress lines on stderr as they happen and keep stdout for the one JSON document, on success and on failure; `profile auth`'s summary table goes to stderr too. A script can parse stdout whole, and a person still sees a sign-in prompt while the run waits. Without `--json` the progress lines stay on stdout. `post` keeps stdout for its one JSON document the same way, on a dry run and a real one: its lines and tables are written to stderr when the run ends ([post reference](/docs/reference/post/)).
 
 Google Chrome is never run headless. With `--headless`, Chrome puts `HeadlessChrome/<version>` in the `User-Agent` header of every request while its client hints still say Google Chrome, which tells every site the run is automated. So `--headless` now means *unattended*: the browser opens as a background window (minimized, kept out of the foreground, the same window a flagless run opens), and no one is waited for at a sign-in or challenge. Use `--headed` when you want the window visible and in front so you can finish a sign-in yourself.
 
@@ -122,6 +122,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn chrome`](/docs/reference/cli/chrome/) | blowhorn chrome: active-tab, attach-chrome, confirm, create-profile, discover, extension-enable, extension-install, extension-mode, extension-status, map, open, open-profile, profiles, remember, spaces-setup, status, suggest, unmap. |
 | [`blowhorn classify-url`](/docs/reference/cli/classify-url/) | Say what a link is, by the platform rules the engine keeps. |
 | [`blowhorn comment`](/docs/reference/cli/comment/) | Post LinkedIn, Reddit, or Bluesky comments from scheduled activities or ad-hoc target/message flags. |
+| [`blowhorn comments`](/docs/reference/cli/comments/) | blowhorn comments: delete, hide, list, post, private-reply, reply, unhide. |
 | [`blowhorn communities`](/docs/reference/cli/communities/) | List the subreddits a profile's Reddit account has joined, as kept on this computer. |
 | [`blowhorn config`](/docs/reference/cli/config/) | blowhorn config: get, path, set, show. |
 | [`blowhorn connect`](/docs/reference/cli/connect/) | Send personal LinkedIn connection requests to the people on the store's campaign-wide roster, newest applicant first, recording each person processed in the store's connected ledger and draining th... |
@@ -133,8 +134,10 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn follow`](/docs/reference/cli/follow/) | Follow accounts on X, Bluesky, or GitHub. |
 | [`blowhorn github`](/docs/reference/cli/github/) | blowhorn github: squatters. |
 | [`blowhorn invite`](/docs/reference/cli/invite/) | Send LinkedIn page-follow invitations to your connections, sourced either by scraping the page's invitation dialog or from a LinkedIn Connections.csv export in the profile's cache folder, data/acco... |
-| [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: import, quota, upload. |
+| [`blowhorn like`](/docs/reference/cli/like/) | Like or unlike one Instagram post or comment, for each profile named. |
+| [`blowhorn media`](/docs/reference/cli/media/) | blowhorn media: copy, fetch, import, quota, settings, upload. |
 | [`blowhorn mentions`](/docs/reference/cli/mentions/) | blowhorn mentions: get, set. |
+| [`blowhorn messages`](/docs/reference/cli/messages/) | blowhorn messages: list, reply. |
 | [`blowhorn org`](/docs/reference/cli/org/) | blowhorn org: members. |
 | [`blowhorn platforms`](/docs/reference/cli/platforms/) | blowhorn platforms: capabilities. |
 | [`blowhorn post`](/docs/reference/cli/post/) | Publish pending posts or amplify existing content across supported platforms. |
@@ -151,6 +154,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn stop`](/docs/reference/cli/stop/) | Stop everything, right now: on this machine, or on every machine sharing the store with `--all`. |
 | [`blowhorn storage`](/docs/reference/cli/storage/) | blowhorn storage: connect, disconnect, list, rename. |
 | [`blowhorn store`](/docs/reference/cli/store/) | Report whether this computer can use Blowhorn, and say why not when it cannot: signed in, a client the server still accepts, and a member of the organization. |
+| [`blowhorn subscribe`](/docs/reference/cli/subscribe/) | Subscribe a YouTube channel for a profile, through the YouTube Data API with the consent the profile already holds (profile auth `--platform` youtube). |
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this computer's local data from an earlier home into this one. |
@@ -238,13 +242,19 @@ next launch of a different copy signs out, unless that copy is a genuine Blowhor
 developer team (another macOS user on this Mac reinstalling Blowhorn does not sign you out). An in-app update
 keeps the sign-in. The first launch of this version keeps it. Nothing under a Chrome profile is read or written.
 
-It is refused by name, in a dry run too, while a scheduler tick, a service pass, an extension run,
-`Blowhorn.app`, a desktop app started from this checkout or, with `--purge`, a Chrome on `~/.blowhorn` is
-running. It is refused the same way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) this
-run removes - under the checkout's `data/logs/`, or the app's state under `--purge` - holds run records that have
-not reached your account. Run `blowhorn store --replay-spool` first, or pass `--discard-unsynced-runs` when your
-account will never be reachable again, which names the count it deletes and asks you to type `discard` (`--yes`
-with no terminal or under `--json`).
+It is refused by name, in a dry run too, while a scheduler tick, a service pass,
+an extension run, `Blowhorn.app`, a desktop app started from this checkout or,
+with `--purge`, a Chrome on `~/.blowhorn` is running. It is refused the same
+way, in every mode, while a write-back spool (`runs/pending-store.ndjson`) that
+this run removes holds run records that have not reached your account. That
+covers a spool under the checkout's `data/logs/`, or the app's state under
+`--purge` -.
+
+A record that names no account, which a computer that never signed in keeps, is
+not one of them. Run `blowhorn store --replay-spool` first, or pass
+`--discard-unsynced-runs` when your account will never be reachable again, which
+names the count it deletes and asks you to type `discard` (`--yes` with no
+terminal or under `--json`).
 
 A spool in any other log directory is left in place and reported as kept, with its count. A probe that could not
 run is a refusal too, and an unreadable `engine.json` is listed as not checked. `--dry-run` lists every item and
@@ -339,41 +349,55 @@ A target or text no profile could send (`#general` with no `--workspace`, an emp
 before anyone is tried. The `--json` answer is `outcome: multi` with `results` and a `summary`; it exits 0 only
 when every profile succeeded, with the shared code when all failed the same way, and 1 otherwise.
 
-`send` is a dry run unless `--confirm`, and stays one under `--dry-run`, `BLOWHORN_DRY_RUN` or `defaults.dry_run`
-even with `--confirm` (its message then names that setting). It takes its text from `--message`, `--file` or
-stdin (`-`) and sends it untouched. A message link whose `p` digits are not exactly sixteen is refused as
-usage; a channel link stays a top-level post. It sends a given idempotency key at most once: a key already
-sent replays its `ts` and permalink (the record is your account's send ledger, and a send since deleted
-replays as deleted), and a send whose answer was never recorded (interrupted, still in flight, or answered
-`ok` with no `ts`) is reported as `outcome_unknown` (exit 4) and never resent automatically.
+`send` is a dry run unless `--confirm`, and stays one under `--dry-run`,
+`BLOWHORN_DRY_RUN` or `defaults.dry_run` even with `--confirm` (its message then
+names that setting). It takes its text from `--message`, `--file` or stdin (`-`)
+and sends it untouched. A message link whose `p` digits are not exactly sixteen
+is refused as usage; a channel link stays a top-level post. It sends a given
+idempotency key at most once: a key already sent replays its `ts` and permalink
+(the record is your account's send ledger, and a send since deleted replays as
+deleted). A send whose answer was never recorded (interrupted, still in flight,
+or answered `ok` with no `ts`) is reported as `outcome_unknown` (exit 4) and
+never resent automatically.
 
 Every `slack` command takes `--json`, prints no secret, opens no browser, and chooses the credential with
 `--slack-auth`. Exit codes: 0 sent, replayed or previewed; 1 refused; 2 usage or key conflict; 3 store
 unavailable or a contended key; 4 outcome unknown; 5 rate-limited (with `retry_after`).
 
-Before a confirmed `send`, `edit`, `delete` or `react` writes anything, it asks Slack who the chosen
-credential signs in as (`auth.test`) and holds that to the Slack workspace and member the profile's account
-records. A credential that signs in to another workspace is `wrong_workspace`, whatever member it names, since a
-Slack member id names someone only inside one workspace; Blowhorn writes to no workspace but the account's. Another
-member is `wrong_account`; an answer that names nobody, or that cannot be read, is `account_not_confirmed`; a
-profile with no single Slack account to hold it to is `no_recorded_account`. Each exits 1 with nothing sent and nothing
-written to the send ledger, and its `message` names the recorded member and, when Slack named one, the
-signed-in one. An account that records only its
-workspace takes the first member Slack names in that workspace and keeps it. A credential Slack refuses there is
-`auth_expired`, and a rate-limited check is `ratelimited` (exit 5). A dry run makes no such call.
+Before a confirmed `send`, `edit`, `delete` or `react` writes anything, it asks
+Slack who the chosen credential signs in as (`auth.test`) and holds that to the
+Slack workspace and member the profile's account records. A credential that
+signs in to another workspace is `wrong_workspace`, whatever member it names,
+since a Slack member id names someone only inside one workspace; Blowhorn writes
+to no workspace but the account's.
 
-`slack edit` (`chat.update`) and `slack delete` (`chat.delete`) change only a message the same profile sent with
-`slack send`: your account's send ledger must hold that `ts` for that profile, or the result is
-`not_sent_by_profile` before any Slack call; `edit` takes its new text as `send` does. A successful delete
-marks the ledger entry `deleted`: a repeat delete answers locally as already deleted (`changed: false`)
-and an edit of a deleted entry is refused locally as `already_deleted`, both without a Slack call; if the
-ledger write fails after Slack confirmed the delete, the delete still reports done with a warning that the
-ledger still reads `sent`. `slack react` adds an
-emoji reaction to any message (`reactions.add`, or `reactions.remove` with `--remove`), and a reaction already
-there is success with `changed: false`. All three take a message link, or a bare `ts` with `--channel` and
-`--workspace`, are dry runs unless `--confirm`, take several profiles (`--profile a,b` or a repeated `--profile`,
-waiting between confirmed profiles as `send` does), and share `send`'s exit codes. See
-[Slack](/docs/reference/platforms/slack/).
+Another member is `wrong_account`; an answer that names nobody, or that cannot
+be read, is `account_not_confirmed`; a profile with no single Slack account to
+hold it to is `no_recorded_account`. Each exits 1 with nothing sent and nothing
+written to the send ledger, and its `message` names the recorded member and,
+when Slack named one, the signed-in one. An account that records only its
+workspace takes the first member Slack names in that workspace and keeps it. A
+credential Slack refuses there is `auth_expired`, and a rate-limited check is
+`ratelimited` (exit 5).
+
+A dry run makes no such call.
+
+`slack edit` (`chat.update`) and `slack delete` (`chat.delete`) change only a
+message the same profile sent with `slack send`: your account's send ledger must
+hold that `ts` for that profile, or the result is `not_sent_by_profile` before
+any Slack call; `edit` takes its new text as `send` does. A successful delete
+marks the ledger entry `deleted`: a repeat delete answers locally as already
+deleted (`changed: false`) and an edit of a deleted entry is refused locally as
+`already_deleted`, both without a Slack call.
+
+If the ledger write fails after Slack confirmed the delete, the delete still
+reports done with a warning that the ledger still reads `sent`. `slack react`
+adds an emoji reaction to any message (`reactions.add`, or `reactions.remove`
+with `--remove`), and a reaction already there is success with `changed: false`.
+All three take a message link, or a bare `ts` with `--channel` and
+`--workspace`, are dry runs unless `--confirm`, take several profiles
+(`--profile a,b` or a repeated `--profile`, waiting between confirmed profiles
+as `send` does), and share `send`'s exit codes. See [Slack](/docs/reference/platforms/slack/).
 
 `blowhorn-axi` is the agent interface to those writes, installed next to `blowhorn` by `tools/install.sh` ([its
 reference](/docs/reference/cli/blowhorn-axi/)). The installed launcher runs the engine binary (`blowhorn axi`);
@@ -456,16 +480,19 @@ are colorized; `--json` always returns the unchanged machine-readable result,
 and setting `NO_COLOR` disables terminal color.
 
 `blowhorn desktop start` records the spawned pid (and its log path) under
-`data/logs/machine/desktop/.desktop-start` (or `data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout and refuses a second start while
-that pid is still alive, reporting the existing pid and log path and exiting
-non-zero. `--log-dir` moves the log file and never that record, so a second
-start with a different `--log-dir` is refused the same way. `--wait` records
-this process instead and clears the record when the app exits. A claim whose
-pid is dead is ignored and rewritten. If the pid is alive but no longer the
-desktop app (a reused pid after an unclean kill), the refusal names the file to
-delete: remove that file and start again. `--wait` creates only the folder holding that
-record, never the log folder, so a log folder it cannot create does not stop it. If the record
-cannot be written after a detached start, the app and everything it started are stopped and the
+`data/logs/machine/desktop/.desktop-start` (or
+`data/logs/accounts/<id>/desktop/.desktop-start` when signed in) in the checkout
+and refuses a second start while that pid is still alive, reporting the existing
+pid and log path and exiting non-zero. `--log-dir` moves the log file and never
+that record, so a second start with a different `--log-dir` is refused the same
+way. `--wait` records this process instead and clears the record when the app
+exits. A claim whose pid is dead is ignored and rewritten.
+
+If the pid is alive but no longer the desktop app (a reused pid after an unclean
+kill), the refusal names the file to delete: remove that file and start again.
+`--wait` creates only the folder holding that record, never the log folder, so a
+log folder it cannot create does not stop it. If the record cannot be written
+after a detached start, the app and everything it started are stopped and the
 command fails (macOS and Linux; on Windows only the failure is reported).
 
 Command → supported platforms (central mapping):

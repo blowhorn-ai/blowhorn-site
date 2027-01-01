@@ -60,7 +60,8 @@ quote it in a bug report with `--json` for the same answer scripts can read.
   runs. The `run history` line carries the reason:
   - *could not be read*: the hold lifts when your account answers again.
   - *is missing* runs, or runs are *filed under another organization*: the hold lifts
-    when the history lists them again, or once they are more than 72 hours old.
+    when the history lists them again, or once they are more than 72 hours old; the
+    hold says that time ("it can run after").
   - *too long to read back*: make activities repeat less often, or turn some off.
   - *this computer's own run record could not be read*: check that you can open the
     `runs` folder, whose path `blowhorn schedule status --json` gives as `runs_dir`. If

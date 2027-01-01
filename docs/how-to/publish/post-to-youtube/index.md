@@ -294,12 +294,14 @@ run summary reads `held (needs a run you start)` for each one. Without
 the consent, a scheduled run is refused like any other real run.
 
 Each profile may send 10 comments, 10 replies and 20 likes a day, and
-may publish 2 Posts-tab posts and make 5 subscribes. Those ceilings are
-Blowhorn's own. YouTube publishes no daily count for any of them (read
-2026-11-24; the pages are on the [YouTube
+may publish 2 Posts-tab posts. Those ceilings are Blowhorn's own.
+YouTube publishes no daily count for any of them (read 2026-11-24; the
+pages are on the [YouTube
 reference](/docs/reference/platforms/youtube/#per-profile-daily-ceilings)).
 They are not the Risk Profile ceilings Posture uses, and they are not
-the Data API project quota.
+the Data API project quota. Subscribes are different: YouTube publishes 75
+a day, and the Posture limit of 20 under Weapons free holds below it (see
+[Subscribe to YouTube channels](/docs/how-to/publish/subscribe-to-youtube-channels/)).
 
 A dry run counts its planned rows against those ceilings for the rest of
 the same run, so it holds what the real run would; it does not stamp the

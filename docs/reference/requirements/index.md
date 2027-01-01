@@ -144,7 +144,7 @@ What each public command needs:
 | Command | Google Chrome | Extension | macOS facilities | Store | Network | Platform API | Engine | Windows preview | MCP | Schedulable | `--json` |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `accept` | >=142, branded | >=3.0.30 | yes | yes | yes | - | rust | no | write | yes | yes |
-| `analytics` | >=142, branded | >=3.0.30 | yes | yes | yes | yes | rust | no | write | yes | yes |
+| `analytics` | >=142, branded | >=3.0.30 | yes | yes | yes | yes | rust | yes | write | yes | yes |
 | `analytics activities` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `analytics activity` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |
 | `analytics history` | - | - | - | yes | yes | - | rust | yes | ro | - | yes |

@@ -457,7 +457,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn schedule tick
 
-Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under &lt;log-dir&gt;/scheduler/. While `blowhorn schedule pause` is in effect the pass claims nothing unless `--ignore-pause` is passed. When `BLOWHORN_ENTITLEMENT`=required, a due activity whose organization's plan does not include scheduling, or whose plan was not read in the last 72 hours, is held for its plan: never claimed, still due, listed in plan_holds with `--json`, nothing deleted or sent; dry-run schedules are never held. A real pass also records its heartbeat in &lt;log-dir&gt;/scheduler/last-tick.json and appends one tick record to the run ledger, &lt;log-dir&gt;/runs/&lt;YYYY-MM&gt;.jsonl. Browser visibility comes from each job: its own headless=/headed= params, then the environment, then Settings.
+Run one scheduler polling pass against due scheduled actions, executing each through the same command routing the CLI uses and writing a per-job log under &lt;log-dir&gt;/scheduler/. While `blowhorn schedule pause` is in effect the pass claims nothing unless `--ignore-pause` is passed. When `BLOWHORN_ENTITLEMENT`=required, a due activity whose organization's plan does not include scheduling, or whose plan was not read in the last 72 hours, is held for its plan: never claimed, still due, listed in plan_holds with `--json`, nothing deleted or sent; dry-run schedules are never held.
+
+A real pass also records its heartbeat in &lt;log-dir&gt;/scheduler/last-tick.json and appends one tick record to the run ledger, &lt;log-dir&gt;/runs/&lt;YYYY-MM&gt;.jsonl. Browser visibility comes from each job: its own headless=/headed= params, then the environment, then Settings.
 
 ```text
 blowhorn schedule tick [OPTIONS]

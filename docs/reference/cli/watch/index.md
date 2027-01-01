@@ -8,7 +8,7 @@
 
 <a id="blowhorn-watch"></a>
 
-Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. Read-only: nothing is ever posted. Schedule it with `blowhorn schedule save` to keep watching a topic, and read and mark what it found with `blowhorn findings`. Reddit is read only while the reddit_reading setting is on, and only when your account holds the Read Reddit permission.
+Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. Read-only: nothing is ever posted. Schedule it with `blowhorn schedule save` to keep watching a topic, and read and mark what it found with `blowhorn findings`. Reddit is read only while the reddit_reading setting is on, only when your account holds the Read Reddit permission, and never as a profile whose Reddit account is marked not in use on this computer.
 
 ```text
 blowhorn watch [OPTIONS]

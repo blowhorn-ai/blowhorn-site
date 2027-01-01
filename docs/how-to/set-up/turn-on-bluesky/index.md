@@ -66,7 +66,10 @@ To remove it, open bsky.app, then **Settings**, **Privacy and security**,
 
 ## If it does not work
 
-You can paste an app password instead. Make one in bsky.app under **Settings**,
+You can paste an app password instead; you need no bsky.app sign-in in
+Chrome for this. On the profile's **Browser** tab, choose **Add app password**
+on the Bluesky row, type the account's handle if Blowhorn does not already
+know it, and paste the password. Make one in bsky.app under **Settings**,
 **Privacy and security**, **App passwords**, with direct message access
 turned on, then follow the Bluesky steps in
 [Sign a profile in to each platform](/docs/how-to/set-up/platform-accounts/#bluesky).

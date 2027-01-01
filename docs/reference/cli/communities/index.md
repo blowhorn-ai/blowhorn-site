@@ -8,7 +8,7 @@
 
 <a id="blowhorn-communities"></a>
 
-List the subreddits a profile's Reddit account has joined, as kept on this computer. Without `--refresh` it reads only the kept list and opens no browser; with `--refresh` it reads the list from Reddit in the profile's own Chrome and keeps it. Read-only: nothing is ever posted or joined. Needs the Read Reddit permission, and `--refresh` also needs the reddit_reading setting on.
+List the subreddits a profile's Reddit account has joined, as kept on this computer. Without `--refresh` it reads only the kept list and opens no browser; with `--refresh` it reads the list from Reddit in the profile's own Chrome and keeps it. Read-only: nothing is ever posted or joined. Needs the Read Reddit permission, and `--refresh` also needs the reddit_reading setting on and the profile's Reddit account not marked not in use on this computer.
 
 ```text
 blowhorn communities [OPTIONS]

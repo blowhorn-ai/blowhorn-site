@@ -30,6 +30,11 @@ reference you can quote when you write in. See [Reviewed support
 packages](/docs/reference/support-packages/) for the whole flow and what the package
 holds.
 
+When a run stops or gets stuck in Google Chrome, the side panel's **Report a
+problem** sends the team the failed step, the kind of page and the versions,
+with no names or message text, after you read it. See [Report a problem from
+Chrome](/docs/how-to/manage/report-a-problem-from-chrome/).
+
 For a security problem, do not use the form or a case: report it through
 the private vulnerability report form linked from the repository security
 policy, or email [security@blowhorn.ai](mailto:security@blowhorn.ai) if
@@ -41,6 +46,7 @@ early access covers.
 ## Related
 
 - [Reviewed support packages](/docs/reference/support-packages/) - collect, review and send a private support package.
+- [Report a problem from Chrome](/docs/how-to/manage/report-a-problem-from-chrome/) - report a failed or stuck run from the side panel.
 - [Run Blowhorn Tells](/docs/how-to/troubleshoot/run-tells/) - the same check from a terminal, via npm or Homebrew.
 - [Troubleshooting](/docs/how-to/troubleshoot/troubleshooting/) - the troubleshooting index.
 - [Messages and exit codes](/docs/reference/messages/) - every refusal sentence, including store outages.

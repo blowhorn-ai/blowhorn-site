@@ -2,20 +2,20 @@
 
 > One table, every platform. What Blowhorn can do, and how each platform's own rules grade it. Read the notes before you charge.
 
-| Platform | Publish a post | Comment or reply | Amplify a post (repost, quote, like, upvote or react) | Accept invitations | Send connection requests | Invite connections to follow a Page | Follow accounts |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| LinkedIn | Use care: No bait, no recycled posts. [1] [2] | Risky: LinkedIn bans automated comments. [3] | Risky: Repost plus like from many profiles looks like a pod. [3] [4] | Safe: Flagged invitations are always skipped. [5] | Use care: Invitation limits; restrictions last about a week. [6] | Use care: Invitation limits; restrictions last about a week. [6] | Not supported |
-| X | Use care: Never the same text from two accounts. [7] | Safe: Replies are what the ranking rewards most. [8] | Risky: Several owned accounts reposting one post is named in X's rules. [9] | Not supported | Not supported | Not supported | Use care: Capped at 400 a day, 15 per 15 minutes. [10] |
-| Reddit | Use care: Mostly not promotion; subreddit rules first. [11] | Use care: Never the same comment twice. [11] | Risky: Upvotes from several accounts are vote manipulation. [12] | Not supported | Not supported | Not supported | Not supported |
-| Hacker News | Use care: 2 link submissions a day at most, never edited. [10] [13] | Use care: Your own words only. [13] | Not supported | Not supported | Not supported | Not supported | Not supported |
-| Slack | Use care: Each workspace sets its own rules. Hypothesis: one message per channel. | Use care: Each workspace sets its own rules. Hypothesis: one message per channel. | Not supported | Not supported | Not supported | Not supported | Not supported |
-| Bluesky | Safe: Spam and repetition are the limits. [14] | Safe | Use care: No manipulated social signals. [14] | Not supported | Not supported | Not supported | Use care: Keep it human-sized. [14] |
-| GitHub | Not supported | Not supported | Risky: All five reactions from many profiles; GitHub bans inauthentic interactions. [15] | Not supported | Not supported | Not supported | Risky: GitHub names automated following as rank abuse. [15] |
-| YouTube | Use care: Your own video, private unless you choose, but YouTube bans automated access. Capped at 3 uploads a day. [10] | Use care: No high-volume or repetitive comments; only in a run you start. [16] | Risky: Likes from many profiles artificially increase a metric. [17] | Not supported | Not supported | Not supported | Not supported |
-| Instagram | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported |
-| TikTok | Coming soon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
-| Facebook | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported |
-| Threads, Mastodon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Platform | Publish a post | Comment or reply | Amplify a post (repost, quote, like, upvote or react) | Accept invitations | Send connection requests | Invite connections to follow a Page | Follow accounts | Subscribe to a channel |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LinkedIn | Use care: No bait, no recycled posts. [1] [2] | Risky: LinkedIn bans automated comments. [3] | Risky: Repost plus like from many profiles looks like a pod. [3] [4] | Safe: Flagged invitations are always skipped. [5] | Use care: Invitation limits; restrictions last about a week. [6] | Use care: Invitation limits; restrictions last about a week. [6] | Not supported | Not supported |
+| X | Use care: Never the same text from two accounts. [7] | Safe: Replies are what the ranking rewards most. [8] | Risky: Several owned accounts reposting one post is named in X's rules. [9] | Not supported | Not supported | Not supported | Use care: Capped at 400 a day, 15 per 15 minutes. [10] | Not supported |
+| Reddit | Use care: Mostly not promotion; subreddit rules first. [11] | Use care: Never the same comment twice. [11] | Risky: Upvotes from several accounts are vote manipulation. [12] | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Hacker News | Use care: 2 link submissions a day at most, never edited. [10] [13] | Use care: Your own words only. [13] | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Slack | Use care: Each workspace sets its own rules. Hypothesis: one message per channel. | Use care: Each workspace sets its own rules. Hypothesis: one message per channel. | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Bluesky | Safe: Spam and repetition are the limits. [14] | Safe | Use care: No manipulated social signals. [14] | Not supported | Not supported | Not supported | Use care: Keep it human-sized. [14] | Not supported |
+| GitHub | Not supported | Not supported | Risky: All five reactions from many profiles; GitHub bans inauthentic interactions. [15] | Not supported | Not supported | Not supported | Risky: GitHub names automated following as rank abuse. [15] | Not supported |
+| YouTube | Use care: Your own video, private unless you choose, but YouTube bans automated access. Capped at 3 uploads a day. [10] | Use care: No high-volume or repetitive comments; only in a run you start. [16] | Risky: Likes from many profiles artificially increase a metric. [17] | Not supported | Not supported | Not supported | Not supported | Risky: Many subscribes in a day, or subscribes offered in exchange for subscribes, look like fake engagement. [17] |
+| Instagram | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Coming soon | Not supported |
+| TikTok | Coming soon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Facebook | Coming soon | Coming soon | Coming soon | Not supported | Not supported | Not supported | Not supported | Not supported |
+| Threads, Mastodon | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported | Not supported |
 
 - safe: The platform allows the action when a real person means it. It never means guaranteed: automation can still be blocked, and sessions can still break.
 - care: Allowed with limits, or with wording rules the platform spells out. Read the note.

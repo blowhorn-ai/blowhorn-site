@@ -35,6 +35,14 @@ blowhorn config set defaults.reddit_reading true
 
 To turn it off again, set it to `false`.
 
+Reddit reading covers every profile. To keep one profile off Reddit on this
+computer, mark its Reddit account not in use on **Confirm troops** (see
+[Map Chrome profiles](/docs/how-to/set-up/map-chrome-profiles/)). A search as that
+profile then reads nothing from Reddit and says Reddit is marked not in use, as
+a post does: `--platform reddit` is refused, and `--platform all` searches the
+other platforms and holds Reddit. A dry run says the same. A watch and a
+refresh of the profile's joined subreddits are held the same way.
+
 ## Search
 
 ```bash

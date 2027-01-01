@@ -32,7 +32,7 @@ per organization, or per activity.
 Your account is what the parts share: the content activities, the schedule, the profiles and their credentials, the ledgers, and the run history, kept in sync for every computer you sign in on. Your computer holds the app, the engine, and your browser sessions; your account keeps everything the computers share.
 
 A file you upload with `blowhorn media upload` goes to your own Google Drive
-through your Blowhorn account, which keeps the file in your Drive and a record of it. Your activity names the upload, and the run downloads it just before it posts. Blowhorn checks the upload when you save the activity and again a day and a quarter hour before it posts, and keeps it alive until then.
+through your Blowhorn account, which keeps the file in your Drive and a record of it. Your activity names the upload, and the run downloads it just before it posts. A media link works the same way: Blowhorn fetches the link when you save the activity and keeps its own copy of the file in your Google Drive, in a folder per activity, so posting never depends on the link still working. Your original file or link is never changed. Blowhorn checks the upload when you save the activity and again a day and a quarter hour before it posts, and keeps it alive until then.
 
 Every action leaves from the computer that runs it, over that computer's
 own internet connection: a teammate's computer posts from their

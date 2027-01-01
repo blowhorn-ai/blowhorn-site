@@ -43,9 +43,7 @@ The screens beside the rail always stay opaque, so their text never depends
 on your wallpaper. Each theme and material stops **tint strength** and
 **see-through** where the rail's text would get hard to read over a busy or
 very light or dark desktop, so the end of a slider can move when you change
-the theme. Links on a glass rail, such as **open the log folder**, take a
-deeper or paler shade of teal than elsewhere, with a dotted underline, so they
-stay as readable as the rest of the rail.
+the theme.
 
 The desktop showing through the rail is a macOS feature; on Windows the glass
 stays opaque. When a Mac's own **Reduce transparency** is on (System Settings >

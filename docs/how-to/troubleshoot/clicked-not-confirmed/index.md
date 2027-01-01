@@ -19,6 +19,11 @@ toward the profile's daily and hourly caps, since it may have gone out. In the d
 activity's result reads `clicked, outcome not read` with `clicked` and the time
 of the click, never `sent`.
 
+On Reddit, Post sometimes lands on the subreddit instead of the new post's
+page. Blowhorn then looks for the post among the subreddit's posts and records
+its link only when exactly one post there has the same title, was made after
+the click, and shows that title on its own page. Anything less is held as above.
+
 1. Open the profile on the platform and check whether the post is there.
 2. If it is there, record it on the activity so it stays done.
 3. If it is not there, and you want a run to try the activity again, clear `Date

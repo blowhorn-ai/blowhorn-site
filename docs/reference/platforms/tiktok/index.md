@@ -21,7 +21,7 @@ The limits Blowhorn knows for TikTok.
 
 | Limit | Value |
 |---|---|
-| Post | 4000 |
+| Post | 2200 |
 | Video | 2147483648 bytes |
 | Video length | 600.0 s |
 | Video shortest | 3.0 s |

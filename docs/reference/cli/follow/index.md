@@ -10,6 +10,8 @@
 
 Follow accounts on X, Bluesky, or GitHub. `--limit` 0 is target-only mode: the `--target` handle itself is followed and nothing else. With a positive `--limit`, `--target` is only the seed - the run follows up to `--limit` accounts drawn from that account's follower graph, and never follows the target. GitHub runs over the REST API with no browser, so its `--dry-run` performs the real follower walk and names exactly who would be followed.
 
+Instagram, which has no API follow, runs through the extension on named accounts only: a positive `--limit` is refused by name, an account already Following or Requested is never pressed, and follows and unfollows share one outreach count.
+
 ```text
 blowhorn follow [OPTIONS]
 ```
@@ -19,7 +21,7 @@ blowhorn follow [OPTIONS]
 | `--ignore-risk` | boolean | `false` | Run this once even if your Risk Profile would hold it (a daily cap, quiet hours, outreach turned off, a pause after a sign-in challenge or a run history that cannot be checked). Only this run; your Risk Profile stays as it is. A limit the platform itself publishes still applies |
 | `--target` | string |  | Target account handle (comma-delimited when `--limit` 0) |
 | `--limit` | integer | `20` | Max follows; 0 means target-only mode |
-| `--platform` | string |  | Platform scope for `blowhorn follow`. One of: bluesky, github, x, all (`all` means every platform listed here) |
+| `--platform` | string |  | Platform scope for `blowhorn follow`. One of: bluesky, github, instagram, x, all (`all` means every platform listed here except instagram, which takes named accounts only) |
 | `--pace` | string |  | Pace of the random delays between `blowhorn follow` actions (page loads, typing, clicks, API calls): a preset name (fast/normal/slow) or a numeric multiplier (e.g. 0.5, 2.0). Resolved as CLI flag, then `BLOWHORN_PACE`, then defaults.pace in .blowhorn.yaml (normal when none is set); an unrecognized value is rejected before anything runs |
 | `--risk-profile` | string |  | Risk Profile this run uses: cautious, standard or brisk. For this one run it beats the schedule's value, the profile's choice and configuration. A value after the command word wins over one before it; an unrecognized value is rejected before anything runs |
 

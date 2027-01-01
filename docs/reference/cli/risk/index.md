@@ -42,7 +42,9 @@ Output: json with `--json`, text otherwise.
 
 ## blowhorn risk set
 
-Choose a Risk Profile: cautious, standard (the built-in default) or brisk. With no `--profile` and no `--platform` it is written to .blowhorn.yaml (defaults.risk_profile). With `--platform` alone it is the choice for every profile on that platform, saved for your whole organization so every computer reads it; when it cannot be saved there (your account does not keep it yet, you are not an organization admin, or the store cannot be reached) it is kept on this computer in .blowhorn.yaml (defaults.risk_profile_by_platform) and the command says so. With `--profile` it is stored on that profile in the store (Risk Profile, or Risk Profile By Platform with `--platform`). When a platform's choice and a profile's own choice differ, the more careful one applies. default clears the choice at that scope (for a platform, on this computer too). `--dry-run` says what would change and writes nothing.
+Choose a Risk Profile: cautious, standard (the built-in default) or brisk. With no `--profile` and no `--platform` it is written to .blowhorn.yaml (defaults.risk_profile). With `--platform` alone it is the choice for every profile on that platform, saved for your whole organization so every computer reads it; when it cannot be saved there (your account does not keep it yet, you are not an organization admin, or the store cannot be reached) it is kept on this computer in .blowhorn.yaml (defaults.risk_profile_by_platform) and the command says so.
+
+With `--profile` it is stored on that profile in the store (Risk Profile, or Risk Profile By Platform with `--platform`). When a platform's choice and a profile's own choice differ, the more careful one applies. default clears the choice at that scope (for a platform, on this computer too). `--dry-run` says what would change and writes nothing.
 
 ```text
 blowhorn risk set [OPTIONS] preset

@@ -34,8 +34,17 @@ until settled. Neither a retry nor a drop is a run's to decide.
 
 A lost write-back is recorded the same way. A post whose account
 write-back fails is not spooled anywhere: the activity stays pending in
-form but carries the unread stamp, LinkedIn amplify re-checks before
-acting, and any other platform risks a duplicate on re-run.
+form but carries the unread stamp, and LinkedIn amplify re-checks before
+acting.
+
+Every send through a platform's official API is recorded before it goes out. Slack, Bluesky,
+YouTube and GitHub posts and reactions, Bluesky comments and Bluesky follows each write a
+pending entry in your Blowhorn account first, keyed by the content item or target, the profile
+and the platform. The entry becomes sent with the platform's link when the platform takes the
+send, and is removed when the platform refuses it. A run that finds a pending entry already
+there - another computer is sending the same item, or an earlier run sent it and lost the
+record - sends nothing and says *sent, outcome not read*. This holds on every computer and in
+your account alike.
 
 Within a run, Blowhorn doesn't retry a failed post; it moves on to the next item. If a post goes out but Blowhorn can't record it, it stops that profile's queue rather than risk posting twice. Scheduled jobs only re-run a failure if you turn on retries, and they're off by default.
 
