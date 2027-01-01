@@ -124,7 +124,7 @@ def build(desktop: Path, out: Path, logs: Path, temp: Path, env: dict) -> list[s
     base.pop(NEVER_HEALTHY_ENV, None)
     node = shutil.which("node") or "node"
     pnpm = shutil.which("pnpm") or "pnpm"
-    step([node, str(PACKAGE_PART), "build"], "the engine and the app", desktop, logs / "build.log", 40, base)
+    step([node, str(PACKAGE_PART), "build"], "the engine and the app", desktop, logs / "build.log", 40, dict(base, BUILD_VERSION=versions[0]))
     pfx = temp / "update-lab-signer" / "lab.pfx"
     password = secrets.token_urlsafe(24)
     try:
@@ -135,6 +135,10 @@ def build(desktop: Path, out: Path, logs: Path, temp: Path, env: dict) -> list[s
         for index, version in enumerate(versions):
             never_healthy = index == 2
             env_for = dict(base, BUILD_VERSION=version)
+            # Each installer carries an engine built as its own version, as a release does (BUILD_VERSION reaches the
+            # engine's build script); one engine for all three would report A's version after the update to B.
+            if index > 0:
+                step([node, str(PACKAGE_PART), "build"], f"the {version} engine and app", desktop, logs / f"build-{version}.log", 40, env_for)
             if never_healthy:
                 env_for[NEVER_HEALTHY_ENV] = "1"
                 healthy = app_digest(desktop / "out")
