@@ -99,7 +99,9 @@ credentials stay, and a run of every profile skips it. A profile you had
 already excluded stays excluded. Marking it in use again removes that skip
 only when this screen added it. An account you mark not in use is recorded
 in `.blowhorn.chrome-not-in-use.json` beside your config, and a run on this
-computer skips that account. Marking that account in use later clears the
+computer skips that account. So does the session check, the app's timed one
+included: it opens no page and makes no call for that account, and its last
+result stays as it was. Marking that account in use later clears the
 skip for the Blowhorn profile, including a refusal recorded on another
 Chrome profile. The credential stays.
 The next time you open Confirm troops, those activities start unchecked.

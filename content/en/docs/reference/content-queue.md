@@ -73,6 +73,9 @@ An activity that names media assets posts those files, not its links.
   of the run, is checked against the size, type and checksum recorded at
   upload, and is attached exactly as a linked file is. The folder is removed
   when the run ends.
+- **Retention.** An asset that an unposted activity names does not expire
+  before the post, so it has no expiry time. An asset no activity names is
+  kept for the window `blowhorn media quota` prints, then reads as expired.
 - **Platforms.** One file per post on X, LinkedIn, Bluesky, Instagram,
   TikTok and YouTube; an image lands where the platform takes an image and a
   video where it takes a video. Reddit, Hacker News, Slack, GitHub and

@@ -111,13 +111,16 @@ needs something your earlier setup did not do.
   sign-in page of the first account setup found, or LinkedIn's when it
   found none, never a blank tab. Blowhorn posts from this profile, using
   the accounts you sign in to there. Your main profile is left
-  untouched. Sign in there once to LinkedIn, X and the rest.
+  untouched. Before you create it, the screen draws your window beside an
+  empty, dashed one where Blowhorn's will open. Sign in there once to
+  LinkedIn, X and the rest.
 
   Until an account is signed in on Blowhorn's profile, a message above the
   list says: in Blowhorn's Google Chrome window, sign in to the accounts
-  Blowhorn posts from. Under it, "Report for duty in the new window." sits
-  above a checklist of the platforms Blowhorn posts to, each marked as it is
-  read signed in on that profile. The list stays under it. **Open the window again**
+  Blowhorn posts from, and Major says "Report for duty in the new window."
+  Under the message is a checklist: **Blowhorn profile created** (Done), then a
+  row for each platform Blowhorn posts to, each **Waiting** with a spinner
+  until it is read signed in on that profile, then **Signed in**. **Open the window again**
   reopens the last sign-in page Blowhorn opened, or the window itself. If
   that window does not open, Blowhorn says why beside the button. The app
   looks again about every 15 seconds, and when you come back to its window,

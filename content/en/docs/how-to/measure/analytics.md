@@ -73,9 +73,19 @@ accounts engaged are counts of distinct accounts in one period, so Performance
 never adds them across days. A figure Instagram does not answer, such as a post
 too new for insights, is left empty, never recorded as zero.
 
-GitHub is read through its REST API with the profile's own `GH_TOKEN`, the one
-`follow` and `star` use, in one request that needs no extra scope and no
-browser. A profile with no app connection is read with its
+GitHub is read through its REST and GraphQL APIs with the profile's own `GH_TOKEN`,
+the one `follow` and `star` use, with no extra scope and no browser. Each run
+records the profile's followers, following, public repositories and sponsors,
+and the day's commit, pull request, review and issue contributions. It also
+records contributions per day from the profile's contribution calendar. The
+first run backfills every year GitHub lists, as far back as your plan's history
+window allows; later runs read again from a week before the newest day already
+kept. The per-kind figures (commits, pull requests, reviews, issues) are the
+day of the run, so a day that no run read has none. Private contributions count
+only as GitHub shows them for the token, so a profile that hides them on its own
+page does not count them either. A request GitHub refuses, such as a token
+missing the `read:user` scope, fails only the profile's contributions row, with
+GitHub's own reason, while its followers are still recorded. A profile with no app connection is read with its
 `GH_PERSONAL_ACCESS_TOKEN` instead, and the summary's **Read with** column says
 which token read each profile
 ([the token's setup](/docs/how-to/set-up/platform-accounts/#keep-a-personal-access-token-for-organizations-that-refuse-the-app)).

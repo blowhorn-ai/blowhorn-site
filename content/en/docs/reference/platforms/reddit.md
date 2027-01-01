@@ -73,8 +73,10 @@ needs `defaults.reddit_reading` on. It is never run on a timer, so the list
 changes only when you ask. A list read as a different Reddit account than the
 profile's is never shown, and a failed or held refresh leaves the kept list as
 it was. A home page that names no joined subreddits keeps nothing either, so an
-empty section never replaces a list you have. The list says when it was read,
-and that it may not name every joined subreddit: whether that section names
+empty section never replaces a list you have. The list says when it was read
+and as which Reddit account (`read_as` with `--json`: when Reddit's page names
+the account by its user id alone, the username is the one your profile records
+for that id), and that it may not name every joined subreddit: whether that section names
 all of a long list is not yet confirmed (`complete` is `false` with `--json`).
 
 ## Related

@@ -87,7 +87,9 @@ When a site asks for a sign-in, a two-step code or an are-you-human check,
 Blowhorn waits. The Blowhorn button shows **!**, the Blowhorn tab group turns
 yellow and reads **Blowhorn needs you**, and the status line says what is needed.
 A tab Blowhorn opened in a [split beside yours](/docs/how-to/settings/where-blowhorn-works/#tell-which-pane-is-blowhorns)
-has no group to turn yellow; it is already visible beside your tab.
+has no group to turn yellow; it is already visible beside your tab, and the panel
+says which side it is on, such as **Blowhorn's tab is on the right of the split.
+Yours is on the left.**
 
 1. Click **Take over**, the right-hand button in the bar. Chrome brings the
    Blowhorn tab and its window to the front. Blowhorn does nothing while you
