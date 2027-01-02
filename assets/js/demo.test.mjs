@@ -25,7 +25,7 @@ function makeClassList(initial = []) {
   };
 }
 
-function createFakeDom({ reduceMotion = false } = {}) {
+function createFakeDom({ reduceMotion = false, extraSample = false } = {}) {
   const nodesById = new Map();
   const rootTabs = [];
   const sampleButtons = [];
@@ -229,6 +229,11 @@ function createFakeDom({ reduceMotion = false } = {}) {
   const s2 = makeNode("button", { type: "button", "data-demo-add": "", "data-demo-platform": "X", "data-demo-text": "Second post text" });
   s2.textContent = "Add to queue";
   sampleButtons.push(s1, s2);
+  if (extraSample) {
+    const s3 = makeNode("button", { type: "button", "data-demo-add": "", "data-demo-platform": "Bluesky", "data-demo-text": "Third post text" });
+    s3.textContent = "Add to queue";
+    sampleButtons.push(s3);
+  }
 
   // Custom form
   formEl = makeNode("form", { "data-demo-form": "" });
@@ -683,4 +688,90 @@ test("the launch button keeps focus during and after a run", () => {
   env.advanceBy(1100);
   assert.equal(env.runBtn.getAttribute("aria-disabled"), null);
   assert.equal(env.activeElement(), env.runBtn);
+});
+
+test("adding a focused sample post moves focus to the next enabled sample button", () => {
+  const env = createFakeDom({ extraSample: true });
+  env.sampleButtons[0].focus();
+  env.sampleButtons[0]._dispatch("click");
+
+  assert.equal(env.sampleButtons[0].disabled, true);
+  assert.equal(env.activeElement(), env.sampleButtons[1]);
+});
+
+test("adding a focused sample post skips already-disabled sample buttons and wraps logically", () => {
+  const env = createFakeDom({ extraSample: true });
+  // Disable middle button first without holding focus
+  env.sampleButtons[1]._dispatch("click");
+  env.sampleButtons[0].focus();
+  env.sampleButtons[0]._dispatch("click");
+  assert.equal(env.activeElement(), env.sampleButtons[2]);
+
+  // Adding the last sample when an earlier sample is still enabled moves focus to that enabled sample
+  const env2 = createFakeDom({ extraSample: true });
+  env2.sampleButtons[1]._dispatch("click");
+  env2.sampleButtons[2].focus();
+  env2.sampleButtons[2]._dispatch("click");
+  assert.equal(env2.activeElement(), env2.sampleButtons[0]);
+});
+
+test("adding the final available sample post moves focus to an enabled fallback control", () => {
+  const env = createFakeDom();
+  env.sampleButtons[0]._dispatch("click");
+  env.sampleButtons[1].focus();
+  env.sampleButtons[1]._dispatch("click");
+
+  assert.equal(env.sampleButtons[1].disabled, true);
+  assert.equal(env.activeElement(), env.runBtn);
+
+  // If Run is unavailable or disabled, falls back to the custom post input
+  const env2 = createFakeDom();
+  env2.runBtn.disabled = true;
+  env2.sampleButtons[0]._dispatch("click");
+  env2.sampleButtons[1].focus();
+  env2.sampleButtons[1]._dispatch("click");
+  assert.equal(env2.activeElement(), env2.customTextEl);
+});
+
+test("adding a sample post without button focus does not steal focus", () => {
+  const env = createFakeDom();
+  env.customTextEl.focus();
+  env.sampleButtons[0]._dispatch("click");
+  assert.equal(env.activeElement(), env.customTextEl);
+
+  // New custom submission keeps focus on customTextEl
+  env.customTextEl.value = "Unique custom post";
+  env.customPlatformEl.value = "Bluesky";
+  env.formEl._dispatch("submit");
+  assert.equal(env.formStatusEl.hidden, true);
+  assert.equal(env.activeElement(), env.customTextEl);
+
+  // Actual duplicate submission against a queued sample keeps focus on customTextEl
+  env.sampleButtons[1]._dispatch("click");
+  env.customTextEl.value = "Second post text";
+  env.customPlatformEl.value = "X";
+  env.formEl._dispatch("submit");
+  assert.equal(env.formStatusEl.hidden, false);
+  assert.equal(env.activeElement(), env.customTextEl);
+});
+
+test("removing and re-adding a sample post keeps focus management and simulation consistent", () => {
+  const env = createFakeDom();
+  env.sampleButtons[0].focus();
+  env.sampleButtons[0]._dispatch("click");
+  assert.equal(env.activeElement(), env.sampleButtons[1]);
+
+  // Remove the queued sample
+  const removeBtn = env.boardEl.querySelectorAll("[data-demo-remove]")[0];
+  removeBtn.focus();
+  removeBtn._dispatch("click");
+  assert.equal(env.sampleButtons[0].disabled, false);
+  assert.equal(env.sampleButtons[0].textContent, "Add to queue");
+  assert.equal(env.activeElement(), env.customTextEl);
+
+  // Re-add the sample via keyboard
+  env.sampleButtons[0].focus();
+  env.sampleButtons[0]._dispatch("click");
+  assert.equal(env.sampleButtons[0].disabled, true);
+  assert.equal(env.activeElement(), env.sampleButtons[1]);
 });
