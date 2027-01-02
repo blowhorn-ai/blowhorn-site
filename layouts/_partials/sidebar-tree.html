@@ -2,8 +2,10 @@
   Five changes from upstream, nothing else:
   1. The search box is inlined below (offline search only: this site never
      configures another backend) with double quotes, no stray whitespace,
-     and a visually-hidden submit button, because a form needs one
-     (wcag/h32) and shipped markup uses double quotes throughout.
+     and a visually-hidden submit button out of the tab order
+     (tabindex="-1"), because a form needs one (wcag/h32) but a hidden
+     control must not be a Tab stop, and shipped markup uses double quotes
+     throughout.
   2. The section nav carries aria-label="Docs": the page already has the
      Primary and Legal navs, so an unnamed third nav fails unique-landmark.
   3. Collapsible sections: a section with children gets a chevron button
@@ -55,7 +57,7 @@
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
       <input type="search" name="q" class="td-search__input form-control" placeholder="{{ $searchLabel }}" aria-label="{{ $searchLabel }}" autocomplete="off" data-offline-search-index-json-src="{{ $offlineSearchLink }}" data-offline-search-base-href="/" data-offline-search-max-results="{{ $offlineSearchMaxResults }}">
-      <button type="submit" class="visually-hidden">{{ $searchLabel }}</button>
+      <button type="submit" class="visually-hidden" tabindex="-1">{{ $searchLabel }}</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
   </form>

@@ -4774,13 +4774,15 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    docs layout (assets/scss/_styles_project.scss). */
 /* Docs card link (separate from the bar CTA) and plain links in running
    text share one underline treatment (see "Links never underline" above):
-   docs prose, paragraphs in main outside any card, and sentence links in
-   cards on the home page (main.home-signal, issue #1580). Standalone card
-   links there (.ways-card foot lines, the .posture-links line) and whole
-   card links (classed, wrapping the card) keep no underline. */
+   docs prose, paragraphs in main outside any card, sentence links in
+   cards on the home page (main.home-signal, issue #1580), and list items
+   in prose (legal policies, Trust Center and Field Manual, issue #1581).
+   Standalone and whole-card links, card lists and navigation keep no
+   underline. */
 .tells-docs-card-link a,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a),
 main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a),
+.prose li a:not([class]):not(:where([class*="card"] *)):not(.major-says a),
 main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-links *)):not(.major-says a) {
   text-decoration: underline;
   text-decoration-thickness: var(--stroke-hairline);
@@ -4789,7 +4791,8 @@ main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-
 .tells-docs-card-link a:hover,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a):hover,
 main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover,
-main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-links *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
+main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-links *)):not(.major-says a):hover,
+.prose li a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-docs-card-link a {
   display: inline-flex;
