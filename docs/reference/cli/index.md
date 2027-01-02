@@ -157,6 +157,7 @@ and checked against it, so a page says what `--help` says.
 | [`blowhorn subscribe`](/docs/reference/cli/subscribe/) | Subscribe a YouTube channel for a profile, through the YouTube Data API with the consent the profile already holds (profile auth `--platform` youtube). |
 | [`blowhorn unfollow`](/docs/reference/cli/unfollow/) | Unfollow one Bluesky account (`--platform` bluesky `--target` &lt;handle&gt;) through the Bluesky API. |
 | [`blowhorn uninstall`](/docs/reference/cli/uninstall/) | Remove Blowhorn from this machine. |
+| [`blowhorn unsubscribe`](/docs/reference/cli/unsubscribe/) | Unsubscribe a profile's YouTube channel from channels it subscribes to, through the YouTube Data API with the consent the profile already holds (profile auth `--platform` youtube). |
 | [`blowhorn upgrade`](/docs/reference/cli/upgrade/) | Carry this computer's local data from an earlier home into this one. |
 | [`blowhorn usage`](/docs/reference/cli/usage/) | blowhorn usage: record. |
 | [`blowhorn watch`](/docs/reference/cli/watch/) | Search Bluesky, GitHub and Reddit for a query as one profile, and keep what each run finds on this computer, so the next run lists only what is new. |
