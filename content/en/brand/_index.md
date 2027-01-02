@@ -49,35 +49,51 @@ marks:
     note: When the name is already nearby
     file: blowhorn-icon.svg
     stage: light
+    w: 128
+    h: 128
   - name: Icon, on dark
     note: The mouthpiece turns teal
     file: blowhorn-icon-on-dark.svg
     stage: dark
+    w: 128
+    h: 128
   - name: One color, charcoal
     note: On teal, photos and busy grounds
     file: blowhorn-icon-mono-charcoal.svg
     stage: teal
+    w: 128
+    h: 128
   - name: One color, white
     note: On dark photos and busy grounds
     file: blowhorn-icon-mono-white.svg
     stage: charcoal
+    w: 128
+    h: 128
 wordmarks:
   - name: Wordmark
     note: Outlined art, never a font
     file: blowhorn-wordmark.svg
     stage: light
+    w: 426
+    h: 87
   - name: Wordmark, on dark
     note: White, for dark grounds
     file: blowhorn-wordmark-white.svg
     stage: dark
+    w: 426
+    h: 87
   - name: One-color lockup, charcoal
     note: For teal and busy light grounds
     file: blowhorn-lockup-horizontal-mono-charcoal.svg
     stage: teal
+    w: 583
+    h: 145
   - name: One-color lockup, white
     note: For busy dark grounds
     file: blowhorn-lockup-horizontal-mono-white.svg
     stage: charcoal
+    w: 583
+    h: 145
 apps:
   - name: App icon
     file: blowhorn-app-icon.svg
