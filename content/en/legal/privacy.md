@@ -2,12 +2,12 @@
 title: Privacy
 heading: What Blowhorn stores, and where
 description: What the Blowhorn website and the Blowhorn app store, where they store it, and what the app sends.
-lead: Last updated 28 December 2026. This page covers this website, the Blowhorn app and its Chrome extension, AI apps that connect to Blowhorn through the hosted MCP server, and Google Drive connections used for media attachments. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
+lead: Last updated 2 January 2027. This page covers this website, the Blowhorn app and its Chrome extension, AI apps that connect to Blowhorn through the hosted MCP server, and Google Drive connections used for media attachments. Your account is covered by the [account privacy policy](https://layer5.io/company/legal/privacy/) of Layer5, Inc., which makes Blowhorn.
 layout: legal
 weight: 10
 aliases:
   - /privacy.html
-lastmod: 2026-12-28
+lastmod: 2027-01-02
 sitemap:
   changefreq: yearly
   priority: 0.3
@@ -124,7 +124,7 @@ You can take out everything Blowhorn keeps for you at any time, with `blowhorn a
 
 A reading is removed only when one of these happens:
 
-1. It is older than two years.
+1. It is older than two years. Blowhorn removes readings a whole month at a time, so a reading is removed between 24 and 25 months after it was taken.
 2. You delete it: a profile's figures, or all analytics, at once.
 3. You close your account: everything, within 30 days of closure.
 4. A platform's terms require it, such as a withdrawn consent or a post deleted on the platform. For YouTube, a withdrawn consent deletes the stored figures within 7 days, as described under [YouTube data](#youtube-data).
