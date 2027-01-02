@@ -22,9 +22,9 @@ Paid plans aren't set yet. When they are, they'll show up right here, with how m
 
 ## What happens at a limit
 
-- **Today, no plan limits.** During early access there's no cap on voices or platforms, so there's no plan limit to hit.
+- **Today, no voice or platform limits.** During early access there's no cap on voices or platforms, so there's no plan limit to hit.
 - **Safety limits are for everyone.** The only stops today are safety limits, such as how much a platform allows in a day. They're the same on every plan and never for sale.
-- **Nothing gets deleted.** When paid plans arrive, going over a plan's voice count won't delete anything. Extra voices sit out until you make room.
+- **Nothing gets deleted.** When paid plans arrive, going over a plan's voice count won't delete anything. Extra voices sit out until you make room. A plan narrows only the analytics history you see. Free shows the last 30 days, and Solo and Team show two years. Nothing is deleted when a plan lapses.
 
 ## Frequently Asked Questions {#questions}
 ### Plans
@@ -33,7 +33,9 @@ Paid plans aren't set yet. When they are, they'll show up right here, with how m
 
 **How much will paid plans cost?** That isn't decided yet, so this page doesn't name a price. When plans are set, they'll be listed here with the voice count for each one.
 
-**What happens when I hit a limit?** During early access there are no plan limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything.
+**How much analytics history does each plan show?** History is kept from the day you connect a platform, for up to two years, on every plan. Free shows the last 30 days. Solo and Team show two years. Nothing is deleted when a plan lapses, and you can take your data out at any time. The privacy page lists what removes a reading.
+
+**What happens when I hit a limit?** During early access there are no voice or platform limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything, and analytics history is the one thing a plan narrows, never deleted.
 
 ### Voices
 

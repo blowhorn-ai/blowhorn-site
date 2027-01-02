@@ -106,6 +106,20 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - Which Chrome profile each Blowhorn profile uses on each computer: the computer's name, the Chrome profile's folder and display name, and the Google account signed in to that Chrome profile.
 - The handling of that data is governed by the [account privacy policy](https://layer5.io/company/legal/privacy/).
 
+### Analytics history {#analytics-history}
+
+Blowhorn keeps each analytics reading from the day you connect a platform, for up to two years, on every plan. Your plan decides how much of that history you see, not how much is kept. A plan that lapses or is downgraded deletes nothing: your history stays, and you see all of it again the day your account upgrades.
+
+You can take out everything Blowhorn keeps for you at any time, with `blowhorn analytics export`, as CSV or JSON.
+
+A reading is removed only when one of these happens:
+
+1. It is older than two years.
+2. You delete it: a profile's figures, or all analytics, at once.
+3. You close your account: everything, within 30 days of closure.
+4. A platform's terms require it, such as a withdrawn consent or a post deleted on the platform. For YouTube, a withdrawn consent deletes the stored figures within 7 days, as described under [YouTube data](#youtube-data).
+5. An Enterprise retention rule your organization sets: what the rule names, and never longer than two years.
+
 ### What the app sends
 
 - Posts, video uploads, comments, reactions and invitations to the platforms a profile is configured for, when an approved row is due or when you run a command. Nothing is published from a dry run.

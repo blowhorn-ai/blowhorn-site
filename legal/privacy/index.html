@@ -314,6 +314,16 @@
 <li>Which Chrome profile each Blowhorn profile uses on each computer: the computer's name, the Chrome profile's folder and display name, and the Google account signed in to that Chrome profile.</li>
 <li>The handling of that data is governed by the <a href="https://layer5.io/company/legal/privacy/">account privacy policy</a>.</li>
 </ul>
+<h3 id="analytics-history" class="h3">Analytics history</h3><p>Blowhorn keeps each analytics reading from the day you connect a platform, for up to two years, on every plan. Your plan decides how much of that history you see, not how much is kept. A plan that lapses or is downgraded deletes nothing: your history stays, and you see all of it again the day your account upgrades.</p>
+<p>You can take out everything Blowhorn keeps for you at any time, with <code>blowhorn analytics export</code>, as CSV or JSON.</p>
+<p>A reading is removed only when one of these happens:</p>
+<ol>
+<li>It is older than two years.</li>
+<li>You delete it: a profile's figures, or all analytics, at once.</li>
+<li>You close your account: everything, within 30 days of closure.</li>
+<li>A platform's terms require it, such as a withdrawn consent or a post deleted on the platform. For YouTube, a withdrawn consent deletes the stored figures within 7 days, as described under <a href="/legal/privacy/#youtube-data">YouTube data</a>.</li>
+<li>An Enterprise retention rule your organization sets: what the rule names, and never longer than two years.</li>
+</ol>
 <h3 id="what-the-app-sends" class="h3">What the app sends</h3><ul>
 <li>Posts, video uploads, comments, reactions and invitations to the platforms a profile is configured for, when an approved row is due or when you run a command. Nothing is published from a dry run.</li>
 <li>A version check that lists the releases on the Blowhorn release channel, hosted on GitHub. The check needs no GitHub credentials. When a GitHub token is already in the app's environment (<code class="code-short">GH_TOKEN</code> or <code class="code-short">GITHUB_TOKEN</code>), the app sends it with that request, only so GitHub's limit on anonymous requests doesn't apply. Updating downloads the disk image published with the newest release, installs the Blowhorn app from it into <code class="code-short">/Applications</code> and relaunches. When a release has no disk image, the update button opens that release page in your browser and the app downloads nothing itself.</li>

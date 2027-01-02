@@ -184,9 +184,9 @@ Paid plans aren't set yet. When they are, they'll show up right here, with how m
 
 ## What happens at a limit
 
-- **Today, no plan limits.** During early access there's no cap on voices or platforms, so there's no plan limit to hit.
+- **Today, no voice or platform limits.** During early access there's no cap on voices or platforms, so there's no plan limit to hit.
 - **Safety limits are for everyone.** The only stops today are safety limits, such as how much a platform allows in a day. They're the same on every plan and never for sale.
-- **Nothing gets deleted.** When paid plans arrive, going over a plan's voice count won't delete anything. Extra voices sit out until you make room.
+- **Nothing gets deleted.** When paid plans arrive, going over a plan's voice count won't delete anything. Extra voices sit out until you make room. A plan narrows only the analytics history you see. Free shows the last 30 days, and Solo and Team show two years. Nothing is deleted when a plan lapses.
 
 ## Frequently Asked Questions {#questions}
 ### Plans
@@ -195,7 +195,9 @@ Paid plans aren't set yet. When they are, they'll show up right here, with how m
 
 **How much will paid plans cost?** That isn't decided yet, so this page doesn't name a price. When plans are set, they'll be listed here with the voice count for each one.
 
-**What happens when I hit a limit?** During early access there are no plan limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything.
+**How much analytics history does each plan show?** History is kept from the day you connect a platform, for up to two years, on every plan. Free shows the last 30 days. Solo and Team show two years. Nothing is deleted when a plan lapses, and you can take your data out at any time. The privacy page lists what removes a reading.
+
+**What happens when I hit a limit?** During early access there are no voice or platform limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything, and analytics history is the one thing a plan narrows, never deleted.
 
 ### Voices
 
@@ -3609,6 +3611,20 @@ Keeping this in your account is what lets you install Blowhorn on any number of 
 - API keys, if you store them with `blowhorn profile set`: an X app's key and secret with its access token and secret; a Reddit app's client ID and secret, redirect address, user agent and refresh token; and a Slack app's ID, client ID and secret, signing secret and verification token. No Blowhorn command sends the X, Reddit or Facebook Page values to those platforms today.
 - Which Chrome profile each Blowhorn profile uses on each computer: the computer's name, the Chrome profile's folder and display name, and the Google account signed in to that Chrome profile.
 - The handling of that data is governed by the [account privacy policy](https://layer5.io/company/legal/privacy/).
+
+### Analytics history {#analytics-history}
+
+Blowhorn keeps each analytics reading from the day you connect a platform, for up to two years, on every plan. Your plan decides how much of that history you see, not how much is kept. A plan that lapses or is downgraded deletes nothing: your history stays, and you see all of it again the day your account upgrades.
+
+You can take out everything Blowhorn keeps for you at any time, with `blowhorn analytics export`, as CSV or JSON.
+
+A reading is removed only when one of these happens:
+
+1. It is older than two years.
+2. You delete it: a profile's figures, or all analytics, at once.
+3. You close your account: everything, within 30 days of closure.
+4. A platform's terms require it, such as a withdrawn consent or a post deleted on the platform. For YouTube, a withdrawn consent deletes the stored figures within 7 days, as described under [YouTube data](#youtube-data).
+5. An Enterprise retention rule your organization sets: what the rule names, and never longer than two years.
 
 ### What the app sends
 
