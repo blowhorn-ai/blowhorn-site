@@ -2,6 +2,8 @@
 // unsubscribes and rate-limits, with an in-memory fake for the db adapter.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -1308,7 +1310,7 @@ test('the deployed entry point forwards a support message with the runtime fetch
       throw new TypeError('Illegal invocation: function called with incorrect `this` reference.');
     }
     calls.push({ url, headers: init.headers, body: JSON.parse(init.body) });
-    return Promise.resolve(new Response('{}', { status: 201 }));
+    return Promise.resolve(new Response('{}', { status: 201, headers: { 'Content-Type': 'application/json' } }));
   };
   try {
     const env = { SIGNUPS_DB, SUPPORT_CASES_URL: 'https://cloud.example.test/api/support/cases', SUPPORT_CASES_CLIENT_KEY: 'website-key' };
@@ -1726,6 +1728,73 @@ test('a failed request-path forward is replayed by the cron with the identical c
   sqlite.close();
 });
 
+for (const failureStatus of [302, 200]) {
+  test(`a Cloud ${failureStatus === 302 ? 'sign-in redirect' : 'HTML response'} leaves support queued`, async (t) => {
+    const { sqlite, db } = sqliteD1();
+    t.after(() => sqlite.close());
+
+    let healthy = false;
+    const requests = [];
+    const createdCases = [];
+    const casesPath = '/api/support/cases';
+    const cloud = createServer(async (request, response) => {
+      requests.push([request.method, request.url]);
+      if (healthy && request.method === 'POST' && request.url === casesPath) {
+        request.setEncoding('utf8');
+        let body = '';
+        for await (const chunk of request) body += chunk;
+        createdCases.push(JSON.parse(body).caseId);
+        response.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' }).end('{}');
+        return;
+      }
+
+      request.resume();
+      if (failureStatus === 302 && request.url === casesPath) {
+        response.writeHead(302, { Location: '/login' }).end();
+        return;
+      }
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end('<html>Sign in</html>');
+    });
+    t.after(() => {
+      cloud.close();
+      cloud.closeAllConnections();
+    });
+    cloud.listen(0, '127.0.0.1');
+    await once(cloud, 'listening');
+
+    const forward = {
+      url: `http://127.0.0.1:${cloud.address().port}${casesPath}`,
+      clientKey: 'website-key',
+      fetchImpl: (url, init) => fetch(url, init),
+    };
+    const handle = createHandler(db, { forward });
+    const response = await handle(post('/api/support', supportBody({ submission_id: crypto.randomUUID() })));
+    assert.equal(response.status, 200);
+    const { caseId } = await response.json();
+    const stored = sqlite.prepare('SELECT * FROM support_messages').get();
+    assert.ok(caseId);
+    assert.equal(stored.case_number, caseId);
+    assert.equal(stored.forwarded_at, null);
+    assert.equal(stored.forward_last_status, failureStatus);
+    assert.deepEqual(requests, [['POST', casesPath]]);
+
+    const failedRetry = await retryUnforwardedSupport(db, forward, Date.parse(stored.next_forward_at) + 1);
+    assert.deepEqual(failedRetry, { selected: 1, forwarded: 0, failed: 1, deferred: 0 });
+    const pending = getRow(sqlite, stored.id);
+    assert.equal(pending.forwarded_at, null);
+    assert.equal(pending.forward_last_status, failureStatus);
+    assert.deepEqual(requests, [['POST', casesPath], ['POST', casesPath]]);
+    assert.deepEqual(createdCases, []);
+
+    healthy = true;
+    const retryTime = Date.parse(pending.next_forward_at) + 1;
+    const retry = await retryUnforwardedSupport(db, forward, retryTime);
+    assert.deepEqual(retry, { selected: 1, forwarded: 1, failed: 0, deferred: 0 });
+    assert.deepEqual(createdCases, [caseId]);
+    assert.equal(getRow(sqlite, stored.id).forwarded_at, new Date(retryTime).toISOString());
+  });
+}
+
 test('pre-contract rows without a case number or proof are never sent or modified', async () => {
   const { sqlite, db } = sqliteD1();
   const noCase = insertRow(sqlite, { case_number: null, creation_proof: null, email: 'e2e-test@example.com' });
@@ -1935,7 +2004,7 @@ test('the deployed scheduled entry point retries with the runtime fetch', async 
       throw new TypeError('Illegal invocation: function called with incorrect `this` reference.');
     }
     calls.push({ url, headers: init.headers });
-    return Promise.resolve(new Response('{}', { status: 201 }));
+    return Promise.resolve(new Response('{}', { status: 201, headers: { 'Content-Type': 'application/json' } }));
   };
   try {
     const env = { SIGNUPS_DB: binding, SUPPORT_CASES_URL: 'https://cloud.example.test/api/support/cases', SUPPORT_CASES_CLIENT_KEY: 'website-key' };

@@ -471,13 +471,17 @@ async function forwardSupport(forward, row) {
         'x-support-creation-proof': row.creation_proof,
       },
       body: JSON.stringify(supportCaseBody(row)),
+      // A sign-in redirect can end on an HTML page that returns 200.
+      redirect: 'manual',
       signal: AbortSignal.timeout(10000),
     });
-    // 201 created the case; 200 is the identical-payload replay. Both mean
-    // the case durably exists. A 409 (same caseId, different payload) or
-    // any other status leaves the row unforwarded.
+    // 201 created the case and 200 is the identical-payload replay. Allow
+    // acknowledgments without a Content-Type, but reject responses like HTML.
+    const contentType = res.headers?.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
+    const acknowledged = (res.status === 201 || res.status === 200)
+      && (!contentType || contentType === 'application/json');
     return {
-      attempted: true, ok: res.status === 201 || res.status === 200, status: res.status,
+      attempted: true, ok: acknowledged, status: res.status,
       ...(res.status === 429 ? { retryAfter: res.headers.get('retry-after') } : {}),
     };
   } catch {
