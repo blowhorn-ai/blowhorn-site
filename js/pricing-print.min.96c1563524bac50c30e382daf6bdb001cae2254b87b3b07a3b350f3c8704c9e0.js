@@ -1,0 +1,1 @@
+(function(){var e,t=Array.prototype.slice.call(document.querySelectorAll(".pricing-page .agent-faq details"));if(!t.length)return;e=[],window.addEventListener("beforeprint",function(){if(e.length)return;e=t.filter(function(e){return!e.open}),e.forEach(function(e){e.open=!0})}),window.addEventListener("afterprint",function(){e.forEach(function(e){e.open=!1}),e=[]})})()
