@@ -19,7 +19,7 @@
             <h1 id="integrations-title" class="display"><span>Every platform</span> <span class="integrations-hero-accent">on the map</span></h1>
             <p class="body-lg muted"><span data-count-activities>{{ $counts.activities }}</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. {{ $rally.summary }}</p>
             {{- with hugo.Data.integrations.matrix }}
-            <p class="integrations-matrix-link"><a class="button integrations-hero-cta" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a></p>
+            <p class="integrations-matrix-link"><a class="button button-primary integrations-hero-cta" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a></p>
             {{- end }}
           </div>
           <figure class="integrations-hero-art">
