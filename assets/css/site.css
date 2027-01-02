@@ -255,11 +255,12 @@ picture { display: block; }
 /* Links never underline, anywhere on the site. One rule for every state;
   components only change color, never decoration. The one exception is a
   plain link inside running text: on a docs page (p, li, td, dd, blockquote
-  within .docs-page) and in a paragraph in main outside any card, there
-  colour alone is the only cue, which fails WCAG 1.4.1 (measured 2.92:1
-  light, 1.65:1 dark against body text), so it takes the
-  .tells-docs-card-link underline further down. Classed links (buttons,
-  chips, cards, anchors) and the Major callout are not running text. */
+  within .docs-page), in a paragraph in main outside any card, and in a
+  sentence paragraph inside a card on the home page, there colour alone is
+  the only cue, which fails WCAG 1.4.1 (measured 2.92:1 light, 1.65:1 dark
+  against body text), so it takes the .tells-docs-card-link underline
+  further down. Classed links (buttons, chips, cards, anchors) and the
+  Major callout are not running text. */
 a,
 a:link,
 a:visited,
@@ -4773,17 +4774,22 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    docs layout (assets/scss/_styles_project.scss). */
 /* Docs card link (separate from the bar CTA) and plain links in running
    text share one underline treatment (see "Links never underline" above):
-   docs prose, and paragraphs in main outside any card. */
+   docs prose, paragraphs in main outside any card, and sentence links in
+   cards on the home page (main.home-signal, issue #1580). Standalone card
+   links there (.ways-card foot lines, the .posture-links line) and whole
+   card links (classed, wrapping the card) keep no underline. */
 .tells-docs-card-link a,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a),
-main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a) {
+main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a),
+main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-links *)):not(.major-says a) {
   text-decoration: underline;
   text-decoration-thickness: var(--stroke-hairline);
   text-underline-offset: 3px;
 }
 .tells-docs-card-link a:hover,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a):hover,
-main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
+main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover,
+main.home-signal p a:not([class]):not(:where(.ways-card *)):not(:where(.posture-links *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-docs-card-link a {
   display: inline-flex;
