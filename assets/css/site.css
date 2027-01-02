@@ -4773,17 +4773,22 @@ a.docs-card.platform-card[href$="/facebook/"]::before { background-image: url(".
    docs layout (assets/scss/_styles_project.scss). */
 /* Docs card link (separate from the bar CTA) and plain links in running
    text share one underline treatment (see "Links never underline" above):
-   docs prose, and paragraphs in main outside any card. */
+   docs prose, paragraphs in main outside any card, and list items in prose
+   (the legal policies, the Trust Center body and the Field Manual, issue
+   #1581). Card lists keep no underline, and navigation sits outside
+   .prose, so it is not matched. */
 .tells-docs-card-link a,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a),
-main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a) {
+main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a),
+.prose li a:not([class]):not(:where([class*="card"] *)):not(.major-says a) {
   text-decoration: underline;
   text-decoration-thickness: var(--stroke-hairline);
   text-underline-offset: 3px;
 }
 .tells-docs-card-link a:hover,
 .docs-page :is(p, li, td, dd, blockquote) a:not([class]):not(.major-says a):hover,
-main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
+main p a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover,
+.prose li a:not([class]):not(:where([class*="card"] *)):not(.major-says a):hover { text-decoration-thickness: 2px; }
 /* home-skip:start - not used by the home page; brand-css.html omits it there (issue #1370) */
 .tells-docs-card-link a {
   display: inline-flex;
