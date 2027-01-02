@@ -13,13 +13,43 @@
     <main id="main" class="page integrations-page">
       <div class="wrap">
         {{- $rally := index (where hugo.Data.integrations.categories "id" "rally") 0 -}}
-        <header class="page-head">
-          <p class="label">Integrations</p>
-          <h1 id="integrations-title" class="display">Every platform on the map</h1>
-          <p class="body-lg muted"><span data-count-activities>{{ $counts.activities }}</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. {{ $rally.summary }}</p>
-          {{- with hugo.Data.integrations.matrix }}
-          <p class="integrations-matrix-link"><a class="button button-secondary" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a></p>
-          {{- end }}
+        <header class="page-head integrations-hero" data-integrations-hero>
+          <div class="integrations-hero-copy">
+            <p class="label integrations-hero-label"><img src="{{ "assets/brand/logo/blowhorn-icon-on-dark.webp" | relURL }}" alt="Blowhorn rooster megaphone" width="48" height="48" loading="lazy">Integrations</p>
+            <h1 id="integrations-title" class="display"><span>Every platform</span> <span class="integrations-hero-accent">on the map</span></h1>
+            <p class="body-lg muted"><span data-count-activities>{{ $counts.activities }}</span> actions across more platforms than any screen can show. Blowhorn posts as you through your own browser or a platform API. {{ $rally.summary }}</p>
+            {{- with hugo.Data.integrations.matrix }}
+            <p class="integrations-matrix-link"><a class="button button-primary integrations-hero-cta" href="{{ (strings.TrimPrefix "/" .path) | relURL }}" data-matrix-link>{{ .cta }}</a></p>
+            {{- end }}
+          </div>
+          <figure class="integrations-hero-art">
+            <div class="integrations-hero-film">
+              <img src="{{ "assets/brand/integrations/switchboard-poster.webp" | relURL }}" alt="Recruit Chick at a wooden switchboard, connecting many platforms through one desk" width="960" height="540" loading="lazy">
+              <video muted loop playsinline preload="none" width="960" height="540" aria-hidden="true" tabindex="-1" data-integrations-video data-webm="{{ "assets/brand/integrations/switchboard.webm" | relURL }}" data-mp4="{{ "assets/brand/integrations/switchboard.mp4" | relURL }}"></video>
+            </div>
+          </figure>
+          <div class="integrations-hero-logos" aria-hidden="true">
+            {{- $heroLogos := where $rows "status" "supported" -}}
+            {{- range $n := slice 0 1 }}
+            <div class="integrations-logo-row">
+              <div class="integrations-logo-track">
+                {{- range $copy := slice 0 1 }}
+                <div class="integrations-logo-group">
+                  {{- range $repeat := slice 0 1 }}
+                  {{- range $heroLogos }}
+                  <img class="integrations-logo integrations-logo-{{ .id }}" src="{{ .logo | relURL }}" alt="" width="52" height="52" loading="lazy">
+                  {{- end }}
+                  {{- if eq $repeat 0 }}<span class="integrations-logo-more">+ many more</span>{{ end }}
+                  {{- end }}
+                </div>
+                {{- end }}
+              </div>
+            </div>
+            {{- end }}
+          </div>
+          <div class="integrations-hero-controls">
+            <button type="button" data-integrations-motion hidden aria-pressed="false">Pause animation</button>
+          </div>
         </header>
         {{- partial "integrations/platform-views.html" . }}
         <div class="integrations-catalog" data-action-filter>
@@ -131,6 +161,8 @@
 {{ end }}
 
 {{ define "scripts" }}
+    {{- $heroJS := resources.Get "js/integrations-hero.js" | minify | fingerprint }}
+    <script src="{{ $heroJS.RelPermalink }}" defer></script>
     {{- partial "filter-script.html" "js/action-filter.js" }}
     {{- $views := resources.Get "js/home-signal.js" | minify | fingerprint }}
     <script src="{{ $views.RelPermalink }}" defer></script>
