@@ -101,7 +101,12 @@
         <p class="af-meta"><span class="af-handle" data-activity-handle hidden></span><span data-activity-platform>{{ $fp.name }}</span><span class="af-dot" aria-hidden="true">·</span><time data-activity-when datetime="{{ $first.createdAt }}">Example activity</time></p>
       </div>
     </div>
-    <p class="af-line" data-activity-line>{{ $first.line }}</p>
+    <div class="af-line-stack" data-activity-line-stack>
+      {{- range $feed.data }}
+      <p class="af-line af-line-sizer" data-activity-line-sizer data-pagefind-ignore aria-hidden="true">{{ .line }}</p>
+      {{- end }}
+      <p class="af-line" data-activity-line>{{ $first.line }}</p>
+    </div>
   </div>
   <div class="af-empty" data-activity-empty hidden>
     <span class="af-empty-stack" aria-hidden="true"><span></span><span></span><span></span></span>

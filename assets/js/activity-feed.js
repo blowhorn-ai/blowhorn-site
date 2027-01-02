@@ -838,6 +838,36 @@ export function paintEmpty(root) {
   if (progress) clearChildren(progress);
 }
 
+/* The hidden sizer lines stacked with the visible line, one per slide in
+   the same grid cell (site.css .af-line-stack): the card is as tall as its
+   tallest slide at any width, so rotation moves nothing below it. The
+   partial renders them for the bundled examples; a new list (a live page
+   or a refresh) rewrites their texts before it is shown. A card without a
+   stack is left alone. */
+export function syncLineStack(root, lines) {
+  const stack = slot(root, "[data-activity-line-stack]");
+  if (!stack || !stack.children || !root.ownerDocument || !root.ownerDocument.createElement) return;
+  const wanted = (Array.isArray(lines) ? lines : []).map((line) => String(line ?? ""));
+  const sizers = Array.from(stack.children).filter(
+    (child) => child.getAttribute && child.getAttribute("data-activity-line-sizer") !== null,
+  );
+  wanted.forEach((text, i) => {
+    let sizer = sizers[i];
+    if (!sizer) {
+      sizer = root.ownerDocument.createElement("p");
+      sizer.className = "af-line af-line-sizer";
+      sizer.setAttribute("data-activity-line-sizer", "");
+      sizer.setAttribute("data-pagefind-ignore", "");
+      sizer.setAttribute("aria-hidden", "true");
+      stack.appendChild(sizer);
+    }
+    sizer.textContent = text;
+  });
+  for (let i = sizers.length - 1; i >= wanted.length; i -= 1) {
+    stack.removeChild(sizers[i]);
+  }
+}
+
 /* Swatch dots under the card: a sliding window of at most 8 that always
    holds the active one, ringed; an end dot is smaller when more items lie
    beyond it. They are aria-hidden and not interactive; Previous and Next are
@@ -1115,6 +1145,7 @@ export function mountActivityFeed(root, options = {}) {
   function showResult(result) {
     const shown = rotation ? items[rotation.index] : null;
     items = dedupeConsecutive(result.items || []);
+    syncLineStack(root, items.map((item) => item.line));
     // A refresh keeps the shown item, repainted in place, and the rotation's timer.
     const kept = shown ? items.findIndex((entry) => entry.id === shown.id) : -1;
     if (kept >= 0) {
@@ -1228,6 +1259,7 @@ export const BlowhornActivityFeed = {
   createRotation,
   paintActivity,
   paintEmpty,
+  syncLineStack,
   mountActivityFeed,
   readEmbeddedFeed,
   feedTransport,
