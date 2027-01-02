@@ -298,18 +298,149 @@ test("switching chips, category links, and back/forward hashchanges stay synchro
   assert.equal(env.cards.alpha.hidden, false);
   assert.equal(env.cards.gamma.hidden, false);
   assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.deepEqual(env.replaceCalls, ["#action-star", "/integrations/?view=grid"]);
+
+  env.chips.star.dispatch("click", { preventDefault() {} });
+  env.catLink.dispatch("click", {});
+  assert.equal(env.cards.alpha.hidden, false);
+  assert.equal(env.cards.gamma.hidden, false);
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+
+  const callsBeforeHashChanges = env.replaceCalls.length;
+  env.windowObj.dispatchHash("#action-comment");
+  assert.equal(env.chips.comment.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.gamma.hidden, true);
+
+  env.windowObj.dispatchHash("#integrations-title");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.alpha.hidden, false);
+  assert.equal(env.cards.gamma.hidden, false);
+
+  env.windowObj.dispatchHash("#cat-dev");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.sections.dev.scrolled, 1);
+  assert.equal(env.replaceCalls.length, callsBeforeHashChanges);
+  assert.ok(env.getCardDealCalls() >= 4);
+});
+
+test("navigation from action to #action-filter to category and back/forward stays consistent", () => {
+  const env = createEnv("#action-post");
+  assert.equal(env.chips.post.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.gamma.hidden, true);
+  assert.equal(env.sections.dev.hidden, true);
+
+  // Navigate to #action-filter
+  env.windowObj.dispatchHash("#action-filter");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.gamma.hidden, false);
+  assert.equal(env.sections.dev.hidden, false);
+
+  // Navigate to #cat-dev
+  env.windowObj.dispatchHash("#cat-dev");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.alpha.hidden, false);
+  assert.equal(env.cards.gamma.hidden, false);
+  assert.equal(env.sections.dev.scrolled, 1);
+
+  // Back to #action-filter
+  env.windowObj.dispatchHash("#action-filter");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.alpha.hidden, false);
+  assert.equal(env.cards.gamma.hidden, false);
+
+  // Back to #action-post
+  env.windowObj.dispatchHash("#action-post");
+  assert.equal(env.chips.post.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.alpha.hidden, false);
+  assert.equal(env.cards.beta.hidden, true);
+  assert.equal(env.cards.gamma.hidden, true);
+  assert.equal(env.sections.dev.hidden, true);
+
+  // Forward to #action-filter, then #cat-dev
+  env.windowObj.dispatchHash("#action-filter");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.cards.gamma.hidden, false);
+  assert.equal(env.sections.dev.hidden, false);
+
+  env.windowObj.dispatchHash("#cat-dev");
+  assert.equal(env.chips.all.getAttribute("aria-current"), "true");
+  assert.equal(env.sections.dev.scrolled, 2);
+});
+
+test("compact filter toggle updates aria-expanded, syncs label, and collapses on chip selection", () => {
+  const env = createEnv("#action-post");
+  assert.equal(env.currentEl.textContent, "Publish a post");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+
+  // Open filter panel via toggle
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  assert.equal(env.filterNav.classList.contains("is-open"), true);
+
+  // Selecting a chip via pointer closes panel without forcing focus jump
+  env.chips.star.dispatch("click", { detail: 1, preventDefault() {} });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.currentEl.textContent, "Star a repository");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
+  assert.equal(env.toggleBtn.focused, 0);
+
+  // Reopen and select All via keyboard (detail === 0): collapses and returns focus to toggle
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.chips.all.dispatch("click", { detail: 0, preventDefault() {} });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.currentEl.textContent, "All");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), false);
+  assert.equal(env.toggleBtn.focused, 1);
+});
+
+test("Escape and outside clicks close the open filter panel", () => {
+  const env = createEnv("");
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+
+  // Escape closes and returns focus to toggle
+  let prevented = false;
+  env.filterNav.dispatch("keydown", { key: "Escape", preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+  assert.equal(env.toggleBtn.focused, 1);
+
+  // Reopen; clicking inside nav keeps it open, clicking outside closes it
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.documentObj.dispatch("click", { target: env.chips.post });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.documentObj.dispatch("click", { target: env.outsideEl });
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+
+  // Reopen; hashchange closes it and syncs label
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  env.windowObj.dispatchHash("#action-comment");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.currentEl.textContent, "Comment or reply");
+  assert.equal(env.toggleBtn.classList.contains("has-active"), true);
+});
 
 test("evaluating action-filter twice on the same DOM keeps mobile toggle idempotent", () => {
-  const env = createEnv();
-  vm.runInNewContext(source, env.context);
-  vm.runInNewContext(source, env.context);
+  const env = createEnv("");
+  // Evaluate the script a second time against the same DOM (simulating duplicate script loading)
+  vm.runInNewContext(source, { window: env.windowObj, document: env.documentObj, URLSearchParams });
 
-  assert.equal(env.toggle.getAttribute("aria-expanded"), "false");
-  env.toggle.dispatch("click");
-  assert.equal(env.toggle.getAttribute("aria-expanded"), "true");
-  assert.equal(env.nav.classList.contains("is-open"), true);
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  assert.equal(env.filterNav.classList.contains("is-open"), true);
 
-  env.toggle.dispatch("click");
-  assert.equal(env.toggle.getAttribute("aria-expanded"), "false");
-  assert.equal(env.nav.classList.contains("is-open"), false);
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
 });
+
