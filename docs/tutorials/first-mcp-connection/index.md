@@ -15,38 +15,15 @@ You need:
 
 - A Blowhorn account. To create one from the command line, see
   [Create an account as an agent](/docs/how-to/set-up/create-an-account-as-an-agent/).
-- Claude Desktop, installed and signed in.
-- A Blowhorn API token, if Claude Desktop does not finish the OAuth
-  sign-in. The steps are in [Get a Blowhorn API
-  token](/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token).
+- Claude Desktop, signed in with access to custom connectors.
 
 ## 1. Add the hosted server {#section-1-add-the-hosted-server}
 
-1. In Claude Desktop, open **Settings**, then **Developer**, then
-   **Edit Config**.
-2. Add this entry to `claude_desktop_config.json`. If Claude Desktop
-   completes OAuth for the URL, omit the `headers` object. Otherwise
-   replace `<token>` with your Blowhorn API token.
-
-   ```json
-   {
-     "mcpServers": {
-       "blowhorn": {
-         "type": "http",
-         "url": "https://mcp.blowhorn.ai",
-         "headers": {
-           "Authorization": "Bearer <token>"
-         }
-       }
-     }
-   }
-   ```
-
-3. Save the file and restart Claude Desktop.
-
-The other clients, and what to do when sign-in fails, are in
-[Connect an AI assistant over
-MCP](/docs/how-to/set-up/connect-mcp-client/).
+1. In Claude Desktop, open **Connectors** and follow the
+   [Claude Desktop setup steps](/docs/how-to/set-up/connect-mcp-client/#claude-desktop)
+   to add a custom connector.
+2. Use `https://mcp.blowhorn.ai` as the server URL.
+3. Connect **Blowhorn** and sign in when prompted.
 
 ## 2. Ask which tools it has {#section-2-ask-which-tools-it-has}
 
@@ -63,10 +40,9 @@ one. A newer Cloud can add more; `tools/list` shows the current set.
 If Claude Desktop asked for fewer scopes when you signed in, the tools
 it was not granted still show, and a call to one is refused with
 `403 insufficient_scope`.
-If the list is empty, or the client says it cannot connect, check the
-URL and the token, then restart Claude Desktop. A `401` means the
-header is missing, the token is no longer valid, or you need to sign
-in again.
+If the list is empty, check that **Blowhorn** is connected and enabled
+for the chat under **Connectors**. If Claude asks you to sign in,
+reconnect **Blowhorn** and try again.
 
 ## 3. Read your content {#section-3-read-your-content}
 

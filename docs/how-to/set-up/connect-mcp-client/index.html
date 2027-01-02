@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b1b499e1eb00eec55d36c2099db0a603.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.98ee7147894d772eab2fc0068d74abf0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden" tabindex="-1">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1100,7 +1100,8 @@ secret in a client config.</p>
 process, is in the <a href="/docs/reference/mcp-server/">MCP server reference</a>.
 New to this? Follow <a href="/docs/tutorials/first-mcp-connection/">Connect an assistant and read your
 queue</a> first.</p>
-<h2 id="the-server-url">The server URL</h2><p>Every client uses the same URL.</p>
+<h2 id="the-server-url">The server URL</h2><p>Every client uses the same URL. Use the examples below for clients that
+take a JSON configuration file.</p>
 <figure class="term" data-lang="json">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1147,10 +1148,20 @@ queue</a> first.</p>
 <a href="/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API token</a>. Restart the
 client after you save the config. Most clients only pick up a new
 server on restart.</p>
-<h2 id="connect-your-client">Connect your client</h2><h3 id="claude-desktop">Claude Desktop</h3><p>Open <strong>Settings</strong>, then <strong>Developer</strong>, then <strong>Edit Config</strong>, and add the
-entry above to <code>claude_desktop_config.json</code>. Save and restart Claude
-Desktop. If it offers an OAuth sign-in for this URL, use that and omit
-the header.</p>
+<h2 id="connect-your-client">Connect your client</h2><h3 id="claude-desktop">Claude Desktop</h3><ol>
+<li>In Claude Desktop, open <strong>Plugins</strong> (called <strong>Customize</strong> in some
+versions), then <strong>Connectors</strong>.</li>
+<li>Choose <strong>Add custom connector</strong>. In the <strong>Add</strong> menu, this may be
+listed under <strong>Custom</strong> &gt; <strong>Web</strong>.</li>
+<li>Enter <code class="code-short">https://mcp.blowhorn.ai</code> as the server URL and name the
+connector <strong>Blowhorn</strong>.</li>
+<li>Choose <strong>Connect</strong> and follow the prompts to sign in to Blowhorn
+and authorize the connector.</li>
+</ol>
+<p>If Claude asks how to register the OAuth client, choose <strong>Automatic
+registration (DCR)</strong>. On Team and Enterprise plans, an organization
+owner can add the connector for members. See
+<a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude's guide to custom connectors</a>.</p>
 <h3 id="claude-code">Claude Code</h3><figure class="term term-prompt" data-lang="bash">
   <figcaption class="term-bar">
     <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1620,9 +1631,10 @@ work with <code class="code-short">controls:write</code>;
 read <a href="/docs/reference/mcp-server/#what-the-writes-do">what the writes do</a>
 before you ask for one.</p>
 <h2 id="troubleshooting">Troubleshooting</h2><ul>
-<li><strong>The client shows no Blowhorn server.</strong> The URL must be exactly
-<code class="code-short">https://mcp.blowhorn.ai</code>. Restart the client after saving the
-config. Claude Desktop only reads its config at startup.</li>
+<li><strong>The client shows no Blowhorn server.</strong> Check that the URL is
+<code class="code-short">https://mcp.blowhorn.ai</code>. In Claude Desktop, check that <strong>Blowhorn</strong>
+is connected and enabled for the chat under <strong>Connectors</strong>. If your
+client uses a configuration file, restart it after saving the file.</li>
 <li><strong>The client reports 401.</strong> The OAuth sign-in did not finish, or the
 Bearer header is missing or malformed. Use the header
 <code>Authorization: Bearer &lt;token&gt;</code> with a current token, or sign in
@@ -1668,7 +1680,7 @@ CLI, for an assistant that runs shell commands instead of MCP</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified January 1, 2027
+  Last modified January 3, 2027
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/how-to/set-up/connect-mcp-client.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>

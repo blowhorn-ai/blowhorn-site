@@ -258,7 +258,7 @@
   <form class="td-sidebar__search d-flex align-items-center">
     <div class="td-search td-search--offline">
       <div class="td-search__icon"></div>
-      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.b1b499e1eb00eec55d36c2099db0a603.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
+      <input type="search" name="q" class="td-search__input form-control" placeholder="Search this site…" aria-label="Search this site…" autocomplete="off" data-offline-search-index-json-src="/offline-search-index.98ee7147894d772eab2fc0068d74abf0.json" data-offline-search-base-href="/" data-offline-search-max-results="10">
       <button type="submit" class="visually-hidden" tabindex="-1">Search this site…</button>
     </div>
     <button class="td-sidebar__toggle" type="button" aria-controls="td-section-nav" aria-expanded="false">Docs menu</button>
@@ -1037,50 +1037,15 @@ takes a few minutes.</p>
 <ul>
 <li>A Blowhorn account. To create one from the command line, see
 <a href="/docs/how-to/set-up/create-an-account-as-an-agent/">Create an account as an agent</a>.</li>
-<li>Claude Desktop, installed and signed in.</li>
-<li>A Blowhorn API token, if Claude Desktop does not finish the OAuth
-sign-in. The steps are in <a href="/docs/how-to/set-up/connect-mcp-client/#get-a-blowhorn-api-token">Get a Blowhorn API
-token</a>.</li>
+<li>Claude Desktop, signed in with access to custom connectors.</li>
 </ul>
 <h2 id="section-1-add-the-hosted-server">1. Add the hosted server</h2><ol>
-<li>
-<p>In Claude Desktop, open <strong>Settings</strong>, then <strong>Developer</strong>, then
-<strong>Edit Config</strong>.</p>
-</li>
-<li>
-<p>Add this entry to <code>claude_desktop_config.json</code>. If Claude Desktop
-completes OAuth for the URL, omit the <code class="code-short">headers</code> object. Otherwise
-replace <code class="code-short">&lt;token&gt;</code> with your Blowhorn API token.</p>
-<figure class="term" data-lang="json">
-  <figcaption class="term-bar">
-    <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="term-title">JSON</span>
-    <button type="button" class="term-copy" aria-label="Copy JSON to clipboard" hidden>
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span class="term-copy-text">Copy</span>
-    </button>
-  </figcaption>
-  <div class="term-body"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&#34;mcpServers&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&#34;blowhorn&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;http&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;url&#34;</span><span class="p">:</span> <span class="s2">&#34;https://mcp.blowhorn.ai&#34;</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&#34;headers&#34;</span><span class="p">:</span> <span class="p">{</span>
-</span></span><span class="line"><span class="cl">        <span class="nt">&#34;Authorization&#34;</span><span class="p">:</span> <span class="s2">&#34;Bearer &lt;token&gt;&#34;</span>
-</span></span><span class="line"><span class="cl">      <span class="p">}</span>
-</span></span><span class="line"><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="cl">  <span class="p">}</span>
-</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div></div>
-  <span class="term-status visually-hidden" role="status" aria-live="polite"></span>
-</figure>
-</li>
-<li>
-<p>Save the file and restart Claude Desktop.</p>
-</li>
+<li>In Claude Desktop, open <strong>Connectors</strong> and follow the
+<a href="/docs/how-to/set-up/connect-mcp-client/#claude-desktop">Claude Desktop setup steps</a>
+to add a custom connector.</li>
+<li>Use <code class="code-short">https://mcp.blowhorn.ai</code> as the server URL.</li>
+<li>Connect <strong>Blowhorn</strong> and sign in when prompted.</li>
 </ol>
-<p>The other clients, and what to do when sign-in fails, are in
-<a href="/docs/how-to/set-up/connect-mcp-client/">Connect an AI assistant over
-MCP</a>.</p>
 <h2 id="section-2-ask-which-tools-it-has">2. Ask which tools it has</h2><p>In a new chat, ask:</p>
 <blockquote>
 <p>Which Blowhorn tools do you have?</p>
@@ -1094,10 +1059,9 @@ one. A newer Cloud can add more; <code class="code-short">tools/list</code> show
 If Claude Desktop asked for fewer scopes when you signed in, the tools
 it was not granted still show, and a call to one is refused with
 <code class="code-short">403 insufficient_scope</code>.
-If the list is empty, or the client says it cannot connect, check the
-URL and the token, then restart Claude Desktop. A <code class="code-short">401</code> means the
-header is missing, the token is no longer valid, or you need to sign
-in again.</p>
+If the list is empty, check that <strong>Blowhorn</strong> is connected and enabled
+for the chat under <strong>Connectors</strong>. If Claude asks you to sign in,
+reconnect <strong>Blowhorn</strong> and try again.</p>
 <h2 id="section-3-read-your-content">3. Read your content</h2><p>Ask:</p>
 <blockquote>
 <p>List my content items and tell me the status of each one you can see.</p>
@@ -1144,7 +1108,7 @@ server serves</li>
   <footer class="docs-page-footer">
     <div class="docs-page-meta">
       <div class="td-page-meta__lastmod">
-  Last modified January 1, 2027
+  Last modified January 3, 2027
 </div>
 <a href="https://github.com/blowhorn-ai/blowhorn-site/edit/master/content/en/docs/tutorials/first-mcp-connection.md" class="docs-page-edit-link" target="_blank" rel="noopener noreferrer">Edit this page</a></div>
   </footer>
