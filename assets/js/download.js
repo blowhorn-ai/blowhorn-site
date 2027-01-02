@@ -149,15 +149,22 @@
   }
 
   function showAxi(release) {
-    fill("axi-version", "Version " + AXI_TAG.exec(release.tag_name)[1]);
+    var match = AXI_TAG.exec(release.tag_name);
+    if (!match) {
+      return;
+    }
+    fill("axi-version", "Version " + match[1]);
     if (RELEASE_PAGE.test(release.html_url || "")) {
       link("axi-notes", release.html_url);
     }
   }
 
-  fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
-    headers: { Accept: "application/vnd.github+json" },
-  })
+  var fetchOptions = { headers: { Accept: "application/vnd.github+json" } };
+  if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+    fetchOptions.signal = AbortSignal.timeout(8000);
+  }
+
+  fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", fetchOptions)
     .then(function (res) {
       if (!res.ok) {
         throw new Error("GitHub answered " + res.status);
@@ -227,14 +234,48 @@
       email.focus();
     }
   });
+  var submitting = false;
+
   function showError(message) {
     status.textContent = message;
+    submitting = false;
     if (submit) {
       submit.disabled = false;
     }
   }
+
+  function parseResponse(res) {
+    if (typeof res.text === "function") {
+      return res.text().then(function (text) {
+        var body = null;
+        try {
+          body = text ? JSON.parse(text) : null;
+        } catch (_) {
+          body = null;
+        }
+        return { res: res, body: body };
+      });
+    }
+    return res.json().then(function (body) {
+      return { res: res, body: body };
+    });
+  }
+
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("pageshow", function () {
+      submitting = false;
+      if (submit) {
+        submit.disabled = false;
+      }
+    });
+  }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (submitting) {
+      return;
+    }
+    submitting = true;
     if (submit) {
       submit.disabled = true;
     }
@@ -247,13 +288,10 @@
       headers: { "content-type": "application/json" },
       body: JSON.stringify(data),
     })
-      .then(function (res) {
-        return res.json().then(function (body) {
-          return { res: res, body: body };
-        });
-      })
+      .then(parseResponse)
       .then(function (pair) {
-        if (pair.res.ok && pair.body.ok) {
+        if (pair.res.ok && pair.body && pair.body.ok) {
+          submitting = false;
           form.reset();
           // The field is gone, so focus moves to the confirmation.
           form.querySelectorAll(".newsletter-row, .caption").forEach(function (node) {
