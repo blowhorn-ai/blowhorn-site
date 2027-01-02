@@ -164,4 +164,6 @@
 
 {{ define "scripts" }}
     {{- partial "section-reveal-script.html" . }}
+    {{- $print := resources.Get "js/pricing-print.js" | minify | fingerprint }}
+<script src="{{ $print.RelPermalink }}" defer></script>
 {{ end }}
