@@ -44,6 +44,15 @@ Per-page conversions (the product docs themselves are never edited):
   html-validate rejects) get an explicit {#anchor} pinning a valid one.
 - Pages carrying draft: true stay drafts, so Hugo leaves them
   unpublished until the product ungates them.
+
+The product's links into the site: with --product-docs-data the sync also
+writes data/product_docs.json (see product_docs.py). Its `links` are what the
+product's own reader prints (`node desktop/scripts/docs-links-live.mjs
+--list`): every blowhorn.ai address the app, the side panel, the CLI and the
+engine open. Its `drafts` are the docs pages this sync left as drafts. The
+site's checks hold the build to both (check_product_links.py,
+check_docs_drafts.py). A ref from before the product had that reader keeps
+the links already recorded.
 - Hidden commands (HIDDEN_PATTERNS) are dropped from every page,
   and their own pages (HIDDEN_PAGES) are published as drafts. A published page
   or JSON file that still mentions one fails the sync.
@@ -65,14 +74,20 @@ Usage: sync-docs.py SOURCE_DIR DOCS_DIR --ref REF
 import argparse
 import posixpath
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 # The site's naming rule, shared with the build check (sibling script,
 # importable because this file's directory is on sys.path when run).
 from check_naming import CLOUD_RE
+from product_docs import draft_pages, load_data, site_path, write_data
 
 ROUTES_PROJECTION = "docs/reference/platforms/routes.json"
+# The product's reader of every blowhorn.ai address it links; `--list` prints
+# one "<address>\t<what links it>, <what links it>" line per address.
+PRODUCT_LINKS_SCRIPT = "desktop/scripts/docs-links-live.mjs"
+PRODUCT_LINKS_TIMEOUT = 120
 SECTIONS = ("tutorials", "how-to", "reference", "explanation")
 # Product paths that are never published, relative to docs/ (the sync root).
 ALWAYS_EXCLUDED = ("internal", "gtm")
@@ -495,7 +510,72 @@ def sync_routes(source_dir, routes_data, ref, warnings):
     Path(routes_data).write_bytes(source.read_bytes())
 
 
-def sync(source_dir, docs_dir, ref, routes_data=None):
+def parse_product_links(listing):
+    """The product's `--list` output as the site's link records.
+
+    Addresses on another site are left out, and an address listed twice keeps
+    every place that links it.
+    """
+    links = {}
+    for line in listing.splitlines():
+        if not line.strip():
+            continue
+        address, _, sources = line.partition("\t")
+        url = site_path(address.strip())
+        if url is None:
+            continue
+        links.setdefault(url, set()).update(
+            source.strip() for source in sources.split(", ") if source.strip())
+    return [{"url": url, "from": sorted(sources)} for url, sources in sorted(links.items())]
+
+
+def read_product_links(source_dir, ref, warnings):
+    """Every site address the product links at this ref, or None when it cannot
+    be read: the recorded list is then kept, so the site stays guarded by the
+    last list it had."""
+    script = source_dir / PRODUCT_LINKS_SCRIPT
+    if not script.is_file():
+        warn(f"{PRODUCT_LINKS_SCRIPT} is missing at {ref}; the recorded product links are kept",
+             warnings)
+        return None
+    try:
+        result = subprocess.run(["node", str(script), "--list"], capture_output=True, text=True,
+                                timeout=PRODUCT_LINKS_TIMEOUT, check=False)
+    except FileNotFoundError:
+        warn("node is not installed, so the product's links could not be listed; "
+             "the recorded product links are kept", warnings)
+        return None
+    except subprocess.TimeoutExpired:
+        warn(f"{PRODUCT_LINKS_SCRIPT} --list did not finish within {PRODUCT_LINKS_TIMEOUT}s; "
+             "the recorded product links are kept", warnings)
+        return None
+    if result.returncode != 0:
+        warn(f"{PRODUCT_LINKS_SCRIPT} --list exited {result.returncode} at {ref}; "
+             "the recorded product links are kept (run it in the product checkout to see why)",
+             warnings)
+        return None
+    links = parse_product_links(result.stdout)
+    if not links:
+        warn(f"{PRODUCT_LINKS_SCRIPT} --list printed no blowhorn.ai address at {ref}; "
+             "the recorded product links are kept", warnings)
+        return None
+    return links
+
+
+def sync_product_docs(source_dir, docs_dir, product_docs_data, ref, warnings):
+    """Record the product's links into the site and the docs pages left as drafts."""
+    links = read_product_links(source_dir, ref, warnings)
+    if links is None:
+        try:
+            links = load_data(product_docs_data)["links"]
+        except (OSError, ValueError):
+            links = []
+            warn(f"{product_docs_data} has no usable links to keep; it now lists none, "
+                 "and make check-product-links fails until a sync fills it", warnings)
+    write_data(links, draft_pages(docs_dir), product_docs_data)
+
+
+def sync(source_dir, docs_dir, ref, routes_data=None, product_docs_data=None):
     warnings = []
     source_dir = Path(source_dir)
     docs_dir = Path(docs_dir)
@@ -595,6 +675,9 @@ def sync(source_dir, docs_dir, ref, routes_data=None):
                   file=sys.stderr)
         return 1
 
+    if product_docs_data:
+        sync_product_docs(source_dir, docs_dir, product_docs_data, ref, warnings)
+
     print(f"sync-docs: synced {synced} page(s) from {ref} "
           f"(+{assets_copied} asset(s)); kept {kept} site landing(s); "
           f"removed {removed} stale page(s)")
@@ -607,8 +690,11 @@ def main(argv):
     parser.add_argument("docs_dir")
     parser.add_argument("--ref", required=True)
     parser.add_argument("--routes-data", help=f"where to copy {ROUTES_PROJECTION}")
+    parser.add_argument("--product-docs-data",
+                        help="where to record the product's links into the site and the draft pages "
+                             "(data/product_docs.json)")
     args = parser.parse_args(argv)
-    return sync(args.source_dir, args.docs_dir, args.ref, args.routes_data)
+    return sync(args.source_dir, args.docs_dir, args.ref, args.routes_data, args.product_docs_data)
 
 
 if __name__ == "__main__":

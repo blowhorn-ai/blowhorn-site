@@ -1,0 +1,83 @@
+name: Product links live check
+
+# Requests on blowhorn.ai every address the product links (the desktop app,
+# the side panel, the CLI and the engine: data/product_docs.json, which the
+# docs sync writes from the product's own list), once a day. A page that does
+# not answer 200, an alias that leads to one that does not, or a missing
+# #anchor opens or updates one tracking issue; a healthy run closes it.
+#
+# The site build already holds every change to that list before it deploys
+# (make check-product-links). This is the check of the published site itself,
+# for a link that broke some other way. See docs/deploy.md.
+#
+# No secret and no token beyond github.token for the issue: the check sends
+# plain GET requests to the public site. This is a public repository, so the
+# daily run costs no Actions minutes.
+#
+# Every step that runs repository logic is a make target
+# (product-links-live, product-links-issue) backed by
+# .github/scripts/product_links_live.py.
+
+on:
+  schedule:
+    # Daily at 13:00 UTC, an hour before the weekly broken link check.
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-links-live
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Request every page the product links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Exit 0 healthy, 1 broken (the report lists them), anything else means
+      # the check could not run. The status decides what the issue step does,
+      # and the last step fails the run for anything but healthy.
+      - name: Request every linked address
+        id: live
+        shell: bash
+        run: |
+          set +e
+          make product-links-live REPORT=product-links-live.md
+          code=$?
+          case "$code" in
+            0) echo "status=healthy" >> "$GITHUB_OUTPUT" ;;
+            1) echo "status=broken" >> "$GITHUB_OUTPUT" ;;
+            *) echo "status=failed" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Open, update or close the tracking issue
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS: ${{ steps.live.outputs.status || 'failed' }}
+        run: make product-links-issue STATUS="$STATUS" REPORT=product-links-live.md
+
+      - name: Fail unless every link answered
+        if: ${{ !cancelled() && steps.live.outputs.status != 'healthy' }}
+        env:
+          STATUS: ${{ steps.live.outputs.status || 'failed' }}
+        run: |
+          echo "The live check ended $STATUS; see the step above and the tracking issue."
+          exit 1

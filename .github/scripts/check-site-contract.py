@@ -344,6 +344,8 @@ FILES = [
     "sitemap.xml",
     "llms.txt",
     "llms-full.txt",
+    # The list of published pages the product checks its links against (docs/product-links.md).
+    "published-docs.json",
     "assets/brand/tokens.json",
     "assets/brand/LICENSES.md",
     "assets/brand/cards.css",

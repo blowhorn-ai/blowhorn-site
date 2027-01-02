@@ -3,13 +3,14 @@ name: Sync product docs
 # Mirrors the private product docs (blowhorn-ai/blowhorn docs/{tutorials,
 # how-to,reference,explanation} and docs/README.md) into content/en/docs/,
 # and the routes registry projection into data/routes.json,
+# and records the product's links into the site in data/product_docs.json,
 # and opens or updates one 'docs: sync from <ref>' pull request, then starts
 # site.yml on that branch itself: pushes and pull requests made with
 # github.token never start pull_request or push workflows, so site.yml would
 # otherwise stay silent on the sync PR, while a workflow_dispatch run started
 # with that same token is allowed and attaches to the branch head. Once those
 # checks pass the workflow merges the PR itself and starts site.yml on master
-# the same way — a merge made with that token starts no push workflows — and
+# the same way - a merge made with that token starts no push workflows - and
 # that master run deploys. A pull request whose checks failed, or that was
 # held as a draft, is merged later by sync-docs-merge.yml. See docs/deploy.md.
 #
@@ -131,7 +132,7 @@ jobs:
           OPEN_PR: ${{ steps.base.outputs.open_pr }}
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- content/en/docs data/routes.json)" ]; then
+          if [ -z "$(git status --porcelain -- content/en/docs data/routes.json data/product_docs.json)" ]; then
             echo "No docs changes to sync."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -141,7 +142,7 @@ jobs:
           # noreply address), so GitHub attributes them to that user.
           git config user.name "arjunmehta-git"
           git config user.email "231106746+arjunmehta-git@users.noreply.github.com"
-          git add content/en/docs data/routes.json
+          git add content/en/docs data/routes.json data/product_docs.json
           git commit -s -m "docs: sync from ${SYNC_REF}" \
             -m "Source: blowhorn-ai/blowhorn@${PRODUCT_SHA}."
           git push --force-with-lease origin "$SYNC_BRANCH"
@@ -156,6 +157,8 @@ jobs:
             echo "- The product's reference/cli.md becomes the reference/cli/ section index, and the per-command"
             echo "  pages in reference/cli/, regenerated from the product's CLI schema at that ref, land beside it."
             echo "- docs/reference/platforms/routes.json becomes data/routes.json, which the platform and action pages render."
+            echo "- data/product_docs.json records every blowhorn.ai address the product links and the pages left as drafts;"
+            echo "  the site checks fail if one of those addresses is not published here."
             echo "- Gated pages (draft: true) stay unpublished until the product ungates them."
             echo "- This PR merges itself once its site checks pass, and the merge deploys. If a check fails, push the fix"
             echo "  to this branch. To hold it, convert it to a draft; marking it ready for review releases it."

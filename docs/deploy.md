@@ -31,7 +31,12 @@ lint and the tests of the scripts that read a workflow file run in
    readable), then checks that output:
    - `make validate-html`: html-validate on every page;
    - `make check-links`: every local link, image, font and `srcset` reference
-     resolves ([`check-site-links.py`](../.github/scripts/check-site-links.py));
+     resolves, every `#anchor` a link names is an id on its target page, and a
+     link to a draft page is named as one
+     ([`check-site-links.py`](../.github/scripts/check-site-links.py));
+   - `make check-product-links` and `make check-docs-drafts`: every page and
+     anchor the product links is still published, and no docs page's draft
+     flag differs from the product's ([product-links.md](product-links.md));
    - `make check-third-party`: no page, stylesheet or script it loads
      requests anything from another host ([`check-third-party.py`](../.github/scripts/check-third-party.py)),
      because the privacy page promises it. The one exception is the Download
@@ -424,6 +429,10 @@ here, on the public site repository.
    the public projection of its routes registry, to `data/routes.json`, which
    every platform and action page renders from. A ref without the file keeps
    the site's copy and says so in the sync warnings.
+   It also records, in `data/product_docs.json`, every blowhorn.ai address
+   the product links and the docs pages left as drafts, which the site checks
+   hold each build to ([product-links.md](product-links.md)). The workflow
+   commits that file with the pages.
 2. The product is the only source for `content/en/docs/`: the docs
    landing comes from the product's `docs/_index.md` and each section
    landing from that section's `_index.md`. `docs/README.md` is the

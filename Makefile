@@ -216,9 +216,30 @@ check-go:
 	@command -v go > /dev/null || { echo "Go is not installed. Please install it before proceeding."; exit 1; }
 	@echo "Go is installed."
 
-## Check every local link, image, font and srcset reference in a production build.
+## Check every local link, image, font and srcset reference in a production build, every #anchor a link names, and name a link to a draft page.
 check-links: site-build
 	npm run check:links
+
+## Production build, then fail if a page or #anchor the product links (data/product_docs.json, from the docs sync) is no longer published or reachable through an alias.
+check-product-links: site-build
+	python3 .github/scripts/check_product_links.py $(BUILD_DIR)
+
+## Source check, no build: fail if a docs page's draft flag differs from the product's, as the docs sync recorded it in data/product_docs.json.
+check-docs-drafts:
+	python3 .github/scripts/check_docs_drafts.py
+
+## Write $(BUILD_DIR)/published-docs.json, every published page with its aliases and anchors, from the build already in $(BUILD_DIR) (the production build runs it itself).
+published-docs:
+	python3 .github/scripts/published_docs.py $(BUILD_DIR)
+
+## Request on blowhorn.ai every address the product links and write the broken ones to REPORT (default product-links-live.md): exit 1 when one is broken. No secret, no token (product-links-live.yml runs it daily).
+product-links-live:
+	python3 .github/scripts/product_links_live.py check --report "$(or $(REPORT),product-links-live.md)"
+
+## Open or update the one tracking issue for broken product links, or close it when healthy: make product-links-issue STATUS=healthy|broken|failed [REPORT=file]. Needs gh, GH_TOKEN and GH_REPO.
+product-links-issue:
+	@test -n "$(STATUS)" || { echo "usage: make product-links-issue STATUS=healthy|broken|failed [REPORT=file]"; exit 1; }
+	python3 .github/scripts/product_links_live.py issue --report "$(or $(REPORT),product-links-live.md)" --status "$(STATUS)"
 
 ## List every target with its description.
 help: show-help
@@ -452,7 +473,7 @@ check-action-matrix: site-build
 check-platform-pages: site-build
 	python3 .github/scripts/check_platform_pages.py $(BUILD_DIR)
 
-SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-header-nojs check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo check-page-titles check-markdown-exports
+SITE_CHECKS := check-schemas validate-html check-docs-headings check-docs-readability check-docs-strikethrough check-docs-drafts check-links check-product-links check-third-party check-security-headers check-urls check-no-internal check-theme check-platform-docs check-naming check-action-matrix check-platform-pages check-download-links check-download-page check-install-cta check-docs-layout check-platform-deck check-header-nojs check-feeds check-brand-kits check-tells check-tips check-api-reference check-tokens check-og-image check-home-seo check-page-titles check-markdown-exports
 
 ## Build for production once, then validate-html, check-links, check-third-party and check-urls, plus check-schemas (what site.yml runs).
 site-check: $(SITE_CHECKS)
@@ -847,10 +868,10 @@ build-dmg-log:
 	@python3 .github/scripts/encrypted-log/fetch_log.py --kind build-dmg --name "$(JOB)" --run "$(RUN)" \
 		--key "$(or $(KEY),$(CI_LOG_KEY))" $(if $(ATTEMPT),--attempt "$(ATTEMPT)")
 
-## Sync the user docs and the routes registry projection (data/routes.json) from a blowhorn checkout at $(SOURCE_DIR) into $(DOCS_DIR): make docs-sync REF=<tag|branch|sha> (see docs/deploy.md).
+## Sync the user docs, the routes registry projection (data/routes.json) and the product's links into the site with the draft pages (data/product_docs.json) from a blowhorn checkout at $(SOURCE_DIR) into $(DOCS_DIR): make docs-sync REF=<tag|branch|sha> (see docs/deploy.md).
 docs-sync:
 	@test -n "$(REF)" || (echo "usage: make docs-sync REF=<tag|branch|sha of blowhorn> [SOURCE_DIR=path/to/checkout]"; exit 1)
-	python3 .github/scripts/sync-docs.py "$(SOURCE_DIR)" "$(DOCS_DIR)" --ref "$(REF)" --routes-data data/routes.json
+	python3 .github/scripts/sync-docs.py "$(SOURCE_DIR)" "$(DOCS_DIR)" --ref "$(REF)" --routes-data data/routes.json --product-docs-data data/product_docs.json
 
 ## Regenerate the CLI reference pages in the $(SOURCE_DIR) checkout from its schema and parser (what sync-docs.yml runs before the sync; needs the product's pinned Rust toolchain, or typer and PyYAML for an older ref).
 docs-cli-reference:
@@ -966,6 +987,11 @@ clean:
 
 .PHONY: \
 	check-schemas \
+	check-product-links \
+	check-docs-drafts \
+	published-docs \
+	product-links-live \
+	product-links-issue \
 	check-platform-deck \
 	check-header-nojs \
 	check-brand-kits \
