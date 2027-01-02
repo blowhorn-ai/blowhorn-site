@@ -21,6 +21,9 @@ geometry the browser computed. It fails when, at any width:
 - below 992px the section nav is open on load or has no visible, labelled
   "Docs menu" button (aria-expanded false, controlling the nav) on the same
   row as the search field; from 992px the nav is hidden or the button shows;
+- the visually hidden sidebar search submit button is in the tab order
+  (issue #1579: every Tab stop must be visible, while Enter in the search
+  box still submits through that button);
 - below 1280px an article page (.docs-page) with contents has no inline "On
   this page" disclosure, or from 1280px that disclosure shows beside the
   contents rail;
@@ -147,6 +150,10 @@ function navigation(doc, win, width) {
   }
   const nav = doc.getElementById("td-section-nav");
   const toggle = doc.querySelector(".td-sidebar__toggle");
+  const searchSubmit = doc.querySelector(".td-sidebar__search button[type=submit].visually-hidden");
+  if (searchSubmit && searchSubmit.tabIndex >= 0) {
+    problems.push("visually hidden sidebar search submit button is in the tab order");
+  }
   if (nav) {
     if (width < __SHELL_BREAKPOINT__) {
       if (shown(win, nav)) problems.push("docs nav is open on load below " + __SHELL_BREAKPOINT__ + "px");
