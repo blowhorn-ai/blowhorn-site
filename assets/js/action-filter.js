@@ -55,6 +55,7 @@
   function bind(root) {
     var chips = Array.prototype.slice.call(root.querySelectorAll("[data-action-chip]"));
     if (!chips.length) return;
+    if (root.classList.contains("is-action-enhanced")) return;
     root.classList.add("is-action-enhanced");
     var nav = root.querySelector("[data-action-nav]");
     var toggle = root.querySelector("[data-action-toggle]");

@@ -428,3 +428,22 @@ test("Escape and outside clicks close the open filter panel", () => {
   assert.equal(env.currentEl.textContent, "Comment or reply");
   assert.equal(env.toggleBtn.classList.contains("has-active"), true);
 });
+
+test("loading action-filter.js twice on the same root does not double-bind the toggle", () => {
+  const env = createEnv("");
+  // Simulate a second bundle executing action-filter.js against the same DOM
+  vm.runInNewContext(source, {
+    window: env.windowObj,
+    document: env.documentObj,
+    history: env.windowObj.history,
+  });
+
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  assert.equal(env.filterNav.classList.contains("is-open"), true);
+
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+});
