@@ -6,8 +6,8 @@ pull requests made with that token never start pull_request or push
 workflows, so site.yml would stay silent on the sync PR. The workflow must
 therefore start site.yml on that branch itself with workflow_dispatch, behind
 the docs-sync-start-checks make target like every other CI step. It must also
-merge the PR itself once those checks pass — behind the docs-sync-merge make
-target — because master has no branch protection for GitHub's own auto-merge
+merge the PR itself once those checks pass - behind the docs-sync-merge make
+target - because master has no branch protection for GitHub's own auto-merge
 to wait on, and start the master site run that deploys the merge, which the
 token's push would otherwise never start either.
 
@@ -361,6 +361,8 @@ class SyncDocsWorkflowTest(unittest.TestCase):
             (docs / "page.md").write_text("synced\n", encoding="utf-8")
             (site / "data").mkdir()
             (site / "data" / "routes.json").write_text("{}\n", encoding="utf-8")
+            # The sync's record of the product's links and draft pages (docs/product-links.md).
+            (site / "data" / "product_docs.json").write_text('{"links": [], "drafts": []}\n', encoding="utf-8")
             bash = resolve_bash()
             path_parts = [str(bin_dir)]
             if os.name == "nt":
@@ -383,6 +385,9 @@ class SyncDocsWorkflowTest(unittest.TestCase):
                 "log", "-1", "--format=%an%n%ae%n%cn%n%ce%n%(trailers:key=Signed-off-by,valueonly)",
                 "docs-sync", cwd=origin,
             ).splitlines()
+            committed = git("show", "--name-only", "--format=", "docs-sync", cwd=origin).split()
+        # The commit carries the pages and both data files the sync writes.
+        self.assertEqual(sorted(committed), ["content/en/docs/page.md", "data/product_docs.json", "data/routes.json"])
         self.assertEqual(fields[:4], [account, email, account, email])
         # Sign-off (DCO) stays on every sync commit.
         self.assertEqual(fields[4], f"{account} <{email}>")

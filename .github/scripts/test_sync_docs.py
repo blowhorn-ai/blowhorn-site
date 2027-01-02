@@ -4,6 +4,7 @@
 Run with `make test-scripts` (CI runs it too).
 """
 
+import json
 import subprocess
 import sys
 import tempfile
@@ -112,6 +113,78 @@ class SyncDocsTest(unittest.TestCase):
         result, _ = self.run_sync(tree)
         self.assertEqual(result.returncode, 1)
         self.assertIn("reference/notes.md", result.stderr)
+
+    # The product's links into the site and its draft flags: the sync records
+    # both, so the site's checks can hold a build to what the product links.
+
+    LINKS_SCRIPT = "desktop/scripts/docs-links-live.mjs"
+    LISTING = (
+        "https://blowhorn.ai/docs/reference/profiles/\tfeature profiles docs[0]\n"
+        "https://blowhorn.ai/docs/how-to/measure/analytics/#export-a-chart\t"
+        "feature analytics docs[0], desktop/src/shared/docs-links.ts DOCS.exportChart\n"
+        "https://blowhorn.ai/pricing\tdesktop/src/shared/docs-links.ts PRICING_URL\n"
+    )
+
+    def sync_product_docs(self, tree, recorded=None):
+        """Run the sync with --product-docs-data; return (result, the record or None)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in tree.items():
+                path = root / "product" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            data = root / "product_docs.json"
+            if recorded is not None:
+                data.write_text(json.dumps(recorded), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), str(root / "product"), str(root / "site-docs"),
+                 "--ref", "test-ref", "--product-docs-data", str(data)],
+                capture_output=True, text=True, check=False,
+            )
+            record = json.loads(data.read_text(encoding="utf-8")) if data.is_file() else None
+        return result, record
+
+    def lister(self, listing, exit_code=0):
+        """The product's link reader, printing a fixed listing for `--list`."""
+        return (f"if (!process.argv.includes('--list')) process.exit(64);\n"
+                f"process.stdout.write({json.dumps(listing)});\nprocess.exit({exit_code});\n")
+
+    def test_the_products_links_and_draft_pages_are_recorded(self):
+        tree = product({
+            "reference/profiles.md": PAGE.format(title="Profile reference", link="../how-to/set-up/add-a-profile.md"),
+            "how-to/set-up/add-a-profile.md": '---\ntitle: "Add a profile"\ndraft: true\n---\n\nSteps.\n',
+        })
+        tree[self.LINKS_SCRIPT] = self.lister(self.LISTING)
+        result, record = self.sync_product_docs(tree)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(record, {
+            "links": [
+                {"url": "/docs/how-to/measure/analytics/#export-a-chart",
+                 "from": ["desktop/src/shared/docs-links.ts DOCS.exportChart", "feature analytics docs[0]"]},
+                {"url": "/docs/reference/profiles/", "from": ["feature profiles docs[0]"]},
+                {"url": "/pricing", "from": ["desktop/src/shared/docs-links.ts PRICING_URL"]},
+            ],
+            "drafts": ["how-to/set-up/add-a-profile.md"],
+        })
+
+    def test_a_ref_without_the_products_link_reader_keeps_the_recorded_links(self):
+        recorded = {"links": [{"url": "/docs/reference/profiles/", "from": ["feature profiles docs[0]"]}],
+                    "drafts": ["reference/releases.md"]}
+        tree = product({"reference/profiles.md": PAGE.format(title="Profile reference", link="profiles.md")})
+        result, record = self.sync_product_docs(tree, recorded)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("docs-links-live.mjs is missing at test-ref", result.stderr)
+        self.assertEqual(record, {"links": recorded["links"], "drafts": []})
+
+    def test_a_link_reader_that_fails_keeps_the_recorded_links_and_says_so(self):
+        recorded = {"links": [{"url": "/docs/reference/profiles/", "from": ["feature profiles docs[0]"]}],
+                    "drafts": []}
+        tree = product({"reference/profiles.md": PAGE.format(title="Profile reference", link="profiles.md")})
+        tree[self.LINKS_SCRIPT] = self.lister("", exit_code=2)
+        result, record = self.sync_product_docs(tree, recorded)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--list exited 2 at test-ref", result.stderr)
+        self.assertEqual(record["links"], recorded["links"])
 
     def assert_synced(self, tree, docs_seed=None):
         result, site = self.run_sync(tree, docs_seed=docs_seed)

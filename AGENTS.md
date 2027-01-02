@@ -189,6 +189,14 @@ is a meta refresh with a canonical link) and list it in the script's `REDIRECTS`
 `### New Wording {#old-anchor-slug}`. To prove nothing was lost, build master and your
 branch to separate directories and diff the `id=` attributes across both trees.
 
+The product links pages here from the app, the side panel, the CLI and the engine, and
+installed copies keep opening them. `data/product_docs.json` (written by the docs sync,
+never by hand) lists those addresses and the product's draft flags; `make
+check-product-links` and `make check-docs-drafts` fail a build that unpublishes, moves or
+renames one without an alias, and the build publishes `/published-docs.json`. Never add to
+`data/known_broken_links.json` to pass a check
+([docs/product-links.md](docs/product-links.md)).
+
 Do not give a page in `content/en/` a `url:` ending in `.html`: `url` names one path for
 every output format, so the page's Markdown output (`index.md` format) overwrites its HTML.
 New pages go in a section (such as `content/en/legal/`), which gets pretty URLs; `uglyURLs`
