@@ -56,7 +56,8 @@ queue](/docs/tutorials/first-mcp-connection/) first.
 
 ## The server URL
 
-Every client uses the same URL.
+Every client uses the same URL. Use the examples below for clients that
+take a JSON configuration file.
 
 ```json
 {
@@ -94,10 +95,19 @@ server on restart.
 
 ### Claude Desktop
 
-Open **Settings**, then **Developer**, then **Edit Config**, and add the
-entry above to `claude_desktop_config.json`. Save and restart Claude
-Desktop. If it offers an OAuth sign-in for this URL, use that and omit
-the header.
+1. In Claude Desktop, open **Plugins** (called **Customize** in some
+   versions), then **Connectors**.
+2. Choose **Add custom connector**. In the **Add** menu, this may be
+   listed under **Custom** > **Web**.
+3. Enter `https://mcp.blowhorn.ai` as the server URL and name the
+   connector **Blowhorn**.
+4. Choose **Connect** and follow the prompts to sign in to Blowhorn
+   and authorize the connector.
+
+If Claude asks how to register the OAuth client, choose **Automatic
+registration (DCR)**. On Team and Enterprise plans, an organization
+owner can add the connector for members. See
+[Claude's guide to custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ### Claude Code
 
@@ -521,9 +531,10 @@ before you ask for one.
 
 ## Troubleshooting
 
-- **The client shows no Blowhorn server.** The URL must be exactly
-  `https://mcp.blowhorn.ai`. Restart the client after saving the
-  config. Claude Desktop only reads its config at startup.
+- **The client shows no Blowhorn server.** Check that the URL is
+  `https://mcp.blowhorn.ai`. In Claude Desktop, check that **Blowhorn**
+  is connected and enabled for the chat under **Connectors**. If your
+  client uses a configuration file, restart it after saving the file.
 - **The client reports 401.** The OAuth sign-in did not finish, or the
   Bearer header is missing or malformed. Use the header
   `Authorization: Bearer <token>` with a current token, or sign in
