@@ -16,6 +16,7 @@ import {
   paintActivity,
   paintEmpty,
   paintProgress,
+  syncLineStack,
   dedupeConsecutive,
   relativeTime,
   monogramHue,
@@ -1368,6 +1369,72 @@ test("mountActivityFeed hides nav when consecutive live items collapse to a sing
   assert.equal(view.next.hidden, true);
   assert.equal(view.progress.children.length, 0);
   mount.destroy();
+});
+
+test("syncLineStack mirrors one hidden sizer per slide and leaves the visible line alone", () => {
+  const doc = {
+    createElement: (tag) => {
+      const node = element(tag);
+      node.ownerDocument = doc;
+      return node;
+    },
+  };
+  const root = element("aside");
+  root.ownerDocument = doc;
+  const stack = doc.createElement("div");
+  stack.attrs["data-activity-line-stack"] = "";
+  const sizer = doc.createElement("p");
+  sizer.attrs["data-activity-line-sizer"] = "";
+  const visible = doc.createElement("p");
+  visible.attrs["data-activity-line"] = "";
+  visible.textContent = "visible line";
+  stack.appendChild(sizer);
+  stack.appendChild(visible);
+  root.appendChild(stack);
+
+  syncLineStack(root, ["first slide line", "a much longer second slide line"]);
+  assert.equal(visible.textContent, "visible line");
+  let sizers = stack.children.filter((child) => child.getAttribute("data-activity-line-sizer") !== null);
+  assert.deepEqual(sizers.map((child) => child.textContent), ["first slide line", "a much longer second slide line"]);
+  assert.equal(sizers[1].className, "af-line af-line-sizer");
+  assert.equal(sizers[1].getAttribute("aria-hidden"), "true");
+
+  syncLineStack(root, ["only line now"]);
+  sizers = stack.children.filter((child) => child.getAttribute("data-activity-line-sizer") !== null);
+  assert.deepEqual(sizers.map((child) => child.textContent), ["only line now"]);
+
+  // A card with no stack (older markup) is a no-op, not an error.
+  assert.doesNotThrow(() => syncLineStack(element("aside"), ["x"]));
+});
+
+test("mounting rewrites the line stack for the list it shows", async () => {
+  const view = card();
+  const stack = view.doc.createElement("div");
+  stack.attrs["data-activity-line-stack"] = "";
+  stack.appendChild(view.doc.createElement("p"));
+  view.root.appendChild(stack);
+  const short = item({ id: EID(21), line: "Example: a short line on X" });
+  const long = item({ id: EID(22), line: "Example: a much longer line that wraps over several lines on Bluesky" });
+  const mount = mountActivityFeed(view.root, {
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    source: createFeedSource({ transport: null, fallback: payload([short, long]) }),
+  });
+  await mount.ready;
+  const sizers = stack.children.filter((child) => child.getAttribute("data-activity-line-sizer") !== null);
+  assert.deepEqual(sizers.map((child) => child.textContent), [short.line, long.line]);
+  mount.destroy();
+});
+
+test("activity feed partial stacks sizer lines beside the visible line for a fixed card height", () => {
+  const partial = readFileSync(new URL("../../layouts/_partials/activity-feed.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../../assets/css/site.css", import.meta.url), "utf8");
+  assert.ok(partial.includes("data-activity-line-stack"), "stack wrapper is present");
+  assert.ok(partial.includes("data-activity-line-sizer"), "sizer lines are rendered for the bundled slides");
+  assert.ok(partial.includes('aria-hidden="true"'), "sizer lines stay out of the accessibility tree");
+  assert.match(css, /\.af-line-stack \{ display: grid; \}/);
+  assert.match(css, /\.af-line-stack > \* \{ grid-area: 1 \/ 1; \}/);
+  assert.match(css, /\.af-line-sizer \{ visibility: hidden; \}/);
+  assert.match(css, /@container \(max-width: 270px\) \{\s*\.af-meta \{ min-height: calc\(2 \* 20px\); \}/);
 });
 
 test("activity feed partial captions the card as real customer activity", () => {
