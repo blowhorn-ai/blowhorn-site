@@ -82,7 +82,15 @@ function loadPage({ respond, withFetch = true, done = CONFIRMATION } = {}) {
     return respond();
   }
 
-  const window = withFetch ? { fetch } : {};
+  const winListeners = {};
+  const window = withFetch
+    ? {
+        fetch,
+        addEventListener(type, fn) {
+          (winListeners[type] ||= []).push(fn);
+        },
+      }
+    : {};
   const context = vm.createContext({
     window,
     fetch,
@@ -90,7 +98,19 @@ function loadPage({ respond, withFetch = true, done = CONFIRMATION } = {}) {
     document: { getElementById: (id) => byId[id] || null },
   });
   vm.runInContext(source, context);
-  return { page, toggle, form, email, row, note, status, submit };
+  return {
+    page,
+    toggle,
+    form,
+    email,
+    row,
+    note,
+    status,
+    submit,
+    fireWindow(type, ev = {}) {
+      (winListeners[type] || []).forEach((fn) => fn(ev));
+    },
+  };
 }
 
 function reply(ok, body) {
@@ -363,4 +383,43 @@ test("a failed lookup leaves the page as built", async () => {
     assert.equal(slots["axi-version"].textContent, "On npm");
     assert.equal(slots["axi-notes"].hidden, true);
   }
+});
+
+test("waitlist form ignores duplicate submit while a request is in flight", async () => {
+  let resolveFetch;
+  const { page, form, submit, status } = loadPage({
+    respond: () => new Promise((resolve) => {
+      resolveFetch = () => resolve({ ok: true, text: () => Promise.resolve(JSON.stringify({ ok: true })) });
+    }),
+  });
+
+  form.fire("submit", { preventDefault() {} });
+  form.fire("submit", { preventDefault() {} });
+  assert.equal(page.posts.length, 1);
+  assert.equal(submit.disabled, true);
+
+  resolveFetch();
+  await settle();
+  assert.equal(status.textContent, CONFIRMATION);
+});
+
+test("waitlist form handles non-JSON gateway errors and unlocks on pageshow", async () => {
+  let resolveFetch;
+  const { form, submit, status, fireWindow } = loadPage({
+    respond: () => new Promise((resolve) => {
+      resolveFetch = () => resolve({ ok: false, status: 502, text: () => Promise.resolve("<html>502 Bad Gateway</html>") });
+    }),
+  });
+
+  form.fire("submit", { preventDefault() {} });
+  assert.equal(submit.disabled, true);
+
+  // Restoring from bfcache unlocks the button
+  fireWindow("pageshow");
+  assert.equal(submit.disabled, false);
+
+  resolveFetch();
+  await settle();
+  assert.equal(status.textContent, GENERIC_ERROR);
+  assert.equal(submit.disabled, false);
 });
