@@ -27,9 +27,12 @@ faq:
   - q: How much will paid plans cost?
     category: Plans
     a: That isn't decided yet, so this page doesn't name a price. When plans are set, they'll be listed here with the voice count for each one.
+  - q: How much analytics history does each plan show?
+    category: Plans
+    a: History is kept from the day you connect a platform, for up to two years, on every plan. Free shows the last 30 days. Solo and Team show two years. Nothing is deleted when a plan lapses, and you can take your data out at any time. The privacy page lists what removes a reading.
   - q: What happens when I hit a limit?
     category: Plans
-    a: During early access there are no plan limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything.
+    a: During early access there are no voice or platform limits to hit. The only stops are safety limits, which are the same for everyone and never for sale. When paid plans arrive, going over a plan's voice count won't delete anything, and analytics history is the one thing a plan narrows, never deleted.
   - q: What is a "voice"?
     category: Voices
     visual: voice-identity
