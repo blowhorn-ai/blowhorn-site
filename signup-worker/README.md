@@ -160,9 +160,12 @@ Every accepted logical submission becomes a durable Cloud support case: the Work
 `SUPPORT_CASES_CLIENT_KEY` (a wrangler secret, set with
 `wrangler secret put SUPPORT_CASES_CLIENT_KEY`). The case number is the
 `caseId`; the creation proof authenticates an idempotent replay, so a
-retried forward never duplicates the case or its private GitHub issue. A
-201 (created) or 200 (identical replay) marks the row forwarded; a 409
-payload conflict or any other failure leaves `forwarded_at` NULL.
+retried forward never duplicates the case or its private GitHub issue.
+A 201 (created) or 200 (identical replay) marks the row forwarded when the
+response declares `application/json` or omits `Content-Type`. The Worker
+does not follow redirects, and an HTML sign-in page cannot acknowledge
+delivery. Redirects, non-JSON responses with a declared content type, and
+other failures leave `forwarded_at` NULL.
 Anonymous submissions send no email or name.
 Reason, preference and reference ride in the case payload. The case
 contract: `docs/reference/support-cases.md` in meshery-cloud.
@@ -194,8 +197,8 @@ the cron trigger (every 15 minutes) retries it:
   the next try waits 15 minutes times 2^(n-1), capped at 24 hours. After 10
   failures the row is left for investigation. A 409 means Cloud holds a
   different payload under the case number, so it is never retried.
-- `forwarded_at` is set only on a 201 or 200. The only call it makes is to
-  `SUPPORT_CASES_URL`: no email to the submitter, nothing public.
+- The Worker sends retries to `SUPPORT_CASES_URL` only and does not email
+  the submitter or publish anything.
 
 To retry a capped or 409 row by hand after fixing the cause, reset its
 `forward_attempts`, `forward_last_status` and `next_forward_at`.
