@@ -53,6 +53,7 @@
   }
 
   function bind(root) {
+    if (root.classList.contains("is-action-enhanced")) return;
     var chips = Array.prototype.slice.call(root.querySelectorAll("[data-action-chip]"));
     if (!chips.length) return;
     root.classList.add("is-action-enhanced");

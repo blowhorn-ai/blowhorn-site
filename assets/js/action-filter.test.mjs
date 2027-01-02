@@ -428,3 +428,19 @@ test("Escape and outside clicks close the open filter panel", () => {
   assert.equal(env.currentEl.textContent, "Comment or reply");
   assert.equal(env.toggleBtn.classList.contains("has-active"), true);
 });
+
+test("evaluating action-filter twice on the same DOM keeps mobile toggle idempotent", () => {
+  const env = createEnv("");
+  // Evaluate the script a second time against the same DOM (simulating duplicate script loading)
+  vm.runInNewContext(source, { window: env.windowObj, document: env.documentObj, URLSearchParams });
+
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "true");
+  assert.equal(env.filterNav.classList.contains("is-open"), true);
+
+  env.toggleBtn.dispatch("click");
+  assert.equal(env.toggleBtn.getAttribute("aria-expanded"), "false");
+  assert.equal(env.filterNav.classList.contains("is-open"), false);
+});
+
