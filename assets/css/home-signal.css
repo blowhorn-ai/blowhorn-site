@@ -941,6 +941,15 @@ html.hero-film-locked, html.hero-film-locked body { overflow: hidden; }
   border-color: var(--teal);
 }
 .plat-tab.is-on:hover, .plat-action.is-on:hover { color: var(--on-teal); }
+@media (forced-colors: active) {
+  .plat-tab.is-on, .plat-tab[aria-selected="true"],
+  .plat-action.is-on, .plat-action[aria-current="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
 .plat-tab:focus-visible,
 .plat-action:focus-visible,
 .plat-role:focus-visible,
